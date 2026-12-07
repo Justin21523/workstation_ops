@@ -1,0 +1,85 @@
+{
+ "milestone": "M13-6c",
+ "status": "verified (S1-S7 all pass)",
+ "date": "2026-12-02",
+ "cron": [
+  {
+   "name": "morning-report",
+   "when": "08:47 daily",
+   "script": "ws-report-data",
+   "report": "reports/morning_<date>.md"
+  },
+  {
+   "name": "h3-weekly",
+   "when": "Mon 09:13",
+   "script": "h3-week-data",
+   "report": "reports/h3_weekly_<date>.md"
+  },
+  {
+   "name": "creative-trends",
+   "when": "Wed 20:07",
+   "script": "trends-data",
+   "report": "reports/creative_trends_<date>.md"
+  },
+  {
+   "name": "creative-weekly",
+   "when": "Sat 20:17",
+   "script": "assets-week-data",
+   "report": "reports/creative_weekly_<date>.md + thumbs/"
+  },
+  {
+   "name": "weekly-scout",
+   "when": "Sun 10:17",
+   "script": "ws-scout"
+  },
+  {
+   "name": "monthly-maintenance",
+   "when": "Sun 11:07 with gate (day 1-7 only)",
+   "script": "maint-data",
+   "report": "reports/maintenance_<date>.md"
+  }
+ ],
+ "timer": {
+  "config-backup": "Sun 03:37 systemd --user; /mnt/backup6tb/config_backups/<date>/, keep 8"
+ },
+ "example_report_paths": [
+  "/mnt/c/ai_projects/agent_work/reports/morning_2026-12-02.md",
+  "/mnt/c/ai_projects/agent_work/reports/h3_weekly_2026-12-02.md",
+  "/mnt/c/ai_projects/agent_work/reports/creative_trends_2026-12-02.md",
+  "/mnt/c/ai_projects/agent_work/reports/creative_weekly_2026-12-02.md",
+  "/mnt/c/ai_projects/agent_work/reports/maintenance_2026-12-02.md"
+ ],
+ "S": {
+  "S1": "pass",
+  "S2": "pass",
+  "S3": "pass",
+  "S4": "pass",
+  "S5": "pass",
+  "S6": "pass (temp todo marked done, /todo lists only the real item; server-side /todo and /reports registered, client menu cache)",
+  "S7": "pass"
+ },
+ "tests": {
+  "test_policy": "389/0 failed",
+  "probe_bypass": "108 probes, auto 0",
+  "preflight": "PASS",
+  "oom": {
+   "hermes-gateway": 0,
+   "openclaw-gateway": 0
+  }
+ },
+ "limitations": [
+  "arXiv API 403 -> listing pages",
+  "alert counts accumulate from 2026-12-02",
+  "gate for first-Sunday via script (croniter OR semantics)"
+ ],
+ "h3_integration": {
+  "h3-weekly": "DR-1 weekly report prototype",
+  "creative-weekly": "asset list is the M14 ingest source",
+  "single_window": "all reports via Hermes bot"
+ },
+ "archives": [
+  "/mnt/backup6tb/archive_m13_6c_youtube_20261202_152252.tar.zst",
+  "/mnt/backup6tb/archive_m13_6c_youtube_extra_20261202_152252.tar.zst"
+ ],
+ "backup_before": "~/.hermes.m13_6c_20261202_152252/"
+}

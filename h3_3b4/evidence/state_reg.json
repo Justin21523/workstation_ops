@@ -1,0 +1,5453 @@
+{
+ "D2_98001": {
+  "episode_id": "76e4eb2a-b136-4b22-a660-593c9c60c03c",
+  "clip_ids": [
+   "8a20434b-43b6-4b46-8097-94f37d75e44e"
+  ],
+  "segments": [
+   {
+    "clip_id": "8a20434b-43b6-4b46-8097-94f37d75e44e",
+    "segment_index": 1,
+    "segment_count": 2,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 192,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "I walked around the whole harbor this morning to find a really perfect place for both of us.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "6957c895-751e-46c4-8a01-1b36a1195966",
+    "segment_index": 2,
+    "segment_count": 2,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 107,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Really? Wow.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0099/0e045a27-1450-476d-a1aa-5812adcfac1d/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.33,
+      "end_sec": 5.727,
+      "removed_head_sec": 0.33,
+      "removed_tail_sec": 0.148
+     },
+     "speech": {
+      "in": 0.48,
+      "out": 5.56,
+      "words": [
+       [
+        0.0,
+        0.48
+       ],
+       [
+        0.48,
+        0.74
+       ],
+       [
+        0.74,
+        0.98
+       ],
+       [
+        0.98,
+        1.22
+       ],
+       [
+        1.22,
+        1.46
+       ],
+       [
+        1.46,
+        1.84
+       ],
+       [
+        1.84,
+        2.1
+       ],
+       [
+        2.1,
+        2.46
+       ],
+       [
+        2.46,
+        2.98
+       ],
+       [
+        2.98,
+        3.24
+       ],
+       [
+        3.24,
+        3.36
+       ],
+       [
+        3.36,
+        3.68
+       ],
+       [
+        3.68,
+        4.04
+       ],
+       [
+        4.04,
+        4.56
+       ],
+       [
+        4.56,
+        4.88
+       ],
+       [
+        4.88,
+        5.14
+       ],
+       [
+        5.14,
+        5.3
+       ],
+       [
+        5.3,
+        5.56
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -23.5,
+      "gain_db": 5.5,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.367,
+      "end_sec": 3.25,
+      "removed_head_sec": 0.367,
+      "removed_tail_sec": 0.292
+     },
+     "speech": {
+      "in": 0.45,
+      "out": 2.9,
+      "words": [
+       [
+        0.0,
+        0.72
+       ],
+       [
+        1.88,
+        2.9
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -31.6,
+      "gain_db": 13.6,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "pending": {
+  "D2_98001_1": "456ac0b7-6ce5-4301-ab0b-78f48c110bc7",
+  "D2_98001_2": "496ee767-e2a0-4148-93e1-76dad02c0a8f",
+  "D2_98002_1": "2c87b686-c3bb-4ffb-9fc3-11f773652dd9",
+  "D2_98002_2": "39d46084-f9bd-470d-b7ef-48403b4174ec",
+  "D3_98001_1": "8fa4f78d-214d-42b2-99d2-152e6660c08b",
+  "D3_98001_2": "747f29c0-be4f-49ed-ab11-b5a05b5a3a8b",
+  "D3_98001_3": "6318651a-1af4-43e6-aaa2-3d7773fb8123",
+  "D3_98002_1": "f4d4e576-006c-4daf-9557-5f6ed4f6a62c",
+  "D3_98002_2": "a82e2210-0272-4072-b383-02c46ed06d5f",
+  "D3_98002_3": "e337404d-aaae-40ec-b083-40be6ee39833",
+  "D4_98001_1": "ec60dc32-24f3-403c-9611-b36fc1e34870",
+  "D4_98001_2": "1a809b8c-80fe-4dee-8552-03aded729f9e",
+  "D4_98001_3": "f8344aae-c47b-499b-9b94-b59a2098782a",
+  "D4_98002_1": "51797a95-a436-4165-8742-7aad0d35d5f2",
+  "D4_98002_2": "27635d96-57ea-44cc-a688-3c484c33f495",
+  "D4_98002_3": "8eddf1d3-568f-430c-934d-c80fde97f65a",
+  "D8_wow_98001_1": "89a960b9-e26c-4536-969a-139a1377a725",
+  "D8_wow_98001_2": "d8cee73c-8fba-4c93-806b-50a84b24e5bd",
+  "D8_yes_98001_1": "ff8d6618-75f3-497c-a7fd-9e6a9edd6a1b",
+  "D8_yes_98001_2": "9a5b7cb0-8f42-4ea8-be69-37aac220aefe",
+  "D8_wait_98001_1": "69a6c955-f7fb-4ffc-8f36-65c7908bb708",
+  "D8_wait_98001_2": "a5ed54c9-20af-40cd-9348-1543bf3e5fb3",
+  "D8_no_98001_1": "bb4408d1-f794-4f5c-ace3-f4ce66e08d1a",
+  "D8_no_98001_2": "c7ddbb82-0fa1-4868-ab12-a576a81622ff",
+  "D6_98101": "d67d70c8-0038-4d1e-b5a8-b1bfbdb14d6f",
+  "D6_98102": "b7f13f30-2143-434c-a1b1-2d6218bcb28a",
+  "D6_98103": "99a375b5-8e82-4bd7-8718-2fb2338023f2",
+  "D6_98104": "ab193114-0311-4c92-b195-761753325d32"
+ },
+ "D2_98002": {
+  "episode_id": "04c27fee-9af4-4a5f-a97e-5f37f9749c20",
+  "clip_ids": [
+   "6454a26f-e347-4e25-86cd-684c341d1e2c"
+  ],
+  "segments": [
+   {
+    "clip_id": "6454a26f-e347-4e25-86cd-684c341d1e2c",
+    "segment_index": 1,
+    "segment_count": 2,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 192,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "I walked around the whole harbor this morning to find a really perfect place for both of us.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "3c4279cb-9057-433e-a937-d7495225f338",
+    "segment_index": 2,
+    "segment_count": 2,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 107,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Really? Wow.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0100/af61f089-5cca-40af-b1c4-30ae2c9da869/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.39,
+      "end_sec": 5.707,
+      "removed_head_sec": 0.39,
+      "removed_tail_sec": 0.168
+     },
+     "speech": {
+      "in": 0.54,
+      "out": 5.54,
+      "words": [
+       [
+        0.0,
+        0.54
+       ],
+       [
+        0.54,
+        0.8
+       ],
+       [
+        0.8,
+        1.06
+       ],
+       [
+        1.06,
+        1.26
+       ],
+       [
+        1.26,
+        1.5
+       ],
+       [
+        1.5,
+        1.88
+       ],
+       [
+        1.88,
+        2.12
+       ],
+       [
+        2.12,
+        2.46
+       ],
+       [
+        2.46,
+        3.06
+       ],
+       [
+        3.06,
+        3.32
+       ],
+       [
+        3.32,
+        3.44
+       ],
+       [
+        3.44,
+        3.74
+       ],
+       [
+        3.74,
+        4.12
+       ],
+       [
+        4.12,
+        4.62
+       ],
+       [
+        4.62,
+        4.9
+       ],
+       [
+        4.9,
+        5.14
+       ],
+       [
+        5.14,
+        5.3
+       ],
+       [
+        5.3,
+        5.54
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -22.0,
+      "gain_db": 4.0,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.111,
+      "end_sec": 1.77,
+      "removed_head_sec": 0.111,
+      "removed_tail_sec": 1.772
+     },
+     "speech": {
+      "in": 0.194,
+      "out": 1.42,
+      "words": [
+       [
+        0.0,
+        0.48
+       ],
+       [
+        0.62,
+        1.42
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -26.4,
+      "gain_db": 8.4,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D3_98001": {
+  "episode_id": "8afd6cf3-73ba-4baa-b9a6-e49ab145219f",
+  "clip_ids": [
+   "a6723250-ad28-4300-b9dc-591574bb26cb"
+  ],
+  "segments": [
+   {
+    "clip_id": "a6723250-ad28-4300-b9dc-591574bb26cb",
+    "segment_index": 1,
+    "segment_count": 3,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 124,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "Come and look at the water.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "2010b3d1-b975-4972-9c86-b4931d97f75e",
+    "segment_index": 2,
+    "segment_count": 3,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 158,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "I have been watching it all day from the top of the stone wall.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "a4c068a1-b000-4979-af32-9b2fb0051dce",
+    "segment_index": 3,
+    "segment_count": 3,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s2",
+    "estimated_frames": 124,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "Then you already know the secret.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0101/16c998da-6c54-4a35-a4c7-64fbb63cf8d6/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "clip 3 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff",
+    "speaker set changes at clip 3: review handoff",
+    "audio boundary level jump proxy >12dB between clips 1 and 2"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.684,
+      "end_sec": 1.787,
+      "removed_head_sec": 0.684,
+      "removed_tail_sec": 1.255
+     },
+     "speech": {
+      "in": 0.834,
+      "out": 1.62,
+      "words": [
+       [
+        0.5599999999999999,
+        0.84
+       ],
+       [
+        0.84,
+        0.98
+       ],
+       [
+        0.98,
+        1.14
+       ],
+       [
+        1.14,
+        1.24
+       ],
+       [
+        1.24,
+        1.32
+       ],
+       [
+        1.32,
+        1.62
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -20.5,
+      "gain_db": 2.5,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.463,
+      "end_sec": 3.467,
+      "removed_head_sec": 0.463,
+      "removed_tail_sec": 2.2
+     },
+     "speech": {
+      "in": 0.546,
+      "out": 3.3,
+      "words": [
+       [
+        0.0,
+        0.56
+       ],
+       [
+        0.56,
+        0.68
+       ],
+       [
+        0.68,
+        0.8
+       ],
+       [
+        0.8,
+        1.12
+       ],
+       [
+        1.12,
+        1.32
+       ],
+       [
+        1.32,
+        1.54
+       ],
+       [
+        1.54,
+        1.8
+       ],
+       [
+        1.8,
+        2.28
+       ],
+       [
+        2.28,
+        2.42
+       ],
+       [
+        2.42,
+        2.6
+       ],
+       [
+        2.6,
+        2.76
+       ],
+       [
+        2.76,
+        2.82
+       ],
+       [
+        2.82,
+        3.02
+       ],
+       [
+        3.02,
+        3.3
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -27.1,
+      "gain_db": 9.1,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.527,
+      "end_sec": 2.51,
+      "removed_head_sec": 0.527,
+      "removed_tail_sec": 1.74
+     },
+     "speech": {
+      "in": 0.61,
+      "out": 2.16,
+      "words": [
+       [
+        0.0,
+        0.7
+       ],
+       [
+        0.7,
+        0.92
+       ],
+       [
+        0.92,
+        1.3
+       ],
+       [
+        1.3,
+        1.62
+       ],
+       [
+        1.62,
+        1.8
+       ],
+       [
+        1.8,
+        2.16
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -20.1,
+      "gain_db": 2.1,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D3_98002": {
+  "episode_id": "22b68ebf-5248-4603-8ca8-d41716cd5155",
+  "clip_ids": [
+   "785a9367-9362-41ca-9849-052d0733917a"
+  ],
+  "segments": [
+   {
+    "clip_id": "785a9367-9362-41ca-9849-052d0733917a",
+    "segment_index": 1,
+    "segment_count": 3,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 124,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "Come and look at the water.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "43766d1c-5300-4e69-b8a1-fed2b2e26d97",
+    "segment_index": 2,
+    "segment_count": 3,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 158,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "I have been watching it all day from the top of the stone wall.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "b0beab52-6555-4473-9973-a5f8ef34e108",
+    "segment_index": 3,
+    "segment_count": 3,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s2",
+    "estimated_frames": 124,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "Then you already know the secret.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0102/67fe965b-5e61-4f2e-badd-04b36db16c16/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "clip 3 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff",
+    "speaker set changes at clip 3: review handoff",
+    "audio boundary level jump proxy >12dB between clips 1 and 2"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.62,
+      "end_sec": 1.727,
+      "removed_head_sec": 0.62,
+      "removed_tail_sec": 1.315
+     },
+     "speech": {
+      "in": 0.77,
+      "out": 1.56,
+      "words": [
+       [
+        0.52,
+        0.8
+       ],
+       [
+        0.8,
+        0.94
+       ],
+       [
+        0.94,
+        1.08
+       ],
+       [
+        1.08,
+        1.2
+       ],
+       [
+        1.2,
+        1.26
+       ],
+       [
+        1.26,
+        1.56
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -21.1,
+      "gain_db": 3.1,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.143,
+      "end_sec": 3.387,
+      "removed_head_sec": 0.143,
+      "removed_tail_sec": 2.28
+     },
+     "speech": {
+      "in": 0.226,
+      "out": 3.22,
+      "words": [
+       [
+        0.0,
+        0.32
+       ],
+       [
+        0.32,
+        0.44
+       ],
+       [
+        0.44,
+        0.58
+       ],
+       [
+        0.58,
+        0.92
+       ],
+       [
+        0.92,
+        1.12
+       ],
+       [
+        1.12,
+        1.42
+       ],
+       [
+        1.42,
+        1.7
+       ],
+       [
+        1.7,
+        2.18
+       ],
+       [
+        2.18,
+        2.32
+       ],
+       [
+        2.32,
+        2.5
+       ],
+       [
+        2.5,
+        2.64
+       ],
+       [
+        2.64,
+        2.74
+       ],
+       [
+        2.74,
+        2.94
+       ],
+       [
+        2.94,
+        3.22
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -25.8,
+      "gain_db": 7.8,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.431,
+      "end_sec": 2.89,
+      "removed_head_sec": 0.431,
+      "removed_tail_sec": 1.36
+     },
+     "speech": {
+      "in": 0.514,
+      "out": 2.54,
+      "words": [
+       [
+        0.0,
+        0.62
+       ],
+       [
+        0.62,
+        0.98
+       ],
+       [
+        0.98,
+        1.7
+       ],
+       [
+        1.7,
+        2.04
+       ],
+       [
+        2.04,
+        2.2
+       ],
+       [
+        2.2,
+        2.54
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -21.5,
+      "gain_db": 3.5,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D4_98001": {
+  "episode_id": "329723df-dfd2-4b6b-8baa-ad97e3899243",
+  "clip_ids": [
+   "969dc80f-8d0b-42f0-81be-07f53091e3dc"
+  ],
+  "segments": [
+   {
+    "clip_id": "969dc80f-8d0b-42f0-81be-07f53091e3dc",
+    "segment_index": 1,
+    "segment_count": 3,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s1",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Yesterday I found a tiny boat near the wall. It was old, but the paint was bright.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "6b86b523-75b0-438d-959f-cb9babea99ee",
+    "segment_index": 2,
+    "segment_count": 3,
+    "workflow_role": "CONTINUE",
+    "speaker_key": "s1",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "I cleaned it with a wet cloth. Then I pushed it gently into the water.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "df7a9c31-1d15-4cc6-8a97-cbb24e68ed1e",
+    "segment_index": 3,
+    "segment_count": 3,
+    "workflow_role": "CONTINUE",
+    "speaker_key": "s1",
+    "estimated_frames": 158,
+    "reason": "duration_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "It floated for a moment and turned around. I think it likes this harbor.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0103/5ee7034c-4a29-449e-8139-e40979482993/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "clip 3 contains sustained silence proxy events; silence is retained for human/audio review",
+    "audio boundary level jump proxy >12dB between clips 1 and 2",
+    "audio boundary level jump proxy >12dB between clips 2 and 3"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.236,
+      "end_sec": 5.875,
+      "removed_head_sec": 0.236,
+      "removed_tail_sec": 0.0
+     },
+     "speech": {
+      "in": 0.386,
+      "out": 5.54,
+      "words": [
+       [
+        0.0,
+        0.64
+       ],
+       [
+        0.78,
+        0.96
+       ],
+       [
+        0.96,
+        1.18
+       ],
+       [
+        1.18,
+        1.32
+       ],
+       [
+        1.32,
+        1.74
+       ],
+       [
+        1.74,
+        2.18
+       ],
+       [
+        2.18,
+        2.78
+       ],
+       [
+        2.78,
+        2.94
+       ],
+       [
+        2.94,
+        3.2
+       ],
+       [
+        3.36,
+        3.8
+       ],
+       [
+        3.8,
+        3.96
+       ],
+       [
+        3.96,
+        4.26
+       ],
+       [
+        4.38,
+        4.76
+       ],
+       [
+        4.76,
+        4.88
+       ],
+       [
+        4.88,
+        5.1
+       ],
+       [
+        5.1,
+        5.26
+       ],
+       [
+        5.26,
+        5.54
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -28.2,
+      "gain_db": 10.2,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.46,
+      "end_sec": 4.97,
+      "removed_head_sec": 0.46,
+      "removed_tail_sec": 1.405
+     },
+     "speech": {
+      "in": 0.61,
+      "out": 4.62,
+      "words": [
+       [
+        0.0,
+        0.64
+       ],
+       [
+        0.64,
+        0.92
+       ],
+       [
+        0.92,
+        1.04
+       ],
+       [
+        1.04,
+        1.16
+       ],
+       [
+        1.16,
+        1.24
+       ],
+       [
+        1.24,
+        1.42
+       ],
+       [
+        1.42,
+        1.7
+       ],
+       [
+        2.26,
+        2.82
+       ],
+       [
+        2.82,
+        3.14
+       ],
+       [
+        3.14,
+        3.5
+       ],
+       [
+        3.5,
+        3.62
+       ],
+       [
+        3.62,
+        3.94
+       ],
+       [
+        3.94,
+        4.18
+       ],
+       [
+        4.18,
+        4.34
+       ],
+       [
+        4.34,
+        4.62
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -29.4,
+      "gain_db": 11.4,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.268,
+      "end_sec": 5.49,
+      "removed_head_sec": 0.268,
+      "removed_tail_sec": 0.177
+     },
+     "speech": {
+      "in": 0.418,
+      "out": 5.14,
+      "words": [
+       [
+        0.0,
+        0.52
+       ],
+       [
+        0.52,
+        0.98
+       ],
+       [
+        0.98,
+        1.14
+       ],
+       [
+        1.14,
+        1.28
+       ],
+       [
+        1.28,
+        1.54
+       ],
+       [
+        1.54,
+        2.12
+       ],
+       [
+        2.12,
+        2.42
+       ],
+       [
+        2.42,
+        2.72
+       ],
+       [
+        2.72,
+        3.28
+       ],
+       [
+        3.28,
+        4.38
+       ],
+       [
+        4.38,
+        4.52
+       ],
+       [
+        4.52,
+        4.76
+       ],
+       [
+        4.76,
+        4.92
+       ],
+       [
+        4.92,
+        5.14
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -26.2,
+      "gain_db": 8.2,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D4_98002": {
+  "episode_id": "0a6dba0a-a082-457d-a53c-6148358f19d2",
+  "clip_ids": [
+   "4c4586fb-6b5d-4ac5-b605-f486a6457dfd"
+  ],
+  "segments": [
+   {
+    "clip_id": "4c4586fb-6b5d-4ac5-b605-f486a6457dfd",
+    "segment_index": 1,
+    "segment_count": 3,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s1",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Yesterday I found a tiny boat near the wall. It was old, but the paint was bright.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "99168742-8080-4d48-9e64-46041b2634da",
+    "segment_index": 2,
+    "segment_count": 3,
+    "workflow_role": "CONTINUE",
+    "speaker_key": "s1",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "I cleaned it with a wet cloth. Then I pushed it gently into the water.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "12f25795-9457-425e-88b9-1c224bbef987",
+    "segment_index": 3,
+    "segment_count": 3,
+    "workflow_role": "CONTINUE",
+    "speaker_key": "s1",
+    "estimated_frames": 158,
+    "reason": "duration_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "It floated for a moment and turned around. I think it likes this harbor.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0104/8d38a909-656c-462e-8db8-9d9409a5773e/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "clip 3 contains sustained silence proxy events; silence is retained for human/audio review",
+    "audio boundary level jump proxy >12dB between clips 1 and 2"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.0,
+      "end_sec": 5.875,
+      "removed_head_sec": 0.0,
+      "removed_tail_sec": 0.0
+     },
+     "speech": {
+      "in": 0.002,
+      "out": 5.56,
+      "words": [
+       [
+        0.0,
+        0.7
+       ],
+       [
+        0.92,
+        1.12
+       ],
+       [
+        1.12,
+        1.38
+       ],
+       [
+        1.38,
+        1.52
+       ],
+       [
+        1.52,
+        1.92
+       ],
+       [
+        1.92,
+        2.38
+       ],
+       [
+        2.38,
+        2.72
+       ],
+       [
+        2.72,
+        2.86
+       ],
+       [
+        2.86,
+        3.12
+       ],
+       [
+        3.38,
+        3.82
+       ],
+       [
+        3.82,
+        3.98
+       ],
+       [
+        3.98,
+        4.26
+       ],
+       [
+        4.38,
+        4.8
+       ],
+       [
+        4.8,
+        4.9
+       ],
+       [
+        4.9,
+        5.12
+       ],
+       [
+        5.12,
+        5.28
+       ],
+       [
+        5.28,
+        5.56
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -27.6,
+      "gain_db": 9.6,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.556,
+      "end_sec": 6.33,
+      "removed_head_sec": 0.556,
+      "removed_tail_sec": 0.045
+     },
+     "speech": {
+      "in": 0.706,
+      "out": 5.98,
+      "words": [
+       [
+        0.0,
+        0.74
+       ],
+       [
+        0.74,
+        1.06
+       ],
+       [
+        1.06,
+        1.18
+       ],
+       [
+        1.18,
+        1.32
+       ],
+       [
+        1.32,
+        1.4
+       ],
+       [
+        1.4,
+        1.58
+       ],
+       [
+        1.58,
+        1.86
+       ],
+       [
+        2.6,
+        3.16
+       ],
+       [
+        3.16,
+        3.4
+       ],
+       [
+        3.4,
+        3.76
+       ],
+       [
+        3.76,
+        3.9
+       ],
+       [
+        3.9,
+        4.32
+       ],
+       [
+        4.32,
+        5.46
+       ],
+       [
+        5.46,
+        5.68
+       ],
+       [
+        5.68,
+        5.98
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -27.1,
+      "gain_db": 9.1,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.108,
+      "end_sec": 5.45,
+      "removed_head_sec": 0.108,
+      "removed_tail_sec": 0.217
+     },
+     "speech": {
+      "in": 0.258,
+      "out": 5.1,
+      "words": [
+       [
+        0.0,
+        0.32
+       ],
+       [
+        0.32,
+        0.76
+       ],
+       [
+        0.76,
+        1.02
+       ],
+       [
+        1.02,
+        1.16
+       ],
+       [
+        1.16,
+        1.44
+       ],
+       [
+        1.44,
+        2.0
+       ],
+       [
+        2.0,
+        2.32
+       ],
+       [
+        2.32,
+        2.6
+       ],
+       [
+        3.4800000000000004,
+        4.04
+       ],
+       [
+        4.04,
+        4.3
+       ],
+       [
+        4.3,
+        4.4
+       ],
+       [
+        4.4,
+        4.64
+       ],
+       [
+        4.64,
+        4.82
+       ],
+       [
+        4.82,
+        5.1
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -26.8,
+      "gain_db": 8.8,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D8_wow_98001": {
+  "episode_id": "28046b84-8eaf-471d-ba00-c78c9266b389",
+  "clip_ids": [
+   "1e6fa98f-fd57-42c6-9c66-1a4b58ad2ab2"
+  ],
+  "segments": [
+   {
+    "clip_id": "1e6fa98f-fd57-42c6-9c66-1a4b58ad2ab2",
+    "segment_index": 1,
+    "segment_count": 2,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "I walked all around the harbor this morning to find a quiet place for us.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "2cf6799a-ab82-48b2-a18d-693126735c3d",
+    "segment_index": 2,
+    "segment_count": 2,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 107,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Really? Wow.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0105/aba5b927-03a2-43b8-9aa9-3abf2e291a04/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff",
+    "audio boundary level jump proxy >12dB between clips 1 and 2"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.61,
+      "end_sec": 4.947,
+      "removed_head_sec": 0.61,
+      "removed_tail_sec": 0.22
+     },
+     "speech": {
+      "in": 0.76,
+      "out": 4.78,
+      "words": [
+       [
+        0.0,
+        0.76
+       ],
+       [
+        0.76,
+        1.1
+       ],
+       [
+        1.1,
+        1.42
+       ],
+       [
+        1.42,
+        1.76
+       ],
+       [
+        1.76,
+        1.94
+       ],
+       [
+        1.94,
+        2.16
+       ],
+       [
+        2.16,
+        2.42
+       ],
+       [
+        2.42,
+        2.76
+       ],
+       [
+        2.76,
+        3.28
+       ],
+       [
+        3.28,
+        3.54
+       ],
+       [
+        3.54,
+        3.66
+       ],
+       [
+        3.66,
+        3.88
+       ],
+       [
+        3.88,
+        4.28
+       ],
+       [
+        4.28,
+        4.54
+       ],
+       [
+        4.54,
+        4.78
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -22.7,
+      "gain_db": 4.7,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.431,
+      "end_sec": 3.13,
+      "removed_head_sec": 0.431,
+      "removed_tail_sec": 0.412
+     },
+     "speech": {
+      "in": 0.514,
+      "out": 2.78,
+      "words": [
+       [
+        0.0,
+        0.86
+       ],
+       [
+        1.62,
+        2.78
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -27.0,
+      "gain_db": 9.0,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D8_yes_98001": {
+  "episode_id": "eda24766-d715-473d-9b7b-9b03a8ba30bd",
+  "clip_ids": [
+   "3fd3f792-845b-4cf6-8326-9de424c8b8cb"
+  ],
+  "segments": [
+   {
+    "clip_id": "3fd3f792-845b-4cf6-8326-9de424c8b8cb",
+    "segment_index": 1,
+    "segment_count": 2,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "I walked all around the harbor this morning to find a quiet place for us.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "c9dc9a20-e78d-422f-bfbb-ba3a387e593d",
+    "segment_index": 2,
+    "segment_count": 2,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 107,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Yes!",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0106/8e24defa-e423-4808-917a-10d55eb81950/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff",
+    "audio boundary level jump proxy >12dB between clips 1 and 2"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.61,
+      "end_sec": 4.947,
+      "removed_head_sec": 0.61,
+      "removed_tail_sec": 0.22
+     },
+     "speech": {
+      "in": 0.76,
+      "out": 4.78,
+      "words": [
+       [
+        0.0,
+        0.76
+       ],
+       [
+        0.76,
+        1.1
+       ],
+       [
+        1.1,
+        1.42
+       ],
+       [
+        1.42,
+        1.76
+       ],
+       [
+        1.76,
+        1.94
+       ],
+       [
+        1.94,
+        2.16
+       ],
+       [
+        2.16,
+        2.42
+       ],
+       [
+        2.42,
+        2.76
+       ],
+       [
+        2.76,
+        3.28
+       ],
+       [
+        3.28,
+        3.54
+       ],
+       [
+        3.54,
+        3.66
+       ],
+       [
+        3.66,
+        3.88
+       ],
+       [
+        3.88,
+        4.28
+       ],
+       [
+        4.28,
+        4.54
+       ],
+       [
+        4.54,
+        4.78
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -22.7,
+      "gain_db": 4.7,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.079,
+      "end_sec": 0.89,
+      "removed_head_sec": 0.079,
+      "removed_tail_sec": 2.652
+     },
+     "speech": {
+      "in": 0.162,
+      "out": 0.54,
+      "words": [
+       [
+        0.0,
+        0.54
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -24.8,
+      "gain_db": 6.8,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D8_wait_98001": {
+  "episode_id": "c3789aa0-0a9c-44dd-9d29-9a9aa2fa741c",
+  "clip_ids": [
+   "7d497442-f3e4-4259-a5c0-56ad83abe9bb"
+  ],
+  "segments": [
+   {
+    "clip_id": "7d497442-f3e4-4259-a5c0-56ad83abe9bb",
+    "segment_index": 1,
+    "segment_count": 2,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "I walked all around the harbor this morning to find a quiet place for us.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "0766d31f-d310-4220-9ec4-1809d0c70657",
+    "segment_index": 2,
+    "segment_count": 2,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 107,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "Wait, what?",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0107/fe110b98-a240-4104-b4b1-364de9febefa/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.61,
+      "end_sec": 4.947,
+      "removed_head_sec": 0.61,
+      "removed_tail_sec": 0.22
+     },
+     "speech": {
+      "in": 0.76,
+      "out": 4.78,
+      "words": [
+       [
+        0.0,
+        0.76
+       ],
+       [
+        0.76,
+        1.1
+       ],
+       [
+        1.1,
+        1.42
+       ],
+       [
+        1.42,
+        1.76
+       ],
+       [
+        1.76,
+        1.94
+       ],
+       [
+        1.94,
+        2.16
+       ],
+       [
+        2.16,
+        2.42
+       ],
+       [
+        2.42,
+        2.76
+       ],
+       [
+        2.76,
+        3.28
+       ],
+       [
+        3.28,
+        3.54
+       ],
+       [
+        3.54,
+        3.66
+       ],
+       [
+        3.66,
+        3.88
+       ],
+       [
+        3.88,
+        4.28
+       ],
+       [
+        4.28,
+        4.54
+       ],
+       [
+        4.54,
+        4.78
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -22.7,
+      "gain_db": 4.7,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.143,
+      "end_sec": 1.19,
+      "removed_head_sec": 0.143,
+      "removed_tail_sec": 2.352
+     },
+     "speech": {
+      "in": 0.226,
+      "out": 0.84,
+      "words": [
+       [
+        0.0,
+        0.44
+       ],
+       [
+        0.48,
+        0.84
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -28.8,
+      "gain_db": 10.8,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D8_no_98001": {
+  "episode_id": "aa7d0523-f407-45f7-9210-b25965b2c446",
+  "clip_ids": [
+   "f80c9e13-5bc8-4be7-9c51-83a81c760e9d"
+  ],
+  "segments": [
+   {
+    "clip_id": "f80c9e13-5bc8-4be7-9c51-83a81c760e9d",
+    "segment_index": 1,
+    "segment_count": 2,
+    "workflow_role": "INHERIT",
+    "speaker_key": "s2",
+    "estimated_frames": 175,
+    "reason": "over_length",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s2",
+       "last_speaker": "s2",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s2",
+       "text": "I walked all around the harbor this morning to find a quiet place for us.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s2",
+     "last_speaker": "s2",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   },
+   {
+    "clip_id": "c13336ab-3d4a-4e31-a87c-3aa1f23dfc32",
+    "segment_index": 2,
+    "segment_count": 2,
+    "workflow_role": "SPEAKER_FIX",
+    "speaker_key": "s1",
+    "estimated_frames": 107,
+    "reason": "turn_split",
+    "spec": {
+     "purpose": "H3-3b verification of the harbor exchange",
+     "story_intent": "H3-3b verification of the harbor exchange",
+     "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+     "continuity": "Establishing two-shot, harbor setting.",
+     "camera": "Medium two-shot, camera holds steady on both characters",
+     "actions": "They stand side by side at the harbor rail.",
+     "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+     "music_intent": null,
+     "ending_state": "They remain at the harbor rail, mouths closed.",
+     "planned_ending_state": {
+      "description": "They remain at the harbor rail, mouths closed.",
+      "character_states": {
+       "luca": {
+        "subject_index": 1,
+        "character_label": "luca",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       },
+       "alberto": {
+        "subject_index": 2,
+        "character_label": "alberto",
+        "motion_state": "as described by the validated ClipSpec",
+        "speech_state": "silent at the clip boundary",
+        "mouth_state": "closed at the clip boundary"
+       }
+      },
+      "environment_state": {
+       "time_of_day": null,
+       "lighting_phase": null,
+       "location": null,
+       "sub_location": null,
+       "scene_continuity_mode": "SAME_SCENE",
+       "weather": null,
+       "source": "SCENE_BEAT_AUTHORITY",
+       "future_arc_excluded_from_current_prompt": true,
+       "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+      },
+      "camera_state": {
+       "description": "They remain at the harbor rail, mouths closed."
+      },
+      "story_state": {
+       "purpose": "H3-3b verification of the harbor exchange",
+       "expected_ending": "They remain at the harbor rail, mouths closed."
+      },
+      "continuity_notes": "Establishing two-shot, harbor setting.",
+      "speaker_boundary": {
+       "first_speaker": "s1",
+       "last_speaker": "s1",
+       "active_speaker_at_boundary": null,
+       "silent_tail_seconds": 0.6,
+       "all_mouths_closed_at_boundary": true
+      }
+     },
+     "bindings": [
+      {
+       "speaker_key": "s1",
+       "subject_index": 1,
+       "character_label": "luca",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        1
+       ],
+       "audio_slot_index": 1
+      },
+      {
+       "speaker_key": "s2",
+       "subject_index": 2,
+       "character_label": "alberto",
+       "subject_id": null,
+       "subject_key": null,
+       "entity_id": null,
+       "entity_key": null,
+       "speaker_id": null,
+       "picture_slot_indexes": [
+        2
+       ],
+       "audio_slot_index": 2
+      }
+     ],
+     "present_subject_keys": [
+      "s1",
+      "s2"
+     ],
+     "dialogue_turns": [
+      {
+       "order": 1,
+       "speaker_key": "s1",
+       "text": "No.",
+       "language": "English",
+       "delivery": [],
+       "speech_rate": null,
+       "delivery_intent": null,
+       "subtext": null,
+       "performance_intent": "",
+       "listener_behavior": "",
+       "relationship_delta_target": "",
+       "body_action": "",
+       "line_id": null,
+       "utterance_state": "COMPLETE",
+       "interrupts_turn_order": null,
+       "boundary_hint": null
+      }
+     ],
+     "intentional_vocal_events": [],
+     "clip_mode": "ACTION",
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "silent_tail_seconds": 0.6,
+     "silent_head_seconds": 0.2,
+     "auxiliary_audio_slots": [],
+     "allowed_video_audio_slots": [],
+     "schema_version": "1.0",
+     "beat_events_advanced": [],
+     "emotional_goal": null,
+     "relationship_change": null,
+     "information_change": null,
+     "subtext": null,
+     "beat_event_ids": [],
+     "proposed_memory_deltas": [],
+     "scene_director_plan": null,
+     "shot_intent": null,
+     "spatial_blocking": [],
+     "spatial_beats": [],
+     "scheduled_event_ids": [],
+     "progression_mode": "ADVANCE",
+     "blocking": [
+      {
+       "speaker_key": "s1",
+       "start": "left",
+       "end": null
+      },
+      {
+       "speaker_key": "s2",
+       "start": "right",
+       "end": null
+      }
+     ]
+    }
+   }
+  ],
+  "patched": true,
+  "assembly": {
+   "status": "PASSED",
+   "output": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0108/419b31fb-f2b8-4e84-9afb-f68fec81e0e6/preview.mp4",
+   "failures": null,
+   "warnings": [
+    "clip 2 contains sustained silence proxy events; silence is retained for human/audio review",
+    "speaker set changes at clip 2: review handoff"
+   ],
+   "media": [
+    {
+     "trim": {
+      "start_sec": 0.61,
+      "end_sec": 4.947,
+      "removed_head_sec": 0.61,
+      "removed_tail_sec": 0.22
+     },
+     "speech": {
+      "in": 0.76,
+      "out": 4.78,
+      "words": [
+       [
+        0.0,
+        0.76
+       ],
+       [
+        0.76,
+        1.1
+       ],
+       [
+        1.1,
+        1.42
+       ],
+       [
+        1.42,
+        1.76
+       ],
+       [
+        1.76,
+        1.94
+       ],
+       [
+        1.94,
+        2.16
+       ],
+       [
+        2.16,
+        2.42
+       ],
+       [
+        2.42,
+        2.76
+       ],
+       [
+        2.76,
+        3.28
+       ],
+       [
+        3.28,
+        3.54
+       ],
+       [
+        3.54,
+        3.66
+       ],
+       [
+        3.66,
+        3.88
+       ],
+       [
+        3.88,
+        4.28
+       ],
+       [
+        4.28,
+        4.54
+       ],
+       [
+        4.54,
+        4.78
+       ]
+      ],
+      "first": "s2",
+      "last": "s2"
+     },
+     "leveling": {
+      "input_lufs": -22.7,
+      "gain_db": 4.7,
+      "gated": "speech"
+     }
+    },
+    {
+     "trim": {
+      "start_sec": 0.367,
+      "end_sec": 0.99,
+      "removed_head_sec": 0.367,
+      "removed_tail_sec": 2.552
+     },
+     "speech": {
+      "in": 0.45,
+      "out": 0.64,
+      "words": [
+       [
+        0.0,
+        0.64
+       ]
+      ],
+      "first": "s1",
+      "last": "s1"
+     },
+     "leveling": {
+      "input_lufs": -27.4,
+      "gain_db": 9.4,
+      "gated": "speech"
+     }
+    }
+   ]
+  },
+  "done": true
+ },
+ "D6_98101": {
+  "episode_id": "68953af4-330b-4f21-b66a-96e9c32333b0",
+  "clip_ids": [
+   "0f115121-9845-452f-a39f-d3006ba7ed32"
+  ]
+ },
+ "D6_98102": {
+  "episode_id": "a1e99f7e-9f7b-4b4b-90a0-7cc991b5ed2a",
+  "clip_ids": [
+   "4036a20b-a288-4987-b330-aef96a4fca88"
+  ]
+ },
+ "D6_98103": {
+  "episode_id": "9c0d22cf-b0b7-44d1-a967-df7dd11841f4",
+  "clip_ids": [
+   "3b93c2ff-fc5a-4d64-b0b6-c49cf2d2dced"
+  ]
+ },
+ "D6_98104": {
+  "episode_id": "ae5e0c4f-7a47-4c45-b66c-1b7c959093ae",
+  "clip_ids": [
+   "67685e29-807d-43a4-9fdb-26f6de8a8b13"
+  ]
+ }
+}

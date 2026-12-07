@@ -1,0 +1,182 @@
+#!/usr/bin/python3
+"""openclaw-relay: single window (M13-6b). Sends OpenClaw task results to Justin through the Hermes bot (`hermes send`).
+
+Triggered by a systemd --user path unit (PathChanged on the outbox directory) and a 5-minute safety timer.
+For every outbox/<task_id>.md not yet relayed:
+  - the first line must be `STATUS: done|failed` (otherwise wait; after 10 minutes send anyway, flagged);
+  - wait 2 s and re-read to be sure the write finished; the file is UNTRUSTED text: MEDIA:, @everyone/@here and Discord mentions
+    are removed and only the first 25 lines are kept;
+  - attachments: only outbox/<task_id>/ entries that are real files (no symlink), <= 10 MB, whose `file` MIME type is
+    pdf / png / jpeg / mp4 / text;
+  - one DM per task; state in agent_work/watch/relay_state.json (never sent twice).
+A task submitted > 30 minutes ago (ledger agent_work/openclaw_tasks.jsonl) with no result file gets ONE notice
+"仍在處理或已失敗" with the last lines of the OpenClaw log (tokens masked).
+  openclaw-relay               one pass          openclaw-relay --status        show state
+  openclaw-relay --test-timeout   simulate a task that is 31 minutes old without a result (sends the real notice, marked as a test)
+"""
+import fcntl
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+AW = "/mnt/c/ai_projects/agent_work"
+OUTBOX = f"{AW}/openclaw/outbox"
+STATE = f"{AW}/watch/relay_state.json"   # openclaw/ itself is not writable by justin (sandbox script strips group write)
+LEDGER = f"{AW}/openclaw_tasks.jsonl"
+DM = "discord:1503735519656411136"
+HERMES = os.path.expanduser("~/.local/bin/hermes")
+TASK_RE = re.compile(r"^\d{8}_\d{6}_[0-9a-f]{6}$")
+MAX_BYTES, MAX_FILES, SUMMARY_LINES = 10 * 1024 * 1024, 8, 25
+TIMEOUT_S, UNFORMATTED_S = 30 * 60, 10 * 60
+OK_MIME = {"application/pdf", "image/png", "image/jpeg", "video/mp4", "text/plain", "text/markdown", "text/x-markdown"}
+MENTION = re.compile(r"<@[!&]?\d+>|<#\d+>|@(everyone|here)\b", re.I)
+SECRET = re.compile(r"(?i)((?:token|api_?key|secret|password|authorization|bearer)[\"']?\s*[:=]?\s*[\"']?)[^\s\"',}&]{6,}|[A-Za-z0-9_-]{24,}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{20,}|\b[A-Za-z0-9_-]{40,}\b")
+
+
+def load(path, default):
+    try:
+        return json.load(open(path))
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, data):
+    with open(path + ".tmp", "w") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def sanitize(text):
+    text = re.sub(r"(?im)\bMEDIA:\S*", "[附件標記已移除]", text)
+    text = MENTION.sub("[mention 已移除]", text)
+    return text.replace("`​", "`")
+
+
+def summary(md_text):
+    lines = [l.rstrip() for l in md_text.splitlines()]
+    return sanitize("\n".join(lines[:SUMMARY_LINES]))[:1500]
+
+
+def attachments(task_id):
+    base = f"{OUTBOX}/{task_id}"
+    found = []
+    if not os.path.isdir(base) or os.path.islink(base):
+        return found, []
+    skipped = []
+    for name in sorted(os.listdir(base)):
+        p = os.path.join(base, name)
+        try:
+            st = os.lstat(p)
+        except OSError:
+            continue
+        if os.path.islink(p) or not os.path.isfile(p):
+            skipped.append(f"{name}（非一般檔案）")
+            continue
+        if st.st_size > MAX_BYTES or st.st_size == 0:
+            skipped.append(f"{name}（大小 {st.st_size // 1024} KB 不符）")
+            continue
+        mime = subprocess.run(["file", "--mime-type", "-b", p], capture_output=True, text=True).stdout.strip()
+        if mime not in OK_MIME:
+            skipped.append(f"{name}（類型 {mime}）")
+            continue
+        found.append(p)
+    return found[:MAX_FILES], skipped
+
+
+def send(text, media=()):
+    body = text + "".join(f"\nMEDIA:{m}" for m in media)
+    done = subprocess.run([HERMES, "send", "--to", DM, "--quiet", body], capture_output=True, text=True, timeout=180)
+    return done.returncode == 0
+
+
+def log_tail():
+    out = subprocess.run(["journalctl", "-u", "openclaw-gateway", "-n", "12", "--no-pager", "-o", "cat"], capture_output=True, text=True).stdout
+    lines = [SECRET.sub(lambda m: (m.group(1) or "") + "***", l)[:200] for l in out.splitlines()[-8:]]
+    return "\n".join(lines) or "(沒有 log)"
+
+
+def relay_result(task_id, state, now):
+    md = f"{OUTBOX}/{task_id}.md"
+    text = open(md, errors="replace").read()
+    first = text.splitlines()[0].strip() if text else ""
+    m = re.fullmatch(r"STATUS:\s*(done|failed)", first, re.I)
+    age = now - os.path.getmtime(md)
+    if not m and age < UNFORMATTED_S:
+        return None                       # still being written, or wrong format: wait
+    time.sleep(2)
+    text2 = open(md, errors="replace").read()
+    if text2 != text:                     # changed during the wait: try next pass
+        return None
+    status = m.group(1).lower() if m else "unknown"
+    files, skipped = attachments(task_id)
+    icon = {"done": "✅", "failed": "❌", "unknown": "⚠️"}[status]
+    msg = f"{icon} OpenClaw 完成任務 {task_id}（狀態：{status}" + ("" if m else "，結果檔格式不符 STATUS 規定") + "）\n" + summary(text)
+    if files:
+        msg += f"\n（附件 {len(files)} 個）"
+    if skipped:
+        msg += "\n未附上：" + "；".join(skipped)
+    if not send(msg, files):
+        return False
+    state[task_id] = {"result_sent": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "status": status, "attachments": [os.path.basename(f) for f in files]}
+    return True
+
+
+def main():
+    args = sys.argv[1:]
+    state = load(STATE, {})
+    if args[:1] == ["--status"]:
+        print(json.dumps(state, ensure_ascii=False, indent=1))
+        return 0
+    if args[:1] not in ([], ["--test-timeout"]):
+        print(__doc__)
+        return 2
+    lock = open(f"{AW}/watch/.relay.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0
+    now, sent, failed = time.time(), 0, 0
+    if args[:1] == ["--test-timeout"]:
+        msg = (f"⏳（測試）OpenClaw 任務 test_timeout_000000 已送出超過 30 分鐘仍沒有結果檔：仍在處理或已失敗。\nOpenClaw log 最後幾行：\n{log_tail()}")
+        ok = send(msg)
+        print("timeout notice", "sent" if ok else "NOT sent")
+        return 0 if ok else 1
+    results = sorted(f[:-3] for f in os.listdir(OUTBOX) if f.endswith(".md") and TASK_RE.match(f[:-3]))
+    for task_id in results:
+        if task_id in state and state[task_id].get("result_sent"):
+            continue
+        r = relay_result(task_id, state, now)
+        if r:
+            sent += 1
+        elif r is False:
+            failed += 1
+        save(STATE, state)
+    for line in open(LEDGER) if os.path.exists(LEDGER) else []:
+        try:
+            t = json.loads(line)
+        except ValueError:
+            continue
+        task_id = t.get("task_id")
+        if not task_id or not t.get("ok") or not TASK_RE.match(task_id):
+            continue
+        slot = state.setdefault(task_id, {})
+        if slot.get("result_sent") or slot.get("timeout_notified") or os.path.exists(f"{OUTBOX}/{task_id}.md"):
+            continue
+        if now - t.get("epoch", now) > TIMEOUT_S:
+            msg = (f"⏳ OpenClaw 任務 {task_id} 已送出超過 30 分鐘仍沒有結果檔：仍在處理或已失敗。\n任務：{t.get('task', '')[:120]}\n"
+                   f"OpenClaw log 最後幾行：\n{log_tail()}\n（之後若結果出現，我還是會傳給你。）")
+            if send(msg):
+                slot["timeout_notified"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+                sent += 1
+            else:
+                failed += 1
+        save(STATE, state)
+    print(f"openclaw-relay: {sent} message(s) sent, {failed} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,106 @@
+2026-12-01T15:27:48+08:00
+== ai-llm status
+active profile: iq3s (ai-llm-iq3s.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "object": "model",
+            "status": {
+                "value": "loaded"
+            },
+            "meta": {
+                "n_ctx": 262144
+            },
+            "architecture": {
+                "input_modalities": [
+                    "text",
+                    "image"
+                ],
+                "output_modalities": [
+                    "text"
+                ]
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 31166 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          18           9           4          39          43
+Swap:             15          10           5
+== /v1/models
+{"object": "list", "data": [{"id": "qwen-local", "object": "model", "status": {"value": "loaded"}, "meta": {"n_ctx": 262144}, "architecture": {"input_modalities": ["text", "image"], "output_modalities": ["text"]}}]}
+== free
+               total        used        free      shared  buff/cache   available
+Mem:              61          18           9           4          39          43
+Swap:             15          10           5
+MemAvailable:   45311740 kB
+SwapFree:        5905776 kB
+== ss -ltnp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                               
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*                                         
+LISTEN 0      5          127.0.0.1:18779      0.0.0.0:*    users:(("python3",pid=3504,fd=17))   
+LISTEN 0      512        127.0.0.1:45611      0.0.0.0:*    users:(("2.1.333",pid=3907769,fd=29))
+LISTEN 0      512        127.0.0.1:43731      0.0.0.0:*    users:(("2.1.333",pid=3907761,fd=39))
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*                                         
+LISTEN 0      512        127.0.0.1:40387      0.0.0.0:*    users:(("claude",pid=10681,fd=36))   
+LISTEN 0      128        127.0.0.1:8188       0.0.0.0:*    users:(("python",pid=2276640,fd=42)) 
+LISTEN 0      128        127.0.0.1:8090       0.0.0.0:*    users:(("python",pid=3496,fd=6))     
+LISTEN 0      256        127.0.0.1:8080       0.0.0.0:*    users:(("python",pid=887434,fd=22))  
+LISTEN 0      2048       127.0.0.1:8000       0.0.0.0:*    users:(("uvicorn",pid=4428,fd=21))   
+LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*                                         
+LISTEN 0      151        127.0.0.1:3306       0.0.0.0:*                                         
+LISTEN 0      511        127.0.0.1:3080       0.0.0.0:*    users:(("MainThread",pid=3498,fd=24))
+LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*                                         
+LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*                                         
+LISTEN 0      511            [::1]:6379          [::]:*                                         
+LISTEN 0      4096           [::1]:631           [::]:*                                         
+== system units
+r9700-production-profile is-active=active
+LoadState=loaded
+ActiveEnterTimestamp=Fri 2026-11-27 18:43:40 CST
+MainPID=0
+NRestarts=0
+h3-studio is-active=active
+LoadState=loaded
+ActiveEnterTimestamp=Fri 2026-11-27 18:43:44 CST
+MainPID=4428
+NRestarts=0
+qwen-local-llm is-active=inactive
+LoadState=not-found
+ActiveEnterTimestamp=
+MainPID=0
+NRestarts=0
+== user units
+ai-llm-iq3s is-active=active
+ActiveEnterTimestamp=Sat 2026-11-28 20:56:18 CST
+MainPID=887434
+NRestarts=0
+ai-comfyui is-active=active
+ActiveEnterTimestamp=Mon 2026-11-30 07:20:52 CST
+MainPID=2276640
+NRestarts=1
+gpu-monitor-guard.timer is-active=active
+ActiveEnterTimestamp=Fri 2026-11-27 18:43:38 CST
+== hermes/openclaw units
+openclaw-inbound-media-sync.path                                             disabled  enabled
+hermes-gateway.service                                                       disabled  enabled
+hermes-webui.service                                                         disabled  enabled
+openclaw-gateway.service                                                     disabled  enabled
+openclaw-gpu-idle-watchdog.service                                           disabled  enabled
+openclaw-inbound-media-sync.service                                          static    -
+openclaw-model-control-ui.service                                            disabled  enabled
+openclaw-sdxl.service                                                        masked    enabled
+openclaw-stall-watchdog.service                                              static    -
+openclaw-stall-watchdog.timer                                                disabled  enabled
+== failed system/user
+== hermes processes
+3911718 11268 二 12月  1 15:27:02 2026 /usr/bin/ssh -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'
+3912110  4432 二 12月  1 15:27:48 2026 /bin/bash -c source /home/justin/.claude/shell-snapshots/snapshot-bash-1796109373058-gmcex8.sh 2>/dev/null || true && \builtin shopt -u extglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'set -euo pipefail TS=$(date +%Y%m%d_%H%M%S); M=/mnt/c/ai_projects/workstation_ops/m13; mkdir -p "$M/evidence" "$M/download"; echo "$TS" > "$M/evidence/ts.txt" D=$HOME/Downloads; P=/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md; S=/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md for n in CURRENT_STATE PRINCIPLES; do test ! -e "$D/m13_1_${TS}_pre_$n.md"; done cp -p "$S" "$D/m13_1_${TS}_pre_CURRENT_STATE.md"; cp -p "$P" "$D/m13_1_${TS}_pre_PRINCIPLES.md" cmp "$S" "$D/m13_1_${TS}_pre_CURRENT_STATE.md"; cmp "$P" "$D/m13_1_${TS}_pre_PRINCIPLES.md" cat >> "$S" <<'"'"'EOF'"'"'  ## 中長期專屬專案定位 H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎大腦、M14 多模態 RAG、M15 自造工具、4-C Elio 語音、4-E 三卡）完成後，開獨立大型階段深度開發，結合 AI Agents、多模態 RAG、素材影片自動分析、角色與劇情關聯理解（DR-1～DR-6），讓系統逐段生成並串接成劇情、對白、畫面都合理的完整長片。  ## M13 六階段拆解 - M13-1：Hermes 連通 LLM - M13-2：Discord 入口 - M13-3：受信任 skill 與 MCP - M13-4：W2 按鈕與稽核 - M13-5：OpenClaw 沙盒 - M13-6：雙引擎協作與每日巡檢 EOF cat >> "$P" <<'"'"'EOF'"'"'  ## 里程碑與定案原則 - M13 之後每個底座里程碑的驗收報告都要有「H3 對接點」一節。 - 重大定案同步更新 CURRENT_STATE.md。 EOF diff "$D/m13_1_${TS}_pre_CURRENT_STATE.md" "$S" || true; diff "$D/m13_1_${TS}_pre_PRINCIPLES.md" "$P" || true  cat > "$M/measure.sh" <<'"'"'EOF'"'"' #!/usr/bin/env bash # M13-1 read-only measurement (B step and T3). date -Is echo "== ai-llm status"; ai-llm status 2>&1 echo "== /v1/models"; curl -s -m 10 127.0.0.1:8080/v1/models; echo echo "== free"; free -g; grep -E '"'"'^(MemAvailable|SwapFree):'"'"' /proc/meminfo echo "== ss -ltnp"; ss -ltnp echo "== system units" for u in r9700-production-profile h3-studio qwen-local-llm; do echo "$u is-active=$(systemctl is-active $u 2>&1)"; systemctl show $u -p LoadState -p ActiveEnterTimestamp -p MainPID -p NRestarts; done echo "== user units" for u in ai-llm-iq3s ai-comfyui gpu-monitor-guard.timer; do echo "$u is-active=$(systemctl --user is-active $u 2>&1)"; systemctl --user show $u -p ActiveEnterTimestamp -p MainPID -p NRestarts; done echo "== hermes/openclaw units"; systemctl --user list-unit-files --no-legend | grep -iE '"'"'hermes|openclaw'"'"' echo "== failed system/user"; systemctl --failed --no-legend; systemctl --user --failed --no-legend echo "== hermes processes"; ps -eo pid,rss,lstart,cmd | grep -i '"'"'[h]ermes'"'"' EOF bash "$M/measure.sh" > "$M/evidence/B_before.txt" 2>&1 || true { which -a hermes hermes-local; hermes --version; ls -la ~/.hermes ~/.hermes/profiles; ls -ld ~/.openclaw; cd ~/.hermes/hermes-agent; git log -1 --format='"'"'%H %ci %s'"'"'; git status --short; } > "$M/evidence/B_hermes_before.txt" 2>&1 || true find ~/.openclaw -xdev -printf '"'"'%y %m %s %T@ %P\n'"'"' 2>/dev/null | sort -k5 > "$M/evidence/openclaw_tree_before.txt" wc -l "$M/evidence/"*; echo "TS=$TS"' && pwd -P >| /tmp/claude-6ec7-cwd

@@ -1,0 +1,180 @@
+{
+  "project_id": "06e7950c-0690-4853-9da3-74474b101ff0",
+  "license_notice": "Qwen-Image-2.1 non-commercial component (research/acceptance test only)",
+  "scenes": {
+    "harbor_stone_pier_dawn": {
+      "needs_empty_plate": true,
+      "empty_plate_reference_id": "cdfe6a80-8ee5-40bd-a381-b1628fda8c62",
+      "plate": {
+        "prompt": "Stylized 3D animated coastal feature film landscape, completely uninhabited EXT. HARBOR STONE PIER., soft rose-gold dawn mist lighting over calm water, stone harbor pier, wooden skiffs, coiled nets, still calm environment, wide establishing shot, serene architectural scenery, open empty vista.",
+        "chosen": {
+          "seed": 619211,
+          "png": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_harbor_stone_pier_dawn_try0_qwen-turbo_619211.png",
+          "people_qc": {
+            "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_harbor_stone_pier_dawn_try0_qwen-turbo_619211.png",
+            "verdict": "PASS",
+            "largest_person_height": 0.0,
+            "raw_largest_person_height": 0.0,
+            "heights": [
+              []
+            ],
+            "clip_pos_prob": 0.0,
+            "clip_diff": -0.1304,
+            "clip_top_label": "cartoon character",
+            "reason": "clean"
+          }
+        },
+        "attempts": [
+          {
+            "seed": 619211,
+            "png": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_harbor_stone_pier_dawn_try0_qwen-turbo_619211.png",
+            "people_qc": {
+              "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_harbor_stone_pier_dawn_try0_qwen-turbo_619211.png",
+              "verdict": "PASS",
+              "largest_person_height": 0.0,
+              "raw_largest_person_height": 0.0,
+              "heights": [
+                []
+              ],
+              "clip_pos_prob": 0.0,
+              "clip_diff": -0.1304,
+              "clip_top_label": "cartoon character",
+              "reason": "clean"
+            }
+          }
+        ],
+        "uploaded_reference": {
+          "id": "cdfe6a80-8ee5-40bd-a381-b1628fda8c62",
+          "key": "empty_plate_harbor_stone_pier_dawn",
+          "version": 2,
+          "managed_path": "references/06e7950c-0690-4853-9da3-74474b101ff0/empty_plate_harbor_stone_pier_dawn.v2.png",
+          "checksum": "25fd7e0f1a76c287c8d48ae0d3964056223978756eb69f60cb55e5eb7367743c",
+          "is_locked": false,
+          "is_active": true
+        }
+      },
+      "saved_scene": {
+        "project_id": "06e7950c-0690-4853-9da3-74474b101ff0",
+        "scene_id": "harbor_stone_pier_dawn",
+        "location": "EXT. HARBOR STONE PIER.",
+        "time_of_day": "dawn",
+        "lighting": "soft rose-gold dawn mist lighting over calm water",
+        "landmarks": "stone harbor pier, wooden skiffs, coiled nets",
+        "ambience": "Gentle natural environmental ambience.",
+        "people_policy": "cast_only",
+        "default_blocking_json": {
+          "s1": "left",
+          "s2": "right"
+        },
+        "reference_image_id": null,
+        "reference_image_enabled": false,
+        "empty_plate_reference_id": "cdfe6a80-8ee5-40bd-a381-b1628fda8c62",
+        "source_note": "draft: auto-extracted from script (episode 2343b258-22ba-4074-aa7e-80adeb039bdc) | empty_plate=img-gen:qwen-turbo (Qwen-Image-2.1 non-commercial)",
+        "created_at": "2026-12-06T05:06:55",
+        "updated_at": "2026-12-06T05:26:39",
+        "status": "draft"
+      }
+    },
+    "lighthouse_cliffside_steps_afternoon": {
+      "needs_empty_plate": true,
+      "empty_plate_reference_id": "5b01d5d6-3df1-4112-b393-2e46fc8d6370",
+      "plate": {
+        "prompt": "Stylized 3D animated coastal feature film landscape, completely uninhabited EXT. LIGHTHOUSE CLIFFSIDE STEPS., bright golden afternoon coastal sunlight, weathered stone cliff steps leading to coastal lighthouse, still calm environment, wide establishing shot, serene architectural scenery, open empty vista.",
+        "chosen": {
+          "seed": 612275,
+          "png": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_lighthouse_cliffside_steps_afternoon_try0_qwen-turbo_612275.png",
+          "people_qc": {
+            "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_lighthouse_cliffside_steps_afternoon_try0_qwen-turbo_612275.png",
+            "verdict": "PASS",
+            "largest_person_height": 0.0,
+            "raw_largest_person_height": 0.0,
+            "heights": [
+              []
+            ],
+            "clip_pos_prob": 0.7718,
+            "clip_diff": 0.0122,
+            "clip_top_label": "person",
+            "reason": "clean"
+          }
+        },
+        "attempts": [
+          {
+            "seed": 612275,
+            "png": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_lighthouse_cliffside_steps_afternoon_try0_qwen-turbo_612275.png",
+            "people_qc": {
+              "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/plates/plate_lighthouse_cliffside_steps_afternoon_try0_qwen-turbo_612275.png",
+              "verdict": "PASS",
+              "largest_person_height": 0.0,
+              "raw_largest_person_height": 0.0,
+              "heights": [
+                []
+              ],
+              "clip_pos_prob": 0.7718,
+              "clip_diff": 0.0122,
+              "clip_top_label": "person",
+              "reason": "clean"
+            }
+          }
+        ],
+        "uploaded_reference": {
+          "id": "5b01d5d6-3df1-4112-b393-2e46fc8d6370",
+          "key": "empty_plate_lighthouse_cliffside_steps_afternoon",
+          "version": 1,
+          "managed_path": "references/06e7950c-0690-4853-9da3-74474b101ff0/empty_plate_lighthouse_cliffside_steps_afternoon.v1.png",
+          "checksum": "14e4982c3ff43aadb9ffa05ae6dacbf72a95f11007b543f75cb7b0105c241998",
+          "is_locked": false,
+          "is_active": true
+        }
+      },
+      "saved_scene": {
+        "project_id": "06e7950c-0690-4853-9da3-74474b101ff0",
+        "scene_id": "lighthouse_cliffside_steps_afternoon",
+        "location": "EXT. LIGHTHOUSE CLIFFSIDE STEPS.",
+        "time_of_day": "afternoon",
+        "lighting": "bright golden afternoon coastal sunlight",
+        "landmarks": "weathered stone cliff steps leading to coastal lighthouse",
+        "ambience": "Gentle natural environmental ambience.",
+        "people_policy": "cast_only",
+        "default_blocking_json": {
+          "s1": "left",
+          "s2": "right",
+          "s3": "center"
+        },
+        "reference_image_id": null,
+        "reference_image_enabled": false,
+        "empty_plate_reference_id": "5b01d5d6-3df1-4112-b393-2e46fc8d6370",
+        "source_note": "draft: auto-extracted from script (episode 2343b258-22ba-4074-aa7e-80adeb039bdc) | empty_plate=img-gen:qwen-turbo (Qwen-Image-2.1 non-commercial)",
+        "created_at": "2026-12-06T05:06:55",
+        "updated_at": "2026-12-06T05:26:48",
+        "status": "draft"
+      }
+    },
+    "marta_farmhouse_kitchen_night": {
+      "needs_empty_plate": false,
+      "empty_plate_reference_id": null,
+      "plate": null,
+      "saved_scene": {
+        "project_id": "06e7950c-0690-4853-9da3-74474b101ff0",
+        "scene_id": "marta_farmhouse_kitchen_night",
+        "location": "INT. MARTA'S FARMHOUSE KITCHEN.",
+        "time_of_day": "night",
+        "lighting": "warm amber pendant lamp lighting inside wooden farmhouse kitchen at night",
+        "landmarks": "rustic wooden table, stoneware mugs, pendant lamp",
+        "ambience": "Gentle natural environmental ambience.",
+        "people_policy": "cast_only",
+        "default_blocking_json": {
+          "s1": "left",
+          "s2": "right",
+          "s3": "center"
+        },
+        "reference_image_id": null,
+        "reference_image_enabled": false,
+        "empty_plate_reference_id": null,
+        "source_note": "draft: auto-extracted from script (episode 2343b258-22ba-4074-aa7e-80adeb039bdc)",
+        "created_at": "2026-12-06T05:06:55",
+        "updated_at": "2026-12-06T05:26:48",
+        "status": "draft"
+      }
+    }
+  }
+}

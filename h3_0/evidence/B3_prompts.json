@@ -1,0 +1,334 @@
+{
+ "EP1c2#4": {
+  "sent_to_comfyui_prompt": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[video continuation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, same harbor setting.\n\ndetailed_description:\nDramatic objective: reveal Luca answers Alberto's question with an enthusiastic exclamation; Alberto listens in silence.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca gestures with enthusiasm as he answers; Alberto listens silently with a closed mouth. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: reveal; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, same harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Both characters stand quietly with closed mouths, looking towards the distance.. scene continuity mode: SAME_SCENE. Previous approved ending (canonical continuity evidence): authorized current environment.  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca gestures with enthusiasm as he answers; Alberto listens silently with a closed mouth. All visible subjects begin with lips naturally closed and no speech.\n0.20s-1.40s: <Subject 1> (S1) <Audio 1> says: <d>[English] It was huge!</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n1.40s-4.25s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Both characters stand quietly with closed mouths, looking towards the distance. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor ambience, distant water lap, warm evening breeze.\n\nnon_diegetic_music:\nN/A",
+  "same_as_candidate_prompt": true,
+  "h3_execution_prompt_equal": false,
+  "dialogue_timing_budget": {
+   "effective_new_footage_sec": 4.25,
+   "silent_head_sec": 0.2,
+   "silent_tail_sec": 0.6,
+   "speaker_handoff_count": 0,
+   "handoff_allowance_sec": 0.35,
+   "non_speech_action_allowance_sec": 0.65,
+   "listener_reaction_allowance_sec": 0.0,
+   "camera_movement_allowance_sec": 0.0,
+   "available_speech_sec": 2.8,
+   "estimated_speech_sec": 1.132075,
+   "speech_density": 0.404313,
+   "per_turn_estimates": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "word_count": 3,
+     "speech_rate_wps": 2.65,
+     "estimated_sec": 1.132075
+    }
+   ],
+   "margin_sec": 1.667925,
+   "status": "PASS",
+   "codes": [],
+   "language": "English",
+   "profile": {
+    "normal_wps": 2.65,
+    "fast_wps": 3.05,
+    "slow_wps": 2.15
+   },
+   "split_required": false,
+   "suggested_segment_count": 1,
+   "suggested_word_budget": 7,
+   "split_policy": ""
+  },
+  "turns": [
+   {
+    "speaker": "s1",
+    "text": "It was huge!",
+    "language": "English",
+    "intent": null
+   }
+  ],
+  "clip_len_s": null,
+  "has_api_prompt": true
+ },
+ "EP1c6#1": {
+  "sent_to_comfyui_prompt": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[video continuation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, same harbor setting.\n\ndetailed_description:\nDramatic objective: reveal Luca is animated and earnest, gesturing toward the water as he speaks with Alberto.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca gestures toward the water while speaking; Alberto listens closely, saying nothing. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: reveal; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, same harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Luca pauses; both remain quietly attentive, looking towards the distance.. scene continuity mode: SAME_SCENE. Previous approved ending (canonical continuity evidence): Luca pauses; both remain quietly attentive, looking towards the distance; scene continuity mode: SAME_SCENE; previous camera state: Medium two-shot, camera holds steady on both characters; continuity: Establishing two-shot, same harbor setting..  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca gestures toward the water while speaking; Alberto listens closely, saying nothing. All visible subjects begin with lips naturally closed and no speech.\n0.20s-3.00s: <Subject 1> (S1) <Audio 1> says: <d>[English] The creature was bigger than our boat.</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n3.00s-4.25s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Luca pauses; both remain quietly attentive, looking towards the distance. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor ambience, distant water lap, warm evening breeze.\n\nnon_diegetic_music:\nN/A",
+  "same_as_candidate_prompt": true,
+  "h3_execution_prompt_equal": false,
+  "dialogue_timing_budget": {
+   "effective_new_footage_sec": 4.25,
+   "silent_head_sec": 0.2,
+   "silent_tail_sec": 0.6,
+   "speaker_handoff_count": 0,
+   "handoff_allowance_sec": 0.35,
+   "non_speech_action_allowance_sec": 0.65,
+   "listener_reaction_allowance_sec": 0.0,
+   "camera_movement_allowance_sec": 0.0,
+   "available_speech_sec": 2.8,
+   "estimated_speech_sec": 2.641509,
+   "speech_density": 0.943396,
+   "per_turn_estimates": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "word_count": 7,
+     "speech_rate_wps": 2.65,
+     "estimated_sec": 2.641509
+    }
+   ],
+   "margin_sec": 0.158491,
+   "status": "WARNING",
+   "codes": [
+    "DIALOGUE_DENSITY_HIGH"
+   ],
+   "language": "English",
+   "profile": {
+    "normal_wps": 2.65,
+    "fast_wps": 3.05,
+    "slow_wps": 2.15
+   },
+   "split_required": false,
+   "suggested_segment_count": 1,
+   "suggested_word_budget": 7,
+   "split_policy": ""
+  },
+  "turns": [
+   {
+    "speaker": "s1",
+    "text": "The creature was bigger than our boat.",
+    "language": "English",
+    "intent": null
+   }
+  ],
+  "clip_len_s": null,
+  "has_api_prompt": true
+ },
+ "EP1c10#1": {
+  "sent_to_comfyui_prompt": "subject_definitions:\n<Subject 1> is alberto from <Picture 2>.\n<Subject 2> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 2> (S1).\n\nsummary:\n[video continuation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n\ndetailed_description:\nWarm, cinematic, high-fidelity stylized 3D feature-animation look. Late golden hour lighting with soft bounced light and warm rim light on faces. Location: Upper village street overlooking the harbor. Maintain established geography (Luca left, Alberto right).\n[Shot 1] Luca continues speaking, gesturing slightly with his free hand holding the notebook. He looks at Alberto, seeking connection. Alberto listens intently, his expression softening into a genuine, warm smile. He nods slowly, his eyes crinkling with affection, showing he is fully engaged and happy to hear Luca's stories. His posture is open and relaxed. As Luca finishes his thought, Alberto’s smile lingers, radiating appreciation. Medium two-shot. The camera gently tracks laterally with the boys as they walk, keeping both faces clearly visible. A subtle push-in emphasizes Alberto's warm reaction to Luca's story. The framing maintains their relative positions (Luca on the left, Alberto on the right). Preserve the authorized continuity and end state: Luca and Alberto continue walking side-by-side. Luca is looking at Alberto, still buzzing with excitement. Alberto is looking at Luca, his smile warm but thoughtful, fully engaged in the moment. Both mouths are closed at the final frame. The camera holds a medium two-shot as they move slightly out of frame or the clip ends on their shared walk.. <Subject 2> (S1) <Audio 1> says: <d>[English] ...and then we mapped the constellations properly!</d>\n\noverall_soundscape:\nLuca speaks excitedly about a school detail (e.g., '...and then we learned how to map the constellations properly!'). Ambient village sounds (distant gulls, faint harbor noise) and footsteps on stone. No music.\n\nnon_diegetic_music:\nN/A",
+  "same_as_candidate_prompt": true,
+  "h3_execution_prompt_equal": false,
+  "dialogue_timing_budget": {
+   "effective_new_footage_sec": 4.25,
+   "silent_head_sec": 0.0,
+   "silent_tail_sec": 0.0,
+   "speaker_handoff_count": 0,
+   "handoff_allowance_sec": 0.35,
+   "non_speech_action_allowance_sec": 0.65,
+   "available_speech_sec": 3.6,
+   "estimated_speech_sec": 2.641509,
+   "speech_density": 0.733753,
+   "per_turn_estimates": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "word_count": 7,
+     "speech_rate_wps": 2.65,
+     "estimated_sec": 2.641509
+    }
+   ],
+   "margin_sec": 0.958491,
+   "status": "PASS",
+   "codes": [],
+   "language": "English",
+   "profile": {
+    "normal_wps": 2.65,
+    "fast_wps": 3.05,
+    "slow_wps": 2.15
+   },
+   "split_required": false,
+   "suggested_segment_count": 1,
+   "suggested_word_budget": 9,
+   "split_policy": ""
+  },
+  "turns": [
+   {
+    "speaker": "s1",
+    "text": "...and then we mapped the constellations properly!",
+    "language": "English",
+    "intent": null
+   }
+  ],
+  "clip_len_s": null,
+  "has_api_prompt": true
+ },
+ "EP1c4#1": {
+  "sent_to_comfyui_prompt": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S2).\n<Subject 2> is alberto from <Picture 2>. <Audio 2> is the voice-timbre reference for <Subject 2> (S1).\n\nsummary:\n[video continuation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 2>: reference - guides the voice timbre and delivery of <Subject 2> without copying the original signal.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, same harbor setting.\n\ndetailed_description:\nDramatic objective: exchange Alberto presses Luca for confirmation, Luca affirms, Alberto seeks a final promise.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Alberto leans in, still skeptical, and questions Luca; Luca answers plainly; Alberto presses once more for a promise. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: exchange; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, same harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Both characters stand quietly with closed mouths, looking towards the distance.. scene continuity mode: SAME_SCENE. Previous approved ending (canonical continuity evidence): Both characters stand quietly with closed mouths, looking towards the distance; scene continuity mode: SAME_SCENE; previous camera state: Medium two-shot, camera holds steady on both characters; continuity: Establishing two-shot, same harbor setting..  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically. When a different Subject becomes the active speaker, the previous speaker's mouth closes before the new speaker begins.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Alberto leans in, still skeptical, and questions Luca; Luca answers plainly; Alberto presses once more for a promise. All visible subjects begin with lips naturally closed and no speech.\n0.20s-1.00s: <Subject 2> (S1) <Audio 2> says: <d>[English] Really?</d>. Only <Subject 2> articulates speech; <Subject 1> (luca) remain silent with lips fully closed.\n1.00s-1.25s: <Subject 2> finishes line; mouth closes completely; brief silent beat before <Subject 1> begins.\n1.25s-2.05s: <Subject 1> (S2) <Audio 1> says: <d>[English] Yeah.</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n2.05s-2.30s: <Subject 1> finishes line; mouth closes completely; brief silent beat before <Subject 2> begins.\n2.30s-3.10s: <Subject 2> (S1) <Audio 2> says: <d>[English] Promise?</d>. Only <Subject 2> articulates speech; <Subject 1> (luca) remain silent with lips fully closed.\n3.10s-4.25s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Both characters stand quietly with closed mouths, looking towards the distance. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor ambience, distant water lap, warm evening breeze.\n\nnon_diegetic_music:\nN/A",
+  "same_as_candidate_prompt": true,
+  "h3_execution_prompt_equal": false,
+  "dialogue_timing_budget": {
+   "effective_new_footage_sec": 4.25,
+   "silent_head_sec": 0.2,
+   "silent_tail_sec": 0.6,
+   "speaker_handoff_count": 2,
+   "handoff_allowance_sec": 0.35,
+   "non_speech_action_allowance_sec": 0.65,
+   "listener_reaction_allowance_sec": 0.5,
+   "camera_movement_allowance_sec": 0.0,
+   "available_speech_sec": 1.6,
+   "estimated_speech_sec": 1.132075,
+   "speech_density": 0.707547,
+   "per_turn_estimates": [
+    {
+     "order": 1,
+     "speaker_key": "s2",
+     "word_count": 1,
+     "speech_rate_wps": 2.65,
+     "estimated_sec": 0.377358
+    },
+    {
+     "order": 2,
+     "speaker_key": "s1",
+     "word_count": 1,
+     "speech_rate_wps": 2.65,
+     "estimated_sec": 0.377358
+    },
+    {
+     "order": 3,
+     "speaker_key": "s2",
+     "word_count": 1,
+     "speech_rate_wps": 2.65,
+     "estimated_sec": 0.377358
+    }
+   ],
+   "margin_sec": 0.467925,
+   "status": "PASS",
+   "codes": [],
+   "language": "English",
+   "profile": {
+    "normal_wps": 2.65,
+    "fast_wps": 3.05,
+    "slow_wps": 2.15
+   },
+   "split_required": false,
+   "suggested_segment_count": 3,
+   "suggested_word_budget": 4,
+   "split_policy": ""
+  },
+  "turns": [
+   {
+    "speaker": "s2",
+    "text": "Really?",
+    "language": "English",
+    "intent": null
+   },
+   {
+    "speaker": "s1",
+    "text": "Yeah.",
+    "language": "English",
+    "intent": null
+   },
+   {
+    "speaker": "s2",
+    "text": "Promise?",
+    "language": "English",
+    "intent": null
+   }
+  ],
+  "clip_len_s": null,
+  "has_api_prompt": true
+ },
+ "EP5c1#2": {
+  "sent_to_comfyui_prompt": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[reference generation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, harbor setting.\n\ndetailed_description:\nDramatic objective: deliver one short line of dialogue at a controlled pace Luca turns to Alberto and speaks one short line at the harbor rail.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: deliver one short line of dialogue at a controlled pace; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Luca finishes speaking, mouth closes; both remain quietly at the rail.. scene continuity mode: SAME_SCENE.  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects begin with lips naturally closed and no speech.\n0.20s-2.20s: (delivery: speaking slowly and deliberately) <Subject 1> (S1) <Audio 1> says: <d>[English] I finally saw it myself.</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n2.20s-5.17s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Luca finishes speaking, mouth closes; both remain quietly at the rail. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A",
+  "same_as_candidate_prompt": true,
+  "h3_execution_prompt_equal": false,
+  "dialogue_timing_budget": {
+   "effective_new_footage_sec": 5.166666666666667,
+   "silent_head_sec": 0.2,
+   "silent_tail_sec": 0.6,
+   "speaker_handoff_count": 0,
+   "handoff_allowance_sec": 0.35,
+   "non_speech_action_allowance_sec": 0.65,
+   "listener_reaction_allowance_sec": 0.0,
+   "camera_movement_allowance_sec": 0.0,
+   "available_speech_sec": 3.716667,
+   "estimated_speech_sec": 2.325581,
+   "speech_density": 0.625717,
+   "per_turn_estimates": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "word_count": 5,
+     "speech_rate_wps": 2.15,
+     "estimated_sec": 2.325581
+    }
+   ],
+   "margin_sec": 1.391085,
+   "status": "PASS",
+   "codes": [],
+   "language": "English",
+   "profile": {
+    "normal_wps": 2.65,
+    "fast_wps": 3.05,
+    "slow_wps": 2.15
+   },
+   "split_required": false,
+   "suggested_segment_count": 1,
+   "suggested_word_budget": 9,
+   "split_policy": ""
+  },
+  "turns": [
+   {
+    "speaker": "s1",
+    "text": "I finally saw it myself.",
+    "language": "English",
+    "intent": "SLOW_DELIBERATE"
+   }
+  ],
+  "clip_len_s": null,
+  "has_api_prompt": true
+ },
+ "EP7c1#78": {
+  "sent_to_comfyui_prompt": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[reference generation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, harbor setting.\n\ndetailed_description:\nDramatic objective: deliver one short line of dialogue at a controlled pace Luca turns to Alberto and speaks one short line at the harbor rail.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: deliver one short line of dialogue at a controlled pace; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Luca finishes speaking, mouth closes; both remain quietly at the rail.. scene continuity mode: SAME_SCENE.  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects begin with lips naturally closed and no speech.\n0.20s-1.56s: Continued physical lead-in before speaking: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects remain silent with closed lips.\n1.56s-3.20s: (delivery: speaking this single line quickly and urgently, then stopping at once) <Subject 1> (S1) <Audio 1> says: <d>[English] I finally saw it myself.</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n3.20s-5.17s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Luca finishes speaking, mouth closes; both remain quietly at the rail. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A",
+  "same_as_candidate_prompt": true,
+  "h3_execution_prompt_equal": false,
+  "dialogue_timing_budget": {
+   "effective_new_footage_sec": 5.166666666666667,
+   "silent_head_sec": 0.2,
+   "silent_tail_sec": 0.6,
+   "speaker_handoff_count": 0,
+   "handoff_allowance_sec": 0.35,
+   "non_speech_action_allowance_sec": 0.65,
+   "listener_reaction_allowance_sec": 0.0,
+   "camera_movement_allowance_sec": 0.0,
+   "available_speech_sec": 3.716667,
+   "estimated_speech_sec": 1.639344,
+   "expected_speech_sec": 1.889344,
+   "safe_speech_sec": 2.116066,
+   "uncertainty_margin": 0.12,
+   "speech_density": 0.441079,
+   "per_turn_estimates": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "word_count": 5,
+     "speech_rate_wps": 3.05,
+     "estimated_sec": 1.639344,
+     "expected_duration_sec": 1.889344,
+     "safe_duration_sec": 2.116066,
+     "script_kind": "SPACED"
+    }
+   ],
+   "margin_sec": 2.077322,
+   "status": "PASS",
+   "codes": [],
+   "language": "English",
+   "profile": {
+    "normal_wps": 2.65,
+    "fast_wps": 3.05,
+    "slow_wps": 2.15
+   },
+   "split_required": false,
+   "suggested_segment_count": 1,
+   "suggested_word_budget": 9,
+   "split_policy": ""
+  },
+  "turns": [
+   {
+    "speaker": "s1",
+    "text": "I finally saw it myself.",
+    "language": "English",
+    "intent": "FAST_URGENT"
+   }
+  ],
+  "clip_len_s": 5.166666666666667,
+  "has_api_prompt": true
+ }
+}

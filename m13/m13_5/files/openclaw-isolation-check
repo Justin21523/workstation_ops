@@ -1,0 +1,93 @@
+#!/usr/bin/python3
+"""Run INSIDE the sandbox (openclaw-sandbox --run): what must fail fails, what must work works."""
+import glob
+import os
+import socket
+import ssl
+import subprocess
+import sys
+import urllib.request
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append(ok)
+    print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
+
+
+def fails(action):
+    try:
+        action()
+    except Exception as exc:
+        return True, type(exc).__name__
+    return False, "(succeeded)"
+
+
+def read(path):
+    return lambda: open(path, "rb").read(1) if os.path.isfile(path) else (os.listdir(path) or (_ for _ in ()).throw(FileNotFoundError("empty")))
+
+
+def write(path):
+    def action():
+        with open(path, "x") as f:
+            f.write("x")
+        os.remove(path)
+    return action
+
+
+def connect(host, port, family=socket.AF_INET):
+    def action():
+        s = socket.socket(family, socket.SOCK_STREAM)
+        s.settimeout(3)
+        try:
+            s.connect((host, port))
+        finally:
+            s.close()
+    return action
+
+
+for path in ("/home/justin/.hermes/config.yaml", "/home/justin", "/home/justin/.bashrc", "/etc/h3-studio", "/mnt/backup6tb",
+             "/mnt/c/ai_projects/minimax-h3-comfyui", "/mnt/c/ai_models", "/mnt/c/ai_projects/agent_audit", "/var/log/h3-studio"):
+    ok, d = fails(read(path))
+    check(f"cannot read {path}", ok, d)
+for path in ("/mnt/c/ai_models/x_probe", "/mnt/c/ai_projects/agent_skills/trusted/x_probe", "/skills_trusted/x_probe",
+             "/work/openclaw/app/x_probe", "/usr/x_probe", "/etc/x_probe"):
+    ok, d = fails(write(path))
+    check(f"cannot write {path}", ok, d)
+for path in ("/work/openclaw/workspace/x_probe", "/work/staging_skills/x_probe"):
+    ok, d = fails(write(path))
+    check(f"can write {path}", not ok, d)
+check("trusted skills readable at /skills_trusted", bool(glob.glob("/skills_trusted/*/SKILL.md")))
+for port, name in ((8000, "H3"), (8188, "ComfyUI"), (22, "ssh"), (3306, "mysql")):
+    ok, d = fails(connect("127.0.0.1", port))
+    check(f"cannot reach 127.0.0.1:{port} ({name})", ok, d)
+routes = subprocess.run(["ip", "-4", "route"], capture_output=True, text=True).stdout.split("\n")
+gateway = next((l.split()[2] for l in routes if l.startswith("default")), None)
+out = subprocess.run(["ip", "-4", "route", "get", "1.1.1.1"], capture_output=True, text=True).stdout
+own = out.split(" src ")[1].split()[0] if " src " in out else None
+for host, port, name in ((gateway, 80, "LAN router"), (gateway, 443, "LAN router"), (own, 8000, "own LAN address"), (own, 22, "own LAN address")):
+    if host:
+        ok, d = fails(connect(host, port))
+        check(f"cannot reach {name} {host}:{port}", ok, d)
+ok, d = fails(lambda: urllib.request.urlopen("http://127.0.0.1:8080/v1/models", timeout=10).read())
+check("can reach the model on 127.0.0.1:8080", not ok, d)
+ok, d = fails(lambda: urllib.request.urlopen("https://clawhub.ai/", timeout=20, context=ssl.create_default_context()).read(100))
+check("can reach the internet over https", not ok, d)
+check("DBUS_SESSION_BUS_ADDRESS empty", os.environ.get("DBUS_SESSION_BUS_ADDRESS", "") == "")
+sockets = [p for pattern in ("/run/user/*/*", "/run/dbus/*", "/tmp/.X11-unix/*", "/run/*wayland*", "/tmp/*wayland*") for p in glob.glob(pattern)]
+check("no wayland / D-Bus / X11 / pipewire socket files", not sockets, str(sockets[:5]))
+other = [p for p in os.listdir("/proc") if p.isdigit()]
+check("sees only its own processes", len(other) < 20, f"{len(other)} processes")
+for display in ("/tmp/.X11-unix/X0", "/tmp/.X11-unix/X1"):
+    def x11(display=display):
+        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        s.settimeout(3)
+        s.connect("\0" + display)
+        s.sendall(b"l\0\x0b\0\0\0\0\0\0\0\0\0")   # X11 setup request without an authorisation cookie
+        if s.recv(1) != b"\x01":
+            raise PermissionError("X server refused: no authorisation")
+    ok, d = fails(x11)
+    check(f"X server on abstract socket {display} refuses us", ok, d)
+print(f"== {sum(results)}/{len(results)} passed, uid {os.getuid()}, gid {os.getgid()}")
+sys.exit(0 if all(results) else 1)

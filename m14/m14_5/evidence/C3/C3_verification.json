@@ -1,0 +1,371 @@
+[
+ {
+  "n": 1,
+  "kind": "text",
+  "q": "亂碼主因是台詞後的長空檔：只改片長就從 87% 降到 0%，這個實驗結果寫在哪份報告？",
+  "seconds": 19.4,
+  "rag_calls": [
+   [
+    "rag_search",
+    "gpu",
+    8
+   ],
+   [
+    "rag_keyword",
+    "fts",
+    5
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_2/h3_2_report.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_2/h3_2_report.md"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_2/pipeline_map.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_2/pipeline_map.md"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_2b/h3_2b_report.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_2b/h3_2b_report.md"
+   }
+  ],
+  "nonexistent": [],
+  "expected_source_cited": true,
+  "answer_head": "主要寫在 **H3-2 報告**：\n\n- `/mnt/c/ai_projects/workstation_ops/h3_2/h3_2_report.md`（報告日期 2026-12-03）\n  - 「一、結論（先講重點）」：亂碼主因是「台詞講完之後，START 流程還有一大段沒人管的空檔」——EP7 台詞只佔約 1.6 秒、片長固定 5.17 秒，模型在剩下 3.5 秒空檔自己補話。把片長縮到 3.04 秒（只改這一個參數）就從 87% 亂碼降到 0%。\n  - 「三、根因排序（附實驗證據）」第 1 點：該實驗代號是 **C4**（只改片長 87%→0%，7 PASS＋1 WARN）。\n  - 「二、對照實驗結果」有完整 8 seed 對照表（基線 C0 亂碼率 87%）。\n\n相關補充出處：\n- `/mnt/c/ai_projects/workstation_ops/h3_2/pipeline_map.md`（2026-12-03）：全鏈路唯讀追查，同樣的白話結論。\n- `/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md`（文件內日期 2026-12-06）：H3-2 小節的摘要。\n\n一個要注意的後續：隔天的 **H3-2b 報告**（`/mnt/c/ai_projects/workstation_ops/h3_2b/"
+ },
+ {
+  "n": 2,
+  "kind": "text",
+  "q": "三人聲紋名單校準後 margin_threshold 是多少？",
+  "seconds": 15.9,
+  "rag_calls": [
+   [
+    "rag_keyword",
+    "fts",
+    3
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c0/h3_3c0_report.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c0/h3_3c0_report.md"
+   },
+   {
+    "cited": "roster.json",
+    "exists": false,
+    "resolved": "roster.json"
+   }
+  ],
+  "nonexistent": [
+   "roster.json"
+  ],
+  "expected_source_cited": true,
+  "answer_head": "三人聲紋名單（alberto、luca、marta_test）重新校準後的門檻是 **margin_threshold = 0.181**（2 人名單時是 0.186）。\n\n來源：RAG 關鍵字檢索命中 `/mnt/c/ai_projects/workstation_ops/h3_3c0/h3_3c0_report.md`（2026-12-05 報告），原文那一行：\n\n> **`margin_threshold`**：**`0.181`**（2 人時為 `0.186`）\n\n同一份校準（`roster.json`，16 genuine / 32 impostor 樣本）的其他數字：\n- genuine_margin_p5：0.362\n- impostor_margin_max：-0.33（安全間距 0.66 以上）\n"
+ },
+ {
+  "n": 3,
+  "kind": "text",
+  "q": "ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修？",
+  "seconds": 33.2,
+  "rag_calls": [
+   [
+    "rag_keyword",
+    "fts",
+    0
+   ],
+   [
+    "rag_search",
+    "gpu",
+    5
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/step0_number_norm_verify.json",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/step0_number_norm_verify.json"
+   },
+   {
+    "cited": "/mnt/c/ai_tools/agent/dlg_align.py（備份",
+    "exists": false,
+    "resolved": "/mnt/c/ai_tools/agent/dlg_align.py（備份"
+   }
+  ],
+  "nonexistent": [
+   "/mnt/c/ai_tools/agent/dlg_align.py（備份"
+  ],
+  "expected_source_cited": false,
+  "answer_head": "這個問題在 H3-3c-2（2026-12-06）已經修掉了，做法是「雙向等價正規化」——不是把 ASR 的 \"20\" 改回 \"twenty\"，而是把劇本和 ASR 兩邊都統一轉成同一種形式再比對，就不會誤殺。\n\n現行實作在 /mnt/c/ai_tools/agent/dlg_align.py（備份：dlg_align.py.bak_h3_3c2_2b），核心是 `_normalize_number_tokens()`（約 52–122 行）：\n\n1. 先小寫、去標點、拆 contraction，再進數字正規化，最後才做逐字對齊比對。\n2. 覆蓋 0–100 的英文基數詞與序數詞，一律轉成阿拉伯數字／序數後綴：\n   - twenty → 20、three → 3、forty → 40\n   - first → 1st、twentieth → 20th\n   - 複合詞合併：twenty three → 23、twenty third → 23rd\n   - hundred 處理：one hundred → 100、one hundredth → 100th\n3. 因為劇本端和 ASR 端走同一個 `norm()`，兩邊都變成 `20`，比對自然等價。\n\n我剛實際載入該模組驗證過（真跑，不是引用報告）：\n- 劇本 \"I said twenty dollars\" → `['i','s"
+ },
+ {
+  "n": 4,
+  "kind": "text",
+  "q": "Discord 105 個原生 slash 指令是怎麼分類的？封鎖了幾個？",
+  "seconds": 236.4,
+  "rag_calls": [
+   [
+    "rag_keyword",
+    "fts",
+    13
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/home/justin/.hermes/plugins/discord-guard/slash.py",
+    "exists": true,
+    "resolved": "/home/justin/.hermes/plugins/discord-guard/slash.py"
+   },
+   {
+    "cited": "hermes_cli/commands.py",
+    "exists": false,
+    "resolved": "hermes_cli/commands.py"
+   },
+   {
+    "cited": "m14/m14_4/m14_4_report.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/m14/m14_4/m14_4_report.md"
+   }
+  ],
+  "nonexistent": [
+   "hermes_cli/commands.py"
+  ],
+  "expected_source_cited": false,
+  "answer_head": "先講結論：「105 個 slash 指令」這個數字是誤讀。log 原文是\n\n`[Discord] Registered /skill command with 105 skill(s) via autocomplete`\n\n也就是 `/skill` 這一條指令背後的技能清單有 105 個技能（現在已經變成 111 個，見下面），不是 105 條指令。真正的指令數字是 90 條內建、目前 Discord 註冊 74 條、封鎖清單 25 條。\n\n以下數字全部是剛剛即時跑指令算出來的，不是記憶：\n\n1. Hermes 內建指令總表（`hermes_cli/commands.py` 的 `COMMAND_REGISTRY`，v0.23.6）\n   算法：venv python 匯入 COMMAND_REGISTRY 後計數 → 總共 90 條，分 4 類：\n   - Session 41\n   - Info 16\n   - Configuration 16\n   - Tools & Skills 16\n   - Exit 1\n\n2. Hermes 自己就不註冊到 Discord 的（`cli_only=True`）：27 條\n   算法：同一支程式用 `cli_only` 旗標過濾 → 63 條可上 Discord、27 條被擋。\n   - Session（9）：/clear /redra"
+ },
+ {
+  "n": 5,
+  "kind": "text",
+  "q": "ws-watch 的告警門檻有哪些：MemAvailable、swap、磁碟用量與 GPU 溫度？",
+  "seconds": 29.5,
+  "rag_calls": [
+   [
+    "rag_keyword",
+    "fts",
+    10
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/backup6tb",
+    "exists": true,
+    "resolved": "/mnt/backup6tb"
+   },
+   {
+    "cited": "/mnt/c",
+    "exists": true,
+    "resolved": "/mnt/c"
+   },
+   {
+    "cited": "/mnt/c/ai_tools/agent/ws-watch",
+    "exists": true,
+    "resolved": "/mnt/c/ai_tools/agent/ws-watch"
+   }
+  ],
+  "nonexistent": [],
+  "expected_source_cited": false,
+  "answer_head": "ws-watch 的告警門檻（原始碼 `/mnt/c/ai_tools/agent/ws-watch` 第 37–38 行的常數，逐字照抄）：\n\n```\nMEM_MIN_GIB, SWAP_MAX_GIB, DISK_MAX_PCT = 12, 12, 90\nGPU_LIMITS = {\"r9700\": {\"edge\": 85, \"hotspot\": 100}, \"rtx5080\": {\"edge\": 85, \"hotspot\": None}}\n```\n\n整理：\n\n- MemAvailable：低於 12 GiB 告警（`m < 12`）\n- Swap 已用量：超過 12 GiB 告警（`s > 12`）。另外 swap > 12 GiB 時 ws-watch 每天最多呼叫一次 `ws-swap-recycle` 自動回收並通知（回收條件本身是 MemAvailable > 30 GiB、ComfyUI 沒在渲染）\n- 磁碟用量：超過 90% 告警，監控三個掛載點：`/`、`/mnt/c`、`/mnt/backup6tb`（讀不到掛載也算異常）\n- GPU 溫度：\n  - R9700：edge ≥ 85°C、hotspot ≥ 100°C\n  - RTX 5080：edge ≥ 85°C、hotspot 不設門檻（None）\n  - 讀不到 GPU 資料也會告警\n\n補充：服務掛掉（"
+ },
+ {
+  "n": 6,
+  "kind": "text",
+  "q": "ComfyUI v0.47.1 回歸測試的冷啟動與暖機秒數是多少？",
+  "seconds": 15.6,
+  "rag_calls": [
+   [
+    "rag_keyword",
+    "fts",
+    10
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/m13/m13_6d_report.md（##",
+    "exists": false,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/m13/m13_6d_report.md（##"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/m13/m13_6e_report.md（##",
+    "exists": false,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/m13/m13_6e_report.md（##"
+   }
+  ],
+  "nonexistent": [
+   "/mnt/c/ai_projects/workstation_ops/m13/m13_6d_report.md（##",
+   "/mnt/c/ai_projects/workstation_ops/m13/m13_6e_report.md（##"
+  ],
+  "expected_source_cited": false,
+  "answer_head": "ComfyUI v0.47.1 回歸測的是 H3 clip 的啟動秒數，知識庫裡有兩輪數字（都在 2026-12-02）：\n\n第一輪 — M13-6d 報告（2026-12-02）\n- 冷啟動 100.24 秒（超過 97.97 秒上限）\n- 暖機 91.39 秒（通過）\n- 報告原文：「H3 clip：冷啟動 100.24 s（超過 97.97 s 上限），暖機 91.39 s（通過）。**冷啟動超標，以暖機判定通過，待 Justin 確認是否接受。**」\n- 來源：/mnt/c/ai_projects/workstation_ops/m13/m13_6d_report.md（## C. ComfyUI v0.47.1 回歸）\n\n第二輪（最終結案採用值）— M13-6e 報告（2026-12-02）\n- 冷啟動 100.08 秒\n- 暖機中位數 90.94 秒，4 次皆成功、oom 0\n- 來源：/mnt/c/ai_projects/workstation_ops/m13/m13_6e_report.md（## H3 對接點）\n\n配套的判定標準（M13 結案，/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md，文件日期 2026-12-06）：暖機中位數 ≤ 97.97 秒、冷啟動 ≤ 115 秒。按這個標準，兩輪的冷"
+ },
+ {
+  "n": 7,
+  "kind": "audio",
+  "q": "closure 抽測片裡 Alberto 說他餓是第幾秒？",
+  "seconds": 127.1,
+  "rag_calls": [
+   [
+    "rag_search",
+    "gpu",
+    10
+   ],
+   [
+    "rag_keyword",
+    "fts",
+    20
+   ],
+   [
+    "rag_get",
+    null,
+    0
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/evidence/closure_closure_live_result.json",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/evidence/closure_closure_live_result.json"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4"
+   }
+  ],
+  "nonexistent": [],
+  "expected_source_cited": true,
+  "answer_head": "答案：約第 4.2～5.6 秒。\n\n實測依據（不是心算）：\n1. 先查 RAG：closure 抽測片 /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4 的已索引逐字稿有「I am starving.」落在 4.79–5.95s（speaker 標籤是 SPEAKER_00，未綁角色）。\n2. 對照 QC 紀錄 /mnt/c/ai_projects/workstation_ops/h3_3c_closure/evidence/closure_closure_live_result.json：Clip 2（SPEAKER_FIX）台詞是 alberto 的「About time, I am starving.」，聲紋 closest=alberto（similarity 0.587，margin 0.462，PASS）。\n3. 為精確定位，我對成片跑 whisper small（--word_timestamps）逐字時間：\n   - \"about\" 2.68–3.70s、\"time\" 3.70–4.16s\n   - \"I\" 4.16s、\"am\" 4.78s、\"starving\" 5.02–5.64s\n\n所以 Alberto 說「About time, I am st"
+ },
+ {
+  "n": 8,
+  "kind": "audio",
+  "q": "E2E-3 預覽片裡，有人取笑對方媽媽的燉菜把他拖慢了，這句話是在第幾秒？",
+  "seconds": 17.6,
+  "rag_calls": [
+   [
+    "rag_search",
+    "cpu_fallback",
+    8
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4"
+   }
+  ],
+  "nonexistent": [],
+  "expected_source_cited": true,
+  "answer_head": "找到了，在 E2E3 預覽片的 35.5 秒處。\n\n原文台詞：「Your mother's heavy stew must finally be slowing you down.」（你媽媽那鍋厚重的燉菜，想必終於把你拖慢了。）\n\n- 時間戳：35.46–39.60 秒（約 00:35.5–00:39.6）\n- 說話者標籤：luca（依內容推測是 Luca 在取笑對方）\n- 來源：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n- 注意：這是測試／觀察資料（test_asset），不是正式 canonical 內容\n\n順帶一提，對方（標籤 alberto）在 45.35–48.33 秒回了一句「My mother's cooking keeps me sharp and alive.」（我媽媽的料理讓我保持敏銳、充滿活力），同一支影片、同一來源。\n\n另外這次查詢 GPU 被搶佔、改走 CPU（mode=cpu_fallback，沒有重排），排序可能較粗，但第一筆分數 0.74 明顯領先，應可放心採用。\n"
+ },
+ {
+  "n": 9,
+  "kind": "keyword",
+  "q": "e833e95 是什麼修改？",
+  "seconds": 24.7,
+  "rag_calls": [
+   [
+    "rag_keyword",
+    "fts",
+    5
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/minimax-h3-comfyui",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/minimax-h3-comfyui"
+   },
+   {
+    "cited": "backend/src/h3_studio/notification_guard.py",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/overlay/src/h3_studio/notification_guard.py"
+   },
+   {
+    "cited": "backend/tests/test_h3_3c0b_test_guard_fix.py",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/overlay/tests/test_h3_3c0b_test_guard_fix.py"
+   },
+   {
+    "cited": "h3_3c_closure/closure_report.md",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/closure_report.md"
+   },
+   {
+    "cited": "notification_dispatcher.py",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_1/overlay/src/h3_studio/notification_dispatcher.py"
+   },
+   {
+    "cited": "notifications.py",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_1/overlay/src/h3_studio/notifications.py"
+   }
+  ],
+  "nonexistent": [],
+  "expected_source_cited": true,
+  "answer_head": "e833e95 是 H3 工作站 repo（/mnt/c/ai_projects/minimax-h3-comfyui）的 commit，名稱 `h3_3c0b_test_guard_fix`，2026-12-07 00:33 提交，屬 H3-3c 結案時的護欄補丁（存在 ws/patches，未 push）。\n\n改動內容（4 個檔案，+201/-1）：\n- 新增 `backend/src/h3_studio/notification_guard.py`：最後一關的「測試通知」偵測。一則通知只要符合任一條件就算測試——原有的 test_run 標記／flag 檔／target 標記，或它所屬的 Episode（event → episode，查不到就 clip → episode，再不行 candidate → clip → episode）已封存（archived）或 settings_json 帶 test_run。\n- `notification_dispatcher.py`：送出前呼叫這個 guard，測試通知一律記 `SKIPPED(test_guard)`，不發出去。\n- `notifications.py`：入列時 clip 會回查所屬 episode。\n- 新增測試 `backend/tests/test_h3_3c0b_test_guard_fix.py`（136"
+ },
+ {
+  "n": 10,
+  "kind": "keyframe",
+  "q": "知識庫裡有沒有哪支影片的畫面看起來像清晨的港口碼頭？在哪支影片、哪個時間範圍？",
+  "seconds": 58.6,
+  "rag_calls": [
+   [
+    "rag_search",
+    "gpu",
+    10
+   ]
+  ],
+  "rag_used": true,
+  "cited": [
+   {
+    "cited": "/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4"
+   },
+   {
+    "cited": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4",
+    "exists": true,
+    "resolved": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4"
+   }
+  ],
+  "nonexistent": [],
+  "expected_source_cited": true,
+  "answer_head": "知識庫裡有，而且我實際看過關鍵幀確認過畫面。\n\n最符合「清晨的港口碼頭」的是：\n\n影片：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n時間範圍：00:00.0–00:05.2（scene 1 keyframe 1）\n\n比對結果（rerank 分數 0.75，遠勝其他片段）：\n- 來源路徑：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n- 時間戳：00:00.0–00:05.2\n- 關鍵幀圖片：/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg\n\n我看了那張關鍵幀：低斜的暖橙色天際光、籠罩港灣的薄霧、石砌碼頭與木跳板、平靜水面上散泊的小船、霧中隱約的大船輪廓——碼頭、船、海、霧四樣都有，時間感偏清晨，高度符合你要的意象。\n\n其他候選（同一支影片 scene 2 的各關鍵幀，例如 00:15.0–00:24.8、01:23.6–01:43.2，以及 /mnt/c/ai_projects/w"
+ }
+]

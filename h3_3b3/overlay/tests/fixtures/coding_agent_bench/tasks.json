@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "metrics": ["first_pass_complete", "tests_passed", "wall_clock_s", "llm_calls", "repairs", "empty_answers", "context_truncations", "completion_budget_truncations"],
+  "failure_classes": ["INFRA", "MODEL_QUALITY", "TOOL_PROTOCOL", "CONTEXT_TOKEN_BUDGET", "USER_INTERRUPT"],
+  "regressions": [
+    {"id": "E8_CONTEXT_TOKEN_BUDGET", "note": "Radiance E8 pilot: 34 of 96 requests failed as CONTEXT_TOKEN_BUDGET (source: docs session transcript). A run is a regression if its CONTEXT_TOKEN_BUDGET rate exceeds the recorded baseline of 34/96.", "baseline_failures": 34, "baseline_requests": 96}
+  ],
+  "tasks": [
+    {"id": "tool_call_basic", "category": "tool_calling", "prompt": "Call add_numbers(a=2,b=3) via the provided tool and report the result.", "check": {"type": "tool_call", "name": "add_numbers", "args": {"a": 2, "b": 3}}},
+    {"id": "json_schema_clip_note", "category": "json_schema", "prompt": "Return a JSON object with keys clip_index:int and summary:str for clip 4.", "check": {"type": "json_schema", "schema": {"type": "object", "required": ["clip_index", "summary"], "properties": {"clip_index": {"type": "integer"}, "summary": {"type": "string"}}, "additionalProperties": false}}},
+    {"id": "python_fix_slugify", "category": "python_edit", "prompt": "Fix slugify() in starter/slugify.py so slugify_spec.py (run: pytest slugify_spec.py) passes.", "check": {"type": "pytest", "workdir": "python_fix_slugify"}},
+    {"id": "fastapi_health", "category": "fastapi", "prompt": "Add GET /health returning {\"status\":\"ok\"} to starter app.", "check": {"type": "pytest", "workdir": "fastapi_health"}},
+    {"id": "react_counter", "category": "react", "prompt": "Implement a Counter component with increment button and test id 'count'.", "check": {"type": "manual_or_vitest", "workdir": "react_counter"}},
+    {"id": "threejs_spinning_cube", "category": "threejs_game", "prompt": "Create a single-file Three.js page with a rotating cube and WASD movement.", "check": {"type": "static_html_contains", "needles": ["THREE.", "requestAnimationFrame", "keydown"]}}
+  ]
+}

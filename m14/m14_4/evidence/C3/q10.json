@@ -1,0 +1,9 @@
+{
+ "n": 10,
+ "q": "知識庫裡有沒有哪支影片的畫面看起來像清晨的港口碼頭？在哪支影片、哪個時間範圍？",
+ "t_start": 1796636472.8829896,
+ "t_end": 1796636535.908391,
+ "rc": 0,
+ "answer": "找到了，而且我實際看過關鍵幀確認過畫面。\n\n最符合「清晨的港口碼頭」的是：\n\n- 影片：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n- 時間範圍：00:00.0–00:05.2（scene 1 keyframe 1）\n- 關鍵幀圖片：/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg\n\n我看了那張關鍵幀：石砌碼頭／防波堤、平靜港灣水面、前景幾艘空划艇、中景單桅小帆船與一艘停泊的舊船、遠處薄霧中的船影，天空是粉橙漸層加地平線低角度暖光——清晨日出、霧氣未散的港口碼頭，完全對得上。\n\n補充說明：\n- 這筆是知識庫語意搜尋（rag_search，media=video，已重排）分數最高的一筆（rerank 0.9375），其餘候選（同影片 scene 2 各關鍵幀、H3_3c_closure_preview.mp4 開頭）分數都明顯低很多（rerank 都是負分），不像港口清晨。\n- 注意：這支是 H3 預覽測試影片（test_asset=true、truth_scope=observed），屬測試／觀察資料，不是正式 canonical 內容。\n",
+ "stderr_tail": ""
+}

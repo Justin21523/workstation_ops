@@ -1,0 +1,10 @@
+{
+ "n": 3,
+ "q": "ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修？",
+ "t_start": 1796639082.4339838,
+ "t_end": 1796639142.0465333,
+ "rc": 0,
+ "answer": "這個問題在 H3-3c2（2026-12-06）已經修掉了，我先確認過現況才回答。\n\n## 已上線的修法：雙向等價正規化\n\n修改檔案：`/mnt/c/ai_tools/agent/dlg_align.py`（原檔備份在 `dlg_align.py.bak_h3_3c2_2b`）\n\n核心是新增 `_normalize_number_tokens()`（dlg_align.py:81），在 `norm()` 做文字正規化時（dlg_align.py:131），把劇本和 ASR 轉寫**兩邊都**統一轉成阿拉伯數字再比對：\n\n- `0–100` 英文基數詞 → 數字：`twenty → 20`、`forty → 40`、`three → 3`\n- 序數詞 → `Nst/nd/rd/th`：`first → 1st`、`twenty-first → 21st`\n- 複合詞處理：`twenty three → 23`、`one hundred → 100`（含 `one hundredth → 100th`）\n\n重點是「雙向等價」：不管劇本寫 `twenty` 而 ASR 轉出 `20`，或反過來，正規化後都是同一個 token，CER 不會誤殺。\n\n## 實測驗證（我剛跑過）\n\n```\nnorm(\"twenty minutes\")      → ['20', 'minutes']\nnorm(\"20 minutes\")          → ['20', 'minutes']\nnorm(\"twenty-first of march\") → ['21st', 'of', 'march']\nnorm(\"forty five years\")    → ['45', 'years']\n```\n\n當時的零渲染驗證報告在 `/mnt/c/ai_projects/workstation_ops/h3_3c2_final/e2e3_report.md`：\n- 15 項單元等價案例全過（15/15）\n- 原本誤判的案例（劇本 `\"twenty minutes.\"` vs Whisper `\"20 minutes.\"`）從 `FAIL_TAIL_DROP (cer=0.12)` 轉為 `PASS (cer=0.0)`\n- 全掃 48 支對話片 0 退步\n\n## 如果你現在還看到誤判\n\n那代表新的誤判案例落在 0–100 之外（例如 `thousand`、小數、時間 `two thirty`），或是其他語言的數字詞。把誤判的劇本原文和 ASR 轉寫貼給我，我對照 `dlg_align.py` 查是哪個缺口，再決定要不要擴充範圍。\n",
+ "stderr_tail": "",
+ "note": "rerun after block-message example"
+}

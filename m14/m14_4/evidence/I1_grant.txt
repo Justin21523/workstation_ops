@@ -1,0 +1,12 @@
+== INTERACTIVE normal grant
+gpu-lease: lease #1 granted (INTERACTIVE, t_inter) after 0.02 s
+
+real	0m2.259s
+user	0m0.036s
+sys	0m0.006s
+rc=0
+first: {'event': 'granted', 'lease': 2, 'queued_s': 0.18} 0.176
+second (must be denied fast): {'event': 'denied', 'reasons': ['interactive_lease_active', 'vram_free(6.6<8GiB)']} 1.001
+17:19:49.320 grant {'lease': 1, 'queued_s': 0.02, 'reasons': None, 'why': None, 'free_vram_gib': 14.56}
+17:19:51.321 release {'lease': 1, 'queued_s': None, 'reasons': None, 'why': 'client_release', 'free_vram_gib': None}
+17:19:55.820 grant {'lease': 2, 'queued_s': 0.18, 'reasons': None, 'why': None, 'free_vram_gib': 14.56}

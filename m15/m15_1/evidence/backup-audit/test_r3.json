@@ -1,0 +1,48 @@
+{
+ "verdict": "PASS",
+ "round": 3,
+ "ts": "2026-12-07 22:38:24",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   682,
+   66685116,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   794,
+   74387279,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 0,
+   "stdout": "=== SUMMARY ===\nSource: /home/justin/Downloads\n  Top-level files: 682\n  Conforming: 682\n  Non-conforming: 0\n  Groups: 12\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 794\n  Conforming: 794\n  Non-conforming: 0\n  Groups: 14\n\n=== GROUPS ===\nGROUP                                       SRC    MIR  SHA256SUMS    VERIFY\n----------------------------------------------------------------------------\nagent_tool_backup-audit_20261207_222721_     17     17  OK            OK    \nm14_1_20261207_011351_                        2      2  MISSING       N/A   \nm14_2_final_20261207_131423_                112    112  OK            OK    \nm14_3_20261207_135229_                       61     61  OK            OK    \nm14_3b_20261207_140847_                      48     48  OK            OK    \nm14_3b_20261207_143111_                     111    111  OK            OK    \nm14_4_20261207_174349_                        0     29  MISSING       N/A   \nm14_4_20261207_174358_                        0     83  SRC_MISSING   OK    \nm14_4_20261207_175007_                       83     83  OK            OK    \nm14_5_20261207_185530_                       84     84  OK            OK    \nm14_5_20261207_192437_                       40     40  MISSING       N/A   \nm14_5_20261207_192448_                      112    112  OK            OK    \nm14_closure_20261207_192437_                 10     10  OK            OK    \nm40b2_20261122_103808_                        2      2  MISSING       N/A   \n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_  ONLY_IN_MIRROR  (src=0, mir=29)\n  m14_4_20261207_174358_  ONLY_IN_MIRROR  (src=0, mir=83)\n\n=== SHA256SUMS MISSING ===\n  m14_1_20261207_011351_  (both sides, src=2, mir=2)\n  m14_5_20261207_192437_  (both sides, src=40, mir=40)\n  m40b2_20261122_103808_  (both sides, src=2, mir=2)\n\n=== SHA256 VERIFICATION ===\n  (all verified OK)\n\n=== NON-CONFORMING ===\n  Source: 0 files\n  Mirror: 0 files\n",
+   "stderr": "",
+   "seconds": 0.097,
+   "peak_rss_kb": 20136,
+   "memavail_before_kb": 42077372,
+   "memavail_after_kb": 42077232,
+   "sample": 1,
+   "cmd": "--source /work/tool_factory/backup-audit/snap/home/justin/Downloads --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  },
+  {
+   "rc": 0,
+   "stdout": "=== SUMMARY ===\nSource: /mnt/backup6tb/downloads_mirror\n  Top-level files: 794\n  Conforming: 794\n  Non-conforming: 0\n  Groups: 14\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 794\n  Conforming: 794\n  Non-conforming: 0\n  Groups: 14\n\n=== GROUPS ===\nGROUP                                       SRC    MIR  SHA256SUMS    VERIFY\n----------------------------------------------------------------------------\nagent_tool_backup-audit_20261207_222721_     17     17  OK            OK    \nm14_1_20261207_011351_                        2      2  MISSING       N/A   \nm14_2_final_20261207_131423_                112    112  OK            OK    \nm14_3_20261207_135229_                       61     61  OK            OK    \nm14_3b_20261207_140847_                      48     48  OK            OK    \nm14_3b_20261207_143111_                     111    111  OK            OK    \nm14_4_20261207_174349_                       29     29  MISSING       N/A   \nm14_4_20261207_174358_                       83     83  OK            OK    \nm14_4_20261207_175007_                       83     83  OK            OK    \nm14_5_20261207_185530_                       84     84  OK            OK    \nm14_5_20261207_192437_                       40     40  MISSING       N/A   \nm14_5_20261207_192448_                      112    112  OK            OK    \nm14_closure_20261207_192437_                 10     10  OK            OK    \nm40b2_20261122_103808_                        2      2  MISSING       N/A   \n\n=== DISCREPANCIES ===\n  (none)\n\n=== SHA256SUMS MISSING ===\n  m14_1_20261207_011351_  (both sides, src=2, mir=2)\n  m14_4_20261207_174349_  (both sides, src=29, mir=29)\n  m14_5_20261207_192437_  (both sides, src=40, mir=40)\n  m40b2_20261122_103808_  (both sides, src=2, mir=2)\n\n=== SHA256 VERIFICATION ===\n  (all verified OK)\n\n=== NON-CONFORMING ===\n  Source: 0 files\n  Mirror: 0 files\n",
+   "stderr": "",
+   "seconds": 0.105,
+   "peak_rss_kb": 19852,
+   "memavail_before_kb": 42071584,
+   "memavail_after_kb": 42073696,
+   "sample": 2,
+   "cmd": "--source /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  }
+ ],
+ "seconds": 0.7
+}

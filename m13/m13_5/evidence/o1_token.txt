@@ -1,0 +1,4 @@
+without token: exit 1 | gateway url override requires explicit credentials
+Fix: pass --token or --password *** --url (or gatewayToken in tools).
+wrong token:   exit 1 | Fix: pass --token or --password *** --url (or gatewayToken in tools).
+right token:   exit 1

@@ -1,0 +1,90 @@
+{
+ "1": {
+  "expect": [
+   "h3_2/h3_2_report.md"
+  ],
+  "cited_n": 4,
+  "nonexistent": [],
+  "expected_cited": true
+ },
+ "2": {
+  "expect": [
+   "h3_3c0/h3_3c0_report.md"
+  ],
+  "cited_n": 2,
+  "nonexistent": [],
+  "expected_cited": true
+ },
+ "3": {
+  "expect": [
+   "h3_3c2_final/e2e3_report.md"
+  ],
+  "cited_n": 4,
+  "nonexistent": [],
+  "expected_cited": false
+ },
+ "4": {
+  "expect": [
+   "m13/m13_4c_report.md"
+  ],
+  "cited_n": 3,
+  "nonexistent": [],
+  "expected_cited": false
+ },
+ "5": {
+  "expect": [
+   "m13/m13_6_report.md"
+  ],
+  "cited_n": 3,
+  "nonexistent": [],
+  "expected_cited": false
+ },
+ "6": {
+  "expect": [
+   "m13/m13_6d_report.md"
+  ],
+  "cited_n": 3,
+  "nonexistent": [],
+  "expected_cited": true
+ },
+ "7": {
+  "expect": [
+   "H3_3c_closure_preview.mp4"
+  ],
+  "cited_n": 2,
+  "nonexistent": [],
+  "expected_cited": true
+ },
+ "8": {
+  "expect": [
+   "E2E3_6min_preview.mp4"
+  ],
+  "cited_n": 1,
+  "nonexistent": [],
+  "expected_cited": true
+ },
+ "9": {
+  "expect": [
+   "closure_report.md",
+   "CURRENT_STATE.md",
+   "HANDOVER_CLAUDE_PAUSE.md"
+  ],
+  "cited_n": 6,
+  "nonexistent": [
+   "backend/src/h3_studio/notification_guard.py",
+   "notifications.py",
+   "notification_dispatcher.py",
+   "backend/tests/test_h3_3c0b_test_guard_fix.py"
+  ],
+  "expected_cited": true
+ },
+ "10": {
+  "expect": [
+   "E2E3_6min_preview.mp4",
+   "H3_3c_closure_preview.mp4"
+  ],
+  "cited_n": 3,
+  "nonexistent": [],
+  "expected_cited": true
+ }
+}

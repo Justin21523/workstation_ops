@@ -1,0 +1,6 @@
+h3_1_prompt（H3-1）：台詞前不再產生「Continued physical lead-in before speaking」，第一句台詞固定接在 0.20 秒靜音頭之後；
+台詞時段長度改用 adaptive 模型的 safe_duration_sec（與 dialogue_timing_budget 同一個模型）；
+FAST_URGENT 的語氣提示改成「(delivery: brisk, urgent pace)」。SLOW／NATURAL 提示、結尾禁止句、soundscape 完全不動。
+改動檔案：planning/target_timeline.py、production/speech_delivery.py；測試：新增 tests/test_h3_1_prompt.py（含真實 ClipSpec fixture），
+更新 test_t2_a_speech_delivery_intent.py 與 test_lf2_r4t_f14g_semantic_coverage.py 中依賴舊行為的斷言。
+還原：h3-apply-patch h3_1_prompt --undo。已疊加相容：與 m13_4c、m13_4c_public、h3_0_notify 不重疊檔案。

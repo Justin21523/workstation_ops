@@ -1,0 +1,9 @@
+gpu-lease @ 2026-12-07T01:59:06.014+08:00  (daemon up 266 s)
+  GPU   NVIDIA GeForce RTX 5080 00000000:01:00.0: util 100% (window max 100%), VRAM 13982/16303 MiB, free 2.3 GiB, unattributed 655 MiB
+  procs {'3499': 12976, '9165': 7, '3456': 4, '5839': 4, '5084': 4, '5841': 4, '5875': 116, '5947': 4, '5948': 4, '6104': 4, '6127': 4, '6209': 4, '6239': 4, '8489': 4, '9104': 4, '9384': 4, '11910': 92, '1930018': 4, '1949906': 4, '1950071': 4, '1973969': 70}
+  ComfyUI /queue: busy (running=1, pending=0)   unknown GPU pids: none
+  MemAvailable 36.23 GiB   R9700 profile: other   cooldown left 59.7 s   disabled=False preempting=False action=None
+  leases: none
+  waiting:
+    BATCH tag=m14_2_T3 waited 5.0 s  blocked by: comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+  thresholds: util_max=10.0, util_window=15.0, free_vram_gib=12.0, mem_avail_gib=20.0, cooldown=60.0, term_grace=8.0, vram_tol_mib=256.0

@@ -1,0 +1,24 @@
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+@@ -121,7 +121,7 @@
+         "previous_blocking": _previous_blocking(session, clip),
+         "settings": {"numbering": settings.get("numbering") or "speaking", "allow_long_reference": use_original or bool(settings.get("allow_multi_voice")),
+                      "allow_multi_voice": bool(settings.get("allow_multi_voice")),
+-                     "lead_style": settings.get("lead_style") or "budget"},
++                     "lead_style": settings.get("lead_style") or "breath"},
+         "voice_seconds": {k: _audio_seconds(v) for k, v in voices.items()},
+     }
+     project = session.get(Project, episode.project_id)
+diff --git a/backend/src/h3_studio/api/routes/prompt_v3.py b/backend/src/h3_studio/api/routes/prompt_v3.py
+--- a/backend/src/h3_studio/api/routes/prompt_v3.py
++++ b/backend/src/h3_studio/api/routes/prompt_v3.py
+@@ -68,7 +68,7 @@
+     reference_audio: Literal["profile", "derived", "original"] = "profile"
+     allow_multi_voice: bool = False   # experiment: one Clip with several voices (the r5-v3.1 shape)
+     auto_reroll: bool = False         # test Episodes only: the QC tool may reroll a failed Clip (max 2)
+-    lead_style: Literal["budget", "breath"] = "budget"   # r5-v3.3: how a context Clip waits for its context head
++    lead_style: Literal["budget", "breath"] = "breath"   # r5-v3.3: how a context Clip waits for its context head
+ 
+ 
+ class EpisodeSettingRequest(BaseModel):

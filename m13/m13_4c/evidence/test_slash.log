@@ -1,0 +1,17 @@
+blocked 26
+ok  '/ws' -> auto 0.27s | '[ws_status 即時查詢]\n## ai-llm\nactive profile: iq3s (ai-llm-iq3s.service)\nmodel id(s): qwen-local\n## GPU\nR9700 (PC'
+ok  '/h3' -> auto 0.48s | '[h3_status 唯讀查詢]\n目前是否在渲染: 沒有\nH3 API: ok (version 0.1.30)\nH3 render 佇列: 0 個工作\nComfyUI 佇列: running 0, pending 0\n'
+ok  '/jobs' -> auto 0.02s | '最近的背景工作（舊到新）：\n20261201_171227_probe_3971048 exit 0\n20261201_171408_zprobe_3972430 exit 0\n20261201_171452_probe'
+ok  '/llm' -> auto 0.20s | 'active profile: iq3s (ai-llm-iq3s.service)\nmodel id(s): qwen-local\n切換: /model <profile>（cydonia、fast、fast-mx、i'
+ok  '/model' -> auto 0.20s | 'active profile: iq3s (ai-llm-iq3s.service)\nmodel id(s): qwen-local\n切換: /model <profile>（cydonia、fast、fast-mx、i'
+ok  '/llm status' -> auto 0.21s | 'active profile: iq3s (ai-llm-iq3s.service)\nmodel id(s): qwen-local\n切換: /model <profile>（cydonia、fast、fast-mx、i'
+ok  '/model nonsense' -> auto 0.00s | '只接受這些 profile: cydonia、fast、fast-mx、iq3s、iq3s-max、q6'
+ok  '/cancel' -> auto 0.00s | '用法: /cancel <job_id>（用 /jobs 查 id）'
+ok  '/cancel ../x' -> auto 0.00s | '用法: /cancel <job_id>（用 /jobs 查 id）'
+quick 9
+FAIL '/queue check the log in /tmp please' -> hard_deny 0.00s | '⛔ /queue 在 Discord 上已封鎖：不可以把另一個斜線指令包在裡面。'
+pass 17
+stranger ignored here: True
+registry 105 unclassified [] overlap []
+plugin commands registered: ['ws', 'h3', 'jobs', 'cancel', 'llm']
+failures 1

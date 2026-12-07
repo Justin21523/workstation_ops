@@ -1,0 +1,14 @@
+[CLOSURE #01/2] att=1 role=START/None cer=0.0 txt=PASS v=PASS m=human_review j=START mp4_cut=90 lat_cut=90 renders=1/4
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796575376.233024 1992287 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796575376.236328 1992291 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796575376.242145 1992291 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[CLOSURE #02/2] att=1 role=SPEAKER_FIX/5 cer=0.0 txt=PASS v=PASS m=PASS j=PASS mp4_cut=85 lat_cut=90 renders=2/4
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796575382.653631 1993716 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796575382.657235 1993720 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796575382.663162 1993722 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[ASSEMBLED CLOSURE] /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4 | frames=142 v=5.9167s av_diff=0.667ms dup=[] gt5ms=0 join_verdict=PASS
+[STAGE 2A COMPLETE] renders=2/4 discord_delta=0

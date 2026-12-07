@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "q": "ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修？",
+ "t_start": 1796637636.191553,
+ "t_end": 1796637661.8981056,
+ "rc": 0,
+ "answer": "這個問題在 H3-3c2（E2E-3）已經修好了，做法是「雙向正規化成阿拉伯數字」，不是去改 ASR。\n\n來源：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/e2e3_report.md 第 1 節「步驟 0：0 渲染數字詞正規化前置防呆」\n\n修法（照報告原文）：\n- 修改檔案：/mnt/c/ai_tools/agent/dlg_align.py（原檔備份為 dlg_align.py.bak_h3_3c2_2b）\n- 新增 `_normalize_number_tokens()`：把 0–100 的英文基數詞與序數詞雙向正規化，例如 `twenty ↔ 20`、`three ↔ 3`、`first ↔ 1st`、`forty ↔ 40`。\n- 實際邏輯（我讀了 dlg_align.py:81 起的 code）：先剝標點、轉小寫，再把 `twenty minutes` 這類詞組在比對前統一折成 `20`。它處理了複合詞（`twenty one` → `21`、`twenty first` → `21st`）和 `one hundred` → `100`、`one hundredth` → `100th`。\n\n驗證結果（報告原文，零渲染 `CUDA_VISIBLE_DEVICES=\"\"`）：\n- 15 項單元等價案例全數通過（15/15）\n- 複測 E2E-2 Clip #3（`\"twenty minutes.\"` vs Whisper `\"20 minutes.\"`）：原本 `FAIL_TAIL_DROP (cer=0.12)` → **`PASS (cer=0.0, head_missing=[], tail_missing=[])`**\n- 全掃階段 2A 48 支對話片：**0 退步**（Clip #9 順帶優化 cer 0.02 → 0.017）\n\n要點：不要動 ASR 模型或它的 ITN（inverse text normalization）輸出，而是在劇本與語音比對的 `norm()` 之前，把兩邊都折成同一種數字表示，比對才不會因為 `twenty` vs `20` 判成錯詞。\n",
+ "stderr_tail": ""
+}

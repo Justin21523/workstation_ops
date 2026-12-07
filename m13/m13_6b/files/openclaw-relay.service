@@ -1,0 +1,7 @@
+[Unit]
+Description=openclaw-relay: send OpenClaw task results through the Hermes bot
+[Service]
+Type=oneshot
+ExecStart=/mnt/c/ai_tools/agent/openclaw-relay
+TimeoutStartSec=300
+Nice=10

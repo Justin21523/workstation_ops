@@ -1,0 +1,18 @@
+/home/justin/.local/bin/ai-inbox:107: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:107: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:136: DeprecatedWarning: create_fts_index is deprecated as of 0.25.0. Use create_index() with config=FTS() instead.
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+== plan == {"new": 2, "resume": 0, "changed": 1, "unchanged": 77, "duplicate": 2, "skipped": 0, "stale": 0} {"new": {"personal_inbox/text": 1, "project_docs/text": 1}, "resume": {}, "changed": {"project_docs/text": 1}, "duplicate": {"project_docs/text": 2}}
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3b_stale_test.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3b_stale_test.md
+  new       project_docs   text  /mnt/c/ai_projects/workstation_ops/m14/m14_3/m14_3_report.md
+  changed   project_docs   text  /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  lease job: stages=['embed_job', 'embed'] rc=0 indexed=56 7.3s
+RESULT {"batch_id": "ib_20261207_140539", "stale_removed": 0, "moved": 1, "files_registered": 3, "lease_requests": 1, "lease": {"rc": 0, "seconds": 7.3, "indexed": 56}, "indexed_chunks": 56, "seconds": 7.9, "rc": 0}
+
+real	0m8.077s
+user	0m11.745s
+sys	0m1.458s

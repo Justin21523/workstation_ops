@@ -1,0 +1,9 @@
+{
+ "n": 9,
+ "q": "e833e95 是什麼修改？",
+ "t_start": 1796639671.750156,
+ "t_end": 1796639696.447237,
+ "rc": 0,
+ "answer": "e833e95 是 H3 工作站 repo（/mnt/c/ai_projects/minimax-h3-comfyui）的 commit，名稱 `h3_3c0b_test_guard_fix`，2026-12-07 00:33 提交，屬 H3-3c 結案時的護欄補丁（存在 ws/patches，未 push）。\n\n改動內容（4 個檔案，+201/-1）：\n- 新增 `backend/src/h3_studio/notification_guard.py`：最後一關的「測試通知」偵測。一則通知只要符合任一條件就算測試——原有的 test_run 標記／flag 檔／target 標記，或它所屬的 Episode（event → episode，查不到就 clip → episode，再不行 candidate → clip → episode）已封存（archived）或 settings_json 帶 test_run。\n- `notification_dispatcher.py`：送出前呼叫這個 guard，測試通知一律記 `SKIPPED(test_guard)`，不發出去。\n- `notifications.py`：入列時 clip 會回查所屬 episode。\n- 新增測試 `backend/tests/test_h3_3c0b_test_guard_fix.py`（136 行）。\n\n為什麼要做：結案報告（h3_3c_closure/closure_report.md）第 3 節的外洩事故——12-06 23:29 h3-studio 重啟後，delivery worker 把 E2E-3 期間積壓的 139 則 QC_COMPLETE 補送到公開 Discord 頻道（那些 episode 的 test flag 已過期、入列時沒涵蓋，送出端又沒查 episode 已封存）。139 則後來全部刪除。這個補丁用「回查 episode 本身」補上 flag 時效的漏洞：不管 flag 有沒有過期，只要 episode 是封存或 test_run，就不會再發。對正式 episode 無影響。\n",
+ "stderr_tail": ""
+}

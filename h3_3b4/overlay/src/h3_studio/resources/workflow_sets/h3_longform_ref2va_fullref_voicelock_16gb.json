@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "key": "h3_longform_ref2va_fullref_voicelock_16gb",
+  "display_name": "H3 Long-form Ref2VA FullRef VoiceLock — 16GB",
+  "description": "Validated MiniMax H3 long-form START, continuation, and speaker-boundary recovery family.",
+  "validation_state": "PRODUCTION_VALIDATED",
+  "roles": {
+    "START": "h3_start_voicelock",
+    "CONTINUE": "h3_continue_voicelock_22_22",
+    "SPEAKER_FIX": "h3_continue_voicelock_22_5"
+  }
+}

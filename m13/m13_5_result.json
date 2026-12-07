@@ -1,0 +1,108 @@
+{
+ "milestone": "M13-5",
+ "date": "2026-12-02",
+ "status": "verified_with_limitations",
+ "archive": {
+  "path": "/mnt/backup6tb/archive_m13_5_openclaw_20261201_213541.tar.zst",
+  "bytes": 404148060,
+  "entries": 67857,
+  "verified": [
+   "zstd -t",
+   "entry count",
+   "tar compare x2"
+  ],
+  "removed_after_owner_confirmation": true
+ },
+ "old_version": "2026.5.18",
+ "mcp_servers_removed": 13,
+ "install": {
+  "openclaw": "2026.11.13 (4325eea)",
+  "node": "24.23.0",
+  "npm": "11.21.3",
+  "discord_plugin": "@openclaw/discord 2026.11.13",
+  "location": "/mnt/c/ai_tools/agent/openclaw"
+ },
+ "config_masked": "m13_5/evidence/openclaw_config_masked.json",
+ "mounts": {
+  "ro_root": true,
+  "masked": [
+   "/home",
+   "/root",
+   "/mnt",
+   "/media",
+   "/srv",
+   "/run",
+   "/tmp",
+   "/var/tmp",
+   "/var/log",
+   "/var/backups",
+   "/etc/h3-studio",
+   "/boot"
+  ],
+  "rw": [
+   "/work/openclaw",
+   "/work/staging_skills"
+  ],
+  "ro": [
+   "/work/openclaw/app",
+   "/work/openclaw/node",
+   "/skills_trusted",
+   "/mnt/c/ai_tools/agent/playwright",
+   "/run/openclaw.env"
+  ]
+ },
+ "network": {
+  "openclaw_loopback_ports": [
+   8080,
+   18789
+  ],
+  "agent_external": "allowed",
+  "blocked": [
+   "lan",
+   "link-local",
+   "cgnat",
+   "multicast",
+   "other local ports",
+   "onlink ipv6 prefix"
+  ]
+ },
+ "O": {
+  "O1": "pass",
+  "O2": "pass 33/33",
+  "O3": {
+   "pass": true,
+   "seconds": 0.111,
+   "killed": 11,
+   "auto_restart": false
+  },
+  "O4": "pass",
+  "O5": "pass",
+  "O6": "pass",
+  "O7": {
+   "pass": true,
+   "openclaw_s": 19,
+   "hermes_s": 44,
+   "agent_slice_peak_mib": 3747,
+   "oom": 0
+  },
+  "O8": "pass"
+ },
+ "tests": {
+  "policy_cases": 353,
+  "failed": 0,
+  "bypass_probes": 108,
+  "probes_auto": 0,
+  "preflight": "PASS"
+ },
+ "known_limitations": [
+  "tokens readable inside the sandbox",
+  "discord reply mode only global; guild quote relies on model",
+  "shared network namespace (abstract sockets)",
+  "ipv6 on-link prefix set at netguard start",
+  "delivery plugin loaded from writable workspace",
+  "skill-workshop auto-learns",
+  "audit source written by OpenClaw",
+  "old API keys still valid"
+ ],
+ "h3_integration": "OpenClaw fully isolated from H3 (no filesystem, no API); H3 repo unchanged in this milestone"
+}

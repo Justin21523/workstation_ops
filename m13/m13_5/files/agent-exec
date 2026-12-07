@@ -1,0 +1,84 @@
+#!/bin/bash
+# agent-exec (root, installed as /usr/local/sbin/agent-exec, called only via: sudo -n /usr/local/sbin/agent-exec ...)
+# Runs ONE command as user agent inside bubblewrap, in a transient scope under agent.slice.
+# usage: agent-exec [--net] [--ro] [--timeout SEC] [--local comfy|h3|llm]... -- <command> [args...]
+#   --net      keep the host network (default: --unshare-net, no network at all)
+#   --ro       mount /work read-only (level R); default read-write
+#   --timeout  scope RuntimeMaxSec, 1..86400 (default 600)
+#   --local    (needs --net) open one local service port for this run only: the port is read from the service's unit
+#              (comfy: ~justin/.config/systemd/user/ai-comfyui.service, h3: h3-studio.service; llm = 8080, always open).
+#              The port goes into nft set inet agent_guard agent_local_ports with an nft timeout (run timeout + 60 s),
+#              and is removed when the last run using it ends (trap), so it never stays open.
+# Anything else before "--" is refused. Everything after "--" is the sandboxed argv (bwrap never parses it).
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+die() { echo "agent-exec: $*" >&2; exit 126; }
+[ "$(id -u)" = 0 ] || die "must run as root (via sudo)"
+net=0; ro=0; tmo=600; locals=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --net) net=1; shift ;;
+    --ro) ro=1; shift ;;
+    --timeout) [[ "${2:-}" =~ ^[1-9][0-9]{0,4}$ ]] && [ "$2" -le 86400 ] || die "bad --timeout"; tmo=$2; shift 2 ;;
+    --local) case "${2:-}" in comfy|h3|llm) locals+=("$2") ;; *) die "bad --local (comfy|h3|llm)" ;; esac; shift 2 ;;
+    --) shift; break ;;
+    *) die "refused argument: $1" ;;
+  esac
+done
+[ $# -ge 1 ] || die "no command given"
+[ ${#locals[@]} -eq 0 ] || [ $net = 1 ] || die "--local needs --net"
+WORK=/mnt/c/ai_projects/agent_work
+[ -d "$WORK" ] && [ ! -L "$WORK" ] && [ "$(stat -c %U "$WORK")" = agent ] || die "$WORK missing or not owned by agent"
+[ -d /work ] || die "/work mountpoint missing"
+
+# --- local service ports (read from units, never guessed)
+unit_port() {  # unit_port <ExecStart text> -> the value of --port
+  local p; p=$(grep -oE -- '--port[ =]+[0-9]{2,5}' <<<"$1" | head -1 | grep -oE '[0-9]+$' || true)
+  [[ "$p" =~ ^[0-9]{2,5}$ ]] || die "cannot read --port from unit"; echo "$p"
+}
+ports=()
+for l in "${locals[@]}"; do
+  case "$l" in
+    comfy) ports+=("$(unit_port "$(grep -E '^ExecStart=' /home/justin/.config/systemd/user/ai-comfyui.service)")") ;;
+    h3)    ports+=("$(unit_port "$(systemctl cat h3-studio.service | grep -E '^ExecStart=' | tail -1)")") ;;
+    llm)   ;;   # 8080 is always allowed by a static rule
+  esac
+done
+LD=/run/agent-exec/local; mkdir -p -m 700 "$LD"
+nft_sync() {   # set every port's element to the latest expiry among live markers, or delete it when none is left
+  local port f exp now max pid
+  now=$(date +%s)
+  for port in "$@"; do
+    max=0
+    for f in "$LD/$port".*; do
+      [ -e "$f" ] || continue
+      pid=${f##*.}; exp=$(cat "$f" 2>/dev/null || echo 0)
+      if kill -0 "$pid" 2>/dev/null && [ "$exp" -gt "$now" ]; then [ "$exp" -gt $max ] && max=$exp; else rm -f "$f"; fi
+    done
+    nft delete element inet agent_guard agent_local_ports "{ $port }" 2>/dev/null || true
+    [ $max -gt $now ] && nft add element inet agent_guard agent_local_ports "{ $port timeout $((max - now))s }"
+  done
+  return 0
+}
+cleanup() { [ ${#ports[@]} -eq 0 ] && return 0; for p in "${ports[@]}"; do rm -f "$LD/$p.$$"; done; ( flock 9; nft_sync "${ports[@]}" ) 9>"$LD/.lock"; }
+if [ ${#ports[@]} -gt 0 ]; then
+  trap cleanup EXIT; trap 'exit 143' TERM INT HUP
+  ( flock 9; for p in "${ports[@]}"; do echo $(( $(date +%s) + tmo + 60 )) > "$LD/$p.$$"; done; nft_sync "${ports[@]}" ) 9>"$LD/.lock"
+  echo "agent-exec: local port(s) ${ports[*]} open for this run (nft timeout $((tmo + 60))s)" >&2
+fi
+
+umask 0007   # files 660 / dirs 770, so the justin ACL mask stays rw
+B=(/usr/bin/bwrap --ro-bind / /)
+if [ $ro = 1 ]; then B+=(--ro-bind "$WORK" /work); else B+=(--bind "$WORK" /work); fi
+[ -d /mnt/c/ai_tools/agent/secrets ] && B+=(--tmpfs /mnt/c/ai_tools/agent/secrets)   # M13-5: tokens of other agent services
+B+=(--tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev
+    --unshare-user --disable-userns --unshare-pid --unshare-ipc --unshare-uts --unshare-cgroup-try
+    --new-session --die-with-parent --cap-drop ALL
+    --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin --setenv HOME /work --setenv LANG C.UTF-8
+    --chdir /work)
+[ $net = 1 ] || B+=(--unshare-net)
+CMD=(/usr/bin/systemd-run --scope --quiet --collect --slice=agent.slice --uid=agent --gid=agent
+     -p RuntimeMaxSec="$tmo" -- "${B[@]}" -- "$@")
+if [ ${#ports[@]} -eq 0 ]; then exec "${CMD[@]}"; fi
+set +e; "${CMD[@]}"; rc=$?; set -e
+exit $rc

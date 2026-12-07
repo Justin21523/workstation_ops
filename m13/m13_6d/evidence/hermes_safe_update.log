@@ -1,0 +1,16 @@
+目前版本: Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+commit: a428f5344f777ccafe389c79d5b09384abef1437
+$ /home/justin/.local/bin/hermes update --yes
+更新後檢查失敗，開始回復
+$ systemctl --user stop hermes-gateway
+$ git -C /home/justin/.hermes/hermes-agent checkout --detach a428f5344f777ccafe389c79d5b09384abef1437
+$ /home/justin/.local/bin/hermes --run-module pm.cli install
+$ cp /home/justin/.hermes.safe_update_20261202_160940/config.yaml /home/justin/.hermes/config.yaml
+$ systemctl --user restart hermes-gateway
+$ /home/justin/.local/bin/hermes --run-module cProfile -o /dev/null /mnt/c/ai_projects/workstation_ops/m13/m13_4/preflight.py
+$ /usr/bin/python3 /mnt/c/ai_projects/workstation_ops/m13/m13_4/test_policy.py
+preflight: 通過；test_policy: 通過（cases 389  failed 0）
+⚠️ Hermes 更新失敗，已回復到 Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77（a428f5344f77）。log: /home/justin/.hermes.safe_update_20261202_160940/run.log
+$ /home/justin/.local/bin/hermes send --to discord:1503735519656411136 --quiet ⚠️ Hermes 更新失敗，已回復到 Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77（a428f5344f77）。log: /home/justin/.hermes.safe_update_20261202_160940/run.log
+Discord 通知: 已送出
+exit=0

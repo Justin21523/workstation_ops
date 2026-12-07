@@ -1,0 +1,111 @@
+{
+  "case1_3cast": {
+    "ok": true,
+    "flat_refs": {
+      "ref_images.ref_image_0": [
+        "169",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "170",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "171",
+        0
+      ],
+      "ref_audios.ref_audio_0": [
+        "184",
+        0
+      ]
+    },
+    "bindings": [
+      {
+        "character_id": "marta_test",
+        "speaker_key": "s3",
+        "subject": 1,
+        "sx": 1,
+        "audio": 1,
+        "picture_slot": 1,
+        "ref_image_input": "ref_images.ref_image_0",
+        "ref_audio_input": "ref_audios.ref_audio_0"
+      },
+      {
+        "character_id": "luca",
+        "speaker_key": "s1",
+        "subject": 2,
+        "sx": null,
+        "audio": null,
+        "picture_slot": 2,
+        "ref_image_input": "ref_images.ref_image_1",
+        "ref_audio_input": null
+      },
+      {
+        "character_id": "alberto",
+        "speaker_key": "s2",
+        "subject": 3,
+        "sx": null,
+        "audio": null,
+        "picture_slot": 3,
+        "ref_image_input": "ref_images.ref_image_2",
+        "ref_audio_input": null
+      }
+    ],
+    "prompt_has_s3": true
+  },
+  "case2_empty_kitchen": {
+    "ok": true,
+    "workflow_profile_id": "fa0a27a3-e7be-4cd5-a1bf-4b0b843ba583",
+    "v31_empty_plate": true,
+    "h3_empty_fl2va_i2v": true,
+    "first_frame_53104": true
+  },
+  "case3_camera_cut": {
+    "ok": true,
+    "status": 202,
+    "expand_roles": [
+      "INHERIT",
+      "START"
+    ],
+    "expand_shot_plan_preserved": [
+      null,
+      null
+    ],
+    "push_in_in_prompt": true,
+    "subtle_pan_in_prompt": true,
+    "cut_in_prompt": true,
+    "camera_line": [
+      "[Shot 1] A medium two-shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Continuous scene check. The camera cuts cleanly into this framing. The camera pushes in with small amplitude at slow speed, then pans at slow speed. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Let us check the harbor path before supper.</d> <Subject 1> closes his lips and holds a calm, quiet expression. They remain calmly at rest, mouths closed. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed."
+    ],
+    "error": null
+  },
+  "case4_vocal_foreign": {
+    "ok": true,
+    "status": 202,
+    "vocal_in_prompt": true,
+    "foreign_in_prompt": true,
+    "edge_exact": {
+      "head_missing": [],
+      "tail_missing": [],
+      "matched": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "complete": true
+    },
+    "edge_silencio": {
+      "head_missing": [],
+      "tail_missing": [],
+      "matched": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "complete": true
+    },
+    "error": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "n": 1,
+ "q": "亂碼主因是台詞後的長空檔：只改片長就從 87% 降到 0%，這個實驗結果寫在哪份報告？",
+ "t_start": 1796635875.6044,
+ "t_end": 1796635935.7202456,
+ "rc": 0,
+ "answer": "這個實驗結果寫在 **H3-2 報告**：\n\n- 主報告：`/mnt/c/ai_projects/workstation_ops/h3_2/h3_2_report.md`\n  - 第一節「結論」原文：「把片長縮到 3.04 秒（只改這一個參數）就從 87% 亂碼降到 0%」\n  - 第二節的對照實驗表（h3_2_report.md:21-27）：C0 基線亂碼率 87%，C4「片長 5.17→3.04 秒（73 幀）」亂碼率 0%（7 PASS / 1 WARN / 0 FAIL，判定有效）\n- 同實驗的附檔：`/mnt/c/ai_projects/workstation_ops/h3_2/pipeline_map.md` 與 `result.json`\n- 摘要也記在 `/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md:168`（H3-2 段落）\n\n查證方式：`search_files` 對 `workstation_ops/` 搜「片長」與「87」，再在 `h3_2_report.md` 內搜「87」定位到表格那幾行。\n",
+ "stderr_tail": ""
+}

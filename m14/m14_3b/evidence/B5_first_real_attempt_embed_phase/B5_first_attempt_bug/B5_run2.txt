@@ -1,0 +1,8 @@
+STOP: worker rc=1 (failure)
+== plan == {"new": 0, "resume": 2, "changed": 0, "unchanged": 80, "duplicate": 2, "skipped": 0, "stale": 0} {"new": {}, "resume": {"h3_reference/video": 2}, "changed": {}, "duplicate": {"project_docs/text": 2}}
+  resume    h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4
+  resume    h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  lease job: stages=['embed_job', 'embed'] rc=1 indexed=0 19.9s
+RESULT {"batch_id": "ib_20261207_142226", "stale_removed": 0, "moved": 0, "files_registered": 0, "lease_requests": 1, "lease": {"rc": 1, "seconds": 19.9, "indexed": 0}, "indexed_chunks": 0, "seconds": 19.9, "rc": 1}

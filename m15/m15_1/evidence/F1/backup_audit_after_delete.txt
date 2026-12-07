@@ -1,0 +1,32 @@
+=== GROUPS ===
+GROUP                                       SRC    MIR  SHA256SUMS    VERIFY
+----------------------------------------------------------------------------
+agent_tool_backup-audit_20261207_222721_     17     17  OK            OK    
+agent_tool_backup-audit_20261207_223840_     26     26  OK            OK    
+m14_1_20261207_011351_                        2      2  MISSING       N/A   
+m14_2_final_20261207_131423_                112    112  OK            OK    
+m14_3_20261207_135229_                       61     61  OK            OK    
+m14_3b_20261207_140847_                      48     48  OK            OK    
+m14_3b_20261207_143111_                     111    111  OK            OK    
+m14_4_20261207_174349_                        0     29  MISSING       N/A   
+m14_4_20261207_174358_                        0     83  SRC_MISSING   OK    
+m14_4_20261207_175007_                       83     83  OK            OK    
+m14_5_20261207_185530_                       84     84  OK            OK    
+m14_5_20261207_192448_                      112    112  OK            OK    
+m14_closure_20261207_192437_                 10     10  OK            OK    
+m40b2_20261122_103808_                        2      2  MISSING       N/A   
+
+=== DISCREPANCIES ===
+  m14_4_20261207_174349_  ONLY_IN_MIRROR  (src=0, mir=29)
+  m14_4_20261207_174358_  ONLY_IN_MIRROR  (src=0, mir=83)
+
+=== SHA256SUMS MISSING ===
+  m14_1_20261207_011351_  (both sides, src=2, mir=2)
+  m40b2_20261122_103808_  (both sides, src=2, mir=2)
+
+=== SHA256 VERIFICATION ===
+  (all verified OK)
+
+=== NON-CONFORMING ===
+  Source: 1106 files
+  Mirror: 0 files

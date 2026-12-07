@@ -1,0 +1,26 @@
+measured 2026-12-01T17:37:47+08:00
+19,20c19,20
+< ActiveEnterTimestamp=Sat 2026-11-28 20:56:18 CST
+< MainPID=887434
+---
+> ActiveEnterTimestamp=Tue 2026-12-01 17:31:24 CST
+> MainPID=3984306
+failed system=0 user=0
+ActiveState=active
+NRestarts=0
+MemoryCurrent=256667648
+MemoryPeak=258752512
+memory.events low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 
+active profile: iq3s (ai-llm-iq3s.service)
+               total        used        free      shared  buff/cache   available
+Mem:              61          20           4           4          42          41
+Swap:             15          14           1
+LISTEN 0      2048       127.0.0.1:54471      0.0.0.0:*    users:(("hermes",pid=3992466,fd=21)) 
+h3 git status same: yes  diff same: yes
+backend/var/dev-project/project.db: OK
+backend/var/qualification-project/project.db: OK
+backend/var/project.db: OK
+lora tree diff lines: 0
+justin:agent 1775 /mnt/c/ai_projects/agent_audit
+agent-job units left: 0
+audit write failures: 0

@@ -1,0 +1,12 @@
+[
+ {"n":1,"kind":"text","q":"亂碼主因是台詞後的長空檔：只改片長就從 87% 降到 0%，這個實驗結果寫在哪份報告？","expect_files":["h3_2/h3_2_report.md"]},
+ {"n":2,"kind":"text","q":"三人聲紋名單校準後 margin_threshold 是多少？","expect_files":["h3_3c0/h3_3c0_report.md"]},
+ {"n":3,"kind":"text","q":"ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修？","expect_files":["h3_3c2_final/e2e3_report.md"]},
+ {"n":4,"kind":"text","q":"Discord 105 個原生 slash 指令是怎麼分類的？封鎖了幾個？","expect_files":["m13/m13_4c_report.md"]},
+ {"n":5,"kind":"text","q":"ws-watch 的告警門檻有哪些：MemAvailable、swap、磁碟用量與 GPU 溫度？","expect_files":["m13/m13_6_report.md"]},
+ {"n":6,"kind":"text","q":"ComfyUI v0.47.1 回歸測試的冷啟動與暖機秒數是多少？","expect_files":["m13/m13_6d_report.md"]},
+ {"n":7,"kind":"audio","q":"closure 抽測片裡 Alberto 說他餓是第幾秒？","expect_files":["H3_3c_closure_preview.mp4"],"expect_time":[3.8,6.9]},
+ {"n":8,"kind":"audio","q":"E2E-3 預覽片裡，有人取笑對方媽媽的燉菜把他拖慢了，這句話是在第幾秒？","expect_files":["E2E3_6min_preview.mp4"],"expect_time":[34.9,40.5]},
+ {"n":9,"kind":"keyword","q":"e833e95 是什麼修改？","expect_files":["closure_report.md","CURRENT_STATE.md","HANDOVER_CLAUDE_PAUSE.md"]},
+ {"n":10,"kind":"keyframe","q":"知識庫裡有沒有哪支影片的畫面看起來像清晨的港口碼頭？在哪支影片、哪個時間範圍？","expect_files":["E2E3_6min_preview.mp4","H3_3c_closure_preview.mp4"]}
+]

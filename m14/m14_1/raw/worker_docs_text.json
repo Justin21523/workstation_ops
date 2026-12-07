@@ -1,0 +1,17 @@
+{
+ "name": "docs_text",
+ "rc": 0,
+ "gpu_index": "0",
+ "pci_bus": "00000000:01:00.0",
+ "vram_baseline_mib": 1094,
+ "vram_peak_mib": 6413,
+ "elapsed_s": 11.2,
+ "memavail_before_kib": 36838408,
+ "memavail_min_kib": 35282496,
+ "memavail_after_kib": 36768556,
+ "vram_after_5s_mib": 1094,
+ "vram_back_to_baseline_s": 5.0,
+ "vram_after_5s_ok": true,
+ "comfy_idle_at_start": true,
+ "worker_stdout_tail": "\nLoading weights:   0%|          | 0/625 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 625/625 [00:00<00:00, 35258.58it/s]\nDefault prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.\n{\"n\": 312, \"kind\": \"doc\", \"device\": \"NVIDIA GeForce RTX 5080\", \"load_s\": 2.93, \"encode_s\": 7.45, \"torch_max_allocated_mib\": 4882.2, \"torch_max_reserved_mib\": 4986.0, \"dtype\": \"bfloat16\", \"norms_min_max\": [0.9977797865867615, 1.002284049987793], \"dim\": 2048}\n"
+}

@@ -1,0 +1,662 @@
+{
+ "calibration": {
+  "luca_first_half_vs_second_half": 0.761,
+  "alberto_first_half_vs_second_half": 0.618,
+  "luca_vs_alberto": 0.248,
+  "luca_short_vs_luca": 0.933,
+  "alberto_short_vs_alberto": 0.855
+ },
+ "lines": {
+  "D6_off_legacy#0": {
+   "speaker": "luca",
+   "luca": 0.569,
+   "alberto": 0.143,
+   "margin": 0.426,
+   "verdict": "correct"
+  },
+  "D6_after_recompile#0": {
+   "speaker": "luca",
+   "luca": 0.603,
+   "alberto": 0.191,
+   "margin": 0.412,
+   "verdict": "correct"
+  },
+  "D1_93001#0": {
+   "speaker": "luca",
+   "luca": 0.562,
+   "alberto": 0.176,
+   "margin": 0.386,
+   "verdict": "correct"
+  },
+  "D1_93002#0": {
+   "speaker": "luca",
+   "luca": 0.514,
+   "alberto": 0.108,
+   "margin": 0.406,
+   "verdict": "correct"
+  },
+  "D1_93003#0": {
+   "speaker": "luca",
+   "luca": 0.571,
+   "alberto": 0.162,
+   "margin": 0.409,
+   "verdict": "correct"
+  },
+  "D1_93004#0": {
+   "speaker": "luca",
+   "luca": 0.591,
+   "alberto": 0.161,
+   "margin": 0.43,
+   "verdict": "correct"
+  },
+  "D1_93005#0": {
+   "speaker": "luca",
+   "luca": 0.616,
+   "alberto": 0.165,
+   "margin": 0.451,
+   "verdict": "correct"
+  },
+  "D1_93006#0": {
+   "speaker": "luca",
+   "luca": 0.482,
+   "alberto": 0.205,
+   "margin": 0.277,
+   "verdict": "correct"
+  },
+  "D1_93007#0": {
+   "speaker": "luca",
+   "luca": 0.58,
+   "alberto": 0.173,
+   "margin": 0.407,
+   "verdict": "correct"
+  },
+  "D1_93008#0": {
+   "speaker": "luca",
+   "luca": 0.65,
+   "alberto": 0.168,
+   "margin": 0.482,
+   "verdict": "correct"
+  },
+  "D3_93001#0": {
+   "speaker": "alberto",
+   "luca": 0.124,
+   "alberto": 0.528,
+   "margin": 0.404,
+   "verdict": "correct"
+  },
+  "D3_93001#1": {
+   "speaker": "luca",
+   "luca": 0.467,
+   "alberto": 0.153,
+   "margin": 0.314,
+   "verdict": "correct"
+  },
+  "D3_93002#0": {
+   "speaker": "alberto",
+   "luca": 0.612,
+   "alberto": 0.195,
+   "margin": -0.417,
+   "verdict": "swapped"
+  },
+  "D3_93002#1": {
+   "speaker": "luca",
+   "luca": 0.574,
+   "alberto": 0.257,
+   "margin": 0.317,
+   "verdict": "correct"
+  },
+  "D3_93003#0": {
+   "speaker": "alberto",
+   "luca": 0.128,
+   "alberto": 0.59,
+   "margin": 0.462,
+   "verdict": "correct"
+  },
+  "D3_93003#1": {
+   "speaker": "luca",
+   "luca": 0.499,
+   "alberto": 0.191,
+   "margin": 0.308,
+   "verdict": "correct"
+  },
+  "D3_93004#0": {
+   "speaker": "alberto",
+   "luca": 0.545,
+   "alberto": 0.119,
+   "margin": -0.426,
+   "verdict": "swapped"
+  },
+  "D3_93004#1": {
+   "speaker": "luca",
+   "luca": 0.115,
+   "alberto": 0.453,
+   "margin": -0.338,
+   "verdict": "swapped"
+  },
+  "D3_93005#0": {
+   "speaker": "alberto",
+   "luca": 0.609,
+   "alberto": 0.176,
+   "margin": -0.433,
+   "verdict": "swapped"
+  },
+  "D3_93005#1": {
+   "speaker": "luca",
+   "luca": 0.509,
+   "alberto": 0.232,
+   "margin": 0.277,
+   "verdict": "correct"
+  },
+  "D3_93006#0": {
+   "speaker": "alberto",
+   "luca": 0.129,
+   "alberto": 0.513,
+   "margin": 0.384,
+   "verdict": "correct"
+  },
+  "D3_93006#1": {
+   "speaker": "luca",
+   "luca": 0.48,
+   "alberto": 0.228,
+   "margin": 0.252,
+   "verdict": "correct"
+  },
+  "D3_93007#0": {
+   "speaker": "alberto",
+   "luca": 0.62,
+   "alberto": 0.212,
+   "margin": -0.408,
+   "verdict": "swapped"
+  },
+  "D3_93007#1": {
+   "speaker": "luca",
+   "luca": 0.467,
+   "alberto": 0.197,
+   "margin": 0.27,
+   "verdict": "correct"
+  },
+  "D3_93008#0": {
+   "speaker": "alberto",
+   "luca": 0.154,
+   "alberto": 0.512,
+   "margin": 0.358,
+   "verdict": "correct"
+  },
+  "D3_93008#1": {
+   "speaker": "luca",
+   "luca": 0.46,
+   "alberto": 0.186,
+   "margin": 0.274,
+   "verdict": "correct"
+  },
+  "D2_roster_original_93001#0": {
+   "speaker": "alberto",
+   "luca": 0.639,
+   "alberto": 0.235,
+   "margin": -0.404,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93001#1": {
+   "speaker": "luca",
+   "luca": 0.531,
+   "alberto": 0.183,
+   "margin": 0.348,
+   "verdict": "correct"
+  },
+  "D2_roster_original_93002#0": {
+   "speaker": "alberto",
+   "luca": 0.557,
+   "alberto": 0.177,
+   "margin": -0.38,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93002#1": {
+   "speaker": "luca",
+   "luca": 0.238,
+   "alberto": 0.617,
+   "margin": -0.379,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93003#0": {
+   "speaker": "alberto",
+   "luca": 0.586,
+   "alberto": 0.246,
+   "margin": -0.34,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93003#1": {
+   "speaker": "luca",
+   "luca": 0.156,
+   "alberto": 0.633,
+   "margin": -0.477,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93004#0": {
+   "speaker": "alberto",
+   "luca": 0.585,
+   "alberto": 0.213,
+   "margin": -0.372,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93004#1": {
+   "speaker": "luca",
+   "luca": 0.133,
+   "alberto": 0.563,
+   "margin": -0.43,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93005#0": {
+   "speaker": "alberto",
+   "luca": 0.589,
+   "alberto": 0.16,
+   "margin": -0.429,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93005#1": {
+   "speaker": "luca",
+   "luca": 0.151,
+   "alberto": 0.537,
+   "margin": -0.386,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93006#0": {
+   "speaker": "alberto",
+   "luca": 0.634,
+   "alberto": 0.202,
+   "margin": -0.432,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93006#1": {
+   "speaker": "luca",
+   "luca": 0.554,
+   "alberto": 0.218,
+   "margin": 0.336,
+   "verdict": "correct"
+  },
+  "D2_roster_original_93007#0": {
+   "speaker": "alberto",
+   "luca": 0.599,
+   "alberto": 0.244,
+   "margin": -0.355,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93007#1": {
+   "speaker": "luca",
+   "luca": 0.2,
+   "alberto": 0.564,
+   "margin": -0.364,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93008#0": {
+   "speaker": "alberto",
+   "luca": 0.544,
+   "alberto": 0.257,
+   "margin": -0.287,
+   "verdict": "swapped"
+  },
+  "D2_roster_original_93008#1": {
+   "speaker": "luca",
+   "luca": 0.547,
+   "alberto": 0.211,
+   "margin": 0.336,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93001#0": {
+   "speaker": "alberto",
+   "luca": 0.143,
+   "alberto": 0.488,
+   "margin": 0.345,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93001#1": {
+   "speaker": "luca",
+   "luca": 0.53,
+   "alberto": 0.175,
+   "margin": 0.355,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93002#0": {
+   "speaker": "alberto",
+   "luca": 0.641,
+   "alberto": 0.246,
+   "margin": -0.395,
+   "verdict": "swapped"
+  },
+  "D2_roster_derived_93002#1": {
+   "speaker": "luca",
+   "luca": 0.463,
+   "alberto": 0.141,
+   "margin": 0.322,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93003#0": {
+   "speaker": "alberto",
+   "luca": 0.106,
+   "alberto": 0.507,
+   "margin": 0.401,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93003#1": {
+   "speaker": "luca",
+   "luca": 0.427,
+   "alberto": 0.134,
+   "margin": 0.293,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93004#0": {
+   "speaker": "alberto",
+   "luca": 0.501,
+   "alberto": 0.158,
+   "margin": -0.343,
+   "verdict": "swapped"
+  },
+  "D2_roster_derived_93004#1": {
+   "speaker": "luca",
+   "luca": 0.435,
+   "alberto": 0.097,
+   "margin": 0.338,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93005#0": {
+   "speaker": "alberto",
+   "luca": 0.571,
+   "alberto": 0.161,
+   "margin": -0.41,
+   "verdict": "swapped"
+  },
+  "D2_roster_derived_93005#1": {
+   "speaker": "luca",
+   "luca": 0.438,
+   "alberto": 0.108,
+   "margin": 0.33,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93006#0": {
+   "speaker": "alberto",
+   "luca": 0.218,
+   "alberto": 0.55,
+   "margin": 0.332,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93006#1": {
+   "speaker": "luca",
+   "luca": 0.429,
+   "alberto": 0.172,
+   "margin": 0.257,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93007#0": {
+   "speaker": "alberto",
+   "luca": 0.582,
+   "alberto": 0.16,
+   "margin": -0.422,
+   "verdict": "swapped"
+  },
+  "D2_roster_derived_93007#1": {
+   "speaker": "luca",
+   "luca": 0.44,
+   "alberto": 0.168,
+   "margin": 0.272,
+   "verdict": "correct"
+  },
+  "D2_roster_derived_93008#0": {
+   "speaker": "alberto",
+   "luca": 0.624,
+   "alberto": 0.223,
+   "margin": -0.401,
+   "verdict": "swapped"
+  },
+  "D2_roster_derived_93008#1": {
+   "speaker": "luca",
+   "luca": 0.462,
+   "alberto": 0.153,
+   "margin": 0.309,
+   "verdict": "correct"
+  },
+  "D2_speaking_original_93001#0": {
+   "speaker": "alberto",
+   "luca": 0.622,
+   "alberto": 0.215,
+   "margin": -0.407,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93001#1": {
+   "speaker": "luca",
+   "luca": 0.569,
+   "alberto": 0.202,
+   "margin": 0.367,
+   "verdict": "correct"
+  },
+  "D2_speaking_original_93002#0": {
+   "speaker": "alberto",
+   "luca": 0.602,
+   "alberto": 0.165,
+   "margin": -0.437,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93002#1": {
+   "speaker": "luca",
+   "luca": 0.54,
+   "alberto": 0.235,
+   "margin": 0.305,
+   "verdict": "correct"
+  },
+  "D2_speaking_original_93003#0": {
+   "speaker": "alberto",
+   "luca": 0.562,
+   "alberto": 0.207,
+   "margin": -0.355,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93003#1": {
+   "speaker": "luca",
+   "luca": 0.219,
+   "alberto": 0.542,
+   "margin": -0.323,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93004#0": {
+   "speaker": "alberto",
+   "luca": 0.669,
+   "alberto": 0.2,
+   "margin": -0.469,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93004#1": {
+   "speaker": "luca",
+   "luca": 0.165,
+   "alberto": 0.53,
+   "margin": -0.365,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93005#0": {
+   "speaker": "alberto",
+   "luca": 0.653,
+   "alberto": 0.267,
+   "margin": -0.386,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93005#1": {
+   "speaker": "luca",
+   "luca": 0.614,
+   "alberto": 0.206,
+   "margin": 0.408,
+   "verdict": "correct"
+  },
+  "D2_speaking_original_93006#0": {
+   "speaker": "alberto",
+   "luca": 0.67,
+   "alberto": 0.274,
+   "margin": -0.396,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93006#1": {
+   "speaker": "luca",
+   "luca": 0.512,
+   "alberto": 0.165,
+   "margin": 0.347,
+   "verdict": "correct"
+  },
+  "D2_speaking_original_93007#0": {
+   "speaker": "alberto",
+   "luca": 0.553,
+   "alberto": 0.189,
+   "margin": -0.364,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93007#1": {
+   "speaker": "luca",
+   "luca": 0.596,
+   "alberto": 0.274,
+   "margin": 0.322,
+   "verdict": "correct"
+  },
+  "D2_speaking_original_93008#0": {
+   "speaker": "alberto",
+   "luca": 0.489,
+   "alberto": 0.206,
+   "margin": -0.283,
+   "verdict": "swapped"
+  },
+  "D2_speaking_original_93008#1": {
+   "speaker": "luca",
+   "luca": 0.521,
+   "alberto": 0.18,
+   "margin": 0.341,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93001#0": {
+   "speaker": "alberto",
+   "luca": 0.603,
+   "alberto": 0.217,
+   "margin": -0.386,
+   "verdict": "swapped"
+  },
+  "D2_speaking_derived_93001#1": {
+   "speaker": "luca",
+   "luca": 0.586,
+   "alberto": 0.245,
+   "margin": 0.341,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93002#0": {
+   "speaker": "alberto",
+   "luca": 0.579,
+   "alberto": 0.216,
+   "margin": -0.363,
+   "verdict": "swapped"
+  },
+  "D2_speaking_derived_93002#1": {
+   "speaker": "luca",
+   "luca": 0.25,
+   "alberto": 0.568,
+   "margin": -0.318,
+   "verdict": "swapped"
+  },
+  "D2_speaking_derived_93003#0": {
+   "speaker": "alberto",
+   "luca": 0.088,
+   "alberto": 0.498,
+   "margin": 0.41,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93003#1": {
+   "speaker": "luca",
+   "luca": 0.391,
+   "alberto": 0.241,
+   "margin": 0.15,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93004#0": {
+   "speaker": "alberto",
+   "luca": 0.568,
+   "alberto": 0.151,
+   "margin": -0.417,
+   "verdict": "swapped"
+  },
+  "D2_speaking_derived_93004#1": {
+   "speaker": "luca",
+   "luca": 0.127,
+   "alberto": 0.495,
+   "margin": -0.368,
+   "verdict": "swapped"
+  },
+  "D2_speaking_derived_93005#0": {
+   "speaker": "alberto",
+   "luca": 0.072,
+   "alberto": 0.511,
+   "margin": 0.439,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93005#1": {
+   "speaker": "luca",
+   "luca": 0.445,
+   "alberto": 0.171,
+   "margin": 0.274,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93006#0": {
+   "speaker": "alberto",
+   "luca": 0.167,
+   "alberto": 0.62,
+   "margin": 0.453,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93006#1": {
+   "speaker": "luca",
+   "luca": 0.509,
+   "alberto": 0.254,
+   "margin": 0.255,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93007#0": {
+   "speaker": "alberto",
+   "luca": 0.143,
+   "alberto": 0.471,
+   "margin": 0.328,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93007#1": {
+   "speaker": "luca",
+   "luca": 0.493,
+   "alberto": 0.271,
+   "margin": 0.222,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93008#0": {
+   "speaker": "alberto",
+   "luca": 0.146,
+   "alberto": 0.516,
+   "margin": 0.37,
+   "verdict": "correct"
+  },
+  "D2_speaking_derived_93008#1": {
+   "speaker": "luca",
+   "luca": 0.475,
+   "alberto": 0.156,
+   "margin": 0.319,
+   "verdict": "correct"
+  },
+  "D4_clip1#0": {
+   "speaker": "alberto",
+   "luca": 0.152,
+   "alberto": 0.575,
+   "margin": 0.423,
+   "verdict": "correct"
+  },
+  "D4_clip2#0": {
+   "speaker": "luca",
+   "luca": 0.545,
+   "alberto": 0.175,
+   "margin": 0.37,
+   "verdict": "correct"
+  },
+  "D4_clip3#0": {
+   "speaker": "alberto",
+   "luca": 0.086,
+   "alberto": 0.539,
+   "margin": 0.453,
+   "verdict": "correct"
+  }
+ }
+}

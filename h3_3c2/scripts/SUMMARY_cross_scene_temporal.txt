@@ -1,0 +1,6 @@
+H3-3c-2 Stage 2A bugfix: 跨場景切換 (r5-v3 NEW_SCENE_REESTABLISH) 授權時間過渡並清除前一場景結尾狀態
+
+1. backend/src/h3_studio/planning/h3_prompt_v3/apply.py:
+   - apply_v3_scene_packet_authority 在 prompt_compiler='v3' 且跨場景切換 (changed 或 NEW_SCENE_REESTABLISH) 時，自動設定 clip_planning_envelope["temporal_transition_authorized"]=True 並清空來自前一場景的 previous_actual_ending_state，防止 sunset -> daytime 等合法換場被 FUTURE_TEMPORAL_CONTEXT_LEAK 阻擋；開關 off 時完全不影響原有流程。
+2. backend/tests/test_h3_3c2_cross_scene_temporal.py:
+   - 驗證跨場景 sunset -> daytime 清空前場景 ending state、授權過渡且開關 off 時維持零改動。

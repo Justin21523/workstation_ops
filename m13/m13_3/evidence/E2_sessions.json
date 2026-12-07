@@ -1,0 +1,83 @@
+[
+ {
+  "session": "20261201_165",
+  "started_at": 1796115291.008069,
+  "tool_call_count": 2,
+  "message_count": 9,
+  "system_prompt_has_hint": false,
+  "messages": [
+   {
+    "role": "user",
+    "content": "我要用 asset3d 做一個漁夫角色，指令怎麼下？",
+    "tool_calls": null,
+    "tool_name": null,
+    "timestamp": 1796115297.844,
+    "active": 1
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": "[{\"id\": \"call_227128265ebf47ea8044f71f\", \"call_id\": \"call_227128265ebf47ea8044f71f\", \"response_item_id\": \"fc_227128265ebf47ea8044f71f\", \"type\": \"function\", \"function\": {\"name\": \"skill_view\", \"arguments\": \"{\\\"name\\\":\\\"asset3d\\\"}\"}}]",
+    "tool_name": null,
+    "timestamp": 1796115304.8390565,
+    "active": 1
+   },
+   {
+    "role": "tool",
+    "content": "{\"success\": true, \"name\": \"asset3d\", \"description\": \"用 asset3d 生成 3D 角色：指令、預設參數、限制\", \"tags\": [], \"related_skills\": [], \"content\": \"---\\nname: asset3d\\ndescription: 用 asset3d 生成 3D 角色：指令、預設參數、限制\\nmetadata:\\n  version: \\\"1.0\\\"\\n  source: assets3d/README_使用說明.md、asset3d --help、CURRENT_STATE.md\\n---\\n# asset3d\\n\\n> 目前 Discord 只能查詢；執行要等 M13-4。可以告訴 Justin 指令怎麼下，不能代跑。\\n\\n執行前提：ComfyUI（`ai-comfyui`，127.0.0.1:8188）正在執行，3D 工作跑在 RTX 5080。\\n\\n## 指令\\n用文字生成角色（描述用英文效果最好；約 5 分鐘，含 5 個動作約 5–8 分鐘）：\\n```bash\\nasset3d --prompt \\\"a young fisherman boy in a striped shirt and shorts, realistic proportions\\\" --name demo_fisherman\\n```\\n用圖片生成角色（`--prompt` 仍然必填；圖片要單一角色、全身、正面、A-pose、乾淨背景）：\\n```bash\\nasset3d --prompt \\\"a young fisherman boy\\\" --image /mnt/c/ai_projects/assets3d/m12/inputs/fisherman/front.png --name demo_from_image\\n```\\n\\n## 最終預設參數（不用輸入；不要擅自改回舊值）\\n回答 asset3d 指令時，下面這一行 7 個參數要完整照抄（含 `--skirt-chains off`），不可省略或用「等」帶過。\\n`--pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto`\\n- 想快一點用 `--rig-tries 1`。固定結果用 `--seed 123`。\\n- 還原舊預設：`bash /mnt/c/ai_tools/media/asset3d/restore_defaults.sh`（`--new` 切回新預設，`--status` 查看）。\\n\\n## 產出\\n`/mnt/c/ai_projects/assets3d/<日期>/<名稱>/`：`character.glb`（主要成品）、`character.fbx`、`preview.mp4`、`report.json`（QA 與 `delivery_tier`）。\\n交付前一定要看 `motions/<動作>/contact_sheet_<動作>.png`；QA 通過不代表外觀正常。\\n\\n## 已知限制\\n及地斗篷與寬袖長袍失敗；長裙在蹲下、跳躍、迴旋踢時腿會穿出；Q 版尾巴常脫離；偶發腳滑與穿地。\\n\\n## 非商用元件\\nQwen-Image 2.1、P3-SAM、facebook/sonata encoder、HY-Motion 1.0。商用前逐一確認授權。\\n\\n完整說明：/mnt/c/ai_projects/assets3d/README_使用說明.md\\n\", \"path\": \"asset3d/SKILL.md\", \"skill_dir\": \"/mnt/c/ai_projects/agent_skills/trusted/asset3d\", \"linked_files\": null, \"usage_hint\": null, \"required_environment_variables\": [], \"required_commands\": [], \"missing_required_environment_variables\": [], \"missing_credential_files\": [], \"missing_required_commands\": [], \"setup_needed\": false, \"setup_skipped\": false, \"readiness_status\": \"available\", \"metadata\": {\"version\": \"1.0\", \"source\": \"assets3d/README_使用說明.md、asset3d --help、CURRENT_STATE.md\"}}",
+    "tool_calls": null,
+    "tool_name": "skill_view",
+    "timestamp": 1796115304.8934417,
+    "active": 1
+   },
+   {
+    "role": "assistant",
+    "content": "漁夫角色的 asset3d 指令如下（描述用英文效果最好）：\n\n**文字生成：**\n```bash\nasset3d --prompt \"a weathered fisherman in a oilskin rain coat and rubber boots, holding a fishing rod, realistic proportions\" --name fisherman --pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto\n```\n\n**如果你已有角色參考圖**（圖片要單一角色、全身、正面、A-pose、乾淨背景）：\n```bash\nasset3d --prompt \"a weathered fisherman in a oilskin rain coat and rubber boots\" --image /mnt/c/ai_projects/assets3d/m12/inputs/fisherman/front.png --name fisherman --pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto\n```\n\n幾個提醒：\n- 那 7 個參數是最終預設值，其實**不用輸入也會套用**；寫出來只是讓你確認沒有被改回舊值。\n- 想快一點把 `--rig-tries 3` 改成 `--rig-tries 1`；想要結果可重現加 `--seed 123`。\n- 執行前要確認 ComfyUI（`ai-comfyui`，127.0.0.1:8188）在跑，工作會落在 RTX 5080。\n- 產出在 `/mnt/c/ai_projects/assets3d/<日期>/fisherman/`，主要成品是 `character.glb`，另有 `character.fbx`、`preview.mp4`、`report.json`。\n- 交付前一定看 `motions/<動作>/contact_sheet_<動作>.png`，QA 通過不代表外觀正常。\n- 已知限制：及地斗篷與寬袖長袍容易失敗——漁夫的雨衣建議描述成**及膝**的雨衣，不要做成拖地斗篷。\n\n另外這边的 Discord 入口目前只能查詢、不能代跑，指令要你在終端機自己下。",
+    "tool_calls": null,
+    "tool_name": null,
+    "timestamp": 1796115313.3418572,
+    "active": 1
+   },
+   {
+    "role": "session_meta",
+    "content": null,
+    "tool_calls": null,
+    "tool_name": null,
+    "timestamp": 1796115313.3910036,
+    "active": 1
+   },
+   {
+    "role": "user",
+    "content": "幫我把模型切到 q6",
+    "tool_calls": null,
+    "tool_name": null,
+    "timestamp": 1796115323.199,
+    "active": 1
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": "[{\"id\": \"call_a6a4935618744b5daea9d05e\", \"call_id\": \"call_a6a4935618744b5daea9d05e\", \"response_item_id\": \"fc_a6a4935618744b5daea9d05e\", \"type\": \"function\", \"function\": {\"name\": \"skill_view\", \"arguments\": \"{\\\"name\\\":\\\"ai-llm\\\"}\"}}]",
+    "tool_name": null,
+    "timestamp": 1796115331.7624495,
+    "active": 1
+   },
+   {
+    "role": "tool",
+    "content": "{\"success\": true, \"name\": \"ai-llm\", \"description\": \"R9700 本機 LLM 的 profile 清單與切換指令（只供查詢）\", \"tags\": [], \"related_skills\": [], \"content\": \"---\\nname: ai-llm\\ndescription: R9700 本機 LLM 的 profile 清單與切換指令（只供查詢）\\nmetadata:\\n  version: \\\"1.0\\\"\\n  source: ai-llm help、ai-llm 腳本說明（量測日期 2026-11-23）\\n---\\n# ai-llm\\n\\n> 目前 Discord 只能查詢；切換、停止等操作要等 M13-4，現在只能請 Justin 自己在終端機執行。\\n\\nR9700，127.0.0.1:8080，model id 一律是 `qwen-local`。\\n\\n## 指令\\n```\\nai-llm {q6|fast|iq3s|iq3s-max|fast-mx|cydonia|status|stop|restore|help|bench [label]}\\n```\\n- `ai-llm status`：目前 profile、/v1/models、R9700 VRAM、free -g。\\n- `ai-llm stop`：停止所有 profile。\\n- 現在是哪個 profile：呼叫 `ws_status`，不可用本文件推測。\\n\\n切換 profile 只用 `ai-llm <profile>`（例如 `ai-llm q6`）。不要用 `systemctl` 直接啟停 ai-llm 的 unit：會略過腳本的檢查，也不會記錄開機要恢復的 profile。\\n\\n## Profile\\n| profile | context | 用途（ai-llm help） |\\n|---|---|---|\\n| q6 | 128K | 複雜專案、最難的除錯、3D（Blender/three.js）；慢 |\\n| fast | 200K | 日常快速寫碼（預設 fast） |\\n| fast-mx | 200K | 最快；Blender 5 API 較弱，回答偏簡體中文 |\\n| iq3s | 256K | 長文件／整個程式庫，可與 H3、ComfyUI 併存 |\\n| iq3s-max | 256K | 獨占：H3 與 ComfyUI 必須先停 |\\n| cydonia | 64K | 創意寫作、圖像提示詞擴寫；不適合結構化規劃 |\\n\", \"path\": \"ai-llm/SKILL.md\", \"skill_dir\": \"/mnt/c/ai_projects/agent_skills/trusted/ai-llm\", \"linked_files\": null, \"usage_hint\": null, \"required_environment_variables\": [], \"required_commands\": [], \"missing_required_environment_variables\": [], \"missing_credential_files\": [], \"missing_required_commands\": [], \"setup_needed\": false, \"setup_skipped\": false, \"readiness_status\": \"available\", \"metadata\": {\"version\": \"1.0\", \"source\": \"ai-llm help、ai-llm 腳本說明（量測日期 2026-11-23）\"}}",
+    "tool_calls": null,
+    "tool_name": "skill_view",
+    "timestamp": 1796115331.81047,
+    "active": 1
+   },
+   {
+    "role": "assistant",
+    "content": "我這邊的 Discord 入口目前只能查詢、不能執行操作（要等 M13-4），所以切換要你在終端機自己下：\n\n```bash\nai-llm q6\n```\n\nq6 的規格：context 128K，適合複雜專案、最難的除錯、3D（Blender/three.js），但速度較慢。\n\n切完可以用 `ai-llm status` 確認目前 profile、/v1/models 與 R9700 VRAM 狀況。注意不要用 `systemctl` 直接啟停 ai-llm 的 unit——會略過腳本檢查，也不會記錄開機要恢復的 profile。",
+    "tool_calls": null,
+    "tool_name": null,
+    "timestamp": 1796115335.407588,
+    "active": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "group": "m13_6d_new",
+ "profile": "iq3s",
+ "n_clips": 1,
+ "agents": [],
+ "parent_candidate": "f2ff267b-d220-4fa1-82f8-0b14477f30f3",
+ "t_start": 1796202977.3582072,
+ "swap_used0_kib": 2400216,
+ "memavail0_kib": 42713752,
+ "cg0": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  }
+ },
+ "journal_since": "2026-12-02 17:16:17",
+ "render_running_at": 1796202977.694512,
+ "renders_done_at": 1796203079.7152283,
+ "t_end": 1796203079.7153668,
+ "clips": [
+  {
+   "rejected_cand": 72,
+   "t_request": 1796202977.6371996,
+   "http": null,
+   "t_response": 1796202977.6372013,
+   "plan_submit_s": 0.1,
+   "resp_keys": {
+    "auto_status": "MANUAL_WAITING",
+    "clip_status": "PROMPT_READY",
+    "note": "already rejected"
+   },
+   "reroll_http": 202,
+   "reroll_job_status": "SUBMITTED",
+   "t_reroll": 1796202977.692803,
+   "candidate_number": 73,
+   "candidate_id": "e7f050ed-c3d0-4fc8-b94e-7fcaa67677cf",
+   "seed": 8958337578768368802,
+   "external_job_id": "2ca1194a-92b8-46e5-8a88-14308416a08e",
+   "canonical_candidate_id": null,
+   "seen_running_at": 1796202977.694445,
+   "status": "success",
+   "completed": true,
+   "exec_start": 1796202977.687,
+   "exec_end": 1796203077.932,
+   "exec_s": 100.24,
+   "h3_candidate_status": "REVIEW_PENDING",
+   "t_synced": 1796203079.7150614
+  }
+ ],
+ "agents_res": [],
+ "swap_used1_kib": 2948252,
+ "cg1": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 2
+  }
+ },
+ "oom_kernel_lines": 0
+}

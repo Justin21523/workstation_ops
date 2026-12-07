@@ -1,0 +1,3816 @@
+{
+  "episodes": {
+    "showcase_a": {
+      "episode_id": "015fecfb-d36f-4733-9dc9-7dd5925fcb04",
+      "preview_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2_cam/previews/Showcase_A_camera_moves.mp4",
+      "assembly_output_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0169/67c1636c-9573-4be8-a41d-f62576d01f89/preview.mp4",
+      "assembly_passed": true,
+      "ffprobe_audit": {
+        "frames": 713,
+        "v_dur_s": 29.7083,
+        "a_dur_s": 29.708,
+        "av_diff_ms": 0.333,
+        "max_frame_delta_err_ms": 0.001,
+        "delta_gt_5ms_count": 0,
+        "blackdetect_events": []
+      },
+      "same_scene_join_timestamps": [
+        4.4583,
+        9.4167,
+        15.0833,
+        20.0417,
+        25.0
+      ],
+      "preview_same_scene_join_qc": {
+        "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2_cam/previews/Showcase_A_camera_moves.mp4",
+        "join_verdict": "FAIL_JOIN",
+        "joins": [
+          {
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9509,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "tracking"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0044,
+              "s2": 0.0027
+            },
+            "max_shift": 0.0044,
+            "mouth_pairs": {
+              "s1": [
+                0.0041,
+                0.0053
+              ],
+              "s2": [
+                0.0038,
+                0.0078
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0013,
+              "s2": 0.004
+            },
+            "max_mouth_jump": 0.004,
+            "join_index": 1,
+            "at_sec": 4.458,
+            "frame_a": 106,
+            "frame_b": 107
+          },
+          {
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9669,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "tracking"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "orbit_left"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0035,
+              "s2": 0.0129
+            },
+            "max_shift": 0.0129,
+            "mouth_pairs": {
+              "s1": [
+                0.0005,
+                0.0043
+              ],
+              "s2": [
+                0.004,
+                0.0058
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0039,
+              "s2": 0.0018
+            },
+            "max_mouth_jump": 0.0039,
+            "join_index": 2,
+            "at_sec": 9.417,
+            "frame_a": 225,
+            "frame_b": 226
+          },
+          {
+            "verdict": "FAIL_JOIN",
+            "reasons": [
+              "cast_change(missing=[],appeared=['s2'])"
+            ],
+            "scene_sim": 0.9747,
+            "faces_a": 2,
+            "faces_b": 3,
+            "window_faces_a": 2,
+            "window_faces_b": 3,
+            "missing": [],
+            "appeared": [
+              "s2"
+            ],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "orbit_left"
+              },
+              "next": {
+                "shot_size": "close_up",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0055,
+              "s3": 0.0015
+            },
+            "max_shift": 0.0055,
+            "mouth_pairs": {
+              "s1": [
+                0.0781,
+                0.0484
+              ],
+              "s3": [
+                0.0045,
+                0.0017
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0297,
+              "s3": 0.0028
+            },
+            "max_mouth_jump": 0.0297,
+            "join_index": 3,
+            "at_sec": 15.083,
+            "frame_a": 361,
+            "frame_b": 362
+          },
+          {
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9712,
+            "faces_a": 3,
+            "faces_b": 3,
+            "window_faces_a": 3,
+            "window_faces_b": 3,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "close_up",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "low_angle",
+                "camera_movement": "tilt_up"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0031,
+              "s2": 0.0063,
+              "s3": 0.0063
+            },
+            "max_shift": 0.0063,
+            "mouth_pairs": {
+              "s1": [
+                0.0627,
+                0.0198
+              ],
+              "s2": [
+                0.0035,
+                0.0053
+              ],
+              "s3": [
+                0.003,
+                0.0016
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0429,
+              "s2": 0.0018,
+              "s3": 0.0014
+            },
+            "max_mouth_jump": 0.0429,
+            "join_index": 4,
+            "at_sec": 20.042,
+            "frame_a": 480,
+            "frame_b": 481
+          },
+          {
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9799,
+            "faces_a": 3,
+            "faces_b": 3,
+            "window_faces_a": 3,
+            "window_faces_b": 3,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "low_angle",
+                "camera_movement": "tilt_up"
+              },
+              "next": {
+                "shot_size": "wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "pull_out"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0023,
+              "s2": 0.0025,
+              "s3": 0.0027
+            },
+            "max_shift": 0.0027,
+            "mouth_pairs": {
+              "s1": [
+                0.0084,
+                0.0082
+              ],
+              "s2": [
+                0.0433,
+                0.0251
+              ],
+              "s3": [
+                0.0057,
+                0.0037
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0002,
+              "s2": 0.0182,
+              "s3": 0.002
+            },
+            "max_mouth_jump": 0.0182,
+            "join_index": 5,
+            "at_sec": 25.0,
+            "frame_a": 599,
+            "frame_b": 600
+          }
+        ]
+      },
+      "cross_scene_transitions": [],
+      "media_trims": [
+        {
+          "clip_index": 1,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.458333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.0,
+            "trim_cut_mp4_frames": 107
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 107,
+            "start_sec": 0.0,
+            "end_sec": 4.458333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": 0.898,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.898,
+            "out": 3.98,
+            "words": [
+              [
+                0.0,
+                1.02
+              ],
+              [
+                1.02,
+                1.14
+              ],
+              [
+                1.14,
+                1.24
+              ],
+              [
+                1.24,
+                1.56
+              ],
+              [
+                1.56,
+                2.34
+              ],
+              [
+                2.34,
+                2.7
+              ],
+              [
+                2.7,
+                2.92
+              ],
+              [
+                2.92,
+                3.14
+              ],
+              [
+                3.14,
+                3.64
+              ],
+              [
+                3.64,
+                3.98
+              ]
+            ],
+            "first": "s2",
+            "last": "s2"
+          }
+        },
+        {
+          "clip_index": 2,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.958333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.1e-05,
+            "trim_cut_mp4_frames": 119
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 119,
+            "start_sec": 0.0,
+            "end_sec": 4.958333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 1.474,
+            "out": 4.58,
+            "words": [
+              [
+                1.0800000000000005,
+                1.6
+              ],
+              [
+                1.6,
+                1.78
+              ],
+              [
+                1.78,
+                2.1
+              ],
+              [
+                2.1,
+                2.58
+              ],
+              [
+                2.58,
+                2.9
+              ],
+              [
+                3.1,
+                3.46
+              ],
+              [
+                3.46,
+                3.6
+              ],
+              [
+                3.6,
+                3.82
+              ],
+              [
+                3.82,
+                4.12
+              ],
+              [
+                4.12,
+                4.32
+              ],
+              [
+                4.32,
+                4.58
+              ]
+            ],
+            "first": "s1",
+            "last": "s1"
+          }
+        },
+        {
+          "clip_index": 3,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 5.666667,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.0,
+            "trim_cut_mp4_frames": 136
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 136,
+            "start_sec": 0.0,
+            "end_sec": 5.666667
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 1.89,
+            "out": 5.18,
+            "words": [
+              [
+                1.4800000000000004,
+                2.0
+              ],
+              [
+                2.0,
+                2.46
+              ],
+              [
+                2.68,
+                2.86
+              ],
+              [
+                2.86,
+                3.12
+              ],
+              [
+                3.24,
+                3.56
+              ],
+              [
+                3.56,
+                3.82
+              ],
+              [
+                3.82,
+                4.08
+              ],
+              [
+                4.08,
+                4.44
+              ],
+              [
+                4.44,
+                4.7
+              ],
+              [
+                4.7,
+                4.84
+              ],
+              [
+                4.84,
+                4.96
+              ],
+              [
+                4.96,
+                5.18
+              ]
+            ],
+            "first": "s3",
+            "last": "s3"
+          }
+        },
+        {
+          "clip_index": 4,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.958333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.1e-05,
+            "trim_cut_mp4_frames": 119
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 119,
+            "start_sec": 0.0,
+            "end_sec": 4.958333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.546,
+            "out": 4.62,
+            "words": [
+              [
+                0.0,
+                0.92
+              ],
+              [
+                0.92,
+                1.56
+              ],
+              [
+                1.56,
+                1.84
+              ],
+              [
+                1.84,
+                2.04
+              ],
+              [
+                2.04,
+                2.44
+              ],
+              [
+                2.44,
+                2.8
+              ],
+              [
+                2.8,
+                3.22
+              ],
+              [
+                3.22,
+                3.8
+              ],
+              [
+                3.8,
+                4.2
+              ],
+              [
+                4.2,
+                4.46
+              ],
+              [
+                4.46,
+                4.62
+              ]
+            ],
+            "first": "s1",
+            "last": "s1"
+          }
+        },
+        {
+          "clip_index": 5,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.958333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.1e-05,
+            "trim_cut_mp4_frames": 119
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 119,
+            "start_sec": 0.0,
+            "end_sec": 4.958333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.482,
+            "out": 4.42,
+            "words": [
+              [
+                0.0,
+                0.54
+              ],
+              [
+                0.54,
+                0.76
+              ],
+              [
+                0.76,
+                1.08
+              ],
+              [
+                1.08,
+                1.5
+              ],
+              [
+                1.5,
+                2.1
+              ],
+              [
+                2.1,
+                2.34
+              ],
+              [
+                2.34,
+                2.58
+              ],
+              [
+                2.58,
+                3.14
+              ],
+              [
+                3.48,
+                4.04
+              ],
+              [
+                4.04,
+                4.22
+              ],
+              [
+                4.22,
+                4.42
+              ]
+            ],
+            "first": "s2",
+            "last": "s2"
+          }
+        },
+        {
+          "clip_index": 6,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.67,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.288
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 113,
+            "start_sec": 0.0,
+            "end_sec": 4.708333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.546,
+            "out": 4.32,
+            "words": [
+              [
+                0.0,
+                0.78
+              ],
+              [
+                0.78,
+                1.04
+              ],
+              [
+                1.04,
+                1.2
+              ],
+              [
+                1.2,
+                1.48
+              ],
+              [
+                1.48,
+                1.86
+              ],
+              [
+                2.08,
+                2.58
+              ],
+              [
+                2.58,
+                2.82
+              ],
+              [
+                2.82,
+                3.14
+              ],
+              [
+                3.14,
+                3.6
+              ],
+              [
+                3.6,
+                4.02
+              ],
+              [
+                4.02,
+                4.32
+              ]
+            ],
+            "first": "s3",
+            "last": "s3"
+          }
+        }
+      ],
+      "clips": [
+        {
+          "clip_index": 1,
+          "clip_id": "587508b0-ae3f-45a4-85dc-2ee732384562",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "START",
+            "speaker": "s2",
+            "present": [
+              "s1",
+              "s2"
+            ],
+            "shot_size": "wide",
+            "camera_angle": "eye_level",
+            "camera_movement": "push_in",
+            "camera": "Wide shot, the camera pushes in slowly toward Luca and Alberto on the stone pier.",
+            "actions": "Alberto waves warmly in greeting as Luca stands beside him along the harbor breakwater.",
+            "text": "Look at the tide rolling in along the breakwater today!",
+            "blocking": [
+              [
+                "s2",
+                "left",
+                "left"
+              ],
+              [
+                "s1",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "final_candidate_id": "a83112b7-9330-4596-9dcd-cb1ce649c5fc",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "a83112b7-9330-4596-9dcd-cb1ce649c5fc",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_001/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "Look at the tide rolling in along the breakwater today!",
+                "span": [
+                  0.0,
+                  3.98
+                ],
+                "seconds": 3.98,
+                "similarity": {
+                  "alberto": 0.628,
+                  "luca": 0.084,
+                  "marta_test": 0.073
+                },
+                "margin": 0.544,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Look at the tide rolling in along the breakwater today.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.898,
+            "speech_out": 3.98,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.02,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.0243,
+                "others": 0.00864,
+                "reason": null
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 0,
+            "at": "2026-12-06T10:35:07"
+          },
+          "final_qc": {
+            "candidate_id": "a83112b7-9330-4596-9dcd-cb1ce649c5fc",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_001/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "Look at the tide rolling in along the breakwater today!",
+                "span": [
+                  0.0,
+                  3.98
+                ],
+                "seconds": 3.98,
+                "similarity": {
+                  "alberto": 0.628,
+                  "luca": 0.084,
+                  "marta_test": 0.073
+                },
+                "margin": 0.544,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Look at the tide rolling in along the breakwater today.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.898,
+            "speech_out": 3.98,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.02,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.0243,
+                "others": 0.00864,
+                "reason": null
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 0,
+            "at": "2026-12-06T10:35:07"
+          },
+          "trim_state": {
+            "speech_in": 0.898,
+            "speech_out": 3.98,
+            "trim_cut_frames": 107,
+            "trim_latent_path": null,
+            "video_context": null,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000001.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000001.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 107,
+              "source_context_frames": 0,
+              "trim_cut_mp4_frames": 107,
+              "latent_frames": 107,
+              "mp4_frames": 107
+            }
+          },
+          "join_qc_single": null
+        },
+        {
+          "clip_index": 2,
+          "clip_id": "4df51450-d54b-438e-b884-ecad0ce90030",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s1",
+            "present": [
+              "s1",
+              "s2"
+            ],
+            "shot_size": "medium",
+            "camera_angle": "eye_level",
+            "camera_movement": "tracking",
+            "camera": "Medium shot, the camera pans right in a smooth tracking shot following Luca.",
+            "actions": "Luca walks forward two steps toward the stone edge and points across the sparkling bay.",
+            "text": "Look out past those rocks where the green buoy is drifting.",
+            "blocking": [
+              [
+                "s1",
+                "right",
+                "center"
+              ],
+              [
+                "s2",
+                "left",
+                "left"
+              ]
+            ]
+          },
+          "final_candidate_id": "b090e4d5-dc80-4c9e-9549-faad9e44922f",
+          "attempts": 3,
+          "rerolls": 2,
+          "first_attempt_qc": {
+            "candidate_id": "3a763145-63f3-483d-81f7-d33cc50d04a4",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_002/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [
+              "join"
+            ],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Look out past those rocks where the green buoy is drifting.",
+                "span": [
+                  0.0,
+                  2.9
+                ],
+                "seconds": 2.9,
+                "similarity": {
+                  "alberto": 0.202,
+                  "luca": 0.722,
+                  "marta_test": 0.05
+                },
+                "margin": 0.52,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Look out past those rocks, where the green buoy is drifting.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.258,
+            "speech_out": 2.9,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.08,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "PASS",
+                "own": 0.02522,
+                "others": 0.00576,
+                "reason": null
+              }
+            ],
+            "join": "FAIL_JOIN",
+            "join_detail": {
+              "scene_sim": 0.9888,
+              "max_shift": 0.0083,
+              "max_mouth_jump": 0.0028,
+              "reasons": [
+                "cast_change(missing=[],appeared=['s3'])"
+              ],
+              "frame_a": 106,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:37:24"
+          },
+          "final_qc": {
+            "candidate_id": "b090e4d5-dc80-4c9e-9549-faad9e44922f",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_002/candidate_003_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Look out past those rocks where the green buoy is drifting.",
+                "span": [
+                  1.08,
+                  4.58
+                ],
+                "seconds": 3.5,
+                "similarity": {
+                  "alberto": 0.218,
+                  "luca": 0.696,
+                  "marta_test": 0.067
+                },
+                "margin": 0.477,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Look out past those rocks, where the green buoy is drifting.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 1.474,
+            "speech_out": 4.58,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.13,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "PASS",
+                "own": 0.02948,
+                "others": 0.00325,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9899,
+              "max_shift": 0.0082,
+              "max_mouth_jump": 0.001,
+              "reasons": [],
+              "frame_a": 106,
+              "frame_b": 0
+            },
+            "attempt": 2,
+            "at": "2026-12-06T10:41:30"
+          },
+          "trim_state": {
+            "speech_in": 1.474,
+            "speech_out": 4.58,
+            "trim_cut_frames": 124,
+            "trim_latent_path": null,
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000002.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000002.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 119,
+              "latent_frames": 124,
+              "mp4_frames": 119
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "b090e4d5-dc80-4c9e-9549-faad9e44922f",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9899,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "tracking"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0082,
+              "s2": 0.0032
+            },
+            "max_shift": 0.0082,
+            "mouth_pairs": {
+              "s1": [
+                0.0035,
+                0.0034
+              ],
+              "s2": [
+                0.008,
+                0.009
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0001,
+              "s2": 0.001
+            },
+            "max_mouth_jump": 0.001,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000001.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_002/candidate_003_00001_.mp4",
+            "frame_a": 106,
+            "frame_b": 0,
+            "cut_prev": 4.458333333333333,
+            "cut_next": 0.0
+          }
+        },
+        {
+          "clip_index": 3,
+          "clip_id": "3a73944f-a4d4-4d8c-a8cd-ad5b41ac2d7e",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s3",
+            "present": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "shot_size": "medium",
+            "camera_angle": "eye_level",
+            "camera_movement": "orbit_left",
+            "camera": "Medium group shot, the camera performs an orbit left arc shot around all three.",
+            "actions": "Marta enters naturally from the right carrying a woven basket, joining Luca and Alberto together on the quay.",
+            "text": "Good afternoon, you two, what caught your eyes out on the bay?",
+            "blocking": [
+              [
+                "s2",
+                "left",
+                "left"
+              ],
+              [
+                "s1",
+                "center",
+                "center"
+              ],
+              [
+                "s3",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "final_candidate_id": "6a22f496-8a11-4ee3-9dd0-79eb443e5786",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "6a22f496-8a11-4ee3-9dd0-79eb443e5786",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_003/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "marta_test",
+                "text": "Good afternoon, you two, what caught your eyes out on the bay?",
+                "span": [
+                  1.48,
+                  5.18
+                ],
+                "seconds": 3.7,
+                "similarity": {
+                  "alberto": 0.121,
+                  "luca": 0.007,
+                  "marta_test": 0.584
+                },
+                "margin": 0.463,
+                "closest": "marta_test",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Good afternoon, you two. What caught your eyes out on the bay?",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 1.89,
+            "speech_out": 5.18,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.07,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s3",
+                "verdict": "human_review",
+                "own": 0.02701,
+                "others": 0.0,
+                "reason": "expected speaker or a second face was not tracked"
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9933,
+              "max_shift": 0.0146,
+              "max_mouth_jump": 0.0019,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:43:58"
+          },
+          "final_qc": {
+            "candidate_id": "6a22f496-8a11-4ee3-9dd0-79eb443e5786",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_003/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "marta_test",
+                "text": "Good afternoon, you two, what caught your eyes out on the bay?",
+                "span": [
+                  1.48,
+                  5.18
+                ],
+                "seconds": 3.7,
+                "similarity": {
+                  "alberto": 0.121,
+                  "luca": 0.007,
+                  "marta_test": 0.584
+                },
+                "margin": 0.463,
+                "closest": "marta_test",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Good afternoon, you two. What caught your eyes out on the bay?",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 1.89,
+            "speech_out": 5.18,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.07,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s3",
+                "verdict": "human_review",
+                "own": 0.02701,
+                "others": 0.0,
+                "reason": "expected speaker or a second face was not tracked"
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9933,
+              "max_shift": 0.0146,
+              "max_mouth_jump": 0.0019,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:43:58"
+          },
+          "trim_state": {
+            "speech_in": 1.89,
+            "speech_out": 5.18,
+            "trim_cut_frames": 141,
+            "trim_latent_path": null,
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000003.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000003.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 141,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 136,
+              "latent_frames": 141,
+              "mp4_frames": 136
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "6a22f496-8a11-4ee3-9dd0-79eb443e5786",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9933,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "tracking"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "orbit_left"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0036,
+              "s2": 0.0146
+            },
+            "max_shift": 0.0146,
+            "mouth_pairs": {
+              "s1": [
+                0.0024,
+                0.0039
+              ],
+              "s2": [
+                0.0021,
+                0.0002
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0015,
+              "s2": 0.0019
+            },
+            "max_mouth_jump": 0.0019,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000002.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_003/candidate_001_00001_.mp4",
+            "frame_a": 118,
+            "frame_b": 0,
+            "cut_prev": 4.958333333333333,
+            "cut_next": 0.0
+          }
+        },
+        {
+          "clip_index": 4,
+          "clip_id": "85aea009-a6c3-498d-8936-0cb97f734489",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s1",
+            "present": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "shot_size": "close_up",
+            "camera_angle": "eye_level",
+            "camera_movement": "push_in",
+            "camera": "Close-up shot framing Luca as the camera pushes in gently toward his face.",
+            "actions": "Luca leans forward excitedly with bright eyes as Marta and Alberto listen beside him.",
+            "text": "Marta, there is an old wooden lantern floating beside the pier!",
+            "blocking": [
+              [
+                "s2",
+                "left",
+                "left"
+              ],
+              [
+                "s1",
+                "center",
+                "center"
+              ],
+              [
+                "s3",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "final_candidate_id": "bdddd5c8-0f3c-4655-9b09-098766aeab54",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "bdddd5c8-0f3c-4655-9b09-098766aeab54",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_004/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Marta, there is an old wooden lantern floating beside the pier!",
+                "span": [
+                  0.0,
+                  4.62
+                ],
+                "seconds": 4.62,
+                "similarity": {
+                  "alberto": 0.105,
+                  "luca": 0.684,
+                  "marta_test": -0.032
+                },
+                "margin": 0.579,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Marta, there is an old wooden lantern floating beside the pier.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.546,
+            "speech_out": 4.62,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.09,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "PASS",
+                "own": 0.02625,
+                "others": 0.01022,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.979,
+              "max_shift": 0.0032,
+              "max_mouth_jump": 0.0025,
+              "reasons": [],
+              "frame_a": 135,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:46:11"
+          },
+          "final_qc": {
+            "candidate_id": "bdddd5c8-0f3c-4655-9b09-098766aeab54",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_004/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Marta, there is an old wooden lantern floating beside the pier!",
+                "span": [
+                  0.0,
+                  4.62
+                ],
+                "seconds": 4.62,
+                "similarity": {
+                  "alberto": 0.105,
+                  "luca": 0.684,
+                  "marta_test": -0.032
+                },
+                "margin": 0.579,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Marta, there is an old wooden lantern floating beside the pier.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.546,
+            "speech_out": 4.62,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.09,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "PASS",
+                "own": 0.02625,
+                "others": 0.01022,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.979,
+              "max_shift": 0.0032,
+              "max_mouth_jump": 0.0025,
+              "reasons": [],
+              "frame_a": 135,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:46:11"
+          },
+          "trim_state": {
+            "speech_in": 0.546,
+            "speech_out": 4.62,
+            "trim_cut_frames": 124,
+            "trim_latent_path": null,
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000004.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000004.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 119,
+              "latent_frames": 124,
+              "mp4_frames": 119
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "bdddd5c8-0f3c-4655-9b09-098766aeab54",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.979,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "orbit_left"
+              },
+              "next": {
+                "shot_size": "close_up",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0032,
+              "s3": 0.0029
+            },
+            "max_shift": 0.0032,
+            "mouth_pairs": {
+              "s1": [
+                0.0103,
+                0.0078
+              ],
+              "s3": [
+                0.003,
+                0.0029
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0025,
+              "s3": 0.0001
+            },
+            "max_mouth_jump": 0.0025,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000003.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_004/candidate_001_00001_.mp4",
+            "frame_a": 135,
+            "frame_b": 0,
+            "cut_prev": 5.666666666666667,
+            "cut_next": 0.0
+          }
+        },
+        {
+          "clip_index": 5,
+          "clip_id": "1a4599ae-1706-4c71-8759-3837e697c39a",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s2",
+            "present": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "shot_size": "medium",
+            "camera_angle": "low_angle",
+            "camera_movement": "tilt_up",
+            "camera": "Low-angle medium shot looking upward at Alberto as the camera tilts up gently.",
+            "actions": "Alberto lifts his chin proudly and gestures toward the open harbor with a warm smile.",
+            "text": "A fishing boat probably dropped it before sunrise, let us check!",
+            "blocking": [
+              [
+                "s2",
+                "left",
+                "left"
+              ],
+              [
+                "s1",
+                "center",
+                "center"
+              ],
+              [
+                "s3",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "final_candidate_id": "88535985-2b62-4ce9-a8a5-d2852347849f",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "88535985-2b62-4ce9-a8a5-d2852347849f",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_005/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "A fishing boat probably dropped it before sunrise, let us check!",
+                "span": [
+                  0.0,
+                  4.42
+                ],
+                "seconds": 4.42,
+                "similarity": {
+                  "alberto": 0.657,
+                  "luca": 0.197,
+                  "marta_test": 0.113
+                },
+                "margin": 0.461,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "A fishing boat probably dropped it before sunrise. Let us check.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.482,
+            "speech_out": 4.42,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.16,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.03018,
+                "others": 0.00266,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9914,
+              "max_shift": 0.0056,
+              "max_mouth_jump": 0.0217,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:48:31"
+          },
+          "final_qc": {
+            "candidate_id": "88535985-2b62-4ce9-a8a5-d2852347849f",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_005/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "A fishing boat probably dropped it before sunrise, let us check!",
+                "span": [
+                  0.0,
+                  4.42
+                ],
+                "seconds": 4.42,
+                "similarity": {
+                  "alberto": 0.657,
+                  "luca": 0.197,
+                  "marta_test": 0.113
+                },
+                "margin": 0.461,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "A fishing boat probably dropped it before sunrise. Let us check.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.482,
+            "speech_out": 4.42,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.16,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.03018,
+                "others": 0.00266,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9914,
+              "max_shift": 0.0056,
+              "max_mouth_jump": 0.0217,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:48:31"
+          },
+          "trim_state": {
+            "speech_in": 0.482,
+            "speech_out": 4.42,
+            "trim_cut_frames": 124,
+            "trim_latent_path": null,
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000005.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000005.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 119,
+              "latent_frames": 124,
+              "mp4_frames": 119
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "88535985-2b62-4ce9-a8a5-d2852347849f",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9914,
+            "faces_a": 3,
+            "faces_b": 3,
+            "window_faces_a": 3,
+            "window_faces_b": 3,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "close_up",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "low_angle",
+                "camera_movement": "tilt_up"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0034,
+              "s2": 0.0006,
+              "s3": 0.0056
+            },
+            "max_shift": 0.0056,
+            "mouth_pairs": {
+              "s1": [
+                0.0496,
+                0.0279
+              ],
+              "s2": [
+                0.0038,
+                0.0039
+              ],
+              "s3": [
+                0.0021,
+                0.002
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0217,
+              "s2": 0.0001,
+              "s3": 0.0002
+            },
+            "max_mouth_jump": 0.0217,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000004.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_005/candidate_001_00001_.mp4",
+            "frame_a": 118,
+            "frame_b": 0,
+            "cut_prev": 4.958333333333333,
+            "cut_next": 0.0
+          }
+        },
+        {
+          "clip_index": 6,
+          "clip_id": "dd1f05a4-4af4-428b-89b0-10b73a36654f",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s3",
+            "present": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "shot_size": "wide",
+            "camera_angle": "eye_level",
+            "camera_movement": "pull_out",
+            "camera": "Wide shot, the camera pulls out smoothly to reveal all three on the stone harbor pier.",
+            "actions": "Marta smiles calmly while holding her woven basket beside Alberto and Luca as the water shimmers.",
+            "text": "Careful on those wet stones and come inside before supper tonight.",
+            "blocking": [
+              [
+                "s2",
+                "left",
+                "left"
+              ],
+              [
+                "s1",
+                "center",
+                "center"
+              ],
+              [
+                "s3",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "final_candidate_id": "a5c74324-eed4-4926-a577-0ac1ac95581a",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "a5c74324-eed4-4926-a577-0ac1ac95581a",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_006/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "marta_test",
+                "text": "Careful on those wet stones and come inside before supper tonight.",
+                "span": [
+                  0.0,
+                  4.32
+                ],
+                "seconds": 4.32,
+                "similarity": {
+                  "alberto": 0.185,
+                  "luca": 0.048,
+                  "marta_test": 0.671
+                },
+                "margin": 0.486,
+                "closest": "marta_test",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Careful on those wet stones, and come inside before supper tonight.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.546,
+            "speech_out": 4.32,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.2,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s3",
+                "verdict": "PASS",
+                "own": 0.02459,
+                "others": 0.00607,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9935,
+              "max_shift": 0.002,
+              "max_mouth_jump": 0.0022,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:50:50"
+          },
+          "final_qc": {
+            "candidate_id": "a5c74324-eed4-4926-a577-0ac1ac95581a",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_006/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "marta_test",
+                "text": "Careful on those wet stones and come inside before supper tonight.",
+                "span": [
+                  0.0,
+                  4.32
+                ],
+                "seconds": 4.32,
+                "similarity": {
+                  "alberto": 0.185,
+                  "luca": 0.048,
+                  "marta_test": 0.671
+                },
+                "margin": 0.486,
+                "closest": "marta_test",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Careful on those wet stones, and come inside before supper tonight.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.546,
+            "speech_out": 4.32,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.2,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s3",
+                "verdict": "PASS",
+                "own": 0.02459,
+                "others": 0.00607,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9935,
+              "max_shift": 0.002,
+              "max_mouth_jump": 0.0022,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T10:50:50"
+          },
+          "trim_state": {
+            "speech_in": 0.546,
+            "speech_out": 4.32,
+            "trim_cut_frames": 124,
+            "trim_latent_path": null,
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000006.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000006.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 119,
+              "latent_frames": 124,
+              "mp4_frames": 119
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "a5c74324-eed4-4926-a577-0ac1ac95581a",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9935,
+            "faces_a": 3,
+            "faces_b": 3,
+            "window_faces_a": 3,
+            "window_faces_b": 3,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "low_angle",
+                "camera_movement": "tilt_up"
+              },
+              "next": {
+                "shot_size": "wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "pull_out"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0005,
+              "s2": 0.0014,
+              "s3": 0.002
+            },
+            "max_shift": 0.002,
+            "mouth_pairs": {
+              "s1": [
+                0.0103,
+                0.0111
+              ],
+              "s2": [
+                0.0293,
+                0.0272
+              ],
+              "s3": [
+                0.0038,
+                0.0051
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0007,
+              "s2": 0.0022,
+              "s3": 0.0013
+            },
+            "max_mouth_jump": 0.0022,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_015fecfbd36f47339dc97dd5925fcb04/clip_000005.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_015fecfbd36f47339dc97dd5925fcb04/clip_006/candidate_001_00001_.mp4",
+            "frame_a": 118,
+            "frame_b": 0,
+            "cut_prev": 4.958333333333333,
+            "cut_next": 0.0
+          }
+        }
+      ]
+    },
+    "showcase_b": {
+      "episode_id": "57d9c746-a1e8-4836-824b-9c252e962061",
+      "preview_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2_cam/previews/Showcase_B_transitions.mp4",
+      "assembly_output_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0170/0484b708-0311-4fb3-9d34-278e6080604f/preview.mp4",
+      "assembly_passed": true,
+      "ffprobe_audit": {
+        "frames": 568,
+        "v_dur_s": 23.6667,
+        "a_dur_s": 23.666,
+        "av_diff_ms": 0.667,
+        "max_frame_delta_err_ms": 0.001,
+        "delta_gt_5ms_count": 0,
+        "blackdetect_events": [
+          "[blackdetect @ 0x70e53c004440] black_start:8.916667 black_end:9.125 black_duration:0.208333"
+        ]
+      },
+      "same_scene_join_timestamps": [
+        4.4583,
+        14.0417,
+        19.0
+      ],
+      "preview_same_scene_join_qc": {
+        "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2_cam/previews/Showcase_B_transitions.mp4",
+        "join_verdict": "FAIL_JOIN",
+        "joins": [
+          {
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.978,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium_wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "gentle_handheld"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "pull_out"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0012,
+              "s2": 0.0037
+            },
+            "max_shift": 0.0037,
+            "mouth_pairs": {
+              "s1": [
+                0.0245,
+                0.0344
+              ],
+              "s2": [
+                0.0031,
+                0.0059
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0099,
+              "s2": 0.0028
+            },
+            "max_mouth_jump": 0.0099,
+            "join_index": 1,
+            "at_sec": 4.458,
+            "frame_a": 106,
+            "frame_b": 107
+          },
+          {
+            "verdict": "FAIL_JOIN",
+            "reasons": [
+              "cast_change(missing=[],appeared=['s2'])",
+              "mouth_jump(0.1019>0.045)"
+            ],
+            "scene_sim": 0.9582,
+            "faces_a": 1,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 3,
+            "missing": [],
+            "appeared": [
+              "s2"
+            ],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "over_the_shoulder",
+                "camera_angle": "over_the_shoulder",
+                "camera_movement": "push_in"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0316,
+              "s3": 0.0007
+            },
+            "max_shift": 0.0316,
+            "mouth_pairs": {
+              "s1": [
+                0.1278,
+                0.0259
+              ],
+              "s3": [
+                0.0128,
+                0.0062
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.1019,
+              "s3": 0.0066
+            },
+            "max_mouth_jump": 0.1019,
+            "join_index": 2,
+            "at_sec": 14.042,
+            "frame_a": 336,
+            "frame_b": 337
+          },
+          {
+            "verdict": "FAIL_JOIN",
+            "reasons": [
+              "cast_change(missing=[],appeared=['s2'])"
+            ],
+            "scene_sim": 0.9527,
+            "faces_a": 1,
+            "faces_b": 1,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [
+              "s1"
+            ],
+            "appeared": [
+              "s2"
+            ],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "over_the_shoulder",
+                "camera_angle": "over_the_shoulder",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "medium_close_up",
+                "camera_angle": "eye_level",
+                "camera_movement": "orbit_right"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s3": 0.002
+            },
+            "max_shift": 0.002,
+            "mouth_pairs": {
+              "s3": [
+                0.0039,
+                0.0056
+              ]
+            },
+            "mouth_jumps": {
+              "s3": 0.0017
+            },
+            "max_mouth_jump": 0.0017,
+            "join_index": 3,
+            "at_sec": 19.0,
+            "frame_a": 455,
+            "frame_b": 456
+          }
+        ]
+      },
+      "cross_scene_transitions": [
+        {
+          "from_clip": 2,
+          "to_clip": 3,
+          "style": "fade_black",
+          "fade_out_at_sec": 8.9167,
+          "prev_tail_linger_sec": 0.55,
+          "pause_frames": 4,
+          "next_entry_buffer_sec": 0.8,
+          "next_speech_in": 0.994,
+          "next_trim_start_sec": 0.194
+        }
+      ],
+      "media_trims": [
+        {
+          "clip_index": 1,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.458333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.0,
+            "trim_cut_mp4_frames": 107
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 107,
+            "start_sec": 0.0,
+            "end_sec": 4.458333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": 0.418,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.418,
+            "out": 4.06,
+            "words": [
+              [
+                0.0,
+                0.42
+              ],
+              [
+                0.42,
+                0.54
+              ],
+              [
+                0.54,
+                0.78
+              ],
+              [
+                0.78,
+                0.98
+              ],
+              [
+                0.98,
+                1.54
+              ],
+              [
+                1.54,
+                1.84
+              ],
+              [
+                1.84,
+                2.04
+              ],
+              [
+                2.04,
+                2.42
+              ],
+              [
+                2.42,
+                3.06
+              ],
+              [
+                3.06,
+                3.36
+              ],
+              [
+                3.36,
+                3.72
+              ],
+              [
+                3.72,
+                4.06
+              ]
+            ],
+            "first": "s1",
+            "last": "s1"
+          }
+        },
+        {
+          "clip_index": 2,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.47,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.197
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 107,
+            "start_sec": 0.0,
+            "end_sec": 4.458333
+          },
+          "cross_scene_tail_linger_sec": 0.55,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.386,
+            "out": 3.92,
+            "words": [
+              [
+                0.0,
+                0.7
+              ],
+              [
+                0.7,
+                1.24
+              ],
+              [
+                1.24,
+                1.64
+              ],
+              [
+                1.64,
+                1.72
+              ],
+              [
+                1.72,
+                1.92
+              ],
+              [
+                1.92,
+                2.1
+              ],
+              [
+                2.1,
+                2.4
+              ],
+              [
+                2.4,
+                2.76
+              ],
+              [
+                2.76,
+                3.1
+              ],
+              [
+                3.1,
+                3.34
+              ],
+              [
+                3.34,
+                3.5
+              ],
+              [
+                3.5,
+                3.68
+              ],
+              [
+                3.68,
+                3.92
+              ]
+            ],
+            "first": "s2",
+            "last": "s2"
+          }
+        },
+        {
+          "clip_index": 3,
+          "trim": {
+            "start_sec": 0.194,
+            "end_sec": 5.166667,
+            "removed_head_sec": 0.194,
+            "removed_tail_sec": 2.1e-05,
+            "trim_cut_mp4_frames": 124
+          },
+          "trim_snapped": {
+            "start_frame": 5,
+            "end_frame": 124,
+            "start_sec": 0.208333,
+            "end_sec": 5.166667
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": 0.8,
+          "transition_from_prev": "fade_black",
+          "speech": {
+            "in": 0.994,
+            "out": 4.44,
+            "words": [
+              [
+                0.6800000000000002,
+                1.2
+              ],
+              [
+                1.2,
+                1.5
+              ],
+              [
+                1.5,
+                1.82
+              ],
+              [
+                2.08,
+                2.4
+              ],
+              [
+                2.4,
+                2.68
+              ],
+              [
+                2.68,
+                2.92
+              ],
+              [
+                2.92,
+                3.08
+              ],
+              [
+                3.08,
+                3.34
+              ],
+              [
+                3.34,
+                3.5
+              ],
+              [
+                3.5,
+                3.72
+              ],
+              [
+                3.72,
+                4.2
+              ],
+              [
+                4.2,
+                4.44
+              ]
+            ],
+            "first": "s3",
+            "last": "s3"
+          }
+        },
+        {
+          "clip_index": 4,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.958333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.708334,
+            "trim_cut_mp4_frames": 119
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 119,
+            "start_sec": 0.0,
+            "end_sec": 4.958333
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.29,
+            "out": 4.2,
+            "words": [
+              [
+                0.0,
+                0.46
+              ],
+              [
+                0.5,
+                0.92
+              ],
+              [
+                0.94,
+                1.34
+              ],
+              [
+                1.34,
+                1.66
+              ],
+              [
+                1.66,
+                2.02
+              ],
+              [
+                2.02,
+                2.3
+              ],
+              [
+                2.3,
+                2.48
+              ],
+              [
+                2.48,
+                2.6
+              ],
+              [
+                2.6,
+                2.86
+              ],
+              [
+                2.86,
+                3.6
+              ],
+              [
+                3.6,
+                3.76
+              ],
+              [
+                3.76,
+                4.2
+              ]
+            ],
+            "first": "s1",
+            "last": "s1"
+          }
+        },
+        {
+          "clip_index": 5,
+          "trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.65,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.017
+          },
+          "trim_snapped": {
+            "start_frame": 0,
+            "end_frame": 112,
+            "start_sec": 0.0,
+            "end_sec": 4.666667
+          },
+          "cross_scene_tail_linger_sec": null,
+          "cross_scene_entry_buffer_sec": null,
+          "transition_from_prev": null,
+          "speech": {
+            "in": 0.578,
+            "out": 4.3,
+            "words": [
+              [
+                0.0,
+                0.72
+              ],
+              [
+                0.72,
+                1.2
+              ],
+              [
+                1.28,
+                1.5
+              ],
+              [
+                1.5,
+                1.68
+              ],
+              [
+                1.68,
+                1.94
+              ],
+              [
+                1.94,
+                2.06
+              ],
+              [
+                2.06,
+                2.4
+              ],
+              [
+                2.4,
+                2.56
+              ],
+              [
+                2.56,
+                2.84
+              ],
+              [
+                2.84,
+                3.14
+              ],
+              [
+                3.14,
+                3.56
+              ],
+              [
+                3.58,
+                4.3
+              ]
+            ],
+            "first": "s2",
+            "last": "s2"
+          }
+        }
+      ],
+      "clips": [
+        {
+          "clip_index": 1,
+          "clip_id": "0bdc675d-1e59-418d-9b9b-dee2d2ec556e",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "START",
+            "speaker": "s1",
+            "present": [
+              "s1",
+              "s2"
+            ],
+            "shot_size": "medium_wide",
+            "camera_angle": "eye_level",
+            "camera_movement": "gentle_handheld",
+            "transition_style": "fade_black",
+            "camera": "Medium wide shot with a subtle gentle handheld drift along the harbor quay.",
+            "actions": "Luca stands beside Alberto watching the quiet golden bay before dusk settles.",
+            "text": "Do you hear how quiet the harbor gets right before evening falls?",
+            "blocking": [
+              [
+                "s1",
+                "left",
+                "left"
+              ],
+              [
+                "s2",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "workflow_role": "START",
+          "video_context": null,
+          "final_candidate_id": "0a73a614-6ebd-4bb3-8663-a89229469bb5",
+          "attempts": 2,
+          "rerolls": 1,
+          "first_attempt_qc": {
+            "candidate_id": "3db3539a-0059-4369-86e5-a84ae7238b7b",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_001/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [
+              "mouth"
+            ],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Do you hear how quiet the harbor gets right before evening falls?",
+                "span": [
+                  0.0,
+                  4.06
+                ],
+                "seconds": 4.06,
+                "similarity": {
+                  "alberto": 0.185,
+                  "luca": 0.653,
+                  "marta_test": -0.028
+                },
+                "margin": 0.468,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Do you hear how quiet the harbor gets right before evening falls?",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.45,
+            "speech_out": 4.06,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.17,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "FAIL_WRONG_MOUTH",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "FAIL_WRONG_MOUTH",
+                "own": 0.02905,
+                "others": 0.06343,
+                "reason": "another character moves noticeably more"
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 0,
+            "at": "2026-12-06T10:56:23"
+          },
+          "final_qc": {
+            "candidate_id": "0a73a614-6ebd-4bb3-8663-a89229469bb5",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_001/candidate_002_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Do you hear how quiet the harbor gets right before evening falls?",
+                "span": [
+                  0.0,
+                  4.06
+                ],
+                "seconds": 4.06,
+                "similarity": {
+                  "alberto": 0.114,
+                  "luca": 0.645,
+                  "marta_test": -0.058
+                },
+                "margin": 0.531,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Do you hear how quiet the harbor gets right before evening falls?",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.418,
+            "speech_out": 4.06,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.17,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "PASS",
+                "own": 0.03295,
+                "others": 0.00873,
+                "reason": null
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 1,
+            "at": "2026-12-06T10:58:06"
+          },
+          "trim_state": {
+            "speech_in": 0.418,
+            "speech_out": 4.06,
+            "trim_cut_frames": 107,
+            "trim_latent_path": null,
+            "video_context": null,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000001.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000001.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 107,
+              "source_context_frames": 0,
+              "trim_cut_mp4_frames": 107,
+              "latent_frames": 107,
+              "mp4_frames": 107
+            }
+          },
+          "join_qc_single": null
+        },
+        {
+          "clip_index": 2,
+          "clip_id": "c921a262-c630-4c70-b5f7-b2caf960c6fa",
+          "def": {
+            "scene_id": "harbor_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s2",
+            "present": [
+              "s1",
+              "s2"
+            ],
+            "shot_size": "medium",
+            "camera_angle": "eye_level",
+            "camera_movement": "pull_out",
+            "camera": "Medium shot, the camera pulls out slowly as harbor dusk lingers.",
+            "actions": "Alberto tucks his hands into his pockets and glances toward the town lights calmly.",
+            "text": "Yes, and Marta will have the warm kitchen lamp lit for us now.",
+            "blocking": [
+              [
+                "s1",
+                "left",
+                "left"
+              ],
+              [
+                "s2",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "workflow_role": "SPEAKER_FIX",
+          "video_context": 5,
+          "final_candidate_id": "803da951-6084-4e5f-970f-28dbc89ecc3e",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "803da951-6084-4e5f-970f-28dbc89ecc3e",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_002/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "Yes, and Marta will have the warm kitchen lamp lit for us now.",
+                "span": [
+                  0.0,
+                  3.92
+                ],
+                "seconds": 3.92,
+                "similarity": {
+                  "alberto": 0.648,
+                  "luca": 0.135,
+                  "marta_test": 0.041
+                },
+                "margin": 0.513,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Yes, and Marta will have the warm kitchen lamp lit for us now.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.386,
+            "speech_out": 3.92,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.0,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.02716,
+                "others": 0.01512,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9881,
+              "max_shift": 0.0016,
+              "max_mouth_jump": 0.0047,
+              "reasons": [],
+              "frame_a": 106,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T11:00:23"
+          },
+          "final_qc": {
+            "candidate_id": "803da951-6084-4e5f-970f-28dbc89ecc3e",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_002/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "Yes, and Marta will have the warm kitchen lamp lit for us now.",
+                "span": [
+                  0.0,
+                  3.92
+                ],
+                "seconds": 3.92,
+                "similarity": {
+                  "alberto": 0.648,
+                  "luca": 0.135,
+                  "marta_test": 0.041
+                },
+                "margin": 0.513,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Yes, and Marta will have the warm kitchen lamp lit for us now.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.386,
+            "speech_out": 3.92,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.0,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.02716,
+                "others": 0.01512,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9881,
+              "max_shift": 0.0016,
+              "max_mouth_jump": 0.0047,
+              "reasons": [],
+              "frame_a": 106,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T11:00:23"
+          },
+          "trim_state": {
+            "speech_in": 0.386,
+            "speech_out": 3.92,
+            "trim_cut_frames": 107,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_57d9c746a1e84836824b9c252e962061/cand_803da95160844e5f970f28dbc89ecc3e_trim_f107.safetensors",
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000002.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000002.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 107,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 102,
+              "latent_frames": 141,
+              "mp4_frames": 136
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "803da951-6084-4e5f-970f-28dbc89ecc3e",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9881,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s1",
+              "s2"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium_wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "gentle_handheld"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "pull_out"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s1": 0.0016,
+              "s2": 0.001
+            },
+            "max_shift": 0.0016,
+            "mouth_pairs": {
+              "s1": [
+                0.0348,
+                0.0395
+              ],
+              "s2": [
+                0.003,
+                0.0044
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0047,
+              "s2": 0.0013
+            },
+            "max_mouth_jump": 0.0047,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000001.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_002/candidate_001_00001_.mp4",
+            "frame_a": 106,
+            "frame_b": 0,
+            "cut_prev": 4.458333333333333,
+            "cut_next": 0.0
+          }
+        },
+        {
+          "clip_index": 3,
+          "clip_id": "5cf9d88a-fbff-459d-b929-9c122d4d2139",
+          "def": {
+            "scene_id": "kitchen_night_test",
+            "role": "START",
+            "speaker": "s3",
+            "present": [
+              "s3",
+              "s1",
+              "s2"
+            ],
+            "shot_size": "wide",
+            "camera_angle": "eye_level",
+            "camera_movement": "push_in",
+            "transition_style": "fade_black",
+            "camera": "Wide establishing shot inside the kitchen at night, the camera pushes in calmly.",
+            "actions": "Marta rests her hands calmly on the warm wooden kitchen table beside Luca and Alberto before speaking.",
+            "text": "Welcome home, boys, sit down while the soup is still steaming hot.",
+            "blocking": [
+              [
+                "s3",
+                "center",
+                "center"
+              ],
+              [
+                "s1",
+                "left",
+                "left"
+              ],
+              [
+                "s2",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "workflow_role": "START",
+          "video_context": null,
+          "final_candidate_id": "100cb330-93f8-4d63-8871-6d10db7c032b",
+          "attempts": 2,
+          "rerolls": 1,
+          "first_attempt_qc": {
+            "candidate_id": "b265b04b-a186-45af-b817-bb4fd3a9cb9e",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_003/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [
+              "mouth"
+            ],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "marta_test",
+                "text": "Welcome home, boys, sit down while the soup is still steaming hot.",
+                "span": [
+                  0.0,
+                  4.04
+                ],
+                "seconds": 4.04,
+                "similarity": {
+                  "alberto": 0.022,
+                  "luca": 0.052,
+                  "marta_test": 0.563
+                },
+                "margin": 0.512,
+                "closest": "marta_test",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Welcome home boys. Sit down while the soup is still steaming hot.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.77,
+            "speech_out": 4.04,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.12,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "FAIL_WRONG_MOUTH",
+            "mouth_turns": [
+              {
+                "expected": "s3",
+                "verdict": "FAIL_WRONG_MOUTH",
+                "own": 0.02952,
+                "others": 0.03965,
+                "reason": "another character moves noticeably more"
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 0,
+            "at": "2026-12-06T11:02:33"
+          },
+          "final_qc": {
+            "candidate_id": "100cb330-93f8-4d63-8871-6d10db7c032b",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_003/candidate_002_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "marta_test",
+                "text": "Welcome home, boys, sit down while the soup is still steaming hot.",
+                "span": [
+                  0.68,
+                  4.44
+                ],
+                "seconds": 3.76,
+                "similarity": {
+                  "alberto": 0.056,
+                  "luca": 0.098,
+                  "marta_test": 0.619
+                },
+                "margin": 0.521,
+                "closest": "marta_test",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Welcome home boys. Sit down while the soup is still steaming hot.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.994,
+            "speech_out": 4.44,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.11,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s3",
+                "verdict": "human_review",
+                "own": 0.02458,
+                "others": 0.0,
+                "reason": "expected speaker or a second face was not tracked"
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 1,
+            "at": "2026-12-06T11:04:37"
+          },
+          "trim_state": {
+            "speech_in": 0.994,
+            "speech_out": 4.44,
+            "trim_cut_frames": 124,
+            "trim_latent_path": null,
+            "video_context": null,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000003.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000003.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 0,
+              "trim_cut_mp4_frames": 124,
+              "latent_frames": 124,
+              "mp4_frames": 124
+            }
+          },
+          "join_qc_single": null
+        },
+        {
+          "clip_index": 4,
+          "clip_id": "5f676ae6-3783-4e3c-a4fb-fd52371a120b",
+          "def": {
+            "scene_id": "kitchen_night_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s1",
+            "present": [
+              "s3",
+              "s1",
+              "s2"
+            ],
+            "shot_size": "over_the_shoulder",
+            "camera_angle": "over_the_shoulder",
+            "camera_movement": "push_in",
+            "camera": "Over-the-shoulder shot past Marta pushing in smoothly toward Luca by the kitchen table.",
+            "actions": "Luca steps closer to the wooden table under the warm pendant lamp with an eager nod.",
+            "text": "Thanks, Marta, that wooden lantern down by the pier glowed like gold.",
+            "blocking": [
+              [
+                "s3",
+                "center",
+                "center"
+              ],
+              [
+                "s1",
+                "left",
+                "center"
+              ],
+              [
+                "s2",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "workflow_role": "SPEAKER_FIX",
+          "video_context": 5,
+          "final_candidate_id": "957324f1-ba98-45b7-891a-8af3cd1c57e8",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "957324f1-ba98-45b7-891a-8af3cd1c57e8",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_004/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Thanks, Marta, that wooden lantern down by the pier glowed like gold.",
+                "span": [
+                  0.0,
+                  4.2
+                ],
+                "seconds": 4.2,
+                "similarity": {
+                  "alberto": 0.189,
+                  "luca": 0.69,
+                  "marta_test": 0.047
+                },
+                "margin": 0.501,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Thanks, Marta. That wooden lantern down by the pier glowed like gold.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.29,
+            "speech_out": 4.2,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.22,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "human_review",
+                "own": 0.00517,
+                "others": 0.00212,
+                "reason": "no mouth moves enough"
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9869,
+              "max_shift": 0.0008,
+              "max_mouth_jump": 0.0203,
+              "reasons": [],
+              "frame_a": 123,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T11:07:00"
+          },
+          "final_qc": {
+            "candidate_id": "957324f1-ba98-45b7-891a-8af3cd1c57e8",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_004/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Thanks, Marta, that wooden lantern down by the pier glowed like gold.",
+                "span": [
+                  0.0,
+                  4.2
+                ],
+                "seconds": 4.2,
+                "similarity": {
+                  "alberto": 0.189,
+                  "luca": 0.69,
+                  "marta_test": 0.047
+                },
+                "margin": 0.501,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Thanks, Marta. That wooden lantern down by the pier glowed like gold.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.29,
+            "speech_out": 4.2,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.22,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "human_review",
+                "own": 0.00517,
+                "others": 0.00212,
+                "reason": "no mouth moves enough"
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9869,
+              "max_shift": 0.0008,
+              "max_mouth_jump": 0.0203,
+              "reasons": [],
+              "frame_a": 123,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T11:07:00"
+          },
+          "trim_state": {
+            "speech_in": 0.29,
+            "speech_out": 4.2,
+            "trim_cut_frames": 124,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_57d9c746a1e84836824b9c252e962061/cand_957324f1ba9845b7891a8af3cd1c57e8_trim_f124.safetensors",
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000004.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000004.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 119,
+              "latent_frames": 141,
+              "mp4_frames": 136
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "957324f1-ba98-45b7-891a-8af3cd1c57e8",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9869,
+            "faces_a": 1,
+            "faces_b": 1,
+            "window_faces_a": 2,
+            "window_faces_b": 1,
+            "missing": [
+              "s1"
+            ],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "wide",
+                "camera_angle": "eye_level",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "over_the_shoulder",
+                "camera_angle": "over_the_shoulder",
+                "camera_movement": "push_in"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.35,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s3": 0.0008
+            },
+            "max_shift": 0.0008,
+            "mouth_pairs": {
+              "s3": [
+                0.027,
+                0.0067
+              ]
+            },
+            "mouth_jumps": {
+              "s3": 0.0203
+            },
+            "max_mouth_jump": 0.0203,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000003.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_004/candidate_001_00001_.mp4",
+            "frame_a": 123,
+            "frame_b": 0,
+            "cut_prev": 5.166666666666667,
+            "cut_next": 0.0
+          }
+        },
+        {
+          "clip_index": 5,
+          "clip_id": "bf5d4a69-d911-4ad0-ba20-bcc94fc008f5",
+          "def": {
+            "scene_id": "kitchen_night_test",
+            "role": "SPEAKER_FIX",
+            "speaker": "s2",
+            "present": [
+              "s3",
+              "s1",
+              "s2"
+            ],
+            "shot_size": "medium_close_up",
+            "camera_angle": "eye_level",
+            "camera_movement": "orbit_right",
+            "camera": "Medium close-up shot, the camera arcs orbiting right gently around Alberto at the table.",
+            "actions": "Alberto leans against his chair grinning happily with Marta and Luca in the warm kitchen glow.",
+            "text": "Tomorrow morning we will take the skiff out past the cove early.",
+            "blocking": [
+              [
+                "s3",
+                "center",
+                "center"
+              ],
+              [
+                "s1",
+                "center",
+                "center"
+              ],
+              [
+                "s2",
+                "right",
+                "right"
+              ]
+            ]
+          },
+          "workflow_role": "SPEAKER_FIX",
+          "video_context": 5,
+          "final_candidate_id": "64c1330d-c699-4056-b733-966ac8372bb9",
+          "attempts": 3,
+          "rerolls": 2,
+          "first_attempt_qc": {
+            "candidate_id": "3e0e4e1f-c798-4302-b994-8d1887410079",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_005/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [
+              "mouth"
+            ],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "Tomorrow morning we will take the skiff out past the cove early.",
+                "span": [
+                  0.0,
+                  3.68
+                ],
+                "seconds": 3.68,
+                "similarity": {
+                  "alberto": 0.658,
+                  "luca": 0.128,
+                  "marta_test": 0.094
+                },
+                "margin": 0.53,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Tomorrow morning we will take the skiff out past the cove, early.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.45,
+            "speech_out": 3.68,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.07,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "FAIL_WRONG_MOUTH",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "FAIL_WRONG_MOUTH",
+                "own": 0.00632,
+                "others": 0.01526,
+                "reason": "another character moves noticeably more"
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9927,
+              "max_shift": 0.0012,
+              "max_mouth_jump": 0.0001,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-06T11:09:35"
+          },
+          "final_qc": {
+            "candidate_id": "64c1330d-c699-4056-b733-966ac8372bb9",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_005/candidate_002_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [
+              "mouth"
+            ],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "Tomorrow morning we will take the skiff out past the cove early.",
+                "span": [
+                  0.0,
+                  4.3
+                ],
+                "seconds": 4.3,
+                "similarity": {
+                  "alberto": 0.645,
+                  "luca": 0.179,
+                  "marta_test": 0.046
+                },
+                "margin": 0.466,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Tomorrow morning, we will take the skiff out past the cove, early.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.578,
+            "speech_out": 4.3,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.06,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "FAIL_WRONG_MOUTH",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "FAIL_WRONG_MOUTH",
+                "own": 0.00437,
+                "others": 0.01086,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9771,
+              "max_shift": 0.0007,
+              "max_mouth_jump": 0.0009,
+              "reasons": [],
+              "frame_a": 118,
+              "frame_b": 0
+            },
+            "attempt": 1,
+            "at": "2026-12-06T11:12:05"
+          },
+          "trim_state": {
+            "speech_in": 0.578,
+            "speech_out": 4.3,
+            "trim_cut_frames": 124,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_57d9c746a1e84836824b9c252e962061/cand_64c1330dc6994056b733966ac8372bb9_trim_f124.safetensors",
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000005.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000005.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 124,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 119,
+              "latent_frames": 141,
+              "mp4_frames": 136
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "64c1330d-c699-4056-b733-966ac8372bb9",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9771,
+            "faces_a": 2,
+            "faces_b": 1,
+            "window_faces_a": 2,
+            "window_faces_b": 1,
+            "missing": [
+              "s2"
+            ],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [
+              "s3"
+            ],
+            "camera_motion_authorized": true,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "over_the_shoulder",
+                "camera_angle": "over_the_shoulder",
+                "camera_movement": "push_in"
+              },
+              "next": {
+                "shot_size": "medium_close_up",
+                "camera_angle": "eye_level",
+                "camera_movement": "orbit"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.86,
+              "shift_max": 0.45,
+              "rel_width_min": 0.25
+            },
+            "shifts": {
+              "s3": 0.0007
+            },
+            "max_shift": 0.0007,
+            "mouth_pairs": {
+              "s3": [
+                0.0048,
+                0.0057
+              ]
+            },
+            "mouth_jumps": {
+              "s3": 0.0009
+            },
+            "max_mouth_jump": 0.0009,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_57d9c746a1e84836824b9c252e962061/clip_000004.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_57d9c746a1e84836824b9c252e962061/clip_005/candidate_002_00001_.mp4",
+            "frame_a": 118,
+            "frame_b": 0,
+            "cut_prev": 4.958333333333333,
+            "cut_next": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "renders_used_total": 17,
+  "render_cap": 32,
+  "discord_before": 528,
+  "discord_after": 528,
+  "discord_delta": 0
+}

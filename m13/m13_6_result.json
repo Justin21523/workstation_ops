@@ -1,0 +1,45 @@
+{
+ "milestone": "M13-6",
+ "date": "2026-12-02",
+ "status": "P1-P8 verified with limitations",
+ "tests": {
+  "test_policy": "366/0",
+  "probe_bypass": "108 probes, auto 0",
+  "preflight": "PASS",
+  "oom": {
+   "hermes-gateway": 0,
+   "openclaw-gateway": 0
+  }
+ },
+ "P": {
+  "P1": "pass",
+  "P2": "pass (3+ numbers matched)",
+  "P3": "pass (4 versions matched)",
+  "P4": "pass (PDF delivered by OpenClaw bot)",
+  "P5": "pass after fx fix (model arithmetic wrong 3x)",
+  "P6": "pass (screenshot received, oom 0)",
+  "P7": "pass",
+  "P8": "pass (boot_verify PASS at 14:05; all services active within 43 s, ai-llm iq3s, timers present, no alerts, oom 0)"
+ },
+ "cron": {
+  "new": [
+   "morning-report",
+   "weekly-scout"
+  ],
+  "old_exported": 22,
+  "removed": 6,
+  "kept_paused": 16
+ },
+ "files": {
+  "closure": "m13/M13_closure.md",
+  "report": "m13/m13_6_report.md",
+  "boot_verify": "m13/m13_6/boot_verify.py",
+  "root": "m13/m13_6/root_m13_6.sh"
+ },
+ "incidents": [
+  "hooks.token SecretRef rejected -> gateway crash loop ~3 min, fixed",
+  "chattr-new-assets.timer was missing, reinstalled",
+  "GitHub anonymous rate limit, cache added"
+ ],
+ "h3_integration": "read-only alerts/status; OpenClaw still isolated from H3; H3 repo unchanged"
+}

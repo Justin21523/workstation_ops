@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "q": "ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修？",
+ "t_start": 1796639212.2374601,
+ "t_end": 1796639245.4005823,
+ "rc": 0,
+ "answer": "這個問題在 H3-3c-2（2026-12-06）已經修掉了，做法是「雙向等價正規化」——不是把 ASR 的 \"20\" 改回 \"twenty\"，而是把劇本和 ASR 兩邊都統一轉成同一種形式再比對，就不會誤殺。\n\n現行實作在 /mnt/c/ai_tools/agent/dlg_align.py（備份：dlg_align.py.bak_h3_3c2_2b），核心是 `_normalize_number_tokens()`（約 52–122 行）：\n\n1. 先小寫、去標點、拆 contraction，再進數字正規化，最後才做逐字對齊比對。\n2. 覆蓋 0–100 的英文基數詞與序數詞，一律轉成阿拉伯數字／序數後綴：\n   - twenty → 20、three → 3、forty → 40\n   - first → 1st、twentieth → 20th\n   - 複合詞合併：twenty three → 23、twenty third → 23rd\n   - hundred 處理：one hundred → 100、one hundredth → 100th\n3. 因為劇本端和 ASR 端走同一個 `norm()`，兩邊都變成 `20`，比對自然等價。\n\n我剛實際載入該模組驗證過（真跑，不是引用報告）：\n- 劇本 \"I said twenty dollars\" → `['i','said','20','dollars']`\n- ASR \"I said 20 dollars\" → `['i','said','20','dollars']` — 兩邊一致，不會再誤判\n- 混合輸入 \"twenty three first 21st 100th one hundred\" → `['23','1st','21st','100th','100']`\n\n對應的零渲染驗證紀錄在 /mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/step0_number_norm_verify.json，規範也寫進 /mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md 的「長片編排與對白 QC 通用規範（H3-3c-2）」。\n\n如果你是在別處（例如 m14_5 的 speaker/ASR 腳本）遇到同樣的 twenty→20 誤判，原則一樣套用：比對前兩邊都過同一個數字正規化函式，不要只改單邊。要我把這個 `norm()` 套進那個腳本的話，告訴我具體是哪個判定出錯即可。\n",
+ "stderr_tail": ""
+}

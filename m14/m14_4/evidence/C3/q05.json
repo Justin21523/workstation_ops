@@ -1,0 +1,9 @@
+{
+ "n": 5,
+ "q": "ws-watch 的告警門檻有哪些：MemAvailable、swap、磁碟用量與 GPU 溫度？",
+ "t_start": 1796636372.051353,
+ "t_end": 1796636392.8847153,
+ "rc": 0,
+ "answer": "ws-watch 的告警門檻（原始碼 `/mnt/c/ai_projects/workstation_ops/m13/m13_6b/files/ws-watch` 第 37-38 行常數，逐字照抄）：\n\n```\nMEM_MIN_GIB, SWAP_MAX_GIB, DISK_MAX_PCT = 12, 12, 90\nGPU_LIMITS = {\"r9700\": {\"edge\": 85, \"hotspot\": 100}, \"rtx5080\": {\"edge\": 85, \"hotspot\": None}}\n```\n\n四項門檻：\n\n1. MemAvailable（記憶體）\n   - 條件：MemAvailable < 12 GiB 時告警\n   - 建議處置：到 Discord 傳 /ws 看是誰佔用；必要時 /model 切小一點的 profile，或停掉不用的服務\n\n2. Swap（已用量）\n   - 條件：swap 已用 > 12 GiB 時告警\n   - 處置：MemAvailable 夠多時系統會由 ws-swap-recycle 自動回收（每天最多一次）；否則先停掉吃記憶體的程式\n\n3. 磁碟用量\n   - 條件：使用率 > 90% 時告警（讀不到挂载點也算異常）\n   - 監控的磁碟：/、/mnt/c、/mnt/backup6tb\n   - 處置：清掉 agent_work/.trash、/tmp 與舊暫存檔，或把舊輸出封存到 6TB\n\n4. GPU 溫度（edge / hotspot，攝氏）\n   - R9700：edge ≥ 85°C、hotspot ≥ 100°C\n   - RTX 5080：edge ≥ 85°C、hotspot 不设門檻（None）\n   - 處置：降低負載、檢查風扇與機殼風道；持續過熱先停掉渲染\n\n補充：服務與「失敗 unit」兩項會連續 2 次異常才告警（CONFIRM = {\"service\": 2, \"failed\": 2}），避免重啟被誤判成斷線；以上四項資源門檻則是单次異常即告警，且同一事件只通知一次、恢復時會再發一次恢復訊息。\n",
+ "stderr_tail": ""
+}

@@ -1,0 +1,60 @@
+now 2026-12-02 14:07:03  uptime 7.0 min  (boot at 2026-12-02 14:00:01)
+OK  system h3-studio.service                active   Wed 2026-12-02 14:00:15 CST       14s after boot  restarts=0
+OK  system r9700-production-profile.service active   Wed 2026-12-02 14:00:12 CST       11s after boot  restarts=0
+OK  system openclaw-gateway.service         active   Wed 2026-12-02 14:00:15 CST       14s after boot  restarts=0
+OK  system agent-netguard.service           active   Wed 2026-12-02 14:00:15 CST       14s after boot  restarts=0
+OK  system agent-netguard-lan6.timer        active   Wed 2026-12-02 14:00:09 CST        8s after boot  restarts=None
+OK  system openclaw-audit.service           active   Wed 2026-12-02 14:00:09 CST        8s after boot  restarts=0
+OK  user   ai-comfyui.service               active   Wed 2026-12-02 14:00:10 CST        9s after boot  restarts=0
+OK  user   hermes-gateway.service           active   Wed 2026-12-02 14:00:10 CST        9s after boot  restarts=0
+OK  user   ai-llm-restore.service           active   Wed 2026-12-02 14:00:44 CST       43s after boot  restarts=0
+OK  user   ai-llm-proxy.service             active   Wed 2026-12-02 14:00:10 CST        9s after boot  restarts=0
+OK  user   ws-watch.timer                   active   Wed 2026-12-02 14:00:10 CST        9s after boot  restarts=None
+ai-llm: active profile: iq3s (ai-llm-iq3s.service)
+
+== timers (system)
+Wed 2026-12-02 14:07:03 CST    274ms Wed 2026-12-02 14:06:33 CST      29s ago rtx5080-fan-orphan-watch.timer rtx5080-fan-orphan-watch.service
+Wed 2026-12-02 14:08:03 CST  1min 0s Wed 2026-12-02 14:06:03 CST      59s ago h3-studio-healthcheck.timer    h3-studio-healthcheck.service
+Wed 2026-12-02 14:10:00 CST 2min 56s -                                      - sysstat-collect.timer          sysstat-collect.service
+Wed 2026-12-02 14:10:01 CST 2min 57s Tue 2026-12-01 18:53:35 CST            - h3-studio-backup.timer         h3-studio-backup.service
+Wed 2026-12-02 14:12:02 CST 4min 58s Wed 2026-12-02 14:02:02 CST     5min ago agent-netguard-lan6.timer      agent-netguard-lan6.service
+Wed 2026-12-02 14:15:01 CST     7min -                                      - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Wed 2026-12-02 14:16:15 CST     9min Wed 2026-12-02 13:06:14 CST            - fwupd-refresh.timer            fwupd-refresh.service
+Wed 2026-12-02 14:34:11 CST    27min Wed 2026-12-02 13:33:00 CST            - anacron.timer                  anacron.service
+Wed 2026-12-02 15:00:00 CST    52min Wed 2026-12-02 14:00:09 CST     6min ago logrotate.timer                logrotate.service
+Wed 2026-12-02 15:00:08 CST    53min -                                      - apport-autoreport.timer        apport-autoreport.service
+Wed 2026-12-02 15:37:53 CST 1h 30min Wed 2026-12-02 01:15:54 CST            - motd-news.timer                motd-news.service
+Thu 2026-12-03 00:00:00 CST       9h Wed 2026-12-02 00:00:00 CST            - dpkg-db-backup.timer           dpkg-db-backup.service
+Thu 2026-12-03 00:00:00 CST       9h -                                      - sysstat-rotate.timer           sysstat-rotate.service
+Thu 2026-12-03 00:07:00 CST       9h -                                      - sysstat-summary.timer          sysstat-summary.service
+Thu 2026-12-03 00:52:27 CST      10h Wed 2026-12-02 00:53:06 CST            - plocate-updatedb.timer         plocate-updatedb.service
+Thu 2026-12-03 01:24:25 CST      11h Tue 2026-12-01 18:59:21 CST            - apt-daily.timer                apt-daily.service
+Thu 2026-12-03 04:45:00 CST      14h Wed 2026-12-02 10:51:41 CST            - chattr-new-assets.timer        chattr-new-assets.service
+Thu 2026-12-03 06:43:03 CST      16h Wed 2026-12-02 06:21:32 CST            - apt-daily-upgrade.timer        apt-daily-upgrade.service
+Thu 2026-12-03 08:11:43 CST      18h Wed 2026-12-02 00:59:50 CST            - man-db.timer                   man-db.service
+Thu 2026-12-03 14:05:08 CST      23h Wed 2026-12-02 14:05:08 CST 1min 55s ago update-notifier-download.timer update-notifier-download.service
+Sun 2026-12-06 03:10:30 CST   3 days Sun 2026-11-29 03:10:31 CST            - e2scrub_all.timer              e2scrub_all.service
+Mon 2026-12-07 00:42:29 CST   4 days Mon 2026-11-30 00:51:44 CST            - fstrim.timer                   fstrim.service
+Tue 2026-12-08 07:24:23 CST   5 days Sun 2026-11-29 13:22:35 CST            - update-notifier-motd.timer     update-notifier-motd.service
+
+== timers (user)
+Wed 2026-12-02 14:07:07 CST      3s Wed 2026-12-02 14:06:07 CST      56s ago adaptive-resource-guardian.timer              adaptive-resource-guardian.service
+Wed 2026-12-02 14:07:07 CST      3s Wed 2026-12-02 14:06:07 CST      56s ago gpu-monitor-guard.timer                       gpu-monitor-guard.service
+Wed 2026-12-02 14:08:04 CST 1min 0s Wed 2026-12-02 14:03:04 CST 3min 59s ago ws-watch.timer                                ws-watch.service
+Wed 2026-12-02 15:00:00 CST   52min -                                      - snap.firmware-updater.firmware-notifier.timer snap.firmware-updater.firmware-notifier.service
+Thu 2026-12-03 04:35:25 CST     14h Wed 2026-12-02 04:33:02 CST            - media-tmp-clean.timer                         media-tmp-clean.service
+Thu 2026-12-03 14:05:13 CST     23h Wed 2026-12-02 14:05:13 CST 1min 50s ago launchpadlib-cache-clean.timer                launchpadlib-cache-clean.service
+
+== ws-watch
+snapshot 2026-12-02T14:03:04+0800 bad_items: [] alerts_sent: 0
+items currently bad: []
+
+== oom_kill counters (hermes-gateway, openclaw-gateway)
+hermes-gateway.service oom 0 oom_kill 0
+openclaw-gateway.service oom 0 oom_kill 0
+
+== failed units
+none
+
+RESULT: PASS
+manual: (1) Hermes online notice in your DM (2) message the OpenClaw bot and get a reply (3) no unexpected ws-watch alerts in the DM

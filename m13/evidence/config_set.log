@@ -1,0 +1,42 @@
+$ hermes config set model.provider custom
+✓ Set model.provider = custom in /home/justin/.hermes/config.yaml
+$ hermes config set model.base_url http://127.0.0.1:8080/v1
+✓ Set model.base_url = http://127.0.0.1:8080/v1 in /home/justin/.hermes/config.yaml
+$ hermes config set model.default qwen-local
+✓ Set model.default = qwen-local in /home/justin/.hermes/config.yaml
+$ hermes config unset model.api_key
+✓ Unset model.api_key from /home/justin/.hermes/config.yaml
+$ hermes config set tools.tool_search.enabled true
+✓ Set tools.tool_search.enabled = true in /home/justin/.hermes/config.yaml
+$ hermes config set tools.connectors.enabled false
+✓ Set tools.connectors.enabled = False in /home/justin/.hermes/config.yaml
+$ hermes config set telemetry.shared_metrics.enabled false
+✓ Set telemetry.shared_metrics.enabled = False in /home/justin/.hermes/config.yaml
+$ hermes config set telemetry.shared_metrics.send false
+✓ Set telemetry.shared_metrics.send = False in /home/justin/.hermes/config.yaml
+$ hermes config get model.provider
+custom
+$ hermes config get model.base_url
+http://127.0.0.1:8080/v1
+$ hermes config get model.default
+qwen-local
+$ hermes config get model.context_length
+131072
+$ hermes config get model.api_key
+Config key not set: model.api_key
+$ hermes config get tools.tool_search.enabled
+true
+$ hermes config get tools.connectors.enabled
+false
+$ hermes config get telemetry.shared_metrics.enabled
+false
+$ hermes config get telemetry.shared_metrics.send
+false
+$ hermes config get monitoring.export.otlp.enabled
+false
+$ hermes config get monitoring.gateway_health_export.enabled
+false
+$ hermes config get fallback_providers
+[]
+$ hermes config get approvals.mode
+smart

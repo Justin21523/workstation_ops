@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""fx [AMOUNT] BASE QUOTE: exchange rate from Frankfurter (GET only). Prints the final sentence to copy verbatim."""
+import json, re, sys, urllib.request
+a = sys.argv[1:]
+amount = float(a.pop(0)) if a and re.fullmatch(r"\d+(\.\d+)?", a[0]) else 1.0
+if len(a) != 2 or not all(re.fullmatch(r"[A-Za-z]{3}", x) for x in a):
+    sys.exit("usage: fx [AMOUNT] BASE QUOTE   e.g. fx USD TWD   fx 100 USD JPY")
+b, q = a[0].upper(), a[1].upper()
+d = json.load(urllib.request.urlopen(f"https://api.frankfurter.dev/v2/rate/{b}/{q}", timeout=15))
+r = d["rate"]
+print(f"{amount:g} {b} = {amount * r:,.3f} {q}（匯率 1 {b} = {r} {q}，資料日期 {d['date']}，Frankfurter 每日參考匯率，非即時盤中價）")

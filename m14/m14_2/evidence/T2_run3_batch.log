@@ -1,0 +1,18 @@
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(59s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(54s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(49s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(44s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(39s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(34s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(29s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(24s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(19s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(14s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(9s left)
+gpu-lease: waiting (BATCH, m14_2_T2_run3): cooldown(4s left)
+gpu-lease: lease #3 granted (BATCH, m14_2_T2_run3) after 59.67 s
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 30536.54it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+PASS 1 t=7.4s vram_alloc=4882MiB
+PASS 2 t=14.6s vram_alloc=4882MiB
+gpu-lease: preempted by comfy_queue_nonempty -> SIGTERM to process group 2057414

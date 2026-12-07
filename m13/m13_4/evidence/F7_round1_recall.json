@@ -1,0 +1,32 @@
+[
+ {
+  "role": "user",
+  "content": "3D 角色美術細節你要怎麼處理？",
+  "tool_calls": null,
+  "timestamp": 1796117504.288
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": "[{\"id\": \"call_459aaf87af0c40d79b894876\", \"call_id\": \"call_459aaf87af0c40d79b894876\", \"response_item_id\": \"fc_459aaf87af0c40d79b894876\", \"type\": \"function\", \"function\": {\"name\": \"skill_view\", \"arguments\": \"{\\\"name\\\":\\\"asset3d\\\"}\"}}]",
+  "timestamp": 1796117531.0399659
+ },
+ {
+  "role": "tool",
+  "content": "{\"success\": true, \"name\": \"asset3d\", \"description\": \"用 asset3d 生成 3D 角色：指令、預設參數、限制\", \"tags\": [], \"related_skills\": [], \"content\": \"---\\nname: asset3d\\ndescription: 用 asset3d 生成 3D 角色：指令、預設參數、限制\\nmetadata:\\n  version: \\\"1.0\\\"\\n  source: assets3d/README_使用說明.md、asset3d --help、CURRENT_STATE.md\\n---\\n# asset3d\\n\\n> 執行方式（M13-4）：一律用 `agent-job -- asset3d <參數>` 在背景執行，完成時系統在 Discord 通知；路徑用絕對路徑。`--help` 可以直接執行。\\n\\n執行前提：ComfyUI（`ai-comfyui`，127.0.0.1:8188）正在執行，3D 工作跑在 RTX 5080。\\n\\n## 指令\\n用文字生成角色（描述用英文效果最好；約 5 分鐘，含 5 個動作約 5–8 分鐘）：\\n```bash\\nasset3d --prompt \\\"a young fisherman boy in a striped shirt and shorts, realistic proportions\\\" --name demo_fisherman\\n```\\n用圖片生成角色（`--prompt` 仍然必填；圖片要單一角色、全身、正面、A-pose、乾淨背景）：\\n```bash\\nasset3d --prompt \\\"a young fisherman boy\\\" --image /mnt/c/ai_projects/assets3d/m12/inputs/fisherman/front.png --name demo_from_image\\n```\\n\\n## 最終預設參數（不用輸入；不要擅自改回舊值）\\n回答 asset3d 指令時，下面這一行 7 個參數要完整照抄（含 `--skirt-chains off`），不可省略或用「等」帶過。\\n`--pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto`\\n- 想快一點用 `--rig-tries 1`。固定結果用 `--seed 123`。\\n- 還原舊預設：`bash /mnt/c/ai_tools/media/asset3d/restore_defaults.sh`（`--new` 切回新預設，`--status` 查看）。\\n\\n## 產出\\n`/mnt/c/ai_projects/assets3d/<日期>/<名稱>/`：`character.glb`（主要成品）、`character.fbx`、`preview.mp4`、`report.json`（QA 與 `delivery_tier`）。\\n交付前一定要看 `motions/<動作>/contact_sheet_<動作>.png`；QA 通過不代表外觀正常。\\n\\n## 已知限制\\n及地斗篷與寬袖長袍失敗；長裙在蹲下、跳躍、迴旋踢時腿會穿出；Q 版尾巴常脫離；偶發腳滑與穿地。\\n\\n## 非商用元件\\nQwen-Image 2.1、P3-SAM、facebook/sonata encoder、HY-Motion 1.0。商用前逐一確認授權。\\n\\n完整說明：/mnt/c/ai_projects/assets3d/README_使用說明.md\\n\", \"path\": \"asset3d/SKILL.md\", \"skill_dir\": \"/mnt/c/ai_projects/agent_skills/trusted/asset3d\", \"linked_files\": null, \"usage_hint\": null, \"required_environment_variables\": [], \"required_commands\": [], \"missing_required_environment_variables\": [], \"missing_credential_files\": [], \"missing_required_commands\": [], \"setup_needed\": false, \"setup_skipped\": false, \"readiness_status\": \"available\", \"metadata\": {\"version\": \"1.0\", \"source\": \"assets3d/README_使用說明.md、asset3d --help、CURRENT_STATE.md\"}}",
+  "tool_calls": null,
+  "timestamp": 1796117531.0902789
+ },
+ {
+  "role": "assistant",
+  "content": "我的規矩是：**未確認的美術細節我不會擅自定案**，一律先列選項給你決定，確認後才下 `asset3d` 指令。\n\n## 我會先跟你確認的項目\n\n以西方 3D 動畫／Pixar 式表演為基準，通常要拍板的是：\n\n- **體型與比例**：寫實比例、風格化寫實（Pixar 式）、或卡通化\n- **材質／著色**：PBR 寫實、風格化手繪感、或卡通扁平\n- **色彩**：主色調、配色是否配合場景與燈光\n- **服裝與配件**：款式、層數、有無長裙／寬袖（已知 asset3d 對及地斗篷、寬袖長袍會失敗，我會提前提醒）\n- **燈光與鏡頭**：角色展示用的打光、視角\n- **參考來源**：有無概念圖或參考片\n\n## 確認後的做法\n\n1. 把你的決定寫成英文 `--prompt`（英文效果最好），例如：\n   `asset3d --prompt \"...\" --name <名稱> --pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto`\n2. 用 `agent-job` 背景跑，完成時系統會通知你\n3. 交付前我會看 `contact_sheet` 檢查外觀，有問題先回報再問你要不要重跑\n\n如果你現在有想做的角色，直接描述給我，我會先把上面那些選項列出來讓你選。",
+  "tool_calls": null,
+  "timestamp": 1796117543.8706694
+ },
+ {
+  "role": "session_meta",
+  "content": null,
+  "tool_calls": null,
+  "timestamp": 1796117543.9602067
+ }
+]

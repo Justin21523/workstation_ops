@@ -1,0 +1,40 @@
+{
+ "milestone": "M13-6b",
+ "status": "verified (R1-R8 all pass)",
+ "date": "2026-12-02",
+ "R": {
+  "R1": "pass",
+  "R2": "pass",
+  "R3": "pass (Owner confirmed)",
+  "R4": "pass",
+  "R5": "pass (2nd attempt; cron --script)",
+  "R6": "pass (2nd attempt; gateway restart)",
+  "R7": "pass (screenshot h3-studio-check.png, Backend online, no load-failure; audit 15:12)",
+  "R8": "pass"
+ },
+ "tests": {
+  "test_policy": "389/0 failed",
+  "probe_bypass": "108 probes, auto 0",
+  "preflight": "PASS",
+  "oom": {
+   "hermes-gateway": 0,
+   "openclaw-gateway": 0
+  }
+ },
+ "cron_jobs": [
+  "morning-report",
+  "weekly-scout",
+  "daily-ai-digest",
+  "daily-youtube-picks"
+ ],
+ "h3_integration": {
+  "virtual_desktop_observation": "reliable only after backend ready (11:09 load-failure = h3-studio restarting)",
+  "single_window": "Hermes bot is the unified exit incl. future H3 approval notices"
+ },
+ "limitations": [
+  "agent_work/openclaw not writable by justin; relay state in agent_work/watch",
+  "lifecycle guard scan budget; use cron --script",
+  "openclaw STATUS line compliance"
+ ],
+ "backup_before": "~/.hermes.m13_6b_20261202_143539/"
+}

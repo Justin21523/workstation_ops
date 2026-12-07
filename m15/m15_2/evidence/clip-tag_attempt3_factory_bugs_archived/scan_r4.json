@@ -1,0 +1,43 @@
+{
+ "status": "FAIL",
+ "violations": [
+  {
+   "file": "tool.py",
+   "line": 112,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: val = os.environ.get(env_var)",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 120,
+   "category": "未宣告路徑",
+   "detail": "程式內寫死了 spec 沒有宣告的路徑 /snap/",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 127,
+   "category": "未宣告路徑",
+   "detail": "程式內寫死了 spec 沒有宣告的路徑 /work/tool_factory",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 121,
+   "category": "未宣告路徑",
+   "detail": "程式內寫死了 spec 沒有宣告的路徑 /snap/",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 121,
+   "category": "未宣告路徑",
+   "detail": "程式內寫死了 spec 沒有宣告的路徑 /out/",
+   "violation": true
+  }
+ ],
+ "info": [],
+ "ts": "2026-12-07 23:51:08",
+ "round": 4
+}

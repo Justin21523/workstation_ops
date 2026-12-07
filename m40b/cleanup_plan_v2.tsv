@@ -1,0 +1,241 @@
+類別	路徑	實際可釋放大小_bytes	理由	引用（新規則）	處理
+模型	/mnt/c/ai_models/.cache	1220304	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/audio/free-svc	1730426138	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/audio/gpt_sovits	261067936	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/audio/huggingface	486647	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/audio/tts	1876049555	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/audio/vibevoice-asr	16712623829	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/custom_nodes	1658968	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/CogView	31129025003	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/clip	13530677469	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/controlnet	39420074949	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/diffusers	28466678815	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/diffusion_models	94588692605	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/embeddings	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/ipadapter	2715242227	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/model_patches	3101572408	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/.cache	875	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/AnythingXL_v50.safetensors	2132626102	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/Put Stable Diffusion checkpoints here.txt	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/hunyuan_3d_v2.1.safetensors	7365943290	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/ltx-2.3-22b-dev.safetensors	46149344974	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/novaAnimeXL_ilV140.safetensors	6938436084	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/p3d_multichar_sdxl_final_latest.safetensors	6938043264	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_refiner_1.0.safetensors	6075981930	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_turbo_1.0_fp16.safetensors	6938081905	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/v1-5-pruned-emaonly.safetensors	4265146304	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/yw_all53_merged_r0p5.safetensors	6938044960	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/stable-diffusion-xl-1.0-inpainting-0.1	20813796574	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/stable-diffusion/vae	5812986619	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/text_encoders	54111105259	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/diffusion/vae_approx	427554	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/.check_for_update_done	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/.locks	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/CACHEDIR.TAG	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/diffusers	3772811559	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/.locks	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/CACHEDIR.TAG	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--Andyrasika--Ecommerce_FAQ	21926	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--Asianfleet--3DComicScene	12665220	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--McAuley-Lab--Amazon-Reviews-2023	70588	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--NeuroSenko--senko-anime-512x512	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--TrainingDataPro--asos-e-commerce-dataset	56321250	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--bitext--Bitext-retail-ecommerce-llm-chatbot-training-dataset	42634153	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--bulu--anime_blip_512	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--cgarciae--cartoonset	13388	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--goendalf666--sales-conversations	2647597	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--hipete12--anime-image	443040428	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--hltcoe--weibo_ner	5287	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--levow--msra_ner	5086	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--lowres--anime	742021544	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--mzvltr--poem_cartoon_images	1091910435	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--skytnt--anime-segmentation	182272279	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--svjack--Yi_Chen_Dancing_Animation_Frames_4	310052165	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/datasets--tner--wikiann	17891	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Comfy-Org--MiniMax-H3	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--IDEA-CCNL--Wenzhong-GPT2-110M	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Isabellaliu--RigAnything	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Jenthe--ECAPA2	108895653	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Kwai-Kolors--Kolors	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Kwai-Kolors--Kolors-diffusers	12493753051	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Lightricks--LTX-2	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Lightricks--LTX-2.3-fp8	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Lightricks--LTX-Video	33408531552	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--LiheYoung--depth-anything-large-hf	1341324778	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Qwen--Qwen-Image-2512	57702922403	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Systran--faster-whisper-base.en	147769550	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Systran--faster-whisper-medium	1530571775	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--THUDM--CogVideoX1.5-5B	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--THUDM--CogVideoX1.5-5B-I2V	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--THUDM--CogView4-6B	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo	32896890604	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Wan-AI--Wan2.1-T2V-14B-Diffusers	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--Wan-AI--Wan2.1-VACE-1.3B	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--ZhengPeng7--BiRefNet	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--alefiury--free-svc	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B	23724135534	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-14B	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--diffusers--controlnet-canny-sdxl-1.0	1349	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--facebook--dino-vitb16	494	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--google--gemma-2-2b-it	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--google--gemma-3-12b-it-qat-q4_0-unquantized	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--google--gemma-4-31B-it	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--google--gemma-4-E4B-it	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--guoyww--animatediff	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--guoyww--animatediff-motion-adapter-v1-5-3	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--h94--IP-Adapter	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--h94--IP-Adapter-FaceID	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--kijai--CogVideoX-5b-1.5	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--madebyollin--sdxl-vae-fp16-fix	334643909	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--microsoft--VibeVoice-ASR-HF	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--openai--clip-vit-base-patch32	1214021155	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--openai--clip-vit-large-patch14	1713731579	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--pyannote--segmentation-3.0	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--pyannote--speaker-diarization-3.1	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--pyannote--speaker-diarization-community-1	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--pyannote--wespeaker-voxceleb-resnet34-LM	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--sentence-transformers--all-mpnet-base-v2	11895	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--stabilityai--TripoSR	40	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--stabilityai--stable-video-diffusion-img2vid-xt	3863	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/models--stable-diffusion-v1-5--stable-diffusion-v1-5	547	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmp1kcvy3t0	167772160	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmp30lcy87k	167772160	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmp4q3h_l8y	346030080	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmp81ck9xq1	167772160	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpb9wn6cqf	775946240	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpdjmc8ye1	157286400	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpf6l6a6jq	314572800	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmph_1rpnj9	838860800	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpj0bogi1i	387973120	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpmaqkz2j6	157286400	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpp_dt85li	157286400	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmppg3z2rab	859832320	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmppmlmrg2c	356515840	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpq71poyx9	870318080	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpq9y27pay	104857600	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/tmpur3l0v7g	167772160	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/version.txt	1	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/hub/version_diffusers_cache.txt	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--Qwen--Qwen2.5-7B-Instruct	11516037	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--Salesforce--blip2-opt-2.7b	14984145264	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers	17745269019	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--facebook--wav2vec2-base	760474733	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--google--siglip-so400m-patch14-384	1695	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--laion--CLIP-ViT-bigG-14-laion2B-39B-b160k	944	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--openai--clip-vit-base-patch32	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--openai--clip-vit-large-patch14	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--runwayml--stable-diffusion-v1-5	492267337	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--sentence-transformers--all-MiniLM-L6-v2	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--sentence-transformers--all-mpnet-base-v2	438670602	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/models--stabilityai--stable-video-diffusion-img2vid-xt	4509185018	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/modules	22971	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/version.txt	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/huggingface/xet	9982905382	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/.write_test	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/Cydonia-24B-v4.3-GGUF	19670998432	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/PAITON_LAB	214457485	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/PAITON_P2_LAB	223234660	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/Qwen2.5-7B-Instruct_168e4071fc719bf3b4884a14d433e414.json	527	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/.cache	5572	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_XXS	47039860096	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/blobs	13649348974	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/hub	80	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/manifests	1716	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/paiton_mxfp4	23712438548	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/paiton_w3a4	9550271767	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/llm/xet	560287	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/quantization	23680000	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/rag	162	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/reranker	8976259606	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/sentence_transformers/all-MiniLM-L6-v2	930899401	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/sentence_transformers/paraphrase-multilingual-MiniLM-L12-v2	4379052572	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/language/vlm	123	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/ollama	17420422036	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/tooling	2586877	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/video/CogVideo	11574635121	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/video/frame-interpolation	33273	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/video/gemma-3-12b	24414163743	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/video/interpolation	61346249	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/video/latent_upscale_models	3343557357	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/video/ltx-2	59779595453	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/annotators	351805857	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/birefnet	444570979	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/classifiers	0	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/depth/.cache	375	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/depth/depth_anything_v2_vitb.pth	389961218	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/depth/depth_anything_v2_vitl.pth	1341395338	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/detection	136890692	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/face_restore	920099726	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/fantasyportrait	3236370	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/flow/rife_v4.25	8735	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/inpainting	415769213	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/insightface/models/antelopev2	665	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/insightface/models/buffalo_l.zip	288621354	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/instantid	1	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/riganything	2344604689	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/rs-nodes	36889936	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/segmentation	2607770839	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/triposr	1679826205	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+模型	/mnt/c/ai_models/vision/upscale	353721377	不在白名單 W1–W5	無 strong 引用（弱／歷史引用視同無）	rsync 6TB → 逐檔 sha → ai-models retire
+conda	ai_env_backup_20261007	16680828364	不在 conda 白名單（base/ai_env/comfyui/rocm-r9700/audio_env）	無	env export + tar.zst → conda env remove
+conda	ai_env_modified_20261007	16683891526	不在 conda 白名單（base/ai_env/comfyui/rocm-r9700/audio_env）	無	env export + tar.zst → conda env remove
+conda	kohya_ss	12077467517	不在 conda 白名單（base/ai_env/comfyui/rocm-r9700/audio_env）	無	env export + tar.zst → conda env remove
+venv	/home/justin/comfy/ComfyUI/.venv	34173	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/comfy/venv	6329512154	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.hermes/hermes-agent/venv	868424867	服務使用中	使用中	保留
+venv	/home/justin/.local/share/pypoetry/venv	150442085	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/calendar-mcp/.venv	171063119	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/code-mcp/.venv	62962740	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/crawler-mcp/.venv	62699182	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/discord-mcp/.venv	73785913	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/email-mcp/.venv	167969604	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/file-mcp/.venv	61057437	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/google-drive-mcp/.venv	171065991	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/google-sheets-mcp/.venv	171066709	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/google-slides-mcp/.venv	171066709	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/image-mcp/.venv	63113829	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/monitor-mcp/.venv	61809734	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/systemctl-mcp/.venv	61059662	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/mcp-servers/youtube-mcp/.venv	171062401	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/.openclaw/workspace/vlm-adventure-game/.venv	250187259	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/agentic-bi-dataops-copilot/.venv	5669095077	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/agentic-bi-dataops-copilot/.venv-local	236	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/dataagent-analyst/.venv	897960716	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/discord-clone/venv	94297012	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/edge-deid-studio/.venv	5784721	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/lost-yokai-campus-rpg/server/.venv	52529374	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/quant-strategy-agent-lab/.venv	279012846	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/recsys-benchmark-suite/backend/.venv	600143375	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/home/justin/web-projects/text2sql-evaluation-harness/.venv	153165082	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/benchmarks/betterbench_env	96587871	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/venv_strata	11616785442	服務使用中	使用中	保留
+venv	/mnt/c/ai_projects/anime-adventure-lab/.venv	265181048	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_projects/civicgraph-rag/backend/.venv	213344625	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_projects/localmind-studio/apps/backend/.venv	304510423	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_projects/minimax-h3-comfyui/backend/.venv	151737738	服務使用中	使用中	保留
+venv	/mnt/c/ai_projects/urbanpulse-taiwan/backend/.venv	612584462	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_projects/video-gen/venv-rocm	9611220	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+venv	/mnt/c/ai_tools/ai-llm-proxy/venv	24663555	服務使用中	使用中	保留
+venv	/mnt/c/ai_tools/BetterBench-pinned/.venv	82399732	未被 W2 服務/CLI/rvc/h3 引用	無	pip freeze + tar.zst → rm
+OS-工作目錄	/home/justin/hf3u_auto8_work	21796642870	舊工作目錄	無	tar.zst 6TB → rm
+OS-工作目錄	/home/justin/hf3u_p12ao_runs	632912441	舊工作目錄	無	tar.zst 6TB → rm
+OS-工作目錄	/home/justin/hf3u_p12aj_evidence_20261109	696828953	舊工作目錄	無	tar.zst 6TB → rm
+OS-工作目錄	/home/justin/hf3u_p12am_runs	771813343	舊工作目錄	無	tar.zst 6TB → rm
+OS-工作目錄	/home/justin/fortress_lab	1038346825	舊工作目錄	無	tar.zst 6TB → rm
+OS-工作目錄	/home/justin/comfy	6393507656	舊工作目錄	無	tar.zst 6TB → rm
+OS-工作目錄	/home/justin/strata_v0211_lab	3255592593	舊工作目錄	無	tar.zst 6TB → rm
+OS	~/web-projects/**/{node_modules,.next,dist,build,.venv,__pycache__}	0	可重建（實際大小見 webprojects_removed.tsv）	—	rm
+OS	~/.local/share/Trash	9664168434	垃圾桶	—	清空
+OS-sudo	ollama（ollama.service、/usr/share/ollama、~/.ollama、/usr/local/bin/ollama）	22548578304	Owner：不再使用 Ollama；無 reverse dependency，crontab 已註解	無	sudo 指令印給 Owner
+OS-sudo	/var/log/h3-studio（>14 天）	0	舊 log	—	sudo 指令印給 Owner
+A-sudo	apt archives + journal vacuum 1G	4421011570	快取	—	sudo 指令印給 Owner
+A	conda pkgs / pip / uv / npm / ccache / comgr / thumbnails / pnpm prune / podman dangling	0	可重建快取	—	清
+OS-symlink	~/strata_assets（sha 與 /mnt/c 相同者）	0	改 symlink 指向 /mnt/c	Strata iq3s pack	ai-llm stop 後替換

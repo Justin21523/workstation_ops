@@ -1,0 +1,276 @@
+{
+ "method": "analytic from measured bytes/row (vector bytes + ~12 B id + IVF_PQ codes d/8 B+8 B rowid+fp32 codebook 256*d*4; IVF_SQ d B+8 B); latency NOT extrapolated: 342-row timings are call overhead",
+ "N": 100000,
+ "rows": [
+  {
+   "dim": 2048,
+   "dtype": "float32",
+   "index": "flat",
+   "disk_mb_100k": 782.4,
+   "query_ram_mb_100k": 781.2,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 2805999
+  },
+  {
+   "dim": 2048,
+   "dtype": "float16",
+   "index": "flat",
+   "disk_mb_100k": 391.8,
+   "query_ram_mb_100k": 390.6,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 1405179
+  },
+  {
+   "dim": 2048,
+   "dtype": "int8",
+   "index": "flat",
+   "disk_mb_100k": 196.8,
+   "query_ram_mb_100k": 195.7,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 706487
+  },
+  {
+   "dim": 1024,
+   "dtype": "float32",
+   "index": "flat",
+   "disk_mb_100k": 391.8,
+   "query_ram_mb_100k": 390.6,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 1405163
+  },
+  {
+   "dim": 1024,
+   "dtype": "float16",
+   "index": "flat",
+   "disk_mb_100k": 196.5,
+   "query_ram_mb_100k": 195.3,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 704763
+  },
+  {
+   "dim": 1024,
+   "dtype": "int8",
+   "index": "flat",
+   "disk_mb_100k": 99.2,
+   "query_ram_mb_100k": 98.0,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 356278
+  },
+  {
+   "dim": 512,
+   "dtype": "float32",
+   "index": "flat",
+   "disk_mb_100k": 196.5,
+   "query_ram_mb_100k": 195.3,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 704743
+  },
+  {
+   "dim": 512,
+   "dtype": "float16",
+   "index": "flat",
+   "disk_mb_100k": 98.8,
+   "query_ram_mb_100k": 97.7,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 354550
+  },
+  {
+   "dim": 512,
+   "dtype": "int8",
+   "index": "flat",
+   "disk_mb_100k": 50.4,
+   "query_ram_mb_100k": 49.2,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 181169
+  },
+  {
+   "dim": 256,
+   "dtype": "float32",
+   "index": "flat",
+   "disk_mb_100k": 98.8,
+   "query_ram_mb_100k": 97.7,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 354533
+  },
+  {
+   "dim": 256,
+   "dtype": "float16",
+   "index": "flat",
+   "disk_mb_100k": 50.0,
+   "query_ram_mb_100k": 48.8,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 179445
+  },
+  {
+   "dim": 256,
+   "dtype": "int8",
+   "index": "flat",
+   "disk_mb_100k": 25.9,
+   "query_ram_mb_100k": 24.8,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": null,
+   "measured_disk_bytes_342rows": 93618
+  },
+  {
+   "dim": 2048,
+   "dtype": "float32",
+   "index": "ivf_pq",
+   "disk_mb_100k": 809.6,
+   "query_ram_mb_100k": 26.4,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 5002939
+  },
+  {
+   "dim": 2048,
+   "dtype": "float16",
+   "index": "ivf_pq",
+   "disk_mb_100k": 418.9,
+   "query_ram_mb_100k": 26.4,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 2549444
+  },
+  {
+   "dim": 2048,
+   "dtype": "int8",
+   "index": "ivf_pq",
+   "disk_mb_100k": 224.0,
+   "query_ram_mb_100k": 26.4,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": false,
+   "measured_disk_bytes_342rows": 706487
+  },
+  {
+   "dim": 1024,
+   "dtype": "float32",
+   "index": "ivf_pq",
+   "disk_mb_100k": 405.7,
+   "query_ram_mb_100k": 13.2,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 2505842
+  },
+  {
+   "dim": 1024,
+   "dtype": "float16",
+   "index": "ivf_pq",
+   "disk_mb_100k": 210.4,
+   "query_ram_mb_100k": 13.2,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 1279110
+  },
+  {
+   "dim": 1024,
+   "dtype": "int8",
+   "index": "ivf_pq",
+   "disk_mb_100k": 113.2,
+   "query_ram_mb_100k": 13.2,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": false,
+   "measured_disk_bytes_342rows": 356278
+  },
+  {
+   "dim": 512,
+   "dtype": "float32",
+   "index": "ivf_pq",
+   "disk_mb_100k": 203.8,
+   "query_ram_mb_100k": 6.6,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 1257126
+  },
+  {
+   "dim": 512,
+   "dtype": "float16",
+   "index": "ivf_pq",
+   "disk_mb_100k": 106.2,
+   "query_ram_mb_100k": 6.6,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 643769
+  },
+  {
+   "dim": 512,
+   "dtype": "int8",
+   "index": "ivf_pq",
+   "disk_mb_100k": 57.7,
+   "query_ram_mb_100k": 6.6,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": false,
+   "measured_disk_bytes_342rows": 181169
+  },
+  {
+   "dim": 256,
+   "dtype": "float32",
+   "index": "ivf_pq",
+   "disk_mb_100k": 102.9,
+   "query_ram_mb_100k": 3.3,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 632802
+  },
+  {
+   "dim": 256,
+   "dtype": "float16",
+   "index": "ivf_pq",
+   "disk_mb_100k": 54.0,
+   "query_ram_mb_100k": 3.3,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 326136
+  },
+  {
+   "dim": 256,
+   "dtype": "int8",
+   "index": "ivf_pq",
+   "disk_mb_100k": 30.0,
+   "query_ram_mb_100k": 3.3,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": false,
+   "measured_disk_bytes_342rows": 93618
+  },
+  {
+   "dim": 512,
+   "dtype": "float32",
+   "index": "ivf_sq",
+   "disk_mb_100k": 246.0,
+   "query_ram_mb_100k": 48.8,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 887701
+  },
+  {
+   "dim": 512,
+   "dtype": "float16",
+   "index": "ivf_sq",
+   "disk_mb_100k": 148.4,
+   "query_ram_mb_100k": 48.8,
+   "queryable_in_lancedb_0.42.1": true,
+   "index_buildable": true,
+   "measured_disk_bytes_342rows": 535455
+  },
+  {
+   "dim": 512,
+   "dtype": "int8",
+   "index": "ivf_sq",
+   "disk_mb_100k": 99.9,
+   "query_ram_mb_100k": 48.8,
+   "queryable_in_lancedb_0.42.1": false,
+   "index_buildable": false,
+   "measured_disk_bytes_342rows": 181170
+  }
+ ]
+}

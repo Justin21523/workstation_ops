@@ -1,0 +1,15 @@
+2026-12-01 16:31:06,326 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=277044->275544 rss_anon_kib=254156->252656 threads=19 duration_ms=0.1
+2026-12-01 16:31:11,886 INFO gateway.run: Invalidated run generation for agent:main:discord:dm:1503735519656411136 → 1 (session_reset)
+2026-12-01 16:31:11,941 INFO gateway.platforms.base: [Discord] Sending response (237 chars) to 1503735519656411136
+2026-12-01 16:31:21,036 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (11 chars)
+2026-12-01 16:31:21,696 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=11 reply_to_id=None
+2026-12-01 16:31:22,196 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=hermes-gateway_1:131584872146624 provider=custom base_url=http://127.0.0.1:8080/v1 model=qwen-local
+2026-12-01 16:31:22,280 INFO [20261201_163111_58adc5f2] agent.turn_context: conversation turn: session=20261201_163111_58adc5f2 model=qwen-local provider=custom platform=discord history=0 msg='恢復測試，請回覆 OK'
+2026-12-01 16:31:22,357 INFO run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-4 (<lambda>):131584564774592 provider=custom base_url=http://127.0.0.1:8080/v1 model=qwen-local
+2026-12-01 16:31:31,321 INFO [20261201_163111_58adc5f2] agent.conversation_loop: API call #1: model=qwen-local provider=custom in=7653 out=37 total=7690 latency=9.0s id=chatcmpl-0759b56dcec345f09ce9d46b
+2026-12-01 16:31:31,327 INFO [20261201_163111_58adc5f2] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-01 16:31:31,344 INFO [20261201_163111_58adc5f2] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=qwen-local api_calls=1/100 budget=1/100 tool_turns=0 last_msg_role=assistant response_len=70 session=20261201_163111_58adc5f2
+2026-12-01 16:31:31,347 INFO agent.auxiliary_client: Auxiliary auto-detect: using main provider custom (qwen-local)
+2026-12-01 16:31:31,347 INFO agent.auxiliary_client: Auxiliary title_generation: using custom (qwen-local) at http://127.0.0.1:8080/v1/
+2026-12-01 16:31:31,403 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=9.7s api_calls=1 response=70 chars
+2026-12-01 16:31:31,450 INFO gateway.platforms.base: [Discord] Sending response (70 chars) to 1503735519656411136

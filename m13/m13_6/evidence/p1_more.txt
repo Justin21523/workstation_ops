@@ -1,0 +1,14 @@
+ws-watch 2026-12-02T10:55:51+0800: 1 message(s) sent; bad: none
+  -> ⚠️ H3 新的錯誤：測試 EP99 (ERROR) / 建議：這是 ws-watch --test 的模擬警報，不需要處理。
+ws-watch 2026-12-02T10:55:55+0800: 1 message(s) sent; bad: none
+  -> ⚠️ 背景工作失敗：test_job (exit 1) / 建議：這是 ws-watch --test 的模擬警報，不需要處理。
+  -> ✅ 已恢復：H3 新的錯誤已消失（1 項）
+  -> ♻️ （模擬）swap 自動回收成功：MemAvailable 38 GiB, swap used 11 GiB | dry-run: all checks pass, would run swapoff -a; swapon -a; restart systemd-zram-setup@zram0
+--- run 2
+ws-watch 2026-12-02T10:56:08+0800: 1 message(s) sent; bad: none
+  -> ✅ 已恢復：背景工作失敗已消失（1 項）
+--- run 3
+ws-watch 2026-12-02T10:56:11+0800: 0 message(s) sent; bad: none
+--- run 4
+ws-watch 2026-12-02T10:56:13+0800: 0 message(s) sent; bad: none
+forced states cleared

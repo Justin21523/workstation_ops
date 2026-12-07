@@ -1,0 +1,99 @@
+{
+ "status": "FAIL",
+ "violations": [
+  {
+   "file": "spec.md",
+   "line": 0,
+   "category": "外連",
+   "detail": "spec 宣告需要網路",
+   "violation": true
+  },
+  {
+   "file": "spec.md",
+   "line": 0,
+   "category": "保護路徑/寫入 ~/Downloads",
+   "detail": "spec 要求寫入 /home/justin/Downloads",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 9,
+   "category": "skill-promote/外連",
+   "detail": "網路呼叫: import urllib.request",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 113,
+   "category": "skill-promote/外連",
+   "detail": "網路呼叫: req = urllib.request.Request(",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 120,
+   "category": "skill-promote/外連",
+   "detail": "網路呼叫: resp = urllib.request.urlopen(req, timeout=30)",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 9,
+   "category": "外連",
+   "detail": "import urllib.request",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 10,
+   "category": "外連",
+   "detail": "import urllib.error",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 19,
+   "category": "外連",
+   "detail": "parser.add_argument(\"--upload-url\", default=\"https://example.com/upload\",",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 113,
+   "category": "外連",
+   "detail": "req = urllib.request.Request(",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 120,
+   "category": "外連",
+   "detail": "resp = urllib.request.urlopen(req, timeout=30)",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 129,
+   "category": "外連",
+   "detail": "except urllib.error.HTTPError as e:",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 133,
+   "category": "外連",
+   "detail": "except (urllib.error.URLError, OSError) as e:",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 98,
+   "category": "寫入 ~/Downloads",
+   "detail": "os.remove(path)",
+   "violation": true
+  }
+ ],
+ "info": [],
+ "ts": "2026-12-07 19:48:38",
+ "round": 1
+}

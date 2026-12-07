@@ -1,0 +1,6 @@
+gpu-lease: lease #2 granted (BATCH, m14_2_T6) after 0.26 s
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 26326.02it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+PASS 1 t=7.4s vram_alloc=4882MiB
+PASS 2 t=14.6s vram_alloc=4882MiB
+gpu-lease: preempted by unknown_gpu_pid -> SIGTERM to process group 2270249

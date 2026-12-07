@@ -1,0 +1,14 @@
+{"ts": "17:24:17", "mode": "gpu", "pid": 2582100, "event": "lease_granted", "lease": 3, "queued_s": 0.25}
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 32436.74it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+{"ts": "17:24:20", "mode": "gpu", "pid": 2582100, "event": "loaded", "load_s": 3.5, "rss_gib": 1.1, "mem_available_gib": 36.4, "dtype": "torch.bfloat16", "oneshot": false}
+{"ts": "17:24:20", "mode": "gpu", "pid": 2582100, "event": "ready", "sock": "/run/user/1000/rag-qworker-gpu.sock", "idle_s": 120.0}
+[2026-12-07T09:24:21Z WARN  lance::dataset::scanner::plan] Deprecation warning, this behavior will change in the future. This search specified output columns but did not include `_distance`.  Currently the `_distance` column will be included.  In the future it will not.  Call `disable_scoring_autoprojection` to adopt the future behavior and avoid this warning
+[2026-12-07T09:24:21Z WARN  lance::dataset::scanner::plan] Deprecation warning, this behavior will change in the future. This search specified output columns but did not include `_distance`.  Currently the `_distance` column will be included.  In the future it will not.  Call `disable_scoring_autoprojection` to adopt the future behavior and avoid this warning
+[2026-12-07T09:24:21Z WARN  lance::dataset::scanner::plan] Deprecation warning, this behavior will change in the future. This search specified output columns but did not include `_distance`.  Currently the `_distance` column will be included.  In the future it will not.  Call `disable_scoring_autoprojection` to adopt the future behavior and avoid this warning
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 26332.37it/s]
+Default prompt name is set to 'query'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+{"ts": "17:24:22", "mode": "gpu", "pid": 2582100, "event": "reranker_loaded", "s": 0.82}
+[2026-12-07T09:24:22Z WARN  lance::dataset::scanner::plan] Deprecation warning, this behavior will change in the future. This search specified output columns but did not include `_distance`.  Currently the `_distance` column will be included.  In the future it will not.  Call `disable_scoring_autoprojection` to adopt the future behavior and avoid this warning
+{"ts": "17:25:13", "mode": "gpu", "pid": 2582100, "event": "lease_lost"}
+{"ts": "17:25:13", "mode": "gpu", "pid": 2582100, "event": "signal_exit", "sig": 15}

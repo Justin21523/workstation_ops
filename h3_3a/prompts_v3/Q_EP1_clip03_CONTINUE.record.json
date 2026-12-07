@@ -1,0 +1,40 @@
+{
+ "compiler_version": "v3-proto-2",
+ "mode": "CONTINUE",
+ "frames": 90,
+ "split_required": false,
+ "content_seconds": 2.7,
+ "clip_duration_value": 3.75,
+ "output_frames": 68,
+ "ref_images": [
+  "s1",
+  "s2"
+ ],
+ "ref_audios": [
+  "s1",
+  "s2"
+ ],
+ "empty_scene": false,
+ "description_words": 174,
+ "log": [
+  {
+   "field": "continuity",
+   "kept_location": "harbor"
+  },
+  {
+   "field": "continuity",
+   "dropped": "Establishing two-shot, same harbor setting.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Alberto reacts with wide-eyed disbelief and speaks first",
+   "to": "Alberto reacts with wide-eyed disbelief"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Luca then answers firmly, holding his gaze.",
+   "to": "Luca"
+  }
+ ]
+}

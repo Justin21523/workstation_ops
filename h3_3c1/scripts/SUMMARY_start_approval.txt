@@ -1,0 +1,5 @@
+H3-3c-1 patch h3_3c1_start_approval:
+When approving a clip >= 2 candidate generated with WorkflowMode.START / NEW_SCENE_REESTABLISH
+(such as Clip 3 starting a dialogue scene after Clip 2's silent empty-plate establishing shot),
+do not call resolve_continuation_source as if it consumed Clip N-1's raw audio/latent continuation.
+CONTINUE and SPEAKER_FIX candidates still enforce resolve_continuation_source strictly.

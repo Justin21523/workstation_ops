@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "q": "ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修？",
+ "t_start": 1796636228.82078,
+ "t_end": 1796636268.5124555,
+ "rc": 0,
+ "answer": "這個問題在 H3-3c2（E2E-3）已經修好了，做法是「雙向正規化成阿拉伯數字」，不是去改 ASR。\n\n來源：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/e2e3_report.md 第 1 節「步驟 0：0 渲染數字詞正規化前置防呆」\n\n修法（照報告原文）：\n- 修改檔案：/mnt/c/ai_tools/agent/dlg_align.py（原檔備份為 dlg_align.py.bak_h3_3c2_2b）\n- 新增 `_normalize_number_tokens()`：把 0–100 的英文基數詞與序數詞雙向正規化，例如 `twenty ↔ 20`、`three ↔ 3`、`first ↔ 1st`、`forty ↔ 40`。\n- 實際邏輯（我讀了 dlg_align.py:81 起的 code）：先剝標點、轉小寫，再把 `twenty minutes` 這類詞組在比對前統一折成 `20`。它處理了複合詞（`twenty one` → `21`、`twenty first` → `21st`）和 `one hundred` / `hundredth`，所以不是單純字典替換，不會把 `twenty` 後面接錯詞時亂折。\n\n關鍵點：正規化只作用在「劇本台詞 vs Whisper 轉寫」的對齊比對前，兩邊都折成同一種形式，所以 ASR 要出 `twenty` 或 `20` 都不影響判定。\n\n驗證結果（零渲染，純 CPU，evidence/step0_number_norm_verify.json）：\n- 15 項單元等價案例全過（15/15）。\n- 複測 E2E-2 Clip #3（`d0625621`，`\"twenty minutes.\"` vs Whisper `\"20 minutes.\"`）：原本 `FAIL_TAIL_DROP (cer=0.12)` → `PASS (cer=0.0)`。\n- 全掃階段 2A 的 48 支對話片：0 退步，其中 Clip #9 的 CER 還從 0.02 降到 0.017。\n\n如果你現在又看到類似誤判，先確認那支 Clip 走的是有 `_normalize_number_tokens()` 的 dlg_align.py 版本（備份檔 `dlg_align.py.bak_h3_3c2_2b` 是舊版），以及數字有沒有超出 0–100 範圍——超出範圍目前不會被折，會露出原詞。要我查某支 Clip 的實際判定，給我 clip id 就行。\n",
+ "stderr_tail": ""
+}

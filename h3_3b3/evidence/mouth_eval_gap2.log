@@ -1,0 +1,243 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796379312.784305 1252476 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796379312.787672 1252480 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379312.794290 1252481 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94001_1_try0 correct PASS [('s2', 'PASS', 0.02804, 0.00203, [('s1', 289), ('s2', 476)])]
+W0000 00:00:1796379318.873437 1252583 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379318.875436 1252586 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379318.880600 1252585 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94001_2_try0 correct human_review [('s1', 'huma', 0.02398, 0.02019, [('s1', 290), ('s2', 478)])]
+W0000 00:00:1796379324.058298 1252682 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379324.060473 1252685 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379324.070041 1252685 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94001_3_try0 correct PASS [('s2', 'PASS', 0.0385, 0.00429, [('s1', 293), ('s2', 474)])]
+W0000 00:00:1796379327.732951 1252776 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379327.734945 1252778 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379327.740387 1252780 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94001_4_try0 correct PASS [('s1', 'PASS', 0.01886, 0.00629, [('s1', 293), ('s2', 473)])]
+W0000 00:00:1796379333.128901 1252905 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379333.130892 1252908 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379333.136426 1252907 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94002_1_try0 correct PASS [('s2', 'PASS', 0.02728, 0.00135, [('s1', 223), ('s2', 515)])]
+W0000 00:00:1796379338.482108 1253024 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379338.484059 1253026 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379338.488049 1253028 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94002_2_try0 correct PASS [('s1', 'PASS', 0.02218, 0.00108, [('s1', 223), ('s2', 513)])]
+W0000 00:00:1796379342.018219 1253119 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379342.020174 1253121 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379342.024174 1253123 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94002_3_try0 correct PASS [('s2', 'PASS', 0.02869, 0.00361, [('s1', 223), ('s2', 508)])]
+W0000 00:00:1796379346.082835 1253232 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379346.084820 1253234 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379346.089247 1253236 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94002_4_try0 correct PASS [('s1', 'PASS', 0.0177, 0.00073, [('s1', 225), ('s2', 509)])]
+W0000 00:00:1796379350.905820 1253334 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379350.907937 1253337 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379350.911657 1253337 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94003_1_try0 correct FAIL_WRONG_MOUTH [('s2', 'FAIL', 0.0298, 0.05066, [('s1', 235), ('unknown1', 525), ('s2', 531)])]
+W0000 00:00:1796379357.090415 1253434 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379357.092449 1253437 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379357.096441 1253438 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94003_2_try0 correct PASS [('s1', 'PASS', 0.02407, 0.00086, [('s1', 232), ('s2', 529)])]
+W0000 00:00:1796379363.144837 1253538 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379363.147244 1253541 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379363.151222 1253542 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94003_3_try0 correct PASS [('s2', 'PASS', 0.02836, 0.00336, [('s1', 239), ('s2', 521)])]
+W0000 00:00:1796379366.659755 1253652 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379366.661916 1253655 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379366.665604 1253655 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94003_4_try0 correct PASS [('s1', 'PASS', 0.0312, 0.00162, [('s1', 237), ('s2', 519)])]
+W0000 00:00:1796379372.424276 1253750 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379372.426569 1253752 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379372.431691 1253752 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94004_1_try0 correct PASS [('s2', 'PASS', 0.02466, 0.00408, [('s1', 227), ('s2', 495)])]
+W0000 00:00:1796379378.661274 1253849 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379378.663577 1253851 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379378.667507 1253852 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94004_2_try0 correct PASS [('s1', 'PASS', 0.01947, 0.00067, [('s1', 226), ('s2', 498)])]
+W0000 00:00:1796379384.871385 1253955 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379384.873377 1253958 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379384.877348 1253958 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94004_3_try0 correct PASS [('s2', 'PASS', 0.02928, 0.00417, [('s1', 231), ('s2', 498)])]
+W0000 00:00:1796379388.575974 1254051 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379388.578327 1254054 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379388.582195 1254054 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D1_94004_4_try0 correct PASS [('s1', 'PASS', 0.02648, 0.00063, [('s1', 225), ('s2', 494)])]
+W0000 00:00:1796379392.990584 1254154 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379392.992633 1254156 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379392.996637 1254157 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94001_1_try0 correct human_review [('s2', 'huma', 0.0316, 0.02545, [('s1', 264), ('s2', 488)])]
+W0000 00:00:1796379405.907977 1255336 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379405.910637 1255339 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379405.916847 1255339 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94001_2_try2 wrong FAIL_WRONG_MOUTH [('s1', 'FAIL', 0.002, 0.01574, [('s1', 255), ('s2', 490)])]
+W0000 00:00:1796379410.558714 1255548 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379410.562435 1255551 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379410.569509 1255552 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94002_1_try0 correct PASS [('s2', 'PASS', 0.04943, 0.00253, [('s1', 237), ('s2', 514)])]
+W0000 00:00:1796379423.085242 1255936 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379423.087917 1255939 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379423.092207 1255939 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94002_2_try2 correct PASS [('s1', 'PASS', 0.03292, 0.00102, [('s1', 232), ('s2', 526)])]
+W0000 00:00:1796379425.918272 1256057 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379425.920596 1256059 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379425.925672 1256059 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94003_1_try0 correct PASS [('s2', 'PASS', 0.02982, 0.002, [('s1', 263), ('s2', 476)])]
+W0000 00:00:1796379435.730969 1256176 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379435.733057 1256178 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379435.737182 1256179 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94003_2_try2 correct PASS [('s1', 'PASS', 0.04346, 0.00124, [('s1', 257), ('s2', 476)])]
+W0000 00:00:1796379438.300490 1256283 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379438.302558 1256285 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379438.306765 1256285 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94004_1_try0 correct PASS [('s2', 'PASS', 0.03306, 0.01303, [('s1', 222), ('s2', 493)])]
+W0000 00:00:1796379451.028172 1256421 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379451.030251 1256423 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379451.034320 1256425 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D2_94004_2_try2 correct PASS [('s1', 'PASS', 0.02951, 0.00282, [('s1', 218), ('s2', 497)])]
+W0000 00:00:1796379453.960011 1256521 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379453.962273 1256524 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379453.966092 1256525 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94001_1_try0 correct PASS [('s2', 'PASS', 0.02974, 0.00125, [('s1', 217), ('s2', 486)])]
+W0000 00:00:1796379457.008428 1256623 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379457.010749 1256625 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379457.015152 1256626 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94001_2_try0 correct PASS [('s1', 'PASS', 0.03431, 0.00152, [('s1', 221), ('s2', 480)])]
+W0000 00:00:1796379463.589615 1256722 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379463.591873 1256724 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379463.597730 1256725 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94001_3_try0 correct PASS [('s2', 'PASS', 0.01268, 0.00135, [('s1', 221), ('s2', 477)])]
+W0000 00:00:1796379468.077143 1256846 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379468.079729 1256849 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379468.083694 1256850 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94002_1_try0 correct PASS [('s2', 'PASS', 0.03448, 0.00595, [('unknown0', 262), ('s1', 141), ('s2', 505)])]
+W0000 00:00:1796379471.766763 1256948 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379471.771046 1256951 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379471.776350 1256951 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94002_2_try0 correct PASS [('s1', 'PASS', 0.03967, 0.00119, [('s1', 256), ('s2', 513)])]
+W0000 00:00:1796379479.375705 1257083 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379479.378009 1257086 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379479.382053 1257085 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94002_3_try0 correct PASS [('s2', 'PASS', 0.01448, 0.00257, [('s1', 261), ('s2', 491)])]
+W0000 00:00:1796379484.630517 1257202 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379484.655364 1257205 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379484.659388 1257205 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94003_1_try0 correct PASS [('s2', 'PASS', 0.03025, 0.00238, [('s1', 259), ('s2', 467)])]
+W0000 00:00:1796379487.950261 1257326 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379487.952185 1257328 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379487.956226 1257329 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94003_2_try0 correct PASS [('s1', 'PASS', 0.03398, 0.00048, [('s1', 250), ('s2', 466)])]
+W0000 00:00:1796379494.203287 1257436 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379494.205572 1257439 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379494.209381 1257438 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94003_3_try0 correct PASS [('s2', 'PASS', 0.02359, 0.0015, [('s1', 251), ('s2', 461)])]
+W0000 00:00:1796379498.194214 1257537 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379498.196271 1257540 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379498.200874 1257539 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94004_1_try0 correct PASS [('s2', 'PASS', 0.03343, 0.00216, [('s1', 267), ('s2', 490)])]
+W0000 00:00:1796379501.558734 1257639 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379501.560589 1257641 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379501.564491 1257641 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94004_2_try0 correct PASS [('s1', 'PASS', 0.03788, 0.00104, [('s1', 270), ('s2', 486)])]
+W0000 00:00:1796379509.963378 1257803 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379509.965532 1257805 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379509.969453 1257805 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D3_94004_3_try0 correct PASS [('s2', 'PASS', 0.03089, 0.00608, [('s1', 278), ('s2', 483)])]
+W0000 00:00:1796379514.670817 1257931 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379514.672798 1257933 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379514.677140 1257934 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94001_1_try0 correct PASS [('s1', 'PASS', 0.03756, 0.00218, [('s1', 260), ('s2', 503)])]
+W0000 00:00:1796379528.311099 1258117 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379528.313118 1258120 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379528.317240 1258120 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94001_2_try0 correct PASS [('s1', 'PASS', 0.02132, 0.00082, [('s1', 245), ('s2', 507)])]
+W0000 00:00:1796379538.010690 1258285 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379538.013247 1258288 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379538.017227 1258287 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94001_3_try0 correct PASS [('s1', 'PASS', 0.0225, 0.00203, [('s1', 237), ('s2', 513)])]
+W0000 00:00:1796379549.839438 1259295 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379549.841582 1259301 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379549.845725 1259302 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94002_1_try0 correct PASS [('s1', 'PASS', 0.0272, 0.01471, [('s1', 241), ('s2', 510), ('unknown2', 511)])]
+W0000 00:00:1796379562.797901 1259575 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379562.800594 1259577 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379562.805183 1259577 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94002_2_try0 correct PASS [('s1', 'PASS', 0.02107, 0.01309, [('s1', 238), ('unknown1', 510), ('s2', 516)])]
+W0000 00:00:1796379575.424902 1261346 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379575.426958 1261348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379575.431116 1261349 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94002_3_try0 correct PASS [('s1', 'PASS', 0.02597, 0.00609, [('s1', 235), ('s2', 515)])]
+W0000 00:00:1796379583.936389 1261457 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379583.938484 1261459 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379583.942338 1261461 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94003_1_try0 correct PASS [('s1', 'PASS', 0.02502, 0.00143, [('s1', 267), ('s2', 502)])]
+W0000 00:00:1796379593.930685 1261585 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379593.932678 1261587 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379593.936596 1261587 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94003_2_try0 correct PASS [('s1', 'PASS', 0.01959, 0.00095, [('s1', 253), ('s2', 502)])]
+W0000 00:00:1796379602.384807 1261702 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379602.386875 1261704 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379602.391520 1261706 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94003_3_try0 correct PASS [('s1', 'PASS', 0.0232, 0.00087, [('s1', 252), ('s2', 504)])]
+W0000 00:00:1796379609.555755 1261874 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379609.558209 1261877 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379609.562357 1261876 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94004_1_try0 correct FAIL_WRONG_MOUTH [('s1', 'FAIL', 0.0252, 0.03438, [('unknown0', 225), ('s1', 155), ('s2', 494), ('unknown3', 491)])]
+W0000 00:00:1796379623.508135 1262051 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379623.510968 1262053 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379623.515316 1262053 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94004_2_try0 correct PASS [('s1', 'PASS', 0.02824, 0.00094, [('s1', 215), ('s2', 502)])]
+W0000 00:00:1796379633.019339 1262249 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379633.021681 1262252 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379633.025711 1262252 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D4_94004_3_try0 correct PASS [('s1', 'PASS', 0.02874, 0.00178, [('s1', 223), ('s2', 500)])]
+W0000 00:00:1796379645.148230 1262462 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379645.150336 1262464 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379645.156188 1262464 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D7_94001_1_try0 correct PASS [('s1', 'PASS', 0.02352, 0.00197, [('s1', 221), ('s2', 512)])]
+W0000 00:00:1796379649.200276 1262570 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379649.204967 1262572 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379649.209511 1262572 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D7_94002_1_try0 correct PASS [('s1', 'PASS', 0.03663, 0.00649, [('s1', 243), ('s2', 485)])]
+W0000 00:00:1796379654.163569 1262693 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379654.165825 1262696 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379654.169726 1262697 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D7_94003_1_try0 correct PASS [('s1', 'PASS', 0.01772, 0.00233, [('s2', 540), ('s1', 244)])]
+W0000 00:00:1796379658.780473 1262791 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379658.784876 1262793 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379658.788638 1262795 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D7_94004_1_try0 correct FAIL_WRONG_MOUTH [('s1', 'FAIL', 0.03852, 0.0757, [('s1', 238), ('s2', 502), ('unknown2', 504)])]
+W0000 00:00:1796379663.866964 1262906 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379663.868934 1262908 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379663.873301 1262908 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_original_94001_try0 correct PASS [('s2', 'PASS', 0.03118, 0.00158, [('s1', 255), ('s2', 459)]), ('s1', 'PASS', 0.02044, 0.0013, [('s1', 218), ('s2', 507)])]
+W0000 00:00:1796379670.483489 1263032 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379670.485581 1263034 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379670.489441 1263035 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_original_94002_try0 correct FAIL_WRONG_MOUTH [('s2', 'FAIL', 0.04245, 0.05834, [('s1', 259), ('s2', 467)]), ('s1', 'huma', 0.02535, 0.0, [('s1', 307)])]
+W0000 00:00:1796379677.462155 1263961 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379677.464533 1263964 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379677.468383 1263964 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_original_94003_try0 unlabeled PASS [('s2', 'PASS', 0.0319, 0.00183, [('s1', 262), ('s2', 465)]), ('s1', 'PASS', 0.02218, 0.00184, [('s1', 234), ('s2', 502)])]
+W0000 00:00:1796379690.294641 1264237 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379690.297292 1264239 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379690.302580 1264241 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_original_94004_try0 unlabeled human_review [('s2', 'PASS', 0.04214, 0.00106, [('s1', 241), ('s2', 492)]), ('s1', 'huma', 0.02103, 0.0169, [('s1', 218), ('s2', 534)])]
+W0000 00:00:1796379699.434589 1264551 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379699.436806 1264554 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379699.440832 1264555 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_profile_94001_try0 unlabeled PASS [('s2', 'PASS', 0.03683, 0.00169, [('s1', 255), ('s2', 456)]), ('s1', 'PASS', 0.01937, 0.003, [('s1', 218), ('s2', 506)])]
+W0000 00:00:1796379706.526873 1264676 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379706.529235 1264679 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379706.534062 1264680 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_profile_94002_try0 correct PASS [('s2', 'PASS', 0.03769, 0.00081, [('s1', 229), ('s2', 484)]), ('s1', 'PASS', 0.02725, 0.00481, [('s1', 296), ('s2', 568)])]
+W0000 00:00:1796379713.742103 1264820 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379713.744320 1264823 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379713.748262 1264823 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_profile_94003_try0 unlabeled PASS [('s2', 'PASS', 0.03813, 0.00203, [('s1', 263), ('s2', 463)]), ('s1', 'PASS', 0.01887, 0.00159, [('s1', 234), ('s2', 497)])]
+W0000 00:00:1796379723.399815 1264935 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796379723.401809 1264938 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796379723.405794 1264938 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+D5_profile_94004_try0 unlabeled human_review [('s2', 'PASS', 0.02923, 0.00178, [('s1', 242), ('s2', 491)]), ('s1', 'huma', 0.01544, 0.0189, [('s1', 217), ('s2', 534)])]
+{'correct->FAIL_WRONG_MOUTH': 4, 'correct->PASS': 48, 'correct->human_review': 2, 'unlabeled->PASS': 3, 'unlabeled->human_review': 2, 'wrong->FAIL_WRONG_MOUTH': 1}

@@ -1,0 +1,95 @@
+#!/usr/bin/python3
+"""yt-picks (M13-6b): deterministic bookkeeping for the daily-youtube-picks job (the model never edits the JSON files itself).
+Data: /mnt/c/ai_projects/agent_work/youtube/  (youtube_seen.json = every URL ever recommended, merged from the old history files;
+youtube_prefs.json = preferences; youtube_recommendations_feedback.txt = feedback log).
+  yt-picks new URL...            print the URLs NOT recommended before (one per line), normalised to watch?v=ID
+  yt-picks add URL...            record URLs as recommended (call after posting the picks)
+  yt-picks feedback up|down TEXT...   log feedback and update the preferences (up: topics/creators liked; down: avoided)
+  yt-picks prefs                 print the current preferences summary
+"""
+import datetime
+import glob
+import json
+import os
+import re
+import sys
+
+D = "/mnt/c/ai_projects/agent_work/youtube"
+SEEN, PREFS, FB = f"{D}/youtube_seen.json", f"{D}/youtube_prefs.json", f"{D}/youtube_recommendations_feedback.txt"
+ID = re.compile(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})")
+
+
+def vid(url):
+    m = ID.search(url)
+    return m.group(1) if m else None
+
+
+def seen():
+    s = set()
+    try:
+        s |= set(json.load(open(SEEN)).get("ids", []))
+    except (OSError, ValueError):
+        pass
+    for p in glob.glob(f"{D}/youtube_*_history.json"):     # merge the old per-job history files
+        try:
+            for u in json.load(open(p)).get("recommended_videos", []):
+                if vid(u):
+                    s.add(vid(u))
+        except (OSError, ValueError):
+            pass
+    return s
+
+
+def save_seen(s):
+    json.dump({"ids": sorted(s), "updated": datetime.datetime.now().isoformat(timespec="seconds")}, open(SEEN + ".tmp", "w"))
+    os.replace(SEEN + ".tmp", SEEN)
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        print(__doc__)
+        return 2
+    cmd, rest = a[0], a[1:]
+    if cmd in ("new", "add"):
+        ids, s, out = [vid(u) for u in rest], seen(), []
+        for u, i in zip(rest, ids):
+            if not i:
+                print(f"skip (not a youtube video url): {u[:80]}", file=sys.stderr)
+            elif cmd == "new":
+                if i not in s and i not in [vid(x) for x in out]:
+                    out.append(f"https://www.youtube.com/watch?v={i}")
+            else:
+                s.add(i)
+        if cmd == "add":
+            save_seen(s)
+            print(f"recorded; {len(s)} videos in history")
+        else:
+            print("\n".join(out) if out else "(none new)")
+        return 0
+    if cmd == "feedback" and len(rest) >= 2 and rest[0] in ("up", "down"):
+        text = " ".join(rest[1:])[:500]
+        stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+        open(FB, "a").write(f"{stamp} | {'👍' if rest[0] == 'up' else '👎'} | {text}\n")
+        prefs = json.load(open(PREFS))
+        prof = prefs.setdefault("profile", {})
+        key = "topics" if rest[0] == "up" else "avoid_preferences"
+        entry = text if rest[0] == "up" else {"type": "feedback", "value": text, "notes": stamp}
+        if entry not in prof.setdefault(key, []):
+            prof[key].append(entry)
+        prefs.setdefault("feedback_history", []).append({"date": stamp, "type": rest[0], "text": text})
+        prefs["last_updated"] = datetime.datetime.now().isoformat(timespec="seconds")
+        json.dump(prefs, open(PREFS + ".tmp", "w"), ensure_ascii=False, indent=1)
+        os.replace(PREFS + ".tmp", PREFS)
+        print("feedback recorded")
+        return 0
+    if cmd == "prefs":
+        p = json.load(open(PREFS)).get("profile", {})
+        print(json.dumps({"preferred_creators": p.get("preferred_creators"), "topics": p.get("topics"), "avoid": p.get("avoid_preferences")}, ensure_ascii=False, indent=1))
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

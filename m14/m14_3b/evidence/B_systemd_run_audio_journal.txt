@@ -1,0 +1,7 @@
+12月 07 14:19:56 justin-Computer systemd[3310]: Started ai-inbox-audio-test.service - [systemd-run] /home/justin/.local/bin/ai-inbox scan --apply --path /mnt/c/ai_projects/agent_work/inbox --media audio.
+12月 07 14:20:25 justin-Computer ai-inbox[2486691]: == plan == {"new": 2, "resume": 0, "changed": 0, "unchanged": 0, "duplicate": 0, "skipped": 0, "stale": 0} {"new": {"personal_inbox/audio": 2}, "resume": {}, "changed": {}, "duplicate": {}}
+12月 07 14:20:25 justin-Computer ai-inbox[2486691]:   new       personal_inbox audio /mnt/c/ai_projects/agent_work/inbox/m14_3b_sample_closure_audio.wav -> /mnt/c/ai_projects/library/audio/2026-12/m14_3b_sample_closure_audio.wav
+12月 07 14:20:25 justin-Computer ai-inbox[2486691]:   new       personal_inbox audio /mnt/c/ai_projects/agent_work/inbox/m14_3b_sample_e2e3_dialogue_0020_0105.m4a -> /mnt/c/ai_projects/library/audio/2026-12/m14_3b_sample_e2e3_dialogue_0020_0105.m4a
+12月 07 14:20:25 justin-Computer ai-inbox[2486691]:   lease job: stages=['asr', 'asr_register', 'embed_job', 'embed'] rc=0 indexed=18 28.3s
+12月 07 14:20:25 justin-Computer ai-inbox[2486691]: RESULT {"batch_id": "ib_20261207_141956", "stale_removed": 0, "moved": 2, "files_registered": 2, "lease_requests": 1, "lease": {"rc": 0, "seconds": 28.3, "indexed": 18}, "indexed_chunks": 18, "seconds": 28.7, "rc": 0}
+12月 07 14:20:25 justin-Computer systemd[3310]: ai-inbox-audio-test.service: Consumed 44.620s CPU time over 28.783s wall clock time, 4.7G memory peak.

@@ -1,0 +1,22 @@
+{
+ "reply_block_equals_direct_before": true,
+ "reply_block_equals_direct_after": true,
+ "heading_equals": true,
+ "reply_block_lines": 35,
+ "direct_lines": 35,
+ "tool_calls": [
+  {
+   "name": "terminal",
+   "arguments": "{\"command\":\"ai-llm status\"}"
+  },
+  {
+   "name": "terminal",
+   "arguments": "{\"command\":\"grep -m1 -E '^#{1,6} ' /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md\"}"
+  }
+ ],
+ "tool_results": [
+  "{\"output\": \"active profile: iq3s (ai-llm-iq3s.service)\\nmodel id(s): qwen-local\\n/v1/models:\\n{\\n    \\\"object\\\": \\\"list\\\",\\n    \\\"data\\\": [\\n        {\\n            \\\"id\\\": \\\"qwen-local\\\",\\n            \\\"object\\\": \\\"model\\\",\\n            \\\"status\\\": {\\n                \\\"value\\\": \\\"loaded\\\"\\n            },\\n            \\\"meta\\\": {\\n                \\\"n_ctx\\\": 262144\\n            },\\n            \\\"architecture\\\": {\\n                \\\"input_modalities\\\": [\\n                    \\\"text\\\",\\n                    \\\"image\\\"\\n                ],\\n                \\\"output_modalities\\\": [\\n                    \\\"text\\\"\\n                ]\\n            }\\n        }\\n    ]\\n}\\nR9700 VRAM (0000:05:00.0):\\n  TOTAL_VRAM: 32624 MB\\n  USED_VRAM: 31174 MB\\ncompat shim: off (direct mode)\\nfree -g:\\n               total        used        free      shared  buff/cache   available\\nMem:              61          19           0           4          47          42\\nSwap:             15          10           5\", \"exit_code\": 0, \"error\": null}",
+  "{\"output\": \"# 工作站現況（2026-12-01 3D 第一階段結案）\", \"exit_code\": 0, \"error\": null}"
+ ],
+ "pass": true
+}

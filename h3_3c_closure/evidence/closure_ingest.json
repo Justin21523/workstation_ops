@@ -1,0 +1,257 @@
+{
+  "episode_id": "50b088e3-2eec-4fcf-8f01-b84c69549966",
+  "episode_title": "H3-3c closure acceptance (2 people, 2 lines)",
+  "summary": "Luca and Alberto stand on a harbor stone pier at dawn, watching fishing boats return. Luca points out the boats' arrival, and Alberto responds with relief and hunger, setting the tone for the day's activities.",
+  "dry_run": false,
+  "registered_scenes": [
+    {
+      "scene_id": "harbor_pier_dawn",
+      "status": "draft",
+      "location": "Harbor stone pier.",
+      "time_of_day": "dawn",
+      "lighting": "Soft golden morning light.",
+      "landmarks": "Weathered stone pier, calm harbor water, approaching fishing boats.",
+      "ambience": "Gentle lapping of water, distant seagulls, quiet harbor atmosphere.",
+      "people_policy": "cast_only",
+      "default_blocking": {
+        "s1": "left",
+        "s2": "right"
+      },
+      "source_note": "draft: auto-extracted from script (episode 50b088e3-2eec-4fcf-8f01-b84c69549966)"
+    }
+  ],
+  "extracted_scenes_count": 1,
+  "planned_clips_count": 2,
+  "expanded_clips_count": 2,
+  "clips": [
+    {
+      "clip_index": 1,
+      "clip_id": "388c8352-f83a-41d0-a10d-b21814d0fec8",
+      "scene_id": "harbor_pier_dawn",
+      "transition_mode": "NEW_SCENE_REESTABLISH",
+      "workflow_role": "START",
+      "context_frames": 0,
+      "reason": "single",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Look, the boats are finally back!",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca stands on the stone pier, pointing toward the horizon. Alberto stands beside him, looking in the same direction. The fishing boats glide into the harbor.",
+      "camera": "Medium wide shot, the camera pushes in smoothly at slow speed (push in).",
+      "shot_size": "medium",
+      "camera_angle": "eye_level",
+      "camera_movement": "push_in",
+      "transition_style": "fade_black",
+      "narration_filtered": [
+        "The fishing boats cut through the calm water as the sun rises over the harbor."
+      ],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Harbor stone pier, dawn. Soft golden morning light. Weathered stone pier, calm harbor water, approaching fishing boats.\n[Shot 1] A medium wide shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. <Subject 1> and <Subject 2> are standing side by side on the pier at dawn. The camera pushes in with small amplitude at slow speed. <Subject 1> stands on the stone pier, pointing toward the horizon. <Subject 2> stands beside him, looking in the same direction. The fishing boats glide into the harbor. <Subject 1> calmly takes a moment in the frame and looks toward <Subject 2> before speaking. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Look, the boats are finally back!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. <Subject 1> has just spoken, pointing at the boats. <Subject 2> is listening. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nGentle water lapping, soft harbor ambience. Gentle lapping of water, distant seagulls, quiet harbor atmosphere.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": null,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "START",
+        "frames": 90,
+        "content_seconds": 3.25,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "harbor_pier_dawn",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": [
+          {
+            "field": "ending_state",
+            "rewritten": "Alberto is listening, ready to respond.",
+            "to": "Alberto is listening"
+          }
+        ]
+      }
+    },
+    {
+      "clip_index": 2,
+      "clip_id": "d477b6d1-3b3b-40b5-b0c4-6e3a606c6f60",
+      "scene_id": "harbor_pier_dawn",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "single",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "About time, I am starving.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto rubs his stomach lightly, smiling as he looks at Luca. He shifts his weight on the pier, leaning slightly forward.",
+      "camera": "Medium Close Up, over the shoulder, camera orbit left.",
+      "shot_size": "medium_close_up",
+      "camera_angle": "over_the_shoulder",
+      "camera_movement": "orbit_left",
+      "transition_style": "hard_cut",
+      "narration_filtered": [
+        "Alberto's relief is evident as he speaks, his body language showing anticipation for the catch."
+      ],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Harbor stone pier, dawn. Soft golden morning light. Weathered stone pier, calm harbor water, approaching fishing boats.\n[Shot 1] An over-the-shoulder medium close-up frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Maintaining the shared focus on the boats. The camera performs a gentle arc shot orbiting left around the subjects at slow speed, then performs a gentle arc shot orbiting smoothly around the subjects at slow speed. <Subject 1> rubs his stomach lightly, smiling as he looks at <Subject 2>. He shifts his weight on the pier, leaning slightly forward. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] About time, I am starving.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Looking toward the approaching boats with anticipation. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nHarbor ambience continues, subtle rustle of clothing. Gentle lapping of water, distant seagulls, quiet harbor atmosphere.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 90,
+        "content_seconds": 2.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "harbor_pier_dawn",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": [
+          {
+            "field": "continuity",
+            "rewritten": "Alberto responds directly to Luca's observation, maintaining the shared focus on the boats.",
+            "to": "maintaining the shared focus on the boats."
+          },
+          {
+            "field": "ending_state",
+            "rewritten": "Alberto has finished speaking, looking toward the approaching boats with anticipation.",
+            "to": "looking toward the approaching boats with anticipation."
+          }
+        ]
+      }
+    }
+  ],
+  "dirty_sanitizer_audit": {
+    "parentheticals_or_cues_routed": 0,
+    "routed_cues_sample": [],
+    "vocal_events_routed": [],
+    "narrator_lines_filtered": [
+      "The fishing boats cut through the calm water as the sun rises over the harbor.",
+      "Alberto's relief is evident as he speaks, his body language showing anticipation for the catch."
+    ],
+    "dialogue_turns_cleaned": 2
+  },
+  "validation": {
+    "schema_valid": true,
+    "compiler_valid": true,
+    "flat_keys_valid": true,
+    "issues": []
+  }
+}

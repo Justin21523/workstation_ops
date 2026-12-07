@@ -1,0 +1,650 @@
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from h3_studio.core.config import AppSettings
+from h3_studio.db.models import NotificationEvent
+
+
+class DiscordDeliveryError(RuntimeError):
+    """Actionable Discord REST failure retained by the notification outbox."""
+
+
+async def send_mobile(event: NotificationEvent, settings: AppSettings) -> None:
+    """Send a concise push notification through ntfy when explicitly enabled."""
+    if not settings.mobile_notifications_enabled or not settings.mobile_ntfy_topic:
+        return
+    headers = {"Title": event.title, "Priority": "high" if event.severity == "ERROR" else "default"}
+    if settings.mobile_ntfy_token:
+        headers["Authorization"] = f"Bearer {settings.mobile_ntfy_token}"
+    async with httpx.AsyncClient(timeout=15) as client:
+        response = await client.post(
+            f"{settings.mobile_ntfy_url.rstrip('/')}/{settings.mobile_ntfy_topic}",
+            content=event.body.encode(),
+            headers=headers,
+        )
+        response.raise_for_status()
+
+
+def action_token(secret: str, *, notification_id: str, action: str, target: dict[str, Any]) -> str:
+    payload: dict[str, Any] = {
+        "notification_id": notification_id,
+        "action": action,
+        "target": target,
+        "exp": int(time.time()) + 86400,
+    }
+    encoded = (
+        base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode())
+        .decode()
+        .rstrip("=")
+    )
+    signature = hmac.new(secret.encode(), encoded.encode(), hashlib.sha256).hexdigest()
+    return f"{encoded}.{signature}"
+
+
+def compact_action_token(secret: str, *, notification_id: str, action: str) -> str:
+    """Create a Telegram-safe token (Telegram limits callback_data to 64 bytes)."""
+    expires = str(int(time.time()) + 86400)
+    unsigned = f"{notification_id.replace('-', '')}:{action}:{expires}"
+    signature = hmac.new(secret.encode(), unsigned.encode(), hashlib.sha256).hexdigest()[:16]
+    return f"{unsigned}:{signature}"
+
+
+def verify_action_token(secret: str, token: str) -> dict[str, Any]:
+    if "." not in token:
+        try:
+            notification_id, action, expires, signature = token.split(":")
+            unsigned = f"{notification_id}:{action}:{expires}"
+            expected = hmac.new(secret.encode(), unsigned.encode(), hashlib.sha256).hexdigest()[:16]
+            if not hmac.compare_digest(signature, expected):
+                raise ValueError("invalid action signature")
+            if int(expires) < int(time.time()):
+                raise ValueError("action token expired")
+            return {"notification_id": notification_id, "action": action, "exp": int(expires)}
+        except (ValueError, TypeError) as exc:
+            raise ValueError("invalid action token") from exc
+    try:
+        encoded, signature = token.rsplit(".", 1)
+        expected = hmac.new(secret.encode(), encoded.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(signature, expected):
+            raise ValueError("invalid action signature")
+        padding = "=" * (-len(encoded) % 4)
+        payload = json.loads(base64.urlsafe_b64decode((encoded + padding).encode()))
+    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid action token") from exc
+    if not isinstance(payload, dict) or int(payload.get("exp", 0)) < int(time.time()):
+        raise ValueError("action token expired")
+    return payload
+
+
+def _actions(event: NotificationEvent, secret: str) -> list[dict[str, Any]]:
+    return [
+        {
+            "text": action.title(),
+            "action": action,
+            "callback_data": compact_action_token(
+                secret, notification_id=str(event.id), action=action
+            ),
+        }
+        for action in ("approve", "reject", "reroll", "ack")
+    ]
+
+
+def _discord_components(
+    event: NotificationEvent,
+    secret: str,
+    card: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    has_candidate = bool((event.target_json or {}).get("candidate_id"))
+    ack_token = compact_action_token(secret, notification_id=str(event.id), action="ack")
+    if not has_candidate:
+        return [
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "Acknowledge",
+                        "custom_id": f"h3:ack:{ack_token}",
+                    }
+                ],
+            }
+        ]
+
+    candidate_data = card.get("candidate", {}) if card else {}
+    candidate_status = str(candidate_data.get("status") or "")
+    is_canonical = bool(card.get("canonical")) if card else False
+    clip_data = card.get("clip", {}) if card else {}
+    has_canonical = bool(clip_data.get("canonical_candidate_id")) if card else False
+
+    # Resolved states
+    if is_canonical or candidate_status == "APPROVED":
+        return [
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 3,
+                        "label": "✓ Approved",
+                        "custom_id": "h3:noop_approved",
+                        "disabled": True,
+                    },
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "Acknowledge",
+                        "custom_id": f"h3:ack:{ack_token}",
+                    },
+                ],
+            }
+        ]
+
+    if has_canonical and not is_canonical:
+        return [
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "⟳ Superseded",
+                        "custom_id": "h3:noop_superseded",
+                        "disabled": True,
+                    },
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "Acknowledge",
+                        "custom_id": f"h3:ack:{ack_token}",
+                    },
+                ],
+            }
+        ]
+
+    if candidate_status == "REJECTED":
+        return [
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 4,
+                        "label": "✗ Rejected",
+                        "custom_id": "h3:noop_rejected",
+                        "disabled": True,
+                    },
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "Acknowledge",
+                        "custom_id": f"h3:ack:{ack_token}",
+                    },
+                ],
+            }
+        ]
+
+    if candidate_status == "FAILED":
+        eligibility = card.get("eligibility", {}) if card else {}
+        can_retry = (
+            eligibility.get("infrastructure_retry", {}).get("eligible", False)
+            if "infrastructure_retry" in eligibility
+            else False
+        )
+        retry_token = compact_action_token(secret, notification_id=str(event.id), action="retry")
+        return [
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 1,
+                        "label": "Retry Render",
+                        "custom_id": f"h3:retry:{retry_token}",
+                        "disabled": not can_retry,
+                    },
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "Acknowledge",
+                        "custom_id": f"h3:ack:{ack_token}",
+                    },
+                ],
+            }
+        ]
+
+    # Active review state
+    eligibility = card.get("eligibility", {}) if card else {}
+    can_approve = (
+        eligibility.get("approve", {}).get("eligible", True) if "approve" in eligibility else True
+    )
+    can_reroll = (
+        eligibility.get("reroll", {}).get("eligible", True) if "reroll" in eligibility else True
+    )
+    can_rewrite = (
+        eligibility.get("rewrite", {}).get("eligible", True) if "rewrite" in eligibility else True
+    )
+    can_speaker_fix = (
+        eligibility.get("speaker_fix", {}).get("eligible", False)
+        if "speaker_fix" in eligibility
+        else False
+    )
+
+    approve_token = compact_action_token(secret, notification_id=str(event.id), action="approve")
+    reroll_token = compact_action_token(secret, notification_id=str(event.id), action="reroll")
+    rewrite_token = compact_action_token(secret, notification_id=str(event.id), action="rewrite")
+    speaker_token = compact_action_token(secret, notification_id=str(event.id), action="speaker_fix")
+    reject_token = compact_action_token(secret, notification_id=str(event.id), action="reject")
+
+    clip_index = int(clip_data.get("clip_index") or 1)
+    row1 = [
+        {
+            "type": 2,
+            "style": 3,
+            "label": "Approve & Continue",
+            "custom_id": f"h3:approve:{approve_token}",
+            "disabled": not can_approve,
+        },
+        {
+            "type": 2,
+            "style": 2,
+            "label": "Reroll",
+            "custom_id": f"h3:reroll:{reroll_token}",
+            "disabled": not can_reroll,
+        },
+        {
+            "type": 2,
+            "style": 2,
+            "label": "Rewrite",
+            "custom_id": f"h3:rewrite:{rewrite_token}",
+            "disabled": not can_rewrite,
+        },
+    ]
+    if clip_index > 1:
+        row1.append(
+            {
+                "type": 2,
+                "style": 2,
+                "label": "Speaker Fix",
+                "custom_id": f"h3:speaker_fix:{speaker_token}",
+                "disabled": not can_speaker_fix,
+            }
+        )
+    row1.append(
+        {
+            "type": 2,
+            "style": 4,
+            "label": "Reject",
+            "custom_id": f"h3:reject_menu:{reject_token}",
+        }
+    )
+
+    rows = [{"type": 1, "components": row1}]
+    if len(row1) >= 5:
+        rows.append(
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": "Acknowledge",
+                        "custom_id": f"h3:ack:{ack_token}",
+                    }
+                ],
+            }
+        )
+    else:
+        row1.append(
+            {
+                "type": 2,
+                "style": 2,
+                "label": "Acknowledge",
+                "custom_id": f"h3:ack:{ack_token}",
+            }
+        )
+    return rows
+
+
+async def _load_discord_media(
+    event: NotificationEvent, settings: AppSettings
+) -> tuple[dict[str, Any], bytes | None, str | None]:
+    target = event.target_json or {}
+    candidate_id = target.get("candidate_id")
+    if not candidate_id:
+        return {}, None, None
+    origin = f"http://{settings.api_host}:{settings.api_port}"
+    async with httpx.AsyncClient(timeout=60) as client:
+        card_response = await client.get(
+            f"{origin}/api/v1/review/candidates/{candidate_id}/review-card"
+        )
+        card_response.raise_for_status()
+        card = card_response.json()
+        try:
+            elig_response = await client.get(
+                f"{origin}/api/v1/review/candidates/{candidate_id}/eligibility"
+            )
+            if elig_response.is_success:
+                card["eligibility"] = elig_response.json()
+        except Exception:
+            pass
+        try:
+            draft_response = await client.get(
+                f"{origin}/api/v1/review/actions/{candidate_id}/approval-draft"
+            )
+            if draft_response.is_success:
+                card["approval_draft"] = draft_response.json()
+        except Exception:
+            pass
+        media_url = card.get("media", {}).get("rendered_video_url")
+        if not media_url:
+            return card, None, None
+        media_response = await client.get(f"{origin}{media_url}")
+        media_response.raise_for_status()
+        media = media_response.content
+    filename = f"clip_{card.get('clip', {}).get('clip_index', 'unknown')}_candidate.mp4"
+    if len(media) <= settings.discord_max_upload_bytes:
+        return card, media, filename
+    with tempfile.TemporaryDirectory(prefix="h3-discord-preview-") as directory:
+        source = Path(directory) / "source.mp4"
+        preview = Path(directory) / "preview.mp4"
+        source.write_bytes(media)
+        result = subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(source),
+                "-vf",
+                "scale=min(736,iw):-2",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "30",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "96k",
+                "-movflags",
+                "+faststart",
+                str(preview),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=300,
+            check=False,
+        )
+        if result.returncode != 0 or not preview.is_file():
+            raise DiscordDeliveryError("unable to create compressed Discord preview")
+        compressed = preview.read_bytes()
+    if len(compressed) > settings.discord_max_upload_bytes:
+        raise DiscordDeliveryError(
+            f"compressed Discord preview exceeds {settings.discord_max_upload_bytes} bytes"
+        )
+    return card, compressed, filename
+
+
+async def send_telegram(event: NotificationEvent, settings: AppSettings) -> None:
+    if not settings.telegram_enabled or not settings.telegram_bot_token:
+        return
+    keyboard = [[item] for item in _actions(event, settings.notification_action_secret)]
+    async with httpx.AsyncClient(timeout=15) as client:
+        for chat_id in settings.telegram_allowed_chat_ids:
+            response = await client.post(
+                f"https://api.telegram.org/bot{settings.telegram_bot_token}/sendMessage",
+                json={
+                    "chat_id": chat_id,
+                    "text": f"{event.title}\n\n{event.body}",
+                    "reply_markup": {"inline_keyboard": keyboard},
+                },
+            )
+            response.raise_for_status()
+
+
+async def send_discord(
+    event: NotificationEvent,
+    settings: AppSettings,
+    *,
+    existing_message_id: str | None = None,
+) -> dict[str, Any] | None:
+    if (
+        not settings.discord_enabled
+        or not settings.discord_bot_token
+        or not settings.discord_channel_id
+    ):
+        return None
+    card, media, filename = await _load_discord_media(event, settings)
+    embed = {
+        "title": event.title,
+        "description": event.body,
+        "color": 0x7587FF,
+        "footer": {"text": f"H3 Studio event {event.event_key}"},
+    }
+    if card:
+        episode = card.get("episode", {})
+        clip = card.get("clip", {})
+        candidate = card.get("candidate", {})
+        latent = card.get("latent", {})
+        media_info = card.get("media", {})
+        qc = card.get("qc", {})
+        output = media_info.get("output_metadata", {}) if isinstance(media_info, dict) else {}
+        prompt = str(candidate.get("prompt") or "")
+        references = candidate.get("reference_snapshot", [])
+        ref_parts = []
+        for item in references:
+            if isinstance(item, dict):
+                kind = item.get("slot_kind") or "PICTURE"
+                idx = item.get("slot_index") or "?"
+                label = item.get("character_label") or item.get("checksum") or "?"
+                ref_parts.append(f"{kind} {idx} → {label}")
+        reference_text = ", ".join(ref_parts) or "—"
+        qc_failures = qc.get("critical_failures", qc.get("failures", []))
+        qc_warnings = qc.get("warnings", [])
+        embed["title"] = (
+            f"Episode {episode.get('episode_number', '?')} · "
+            f"Clip {clip.get('clip_index', '?')} · "
+            f"Candidate {candidate.get('candidate_number', '?')}"
+        )
+        fields: list[dict[str, object]] = [
+            {
+                "name": "Status",
+                "value": str(candidate.get("status", "UNKNOWN")),
+                "inline": True,
+            },
+            {
+                "name": "Canonical",
+                "value": "YES" if card.get("canonical") else "NO",
+                "inline": True,
+            },
+            {
+                "name": "Speaker",
+                "value": (
+                    f"{clip.get('expected_first_speaker') or '?'} → "
+                    f"{clip.get('expected_last_speaker') or '?'}"
+                ),
+                "inline": True,
+            },
+            {
+                "name": "PromptMaster",
+                "value": str(candidate.get("prompt_master_version") or "—"),
+                "inline": True,
+            },
+            {
+                "name": "Speaker mapping",
+                "value": ", ".join(
+                    str(item.get("character_label") or item.get("speaker_key") or "?")
+                    for item in card.get("speaker_mapping", [])
+                    if isinstance(item, dict)
+                )
+                or "—",
+                "inline": True,
+            },
+            {
+                "name": "Observed speaker",
+                "value": (
+                    f"{clip.get('actual_first_speaker')} → {clip.get('actual_last_speaker')}"
+                    if clip.get("actual_first_speaker") and clip.get("actual_last_speaker")
+                    else "Not evaluated"
+                ),
+                "inline": True,
+            },
+            {"name": "Seed", "value": str(candidate.get("seed") or "—"), "inline": True},
+            {
+                "name": "Prompt hash",
+                "value": hashlib.sha256(prompt.encode()).hexdigest()[:16] if prompt else "—",
+                "inline": True,
+            },
+            {
+                "name": "Workflow",
+                "value": (
+                    f"{latent.get('workflow_mode', 'START')} · "
+                    f"{latent.get('workflow_profile_key') or 'h3_start_voicelock'}"
+                ),
+                "inline": True,
+            },
+            {
+                "name": "Latent chain",
+                "value": (
+                    f"{latent.get('workflow_mode', '?')} · "
+                    f"prev={latent.get('previous_clip_index', '—')} · "
+                    f"video={latent.get('video_context', '—')} · "
+                    f"audio={latent.get('audio_context', '—')}"
+                )[:1024],
+                "inline": False,
+            },
+            {"name": "References", "value": reference_text[:1024], "inline": False},
+            {
+                "name": "Media",
+                "value": (
+                    f"{output.get('width', '?')}x{output.get('height', '?')} · "
+                    f"{output.get('fps', '?')} fps · {output.get('audio_codec', '?')} · "
+                    f"{output.get('sample_rate', '?')} Hz · "
+                    f"{media_info.get('duration_sec', output.get('duration_sec', '?'))} sec"
+                ),
+                "inline": False,
+            },
+            {
+                "name": "QC",
+                "value": (
+                    "critical failures: "
+                    f"{len(qc_failures) if isinstance(qc_failures, list) else 0} · "
+                    f"{'warnings: ' + str(len(qc_warnings)) if isinstance(qc_warnings, list) else '0'}"
+                ),
+                "inline": False,
+            },
+        ]
+        expected_ending = clip.get("expected_ending_state") or {}
+        expected_ending_desc = (
+            expected_ending.get("description") or expected_ending.get("summary") or "—"
+        )
+        actual_ending = clip.get("actual_ending_state") or {}
+        actual_ending_desc = actual_ending.get("description") or actual_ending.get("summary")
+        actual_ending_status = "CONFIRMED" if actual_ending_desc else "DRAFT (unconfirmed)"
+
+        draft_proposals = (
+            card.get("approval_draft", {}).get("proposed_memory_deltas", [])
+            if isinstance(card.get("approval_draft"), dict)
+            else []
+        )
+
+        eligible_labels = []
+        eligibility = card.get("eligibility", {}) if isinstance(card.get("eligibility"), dict) else {}
+        for k, lbl in [
+            ("approve", "Approve"),
+            ("reroll", "Reroll"),
+            ("rewrite", "Rewrite"),
+            ("speaker_fix", "Speaker Fix"),
+            ("infrastructure_retry", "Infra Retry"),
+        ]:
+            if eligibility.get(k, {}).get("eligible"):
+                eligible_labels.append(lbl)
+
+        fields.extend(
+            [
+                {
+                    "name": "Expected Ending (Target)",
+                    "value": str(expected_ending_desc)[:1024],
+                    "inline": False,
+                },
+                {
+                    "name": "Actual Ending (Rendered Truth)",
+                    "value": f"Status: {actual_ending_status}\n{actual_ending_desc or 'Awaiting operator confirmation'}"[
+                        :1024
+                    ],
+                    "inline": False,
+                },
+                {
+                    "name": "Memory Proposals",
+                    "value": (
+                        f"{len(draft_proposals)} pending proposal(s)"
+                        if draft_proposals
+                        else "None (0 deltas)"
+                    ),
+                    "inline": True,
+                },
+                {
+                    "name": "Eligible Actions",
+                    "value": ", ".join(eligible_labels) if eligible_labels else "None",
+                    "inline": True,
+                },
+            ]
+        )
+        embed["fields"] = fields
+    payload: dict[str, Any] = {
+        "embeds": [embed],
+        "components": _discord_components(event, settings.notification_action_secret, card=card),
+    }
+    if media is None:
+        payload["content"] = "Video preview unavailable; open Tauri for local media."
+    async with httpx.AsyncClient(timeout=15) as client:
+        url = f"https://discord.com/api/v10/channels/{settings.discord_channel_id}/messages"
+        headers = {"Authorization": f"Bot {settings.discord_bot_token}"}
+        if existing_message_id:
+            response = await client.patch(
+                f"{url}/{existing_message_id}", headers=headers, json=payload
+            )
+            if response.is_error:
+                raise DiscordDeliveryError(
+                    f"PATCH lifecycle message failed: HTTP {response.status_code}"
+                )
+        if media is None:
+            if not existing_message_id:
+                response = await client.post(url, headers=headers, json=payload)
+        else:
+            if not existing_message_id:
+                response = await client.post(
+                    url,
+                    headers=headers,
+                    data={"payload_json": json.dumps(payload)},
+                    files={"files[0]": (filename or "preview.mp4", media, "video/mp4")},
+                )
+        if response.is_error:
+            try:
+                error = response.json()
+                detail = (
+                    f"{error.get('message', 'request failed')} code={error.get('code', 'unknown')}"
+                )
+            except (ValueError, TypeError):
+                detail = response.text[:180]
+            raise DiscordDeliveryError(f"HTTP {response.status_code}: {detail}")
+        try:
+            result = response.json()
+        except (ValueError, TypeError):
+            return None
+        return result if isinstance(result, dict) else None

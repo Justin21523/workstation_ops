@@ -1,0 +1,30 @@
+{
+ "cold_first_query_s": 4.91,
+ "cold_mode": "gpu",
+ "cold_notes": [
+  "gpu worker spawn: started in 3.8s"
+ ],
+ "mcp_server_init_s": 0.015,
+ "hot_gpu_rerank_auto": {
+  "n": 38,
+  "p50": 0.549,
+  "p95": 0.81,
+  "max": 0.954,
+  "mean": 0.568
+ },
+ "hot_gpu_no_rerank": {
+  "n": 38,
+  "p50": 0.015,
+  "p95": 0.017,
+  "max": 0.019,
+  "mean": 0.015
+ },
+ "hot_embed_only_s_last": {
+  "embed_s": 0.01,
+  "total_s": 0.014
+ },
+ "gpu_worker": {
+  "worker_rss_gib": 2.05,
+  "torch_max_alloc_mib": 8534
+ }
+}

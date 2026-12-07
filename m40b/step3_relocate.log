@@ -1,0 +1,48 @@
+ai-llm: all profiles stopped
+01:04:11 ai-llm stop rc=0
+relocate: /mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF -> /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k files=3 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:15 relocated language/llm/Qwen3.8-27B-GGUF -> llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k
+relocate: /mnt/c/ai_models/language/llm/PROFILE_V/Qwen3.8-27B-int4-AutoRound -> /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/int4-autoround files=41 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:15 relocated language/llm/PROFILE_V/Qwen3.8-27B-int4-AutoRound -> llm/qwen/qwen3.8-27b-1.0/int4-autoround
+relocate: /mnt/c/ai_models/language/llm/PROFILE_V/Qwen3.8-27B-DFlash2-W4A16 -> /mnt/c/ai_models/llm/qwen/qwen3.8-27b-dflash2-1.0/w4a16 files=10 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:16 relocated language/llm/PROFILE_V/Qwen3.8-27B-DFlash2-W4A16 -> llm/qwen/qwen3.8-27b-dflash2-1.0/w4a16
+relocate: /mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_S -> /mnt/c/ai_models/llm/qwen/qwen3.8-flash-next-1.0/gsq-rco-iq3-s files=2 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:16 relocated language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_S -> llm/qwen/qwen3.8-flash-next-1.0/gsq-rco-iq3-s
+relocate: /mnt/c/ai_models/language/llm/Qwen3.6-35B-A3B-GGUF -> /mnt/c/ai_models/vlm/qwen/qwen3.6-35b-a3b-1.0/gguf-ud-q4-k-xl files=2 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:17 relocated language/llm/Qwen3.6-35B-A3B-GGUF -> vlm/qwen/qwen3.6-35b-a3b-1.0/gguf-ud-q4-k-xl
+relocate: /mnt/c/ai_models/language/sentence_transformers/bge-m3 -> /mnt/c/ai_models/llm/embedding/bge-m3-1.0/sentence-transformers files=91 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:18 relocated language/sentence_transformers/bge-m3 -> llm/embedding/bge-m3-1.0/sentence-transformers
+relocate: /mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_base_1.0.safetensors -> /mnt/c/ai_models/image/sdxl/sdxl-base-1.0/single-file/sd_xl_base_1.0.safetensors files=1 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:18 relocated diffusion/stable-diffusion/checkpoints/sd_xl_base_1.0.safetensors -> image/sdxl/sdxl-base-1.0/single-file/sd_xl_base_1.0.safetensors
+relocate: /mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/illustriousXL_v01.safetensors -> /mnt/c/ai_models/image/sdxl/illustrious-xl-0.1/single-file/illustriousXL_v01.safetensors files=1 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:19 relocated diffusion/stable-diffusion/checkpoints/illustriousXL_v01.safetensors -> image/sdxl/illustrious-xl-0.1/single-file/illustriousXL_v01.safetensors
+relocate: /mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/ponyDiffusionV6XL_v6StartWithThisOne.safetensors -> /mnt/c/ai_models/image/sdxl/pony-diffusion-v6-xl/single-file/ponyDiffusionV6XL_v6StartWithThisOne.safetensors files=1 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:19 relocated diffusion/stable-diffusion/checkpoints/ponyDiffusionV6XL_v6StartWithThisOne.safetensors -> image/sdxl/pony-diffusion-v6-xl/single-file/ponyDiffusionV6XL_v6StartWithThisOne.safetensors
+relocate: /mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/inazuma_multichar_trial1_merged.safetensors -> /mnt/c/ai_models/image/sdxl/inazuma-multichar-trial1/merged/inazuma_multichar_trial1_merged.safetensors files=1 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:20 relocated diffusion/stable-diffusion/checkpoints/inazuma_multichar_trial1_merged.safetensors -> image/sdxl/inazuma-multichar-trial1/merged/inazuma_multichar_trial1_merged.safetensors
+relocate: /mnt/c/ai_models/diffusion/stable-diffusion/stable-diffusion-xl-base-1.0 -> /mnt/c/ai_models/image/sdxl/sdxl-base-1.0/diffusers files=34 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:20 relocated diffusion/stable-diffusion/stable-diffusion-xl-base-1.0 -> image/sdxl/sdxl-base-1.0/diffusers
+relocate: /mnt/c/ai_models/video/whisper/large-v3.pt -> /mnt/c/ai_models/audio/asr/whisper/whisper-large-v3/pt/large-v3.pt files=1 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:21 relocated video/whisper/large-v3.pt -> audio/asr/whisper/whisper-large-v3/pt/large-v3.pt
+relocate: /mnt/c/ai_models/vision/depth/depth_anything_v2_vits.pth -> /mnt/c/ai_models/image/depth/depth-anything-v2-vits/pth/depth_anything_v2_vits.pth files=1 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:22 relocated vision/depth/depth_anything_v2_vits.pth -> image/depth/depth-anything-v2-vits/pth/depth_anything_v2_vits.pth
+relocate: /mnt/c/ai_models/vision/flow/RAFT -> /mnt/c/ai_models/image/flow/raft/repo files=74 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:22 relocated vision/flow/RAFT -> image/flow/raft/repo
+relocate: /mnt/c/ai_models/vision/insightface/models/buffalo_l -> /mnt/c/ai_models/image/face/insightface-buffalo-l/onnx files=5 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:23 relocated vision/insightface/models/buffalo_l -> image/face/insightface-buffalo-l/onnx
+relocate: /mnt/c/ai_models/audio/voice_embedding/ecapa_voxceleb_local -> /mnt/c/ai_models/audio/tts/speechbrain/ecapa-voxceleb/local files=4 batch=m40b_20261122_010117 (compat symlink left at old path)
+01:04:23 relocated audio/voice_embedding/ecapa_voxceleb_local -> audio/tts/speechbrain/ecapa-voxceleb/local
+01:04:23 new-tree symlinks: 7
+01:04:23 edited /home/justin/.config/systemd/user/ai-llm-q6.service
+01:04:23 edited /home/justin/.config/systemd/user/ai-llm-q6.service.d/tune.conf
+01:04:23 edited /home/justin/.config/systemd/user/ai-llm-fast.service
+01:04:23 edited /home/justin/.config/systemd/user/ai-llm-iq3s.service
+01:04:23 edited /home/justin/.config/systemd/user/ai-llm-iq3s-max.service
+01:04:23 edited /mnt/c/ai_tools/ai-llm/strata_iq3s.json
+01:04:23 edited /mnt/c/ai_tools/ai-llm/strata_iq3s_max.json
+01:04:23 edited /home/justin/.config/systemd/user/r9700-sensor-watchdog.service
+01:04:23 edited /home/justin/.config/systemd/user/adaptive-resource-guardian.service
+01:04:23 edited /mnt/c/ai_tools/power/ai-power-sweep
+01:04:23 edited /mnt/c/ai_tools/workstation-agent/config/llm_profiles.json
+01:04:37 daemon-reload + watchdog restarted (active)
+01:04:37 STEP3 RELOCATE DONE

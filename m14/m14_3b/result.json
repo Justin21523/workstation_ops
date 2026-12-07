@@ -1,0 +1,129 @@
+{
+ "generated": "2026-12-07",
+ "status": "DONE: step 0 + audio/video ingest + B1-B6 all passed",
+ "0a": {
+  "pass": true,
+  "rows_old": 868,
+  "rows_new": 868,
+  "chunk_ids_identical": true,
+  "vectors_identical": true,
+  "A7_text_subset_hit5": {
+   "no_rerank": [
+    0.8919,
+    0.8919
+   ],
+   "rerank": [
+    0.9459,
+    0.9459
+   ]
+  },
+  "note": "user said 982; 982 included 8 A6 fixtures removed earlier; baseline is 868"
+ },
+ "0b": {
+  "pass": true,
+  "lease_requests_per_scan": 1,
+  "a2_seconds_before": 567,
+  "a2_seconds_after": 57.4,
+  "speedup": 9.9,
+  "chunks": 879,
+  "chunk_id_set_identical": true
+ },
+ "0c": {
+  "pass": true,
+  "rows_before": 2,
+  "rows_after": 0,
+  "audit": "stale_removed chunks_removed=2"
+ },
+ "0d": {
+  "pass": true,
+  "mirrored_first_run": 177,
+  "downloads_files": 1283,
+  "probe_survives_delete": true,
+  "timer": "hourly, enabled"
+ },
+ "0e": {
+  "pass": true
+ },
+ "precheck_pyannote": {
+  "HF_TOKEN_env": false,
+  "hf_cache_token": false,
+  "bashrc_commented_token_present_not_used": true,
+  "http_unauth": {
+   "speaker-diarization-3.1": 401,
+   "segmentation-3.0": 401
+  },
+  "local": {
+   "faster-whisper-large-v3": "/mnt/c/ai_tools/asr_probe/models/faster-whisper-large-v3",
+   "pyannote-community-1": "/mnt/c/ai_models/audio/diarization/pyannote-community-1 (weights present)",
+   "pyannote-3.1": "config only, no weights"
+  }
+ },
+ "venv_whisperx": {
+  "torch": "2.14.1+cu130",
+  "whisperx": "3.7.2",
+  "pyannote.audio": "4.2.0 (overrides whisperx pin <4)",
+  "faster-whisper": "1.2.1",
+  "scenedetect": "0.7.4",
+  "vad": "silero (torch.hub, first fetched from GitHub, cached)",
+  "diarization": "pyannote-community-1 local",
+  "align": "wav2vec2-base-960h local (en only)"
+ },
+ "B1": {
+  "CER": 0.0044,
+  "WER": 0.0069,
+  "edit_distance": 18,
+  "ref_chars": 4115,
+  "threshold": 0.1,
+  "pass": true
+ },
+ "B2": {
+  "segment_accuracy": 0.9175,
+  "segments": 97,
+  "correct": 89,
+  "mapping": {
+   "SPEAKER_02": "luca",
+   "SPEAKER_01": "alberto",
+   "SPEAKER_00": "marta_test"
+  },
+  "threshold": null
+ },
+ "B3": {
+  "starving_rank": 2,
+  "starving_rank_h3ref_domain": 1,
+  "e2e3_ranks": [
+   2,
+   1,
+   1
+  ],
+  "within_1s": true,
+  "pass": true
+ },
+ "B4": {
+  "rank_no_rerank": 3,
+  "rank_rerank": 1,
+  "pass": true
+ },
+ "B5": {
+  "first_run_rc": 75,
+  "preempt_s": 0.391,
+  "sigkill": false,
+  "rows": 1016,
+  "distinct": 1016,
+  "duplicates": 0,
+  "oom": 0,
+  "pass": true
+ },
+ "B6": {
+  "idempotent_new": 0,
+  "undo_sha_match": "2/2",
+  "pass": true
+ },
+ "A7_after_av": {
+  "text_subset_hit5": {
+   "no_rerank": 0.8919,
+   "rerank": 0.9459
+  }
+ },
+ "lancedb_rows_final": 998,
+ "systemd_run_offline_audio": "success rc=0 28.8s"
+}

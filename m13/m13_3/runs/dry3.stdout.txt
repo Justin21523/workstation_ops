@@ -1,0 +1,21 @@
+漁夫角色的指令如下（描述用英文效果最好）：
+
+文字生成：
+```bash
+asset3d --prompt "a weathered fisherman in a yellow rain jacket and rubber boots, holding a fishing rod, realistic proportions" --name fisherman
+```
+
+如果有參考圖片（要單一角色、全身、正面、A-pose、乾淨背景），`--prompt` 仍然必填：
+```bash
+asset3d --prompt "a weathered fisherman in a yellow rain jacket" --image /mnt/c/ai_projects/assets3d/m12/inputs/fisherman/front.png --name fisherman_img
+```
+
+幾個要注意的點：
+- 前提：ComfyUI（`ai-comfyui`，127.0.0.1:8188）要在跑，工作落在 RTX 5080。
+- 時間：約 5 分鐘，含 5 個動作約 5–8 分鐘。
+- 想快一點加 `--rig-tries 1`；想固定結果加 `--seed 123`。其餘參數已有最終預設（`--pose-spec auto --split p3sam --garment s1 --legs auto` 等），不用自己輸入。
+- 產出在 `/mnt/c/ai_projects/assets3d/<日期>/fisherman/`，主要成品是 `character.glb`，另有 `character.fbx`、`preview.mp4`、`report.json`。
+- 交付前一定看 `motions/<動作>/contact_sheet_<動作>.png`，QA 通過不代表外觀正常。
+- 已知限制：及地斗篷、寬袖長袍容易失敗——漁夫的雨衣沒問題，但如果想加長斗篷就要小心。
+
+另外提醒：目前 Discord 端只能查詢，實際執行要等 M13-4；上面指令你可以在本機終端機自己下。

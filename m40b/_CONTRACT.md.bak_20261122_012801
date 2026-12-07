@@ -1,0 +1,63 @@
+# /mnt/c/ai_models 目錄契約（M4 步驟 4-0，2026-11-21）
+
+## 1. 單一來源
+- 實體內容只存一份：`_store/sha256/<sha256 前 2 碼>/<第 3-4 碼>/<sha256>`。
+- 其他任何路徑都是指向 store 的 **hardlink**（同一個 inode），不是 symlink、也不是複本。
+- `_manifest/manifest.jsonl`：每個 sha256 一筆，欄位 `sha256, size, paths[], inode, nlink, protected, legacy, src, license`（另有 `in_store`, `path_inodes`）。
+- `_manifest/dedup_log.tsv`：每次 dedup 替換的紀錄（路徑、舊 inode、sha256、大小、時間），是 `ai-models rollback` 的依據。
+- 工具：`ai-models`（`/mnt/c/ai_tools/ai-models/ai-models`，symlink 在 `~/.local/bin/ai-models`）。
+  - `scan`：增量掃描（mtime+size 沒變不重算），建立 store hardlink，重寫 manifest。
+  - `dedup [--min-size 1M] [--apply]`：預設 dry-run；apply 時逐檔重算 SHA256 後以 `ln store path.m40tmp && mv -f` 原子替換。
+  - `ingest <暫存目錄> --to <分類路徑> --src <repo@rev> --license <授權>`：新模型唯一的加入方式。
+  - `verify`：manifest ↔ 磁碟（存在、大小、inode = store），nlink 分布，jdupes 重複組數。
+  - `rollback <dedup_log.tsv> [--path X]`：從 store `cp` 回獨立 inode。
+
+## 2. 命名規則（新模型）
+```
+<modality>/<family>/<model>-<version>/<quant>/
+```
+- 全部小寫、用連字號（`-`），不要空白和底線開頭。
+- modality：`llm/ vlm/ image/ video/ 3d/ ocr/ audio/asr/ audio/tts/ audio/rvc/ lora/`
+- 例：`llm/qwen/qwen3.8-27b-1.0/int4-autoround/`、`video/ltx/ltx-2.3-22b/fp8/`
+- 下載一律先到 `_hf_cache/tmp/<任務>/`，再 `ai-models ingest`；**不要**修改全域 `HF_HOME` 或任何服務設定。
+
+## 3. 規則
+- 新模型一律 `ai-models ingest`，不要直接 cp/mv 進分類目錄。
+- hardlink 共用 inode：**不要就地覆寫**任何模型檔（例如 `open(..., "w")` 寫回同一路徑），會同時改到所有路徑和 store。要更新就寫成新檔再 ingest。
+- 不要對 `_store` 內的檔案 chmod / 改名 / 刪除；刪除某個路徑只要 `rm 該路徑`（store 仍保留）。
+- `/mnt/c/ai_projects/*/benchmarks/p12` 底下的檔案不做 dedup。
+
+## 4. 保護資產（不 hardlink、不替換、不 chmod；不進 _store）
+清單同 `_manifest/protected.txt`：
+| 路徑 | 內容 |
+|---|---|
+| `/mnt/c/ai_models/diffusion/lora` | SDXL／Illustrious 角色 LoRA（`sdxl/`：BEST_CHECKPOINTS_COLLECTION、inazuma-eleven、yokai-watch、yokai-watch-all53）、個人 LTX 角色 LoRA（alberto/luca/miguel）及其他 LoRA |
+| `/mnt/c/ai_models/diffusion/intrinsic_loras` | ComfyUI LoRA 路徑（extra_model_paths.yaml loras）：個人 LTX 角色 LoRA（alberto/luca/miguel 等 6 檔） |
+| `/mnt/c/ai_models/audio/elio/rvc` | 個人 RVC 模型（6 角色 model.pth + added/trained.index） |
+| `/mnt/c/ai_tools/RVC/logs` | RVC 訓練目錄（index、檢查點、資料） |
+| `/mnt/c/ai_tools/RVC/assets/weights` | RVC 個人權重 .pth |
+| `/mnt/c/ai_tools/RVC/assets/indices` | RVC 外部 index 目錄 |
+
+備份：`/mnt/backup6tb/protected_assets_20261121_171516/<原完整路徑>`（逐檔 SHA256 已核對）。
+
+已知例外（Owner 2026-11-21 核准）：保護檔與一般路徑內容相同的 5 組（intrinsic_loras ×4 對 diffusion/lora 根目錄、`ipadapter/sdxl_models/ip-adapter-faceid_sdxl_lora.safetensors` 對 `diffusion/lora/sdxl/` 同名檔）因保護檔不得 hardlink 而保留獨立 inode；`ai-models verify` 將其列為 protected_exception，不算未解釋的重複。
+（`/mnt/c/ai_tools/comfyui-rocm/models/loras` 是指向 `diffusion/lora` 的 symlink，`/mnt/c/ai_tools/comfyui/models/loras` 只有佔位檔。）
+
+## 5. 舊路徑對照表（只記錄，不搬動）
+| 舊路徑 | 未來分類 |
+|---|---|
+| `language/llm/`, `llm/`, `Qwen3.8-Flash-Next/`, `ollama/` | `llm/` |
+| `language/vlm/`, `vlm/`, `tagging/` | `vlm/` |
+| `language/embedding/`, `language/sentence_transformers/`, `language/reranker/`, `reranker/`, `language/rag/` | `llm/`（embedding／reranker family） |
+| `language/quantization/` | `llm/`（量化工具輸出，依模型歸位） |
+| `diffusion/`（checkpoints, stable-diffusion, diffusion_models, diffusers, text_encoders, clip, vae, controlnet, ipadapter, embeddings, hypernetworks, model_patches, CogView） | `image/` |
+| `diffusion/lora/`, `lora/`, `lora_sdxl/`, `llm/lora/` | `lora/`（`diffusion/lora` 為保護資產，不動） |
+| `clip/`, `controlnet/`, `embeddings/`, `ipadapter/`, `stable-diffusion/`, `enhancement/`, `safety/`（目前為空殼） | `image/` |
+| `vision/`（annotators, birefnet, depth, detection, face_restore, segmentation, upscale, classifiers …） | `image/`（OCR 類 → `ocr/`） |
+| `video/`（ltx-2, minimax-h3, CogVideo, wan, interpolation, lipsync, latent_upscale_models, gemma-3-12b） | `video/` |
+| `video/whisper/`, `audio/asr/`, `audio/vibevoice-asr/`, `audio/diarization/` | `audio/asr/` |
+| `audio/tts/`, `audio/gpt_sovits/`, `audio/voice_embedding/` | `audio/tts/` |
+| `audio/rvc/`, `audio/free-svc/`, `audio/elio/rvc/` | `audio/rvc/`（`audio/elio/rvc` 為保護資產，不動） |
+| `huggingface/`（HF hub cache） | `_hf_cache/`（不改 HF_HOME，現有工具繼續讀舊位置） |
+| `custom_nodes/`, `tooling/` | 非模型（工具/節點），維持原位 |
+| AI3D 類（hunyuan3d 等，目前在 diffusion/checkpoints） | `3d/` |

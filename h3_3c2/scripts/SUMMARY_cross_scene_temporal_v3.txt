@@ -1,0 +1,6 @@
+H3-3c-2 Stage 2A bugfix v3: 允許跨角色呼應感嘆台詞 (如不同說話者接續說 "WHAT?!")
+
+1. backend/src/h3_studio/planning/h3_prompt_v3/apply.py:
+   - 於 v3 apply_v3_scene_packet_authority 中，若新台詞與前鏡僅在「不同 speaker_key」間重疊（同人重複依舊阻擋），設定 authored_callback_allowed=True，避免兩人接續呼喊同一短句被 REPEATED_DIALOGUE 誤擋。
+2. backend/tests/test_h3_3c2_cross_scene_temporal.py:
+   - 驗證跨角色 echo 授權與同角色重複持續阻擋。

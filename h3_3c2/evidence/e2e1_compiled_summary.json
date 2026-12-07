@@ -1,0 +1,1896 @@
+{
+  "audit": {
+    "pass": true,
+    "issues": [],
+    "scenes_registered": 2,
+    "expanded_clips": 18,
+    "max_frames": 141,
+    "same_scene_5_5_transitions": 16,
+    "cross_scene_start_transitions": 1,
+    "elapsed_sec": 29.43
+  },
+  "response": {
+    "episode_id": "ec8a5d12-9b94-49dc-880a-6cbcb06fd4c7",
+    "episode_title": "H3-3c-2 DryRun E2E1",
+    "summary": "",
+    "dry_run": true,
+    "registered_scenes": [
+      {
+        "scene_id": "rocky_cove_sunset",
+        "status": "draft",
+        "location": "Rocky cove breakwater.",
+        "time_of_day": "sunset",
+        "lighting": "warm orange and pink sunset light.",
+        "landmarks": "breakwater, green glass bottle, large rock.",
+        "ambience": "gentle waves, distant gulls, wind in hair.",
+        "people_policy": "cast_only",
+        "default_blocking": {
+          "s1": "left",
+          "s2": "right"
+        },
+        "source_note": "draft: auto-extracted from script (episode ec8a5d12-9b94-49dc-880a-6cbcb06fd4c7)"
+      },
+      {
+        "scene_id": "martas_farmhouse_kitchen",
+        "status": "draft",
+        "location": "Rustic farmhouse kitchen.",
+        "time_of_day": "daytime",
+        "lighting": "bright natural sunlight streaming through the window.",
+        "landmarks": "kitchen window, bread dough on the counter, wooden table.",
+        "ambience": "warm domestic atmosphere, soft hum of a fan, scent of fresh bread.",
+        "people_policy": "cast_only",
+        "default_blocking": {
+          "s1": "left",
+          "s2": "right",
+          "s3": "center"
+        },
+        "source_note": "draft: auto-extracted from script (episode ec8a5d12-9b94-49dc-880a-6cbcb06fd4c7)"
+      }
+    ],
+    "extracted_scenes_count": 2,
+    "planned_clips_count": 2,
+    "expanded_clips_count": 18,
+    "clips": [
+      {
+        "clip_index": 1,
+        "clip_id": "71fb856c-a0c1-4eb9-8b1c-8148ea0064ec",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "NEW_SCENE_REESTABLISH",
+        "workflow_role": "START",
+        "context_frames": 0,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "Look! Under that rock!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca and Alberto scramble across the breakwater. Alberto pulls out a green glass bottle sealed with wax. They fumble with the bottle, nearly dropping it. The cork pops out. Luca carefully extracts the map.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 73,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 2> and <Subject 1> scramble across the breakwater. <Subject 1> pulls out a green glass bottle sealed with wax. They fumble with the bottle, nearly dropping it. The cork pops out. <Subject 2> carefully extracts the map. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] Look! Under that rock!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": null,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "START",
+          "frames": 73,
+          "content_seconds": 2.3,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 2,
+        "clip_id": "7e14038f-0d3c-4d63-85a8-13cbb1f6cccf",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s1",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s1",
+            "text": "Whoa! Is it... treasure? A curse? A message from the Sirens?!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 124,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Whoa! Is it... treasure? A curse? A message from the Sirens?!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 124,
+          "content_seconds": 4.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 3,
+        "clip_id": "4246200c-bcea-40a7-bca7-f61de1b03024",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "Let me see! It's MY find!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Alberto holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] Let me see! It's MY find!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.1,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 4,
+        "clip_id": "58413d80-c383-4203-87f7-94b1a7c75fa9",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s1",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s1",
+            "text": "\"Where three rocks meet the setting sun...\"",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] \"Where three rocks meet the setting sun...\"</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 5,
+        "clip_id": "9ac5adf5-ff26-43dc-9d7f-d2ba2a11fcb5",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "That's RIGHT HERE! We're standing on it!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Alberto holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] That's RIGHT HERE! We're standing on it!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 6,
+        "clip_id": "e8cea491-6083-41f7-afe2-51aec793be71",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s1",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s1",
+            "text": "Alberto, stop! We need Marta! She knows everything!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Alberto, stop! We need Marta! She knows everything!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.6,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 7,
+        "clip_id": "497892f7-deb0-4c42-9409-6fbeea0be13c",
+        "scene_id": "rocky_cove_sunset",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "Race you there!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Alberto holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink."
+        ],
+        "estimated_frames": 90,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rocky cove breakwater, sunset. Warm orange and pink sunset light. Breakwater, green glass bottle, large rock.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] Race you there!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Gentle waves, distant gulls, wind in hair.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 90,
+          "content_seconds": 2.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "rocky_cove_sunset",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 8,
+        "clip_id": "81378818-efd4-41a0-aac0-b071ed8337ff",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "NEW_SCENE_REESTABLISH",
+        "workflow_role": "START",
+        "context_frames": 0,
+        "reason": "turn_split",
+        "speaker_key": "s3",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s3",
+            "text": "Boys! What's all the commotion—",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Marta looks up from her bread dough. Luca and Alberto burst in, waving the bottle and map. She wipes her floury hands, her eyes wide with recognition. Luca and Alberto's eyes grow impossibly wide.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 73,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> looks up from her bread dough. <Subject 2> and <Subject 3> burst in, waving the bottle and map. She wipes her floury hands, her eyes wide with recognition. <Subject 2> and <Subject 3>'s eyes grow impossibly wide. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] Boys! What's all the commotion—</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": null,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "START",
+          "frames": 73,
+          "content_seconds": 2.55,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s3": "unstated",
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 9,
+        "clip_id": "051c0546-99ea-40a1-b8c2-02374aca0c33",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "Marta! Marta! We found it! Look!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Alberto holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] Marta! Marta! We found it! Look!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.1,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated",
+            "s3": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 10,
+        "clip_id": "fa1f1b49-6614-4941-92bb-25f0556f319c",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "duration_split",
+        "speaker_key": "s1",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s1",
+            "text": "It's a map!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 90,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Subject 3> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] It's a map!</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": true,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 90,
+          "content_seconds": 2.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s1": "unstated",
+            "s2": "unstated",
+            "s3": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 11,
+        "clip_id": "767c96af-63f5-4466-935a-08393eb2aeb8",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "duration_split",
+        "speaker_key": "s1",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s1",
+            "text": "It says \"where three rocks meet the setting sun\" and we think it means—",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 141,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Subject 3> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] It says \"where three rocks meet the setting sun\" and we think it means—</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 141,
+          "content_seconds": 5.1,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s1": "unstated",
+            "s2": "unstated",
+            "s3": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 12,
+        "clip_id": "9ef9467c-9d94-4ba4-aecc-31e509899e43",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "duration_split",
+        "speaker_key": "s3",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s3",
+            "text": "The old cove...",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          },
+          {
+            "order": 2,
+            "speaker_key": "s3",
+            "text": "I haven't seen that bottle since... Oh my.",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Marta holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 141,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] The old cove...</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] I haven't seen that bottle since... Oh my.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": true,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 141,
+          "content_seconds": 4.75,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s3": "unstated",
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 13,
+        "clip_id": "ca6fd6a5-1b7c-4c07-bd40-35c1160b8c6b",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "duration_split",
+        "speaker_key": "s3",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s3",
+            "text": "Boys, do you know what you've found?",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Marta holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] Boys, do you know what you've found?</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s3": "unstated",
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 14,
+        "clip_id": "74d70ddd-c8e0-405d-ac24-3eeea6b0f651",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s1",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s1",
+            "text": "WHAT?!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Luca holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 90,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Subject 3> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] WHAT?!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 90,
+          "content_seconds": 1.85,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s1": "unstated",
+            "s2": "unstated",
+            "s3": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 15,
+        "clip_id": "a6322ec9-74cd-439a-b107-993d89a26f24",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "WHAT?!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Alberto holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 90,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] WHAT?!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 90,
+          "content_seconds": 1.85,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated",
+            "s3": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 16,
+        "clip_id": "84da6cf7-40c6-4b14-8a05-4c57a3448e81",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s3",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s3",
+            "text": "The legendary Map of Forgotten Places... and if that's real—",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Marta holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 124,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] The legendary Map of Forgotten Places... and if that's real—</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 124,
+          "content_seconds": 4.1,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s3": "unstated",
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 17,
+        "clip_id": "68dccb93-4bfa-4e30-8b6b-a2aeea45d3e0",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s2",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s2",
+            "text": "There's MORE like this?!",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Alberto holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 90,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] There's MORE like this?!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 90,
+          "content_seconds": 2.6,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s2": "unstated",
+            "s1": "unstated",
+            "s3": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      },
+      {
+        "clip_index": 18,
+        "clip_id": "c3d428e8-f640-4182-9f89-45bc2cf225ed",
+        "scene_id": "martas_farmhouse_kitchen",
+        "transition_mode": "SAME_SCENE_CONTINUATION",
+        "workflow_role": "SPEAKER_FIX",
+        "context_frames": 5,
+        "reason": "turn_split",
+        "speaker_key": "s3",
+        "present_subject_keys": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "dialogue_turns": [
+          {
+            "order": 1,
+            "speaker_key": "s3",
+            "text": "The whole island is full of them.",
+            "language": "English",
+            "delivery": [],
+            "speech_rate": null,
+            "delivery_intent": null,
+            "subtext": null,
+            "performance_intent": "",
+            "listener_behavior": "",
+            "relationship_delta_target": "",
+            "body_action": "",
+            "line_id": null,
+            "utterance_state": "COMPLETE",
+            "interrupts_turn_order": null,
+            "boundary_hint": null
+          }
+        ],
+        "intentional_vocal_events": [],
+        "actions": "Marta holds natural engagement with the others in the scene.",
+        "narration_filtered": [
+          "Sunlight streams through the kitchen window."
+        ],
+        "estimated_frames": 107,
+        "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Subject 3> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 3>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2> and <Subject 3>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 3> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Rustic farmhouse kitchen, daytime. Bright natural sunlight streaming through the window. Kitchen window, bread dough on the counter, wooden table.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2> and <Subject 3>. Only <Subject 1> and <Subject 2> and <Subject 3> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] The whole island is full of them.</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> and <Subject 3> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> and <Subject 3> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Warm domestic atmosphere, soft hum of a fan, scent of fresh bread.\n\nnon_diegetic_music:\nN/A",
+        "v31_summary": {
+          "compiler_version": "r5-v3.4",
+          "context_lead_sec": 0.508,
+          "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+          "turn_split": false,
+          "continuation_next_same_speaker": false,
+          "vocal_events": [],
+          "mode": "CONTINUE",
+          "frames": 107,
+          "content_seconds": 3.35,
+          "split_required": false,
+          "split_reasons": [],
+          "shot_plan": "single",
+          "shot_count": 1,
+          "cuts": [],
+          "voice_qc_required": false,
+          "empty_scene": false,
+          "empty_plate": false,
+          "environment": null,
+          "cut_to": null,
+          "scene_id": "martas_farmhouse_kitchen",
+          "numbering": "speaking",
+          "bindings": [
+            {
+              "character_id": "marta_test",
+              "speaker_key": "s3",
+              "subject": 1,
+              "sx": 1,
+              "audio": 1,
+              "picture_slot": 1,
+              "ref_image_input": "ref_images.ref_image_0",
+              "ref_audio_input": "ref_audios.ref_audio_0"
+            },
+            {
+              "character_id": "luca",
+              "speaker_key": "s1",
+              "subject": 2,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 2,
+              "ref_image_input": "ref_images.ref_image_1",
+              "ref_audio_input": null
+            },
+            {
+              "character_id": "alberto",
+              "speaker_key": "s2",
+              "subject": 3,
+              "sx": null,
+              "audio": null,
+              "picture_slot": 3,
+              "ref_image_input": "ref_images.ref_image_2",
+              "ref_audio_input": null
+            }
+          ],
+          "blocking": {},
+          "blocking_source": {
+            "s3": "unstated",
+            "s1": "unstated",
+            "s2": "unstated"
+          },
+          "end_blocking": {},
+          "log": []
+        }
+      }
+    ],
+    "dirty_sanitizer_audit": {
+      "parentheticals_or_cues_routed": 0,
+      "routed_cues_sample": [],
+      "vocal_events_routed": [],
+      "narrator_lines_filtered": [
+        "Luca and Alberto scramble across the breakwater, sunset painting the water orange and pink.",
+        "Sunlight streams through the kitchen window."
+      ],
+      "dialogue_turns_cleaned": 17
+    },
+    "validation": {
+      "schema_valid": true,
+      "compiler_valid": true,
+      "flat_keys_valid": true,
+      "issues": []
+    }
+  }
+}

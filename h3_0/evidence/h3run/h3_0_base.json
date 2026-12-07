@@ -1,0 +1,98 @@
+{
+ "group": "h3_0_base",
+ "profile": "iq3s",
+ "n_clips": 1,
+ "agents": [],
+ "parent_candidate": "f2ff267b-d220-4fa1-82f8-0b14477f30f3",
+ "t_start": 1796219668.9126372,
+ "swap_used0_kib": 7096332,
+ "memavail0_kib": 40482048,
+ "cg0": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 5
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 9
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 12
+  }
+ },
+ "journal_since": "2026-12-02 21:54:28",
+ "render_running_at": 1796219669.194989,
+ "renders_done_at": 1796219669.1951106,
+ "t_end": 1796219669.1951816,
+ "clips": [
+  {
+   "error": "no REVIEW_PENDING/REJECTED candidate: {'id': '9bedd4e6-3c77-44e8-a8e1-4a353862340f', 'number': 79, 'status': 'GENERATING', 'seed': 6735884027234974125, 'clip_canonical': None, 'external_job_id': '03cd3ad2-ede0-4c63-a516-fc7470066b14'}"
+  }
+ ],
+ "agents_res": [],
+ "swap_used1_kib": 7096316,
+ "cg1": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 5
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 9
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 12
+  }
+ },
+ "oom_kernel_lines": 0
+}

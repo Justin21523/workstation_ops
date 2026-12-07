@@ -1,0 +1,21 @@
+diff --git a/backend/src/h3_studio/api/routes/planning.py b/backend/src/h3_studio/api/routes/planning.py
+--- a/backend/src/h3_studio/api/routes/planning.py
++++ b/backend/src/h3_studio/api/routes/planning.py
+@@ -2310,6 +2310,8 @@
+ 
+                 try:
+                     generation_request = maybe_apply_v31(session, generation_request)
++                    if stored is not None and stored.segment_index > 1 and stored.workflow_role == "SPEAKER_FIX":
++                        generation_request = replace(generation_request, retry_action=RetryAction.SPEAKER_FIX_5CTX)
+                 except V31Error as exc:
+                     raise PreparationStageError(
+                         PreparationStage.H3_PROMPT_COMPILE, exc.code, str(exc), exc, retryable=False
+@@ -3085,6 +3087,8 @@
+             # Candidate prepared through this route (see
+             # docs/PR5B_PREFLIGHT_APP_ACCEPTANCE.md, Finding 2).
+             generation_request = maybe_apply_v31(session, generation_request)
++            if segment_role == "SPEAKER_FIX":  # the 22/5 workflow is only accepted with this typed reason
++                generation_request = replace(generation_request, retry_action=RetryAction.SPEAKER_FIX_5CTX)
+             promote_planned(session, generation_request.clip_id)
+             try:
+                 staged = stage_reference_injections(

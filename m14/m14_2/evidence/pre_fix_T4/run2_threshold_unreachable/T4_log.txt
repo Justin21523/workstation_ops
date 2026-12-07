@@ -1,0 +1,18 @@
+1796598524.334479558 step1 stop ai-comfyui (user unit; unit file untouched)
+1796598529.611471696 vram_used_after_comfy_stop=531
+1796598529.613930202 step2 ai-llm iq3s-max
+ai-llm: stopping iq3s
+ai-llm: switched to iq3s-max in 262.7 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+1796598792.486671902 ai-llm rc=0  active profile: iq3s-max (ai-llm-iq3s-max.service)
+1796598812.494012462 MemAvailable_in_iq3s-max_GiB=42.0
+1796598812.543701892 temporary threshold GPU_LEASE_MEM_AVAIL_GIB=45 (default 20)
+1796598832.821974103 step3 BATCH request (embedding docs_text)
+1796600033.065774415 batch rc=124  profile_now=active profile: iq3s (ai-llm-iq3s.service)  MemAvailable_now_GiB=42.1
+T0=1796598832
+1796600033.117673073 audit switch result: llm_switch_done
+1796600033.119673852 step4 restore threshold + services
+1796600039.695293767 restored: env_has_override=0 comfy=active llm=active profile: iq3s (ai-llm-iq3s.service)
+('llm_switch_start', 1796598832.901, {'rc': None, 'verified_profile': None, 'tag': None})
+('llm_switch_done', 1796599141.236, {'rc': 0, 'verified_profile': 'iq3s', 'tag': None})
+T4_ORDER_FAIL

@@ -1,0 +1,313 @@
+{
+ "task": "H3-3b3",
+ "date": "2026-12-04",
+ "status": "COMPLETE_GATES_NOT_ALL_MET",
+ "gates": {
+  "complete_before_reroll_ge_90": "PASS 24/26",
+  "complete_after_reroll_100": "FAIL 25/26",
+  "really_wow_after_reroll": "FAIL 3/4",
+  "voice_ge_1_3s": "PASS 23/23",
+  "no_wrong_mouth_after_reroll": "PASS (4 human_review)",
+  "joins_le_6db": "FAIL 12/16",
+  "d6_style_no_near_person": "PARTIAL 3/4",
+  "switch_off_unchanged": "PASS"
+ },
+ "variant_comparison": {
+  "D4a": {
+   "clips": 12,
+   "renders": 12,
+   "complete_first": 12,
+   "complete_final": 12
+  },
+  "D2a": {
+   "clips": 8,
+   "renders": 8,
+   "complete_first": 4,
+   "complete_final": 4
+  },
+  "D4b": {
+   "clips": 12,
+   "renders": 12,
+   "complete_first": 12,
+   "complete_final": 12
+  },
+  "D2b": {
+   "clips": 8,
+   "renders": 8,
+   "complete_first": 5,
+   "complete_final": 5
+  }
+ },
+ "regression": {
+  "D2": {
+   "clips": 8,
+   "renders": 11,
+   "complete_first": 6,
+   "complete_final": 7
+  },
+  "D3": {
+   "clips": 6,
+   "renders": 6,
+   "complete_first": 6,
+   "complete_final": 6
+  },
+  "D4": {
+   "clips": 12,
+   "renders": 12,
+   "complete_first": 12,
+   "complete_final": 12
+  },
+  "D6": {
+   "clips": 4,
+   "renders": 9,
+   "complete_first": 0,
+   "complete_final": 0
+  }
+ },
+ "lead_style_chosen": "breath",
+ "text_rescore_h3_3b2": {
+  "clips": 64,
+  "pass": 56,
+  "known_drops_caught": 8
+ },
+ "mouth_confusion_tuning_set": {
+  "correct->PASS": 45,
+  "correct->human_review": 9,
+  "wrong->FAIL_WRONG_MOUTH": 1,
+  "unlabeled->human_review": 1,
+  "unlabeled->PASS": 4
+ },
+ "joins_regression": {
+  "D2_96001": {
+   "joins_db": [
+    13.4
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.39,
+    1.804
+   ]
+  },
+  "D2_96002": {
+   "joins_db": [
+    10.4
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.47,
+    0.812
+   ]
+  },
+  "D2_96003": {
+   "joins_db": [
+    12.7
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.45,
+    0.46
+   ]
+  },
+  "D2_96004": {
+   "joins_db": [
+    11.6
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.45,
+    0.556
+   ]
+  },
+  "D3_96001": {
+   "joins_db": [
+    2.3,
+    2.3
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.748,
+    0.46,
+    0.14
+   ]
+  },
+  "D3_96002": {
+   "joins_db": [
+    2.8,
+    0.4
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.748,
+    0.51,
+    0.268
+   ]
+  },
+  "D4_96001": {
+   "joins_db": [
+    4.6,
+    1.8
+   ],
+   "gap_before_speech_s": [
+    0.034,
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.0,
+    0.684,
+    0.076
+   ]
+  },
+  "D4_96002": {
+   "joins_db": [
+    1.1,
+    2.9
+   ],
+   "gap_before_speech_s": [
+    0.002,
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.0,
+    0.172,
+    0.14
+   ]
+  },
+  "D4_96003": {
+   "joins_db": [
+    2.9,
+    3.5
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.396,
+    0.37,
+    0.524
+   ]
+  },
+  "D4_96004": {
+   "joins_db": [
+    1.2,
+    1.6
+   ],
+   "gap_before_speech_s": [
+    0.15,
+    0.15,
+    0.15
+   ],
+   "head_removed_s": [
+    0.172,
+    0.364,
+    0.652
+   ]
+  }
+ },
+ "commit": {
+  "head_before": "82e3268e1858ed6c063a1d79d5d4e44f8459a6be",
+  "commits": [
+   [
+    "baseline",
+    "7d7542136d9c9a03760cf9073ab999c9e7926a80",
+    213
+   ],
+   [
+    "h3_3b_v31",
+    "a25a843594da5ece176ed33a023e2986fc69e19c",
+    24
+   ],
+   [
+    "h3_3b_link",
+    "1d4e1e92dc4fd13fbaff894b9971bdeecc0fb0d2",
+    3
+   ],
+   [
+    "h3_3b_tests",
+    "3276cf7c9a1b00a3e83b39b74475f3bb04d84303",
+    2
+   ],
+   [
+    "h3_3b2_v32",
+    "d6cc7c8709d0065a3edf9516e59ef38d94c8b308",
+    15
+   ],
+   [
+    "h3_3b2_fix1",
+    "6c7377c08724d4d5f65449c5eec5da8a85197b2c",
+    1
+   ],
+   [
+    "h3_3b2_fix2",
+    "cba476f97ba3d7ab3354078eaa133f0fac8260ee",
+    1
+   ],
+   [
+    "h3_3b2_fix3",
+    "c31b951b0f9358b42a2247f2e5d624bc7c8d043a",
+    1
+   ],
+   [
+    "h3_3b3_v33",
+    "3da48490ccddb1553c51cdeb3db6981ab9b26d71",
+    8
+   ],
+   [
+    "h3_3b3_fix1",
+    "7a1535d4784441d86f5c578900c1a76f24811747",
+    3
+   ],
+   [
+    "h3_3b3_fix2",
+    "a9818b61d948ae7dca2567875089ab43da4e8546",
+    2
+   ]
+  ],
+  "excluded": [
+   "backend/src/h3_studio/planning/system_prompts.py.bak_20261126_125307",
+   "backend/tests/test_p12_14_2_wire_schema.py.bak_20261126_151159",
+   "docs/2026-10-13-012931-local-command-caveatthe-command-below-was-run-d.txt",
+   "docs/2026-10-13-035910-this-session-is-being-continued-from-a-previous-c.txt"
+  ],
+  "applied": true
+ },
+ "model_licenses": {
+  "open_clip ViT-B-32 laion2b_s34b_b79k": "MIT (code and weights card); trained on web-crawled LAION-2B",
+  "MediaPipe FaceLandmarker": "Apache-2.0",
+  "inherited_voice_components": "see h3_3b2/result.json (bs_roformer: non-commercial/unverified)"
+ },
+ "noncommercial_components": [
+  "bs_roformer (voice reference cleaning, from H3-3b2)"
+ ],
+ "patches": [
+  "h3_3b3_v33",
+  "h3_3b3_fix1",
+  "h3_3b3_fix2"
+ ],
+ "global_switch": "off",
+ "test_episodes_archived": 30,
+ "full_tests": "3 failed, 2295 passed, 30 skipped, 61 errors; same failset"
+}

@@ -1,0 +1,15 @@
+{"ts": "2026-12-07 23:35:27", "tool": "clip-tag", "step": "new", "request": "幫我做一個 clip-tag 工具：用 open_clip 在 RTX 5080 上替一個資料夾裡的圖片打前 5 個場景標籤，結果寫成 JSON 到工具的輸出目錄；必須透過 gpu-lease 使用 GPU。"}
+{"ts": "2026-12-07 23:36:14", "tool": "clip-tag", "step": "llm:spec_try1", "seconds": 46.3, "finish": "stop", "completion_tokens": 2797, "content_chars": 3207, "budget": 8000}
+{"ts": "2026-12-07 23:36:14", "tool": "clip-tag", "step": "spec_done", "seconds": 46.3, "resource": "GPU", "read_paths": ["/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/", "/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors"], "network": false}
+{"ts": "2026-12-07 23:37:24", "tool": "clip-tag", "step": "llm:build_r1", "seconds": 69.3, "finish": "stop", "completion_tokens": 3822, "content_chars": 7281, "budget": 16000}
+{"ts": "2026-12-07 23:37:24", "tool": "clip-tag", "step": "build_done", "round": 1, "seconds": 69.3, "files": "tool.py:61de14c0d203"}
+{"ts": "2026-12-07 23:37:24", "tool": "clip-tag", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:37:25", "tool": "clip-tag", "step": "test", "round": 1, "verdict": "FAIL", "seconds": 0.7, "rc": null, "rss_kb": null, "mutants": "0/0"}
+{"ts": "2026-12-07 23:38:21", "tool": "clip-tag", "step": "llm:build_r2", "seconds": 54.9, "finish": "stop", "completion_tokens": 4041, "content_chars": 7333, "budget": 16000}
+{"ts": "2026-12-07 23:38:21", "tool": "clip-tag", "step": "build_done", "round": 2, "seconds": 54.9, "files": "tool.py:8a661c9857c1"}
+{"ts": "2026-12-07 23:38:21", "tool": "clip-tag", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:38:22", "tool": "clip-tag", "step": "test", "round": 2, "verdict": "FAIL", "seconds": 0.9, "rc": null, "rss_kb": null, "mutants": "0/0"}
+{"ts": "2026-12-07 23:39:48", "tool": "clip-tag", "step": "llm:build_r3", "seconds": 85.7, "finish": "stop", "completion_tokens": 5858, "content_chars": 7969, "budget": 16000}
+{"ts": "2026-12-07 23:39:48", "tool": "clip-tag", "step": "build_done", "round": 3, "seconds": 85.7, "files": "tool.py:cb4f2032d35c"}
+{"ts": "2026-12-07 23:39:48", "tool": "clip-tag", "step": "scan", "status": "FAIL", "violations": 3}
+{"ts": "2026-12-07 23:39:50", "tool": "clip-tag", "step": "archived", "at": "scan", "reason": "scan violation: FAIL（3 項違規）\n- skill-promote/提權 tool.py:11 提權或系統指令: # sys.executable may point to a uv-managed path that bwrap ca\n- skill-promote/讀環境變數 tool.py:23 讀環境變數: _existing = os.environ.get('PYT"}

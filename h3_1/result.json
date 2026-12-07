@@ -1,0 +1,262 @@
+{
+ "task": "H3-1",
+ "date": "2026-12-02",
+ "tool": {
+  "h3_dialogue_qc": "/mnt/c/ai_tools/agent/h3-dialogue-qc (+ ~/.local/bin symlink, /h3qc, discord-guard auto, skill h3-studio)",
+  "unit_test_h3_0_samples": [
+   {
+    "label": "EP1c2#4",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "cer": 0.0,
+    "extra_chars": 0,
+    "ok": true
+   },
+   {
+    "label": "EP1c6#1",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "cer": 0.0,
+    "extra_chars": 0,
+    "ok": true
+   },
+   {
+    "label": "EP1c10#1",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "cer": 0.065,
+    "extra_chars": 0,
+    "ok": true
+   },
+   {
+    "label": "EP1c4#1",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "cer": 0.0,
+    "extra_chars": 0,
+    "ok": true
+   },
+   {
+    "label": "EP5c1#2",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "cer": 0.0,
+    "extra_chars": 0,
+    "ok": true
+   },
+   {
+    "label": "EP6c1#3",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "cer": 0.0,
+    "extra_chars": 0,
+    "ok": true
+   },
+   {
+    "label": "EP7c1#75",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "cer": 2.696,
+    "extra_chars": 51,
+    "ok": true
+   },
+   {
+    "label": "EP7c1#76",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "cer": 3.174,
+    "extra_chars": 61,
+    "ok": true
+   },
+   {
+    "label": "EP7c1#77",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "cer": 2.783,
+    "extra_chars": 52,
+    "ok": true
+   },
+   {
+    "label": "EP7c1#78",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "cer": 3.217,
+    "extra_chars": 58,
+    "ok": true
+   },
+   {
+    "label": "EP7c1#79(base,H3-path)",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "cer": 2.87,
+    "extra_chars": 55,
+    "ok": true
+   }
+  ],
+  "unit_test_result": "11/11 as H3-0 (6 real PASS, 5 EP7 control FAIL)"
+ },
+ "official_path_renders": [
+  {
+   "candidate": "#80",
+   "prompt_patch": "none (h3_1_prompt undone)",
+   "seed": 4498706805538219649,
+   "verdict": "PASS",
+   "cer": 0.0,
+   "extra_chars": 0,
+   "status": "REJECTED"
+  },
+  {
+   "attempt": "EP7 reroll with h3_1_prompt applied",
+   "result": "HTTP 409 H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN (frozen prompt != server recompile); no candidate created"
+  }
+ ],
+ "direct_renders_round1_p1_p2": [
+  {
+   "variant": "P1+P2 (no lead-in, brisk urgent pace)",
+   "seed": 6735884027234974125,
+   "verdict": "FAIL",
+   "cer": 2.609,
+   "extra_chars": 46,
+   "asr": "i finally saw it myself the clue seeding the cds is it the nana game to step a fair",
+   "old_prompt_same_seed": {
+    "candidate": "#79",
+    "cer": 2.87,
+    "extra_chars": 55
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  },
+  {
+   "variant": "P1+P2 (no lead-in, brisk urgent pace)",
+   "seed": 4174500121166516325,
+   "verdict": "FAIL",
+   "cer": 3.087,
+   "extra_chars": 58,
+   "asr": "i finally saw it myself luke really didn't truly eat this they get to stop something more idea",
+   "old_prompt_same_seed": {
+    "candidate": "#78",
+    "cer": 3.217,
+    "extra_chars": 58
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  },
+  {
+   "variant": "P1+P2 (no lead-in, brisk urgent pace)",
+   "seed": 2000630318705923430,
+   "verdict": "FAIL",
+   "cer": 2.913,
+   "extra_chars": 54,
+   "asr": "i finally saw it myself or in the armor scene inclusives you need to be ready it's mustels",
+   "old_prompt_same_seed": {
+    "candidate": "#77",
+    "cer": 2.783,
+    "extra_chars": 52
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  },
+  {
+   "variant": "P1+P2 (no lead-in, brisk urgent pace)",
+   "seed": 4498706805538219649,
+   "verdict": "PASS",
+   "cer": 0.0,
+   "extra_chars": 0,
+   "asr": "I finally saw it myself.",
+   "old_prompt_same_seed": {
+    "candidate": "#80",
+    "cer": 0.0,
+    "extra_chars": 0
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  }
+ ],
+ "direct_renders_round2_natural": [
+  {
+   "variant": "P1 + NATURAL prompt text",
+   "seed": 6735884027234974125,
+   "verdict": "FAIL",
+   "cer": 3.174,
+   "extra_chars": 57,
+   "asr": "i finally saw it myself at the clear seed you see is it has been never redeemed to set the fence",
+   "old_prompt_same_seed": {
+    "candidate": "#79",
+    "cer": 2.87,
+    "extra_chars": 55
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  },
+  {
+   "variant": "P1 + NATURAL prompt text",
+   "seed": 4174500121166516325,
+   "verdict": "FAIL",
+   "cer": 2.957,
+   "extra_chars": 54,
+   "asr": "I finally saw it myself. Luka BD and Axel leaked this. They did stop something here a day ago.",
+   "old_prompt_same_seed": {
+    "candidate": "#78",
+    "cer": 3.217,
+    "extra_chars": 58
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  },
+  {
+   "variant": "P1 + NATURAL prompt text",
+   "seed": 2000630318705923430,
+   "verdict": "FAIL",
+   "cer": 3.565,
+   "extra_chars": 67,
+   "asr": "I finally saw it myself. To don't receive any clinicians, you need to be really darned and use some stealth.",
+   "old_prompt_same_seed": {
+    "candidate": "#77",
+    "cer": 2.783,
+    "extra_chars": 52
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  },
+  {
+   "variant": "P1 + NATURAL prompt text",
+   "seed": 4498706805538219649,
+   "verdict": "PASS",
+   "cer": 0.0,
+   "extra_chars": 0,
+   "asr": "I finally saw it myself.",
+   "old_prompt_same_seed": {
+    "candidate": "#80",
+    "cer": 0.0,
+    "extra_chars": 0
+   },
+   "path": "direct ComfyUI (not H3 DB)"
+  }
+ ],
+ "acceptance": {
+  "ep7_needed": "3/4 PASS",
+  "ep7_got_round1": "1/4",
+  "ep7_got_round2": "1/4",
+  "ep6_regression": "not run (patch not adopted)",
+  "mean_extra_chars_old_prompt_same_seeds": 41.25,
+  "mean_extra_chars_round1": 39.5,
+  "mean_extra_chars_round2": 44.5
+ },
+ "decision": "h3_1_prompt NOT adopted (undone, archived in h3_1/rejected_patch_h3_1_prompt); known limitation",
+ "h3_1_compat": {
+  "applied": true,
+  "expected_sha256": "32da0ea654f884b6c9dac74caaf81f1354dfd27686109b1b81952a24689f6492",
+  "file": "/mnt/c/ai_tools/comfyui-next/comfy_extras/nodes_minimax_h3.py",
+  "origin": "official ComfyUI v0.47.1 (byte-identical to tag blob)",
+  "status": "READY",
+  "render_passed_gate": "candidate #80 rendered through the real H3 path after the patch"
+ },
+ "git": {
+  "branch": "ws/patches",
+  "commits": [
+   "m13_4c",
+   "m13_4c_public",
+   "h3_0_notify",
+   "h3_1_compat"
+  ],
+  "net_worktree_diff": "zero (202 file hashes identical before/after)",
+  "other_branches_untouched": true
+ },
+ "unit_tests": {
+  "full_suite_prompt_patch_vs_baseline": "identical failure set (3 failed, 61 errors pre-existing)",
+  "after_commits": "69 passed (patch tests)"
+ }
+}

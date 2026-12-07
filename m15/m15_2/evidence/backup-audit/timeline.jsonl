@@ -1,0 +1,23 @@
+{"ts": "2026-12-07 22:53:13", "tool": "backup-audit", "step": "modify", "change": "支援 known_incomplete.json 已知清單（與程式放在同一個資料夾，--known 可覆寫路徑；格式 {\"entries\":[{\"prefix\":\"...\",\"reason\":\"...\",\"date\":\"...\"}]}）：清單內的前綴若有問題，列為 KNOWN，不算失敗；只存在於鏡像"}
+{"ts": "2026-12-07 22:54:52", "tool": "backup-audit", "step": "llm:spec_try1", "seconds": 98.1, "finish": "length", "completion_tokens": 8000, "content_chars": 0}
+{"ts": "2026-12-07 23:14:11", "tool": "backup-audit", "step": "llm:spec_try1", "seconds": 107.7, "finish": "length", "completion_tokens": 8000, "content_chars": 0, "budget": 8000}
+{"ts": "2026-12-07 23:17:22", "tool": "backup-audit", "step": "llm:spec_try1", "seconds": 190.8, "finish": "stop", "completion_tokens": 15227, "content_chars": 7545, "budget": 16000}
+{"ts": "2026-12-07 23:17:22", "tool": "backup-audit", "step": "spec_done", "seconds": 299.0, "resource": "CPU", "read_paths": ["/home/justin/Downloads", "/mnt/backup6tb/downloads_mirror"], "network": false}
+{"ts": "2026-12-07 23:19:08", "tool": "backup-audit", "step": "llm:build_r4", "seconds": 105.4, "finish": "stop", "completion_tokens": 6857, "content_chars": 11943, "budget": 16000}
+{"ts": "2026-12-07 23:19:08", "tool": "backup-audit", "step": "build_done", "round": 4, "seconds": 105.4, "files": "tool.py:379702aae423"}
+{"ts": "2026-12-07 23:19:08", "tool": "backup-audit", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:19:10", "tool": "backup-audit", "step": "test", "round": 4, "verdict": "FAIL", "seconds": 1.7, "rc": 0, "rss_kb": 20964, "mutants": "2/2"}
+{"ts": "2026-12-07 23:22:32", "tool": "backup-audit", "step": "modify", "change": "支援 known_incomplete.json 已知清單（與程式放在同一個資料夾，--known 可覆寫路徑；格式 {\"entries\":[{\"prefix\":\"...\",\"reason\":\"...\",\"date\":\"...\"}]}）：清單內的前綴若有問題，列為 KNOWN，不算失敗；只存在於鏡像"}
+{"ts": "2026-12-07 23:24:12", "tool": "backup-audit", "step": "llm:spec_try1", "seconds": 99.9, "finish": "length", "completion_tokens": 8000, "content_chars": 6228, "budget": 8000}
+{"ts": "2026-12-07 23:24:12", "tool": "backup-audit", "step": "spec_invalid", "attempt": 1, "error": "spec.md 缺少欄位「資源等級」"}
+{"ts": "2026-12-07 23:25:28", "tool": "backup-audit", "step": "llm:spec_try2", "seconds": 75.2, "finish": "stop", "completion_tokens": 6000, "content_chars": 7136, "budget": 8000}
+{"ts": "2026-12-07 23:25:28", "tool": "backup-audit", "step": "spec_done", "seconds": 175.1, "resource": "CPU", "read_paths": ["/home/justin/Downloads", "/mnt/backup6tb/downloads_mirror"], "network": false}
+{"ts": "2026-12-07 23:28:12", "tool": "backup-audit", "step": "llm:build_r5", "seconds": 163.4, "finish": "stop", "completion_tokens": 11826, "content_chars": 12059, "budget": 16000}
+{"ts": "2026-12-07 23:28:12", "tool": "backup-audit", "step": "build_done", "round": 5, "seconds": 163.4, "files": "tool.py:72e594601dbc"}
+{"ts": "2026-12-07 23:28:12", "tool": "backup-audit", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:28:13", "tool": "backup-audit", "step": "test", "round": 5, "verdict": "PASS", "seconds": 1.0, "rc": 0, "rss_kb": 20708, "mutants": "2/2"}
+{"ts": "2026-12-07 23:28:14", "tool": "backup-audit", "step": "approve_card_sent", "message_id": "1579519915893985312"}
+{"ts": "2026-12-07 23:28:14", "tool": "backup-audit", "step": "pipeline_to_card", "seconds": 341.4}
+{"ts": "2026-12-07 23:30:15", "tool": "backup-audit", "step": "approved"}
+{"ts": "2026-12-07 23:30:15", "tool": "backup-audit", "step": "register", "link": "/home/justin/.local/bin/backup-audit"}
+{"ts": "2026-12-07 23:30:18", "tool": "backup-audit", "step": "backup", "prefix": "agent_tool_backup-audit_20261207_233015_", "files": 32, "mirror_synced": 32}

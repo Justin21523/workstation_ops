@@ -1,0 +1,37 @@
+{
+ "tag": "old_nosage",
+ "seed": 424242,
+ "torch": "2.9.1+cu130",
+ "comfyui": "0.33.0",
+ "noise_sha": "03979bc43e3dc666",
+ "noise_stats": [
+  0.0014174586394801736,
+  1.0023648738861084
+ ],
+ "unet_weight_dtype_param": "torch.float16",
+ "manual_cast_dtype": "None",
+ "get_dtype": "torch.float16",
+ "unet_dtype_fn": "torch.float16",
+ "load_device": "cuda:0",
+ "lora_patch_types": {
+  "LoRAAdapter": 722
+ },
+ "lora_patched_keys": 722,
+ "lora_tensor_dtypes_first200": {},
+ "lora_layers": [
+  "diffusion_model.input_blocks.4.1.proj_in.weight",
+  "diffusion_model.input_blocks.8.1.transformer_blocks.3.attn1.to_q.weight",
+  "diffusion_model.output_blocks.0.1.transformer_blocks.0.ff.net.0.proj.weight",
+  "diffusion_model.output_blocks.1.1.transformer_blocks.8.attn2.to_q.weight",
+  "diffusion_model.output_blocks.5.1.transformer_blocks.1.ff.net.2.weight"
+ ],
+ "lora_layer_base_dtype": {
+  "diffusion_model.input_blocks.4.1.proj_in.weight": "torch.float16",
+  "diffusion_model.input_blocks.8.1.transformer_blocks.3.attn1.to_q.weight": "torch.float16",
+  "diffusion_model.output_blocks.0.1.transformer_blocks.0.ff.net.0.proj.weight": "torch.float16",
+  "diffusion_model.output_blocks.1.1.transformer_blocks.8.attn2.to_q.weight": "torch.float16",
+  "diffusion_model.output_blocks.5.1.transformer_blocks.1.ff.net.2.weight": "torch.float16"
+ },
+ "one_step_sec": 0.93,
+ "full_sec": 3.2
+}

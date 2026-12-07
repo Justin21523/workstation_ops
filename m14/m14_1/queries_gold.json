@@ -1,0 +1,467 @@
+{
+ "version": 1,
+ "written": "2026-12-07 before any scoring",
+ "n": 50,
+ "counts": {
+  "image_answer": 12,
+  "zh_query_en_content": 10,
+  "text": 28
+ },
+ "note": "image golds with several ids = any-of acceptable (near-duplicate plates / grandmother appears in both sheets)",
+ "queries": [
+  {
+   "qid": "T01",
+   "query": "M13-6e 刪掉舊版 ComfyUI 目錄後，為什麼 H3 所有渲染都被擋下來？",
+   "type": "text",
+   "gold_any": [
+    "c0001"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T02",
+   "query": "通知卡片的 Media 欄位為什麼會顯示 None sec？",
+   "type": "text",
+   "gold_any": [
+    "c0002"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T03",
+   "query": "台詞前後亂接話的可能原因排名，哪一項證據最強？",
+   "type": "text",
+   "gold_any": [
+    "c0009"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T04",
+   "query": "C0 基線亂碼率 87% 與各條件對照的實驗結果表",
+   "type": "text",
+   "gold_any": [
+    "c0043"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T05",
+   "query": "亂碼主因是台詞後的長空檔：只改片長就從 87% 降到 0%",
+   "type": "text",
+   "gold_any": [
+    "c0044"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T06",
+   "query": "雙人音色根因實驗：原始 15 秒參考音與衍生短版的聲紋正確句數比較",
+   "type": "text",
+   "gold_any": [
+    "c0079"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T07",
+   "query": "嘴型 QC 的混淆表，用 MediaPipe 與 open_clip，為什麼說是調參集而不是保留集？",
+   "type": "text",
+   "gold_any": [
+    "c0102"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T08",
+   "query": "空景第一次渲染沒有近景人物的比例，加了 wide establishing shot 後是多少？",
+   "type": "text",
+   "gold_any": [
+    "c0112"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T09",
+   "query": "17g+5 網格最佳切點 F_cut 如何裁切 latent 給下一支 CONTINUE 載入",
+   "type": "text",
+   "gold_any": [
+    "c0118"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T10",
+   "query": "How many Discord notifications leaked on 2026-12-05 and what were the two root causes?",
+   "type": "text",
+   "gold_any": [
+    "c0125"
+   ],
+   "query_lang": "en"
+  },
+  {
+   "qid": "T11",
+   "query": "三人聲紋名單校準後 margin_threshold 是多少",
+   "type": "text",
+   "gold_any": [
+    "c0131"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T12",
+   "query": "同一場景內為什麼禁止無故切成 START？什麼情況才允許 NEW_SCENE_REESTABLISH？",
+   "type": "text",
+   "gold_any": [
+    "c0143"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T13",
+   "query": "組片音畫不同步的根因：非整數秒的 -ss/-to 與 AAC priming offset",
+   "type": "text",
+   "gold_any": [
+    "c0152"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T14",
+   "query": "latent 幀數減 MP4 幀數剛好等於 video_context 的 0 渲染證據",
+   "type": "text",
+   "gold_any": [
+    "c0168"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T15",
+   "query": "Narrator 旁白與舞台指示有沒有被唸出來？*laughs* *sighs* 實測結果",
+   "type": "text",
+   "gold_any": [
+    "c0176"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T16",
+   "query": "ASR 把 twenty 轉成 20 造成誤判，數字詞正規化怎麼修",
+   "type": "text",
+   "gold_any": [
+    "c0185"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T17",
+   "query": "E2E-3 長片 394 秒的音畫同步差、逐幀間隔異常與渲染次數驗收表",
+   "type": "text",
+   "gold_any": [
+    "c0187"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T18",
+   "query": "Hermes gateway 的 RSS 峰值與 MemAvailable、SwapFree 變化",
+   "type": "text",
+   "gold_any": [
+    "c0206"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T19",
+   "query": "Discord 105 個原生 slash 指令的分類，封鎖了 23 個",
+   "type": "text",
+   "gold_any": [
+    "c0258"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T20",
+   "query": "agent-netguard 的 nft 規則：OpenClaw 在 loopback 只放行哪些埠",
+   "type": "text",
+   "gold_any": [
+    "c0273"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T21",
+   "query": "chattr +i 鎖定了幾個 LoRA 與 RVC 檔案、合計多少 GB",
+   "type": "text",
+   "gold_any": [
+    "c0247"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T22",
+   "query": "ws-watch 的告警門檻：MemAvailable、swap、磁碟用量與 GPU 溫度",
+   "type": "text",
+   "gold_any": [
+    "c0283"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T23",
+   "query": "OpenClaw 升級後回復失敗、state DB schema 41 舊版無法啟動的經過",
+   "type": "text",
+   "gold_any": [
+    "c0315"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T24",
+   "query": "ComfyUI v0.47.1 回歸測試：冷啟動 100.24 秒超標、暖機 91.39 秒",
+   "type": "text",
+   "gold_any": [
+    "c0316"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T25",
+   "query": "agent-job 為什麼切模型前要等回覆送出，不能只等 3 秒",
+   "type": "text",
+   "gold_any": [
+    "c0238"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T26",
+   "query": "hermes cron 剛好 6 個排程的名稱與執行時間",
+   "type": "text",
+   "gold_any": [
+    "c0306"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T27",
+   "query": "Discord 常駐 gateway 模型可見的工具清單，以及不含哪些工具",
+   "type": "text",
+   "gold_any": [
+    "c0213"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "T28",
+   "query": "H3-3b5 C 回歸 14 個 episodes：對話 28 支逐字全 PASS、Preview 接點通過率",
+   "type": "text",
+   "gold_any": [
+    "c0120"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E01",
+   "query": "換人說話時，前一位說完後嘴巴要閉上、下一位才開口，這條規則在 prompt 裡是怎麼寫的？",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0059"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E02",
+   "query": "Luca 說「Twice?」那一段 2.30 到 3.00 秒的時間軸 prompt 長什麼樣子？",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0060"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E03",
+   "query": "Alberto 大笑大喊說你是天才，並切到 Luca 眼睛放大特寫的鏡頭，環境音有海鷗與手風琴",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0064"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E04",
+   "query": "片長 15.08 秒、沒有參考音、首尾幀 I2V 的乾淨樣本，STYLE 寫了哪些顏色與質感？",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0063"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E05",
+   "query": "把 Picture 1 定義為 Luca 的固定視覺身分參考、Audio 1 為音色參考的全域參考定義段落",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0058"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E06",
+   "query": "有兩個參考音、黃金時刻琥珀暖光、格紋襯衫與冰淇淋質感的 STYLE 樣本",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0061"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E07",
+   "query": "程式註解裡討論 SLOW 2.04 秒、NATURAL 2.48 秒、FAST 2.73 秒尾端空檔長度的診斷",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0035"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E08",
+   "query": "『with urgency』這種開放式講法被懷疑成邀請模型繼續說話的註解",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0036"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E09",
+   "query": "通知卡片函式：每個 action 只啟用 Eligible Actions 允許的按鈕",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0015"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "E10",
+   "query": "Discord 通知的 Acknowledge 按鈕 custom_id 與 ack token 的寫法",
+   "type": "zh_to_en",
+   "gold_any": [
+    "c0016"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I01",
+   "query": "灰髮、圓框眼鏡、綠色圍裙的老奶奶角色人像，共八張候選",
+   "type": "image",
+   "gold_any": [
+    "img03"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I02",
+   "query": "夜晚暖黃燈光、牆上掛滿銅鍋、桌上有麵包的空廚房場景候選圖",
+   "type": "image",
+   "gold_any": [
+    "img02"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I03",
+   "query": "兩個男孩在港邊的運鏡分鏡總覽，後段淡出黑幕再轉到廚房",
+   "type": "image",
+   "gold_any": [
+    "img01"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I04",
+   "query": "穿米色長袍、棕色短髮的女法師 T-pose 概念圖",
+   "type": "image",
+   "gold_any": [
+    "img04"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I05",
+   "query": "穿藍白條紋 T 恤與牛仔短褲的男孩 T-pose 立繪",
+   "type": "image",
+   "gold_any": [
+    "img05"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I06",
+   "query": "armored cat knight character concept with silver plate armor and a long tail",
+   "type": "image",
+   "gold_any": [
+    "img07"
+   ],
+   "query_lang": "en"
+  },
+  {
+   "qid": "I07",
+   "query": "小狐狸 sit_stand 動作的前視與側視逐幀截圖",
+   "type": "image",
+   "gold_any": [
+    "img06"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I08",
+   "query": "穿長裙的舞者 wave_hello 揮手動畫，上排正面下排側面",
+   "type": "image",
+   "gold_any": [
+    "img10"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I09",
+   "query": "a small grey robot with a single blue camera eye and an antenna on its head",
+   "type": "image",
+   "gold_any": [
+    "img11"
+   ],
+   "query_lang": "en"
+  },
+  {
+   "qid": "I10",
+   "query": "三列港口空景影片對決的拼圖，Q1 Q2 Q3 標示 coco clip diff 指標",
+   "type": "image",
+   "gold_any": [
+    "img09"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I11",
+   "query": "無人的石板碼頭日落場景，有漁船與紅瓦屋頂的建築",
+   "type": "image",
+   "gold_any": [
+    "img12",
+    "img13",
+    "img14",
+    "img08"
+   ],
+   "query_lang": "zh"
+  },
+  {
+   "qid": "I12",
+   "query": "a cartoon grandmother with round glasses wearing a green apron",
+   "type": "image",
+   "gold_any": [
+    "img03",
+    "img01"
+   ],
+   "query_lang": "en"
+  }
+ ]
+}

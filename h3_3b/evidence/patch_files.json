@@ -1,0 +1,30 @@
+{
+ "mod": [
+  "backend/src/h3_studio/api/router.py",
+  "backend/src/h3_studio/api/routes/overrides.py",
+  "backend/src/h3_studio/api/routes/planning.py",
+  "backend/src/h3_studio/api/routes/review_actions.py",
+  "backend/src/h3_studio/core/config.py",
+  "backend/src/h3_studio/db/models.py",
+  "backend/src/h3_studio/planning/candidate_adapter.py",
+  "backend/src/h3_studio/planning/quality_gate.py",
+  "backend/src/h3_studio/planning/schemas.py",
+  "backend/src/h3_studio/production/candidate_generation.py",
+  "backend/src/h3_studio/production/candidate_retry.py",
+  "backend/src/h3_studio/production/contract.py",
+  "backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_22.json",
+  "backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_5.json",
+  "backend/src/h3_studio/resources/workflow_manifests/h3_start_voicelock.json",
+  "backend/src/h3_studio/workflows/injector.py"
+ ],
+ "new": [
+  "backend/migrations/versions/g6h7i8j9k0l1_prompt_compiler_v31.py",
+  "backend/src/h3_studio/api/routes/prompt_v3.py",
+  "backend/src/h3_studio/planning/h3_prompt_v3/__init__.py",
+  "backend/src/h3_studio/planning/h3_prompt_v3/apply.py",
+  "backend/src/h3_studio/planning/h3_prompt_v3/budget.py",
+  "backend/src/h3_studio/planning/h3_prompt_v3/compiler.py",
+  "backend/src/h3_studio/planning/h3_prompt_v3/coverage.py",
+  "backend/tests/test_h3_prompt_v31.py"
+ ]
+}

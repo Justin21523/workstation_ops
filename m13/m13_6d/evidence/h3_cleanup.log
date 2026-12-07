@@ -1,0 +1,7 @@
+DELETE 3fc92474a9f94fccbb930e2a6a348379: {"detail":{"code":"EPISODE_DELETE_BLOCKED","message":"This Episode has production history and can only be archived.","action":"ARCHIVE_EPISODE"}} http=409
+DELETE b1455562834b4527a62b9444b20ca192: {"detail":{"code":"EPISODE_DELETE_BLOCKED","message":"This Episode has production history and can only be archived.","action":"ARCHIVE_EPISODE"}} http=409
+DELETE 7682cefe90c049b196859971846aca13: {"detail":{"code":"EPISODE_DELETE_BLOCKED","message":"This Episode has production history and can only be archived.","action":"ARCHIVE_EPISODE"}} http=409
+ARCHIVE 2e63...: {"id":"2e636940-959e-4345-9b31-b56525f477ea","archived_at":"2026-12-02T08:16:42.054689+00:00"} http=200
+ARCHIVE 3fc92474a9f94fccbb930e2a6a348379: {"id":"3fc92474-a9f9-4fcc-bb93-0e2a6a348379","archived_at":"2026-12-02T08:16:49.205569+00:00"} http=200
+ARCHIVE b1455562834b4527a62b9444b20ca192: {"id":"b1455562-834b-4527-a62b-9444b20ca192","archived_at":"2026-12-02T08:16:49.217124+00:00"} http=200
+ARCHIVE 7682cefe90c049b196859971846aca13: {"id":"7682cefe-90c0-49b1-9685-9971846aca13","archived_at":"2026-12-02T08:16:49.222774+00:00"} http=200

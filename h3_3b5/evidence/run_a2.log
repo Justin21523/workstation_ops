@@ -1,0 +1,33 @@
+Headroom: {'mem_available_gib': 39.41, 'oom_count': 0} Budget: 0 / 100
+Traceback (most recent call last):
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 93, in api
+    with OPENER.open(req, timeout=timeout) as r:
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 525, in open
+    response = meth(req, response)
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 409: Conflict
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 584, in <module>
+    main()
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 573, in main
+    res = run_a2()
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 426, in run_a2
+    r = render_clip("a2", ckey, seg["clip_id"], idx, seg["spec"], 99001 + idx - 1)
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 272, in render_clip
+    prep = api("POST", "/planning/prepare-candidate", {
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 98, in api
+    raise RuntimeError(f"HTTP {exc.code} {method} {path}: {err_body}") from exc
+RuntimeError: HTTP 409 POST /planning/prepare-candidate: {"detail":"Candidate preparation is blocked by preflight checks: Render queue"}
+Headroom: {'mem_available_gib': 32.84, 'oom_count': 0} Budget: 7 / 100
+Resuming D1_short_99002 from Clip 1... {'mem_available_gib': 43.55, 'oom_count': 0}
+ALL A2 COMPLETE! Budget: 33

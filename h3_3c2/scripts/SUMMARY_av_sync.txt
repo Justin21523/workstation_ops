@@ -1,0 +1,4 @@
+H3-3c-2 A/V sync & zero-stutter assembly patch:
+1. Snap non-integer clip trims strictly to 24fps integer frame bounds (_snap_trim_frames) and trim via exact filtergraph (fps=24,trim=start_frame:end_frame + exact 48kHz sample atrim).
+2. Use lossless PCM + exact 12288 video timescale (.mov) intermediate concat and single final AAC encode so priming/frame-rounding drift cannot accumulate across 100+ segments.
+3. Lock _level_and_crossfade audio lengths to exact_frames * 2000 samples (+ 1920 sample crossfade padding) instead of AAC format.duration, using -vn and -filter_complex_script for O(1) long-episode scaling.

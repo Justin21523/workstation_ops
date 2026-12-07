@@ -1,0 +1,9 @@
+{
+ "n": 6,
+ "q": "ComfyUI v0.47.1 回歸測試的冷啟動與暖機秒數是多少？",
+ "t_start": 1796636392.8848596,
+ "t_end": 1796636407.5883176,
+ "rc": 0,
+ "answer": "ComfyUI v0.47.1 的回歸測試在 M13 做過兩輪，數字如下（照報告原文）：\n\nM13-6d 報告（/mnt/c/ai_projects/workstation_ops/m13/m13_6d_report.md:25）：\n「H3 clip：冷啟動 100.24 s（超過 97.97 s 上限），暖機 91.39 s（通過）。**冷啟動超標，以暖機判定通過，待 Justin 確認是否接受。**」\n\nM13-6e 最終結案報告（/mnt/c/ai_projects/workstation_ops/m13/m13_6e_report.md:9，V4 H3 驗收）：\n「冷 100.08 s（<=115）；暖 94.50／89.89／90.94 s，中位數 90.94 s（<=97.97）；4 個候選 #75～#78 全標 REJECTED，無 canonical」\n\n判定標準（/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md:29）：\n「ComfyUI 回歸基準（H3）：暖機連續 3 次渲染中位數 <= 97.97 秒，冷啟動（重啟 ai-comfyui 後第 1 次）<= 115 秒」\n\n小結：最終結案那輪冷啟動 100.08 秒、暖機中位數 90.94 秒，兩項都在標準內，判定通過。6d 那輪的 100.24 秒之所以被標超標，是當時誤用 97.97 秒（暖機標準）去卡冷啟動，後來標準定案為冷啟動 <= 115 秒。\n算法來源：grep 比對 m13_6d_report.md、m13_6e_report.md、PRINCIPLES.md 原文，數字逐字照抄。\n",
+ "stderr_tail": ""
+}

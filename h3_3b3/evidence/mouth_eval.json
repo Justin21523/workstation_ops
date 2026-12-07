@@ -1,0 +1,2743 @@
+{
+ "clips": {
+  "D1_94001_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94001_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      3.2
+     ],
+     "frames": 77,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.0013,
+       "frames": 77,
+       "x": 289,
+       "similarity": {
+        "s1": 0.813,
+        "s2": 0.817
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.02824,
+       "frames": 75,
+       "x": 476,
+       "similarity": {
+        "s1": 0.778,
+        "s2": 0.902
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02824,
+     "others": 0.0013
+    }
+   ]
+  },
+  "D1_94001_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94001_2_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.6
+     ],
+     "frames": 63,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.01887,
+       "frames": 63,
+       "x": 479,
+       "similarity": {
+        "s1": 0.774,
+        "s2": 0.891
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02182,
+       "frames": 63,
+       "x": 291,
+       "similarity": {
+        "s1": 0.798,
+        "s2": 0.806
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.02182,
+     "others": 0.01887
+    }
+   ]
+  },
+  "D1_94001_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94001_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.6
+     ],
+     "frames": 39,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.03959,
+       "frames": 39,
+       "x": 475,
+       "similarity": {
+        "s1": 0.778,
+        "s2": 0.883
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00151,
+       "frames": 39,
+       "x": 293,
+       "similarity": {
+        "s1": 0.787,
+        "s2": 0.806
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03959,
+     "others": 0.00151
+    }
+   ]
+  },
+  "D1_94001_4_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94001_4_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.88
+     ],
+     "frames": 70,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00746,
+       "frames": 70,
+       "x": 474,
+       "similarity": {
+        "s1": 0.783,
+        "s2": 0.877
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01559,
+       "frames": 70,
+       "x": 293,
+       "similarity": {
+        "s1": 0.801,
+        "s2": 0.811
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01559,
+     "others": 0.00746
+    }
+   ]
+  },
+  "D1_94002_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94002_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      2.88
+     ],
+     "frames": 70,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02686,
+       "frames": 70,
+       "x": 511,
+       "similarity": {
+        "s1": 0.795,
+        "s2": 0.917
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00326,
+       "frames": 70,
+       "x": 224,
+       "similarity": {
+        "s1": 0.872,
+        "s2": 0.808
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02686,
+     "others": 0.00326
+    }
+   ]
+  },
+  "D1_94002_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94002_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.84
+     ],
+     "frames": 45,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00183,
+       "frames": 45,
+       "x": 512,
+       "similarity": {
+        "s1": 0.813,
+        "s2": 0.923
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02105,
+       "frames": 45,
+       "x": 223,
+       "similarity": {
+        "s1": 0.85,
+        "s2": 0.769
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02105,
+     "others": 0.00183
+    }
+   ]
+  },
+  "D1_94002_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94002_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.92
+     ],
+     "frames": 47,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02012,
+       "frames": 47,
+       "x": 508,
+       "similarity": {
+        "s1": 0.797,
+        "s2": 0.906
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00241,
+       "frames": 47,
+       "x": 221,
+       "similarity": {
+        "s1": 0.845,
+        "s2": 0.776
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02012,
+     "others": 0.00241
+    }
+   ]
+  },
+  "D1_94002_4_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94002_4_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.78
+     ],
+     "frames": 67,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00122,
+       "frames": 67,
+       "x": 507,
+       "similarity": {
+        "s1": 0.79,
+        "s2": 0.898
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01499,
+       "frames": 67,
+       "x": 225,
+       "similarity": {
+        "s1": 0.851,
+        "s2": 0.762
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01499,
+     "others": 0.00122
+    }
+   ]
+  },
+  "D1_94003_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94003_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      2.92
+     ],
+     "frames": 71,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.0291,
+       "frames": 71,
+       "x": 530,
+       "similarity": {
+        "s1": 0.789,
+        "s2": 0.885
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01806,
+       "frames": 71,
+       "x": 231,
+       "similarity": {
+        "s1": 0.89,
+        "s2": 0.791
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0291,
+     "others": 0.01806
+    }
+   ]
+  },
+  "D1_94003_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94003_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.94
+     ],
+     "frames": 71,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00107,
+       "frames": 71,
+       "x": 529,
+       "similarity": {
+        "s1": 0.798,
+        "s2": 0.887
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02731,
+       "frames": 71,
+       "x": 233,
+       "similarity": {
+        "s1": 0.855,
+        "s2": 0.778
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02731,
+     "others": 0.00107
+    }
+   ]
+  },
+  "D1_94003_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94003_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.36
+     ],
+     "frames": 33,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02275,
+       "frames": 33,
+       "x": 518,
+       "similarity": {
+        "s1": 0.776,
+        "s2": 0.874
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00096,
+       "frames": 33,
+       "x": 241,
+       "similarity": {
+        "s1": 0.86,
+        "s2": 0.77
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02275,
+     "others": 0.00096
+    }
+   ]
+  },
+  "D1_94003_4_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94003_4_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.68
+     ],
+     "frames": 65,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00133,
+       "frames": 65,
+       "x": 521,
+       "similarity": {
+        "s1": 0.78,
+        "s2": 0.876
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02057,
+       "frames": 65,
+       "x": 238,
+       "similarity": {
+        "s1": 0.86,
+        "s2": 0.773
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02057,
+     "others": 0.00133
+    }
+   ]
+  },
+  "D1_94004_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94004_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      2.92
+     ],
+     "frames": 71,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02389,
+       "frames": 71,
+       "x": 494,
+       "similarity": {
+        "s1": 0.784,
+        "s2": 0.889
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00764,
+       "frames": 71,
+       "x": 228,
+       "similarity": {
+        "s1": 0.878,
+        "s2": 0.805
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02389,
+     "others": 0.00764
+    }
+   ]
+  },
+  "D1_94004_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94004_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.04
+     ],
+     "frames": 73,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00062,
+       "frames": 73,
+       "x": 498,
+       "similarity": {
+        "s1": 0.794,
+        "s2": 0.884
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02153,
+       "frames": 73,
+       "x": 226,
+       "similarity": {
+        "s1": 0.864,
+        "s2": 0.784
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02153,
+     "others": 0.00062
+    }
+   ]
+  },
+  "D1_94004_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94004_3_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.62
+     ],
+     "frames": 39,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02463,
+       "frames": 39,
+       "x": 497,
+       "similarity": {
+        "s1": 0.789,
+        "s2": 0.879
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02137,
+       "frames": 39,
+       "x": 229,
+       "similarity": {
+        "s1": 0.864,
+        "s2": 0.782
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.02463,
+     "others": 0.02137
+    }
+   ]
+  },
+  "D1_94004_4_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D1_94004_4_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.1
+     ],
+     "frames": 51,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00075,
+       "frames": 51,
+       "x": 496,
+       "similarity": {
+        "s1": 0.813,
+        "s2": 0.883
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02101,
+       "frames": 51,
+       "x": 225,
+       "similarity": {
+        "s1": 0.852,
+        "s2": 0.772
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02101,
+     "others": 0.00075
+    }
+   ]
+  },
+  "D2_94001_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94001_1_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      5.6
+     ],
+     "frames": 135,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02902,
+       "frames": 133,
+       "x": 260,
+       "similarity": {
+        "s1": 0.857,
+        "s2": 0.815
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.02829,
+       "frames": 135,
+       "x": 488,
+       "similarity": {
+        "s1": 0.783,
+        "s2": 0.902
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.02829,
+     "others": 0.02902
+    }
+   ]
+  },
+  "D2_94001_2_try2": {
+   "truth": "wrong",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94001_2_try2.mp4",
+   "mouth_verdict": "FAIL_WRONG_MOUTH",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.94
+     ],
+     "frames": 23,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.01895,
+       "frames": 23,
+       "x": 491,
+       "similarity": {
+        "s1": 0.783,
+        "s2": 0.901
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00103,
+       "frames": 23,
+       "x": 255,
+       "similarity": {
+        "s1": 0.847,
+        "s2": 0.812
+       }
+      }
+     ],
+     "verdict": "FAIL_WRONG_MOUTH",
+     "reason": null,
+     "own": 0.00103,
+     "others": 0.01895
+    }
+   ]
+  },
+  "D2_94002_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94002_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      5.54
+     ],
+     "frames": 133,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.03554,
+       "frames": 133,
+       "x": 513,
+       "similarity": {
+        "s1": 0.762,
+        "s2": 0.893
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00131,
+       "frames": 133,
+       "x": 238,
+       "similarity": {
+        "s1": 0.845,
+        "s2": 0.798
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03554,
+     "others": 0.00131
+    }
+   ]
+  },
+  "D2_94002_2_try2": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94002_2_try2.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.82
+     ],
+     "frames": 20,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00107,
+       "frames": 20,
+       "x": 519,
+       "similarity": {
+        "s1": 0.775,
+        "s2": 0.891
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03253,
+       "frames": 20,
+       "x": 232,
+       "similarity": {
+        "s1": 0.841,
+        "s2": 0.78
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03253,
+     "others": 0.00107
+    }
+   ]
+  },
+  "D2_94003_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94003_1_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      5.54
+     ],
+     "frames": 133,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.0279,
+       "frames": 133,
+       "x": 476,
+       "similarity": {
+        "s1": 0.808,
+        "s2": 0.905
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02403,
+       "frames": 133,
+       "x": 257,
+       "similarity": {
+        "s1": 0.864,
+        "s2": 0.828
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.0279,
+     "others": 0.02403
+    }
+   ]
+  },
+  "D2_94003_2_try2": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94003_2_try2.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.58
+     ],
+     "frames": 14,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02909,
+       "frames": 14,
+       "x": 256,
+       "similarity": {
+        "s1": 0.86,
+        "s2": 0.812
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00073,
+       "frames": 14,
+       "x": 475,
+       "similarity": {
+        "s1": 0.81,
+        "s2": 0.905
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02909,
+     "others": 0.00073
+    }
+   ]
+  },
+  "D2_94004_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94004_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      5.64
+     ],
+     "frames": 136,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.0351,
+       "frames": 136,
+       "x": 493,
+       "similarity": {
+        "s1": 0.753,
+        "s2": 0.885
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00245,
+       "frames": 136,
+       "x": 221,
+       "similarity": {
+        "s1": 0.843,
+        "s2": 0.831
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0351,
+     "others": 0.00245
+    }
+   ]
+  },
+  "D2_94004_2_try2": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D2_94004_2_try2.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.54
+     ],
+     "frames": 13,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00242,
+       "frames": 13,
+       "x": 500,
+       "similarity": {
+        "s1": 0.774,
+        "s2": 0.898
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03136,
+       "frames": 13,
+       "x": 218,
+       "similarity": {
+        "s1": 0.854,
+        "s2": 0.806
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03136,
+     "others": 0.00242
+    }
+   ]
+  },
+  "D3_94001_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94001_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.62,
+      1.68
+     ],
+     "frames": 27,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02659,
+       "frames": 27,
+       "x": 485,
+       "similarity": {
+        "s1": 0.786,
+        "s2": 0.9
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00174,
+       "frames": 27,
+       "x": 218,
+       "similarity": {
+        "s1": 0.876,
+        "s2": 0.801
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02659,
+     "others": 0.00174
+    }
+   ]
+  },
+  "D3_94001_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94001_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.52
+     ],
+     "frames": 85,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00116,
+       "frames": 85,
+       "x": 477,
+       "similarity": {
+        "s1": 0.778,
+        "s2": 0.881
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03229,
+       "frames": 85,
+       "x": 220,
+       "similarity": {
+        "s1": 0.86,
+        "s2": 0.788
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03229,
+     "others": 0.00116
+    }
+   ]
+  },
+  "D3_94001_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94001_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.98
+     ],
+     "frames": 48,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.01669,
+       "frames": 48,
+       "x": 477,
+       "similarity": {
+        "s1": 0.785,
+        "s2": 0.892
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00818,
+       "frames": 48,
+       "x": 223,
+       "similarity": {
+        "s1": 0.874,
+        "s2": 0.771
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01669,
+     "others": 0.00818
+    }
+   ]
+  },
+  "D3_94002_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94002_1_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.66,
+      1.68
+     ],
+     "frames": 26,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02903,
+       "frames": 26,
+       "x": 503,
+       "similarity": {
+        "s1": 0.78,
+        "s2": 0.881
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02846,
+       "frames": 26,
+       "x": 262,
+       "similarity": {
+        "s1": 0.874,
+        "s2": 0.821
+       }
+      },
+      {
+       "character": "unknown2",
+       "activity": 0.00595,
+       "frames": 23,
+       "x": 141,
+       "similarity": {
+        "s1": 0.772,
+        "s2": 0.729
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.02903,
+     "others": 0.02846
+    }
+   ]
+  },
+  "D3_94002_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94002_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.38
+     ],
+     "frames": 82,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.0405,
+       "frames": 82,
+       "x": 257,
+       "similarity": {
+        "s1": 0.862,
+        "s2": 0.807
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00106,
+       "frames": 82,
+       "x": 506,
+       "similarity": {
+        "s1": 0.782,
+        "s2": 0.881
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0405,
+     "others": 0.00106
+    }
+   ]
+  },
+  "D3_94002_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94002_3_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      2.24
+     ],
+     "frames": 54,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.03258,
+       "frames": 54,
+       "x": 261,
+       "similarity": {
+        "s1": 0.873,
+        "s2": 0.814
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.01596,
+       "frames": 54,
+       "x": 491,
+       "similarity": {
+        "s1": 0.782,
+        "s2": 0.875
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.01596,
+     "others": 0.03258
+    }
+   ]
+  },
+  "D3_94003_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94003_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.6,
+      1.66
+     ],
+     "frames": 26,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.00727,
+       "frames": 26,
+       "x": 259,
+       "similarity": {
+        "s1": 0.808,
+        "s2": 0.778
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.0221,
+       "frames": 26,
+       "x": 466,
+       "similarity": {
+        "s1": 0.769,
+        "s2": 0.879
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0221,
+     "others": 0.00727
+    }
+   ]
+  },
+  "D3_94003_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94003_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.6,
+      3.68
+     ],
+     "frames": 75,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.03569,
+       "frames": 75,
+       "x": 250,
+       "similarity": {
+        "s1": 0.793,
+        "s2": 0.766
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00062,
+       "frames": 75,
+       "x": 467,
+       "similarity": {
+        "s1": 0.769,
+        "s2": 0.886
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03569,
+     "others": 0.00062
+    }
+   ]
+  },
+  "D3_94003_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94003_3_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.68
+     ],
+     "frames": 41,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.01701,
+       "frames": 41,
+       "x": 251,
+       "similarity": {
+        "s1": 0.834,
+        "s2": 0.781
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.01937,
+       "frames": 41,
+       "x": 461,
+       "similarity": {
+        "s1": 0.77,
+        "s2": 0.883
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.01937,
+     "others": 0.01701
+    }
+   ]
+  },
+  "D3_94004_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94004_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.48,
+      1.56
+     ],
+     "frames": 27,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.03827,
+       "frames": 27,
+       "x": 490,
+       "similarity": {
+        "s1": 0.774,
+        "s2": 0.899
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01458,
+       "frames": 27,
+       "x": 268,
+       "similarity": {
+        "s1": 0.849,
+        "s2": 0.83
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03827,
+     "others": 0.01458
+    }
+   ]
+  },
+  "D3_94004_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94004_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.46
+     ],
+     "frames": 84,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.03888,
+       "frames": 84,
+       "x": 269,
+       "similarity": {
+        "s1": 0.846,
+        "s2": 0.82
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00129,
+       "frames": 84,
+       "x": 487,
+       "similarity": {
+        "s1": 0.772,
+        "s2": 0.897
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03888,
+     "others": 0.00129
+    }
+   ]
+  },
+  "D3_94004_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D3_94004_3_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.38
+     ],
+     "frames": 34,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02598,
+       "frames": 34,
+       "x": 271,
+       "similarity": {
+        "s1": 0.851,
+        "s2": 0.821
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.0203,
+       "frames": 34,
+       "x": 483,
+       "similarity": {
+        "s1": 0.767,
+        "s2": 0.886
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.0203,
+     "others": 0.02598
+    }
+   ]
+  },
+  "D4_94001_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94001_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.56
+     ],
+     "frames": 134,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00159,
+       "frames": 134,
+       "x": 504,
+       "similarity": {
+        "s1": 0.79,
+        "s2": 0.897
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03641,
+       "frames": 134,
+       "x": 257,
+       "similarity": {
+        "s1": 0.855,
+        "s2": 0.797
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03641,
+     "others": 0.00159
+    }
+   ]
+  },
+  "D4_94001_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94001_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.76
+     ],
+     "frames": 91,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00135,
+       "frames": 91,
+       "x": 510,
+       "similarity": {
+        "s1": 0.795,
+        "s2": 0.896
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02354,
+       "frames": 91,
+       "x": 245,
+       "similarity": {
+        "s1": 0.83,
+        "s2": 0.767
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02354,
+     "others": 0.00135
+    }
+   ]
+  },
+  "D4_94001_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94001_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.2
+     ],
+     "frames": 125,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02306,
+       "frames": 125,
+       "x": 238,
+       "similarity": {
+        "s1": 0.83,
+        "s2": 0.768
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00095,
+       "frames": 125,
+       "x": 515,
+       "similarity": {
+        "s1": 0.768,
+        "s2": 0.884
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02306,
+     "others": 0.00095
+    }
+   ]
+  },
+  "D4_94002_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94002_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.54
+     ],
+     "frames": 133,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00218,
+       "frames": 133,
+       "x": 512,
+       "similarity": {
+        "s1": 0.785,
+        "s2": 0.903
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02606,
+       "frames": 133,
+       "x": 240,
+       "similarity": {
+        "s1": 0.833,
+        "s2": 0.754
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02606,
+     "others": 0.00218
+    }
+   ]
+  },
+  "D4_94002_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94002_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.32
+     ],
+     "frames": 128,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00311,
+       "frames": 128,
+       "x": 515,
+       "similarity": {
+        "s1": 0.778,
+        "s2": 0.895
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02465,
+       "frames": 128,
+       "x": 238,
+       "similarity": {
+        "s1": 0.831,
+        "s2": 0.744
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02465,
+     "others": 0.00311
+    }
+   ]
+  },
+  "D4_94002_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94002_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.8
+     ],
+     "frames": 92,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00336,
+       "frames": 92,
+       "x": 515,
+       "similarity": {
+        "s1": 0.791,
+        "s2": 0.905
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.0269,
+       "frames": 92,
+       "x": 235,
+       "similarity": {
+        "s1": 0.828,
+        "s2": 0.73
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0269,
+     "others": 0.00336
+    }
+   ]
+  },
+  "D4_94003_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94003_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.52
+     ],
+     "frames": 133,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00109,
+       "frames": 133,
+       "x": 502,
+       "similarity": {
+        "s1": 0.811,
+        "s2": 0.922
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02597,
+       "frames": 133,
+       "x": 266,
+       "similarity": {
+        "s1": 0.87,
+        "s2": 0.803
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02597,
+     "others": 0.00109
+    }
+   ]
+  },
+  "D4_94003_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94003_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.28
+     ],
+     "frames": 127,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.0199,
+       "frames": 127,
+       "x": 253,
+       "similarity": {
+        "s1": 0.859,
+        "s2": 0.789
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00079,
+       "frames": 127,
+       "x": 505,
+       "similarity": {
+        "s1": 0.812,
+        "s2": 0.916
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0199,
+     "others": 0.00079
+    }
+   ]
+  },
+  "D4_94003_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94003_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      4.08
+     ],
+     "frames": 98,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02402,
+       "frames": 98,
+       "x": 252,
+       "similarity": {
+        "s1": 0.861,
+        "s2": 0.789
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00077,
+       "frames": 98,
+       "x": 505,
+       "similarity": {
+        "s1": 0.803,
+        "s2": 0.906
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02402,
+     "others": 0.00077
+    }
+   ]
+  },
+  "D4_94004_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94004_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.56
+     ],
+     "frames": 134,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00421,
+       "frames": 134,
+       "x": 494,
+       "similarity": {
+        "s1": 0.743,
+        "s2": 0.868
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02674,
+       "frames": 130,
+       "x": 225,
+       "similarity": {
+        "s1": 0.878,
+        "s2": 0.824
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02674,
+     "others": 0.00421
+    }
+   ]
+  },
+  "D4_94004_2_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94004_2_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.52
+     ],
+     "frames": 85,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02181,
+       "frames": 84,
+       "x": 215,
+       "similarity": {
+        "s1": 0.851,
+        "s2": 0.814
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00165,
+       "frames": 85,
+       "x": 500,
+       "similarity": {
+        "s1": 0.749,
+        "s2": 0.873
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02181,
+     "others": 0.00165
+    }
+   ]
+  },
+  "D4_94004_3_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D4_94004_3_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      4.8
+     ],
+     "frames": 116,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02206,
+       "frames": 116,
+       "x": 224,
+       "similarity": {
+        "s1": 0.865,
+        "s2": 0.809
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00142,
+       "frames": 116,
+       "x": 498,
+       "similarity": {
+        "s1": 0.731,
+        "s2": 0.859
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02206,
+     "others": 0.00142
+    }
+   ]
+  },
+  "D7_94001_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D7_94001_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.76
+     ],
+     "frames": 43,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02881,
+       "frames": 43,
+       "x": 222,
+       "similarity": {
+        "s1": 0.855,
+        "s2": 0.801
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00143,
+       "frames": 43,
+       "x": 512,
+       "similarity": {
+        "s1": 0.769,
+        "s2": 0.899
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02881,
+     "others": 0.00143
+    }
+   ]
+  },
+  "D7_94002_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D7_94002_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.86
+     ],
+     "frames": 45,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00425,
+       "frames": 45,
+       "x": 485,
+       "similarity": {
+        "s1": 0.767,
+        "s2": 0.889
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03404,
+       "frames": 45,
+       "x": 240,
+       "similarity": {
+        "s1": 0.885,
+        "s2": 0.824
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03404,
+     "others": 0.00425
+    }
+   ]
+  },
+  "D7_94003_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D7_94003_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.98
+     ],
+     "frames": 48,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00104,
+       "frames": 48,
+       "x": 539,
+       "similarity": {
+        "s1": 0.768,
+        "s2": 0.894
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01747,
+       "frames": 48,
+       "x": 246,
+       "similarity": {
+        "s1": 0.845,
+        "s2": 0.793
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01747,
+     "others": 0.00104
+    }
+   ]
+  },
+  "D7_94004_1_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D7_94004_1_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.88
+     ],
+     "frames": 46,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.01957,
+       "frames": 46,
+       "x": 236,
+       "similarity": {
+        "s1": 0.854,
+        "s2": 0.781
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00407,
+       "frames": 46,
+       "x": 512,
+       "similarity": {
+        "s1": 0.744,
+        "s2": 0.882
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01957,
+     "others": 0.00407
+    }
+   ]
+  },
+  "D5_original_94001_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_original_94001_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.86
+     ],
+     "frames": 45,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.00293,
+       "frames": 45,
+       "x": 255,
+       "similarity": {
+        "s1": 0.88,
+        "s2": 0.805
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.03255,
+       "frames": 45,
+       "x": 458,
+       "similarity": {
+        "s1": 0.777,
+        "s2": 0.901
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03255,
+     "others": 0.00293
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.18,
+      4.5
+     ],
+     "frames": 57,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02307,
+       "frames": 57,
+       "x": 217,
+       "similarity": {
+        "s1": 0.918,
+        "s2": 0.833
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00191,
+       "frames": 57,
+       "x": 506,
+       "similarity": {
+        "s1": 0.812,
+        "s2": 0.958
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02307,
+     "others": 0.00191
+    }
+   ]
+  },
+  "D5_original_94002_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_original_94002_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.94
+     ],
+     "frames": 47,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.04534,
+       "frames": 47,
+       "x": 467,
+       "similarity": {
+        "s1": 0.778,
+        "s2": 0.888
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.06338,
+       "frames": 40,
+       "x": 259,
+       "similarity": {
+        "s1": 0.744,
+        "s2": 0.714
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.04534,
+     "others": 0.06338
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.48,
+      4.48
+     ],
+     "frames": 49,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02334,
+       "frames": 49,
+       "x": 309,
+       "similarity": {
+        "s1": 0.918,
+        "s2": 0.835
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "expected speaker or a second face was not tracked",
+     "own": 0.02334,
+     "others": 0.0
+    }
+   ]
+  },
+  "D5_original_94003_try0": {
+   "truth": "unlabeled",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_original_94003_try0.mp4",
+   "mouth_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.9
+     ],
+     "frames": 46,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.03111,
+       "frames": 46,
+       "x": 465,
+       "similarity": {
+        "s1": 0.762,
+        "s2": 0.886
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02648,
+       "frames": 46,
+       "x": 266,
+       "similarity": {
+        "s1": 0.863,
+        "s2": 0.837
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.03111,
+     "others": 0.02648
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.4,
+      4.5
+     ],
+     "frames": 52,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00133,
+       "frames": 52,
+       "x": 503,
+       "similarity": {
+        "s1": 0.775,
+        "s2": 0.881
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02151,
+       "frames": 52,
+       "x": 233,
+       "similarity": {
+        "s1": 0.829,
+        "s2": 0.791
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02151,
+     "others": 0.00133
+    }
+   ]
+  },
+  "D5_original_94004_try0": {
+   "truth": "unlabeled",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_original_94004_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.86
+     ],
+     "frames": 45,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.00179,
+       "frames": 45,
+       "x": 241,
+       "similarity": {
+        "s1": 0.847,
+        "s2": 0.789
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.0346,
+       "frames": 45,
+       "x": 492,
+       "similarity": {
+        "s1": 0.77,
+        "s2": 0.872
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0346,
+     "others": 0.00179
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.42,
+      4.52
+     ],
+     "frames": 51,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00097,
+       "frames": 51,
+       "x": 553,
+       "similarity": {
+        "s1": 0.75,
+        "s2": 0.862
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02319,
+       "frames": 51,
+       "x": 219,
+       "similarity": {
+        "s1": 0.851,
+        "s2": 0.797
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02319,
+     "others": 0.00097
+    }
+   ]
+  },
+  "D5_profile_94001_try0": {
+   "truth": "unlabeled",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_profile_94001_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.9
+     ],
+     "frames": 46,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.00264,
+       "frames": 46,
+       "x": 255,
+       "similarity": {
+        "s1": 0.871,
+        "s2": 0.777
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.03581,
+       "frames": 46,
+       "x": 456,
+       "similarity": {
+        "s1": 0.764,
+        "s2": 0.906
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03581,
+     "others": 0.00264
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.18,
+      4.62
+     ],
+     "frames": 59,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02338,
+       "frames": 59,
+       "x": 217,
+       "similarity": {
+        "s1": 0.923,
+        "s2": 0.827
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00311,
+       "frames": 59,
+       "x": 506,
+       "similarity": {
+        "s1": 0.813,
+        "s2": 0.962
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02338,
+     "others": 0.00311
+    }
+   ]
+  },
+  "D5_profile_94002_try0": {
+   "truth": "correct",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_profile_94002_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.98
+     ],
+     "frames": 48,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02144,
+       "frames": 48,
+       "x": 226,
+       "similarity": {
+        "s1": 0.883,
+        "s2": 0.814
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.03538,
+       "frames": 48,
+       "x": 483,
+       "similarity": {
+        "s1": 0.777,
+        "s2": 0.89
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03538,
+     "others": 0.02144
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.14,
+      4.6
+     ],
+     "frames": 60,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.01838,
+       "frames": 60,
+       "x": 297,
+       "similarity": {
+        "s1": 0.935,
+        "s2": 0.855
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00481,
+       "frames": 51,
+       "x": 568,
+       "similarity": {
+        "s1": 0.722,
+        "s2": 0.813
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01838,
+     "others": 0.00481
+    }
+   ]
+  },
+  "D5_profile_94003_try0": {
+   "truth": "unlabeled",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_profile_94003_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.96
+     ],
+     "frames": 48,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.03545,
+       "frames": 48,
+       "x": 463,
+       "similarity": {
+        "s1": 0.759,
+        "s2": 0.887
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02039,
+       "frames": 48,
+       "x": 265,
+       "similarity": {
+        "s1": 0.871,
+        "s2": 0.845
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03545,
+     "others": 0.02039
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.34,
+      4.6
+     ],
+     "frames": 55,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00057,
+       "frames": 55,
+       "x": 500,
+       "similarity": {
+        "s1": 0.772,
+        "s2": 0.883
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01919,
+       "frames": 55,
+       "x": 234,
+       "similarity": {
+        "s1": 0.831,
+        "s2": 0.796
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01919,
+     "others": 0.00057
+    }
+   ]
+  },
+  "D5_profile_94004_try0": {
+   "truth": "unlabeled",
+   "video": "/mnt/c/ai_projects/workstation_ops/h3_3b2/videos/D5_profile_94004_try0.mp4",
+   "mouth_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.94
+     ],
+     "frames": 47,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.00122,
+       "frames": 47,
+       "x": 242,
+       "similarity": {
+        "s1": 0.865,
+        "s2": 0.788
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.02738,
+       "frames": 47,
+       "x": 491,
+       "similarity": {
+        "s1": 0.742,
+        "s2": 0.869
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02738,
+     "others": 0.00122
+    },
+    {
+     "expected": "s1",
+     "span": [
+      2.1,
+      4.62
+     ],
+     "frames": 61,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.01835,
+       "frames": 61,
+       "x": 217,
+       "similarity": {
+        "s1": 0.871,
+        "s2": 0.791
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00419,
+       "frames": 61,
+       "x": 544,
+       "similarity": {
+        "s1": 0.766,
+        "s2": 0.874
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.01835,
+     "others": 0.00419
+    }
+   ]
+  }
+ },
+ "confusion": {
+  "correct->PASS": 45,
+  "correct->human_review": 9,
+  "wrong->FAIL_WRONG_MOUTH": 1,
+  "unlabeled->human_review": 1,
+  "unlabeled->PASS": 4
+ }
+}

@@ -1,0 +1,10 @@
+E       AssertionError: assert {'desktop': '...d': 'PENDING'} == {'desktop': '...cord': 'SENT'}
+E         
+E         Differing items:
+E         {'discord': 'PENDING'} != {'discord': 'SENT'}
+E         {'desktop': 'PENDING'} != {'desktop': 'SKIPPED'}
+E         Use -v to get more diff
+E       AssertionError: assert not ['https://discord.com/api/v10/interactions/100/tok100/callback', 'https://discord.com/api/v10/webhooks/1/tok100']
+FAILED tests/test_m13_4c_notification_channels.py::test_desktop_rows_do_not_starve_newer_notifications
+FAILED tests/test_m13_4c_notification_channels.py::test_only_h3_commands_are_answered
+2 failed in 0.82s

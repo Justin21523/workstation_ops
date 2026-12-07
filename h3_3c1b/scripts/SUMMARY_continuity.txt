@@ -1,0 +1,6 @@
+H3-3c-1b continuity & assembly & best-of-N review patch:
+1. Enforce same-scene continuity (no forced START on same-scene shot_plan=cut; keep SPEAKER_FIX 5/5 on entrances and speaker changes).
+2. Default same-speaker continuation under v3 to 5/5 context (same_speaker_context_mode="short", with "legacy" compatibility).
+3. Emit generic natural entrance prose and bind entering <Picture N> in compiler/apply when present_subject_keys grows in CONTINUE mode.
+4. Exempt v3 empty_plate / h3_empty_fl2va_i2v clips from assembly freezedetect critical failure (downgrade to warning; switch-off unchanged).
+5. Add POST /review/candidates/{candidate_id}/select-for-review and REJECTED->REVIEW_PENDING / PROMPT_READY->REVIEW_PENDING transitions for clean API best-of-N restoration.

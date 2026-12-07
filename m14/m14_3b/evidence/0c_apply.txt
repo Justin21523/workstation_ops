@@ -1,0 +1,7 @@
+/home/justin/.local/bin/ai-inbox:107: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+== plan == {"new": 0, "resume": 0, "changed": 0, "unchanged": 79, "duplicate": 2, "skipped": 0, "stale": 1} {"new": {}, "resume": {}, "changed": {}, "duplicate": {"project_docs/text": 2}}
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  stale     source missing -> index entries will be removed: /mnt/c/ai_projects/library/text/2026-12/m14_3b_stale_test.md
+RESULT {"batch_id": "ib_20261207_140554", "stale_removed": 1, "moved": 0, "files_registered": 0, "lease_requests": 0, "indexed_chunks": 0, "seconds": 0.4, "rc": 0}

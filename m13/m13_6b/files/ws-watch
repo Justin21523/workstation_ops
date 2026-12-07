@@ -1,0 +1,345 @@
+#!/usr/bin/python3
+"""ws-watch: live alerts without any LLM. Runs from a systemd --user timer every 5 minutes.
+
+Collects services, resources, H3 and agent-job state, compares them with thresholds and sends a Discord DM
+(`hermes send`) only when an item turns BAD or recovers; the same event is never sent twice.
+State:   /mnt/c/ai_projects/agent_work/watch/state.json   (per item: ok|bad, since, notified)
+Latest:  /mnt/c/ai_projects/agent_work/watch/snapshot.json  and history.jsonl (one compact line per run)
+
+  ws-watch                      one pass (what the timer runs)
+  ws-watch --status             print the latest snapshot, no alerts
+  ws-watch --test ITEM          force one alert (memory swap disk service failed gpu h3 jobs timers backup swap-recycle);
+                                the forced state lasts two normal runs: run 1 = no repeat, run 3 = recovery message
+  ws-watch --clear-tests        drop forced states
+Thresholds are the constants below. Swap recycling: see ws-swap-recycle (at most once a day, with a notice).
+"""
+import glob
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+HOME = os.path.expanduser("~")
+WATCH = "/mnt/c/ai_projects/agent_work/watch"
+STATE, SNAP, HIST, TESTS = (f"{WATCH}/{n}" for n in ("state.json", "snapshot.json", "history.jsonl", "tests.json"))
+JOBS = "/mnt/c/ai_projects/agent_work/jobs"
+DM = "discord:1503735519656411136"
+HERMES = f"{HOME}/.local/bin/hermes"
+H3 = "http://127.0.0.1:8000/api/v1"
+GPUMON = "/mnt/c/ai_tools/ops/gpu-monitor-guard/gpumon.py"
+SWAP_RECYCLE = "/usr/local/sbin/ws-swap-recycle"
+
+GIB = 1 << 30
+MEM_MIN_GIB, SWAP_MAX_GIB, DISK_MAX_PCT = 12, 12, 90
+GPU_LIMITS = {"r9700": {"edge": 85, "hotspot": 100}, "rtx5080": {"edge": 85, "hotspot": None}}
+USER_UNITS = ("ai-comfyui", "hermes-gateway")
+SYSTEM_UNITS = ("h3-studio", "r9700-production-profile", "openclaw-gateway", "agent-netguard")
+DISKS = ("/", "/mnt/c", "/mnt/backup6tb")
+CONFIRM = {"service": 2, "failed": 2}      # consecutive bad runs before an alert (a restart is not an outage)
+ERROR_WORDS = ("ERROR", "FAIL")
+HISTORY_LINES = 3000
+
+
+def run(cmd, timeout=30):
+    try:
+        done = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        return done.returncode, (done.stdout + done.stderr).strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        return 99, f"({type(exc).__name__})"
+
+
+def active(unit, user):
+    return run(["systemctl", *(["--user"] if user else []), "is-active", unit])[1].split("\n")[0] or "unknown"
+
+
+def meminfo():
+    info = {}
+    for line in open("/proc/meminfo"):
+        key, value = line.split(":", 1)
+        info[key] = int(value.split()[0]) * 1024
+    return info
+
+
+def http(path, timeout=10):
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(H3 + path, timeout=timeout) as response:
+        return json.load(response)
+
+
+def gpus():
+    try:
+        spec = importlib.util.spec_from_file_location("gpumon_watch", GPUMON)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        truth = module.truth()
+        found = {}
+        for card in module.CARDS:
+            d = truth.get(card["pci"]) or {}
+            found[card["role"]] = {"edge": d.get("temp_edge"), "hotspot": d.get("temp_hotspot") or None, "usage": d.get("usage")}
+        return found
+    except Exception as exc:
+        return {"error": type(exc).__name__}
+
+
+def h3_errors():
+    """ids of ERROR / FAIL episodes and clips, from read-only endpoints. None when H3 cannot be read."""
+    try:
+        found = {}
+        for project in http("/review/projects"):
+            for episode in http(f"/review/projects/{project['id']}").get("episodes", []):
+                label = f"{project['name']} EP{episode['episode_number']}"
+                if any(w in str(episode.get("production_status", "")).upper() for w in ERROR_WORDS):
+                    found[f"episode:{episode['id']}"] = f"{label} ({episode['production_status']})"
+                for clip in http(f"/review/episodes/{episode['id']}/timeline").get("clips", []):
+                    if any(w in str(clip.get("status", "")).upper() for w in ERROR_WORDS):
+                        found[f"clip:{clip['id']}"] = f"{label} clip {clip['clip_index']} ({clip['status']})"
+        return found
+    except Exception:
+        return None
+
+
+def job_failures():
+    found = {}
+    for path in glob.glob(f"{JOBS}/*/result.json"):
+        try:
+            result = json.load(open(path))
+        except (OSError, ValueError):
+            continue
+        if result.get("returncode") not in (0, "cancelled"):
+            found[result["job_id"]] = f"{result['job_id']} (exit {result.get('returncode')})"
+    return found
+
+
+def collect():
+    snap = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    mem = meminfo()
+    snap["mem_available_gib"] = round(mem["MemAvailable"] / GIB, 2)
+    snap["swap_used_gib"] = round((mem["SwapTotal"] - mem["SwapFree"]) / GIB, 2)
+    snap["disks"] = {}
+    for mount in DISKS:
+        try:
+            usage = shutil.disk_usage(mount)
+            snap["disks"][mount] = round(100 * usage.used / (usage.used + usage.free), 1)
+        except OSError:
+            snap["disks"][mount] = None
+    snap["services"] = {f"{u} (user)": active(u, True) for u in USER_UNITS}
+    snap["services"].update({f"{u}": active(u, False) for u in SYSTEM_UNITS})
+    llm = [l.split()[0] for l in run(["systemctl", "--user", "list-units", "--no-legend", "--plain", "ai-llm-*.service"])[1].splitlines()
+           if len(l.split()) >= 3 and l.split()[2] == "active" and l.split()[0] not in ("ai-llm-restore.service", "ai-llm-proxy.service")]
+    snap["services"]["ai-llm"] = ("active: " + ",".join(x.replace("ai-llm-", "").replace(".service", "") for x in llm)) if llm else "inactive"
+    snap["failed_system"] = [l.split()[0] for l in run(["systemctl", "--failed", "--no-legend", "--plain"])[1].splitlines() if l.strip()]
+    snap["failed_user"] = [l.split()[0] for l in run(["systemctl", "--user", "--failed", "--no-legend", "--plain"])[1].splitlines() if l.strip()]
+    snap["gpu"] = gpus()
+    snap["h3_errors"] = h3_errors()
+    snap["agent_job_failures"] = job_failures()
+    def timer_state(unit, user):
+        base = ["systemctl"] + (["--user"] if user else [])
+        enabled = run(base + ["is-enabled", unit])[1].split("\n")[0]
+        if enabled not in ("enabled", "static"):
+            return f"timer {enabled or 'missing'}"
+        result = run(base + ["show", "-p", "Result", "--value", unit.replace(".timer", ".service")])[1]
+        return "success" if result in ("success", "") else result
+    snap["timers"] = {"chattr-new-assets": timer_state("chattr-new-assets.timer", False),
+                      "media-tmp-clean": timer_state("media-tmp-clean.timer", True)}
+    snap["backup"] = backup_state(timer_state)
+    snap["ai_llm_profile"] = (run([f"{HOME}/.local/bin/ai-llm", "status"], 20)[1].split("\n")[0])[:80]
+    return snap
+
+
+H3_BACKUPS = "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/backups"
+
+
+def backup_state(timer_state):
+    """M13-6b (replaces the old backup-status-check cron): 6TB mounted + writable, h3-studio-backup last result, newest H3 DB backup <= 2 days."""
+    problems = []
+    if not os.path.ismount("/mnt/backup6tb"):
+        problems.append("/mnt/backup6tb 沒有掛載")
+    elif not os.access("/mnt/backup6tb", os.W_OK):
+        problems.append("/mnt/backup6tb 不可寫")
+    res = timer_state("h3-studio-backup.timer", False)
+    if res != "success":
+        problems.append(f"h3-studio-backup {res}")
+    try:
+        newest = max(os.path.getmtime(os.path.join(H3_BACKUPS, f)) for f in os.listdir(H3_BACKUPS) if f.endswith(".db"))
+        age = (time.time() - newest) / 86400
+        if age > 2:
+            problems.append(f"最近一次 H3 備份是 {age:.1f} 天前")
+    except (OSError, ValueError):
+        problems.append("找不到 H3 備份檔")
+    return "; ".join(problems) or "ok"
+
+
+# ---- evaluation: item -> (bad?, detail, advice)
+def evaluate(snap):
+    items = {}
+    m, s = snap["mem_available_gib"], snap["swap_used_gib"]
+    items["memory"] = (m < MEM_MIN_GIB, f"MemAvailable {m} GiB（門檻 {MEM_MIN_GIB} GiB）",
+                       "到 Discord 傳 /ws 看是誰佔用；必要時 /model 切小一點的 profile，或停掉不用的服務。")
+    items["swap"] = (s > SWAP_MAX_GIB, f"swap 已用 {s} GiB（門檻 {SWAP_MAX_GIB} GiB）",
+                     "MemAvailable 夠多時系統會自動回收一次；否則先停掉吃記憶體的程式。")
+    for mount, pct in snap["disks"].items():
+        items[f"disk:{mount}"] = (pct is None or pct > DISK_MAX_PCT, f"{mount} 使用率 {pct}%（門檻 {DISK_MAX_PCT}%）",
+                                  "清掉 agent_work/.trash、/tmp 與舊的暫存檔，或把舊輸出封存到 6TB。")
+    for name, state in snap["services"].items():
+        items[f"service:{name}"] = (not state.startswith("active"), f"{name} 狀態 {state}",
+                                    f"看 journalctl 或問 Hermes；要重啟：systemctl {'--user ' if '(user)' in name or name == 'ai-llm' else ''}restart {name.split(' ')[0]}")
+    items["failed"] = (bool(snap["failed_system"] or snap["failed_user"]),
+                       "失敗的 unit: " + ", ".join(snap["failed_system"] + snap["failed_user"]),
+                       "systemctl status <unit> 看原因，修好後 systemctl reset-failed。")
+    for role, d in snap["gpu"].items():
+        if role == "error":
+            items["gpu:read"] = (True, "讀不到 GPU 資料", "確認 gpumon 與驅動。")
+            continue
+        lim = GPU_LIMITS.get(role, {})
+        hot = [f"{k} {d[k]:.0f}°C（門檻 {lim[k]}）" for k in ("edge", "hotspot") if d.get(k) is not None and lim.get(k) and d[k] >= lim[k]]
+        items[f"gpu:{role}"] = (bool(hot), f"{role} 溫度過高：" + "、".join(hot), "降低負載、檢查風扇與機殼風道；持續過熱先停掉渲染。")
+    items["timers"] = (any(v not in ("success", "") for v in snap["timers"].values()),
+                       "排程失敗: " + ", ".join(f"{k}={v}" for k, v in snap["timers"].items() if v not in ("success", "")),
+                       "chattr-new-assets 不見了：請 Justin 執行 sudo bash /mnt/c/ai_projects/workstation_ops/m13/m13_6/root_m13_6.sh chattr；或看 systemctl status。")
+    items["backup"] = (snap.get("backup", "ok") != "ok", "備份檢查：" + snap.get("backup", ""),
+                       "確認 6TB 碟已掛載（findmnt /mnt/backup6tb）；systemctl status h3-studio-backup；必要時手動執行 deploy/h3-studio-backup.sh。")
+    return items
+
+
+def evaluate_sets(snap):
+    """items that alert on NEW members: name -> (members dict or None, label, advice)"""
+    return {"h3": (snap["h3_errors"], "H3 新的錯誤", "傳 /h3 或請 Hermes 分析 H3 的 log；不要直接改資料庫。"),
+            "jobs": (snap["agent_job_failures"], "背景工作失敗", "傳 /jobs 看清單，或請 Hermes 查 agent_work/jobs/<id>/output.log。")}
+
+
+def notify(text):
+    code, out = run([HERMES, "send", "--to", DM, "--quiet", text], 120)
+    return code == 0
+
+
+def load(path, default):
+    try:
+        return json.load(open(path))
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, data):
+    os.makedirs(WATCH, exist_ok=True)
+    with open(path + ".tmp", "w") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+FAKE = {"memory": ("memory", "測試：MemAvailable 4.0 GiB"), "swap": ("swap", "測試：swap 已用 15.0 GiB"),
+        "disk": ("disk:/mnt/c", "測試：/mnt/c 使用率 95%"), "service": ("service:test-service", "測試：test-service 狀態 inactive"),
+        "failed": ("failed", "測試：失敗的 unit: test.service"), "gpu": ("gpu:r9700", "測試：r9700 溫度過高：edge 90°C（門檻 85）"),
+        "timers": ("timers", "測試：排程失敗: chattr-new-assets=failed"),
+        "backup": ("backup", "測試：備份檢查：最近一次 H3 備份是 3.0 天前")}
+FAKE_SETS = {"h3": ("h3", "episode:test-0000", "測試 EP99 (ERROR)"), "jobs": ("jobs", "test_job", "test_job (exit 1)")}
+
+
+def main():
+    args = sys.argv[1:]
+    if args[:1] == ["--status"]:
+        print(json.dumps(load(SNAP, {}), ensure_ascii=False, indent=1))
+        return 0
+    if args[:1] == ["--clear-tests"]:
+        save(TESTS, {})
+        print("forced states cleared")
+        return 0
+    if args[:1] == ["--test"]:
+        name = args[1] if len(args) > 1 else ""
+        if name not in {**FAKE, **FAKE_SETS, "swap-recycle": 0}:
+            print("--test needs one of:", " ".join({**FAKE, **FAKE_SETS, "swap-recycle": 0}))
+            return 2
+        tests = load(TESTS, {})
+        tests[name] = {"runs_left": 2}
+        save(TESTS, tests)
+    elif args and args != []:
+        print(__doc__)
+        return 0 if args[0] in ("-h", "--help") else 2
+
+    os.makedirs(WATCH, exist_ok=True)
+    state = load(STATE, {"items": {}, "sets": {}, "initialised": False})
+    tests = load(TESTS, {})
+    snap = collect()
+    items, sets = evaluate(snap), evaluate_sets(snap)
+    for name in tests:                                         # forced states
+        if name in FAKE:
+            key, detail = FAKE[name]
+            items[key] = (True, detail, "這是 ws-watch --test 的模擬警報，不需要處理。")
+        elif name in FAKE_SETS:
+            key, ident, label = FAKE_SETS[name]
+            members = dict(sets[key][0] or {})
+            members[ident] = label
+            sets[key] = (members, sets[key][1], "這是 ws-watch --test 的模擬警報，不需要處理。")
+    for key in list(state["items"]):      # an item that no longer exists counts as recovered
+        if key not in items:
+            items[key] = (False, "", "")
+    sent = []
+    first_run = not state.get("initialised")
+    for key, (bad, detail, advice) in items.items():
+        slot = state["items"].setdefault(key, {"status": "ok", "bad_runs": 0, "since": None})
+        kind = key.split(":")[0]
+        if bad:
+            slot["bad_runs"] = slot.get("bad_runs", 0) + 1
+            forced = any(FAKE.get(t, (None,))[0] == key for t in tests)
+            need = 1 if forced else CONFIRM.get(kind, 1)
+            if slot["status"] != "bad" and slot["bad_runs"] >= need:
+                slot.update(status="bad", since=snap["ts"], detail=detail)
+                if not first_run or True:
+                    sent.append(f"⚠️ {detail}\n建議：{advice}")
+        else:
+            slot["bad_runs"] = 0
+            if slot["status"] == "bad":
+                sent.append(f"✅ 已恢復：{slot.get('detail', key)}（{slot.get('since', '')[:16]} 起）")
+                slot.update(status="ok", since=None, detail=None)
+    for key, (members, label, advice) in sets.items():
+        slot = state["sets"].setdefault(key, {"known": None, "alerted": []})
+        if members is None:            # cannot read it: not an alert here (the service item covers H3 being down)
+            continue
+        if slot["known"] is None:      # first sight: today's errors are the baseline, not news
+            slot["known"] = sorted(members)
+            continue
+        fresh = {i: n for i, n in members.items() if i not in slot["known"]}
+        if fresh:
+            sent.append(f"⚠️ {label}：" + "；".join(list(fresh.values())[:5]) + (f"…共 {len(fresh)} 項" if len(fresh) > 5 else "") + f"\n建議：{advice}")
+            slot["known"] = sorted(set(slot["known"]) | set(fresh))
+            slot["alerted"] = sorted(set(slot.get("alerted", [])) | set(fresh))
+        gone = [i for i in slot.get("alerted", []) if i not in members]
+        if gone and not fresh:
+            sent.append(f"✅ 已恢復：{label}已消失（{len(gone)} 項）")
+            slot["alerted"] = [i for i in slot["alerted"] if i in members]
+            slot["known"] = sorted(set(slot["known"]) - set(gone))
+    # swap recycle: at most once a day, only when swap is high and the helper's own checks pass
+    recycle = None
+    day = time.strftime("%Y-%m-%d")
+    forced_recycle = "swap-recycle" in tests
+    if (snap["swap_used_gib"] > SWAP_MAX_GIB or forced_recycle) and state.get("recycled_on") != day and os.path.exists(SWAP_RECYCLE):
+        code, out = run(["sudo", "-n", SWAP_RECYCLE, *(["--dry-run"] if forced_recycle else [])], 900)
+        state["recycled_on"] = day
+        recycle = f"{'（模擬）' if forced_recycle else ''}swap 自動回收{'成功' if code == 0 else '沒有執行或失敗'}：" + out.replace("\n", " | ")[-300:]
+        sent.append(f"♻️ {recycle}")
+    for name in list(tests):
+        tests[name]["runs_left"] -= 1
+        if tests[name]["runs_left"] <= 0:
+            del tests[name]
+    state["initialised"] = True
+    save(STATE, state)
+    save(TESTS, tests)
+    save(SNAP, {**snap, "alerts_sent": len(sent), "bad_items": sorted(k for k, v in state["items"].items() if v["status"] == "bad")})
+    with open(HIST, "a") as f:
+        f.write(json.dumps({"ts": snap["ts"], "mem": snap["mem_available_gib"], "swap": snap["swap_used_gib"], "disks": snap["disks"]}) + "\n")
+    lines = open(HIST).read().splitlines()
+    if len(lines) > HISTORY_LINES:
+        open(HIST, "w").write("\n".join(lines[-HISTORY_LINES:]) + "\n")
+    delivered = all(notify(text) for text in sent) if sent else True
+    print(f"ws-watch {snap['ts']}: {len(sent)} message(s) {'sent' if delivered else 'NOT delivered'}; bad: "
+          f"{', '.join(k for k, v in state['items'].items() if v['status'] == 'bad') or 'none'}")
+    for text in sent:
+        print("  ->", text.replace("\n", " / ")[:200])
+    return 0 if delivered else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

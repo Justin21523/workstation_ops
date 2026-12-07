@@ -1,0 +1,11 @@
+2026-12-01 20:56:43 == install chattr-new-assets (daily 04:45)
+Created symlink '/etc/systemd/system/timers.target.wants/chattr-new-assets.timer' → '/etc/systemd/system/chattr-new-assets.timer'.
+2026-12-01 20:56:44 first run
+2026-12-01 20:56:44 checked 12030 files older than 1 day; locked 0; errors 0
+NEXT                        LEFT LAST PASSED UNIT                    ACTIVATES
+Wed 2026-12-02 04:45:00 CST   7h -         - chattr-new-assets.timer chattr-new-assets.service
+
+2026-12-01 20:56:44 result: success
+
+== 結果: OK
+記錄檔: /mnt/c/ai_projects/workstation_ops/m13/m13_4c/evidence/root_run_20261201_205643.log

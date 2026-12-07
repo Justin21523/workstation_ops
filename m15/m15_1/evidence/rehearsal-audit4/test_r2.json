@@ -1,0 +1,43 @@
+{
+ "verdict": "FAIL",
+ "round": 2,
+ "ts": "2026-12-07 20:07:52",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   665,
+   66575295,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   777,
+   74277458,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "seconds": 0.013,
+   "peak_rss_kb": 16316,
+   "memavail_before_kb": 42858316,
+   "memavail_after_kb": 42855936,
+   "sample": 1,
+   "cmd": "--path /work/tool_factory/rehearsal-audit4/snap/home/justin/Downloads --path /work/tool_factory/rehearsal-audit4/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "FAIL",
+   "problems": [
+    "結束碼 0，預期 1",
+    "輸出缺少預期字串「m14_1_20261207_011351_」",
+    "輸出缺少預期字串「m40b2_20261122_103808_」",
+    "輸出缺少預期字串「m14_5_20261207_192437_」",
+    "輸出缺少預期字串「m14_4_20261207_174349_」",
+    "輸出缺少預期字串「SHA256SUMS」",
+    "輸出缺少預期字串「MISSING」"
+   ]
+  }
+ ],
+ "seconds": 0.1
+}

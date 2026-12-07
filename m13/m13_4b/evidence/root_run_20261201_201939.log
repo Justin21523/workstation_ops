@@ -1,0 +1,30 @@
+2026-12-01 20:19:39 == B chattr +i
+skip (does not exist): /mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12
+  /mnt/c/ai_models/diffusion/lora: 11437 files, 92.90 GB
+  /mnt/c/ai_models/diffusion/intrinsic_loras: 6 files, 0.88 GB
+  /mnt/c/ai_models/audio/elio/rvc: 24 files, 0.46 GB
+  /mnt/c/ai_tools/RVC/assets: 86 files, 5.14 GB
+  /mnt/c/ai_tools/RVC/logs: 477 files, 9.59 GB
+  /mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12: 0 files, 0.00 GB  (不存在，已跳過)
+  total: 12030 files, 108.97 GB
+2026-12-01 20:19:39 immutable: 12030 / 12030
+
+== 結果
+  B chattr: OK
+記錄檔: /mnt/c/ai_projects/workstation_ops/m13/m13_4b/evidence/root_run_20261201_201939.log
+2026-12-01 20:19:39 == E1 H3 Discord notifications
+2026-12-01 20:19:45 rows to mark SKIPPED: 1280
+desktop|SKIPPED|586
+discord|SENT|22
+discord|SKIPPED|436
+telegram|SENT|11
+telegram|SKIPPED|258
+env updated
+2026-12-01 20:19:48 h3-studio: active
+2026-12-01 20:19:48 sending H3's own test notification
+{"event_id":"5bbbee0f-93fa-459a-97cf-d448a328a9fe","event_key":"test:operator:226fe98c-7876-4e48-b8c4-654cb9d8b70b","dispatched":true,"channels":["desktop","discord"],"delivery_status":{"desktop":"PENDING","discord":"SENT"},"error":null}
+2026-12-01 20:20:33 new '401 Unauthorized' lines since restart: 0
+
+== 結果
+  E1 h3: OK
+記錄檔: /mnt/c/ai_projects/workstation_ops/m13/m13_4b/evidence/root_run_20261201_201939.log

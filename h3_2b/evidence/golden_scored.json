@@ -1,0 +1,431 @@
+[
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/H3_LongForm_Ref2VA/clip_01_start_00001_.mp4",
+  "expected": "You tightened it? Twice. Twice? Probably.",
+  "expected_from": "<d>",
+  "asr": "You tightened it? Twice. Twice? Probably.",
+  "cer": 0.0,
+  "extra": 0,
+  "verdict": "PASS",
+  "duration_s": 5.17,
+  "chars": 8043,
+  "official_timeline": false,
+  "time_marks": 9,
+  "words": 6,
+  "speech_share_est": 0.37,
+  "speech_s_asr": 3.22,
+  "last_word_end_s": 4.62,
+  "ref_audio": 2,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   }
+  },
+  "prompt": "GLOBAL REFERENCE DEFINITIONS:\n\n<Picture 1> is the fixed visual identity reference for Luca.\n\n<Picture 2> is the fixed visual identity reference for Alberto.\n\n<Audio 1> is the fixed voice-timbre reference for Luca.\n\n<Audio 2> is the fixed voice-timbre reference for Alberto.\n\n\nSUBJECT DEFINITIONS:\n\n<Subject 1> is LUCA,\nand <Subject 1> must preserve the exact character identity,\nface, hair, youthful proportions, clothing,\nand recognizable visual appearance from <Picture 1>.\n\n<Subject 2> is ALBERTO,\nand <Subject 2> must preserve the exact character identity,\nface, hair, youthful proportions, clothing,\nand recognizable visual appearance from <Picture 2>.\n\n\nPERMANENT SUBJECT-SPEAKER-AUDIO BINDING:\n\n<Subject 1> = LUCA = speaker S1 = <Audio 1>.\n\n<Subject 2> = ALBERTO = speaker S2 = <Audio 2>.\n\nTHIS MAPPING IS PERMANENT.\n\nIt must NEVER change during the clip.\n\nS1 must never be visually assigned to Alberto.\n\nS2 must never be visually assigned to Luca.\n\n<Audio 1> must never be assigned to Alberto.\n\n<Audio 2> must never be assigned to Luca.\n\nDo NOT blend the two voices.\n\nDo NOT exchange their mouths.\n\nDo NOT assign one character's dialogue\nto the other character's facial animation.\n\nDo NOT invent a third speaker.\n\n\nVOICE IDENTITY LOCK:\n\nWhen <Subject 1> / S1 speaks,\nuse ONLY the fixed vocal identity from <Audio 1>.\n\nWhen <Subject 2> / S2 speaks,\nuse ONLY the fixed vocal identity from <Audio 2>.\n\nEmotional delivery may change.\n\nBASE VOCAL TIMBRE MAY NOT CHANGE.\n\n<Audio 1> and <Audio 2> are voice-timbre references only.\n\nDo NOT copy the original spoken words\ncontained in either reference file.\n\nOnly speak the dialogue explicitly written below.\n\n\nVISUAL SPEAKER LOCK:\n\nSpeech must be physically produced\nONLY by the character assigned to that speaker.\n\nWHEN S1 / LUCA SPEAKS:\n\n<Subject 1> physically articulates the dialogue on-screen.\n\nLuca's lips,\njaw,\ncheeks,\nand facial muscles\nperform the speech articulation.\n\nDuring the entire S1 spoken line:\n\n<Subject 2> / Alberto remains completely vocally silent.\n\nAlberto's lips remain CLOSED.\n\nAlberto's jaw does NOT articulate speech.\n\nAlberto's mouth does NOT form syllables.\n\nAlberto must NOT silently lip-sync Luca's dialogue.\n\nAlberto may react ONLY through:\n\neyes,\neyebrows,\nhead movement,\nposture,\nand silent facial expression.\n\n\nWHEN S2 / ALBERTO SPEAKS:\n\n<Subject 2> physically articulates the dialogue on-screen.\n\nAlberto's lips,\njaw,\ncheeks,\nand facial muscles\nperform the speech articulation.\n\nDuring the entire S2 spoken line:\n\n<Subject 1> / Luca remains completely vocally silent.\n\nLuca's lips remain CLOSED.\n\nLuca's jaw does NOT articulate speech.\n\nLuca's mouth does NOT form syllables.\n\nLuca must NOT silently lip-sync Alberto's dialogue.\n\nLuca may react ONLY through:\n\neyes,\neyebrows,\nhead movement,\nposture,\nand silent facial expression.\n\n\nSPEAKER TURN TRANSITION RULE:\n\nAt every speaker change:\n\n1. The current speaker FINISHES the line.\n2. The current speaker's mouth CLOSES.\n3. There is a short natural silent transition.\n4. The next speaker becomes visually active.\n5. ONLY THEN does the next speaker begin speaking.\n\nDo NOT allow both mouths to articulate simultaneously.\n\nDo NOT begin the next character's lip movement\nbefore the previous speaker finishes.\n\n\nSTYLE:\n\nHigh-fidelity 3D computer animation\nin the visual style of the Pixar film Luca.\n\nWarm Mediterranean late-afternoon lighting.\n\nPreserve the visual identity\nof Luca from <Picture 1>\nand Alberto from <Picture 2>.\n\nNatural Pixar-style facial animation,\nexpressive eyes,\nwarm friendship chemistry,\nsubtle youthful body movement,\nand clean synchronized dialogue performance.\n\n\nSCENE:\n\nA simple quiet Portorosso rooftop hideout.\n\nThe homemade wooden Vespa stands between\nor slightly beside Luca and Alberto.\n\nNo other characters.\n\nNo background speakers.\n\nNo crowd.\n\nNo music.\n\nThe purpose of this scene is\na controlled two-character speaker-assignment test.\n\n\nCHARACTER SCREEN POSITION:\n\n<Subject 1> / Luca remains on the LEFT side of the frame.\n\n<Subject 2> / Alberto remains on the RIGHT side of the frame.\n\nDo NOT swap their screen positions.\n\nBoth characters remain visible\nfor essentially the entire clip.\n\n\nCAMERA:\n\nONE CONTINUOUS SHOT.\n\nMEDIUM TWO-SHOT.\n\nApproximately waist-up.\n\nBoth Luca and Alberto's faces\nand mouths remain clearly readable.\n\nNo cuts.\n\nNo shot-reverse-shot.\n\nNo large camera movement.\n\nA tiny natural reframe toward the CURRENT ACTIVE SPEAKER\nis allowed,\nbut BOTH characters remain visible.\n\nWhen Luca speaks,\nLuca may subtly turn more toward Alberto\nand become the visually active face.\n\nWhen Alberto speaks,\nAlberto may subtly turn more toward Luca\nand become the visually active face.\n\nDo NOT hide the listener.\n\n\nACTION AND DIALOGUE:\n\n0.0s - 0.35s:\n\nBoth characters are silent.\n\nBoth mouths are CLOSED.\n\nLuca looks suspiciously at the homemade Vespa.\n\nAlberto looks extremely confident.\n\nThis short silent opening establishes\na clean mouth state.\n\n\n0.35s - 1.20s:\n\nACTIVE SPEAKER:\n<Subject 1> / LUCA / S1 / <Audio 1>.\n\nLuca turns slightly toward Alberto\nand PHYSICALLY SPEAKS ON-SCREEN:\n\n<d>[English] You tightened it?</d>\n\nLuca's mouth alone articulates every spoken syllable.\n\nDuring Luca's entire line:\n\nAlberto is SILENT.\n\nAlberto's lips remain COMPLETELY CLOSED.\n\nAlberto reacts only with his eyes\nand a confident eyebrow raise.\n\n\n1.20s - 1.40s:\n\nSPEAKER HANDOFF.\n\nLuca finishes speaking.\n\nLuca's mouth CLOSES.\n\nBoth mouths are briefly closed.\n\nThen Alberto becomes the active speaker.\n\n\n1.40s - 2.10s:\n\nACTIVE SPEAKER:\n<Subject 2> / ALBERTO / S2 / <Audio 2>.\n\nAlberto PHYSICALLY SPEAKS ON-SCREEN:\n\n<d>[English] Twice.</d>\n\nOnly Alberto's mouth articulates the word.\n\nLuca remains completely silent.\n\nLuca's lips remain CLOSED.\n\nLuca reacts with a skeptical look only.\n\n\n2.10s - 2.30s:\n\nSPEAKER HANDOFF.\n\nAlberto finishes.\n\nAlberto's mouth CLOSES.\n\nBoth mouths are briefly closed.\n\nLuca becomes active again.\n\n\n2.30s - 3.00s:\n\nACTIVE SPEAKER:\n<Subject 1> / LUCA / S1 / <Audio 1>.\n\nLuca looks even more suspicious\nand PHYSICALLY SPEAKS:\n\n<d>[English] Twice?</d>\n\nONLY Luca articulates this dialogue.\n\nAlberto remains silent\nwith lips completely closed.\n\nAlberto may avoid Luca's gaze\nusing ONLY eye movement.\n\n\n3.00s - 3.25s:\n\nSPEAKER HANDOFF.\n\nLuca finishes.\n\nLuca's mouth CLOSES.\n\nBoth mouths are briefly silent and closed.\n\nAlberto becomes active.\n\n\n3.25s - 4.05s:\n\nACTIVE SPEAKER:\n<Subject 2> / ALBERTO / S2 / <Audio 2>.\n\nAlberto gives Luca\na tiny guilty smile\nand PHYSICALLY SPEAKS:\n\n<d>[English] Probably.</d>\n\nONLY Alberto's mouth articulates the dialogue.\n\nLuca remains completely silent\nwith lips closed.\n\nLuca reacts through eyes and eyebrows only.\n\n\n4.05s - 5.0s:\n\nNO MORE SPEECH.\n\nBOTH CHARACTERS ARE SILENT.\n\nBoth mouths remain CLOSED.\n\nLuca gives Alberto\nan extremely unconvinced silent stare.\n\nAlberto silently suppresses a grin.\n\nDo NOT create laughter audio.\n\nDo NOT create chuckling.\n\nDo NOT create another vocalization.\n\nThe final approximately 0.9 seconds\nmust contain NO speech\nand NO lip articulation.\n\nThis silent ending creates\na clean continuation handoff.\n\n\nAUDIO:\n\nOnly two speaking voices exist:\n\nS1 Luca = <Audio 1>\nS2 Alberto = <Audio 2>\n\nExact spoken order:\n\nS1 / Luca:\n\"You tightened it?\"\n\nS2 / Alberto:\n\"Twice.\"\n\nS1 / Luca:\n\"Twice?\"\n\nS2 / Alberto:\n\"Probably.\"\n\nNo overlapping dialogue.\n\nNo audible laughter.\n\nNo third speaker.\n\n\nCRITICAL VISUAL-SPEAKER TEST:\n\nWhen Luca speaks:\n\nONLY LUCA'S MOUTH MOVES FOR SPEECH.\n\nALBERTO'S MOUTH REMAINS CLOSED.\n\nWhen Alberto speaks:\n\nONLY ALBERTO'S MOUTH MOVES FOR SPEECH.\n\nLUCA'S MOUTH REMAINS CLOSED.\n\nCorrect mapping:\n\n<Subject 1>\n=\nLUCA\n=\nS1\n=\n<Audio 1>\n=\nLUCA'S PHYSICAL MOUTH ARTICULATION.\n\n<Subject 2>\n=\nALBERTO\n=\nS2\n=\n<Audio 2>\n=\nALBERTO'S PHYSICAL MOUTH ARTICULATION.\n\n\nENDING STATE:\n\nLuca:\nLEFT,\nsilent,\nmouth closed,\nlooking skeptically at Alberto.\n\nAlberto:\nRIGHT,\nsilent,\nmouth closed,\nsmall guilty smile.\n\nBoth characters:\ncompletely silent.\n\nLast spoken speaker:\nALBERTO / S2.\n\nFinal approximately 0.9 seconds:\nNO SPEECH,\nBOTH MOUTHS CLOSED.\n\nPrepare for direct AV continuation."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/H3_LongForm_Ref2VA/clip_02_continue_00001_.mp4",
+  "expected": "That was not twice. It was close enough. You're impossible. And you're still here.",
+  "expected_from": "<d>",
+  "asr": "It was close enough. You're impossible, and you're still here.",
+  "cer": 0.244,
+  "extra": 0,
+  "verdict": "WARN",
+  "duration_s": 4.25,
+  "chars": 5329,
+  "official_timeline": false,
+  "time_marks": 9,
+  "words": 14,
+  "speech_share_est": 1.05,
+  "speech_s_asr": 3.2,
+  "last_word_end_s": 3.84,
+  "ref_audio": 2,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "CONTINUE",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   },
+   "194": {
+    "value": 22
+   }
+  },
+  "prompt": "GLOBAL REFERENCE DEFINITIONS:\n\n<Picture 1> = fixed visual reference for LUCA.\n\n<Picture 2> = fixed visual reference for ALBERTO.\n\n<Audio 1> = fixed voice-timbre reference for LUCA.\n\n<Audio 2> = fixed voice-timbre reference for ALBERTO.\n\n\nSUBJECT DEFINITIONS:\n\n<Subject 1> is LUCA from <Picture 1>.\n\n<Subject 2> is ALBERTO from <Picture 2>.\n\n\nPERMANENT SUBJECT-SPEAKER-AUDIO-MOUTH BINDING:\n\n<Subject 1>\n=\nLUCA\n=\nS1\n=\n<Audio 1>\n=\nLUCA'S physical speaking mouth.\n\n<Subject 2>\n=\nALBERTO\n=\nS2\n=\n<Audio 2>\n=\nALBERTO'S physical speaking mouth.\n\nTHIS MAPPING MUST NEVER CHANGE.\n\nThe previous AV latent provides\ntemporal and visual continuity.\n\nThe previous AV latent does NOT have permission\nto reassign the next spoken dialogue\nto the wrong character.\n\nPrevious mouth motion does NOT override\nthe explicit current speaker assignment.\n\n\nVISUAL SPEAKER LOCK:\n\nWHEN LUCA / S1 SPEAKS:\n\nONLY <Subject 1> Luca physically speaks.\n\nLuca's lips and jaw articulate the dialogue.\n\n<Subject 2> Alberto remains COMPLETELY SILENT.\n\nAlberto's lips remain CLOSED.\n\nAlberto's jaw does not articulate.\n\nAlberto's mouth does not imitate,\nmirror,\nor lip-sync Luca's speech.\n\n\nWHEN ALBERTO / S2 SPEAKS:\n\nONLY <Subject 2> Alberto physically speaks.\n\nAlberto's lips and jaw articulate the dialogue.\n\n<Subject 1> Luca remains COMPLETELY SILENT.\n\nLuca's lips remain CLOSED.\n\nLuca's jaw does not articulate.\n\nLuca's mouth does not imitate,\nmirror,\nor lip-sync Alberto's speech.\n\n\nSPEAKER HANDOFF PROTOCOL:\n\nAt every speaker transition:\n\ncurrent speaker finishes\n→\ncurrent mouth closes\n→\nbrief silent beat\n→\nnext character becomes active\n→\nnext character begins speaking.\n\nNEVER allow simultaneous speech articulation.\n\n\nCONTINUITY:\n\nContinue DIRECTLY and SEAMLESSLY\nfrom Test Clip 1.\n\nDo NOT restart the rooftop scene.\n\nLuca remains LEFT.\n\nAlberto remains RIGHT.\n\nSame homemade Vespa.\n\nSame lighting.\n\nSame camera direction.\n\nSame medium two-shot.\n\nTest Clip 1 already ended\nwith approximately 0.9 seconds of silence.\n\nBoth Luca and Alberto already have\ntheir mouths CLOSED.\n\nThe final spoken dialogue\nin the previous clip was:\n\nALBERTO / S2:\n\"Probably.\"\n\nIMPORTANT:\n\nThis clip begins with LUCA / S1 speaking.\n\nDo NOT continue Alberto's mouth motion.\n\nDo NOT assign Luca's new dialogue\nto Alberto's mouth.\n\n\nCAMERA:\n\nONE CONTINUOUS SHOT.\n\nSame MEDIUM TWO-SHOT.\n\nBoth mouths clearly visible.\n\nNo cut.\n\nNo dramatic camera movement.\n\nA tiny active-speaker-oriented reframe\nor body turn is permitted,\nwhile keeping both characters visible.\n\n\nACTION AND DIALOGUE:\n\n0.0s - 0.35s:\n\nContinue the previous silent state.\n\nBOTH MOUTHS REMAIN CLOSED.\n\nLuca keeps staring at Alberto.\n\nAlberto tries to look innocent.\n\nNo speech.\n\nThis establishes a clean cross-clip handoff.\n\n\n0.35s - 1.25s:\n\nACTIVE SPEAKER:\n\n<Subject 1>\nLUCA\nS1\n<Audio 1>.\n\nLuca turns slightly more toward Alberto.\n\nLuca PHYSICALLY SPEAKS ON-SCREEN:\n\n<d>[English] That was not twice.</d>\n\nONLY Luca's mouth articulates.\n\nAlberto is completely silent.\n\nAlberto's lips remain CLOSED.\n\nAlberto reacts through his eyes only.\n\n\n1.25s - 1.45s:\n\nHANDOFF.\n\nLuca finishes.\n\nLuca closes his mouth.\n\nBoth mouths closed briefly.\n\nAlberto becomes active.\n\n\n1.45s - 2.20s:\n\nACTIVE SPEAKER:\n\n<Subject 2>\nALBERTO\nS2\n<Audio 2>.\n\nAlberto PHYSICALLY SPEAKS:\n\n<d>[English] It was close enough.</d>\n\nONLY Alberto articulates.\n\nLuca remains silent\nwith lips COMPLETELY CLOSED.\n\nLuca reacts by narrowing his eyes slightly.\n\n\n2.20s - 2.40s:\n\nHANDOFF.\n\nAlberto closes his mouth.\n\nBoth mouths are briefly closed.\n\nLuca becomes active.\n\n\n2.40s - 3.15s:\n\nACTIVE SPEAKER:\n\n<Subject 1>\nLUCA\nS1\n<Audio 1>.\n\nLuca PHYSICALLY SPEAKS:\n\n<d>[English] You're impossible.</d>\n\nONLY Luca's mouth moves for speech.\n\nAlberto remains completely silent.\n\nAlberto's lips remain CLOSED.\n\nAlberto may smile silently,\nbut must NOT open his mouth.\n\n\n3.15s - 3.35s:\n\nHANDOFF.\n\nLuca closes his mouth.\n\nBoth silent.\n\nAlberto becomes active.\n\n\n3.35s - 4.20s:\n\nACTIVE SPEAKER:\n\n<Subject 2>\nALBERTO\nS2\n<Audio 2>.\n\nAlberto gives Luca\na warm mischievous look\nand PHYSICALLY SPEAKS:\n\n<d>[English] And you're still here.</d>\n\nONLY Alberto's mouth articulates.\n\nLuca remains completely silent\nwith lips closed.\n\nLuca reacts only with his eyes\nand a small silent smile.\n\n\n4.20s - 5.0s:\n\nNO MORE SPEECH.\n\nBoth characters remain silent.\n\nBOTH MOUTHS CLOSED.\n\nLuca's expression softens.\n\nAlberto holds Luca's gaze.\n\nNo audible laughter.\n\nNo chuckle.\n\nNo gasp.\n\nNo vocalization.\n\nThe final approximately 0.8 seconds\nmust be a completely silent visual reaction.\n\n\nAUDIO:\n\nExact speaker order:\n\nS1 Luca:\n\"That was not twice.\"\n\nS2 Alberto:\n\"It was close enough.\"\n\nS1 Luca:\n\"You're impossible.\"\n\nS2 Alberto:\n\"And you're still here.\"\n\nNo overlap.\n\nNo additional voices.\n\nNo vocal laughter.\n\n\nCRITICAL CROSS-CLIP TEST:\n\nPrevious spoken speaker:\n\nS2 ALBERTO.\n\nCurrent first spoken speaker:\n\nS1 LUCA.\n\nAt the start of Luca's first line:\n\nALBERTO'S MOUTH MUST REMAIN CLOSED.\n\nLUCA'S MOUTH MUST BE\nTHE ONLY MOUTH ARTICULATING SPEECH.\n\nThe audio tail of the previous clip\nmust not control visual speaker identity.\n\n\nENDING STATE:\n\nLuca:\nLEFT,\nsilent,\nmouth closed,\nsmall softened expression.\n\nAlberto:\nRIGHT,\nsilent,\nmouth closed,\nlooking warmly at Luca.\n\nLast spoken speaker:\nALBERTO / S2.\n\nFinal approximately 0.8 seconds:\nboth silent,\nboth mouths closed.\n\nPrepare for Test Clip 3."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/H3_LongForm_Ref2VA/clip_02_continue_00002_.mp4",
+  "expected": "Maybe I trust you. Maybe? Don't push it. I'll take it.",
+  "expected_from": "<d>",
+  "asr": "you maybe don't push it I'll take it",
+  "cer": 0.28,
+  "extra": 0,
+  "verdict": "WARN",
+  "duration_s": 4.25,
+  "chars": 5427,
+  "official_timeline": false,
+  "time_marks": 9,
+  "words": 11,
+  "speech_share_est": 0.83,
+  "speech_s_asr": 3.92,
+  "last_word_end_s": 3.92,
+  "ref_audio": 2,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "CONTINUE",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   },
+   "194": {
+    "value": 22
+   }
+  },
+  "prompt": "GLOBAL REFERENCE DEFINITIONS:\n\n<Picture 1> = fixed visual identity reference for LUCA.\n\n<Picture 2> = fixed visual identity reference for ALBERTO.\n\n<Audio 1> = fixed voice-timbre reference for LUCA.\n\n<Audio 2> = fixed voice-timbre reference for ALBERTO.\n\n\nSUBJECT DEFINITIONS:\n\n<Subject 1> is LUCA from <Picture 1>.\n\n<Subject 2> is ALBERTO from <Picture 2>.\n\n\nABSOLUTE IDENTITY MAPPING:\n\n<Subject 1>\n=\nLUCA\n=\nS1\n=\n<Audio 1>\n=\nLUCA'S PHYSICAL SPEAKING MOUTH.\n\n<Subject 2>\n=\nALBERTO\n=\nS2\n=\n<Audio 2>\n=\nALBERTO'S PHYSICAL SPEAKING MOUTH.\n\nThis mapping is immutable.\n\nDo NOT swap it.\n\nDo NOT blend it.\n\nDo NOT allow visual speaker identity\nto drift during emotional dialogue.\n\n\nVOICE VERSUS EMOTION RULE:\n\nVOICE IDENTITY and EMOTIONAL DELIVERY\nare separate concepts.\n\nLuca may sound:\n\nquiet,\nsincere,\nplayful,\nuncertain,\nwarm,\n\nbut MUST always preserve\nthe SAME Luca vocal identity from <Audio 1>.\n\nAlberto may sound:\n\nsurprised,\nwarm,\nplayful,\ntouched,\n\nbut MUST always preserve\nthe SAME Alberto vocal identity from <Audio 2>.\n\n\nVISUAL SPEAKER LOCK:\n\nWHEN S1 / LUCA SPEAKS:\n\n<Subject 1> Luca physically speaks on-screen.\n\nLuca's mouth articulates every syllable.\n\n<Subject 2> Alberto is completely silent.\n\nAlberto's lips remain CLOSED.\n\nAlberto's jaw remains non-speaking.\n\nAlberto reacts only with:\n\neyes,\neyebrows,\nhead,\nposture.\n\n\nWHEN S2 / ALBERTO SPEAKS:\n\n<Subject 2> Alberto physically speaks on-screen.\n\nAlberto's mouth articulates every syllable.\n\n<Subject 1> Luca is completely silent.\n\nLuca's lips remain CLOSED.\n\nLuca's jaw remains non-speaking.\n\nLuca reacts only through\nsilent facial and body expression.\n\n\nTURN-TAKING RULE:\n\nEach speaker must FINISH completely\nbefore the next speaker begins.\n\nAt every transition:\n\nspeaker mouth closes\n→\nshort silence\n→\nlistener becomes speaker\n→\nnew speaker begins articulation.\n\nNo simultaneous articulation.\n\nNo mirrored mouth motion.\n\n\nCONTINUITY:\n\nContinue DIRECTLY from Test Clip 2.\n\nSame rooftop.\n\nSame character positions.\n\nLuca remains LEFT.\n\nAlberto remains RIGHT.\n\nSame homemade Vespa.\n\nSame warm light.\n\nSame camera.\n\nThe previous clip ended silently.\n\nBoth mouths are already CLOSED.\n\nThe last spoken speaker was ALBERTO / S2.\n\nThe first new speaker is LUCA / S1.\n\nDo NOT allow the previous Alberto speech state\nto continue visually into Luca's dialogue.\n\n\nCAMERA:\n\nONE CONTINUOUS MEDIUM TWO-SHOT.\n\nBoth characters remain visible.\n\nBoth mouths remain clearly readable.\n\nNo cut.\n\nNo shot-reverse-shot.\n\nNo hiding the inactive speaker.\n\nUse only very small body turns\nto establish the active speaker.\n\n\nACTION AND DIALOGUE:\n\n0.0s - 0.35s:\n\nContinue directly from silence.\n\nBoth mouths remain CLOSED.\n\nLuca looks briefly toward the homemade Vespa.\n\nThen back toward Alberto.\n\nAlberto watches Luca silently.\n\n\n0.35s - 1.25s:\n\nACTIVE SPEAKER:\n\n<Subject 1>\nLUCA\nS1\n<Audio 1>.\n\nLuca turns toward Alberto\nand PHYSICALLY SPEAKS:\n\n<d>[English] Maybe I trust you.</d>\n\nDelivery:\nquiet,\nslightly sincere,\nstill youthful.\n\nONLY Luca articulates.\n\nAlberto remains completely silent\nwith lips CLOSED.\n\nAlberto reacts with surprised eyes only.\n\n\n1.25s - 1.45s:\n\nHANDOFF.\n\nLuca's mouth closes.\n\nBoth mouths briefly closed.\n\nAlberto becomes active.\n\n\n1.45s - 2.15s:\n\nACTIVE SPEAKER:\n\n<Subject 2>\nALBERTO\nS2\n<Audio 2>.\n\nAlberto looks genuinely surprised\nand PHYSICALLY SPEAKS:\n\n<d>[English] Maybe?</d>\n\nONLY Alberto's mouth articulates.\n\nLuca remains silent\nwith lips completely CLOSED.\n\n\n2.15s - 2.35s:\n\nHANDOFF.\n\nAlberto closes his mouth.\n\nBrief silence.\n\nLuca becomes active.\n\n\n2.35s - 3.15s:\n\nACTIVE SPEAKER:\n\n<Subject 1>\nLUCA\nS1\n<Audio 1>.\n\nLuca gives a tiny teasing look\nand PHYSICALLY SPEAKS:\n\n<d>[English] Don't push it.</d>\n\nONLY Luca's mouth articulates.\n\nAlberto remains silent.\n\nAlberto's mouth remains CLOSED.\n\nAlberto reacts only through his eyes\nand a restrained silent smile.\n\n\n3.15s - 3.35s:\n\nHANDOFF.\n\nLuca closes his mouth.\n\nBoth silent.\n\nAlberto becomes active.\n\n\n3.35s - 4.15s:\n\nACTIVE SPEAKER:\n\n<Subject 2>\nALBERTO\nS2\n<Audio 2>.\n\nAlberto's familiar grin returns.\n\nHe PHYSICALLY SPEAKS:\n\n<d>[English] I'll take it.</d>\n\nONLY Alberto's mouth articulates.\n\nLuca remains completely silent\nwith lips CLOSED.\n\nLuca may smile silently,\nbut must not produce mouth movements\nthat resemble speech.\n\n\n4.15s - 5.0s:\n\nNO MORE SPEECH.\n\nBoth characters become completely silent.\n\nBoth mouths remain CLOSED.\n\nLuca gives Alberto\na warm silent smile.\n\nAlberto returns the smile.\n\nNo audible laugh.\n\nNo chuckle.\n\nNo gasp.\n\nNo additional speech.\n\nFinal approximately 0.85 seconds:\nBOTH MOUTHS CLOSED.\n\n\nAUDIO:\n\nExact order:\n\nS1 Luca:\n\"Maybe I trust you.\"\n\nS2 Alberto:\n\"Maybe?\"\n\nS1 Luca:\n\"Don't push it.\"\n\nS2 Alberto:\n\"I'll take it.\"\n\nNo overlap.\n\nNo third voice.\n\nNo non-verbal vocalization.\n\n\nCRITICAL TEST REQUIREMENTS:\n\nVOICE TEST:\n\nLuca in Test Clip 3\nmust sound like the SAME Luca\nfrom Test Clips 1 and 2.\n\nAlberto in Test Clip 3\nmust sound like the SAME Alberto\nfrom Test Clips 1 and 2.\n\n\nVISUAL SPEAKER TEST:\n\nEvery S1 line:\nONLY Luca's mouth articulates.\n\nEvery S2 line:\nONLY Alberto's mouth articulates.\n\n\nEMOTIONAL TEST:\n\nThe emotional delivery is warmer\nthan earlier clips,\n\nbut the voice identities\nand visual speaker identities\nmust remain unchanged.\n\n\nENDING STATE:\n\nLuca:\nLEFT,\nsilent,\nmouth closed,\nwarm small smile.\n\nAlberto:\nRIGHT,\nsilent,\nmouth closed,\nwarm playful smile.\n\nBoth:\nsame visual identities,\nsame voice identities,\nsame screen positions.\n\nEnd naturally."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/MiniMax_H3_Custom/H3_R2V_Universal_Hub_16GB_00004_.mp4",
+  "expected": "Behold! The blueprint for the ultimate Vespa! Alberto... this looks like a fish with wheels. It’s aerodynamic, you genius! Silenzio, Bruno! Okay, okay! If you say so. To the moon, Luca! To the moon!",
+  "expected_from": "quotes",
+  "asr": "behold the blueprint this looks like the ultimate with wheels it's alberto this eugene feels aerodynamic if you say so okay okay it's delta logic if you experience anti-deity to the moon",
+  "cer": 0.593,
+  "extra": 5,
+  "verdict": "FAIL",
+  "duration_s": 15.08,
+  "chars": 3387,
+  "official_timeline": false,
+  "time_marks": 5,
+  "words": 34,
+  "speech_share_est": 0.72,
+  "speech_s_asr": 13.18,
+  "last_word_end_s": 13.48,
+  "ref_audio": 2,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   }
+  },
+  "prompt": "**STYLE:**\nHigh-fidelity 3D computer animation (Pixar *Luca* style). The lighting is bright and sunny, capturing the vibrant colors of Portorosso. The textures are highly detailed: the weave of Luca’s plaid shirt, the rough knit of Alberto’s yellow tank top, and the expressive, rubbery skin textures. The aesthetic emphasizes the chaotic but heartwarming energy of their friendship.\n\n**SCENE:**\nThe boys' secret rooftop hideout. The background features the rustic textures of the hideout walls and a glimpse of the blue sky. The atmosphere is casual, playful, and filled with the energy of two best friends scheming.\n\n**CHARACTER:**\n**Luca (Identity A):** Positioned slightly to the left. Curly brown hair, large brown eyes, wearing a light plaid shirt. He is expressive, often reacting with a mix of confusion and delight.\n**Alberto (Identity B):** Positioned slightly to the right. Messy brown hair, green eyes, wearing a yellow tank top. He is the instigator—loud, confident, and physically animated.\n\n**CAMERA LANGUAGE:**\n**Medium Two-Shot.** The camera frames both boys from the waist up to capture their body language and interaction. The camera has a slight **Handheld Shake** to match the energetic and spontaneous nature of their conversation. The focus shifts slightly between them as they speak.\n\n**TIMELINE / PERFORMANCE DIRECTION:**\n\n**0.0s - 3.0s:**\nAlberto dramatically unrolls a crumpled piece of paper (a crude drawing) and shoves it toward the camera/Luca. He has a huge, proud grin. Luca leans in, squinting with a confused but amused expression.\n**Alberto:** (Loud, raspy, excited) \"Behold! The blueprint for the ultimate Vespa!\"\n**Camera Action:** Slight push-in on Alberto as he presents the paper.\n\n**3.0s - 6.0s:**\nLuca takes the paper, looks at it, and then looks back at Alberto with a skeptical eyebrow raise. Alberto crosses his arms, nodding confidently.\n**Luca:** (Soft, slightly hesitant voice) \"Alberto... this looks like a fish with wheels.\"\n**Camera Action:** Focus pulls to Luca, then back to Alberto for his reaction.\n\n**6.0s - 9.0s:**\nAlberto bursts out laughing and playfully shoves Luca’s shoulder, causing Luca to stumble back slightly while laughing too. It’s a moment of physical comedy and bonding.\n**Alberto:** (Laughing) \"It’s *aerodynamic*, you genius! *Silenzio, Bruno!*\"\n**Camera Action:** Camera shakes slightly with the shove action.\n\n**9.0s - 12.0s:**\nLuca regains his balance, wiping a tear of laughter from his eye. He looks at Alberto with genuine affection and excitement. Alberto puts an arm around Luca’s neck in a headlock-hug.\n**Luca:** (Giggling) \"Okay, okay! If you say so.\"\n**Camera Action:** Camera holds steady on the hug, emphasizing their closeness.\n\n**12.0s - 15.0s:**\nThey break the hug and do a clumsy but enthusiastic fist bump. They both look out toward the horizon (off-camera) with determined smiles.\n**Alberto:** \"To the moon, Luca!\"\n**Luca:** \"To the moon!\"\n**Camera Action:** Slow zoom out as they strike a heroic pose together.\n\n**AUDIO:**\n**Ambience:** Wind blowing gently, distant sounds of the town (scooters, chatter), seagulls.\n**Dialogue:**\n*   **Alberto:** Loud, energetic, raspy Italian-American accent.\n*   **Luca:** Softer, higher-pitched, breathy but gaining confidence.\n**Foley:** The *crinkle* of the paper, the *thud* of the playful shove, the *slap* of the fist bump, and synchronized laughter."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/MiniMax_H3_Custom/H3_R2V_Universal_Hub_16GB_00002_.mp4",
+  "expected": "No maps, no plans. Just this. You always know what to do, Alberto.",
+  "expected_from": "quotes",
+  "asr": "No maps, no plans. Just this. You always know what to do, Alberto.",
+  "cer": 0.0,
+  "extra": 0,
+  "verdict": "PASS",
+  "duration_s": 5.17,
+  "chars": 2681,
+  "official_timeline": false,
+  "time_marks": 3,
+  "words": 13,
+  "speech_share_est": 0.81,
+  "speech_s_asr": 3.2,
+  "last_word_end_s": 3.6,
+  "ref_audio": 2,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   }
+  },
+  "prompt": "**STYLE:**\nHigh-fidelity 3D computer animation (Pixar *Luca* style). Golden hour lighting bathes the scene in warm amber and soft teal shadows. Textures are highly detailed and tactile: the woven cotton of Luca’s plaid shirt, the sun-kissed rubbery skin tones, and the creamy swirl of gelato. The aesthetic emphasizes emotional intimacy, consistent character identity, and cinematic warmth.\n\n**SCENE:**\nA secluded stone bench overlooking the Portorosso harbor. Two small paper cups of gelato rest on a rustic wooden crate between them. The background is softly blurred, keeping all visual weight on the boys' interaction.\n\n**CHARACTER:**\n**Luca:** Positioned center-left. Curly brown hair, oversized light plaid shirt, large expressive brown eyes. His posture starts slightly reserved but visibly softens as the scene progresses.\n**Alberto:** Positioned center-right. Messy brown hair, faded yellow tank top, confident lean. His body language is open, playful, and grounded in brotherly familiarity.\n\n**CAMERA LANGUAGE:**\n**Medium Two-Shot** with strict, consistent framing to preserve AI identity tracking. The camera executes a slow, smooth **Dolly-In** (approx. 10% over 5s) to heighten intimacy. Focus remains locked on both faces with a shallow depth of field. Camera movement is minimal and stabilized to prevent generation warping.\n\n**TIMELINE / PERFORMANCE DIRECTION:**\n\n**0.0s - 1.5s:**\nAlberto slides a gelato cup across the crate toward Luca with a playful smirk. Luca looks up from his lap, eyes widening slightly before a tentative, grateful smile breaks through.\n**Alberto:** (Raspy, warm tone) \"No maps, no plans. Just this.\"\n\n**1.5s - 3.5s:**\nAlberto leans in, gently nudging Luca’s shoulder. Luca’s shoulders drop as his tension melts; he laughs softly and reaches for his cup. Their eye contact is steady and trusting.\n**Luca:** (Voice soft, slightly breathy, gaining ease) \"You always know what to do, Alberto.\"\n\n**3.5s - 5.0s:**\nThey clink their cups together in a quiet, natural toast. The camera holds steady as they both take a bite, bodies angled toward each other, sharing a comfortable, unspoken understanding. Final frame locks on their relaxed, synchronized chewing and warm eye contact.\n\n**AUDIO:**\n**Ambience:** Distant seagulls, gentle lapping of harbor water, faint summer breeze.\n**Dialogue:** Alberto’s delivery is casual and confident. Luca’s delivery (matching reference voice timbre) starts hesitant but transitions to relaxed warmth. Lip movements are tightly synced to syllable pacing.\n**Foley:** Soft scrape of paper cup on wood, gentle fabric rustle during the shoulder nudge, subtle \"clink\" of cups, natural breathing sounds between lines."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/MiniMax_H3_Custom/H3_R2V_Universal_Hub_16GB_00001_.mp4",
+  "expected": "No maps, no plans. Just this. You always know what to do, Alberto.",
+  "expected_from": "quotes",
+  "asr": "No maps, no plans. Just this. You always know what to do, Alberto.",
+  "cer": 0.0,
+  "extra": 0,
+  "verdict": "PASS",
+  "duration_s": 5.17,
+  "chars": 2681,
+  "official_timeline": false,
+  "time_marks": 3,
+  "words": 13,
+  "speech_share_est": 0.81,
+  "speech_s_asr": 3.76,
+  "last_word_end_s": 4.58,
+  "ref_audio": 1,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   }
+  },
+  "prompt": "**STYLE:**\nHigh-fidelity 3D computer animation (Pixar *Luca* style). Golden hour lighting bathes the scene in warm amber and soft teal shadows. Textures are highly detailed and tactile: the woven cotton of Luca’s plaid shirt, the sun-kissed rubbery skin tones, and the creamy swirl of gelato. The aesthetic emphasizes emotional intimacy, consistent character identity, and cinematic warmth.\n\n**SCENE:**\nA secluded stone bench overlooking the Portorosso harbor. Two small paper cups of gelato rest on a rustic wooden crate between them. The background is softly blurred, keeping all visual weight on the boys' interaction.\n\n**CHARACTER:**\n**Luca:** Positioned center-left. Curly brown hair, oversized light plaid shirt, large expressive brown eyes. His posture starts slightly reserved but visibly softens as the scene progresses.\n**Alberto:** Positioned center-right. Messy brown hair, faded yellow tank top, confident lean. His body language is open, playful, and grounded in brotherly familiarity.\n\n**CAMERA LANGUAGE:**\n**Medium Two-Shot** with strict, consistent framing to preserve AI identity tracking. The camera executes a slow, smooth **Dolly-In** (approx. 10% over 5s) to heighten intimacy. Focus remains locked on both faces with a shallow depth of field. Camera movement is minimal and stabilized to prevent generation warping.\n\n**TIMELINE / PERFORMANCE DIRECTION:**\n\n**0.0s - 1.5s:**\nAlberto slides a gelato cup across the crate toward Luca with a playful smirk. Luca looks up from his lap, eyes widening slightly before a tentative, grateful smile breaks through.\n**Alberto:** (Raspy, warm tone) \"No maps, no plans. Just this.\"\n\n**1.5s - 3.5s:**\nAlberto leans in, gently nudging Luca’s shoulder. Luca’s shoulders drop as his tension melts; he laughs softly and reaches for his cup. Their eye contact is steady and trusting.\n**Luca:** (Voice soft, slightly breathy, gaining ease) \"You always know what to do, Alberto.\"\n\n**3.5s - 5.0s:**\nThey clink their cups together in a quiet, natural toast. The camera holds steady as they both take a bite, bodies angled toward each other, sharing a comfortable, unspoken understanding. Final frame locks on their relaxed, synchronized chewing and warm eye contact.\n\n**AUDIO:**\n**Ambience:** Distant seagulls, gentle lapping of harbor water, faint summer breeze.\n**Dialogue:** Alberto’s delivery is casual and confident. Luca’s delivery (matching reference voice timbre) starts hesitant but transitions to relaxed warmth. Lip movements are tightly synced to syllable pacing.\n**Foley:** Soft scrape of paper cup on wood, gentle fabric rustle during the shoulder nudge, subtle \"clink\" of cups, natural breathing sounds between lines."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/MiniMax_H3_Custom/H3_08_I2V_FirstLast_Standard_16GB_00001_.mp4",
+  "expected": "You see, Luca? You just gotta tell that little voice in your head to shut up. But what if the voice doesn't want to shut up? What if it's... loud? Then you yell louder! Silenzio, Bruno! That’s the secret. Silenzio... Bruno? Oh! I think... I think I get it! See?! I told you! You’re a genius, Luca!",
+  "expected_from": "quotes",
+  "asr": "You see, Luca, you just got to tell that little voice in your head to shut up. But what if the voice doesn't want to shut up? What if it's loud? Then you yell louder! Silencio, Bruno! That's the secret! Silencio, Bruno. Oh, I think, I think I get it. See? I told you! You're a genius, Luca!",
+  "cer": 0.015,
+  "extra": 0,
+  "verdict": "PASS",
+  "duration_s": 15.08,
+  "chars": 3469,
+  "official_timeline": false,
+  "time_marks": 3,
+  "words": 57,
+  "speech_share_est": 1.21,
+  "speech_s_asr": 12.44,
+  "last_word_end_s": 14.88,
+  "ref_audio": 0,
+  "node": "MiniMaxH3ImageToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "133": {
+    "sampler_name": "res_multistep"
+   },
+   "134": {
+    "scheduler": "simple",
+    "steps": [
+     "146",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "145",
+     0
+    ]
+   },
+   "147": {
+    "value": 20
+   },
+   "148": {
+    "value": 6
+   },
+   "149": {
+    "value": false
+   }
+  },
+  "prompt": "**STYLE:**\nHigh-fidelity 3D computer animation (Pixar *Luca* style). The lighting is warm and sun-drenched, evoking the Italian Riviera summer. The colors are vibrant: pastel yellows, teals, and warm terracotta. The textures are rich and tactile—the softness of Luca’s plaid shirt, the rough knit of Alberto’s tank top, and the slightly stylized, rubbery skin of the characters. The background features blurred details of Portorosso: stone pavement, wooden café chairs, and a teal door, creating a lively, lived-in atmosphere.\n\n**SCENE:**\nA sunlit piazza in Portorosso. The atmosphere is energetic but intimate, focused on the friendship dynamic between the two boys.\n\n**CHARACTER:**\n**Luca:** A shy, anxious sea monster (in human form) with curly brown hair, big expressive brown eyes, and a plaid short-sleeved shirt. He is hesitant and easily startled.\n**Alberto:** A confident, reckless sea monster (in human form) with messy brown hair, green eyes, and a yellow tank top. He is the mentor figure, bold and smug.\n\n**CAMERA LANGUAGE:**\nThe camera starts with a **Medium Two-Shot** to establish the dynamic (Alberto confident, Luca nervous). As Alberto speaks, the camera performs a slow **Push-In** towards Luca, emphasizing his internal struggle. For the final beat, the camera cuts to a **Close-Up** on Luca’s face (matching Image 2) to capture his sudden realization, with Alberto visible in the background (rack focus or deep focus) cheering him on.\n\n**TIMELINE / PERFORMANCE DIRECTION:**\n\n**0.0s - 5.0s:**\nThe shot opens with Alberto standing with his arms crossed, leaning back slightly with a smug, knowing grin (matching Image 1). Luca stands next to him, hands fidgeting, eyes wide with worry, looking at Alberto skeptically.\n**Alberto:** (Confident, Italian accent) \"You see, Luca? You just gotta tell that little voice in your head to shut up.\"\n**Luca:** (Nervous, high-pitched) \"But what if the voice doesn't want to shut up? What if it's... loud?\"\n**Camera Action:** Static medium shot. Alberto looks cool; Luca looks jittery.\n\n**5.0s - 10.0s:**\nAlberto uncrosses his arms and steps closer to Luca, putting a hand on his shoulder reassuringly but firmly. He points a finger to his own temple.\n**Alberto:** \"Then you yell louder! *Silenzio, Bruno!* That’s the secret.\"\n**Luca:** (Blinking rapidly, processing the information) \"Silenzio... Bruno?\"\n**Camera Action:** Camera tracks slightly as Alberto moves. Focus shifts slightly to Luca as he repeats the phrase.\n\n**10.0s - 15.0s:**\nLuca’s expression shifts from worry to sudden, wide-eyed shock/realization (matching Image 2). His mouth drops open slightly as the concept clicks. In the background, Alberto throws his hands up in excitement, grinning broadly.\n**Luca:** (Gasping softly) \"Oh! I think... I think I get it!\"\n**Alberto:** (Laughing, shouting) \"See?! I told you! You’re a genius, Luca!\"\n**Camera Action:** **Cut to Close-Up** of Luca’s face. His eyes are huge, reflecting the sunlight. Alberto is visible in the background, blurred but clearly celebrating.\n\n**AUDIO:**\n**Ambience:** The distant sound of seagulls, a faint accordion melody playing in the background, and the clinking of coffee cups from the nearby café.\n**Dialogue:** Alberto’s voice is raspy and energetic. Luca’s voice is soft and breathy.\n**Foley:** The rustle of clothing as Alberto moves. The sound of bare feet shifting on the stone pavement. A subtle \"ding\" or magical chime sound effect when Luca has his realization."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/MiniMax_H3_Custom/H3_07_I2V_LastFrame_Standard_16GB_00001_.mp4",
+  "expected": "I can't... it's too dangerous. What if I fall? Hey! Look at me! You don't think with your feet, Luca! You think with your heart! You just have to say the magic words! Magic words? Silenzio, Bruno! Oh...!",
+  "expected_from": "quotes",
+  "asr": "Hey, look at me. You don't think with your feets, Luca. You think with your heart. You just have to say the magic words.",
+  "cer": 0.395,
+  "extra": 0,
+  "verdict": "WARN",
+  "duration_s": 5.17,
+  "chars": 2826,
+  "official_timeline": false,
+  "time_marks": 3,
+  "words": 38,
+  "speech_share_est": 2.35,
+  "speech_s_asr": 3.98,
+  "last_word_end_s": 4.32,
+  "ref_audio": 0,
+  "node": "MiniMaxH3ImageToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "132": {
+    "sampler_name": "res_multistep"
+   },
+   "133": {
+    "scheduler": "simple",
+    "steps": [
+     "145",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "144",
+     0
+    ]
+   },
+   "146": {
+    "value": 20
+   },
+   "147": {
+    "value": 6
+   },
+   "148": {
+    "value": false
+   }
+  },
+  "prompt": "**STYLE:**\nHigh-fidelity 3D computer animation (Pixar *Luca* style). The lighting is the \"Golden Hour\" of Portorosso—warm, amber sunlight hitting the stucco walls, creating soft shadows. The textures are highly detailed: the weave of Luca’s shirt, the slight sheen of sweat on Alberto’s skin, and the rustic texture of the background wall. The aesthetic is nostalgic and heartwarming.\n\n**SCENE:**\nA narrow, sun-drenched alleyway in Portorosso. The background is slightly out of focus, featuring a textured ochre wall and a hint of a green window shutter, placing the focus entirely on the emotional exchange between the boys.\n\n**CHARACTER:**\n**Luca:** Anxious but curious. He wears a light blue/white plaid shirt. His expression transitions from fear to a sudden, jaw-dropping epiphany.\n**Alberto:** The cool, fearless mentor. He wears a yellow tank top. He is energetic, leaning in, and beaming with pride and excitement.\n\n**CAMERA LANGUAGE:**\nThe camera starts in a **Medium Shot** of Luca looking down, then performs a slow **Dolly In** as Alberto enters the frame to grab his attention. As the realization hits, the camera settles into the specific **Two-Shot Close-Up** seen in the reference image, framing Luca centrally with Alberto slightly behind and to the right, capturing the exact moment of connection.\n\n**TIMELINE / PERFORMANCE DIRECTION:**\n\n**0.0s - 2.0s:**\nLuca is looking down at his feet, wringing his hands nervously. He shakes his head, mumbling. Alberto steps into the frame from the right, energetic and loud.\n**Luca:** (Mumbling, shaking head) \"I can't... it's too dangerous. What if I fall?\"\n**Alberto:** (Interrupting, grabbing Luca's shoulder) \"Hey! Look at me!\"\n\n**2.0s - 4.0s:**\nAlberto leans in close, his face intense but encouraging. He points a finger at his own temple, then at Luca’s. Luca looks up, startled by Alberto's intensity.\n**Alberto:** \"You don't think with your feet, Luca! You think with your heart! You just have to say the magic words!\"\n**Luca:** (Blinking, confused) \"Magic words?\"\n\n**4.0s - 5.0s:**\nAlberto shouts the phrase with a massive, infectious grin. Luca’s eyes widen instantly, his mouth dropping open in pure shock and realization as the concept clicks into place. The camera holds on this exact expression.\n**Alberto:** (Shouting joyfully) \"*Silenzio, Bruno!*\"\n**Luca:** (Gasping, eyes huge) \"Oh...!\"\n**Camera Action:** The camera pushes in slightly to lock onto the final composition: Luca stunned and awestruck in the foreground, Alberto grinning triumphantly in the background.\n\n**AUDIO:**\n**Ambience:** Gentle summer breeze, distant sounds of the town (scooters, chatter).\n**Dialogue:** Alberto is loud and raspy. Luca is soft and breathy.\n**Foley:** The sound of Alberto's hand on Luca's shoulder. A subtle \"shimmer\" sound effect when Luca has his realization."
+ },
+ {
+  "file": "/mnt/c/ai_tools/comfyui/output/video/MiniMax_H3_Custom/H3_R2V_Universal_Hub_16GB_00003_.mp4",
+  "expected": "Luca, I have a secret. What is it? I know how to get to the mainland. Alone. Really? How? Silenzio, Bruno. That's how. That's it? Just... silence? No! We need a map. And a Vespa. A big one. You're crazy, Alberto. The best kind of crazy.",
+  "expected_from": "quotes",
+  "asr": "Luca I have a secret. I know how to get to the mainland alone. That's it. Just sign No, we'll dab up in Natalie The best kind of crazy",
+  "cer": 0.439,
+  "extra": 0,
+  "verdict": "FAIL",
+  "duration_s": 15.08,
+  "chars": 2942,
+  "official_timeline": false,
+  "time_marks": 5,
+  "words": 46,
+  "speech_share_est": 0.98,
+  "speech_s_asr": 12.62,
+  "last_word_end_s": 13.54,
+  "ref_audio": 2,
+  "node": "MiniMaxH3ReferenceToVideo",
+  "mode": "START",
+  "sampler_nodes": {
+   "123": {
+    "sampler_name": "res_multistep"
+   },
+   "124": {
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1.0,
+    "model": [
+     "127",
+     0
+    ]
+   },
+   "143": {
+    "value": 20
+   },
+   "144": {
+    "value": 4
+   },
+   "146": {
+    "value": false
+   }
+  },
+  "prompt": "**STYLE:**\nHigh-fidelity 3D computer animation (Pixar *Luca* style). The lighting is warm and golden, typical of an Italian summer afternoon. Textures are rich: the rough stone of the alley walls, the soft weave of Luca's plaid shirt, and the sun-bleached fabric of Alberto's yellow tank top. The atmosphere is intimate and joyful, emphasizing the bond between the two characters.\n\n**SCENE:**\nA narrow, sun-drenched alleyway in Portorosso. A wooden crate sits between them, acting as a makeshift table. The background is softly blurred, keeping the focus entirely on their interaction.\n\n**CHARACTER:**\n**Luca:** Center-left. Curly brown hair, large brown eyes, wearing a light plaid shirt. He is expressive, shifting from curiosity to amusement.\n**Alberto:** Center-right. Messy brown hair, green eyes, wearing a yellow tank top. He is confident, animated, and playful.\n\n**CAMERA LANGUAGE:**\nThe camera maintains a **Medium Two-Shot** throughout to capture their body language and facial expressions. There is a slight, subtle **Handheld Shake** to give it a documentary-like, intimate feel. The camera slowly **Pushes In** (approx. 5%) over the 15 seconds to heighten the emotional connection.\n\n**TIMELINE / PERFORMANCE DIRECTION:**\n\n**0.0s - 3.0s:**\nAlberto leans casually against the wall, arms crossed, looking at Luca with a serious but playful expression. Luca sits on the crate, looking up at Alberto with wide, curious eyes.\n**Alberto:** (Whispering conspiratorially) \"Luca, I have a secret.\"\n**Luca:** (Leaning in, intrigued) \"What is it?\"\n\n**3.0s - 6.0s:**\nAlberto leans in closer, dropping his voice to a dramatic whisper. Luca’s eyes widen in genuine shock.\n**Alberto:** \"I know how to get to the mainland. Alone.\"\n**Luca:** (Gasping softly) \"Really? How?\"\n\n**6.0s - 9.0s:**\nAlberto pulls back abruptly, grinning mischievously. He taps his temple with a finger. Luca looks confused for a split second, then starts to smile.\n**Alberto:** \"Silenzio, Bruno. That's how.\"\n**Luca:** (Giggling) \"That's it? Just... silence?\"\n\n**9.0s - 12.0s:**\nAlberto laughs loudly and nudges Luca’s shoulder playfully. Luca laughs along, shaking his head.\n**Alberto:** \"No! We need a map. And a Vespa. A big one.\"\n**Luca:** (Smiling broadly) \"You're crazy, Alberto.\"\n\n**12.0s - 15.0s:**\nThe laughter subsides into a warm, comfortable silence. They look at each other with deep friendship. Alberto winks.\n**Alberto:** \"The best kind of crazy.\"\n**Camera Action:** The camera holds on their smiling faces as the light flares slightly, freezing the moment of connection.\n\n**AUDIO:**\n**Ambience:** Distant sounds of the town (scooters, faint chatter), gentle breeze.\n**Dialogue:** Alberto’s voice is raspy and energetic. Luca’s voice is softer and breathy. Their timing is quick and overlapping, natural for close friends.\n**Foley:** The rustle of clothes as they move, the scrape of Luca’s shoes on the stone, the sound of Alberto’s hand tapping his head."
+ }
+]

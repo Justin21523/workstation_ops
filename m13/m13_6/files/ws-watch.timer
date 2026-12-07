@@ -1,0 +1,8 @@
+[Unit]
+Description=ws-watch every 5 minutes
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+AccuracySec=15s
+[Install]
+WantedBy=timers.target

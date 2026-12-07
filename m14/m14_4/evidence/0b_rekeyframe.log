@@ -1,0 +1,4 @@
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+  E2E3_6min_preview.mp4: 6 old keyframe chunks removed, 42 new registered
+  H3_3c_closure_preview.mp4: 1 old keyframe chunks removed, 1 new registered
+  lease rc=0 indexed=43

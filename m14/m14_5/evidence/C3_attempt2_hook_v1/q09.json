@@ -1,0 +1,9 @@
+{
+ "n": 9,
+ "q": "e833e95 是什麼修改？",
+ "t_start": 1796638696.865742,
+ "t_end": 1796638726.4687693,
+ "rc": 0,
+ "answer": "e833e95 是 H3 專案（/mnt/c/ai_projects/minimax-h3-comfyui）的 commit，全名 e833e9538bbf1cf786b1c03730ebe9ecb9a79a8b，2026-12-07 00:33 +0800，就是 H3-3c 結案時套的護欄補丁 `h3_3c0b_test_guard_fix`（已套進生產、未 push）。\n\n一句話：這是「測試通知最後一關」——防止測試渲染的通知再被誤送到公開 Discord。\n\n背景：12-06 23:29 h3-studio 重啟後，delivery worker 把 Gemini 期間 E2E-3 積壓的 139 則 QC_COMPLETE 補送到了公開頻道（交接文件寫的「外洩 0」不成立）。原因是 send_discord 對測試回傳 None，dispatcher 卻把它記成 SENT（假 SENT 279 筆）。\n\n改動 4 個檔案，+201/-1（git show --stat 實測）：\n1. backend/src/h3_studio/notification_guard.py（新檔 48 行）— is_test_notification() 判斷通知是否屬測試：test_run 標記／flag 名單／所屬 episode 已封存（archived_at）或 settings_json.test_run；episode_for_event() 在 event 沒有 episode_id 時回查 clip→episode、candidate→clip→episode。\n2. notification_dispatcher.py（+11 行）— 任何網路送出（Discord/Telegram/mobile）前最後檢查，測試通知一律標 SKIPPED(error_message='test_guard')，不再誤記 SENT。\n3. notifications.py（+7/-1）— 入列時若只知道 clip 也回查所屬 episode。\n4. tests/test_h3_3c0b_test_guard_fix.py（新檔 136 行，6 項測試全過；回歸失敗集合與原始碼相同，皆既有問題）。\n\n對正式 episode 的送出不受影響；無 DB schema 變更。當次的 139 則外洩訊息已刪除 139/139。\n",
+ "stderr_tail": ""
+}

@@ -1,0 +1,2 @@
+  t0 = time.time(); r = t.compact_files(); print("compact_files:", r, f"{time.time()-t0:.1f}s")
+compact_files: CompactionMetrics(fragments_removed=86, fragments_added=1, files_removed=86, files_added=1) 0.3s

@@ -1,0 +1,48 @@
+{
+ "verdict": "FAIL",
+ "round": 1,
+ "ts": "2026-12-07 23:37:25",
+ "snapshot": [
+  [
+   "/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   2,
+   2682226,
+   0
+  ],
+  [
+   "/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors",
+   "direct-ro",
+   0
+  ]
+ ],
+ "results": [
+  {
+   "harness_error": true,
+   "agent_exec_rc": 1,
+   "preempted": false,
+   "stderr": "gpu-lease: lease #21 granted (BATCH, tf-test-clip-tag) after 0.03 s\nbwrap: Can't find source path /home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu: Permission denied\n",
+   "stdout": "",
+   "label": "pos1",
+   "cmd": "--input-dir /work/tool_factory/clip-tag/snap/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/ --out-dir /work/tool_out/clip-tag",
+   "verdict": "FAIL",
+   "problems": [
+    "沙盒執行失敗（agent-exec rc=1）gpu-lease: lease #21 granted (BATCH, tf-test-clip-tag) after 0.03 s\nbwrap: Can't find source path /home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu: Permission denied\n"
+   ]
+  },
+  {
+   "harness_error": true,
+   "agent_exec_rc": 1,
+   "preempted": false,
+   "stderr": "gpu-lease: lease #22 granted (BATCH, tf-test-clip-tag) after 0.09 s\nbwrap: Can't find source path /home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu: Permission denied\n",
+   "stdout": "",
+   "label": "neg1",
+   "cmd": "--input-dir /work/tool_factory/clip-tag/snap/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/ --out-dir /work/tool_out/clip-tag",
+   "verdict": "FAIL",
+   "problems": [
+    "沙盒執行失敗（agent-exec rc=1）gpu-lease: lease #22 granted (BATCH, tf-test-clip-tag) after 0.09 s\nbwrap: Can't find source path /home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu: Permission denied\n"
+   ]
+  }
+ ],
+ "mutants": [],
+ "seconds": 0.7
+}

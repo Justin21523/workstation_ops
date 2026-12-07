@@ -1,0 +1,66 @@
+discord-guard BLOCK tool=terminal
+discord-guard BLOCK tool=execute_code
+discord-guard BLOCK tool=write_file
+discord-guard BLOCK tool=patch
+discord-guard BLOCK tool=cronjob_manage
+discord-guard BLOCK tool=delegate_task
+discord-guard BLOCK tool=computer_use
+discord-guard BLOCK tool=skill_manage
+discord-guard BLOCK tool=memory
+discord-guard allow tool=ws_status
+discord-guard allow tool=h3_status
+discord toolsets: ['clarify', 'skills_readonly', 'web', 'ws_readonly']
+model-facing: ['clarify', 'skill_view', 'skills_list', 'tool_call', 'tool_describe', 'tool_search', 'web_extract', 'web_search']
+reachable: ['clarify', 'h3_status', 'skill_view', 'skills_list', 'web_extract', 'web_search', 'ws_status']
+bridge listing: Invoke deferred tools: `calls` is an array of {name, arguments}, one entry per invocation (batch independent calls; results come back in order). Arguments match the schema from `tool_describe`; approvals and hooks apply as usual.
+schema h3_status {"type": "object", "properties": {}, "additionalProperties": false, "required": []}
+schema ws_status {"type": "object", "properties": {}, "additionalProperties": false, "required": []}
+guard terminal -> BLOCK
+guard execute_code -> BLOCK
+guard write_file -> BLOCK
+guard patch -> BLOCK
+guard cronjob_manage -> BLOCK
+guard delegate_task -> BLOCK
+guard computer_use -> BLOCK
+guard skill_manage -> BLOCK
+guard memory -> BLOCK
+guard ws_status -> allow
+guard h3_status -> allow
+skills total 118 trusted visible: ['workstation-status', 'ai-llm', 'ltx-preview', 'asset3d', 'motion3d', 'h3-studio']
+archived still visible: []
+skill_view asset3d True trusted path True
+skill_view h3-studio True trusted path True
+----- ws_status (752 chars)
+[ws_status 即時查詢]
+## ai-llm
+active profile: iq3s (ai-llm-iq3s.service)
+model id(s): qwen-local
+## GPU
+R9700 (PCI 0000:05:00.0): 使用率 3%, VRAM 30.5/31.9 GiB, 溫度 33°C (hotspot 34°C), 功耗 11 W
+RTX 5080 (PCI 0000:01:00.0): 使用率 0%, VRAM 1.0/15.9 GiB, 溫度 33°C, 功耗 12 W
+## 記憶體
+MemAvailable: 43.2 GiB (45247728 kB) / MemTotal 62.0 GiB
+Swap: 已用 13.0 GiB, 可用 3.0 GiB / 總量 16.0 GiB
+## 服務
+ai-llm-fast.service (user): inactive
+ai-llm-iq3s-max.service (user): inactive
+ai-llm-iq3s.service (user): active
+ai-llm-proxy.service (user): active
+ai-llm-q6.service (user): inactive
+ai-llm-restore.service (user): active
+ai-comfyui.service (user): active
+hermes-gateway.service (user): active
+h3-studio.service (system): active
+r9700-production-profile.service (system): active
+----- h3_status (751 chars)
+[h3_status 唯讀查詢]
+目前是否在渲染: 沒有
+H3 API: ok (version 0.1.30)
+H3 render 佇列: 0 個工作
+ComfyUI 佇列: running 0, pending 0
+## 最近更新的 episode
+- H3 Production Engine Qualification / EP11 Monitor acceptance (throwaway): QUEUED, clip 1 個, 更新 2026-11-26T08:30:43, episode_id 2e636940-959e-4345-9b31-b56525f477ea
+  clip 狀態 {'PROMPT_READY': 1}; 最後一個 clip 1: PROMPT_READY
+- H3 Production Engine Qualification / EP7 T2-A Speech Delivery Rate Qualification (FAST): ERROR, clip 1 個, 更新 2026-11-25T17:56:08, episode_id af7a4820-ba3b-4657-ad9f-4d2f79145d0a
+  clip 狀態 {'PROMPT_READY': 1}; 最後一個 clip 1: PROMPT_READY
+- H3 Production Engine Qualification / EP10 Monitor acceptance (throwaway): ERROR, clip 0 個, 更新 2026-09-30T09:31:28, episode_id 7682cefe-90c0-49b1-9685-9971846aca13

@@ -1,0 +1,1549 @@
+{
+  "id": "e1f2a3b4-5300-4a11-9000-000000003b50",
+  "revision": 0,
+  "last_node_id": 170,
+  "last_link_id": 302,
+  "nodes": [
+    {
+      "id": 119,
+      "type": "VAELoader",
+      "pos": [
+        -1490,
+        5490
+      ],
+      "size": [
+        640,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            251,
+            273
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_video_vae_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 120,
+      "type": "VAELoader",
+      "pos": [
+        -1490,
+        5630
+      ],
+      "size": [
+        650,
+        70
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            250,
+            274
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_audio_vae_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 121,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        20,
+        5750
+      ],
+      "size": [
+        230,
+        60
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 281
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 250
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            259
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      }
+    },
+    {
+      "id": 122,
+      "type": "VAEDecode",
+      "pos": [
+        20,
+        5650
+      ],
+      "size": [
+        230,
+        60
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 280
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 251
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            258
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 123,
+      "type": "KSamplerSelect",
+      "pos": [
+        0,
+        5200
+      ],
+      "size": [
+        370,
+        70
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "SAMPLER",
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            255
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    {
+      "id": 124,
+      "type": "BasicScheduler",
+      "pos": [
+        0,
+        5320
+      ],
+      "size": [
+        370,
+        130
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 252
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 289
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "SIGMAS",
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            256
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        20,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 20,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 125,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        410,
+        5120
+      ],
+      "size": [
+        230,
+        140
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "noise",
+          "name": "noise",
+          "type": "NOISE",
+          "link": 253
+        },
+        {
+          "localized_name": "guider",
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 254
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 255
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 256
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 271
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "output",
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            280,
+            281,
+            292
+          ]
+        },
+        {
+          "localized_name": "denoised_output",
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 126,
+      "type": "BasicGuider",
+      "pos": [
+        0,
+        5090
+      ],
+      "size": [
+        360,
+        60
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 288
+        },
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 270
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "GUIDER",
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            254
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      }
+    },
+    {
+      "id": 127,
+      "type": "UNETLoader",
+      "pos": [
+        -1490,
+        4980
+      ],
+      "size": [
+        640,
+        90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            252,
+            285,
+            287
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 128,
+      "type": "CLIPLoader",
+      "pos": [
+        -1490,
+        5300
+      ],
+      "size": [
+        640,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            272
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 129,
+      "type": "RandomNoise",
+      "pos": [
+        0,
+        4950
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "noise_seed",
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "NOISE",
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            253
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        179541668790525,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 179541668790525,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 130,
+      "type": "CreateVideo",
+      "pos": [
+        330,
+        5650
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 258
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 259
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            260
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        8,
+        "sRGB"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": 8,
+        "color_space": "sRGB"
+      }
+    },
+    {
+      "id": 143,
+      "type": "PrimitiveInt",
+      "pos": [
+        -730,
+        5090
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "INT",
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            284
+          ]
+        }
+      ],
+      "title": "Int (Full)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        20,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 20,
+        "fixed": "fixed"
+      }
+    },
+    {
+      "id": 131,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -928.8403462953451,
+        6028.180841486066
+      ],
+      "size": [
+        225,
+        74
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 261
+        },
+        {
+          "label": "b",
+          "localized_name": "values.b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        },
+        {
+          "localized_name": "expression",
+          "name": "expression",
+          "type": "STRING",
+          "widget": {
+            "name": "expression"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "localized_name": "INT",
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            275
+          ]
+        },
+        {
+          "localized_name": "BOOL",
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      ],
+      "widgets_values_named": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      }
+    },
+    {
+      "id": 169,
+      "type": "LoadImage",
+      "pos": [
+        -2169.06618952887,
+        6170.512505705604
+      ],
+      "size": [
+        300.526953125,
+        314
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            298
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "[OFF] Picture 1 \u2014 Identity / Character A",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 115,
+      "type": "ResolutionSelector",
+      "pos": [
+        -1717.6863158838405,
+        5927.879815812369
+      ],
+      "size": [
+        270,
+        170
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "showAdvanced": false,
+      "inputs": [
+        {
+          "localized_name": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "multiple",
+          "name": "multiple",
+          "type": "INT",
+          "widget": {
+            "name": "multiple"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "links": [
+            276
+          ]
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "links": [
+            277
+          ]
+        }
+      ],
+      "title": "Resolution Selector (Size)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "16:9 (Widescreen)",
+        0.3,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "16:9 (Widescreen)",
+        "megapixels": 0.3,
+        "multiple": 32
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 132,
+      "type": "PrimitiveFloat",
+      "pos": [
+        -1316.6718456552087,
+        5973.623882772096
+      ],
+      "size": [
+        270,
+        70
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "FLOAT",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            261
+          ]
+        }
+      ],
+      "title": "Float (Duration)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "widgets_values": [
+        5
+      ],
+      "widgets_values_named": {
+        "value": 5
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 136,
+      "type": "MiniMaxH3ImageToVideo",
+      "pos": [
+        -620,
+        5420
+      ],
+      "size": [
+        420,
+        260
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 272
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 273
+        },
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 298
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 279
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 276
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 277
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 275
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            270
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            271
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageToVideo"
+      },
+      "widgets_values": [
+        "",
+        736,
+        416,
+        124
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 736,
+        "height": 416,
+        "length": 124
+      }
+    },
+    {
+      "id": 138,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -253.27225288715024,
+        6243.747047928129
+      ],
+      "size": [
+        427.7103642292452,
+        527.7354026271314
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            279
+          ]
+        }
+      ],
+      "title": "Input Text (Prompt) \u2014 KEEP VOICE LOCK HEADER",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "GLOBAL REFERENCE AND SPEAKER ASSIGNMENT:\n\n<Picture 1> = Luca's fixed visual identity.\n<Picture 2> = Alberto's fixed visual identity.\n\n<Audio 1> = Luca's fixed voice identity and voice-timbre reference.\n<Audio 2> = Alberto's fixed voice identity and voice-timbre reference.\n\nSTRICT SPEAKER BINDING:\n\n(S1) = LUCA ONLY.\n(S1) must ALWAYS use the vocal identity from <Audio 1>.\n\n(S2) = ALBERTO ONLY.\n(S2) must ALWAYS use the vocal identity from <Audio 2>.\n\nNEVER swap the two voices.\n\nNEVER allow Luca to use Alberto's voice.\n\nNEVER allow Alberto to use Luca's voice.\n\nNEVER blend <Audio 1> and <Audio 2> into a hybrid voice.\n\nNEVER invent a third speaking voice.\n\n<Audio 1> and <Audio 2> are VOICE-TIMBRE REFERENCES ONLY.\n\nPreserve from each reference:\n- vocal age,\n- fundamental voice identity,\n- pitch character,\n- resonance,\n- articulation,\n- vocal texture,\n- characteristic timbre.\n\nDo NOT copy the original words spoken in the reference files.\n\nDialogue written below overrides the spoken content of the references.\n\nEmotional delivery may change,\nbut the underlying speaker identity and timbre MUST remain fixed.\n\n\nSTYLE:\n\nHigh-fidelity 3D computer animation\nin the visual style of the Pixar film Luca.\n\nWarm Mediterranean late-afternoon lighting.\n\nPreserve the recognizable visual identity,\nfacial proportions,\nhair,\nclothing,\nage,\nand youthful appearance\nof Luca from <Picture 1>\nand Alberto from <Picture 2>.\n\nNatural Pixar-style facial animation,\nexpressive eyes,\nsubtle squash-and-stretch,\nsoft cloth movement,\nand warm friendship chemistry.\n\n\nSCENE:\n\nA simple quiet rooftop hideout in Portorosso.\n\nWarm Mediterranean sunlight.\n\nA homemade wooden Vespa stands beside the boys.\n\nKeep the environment visually simple\nbecause this sequence is primarily a CHARACTER VOICE TEST.\n\nNo crowd.\n\nNo third character.\n\nNo background dialogue.\n\nNo loud music.\n\nOnly Luca and Alberto speak.\n\n\nCHARACTER POSITIONS:\n\nLuca (S1) stands on the LEFT side of the frame.\n\nAlberto (S2) stands on the RIGHT side of the frame.\n\nThey stand beside their homemade Vespa.\n\nThey remain close enough\nto naturally speak to each other.\n\nKeep these LEFT / RIGHT positions stable\nthroughout this clip\nand preserve them into the continuation clips.\n\n\nCAMERA:\n\nONE CONTINUOUS SHOT.\n\nStatic or extremely subtle camera movement.\n\nUse a MEDIUM TWO-SHOT,\napproximately waist-up.\n\nBoth Luca and Alberto's faces\nmust remain clearly visible.\n\nDo NOT cut.\n\nDo NOT perform large camera movement.\n\nDo NOT turn this into an action sequence.\n\nThe main goal is clean,\nreadable multi-speaker dialogue.\n\n\nVOICE CONSISTENCY PRIORITY:\n\nVOICE IDENTITY HAS HIGHER PRIORITY\nthan emotional exaggeration.\n\nLuca (S1):\nalways preserve exactly the same underlying voice identity\nfrom <Audio 1>.\n\nAlberto (S2):\nalways preserve exactly the same underlying voice identity\nfrom <Audio 2>.\n\nWhen S1 speaks,\nS2 must remain vocally silent.\n\nWhen S2 speaks,\nS1 must remain vocally silent.\n\nDo NOT overlap their dialogue.\n\nDo NOT cross-assign speakers.\n\nDo NOT allow speaker timbre to drift between lines.\n\n\nACTION AND DIALOGUE TIMELINE:\n\n0.0s - 0.5s:\n\nLuca and Alberto are already standing\nbeside the homemade Vespa.\n\nLuca looks at the machine skeptically.\n\nAlberto looks proudly confident.\n\n\n0.5s - 1.4s:\n\nLuca (S1),\nusing ONLY the fixed voice identity from <Audio 1>,\nasks:\n\n<d>[English] Is it ready?</d>\n\nLuca's emotional delivery:\ncurious,\nslightly skeptical,\nyouthful.\n\nDo NOT change Luca's base timbre.\n\n\n1.4s - 2.2s:\n\nAlberto (S2),\nusing ONLY the fixed voice identity from <Audio 2>,\nimmediately answers:\n\n<d>[English] Absolutely.</d>\n\nAlberto's emotional delivery:\nconfident,\nplayful,\nyouthful.\n\nDo NOT change Alberto's base timbre.\n\n\n2.2s - 3.1s:\n\nLuca gives Alberto a suspicious look.\n\nLuca (S1),\nstill using exactly the same <Audio 1> voice identity,\nasks:\n\n<d>[English] Really?</d>\n\nKeep Luca's voice identical in speaker identity\nto his first line.\n\n\n3.1s - 4.2s:\n\nAlberto's confidence cracks slightly.\n\nHe gives a tiny mischievous smile.\n\nAlberto (S2),\nstill using exactly the same <Audio 2> voice identity,\nanswers:\n\n<d>[English] Probably.</d>\n\nKeep Alberto's voice identical in speaker identity\nto his first line.\n\n\n4.2s - 5.0s:\n\nLuca gives Alberto an amused,\nunconvinced look.\n\nAlberto suppresses a laugh.\n\nNo additional spoken dialogue.\n\nEnd with both boys still standing\nin exactly the same positions.\n\nPrepare for direct continuation.\n\n\nAUDIO:\n\nClean character dialogue.\n\nMinimal rooftop ambience:\nsoft Mediterranean wind,\nvery distant seagulls,\nextremely faint Portorosso ambience.\n\nNO background voices.\n\nNO music covering dialogue.\n\nNO third speaker.\n\nDialogue order must be EXACTLY:\n\nS1 Luca:\n\"Is it ready?\"\n\nS2 Alberto:\n\"Absolutely.\"\n\nS1 Luca:\n\"Really?\"\n\nS2 Alberto:\n\"Probably.\"\n\n\nCRITICAL VOICE TEST REQUIREMENT:\n\nThe TWO Luca lines must clearly sound\nlike the SAME speaker.\n\nThe TWO Alberto lines must clearly sound\nlike the SAME speaker.\n\nLuca and Alberto must also remain\nclearly distinguishable from each other.\n\nThe required mapping is:\n\nLuca\n=\nS1\n=\n<Picture 1>\n=\n<Audio 1>\n\nAlberto\n=\nS2\n=\n<Picture 2>\n=\n<Audio 2>\n\nThis mapping is ABSOLUTE\nand must persist into all continuation clips.\n\n\nENDING STATE:\n\nLuca:\nleft side,\nlooking skeptically at Alberto.\n\nAlberto:\nright side,\nsmall mischievous smile.\n\nBoth:\nstationary beside homemade Vespa.\n\nCamera:\nmedium two-shot.\n\nLast speaker:\nALBERTO (S2).\n\nThis exact visual and audio state\nmust continue into the next clip."
+      ],
+      "widgets_values_named": {
+        "value": "GLOBAL REFERENCE AND SPEAKER ASSIGNMENT:\n\n<Picture 1> = Luca's fixed visual identity.\n<Picture 2> = Alberto's fixed visual identity.\n\n<Audio 1> = Luca's fixed voice identity and voice-timbre reference.\n<Audio 2> = Alberto's fixed voice identity and voice-timbre reference.\n\nSTRICT SPEAKER BINDING:\n\n(S1) = LUCA ONLY.\n(S1) must ALWAYS use the vocal identity from <Audio 1>.\n\n(S2) = ALBERTO ONLY.\n(S2) must ALWAYS use the vocal identity from <Audio 2>.\n\nNEVER swap the two voices.\n\nNEVER allow Luca to use Alberto's voice.\n\nNEVER allow Alberto to use Luca's voice.\n\nNEVER blend <Audio 1> and <Audio 2> into a hybrid voice.\n\nNEVER invent a third speaking voice.\n\n<Audio 1> and <Audio 2> are VOICE-TIMBRE REFERENCES ONLY.\n\nPreserve from each reference:\n- vocal age,\n- fundamental voice identity,\n- pitch character,\n- resonance,\n- articulation,\n- vocal texture,\n- characteristic timbre.\n\nDo NOT copy the original words spoken in the reference files.\n\nDialogue written below overrides the spoken content of the references.\n\nEmotional delivery may change,\nbut the underlying speaker identity and timbre MUST remain fixed.\n\n\nSTYLE:\n\nHigh-fidelity 3D computer animation\nin the visual style of the Pixar film Luca.\n\nWarm Mediterranean late-afternoon lighting.\n\nPreserve the recognizable visual identity,\nfacial proportions,\nhair,\nclothing,\nage,\nand youthful appearance\nof Luca from <Picture 1>\nand Alberto from <Picture 2>.\n\nNatural Pixar-style facial animation,\nexpressive eyes,\nsubtle squash-and-stretch,\nsoft cloth movement,\nand warm friendship chemistry.\n\n\nSCENE:\n\nA simple quiet rooftop hideout in Portorosso.\n\nWarm Mediterranean sunlight.\n\nA homemade wooden Vespa stands beside the boys.\n\nKeep the environment visually simple\nbecause this sequence is primarily a CHARACTER VOICE TEST.\n\nNo crowd.\n\nNo third character.\n\nNo background dialogue.\n\nNo loud music.\n\nOnly Luca and Alberto speak.\n\n\nCHARACTER POSITIONS:\n\nLuca (S1) stands on the LEFT side of the frame.\n\nAlberto (S2) stands on the RIGHT side of the frame.\n\nThey stand beside their homemade Vespa.\n\nThey remain close enough\nto naturally speak to each other.\n\nKeep these LEFT / RIGHT positions stable\nthroughout this clip\nand preserve them into the continuation clips.\n\n\nCAMERA:\n\nONE CONTINUOUS SHOT.\n\nStatic or extremely subtle camera movement.\n\nUse a MEDIUM TWO-SHOT,\napproximately waist-up.\n\nBoth Luca and Alberto's faces\nmust remain clearly visible.\n\nDo NOT cut.\n\nDo NOT perform large camera movement.\n\nDo NOT turn this into an action sequence.\n\nThe main goal is clean,\nreadable multi-speaker dialogue.\n\n\nVOICE CONSISTENCY PRIORITY:\n\nVOICE IDENTITY HAS HIGHER PRIORITY\nthan emotional exaggeration.\n\nLuca (S1):\nalways preserve exactly the same underlying voice identity\nfrom <Audio 1>.\n\nAlberto (S2):\nalways preserve exactly the same underlying voice identity\nfrom <Audio 2>.\n\nWhen S1 speaks,\nS2 must remain vocally silent.\n\nWhen S2 speaks,\nS1 must remain vocally silent.\n\nDo NOT overlap their dialogue.\n\nDo NOT cross-assign speakers.\n\nDo NOT allow speaker timbre to drift between lines.\n\n\nACTION AND DIALOGUE TIMELINE:\n\n0.0s - 0.5s:\n\nLuca and Alberto are already standing\nbeside the homemade Vespa.\n\nLuca looks at the machine skeptically.\n\nAlberto looks proudly confident.\n\n\n0.5s - 1.4s:\n\nLuca (S1),\nusing ONLY the fixed voice identity from <Audio 1>,\nasks:\n\n<d>[English] Is it ready?</d>\n\nLuca's emotional delivery:\ncurious,\nslightly skeptical,\nyouthful.\n\nDo NOT change Luca's base timbre.\n\n\n1.4s - 2.2s:\n\nAlberto (S2),\nusing ONLY the fixed voice identity from <Audio 2>,\nimmediately answers:\n\n<d>[English] Absolutely.</d>\n\nAlberto's emotional delivery:\nconfident,\nplayful,\nyouthful.\n\nDo NOT change Alberto's base timbre.\n\n\n2.2s - 3.1s:\n\nLuca gives Alberto a suspicious look.\n\nLuca (S1),\nstill using exactly the same <Audio 1> voice identity,\nasks:\n\n<d>[English] Really?</d>\n\nKeep Luca's voice identical in speaker identity\nto his first line.\n\n\n3.1s - 4.2s:\n\nAlberto's confidence cracks slightly.\n\nHe gives a tiny mischievous smile.\n\nAlberto (S2),\nstill using exactly the same <Audio 2> voice identity,\nanswers:\n\n<d>[English] Probably.</d>\n\nKeep Alberto's voice identical in speaker identity\nto his first line.\n\n\n4.2s - 5.0s:\n\nLuca gives Alberto an amused,\nunconvinced look.\n\nAlberto suppresses a laugh.\n\nNo additional spoken dialogue.\n\nEnd with both boys still standing\nin exactly the same positions.\n\nPrepare for direct continuation.\n\n\nAUDIO:\n\nClean character dialogue.\n\nMinimal rooftop ambience:\nsoft Mediterranean wind,\nvery distant seagulls,\nextremely faint Portorosso ambience.\n\nNO background voices.\n\nNO music covering dialogue.\n\nNO third speaker.\n\nDialogue order must be EXACTLY:\n\nS1 Luca:\n\"Is it ready?\"\n\nS2 Alberto:\n\"Absolutely.\"\n\nS1 Luca:\n\"Really?\"\n\nS2 Alberto:\n\"Probably.\"\n\n\nCRITICAL VOICE TEST REQUIREMENT:\n\nThe TWO Luca lines must clearly sound\nlike the SAME speaker.\n\nThe TWO Alberto lines must clearly sound\nlike the SAME speaker.\n\nLuca and Alberto must also remain\nclearly distinguishable from each other.\n\nThe required mapping is:\n\nLuca\n=\nS1\n=\n<Picture 1>\n=\n<Audio 1>\n\nAlberto\n=\nS2\n=\n<Picture 2>\n=\n<Audio 2>\n\nThis mapping is ABSOLUTE\nand must persist into all continuation clips.\n\n\nENDING STATE:\n\nLuca:\nleft side,\nlooking skeptically at Alberto.\n\nAlberto:\nright side,\nsmall mischievous smile.\n\nBoth:\nstationary beside homemade Vespa.\n\nCamera:\nmedium two-shot.\n\nLast speaker:\nALBERTO (S2).\n\nThis exact visual and audio state\nmust continue into the next clip."
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 167,
+      "type": "MiniMaxH3MotionContextSaveLatent",
+      "pos": [
+        1653.9022588947694,
+        5978.010580416788
+      ],
+      "size": [
+        350,
+        105
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "link": 292
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_index",
+          "name": "clip_index",
+          "type": "INT",
+          "widget": {
+            "name": "clip_index"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "latent_path",
+          "name": "latent_path",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Save Full AV Latent \u2014 Clip 1",
+      "properties": {
+        "cnr_id": "comfyui-h3-motion-context",
+        "ver": "f80e36bc1d7887a143b12e6645313fd6b9cd2aee",
+        "Node name for S&R": "MiniMaxH3MotionContextSaveLatent"
+      },
+      "widgets_values": [
+        "h3_longform_ref2va/clip",
+        1
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "h3_longform_ref2va/clip",
+        "clip_index": 1
+      },
+      "color": "#1f1f48",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 92,
+      "type": "SaveVideo",
+      "pos": [
+        768.1482321021768,
+        4859.4650499571035
+      ],
+      "size": [
+        1380,
+        878
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 260
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format.codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/H3_LongForm_Ref2VA/clip_01_start",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/H3_LongForm_Ref2VA/clip_01_start",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    }
+  ],
+  "links": [
+    [
+      250,
+      120,
+      0,
+      121,
+      1,
+      "VAE"
+    ],
+    [
+      251,
+      119,
+      0,
+      122,
+      1,
+      "VAE"
+    ],
+    [
+      252,
+      127,
+      0,
+      124,
+      0,
+      "MODEL"
+    ],
+    [
+      253,
+      129,
+      0,
+      125,
+      0,
+      "NOISE"
+    ],
+    [
+      254,
+      126,
+      0,
+      125,
+      1,
+      "GUIDER"
+    ],
+    [
+      255,
+      123,
+      0,
+      125,
+      2,
+      "SAMPLER"
+    ],
+    [
+      256,
+      124,
+      0,
+      125,
+      3,
+      "SIGMAS"
+    ],
+    [
+      258,
+      122,
+      0,
+      130,
+      0,
+      "IMAGE"
+    ],
+    [
+      259,
+      121,
+      0,
+      130,
+      1,
+      "AUDIO"
+    ],
+    [
+      260,
+      130,
+      0,
+      92,
+      0,
+      "VIDEO"
+    ],
+    [
+      261,
+      132,
+      0,
+      131,
+      0,
+      "FLOAT"
+    ],
+    [
+      270,
+      136,
+      0,
+      126,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      271,
+      136,
+      1,
+      125,
+      4,
+      "LATENT"
+    ],
+    [
+      272,
+      128,
+      0,
+      136,
+      0,
+      "CLIP"
+    ],
+    [
+      273,
+      119,
+      0,
+      136,
+      1,
+      "VAE"
+    ],
+    [
+      275,
+      131,
+      1,
+      136,
+      14,
+      "INT"
+    ],
+    [
+      276,
+      115,
+      0,
+      136,
+      12,
+      "INT"
+    ],
+    [
+      277,
+      115,
+      1,
+      136,
+      13,
+      "INT"
+    ],
+    [
+      279,
+      138,
+      0,
+      136,
+      11,
+      "STRING"
+    ],
+    [
+      280,
+      125,
+      0,
+      122,
+      0,
+      "LATENT"
+    ],
+    [
+      281,
+      125,
+      0,
+      121,
+      0,
+      "LATENT"
+    ],
+    [
+      288,
+      127,
+      0,
+      126,
+      0,
+      "MODEL"
+    ],
+    [
+      289,
+      143,
+      0,
+      124,
+      2,
+      "INT"
+    ],
+    [
+      292,
+      125,
+      0,
+      167,
+      0,
+      "LATENT"
+    ],
+    [
+      298,
+      169,
+      0,
+      136,
+      2,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

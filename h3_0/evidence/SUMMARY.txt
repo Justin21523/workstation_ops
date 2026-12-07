@@ -1,0 +1,6 @@
+H3-0 通知卡片修正（1 個程式檔 notification_channels.py，另加 1 個測試檔）：
+1. Media 欄位改用 ffprobe 讀實際的寬、高、fps、長度、編碼、取樣率（原因：卡片讀錯位置，duration_sec 是 null 才顯示 None）。
+2. Expected Ending 為空或佔位字（x、TBD…）時顯示「—（未設定）」。
+3. 按鈕依 Eligible Actions 產生：只顯示可執行且 bot 支援的動作（Reroll／Rewrite／Speaker Fix／Retry）；REJECTED 但可重來的候選也有按鈕。QC 欄位加上自動 QC 結果。
+4. 測試渲染標記：H3_TEST_RUN=1、target test_run=true 或旗標檔 backend/var/dev-project/test_run.flag（含到期時間）有效時，不發到公開頻道。
+套用後重啟 h3-studio（約 10 秒中斷，不用 sudo）；失敗自動還原。還原：h3-apply-patch h3_0_notify --undo

@@ -1,0 +1,10 @@
+start: --listen 127.0.0.1 --port 8188 --extra-model-paths-config /mnt/c/ai_tools/comfyui/extra_model_paths.yaml --use-sage-attention --disable-xformers --disable-api-nodes --preview-method auto --enable-assets --reserve-vram 2 --fast-disk --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp --extra-model-paths-config /mnt/c/ai_projects/workstation_ops/m4a1c/diag_root/extra_paths_diag.yaml s unit: ai-comfyui-prof.service; invocation ID: 01784a89171d4a609e4f3d11a1d71a73
+old 424242 success
+old 1001 success
+start: --listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp --extra-model-paths-config /mnt/c/ai_projects/workstation_ops/m4a1c/diag_root/extra_paths_diag.yaml s unit: ai-comfyui-prof.service; invocation ID: a535090cdbe74fe9814c8d0b866fae0f
+new 424242 success
+new 1001 success
+start: --listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp --use-sage-attention --extra-model-paths-config /mnt/c/ai_projects/workstation_ops/m4a1c/diag_root/extra_paths_diag.yaml s unit: ai-comfyui-prof.service; invocation ID: 90fc00395a984619b44a2d92c7037d1c
+newsage 424242 success
+newsage 1001 success
+DIAG_DONE

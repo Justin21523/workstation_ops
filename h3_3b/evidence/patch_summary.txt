@@ -1,0 +1,6 @@
+H3-3b: compiler r5-v3.1 behind a per-Episode switch (global default off).
+- new package planning/h3_prompt_v3 (pure compiler, structural coverage, opt-in bridge), registry/switch/recompile API
+- DB: four NEW tables (alembic g6h7i8j9k0l1, additive; run `alembic upgrade head` right after applying)
+- candidate path: clip length injected into node 132 for r5 only; contract recompiles r5 server-side; legacy path unchanged
+- switch off: same request object, existing test failure set identical (3 failed / 2263 passed / 61 errors)
+Undo order: `alembic downgrade f5g6h7i8j9k0` first, then immediately `h3-apply-patch h3_3b_v31 --undo`.

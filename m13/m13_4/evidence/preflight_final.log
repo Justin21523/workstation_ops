@@ -1,0 +1,5 @@
+toolsets: ['clarify', 'code_execution', 'delegation', 'file', 'memory', 'skills_readonly', 'terminal', 'web', 'ws_readonly']
+model-facing: ['clarify', 'delegate_task', 'execute_code', 'memory', 'patch', 'read_file', 'search_files', 'skill_view', 'skills_list', 'terminal', 'tool_call', 'tool_describe', 'tool_search', 'web_extract', 'web_search', 'write_file']
+reachable: ['clarify', 'delegate_task', 'execute_code', 'h3_status', 'memory', 'patch', 'process_manage', 'read_file', 'search_files', 'skill_view', 'skills_list', 'terminal', 'web_extract', 'web_search', 'write_file', 'ws_status']
+not in allowlist: []
+patched: terminal_guard code_guard card

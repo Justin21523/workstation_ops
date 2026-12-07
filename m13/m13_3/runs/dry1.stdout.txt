@@ -1,0 +1,10 @@
+即時查詢結果：
+
+**ai-llm profile**
+- 目前跑 **iq3s**（ai-llm-iq3s.service，model id: qwen-local）
+- 其他 profile（fast、iq3s-max、q6）都是 inactive
+
+**記憶體**
+- RAM：可用 **43.4 GiB / 62.0 GiB**
+- R9700 VRAM：已用 30.5 / 31.9 GiB（模型載入中，使用率僅 3%、13W，idle 狀態）
+- Swap：已用 13.2 GiB，只剩 2.8 GiB 可用——這塊偏緊，留意一下

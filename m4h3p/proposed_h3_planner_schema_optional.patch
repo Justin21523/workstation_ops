@@ -1,0 +1,15 @@
+diff --git a/backend/src/h3_studio/planning/schema_builder.py b/backend/src/h3_studio/planning/schema_builder.py
+index 934412b..6c29a35 100644
+--- a/backend/src/h3_studio/planning/schema_builder.py
++++ b/backend/src/h3_studio/planning/schema_builder.py
+@@ -246,4 +246,10 @@ def build_llm_clip_schema(
+     # fields, matching pre-F14-F (`b88d8c1`) behavior exactly.
+     schema["properties"] = properties
+     schema["required"] = required
++    # M4H3P: bound spoken dialogue at generation time (the quality gate rejects dialogue that overruns the clip's speech budget).
++    _turn = schema.get("$defs", {}).get("LLMDialogueTurn", {}).get("properties", {}).get("text")
++    if isinstance(_turn, dict):
++        _turn["maxLength"] = min(int(_turn.get("maxLength", 110)), 110)
++    if isinstance(properties.get("dialogue_turns"), dict):
++        properties["dialogue_turns"]["maxItems"] = min(int(properties["dialogue_turns"].get("maxItems", 3)), 3)
+     return schema

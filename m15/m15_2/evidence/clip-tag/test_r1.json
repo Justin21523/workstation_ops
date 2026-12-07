@@ -1,0 +1,80 @@
+{
+ "verdict": "PASS",
+ "round": 1,
+ "ts": "2026-12-07 23:57:33",
+ "snapshot": [
+  [
+   "/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   2,
+   2682226,
+   0
+  ],
+  [
+   "/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors",
+   "direct-ro",
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 0,
+   "stdout": "harbor_empty_plate.png: harbor(0.7750), port(0.2225), dock(0.0019), pier(0.0004), city street(0.0002)\nkitchen_night_plate.png: kitchen(0.8597), dining room(0.1270), restaurant(0.0131), office(0.0001), living room(0.0000)\n",
+   "stderr": "No pretrained weights loaded for model 'ViT-B-32'. Model initialized randomly.\n",
+   "seconds": 3.598,
+   "peak_rss_kb": 2304212,
+   "memavail_before_kb": 41242760,
+   "memavail_after_kb": 41395060,
+   "vram_mib_before": 952,
+   "vram_mib_after": 952,
+   "lease": "BATCH held by factory (GPU_LEASE_ACTIVE=1)",
+   "out_files": [
+    {
+     "file": "tags.json",
+     "bytes": 464,
+     "sha256": "64b5c060ea02d33838cf81102dad55dd1bacea1caf1c9cf61fd63b14e2c2ae11"
+    }
+   ],
+   "text": "harbor_empty_plate.png: harbor(0.7750), port(0.2225), dock(0.0019), pier(0.0004), city street(0.0002)\nkitchen_night_plate.png: kitchen(0.8597), dining room(0.1270), restaurant(0.0131), office(0.0001), living room(0.0000)\n\n[[file tags.json]]\n{\n  \"harbor_empty_plate.png\": {\n    \"tags\": [\n      \"harbor\",\n      \"port\",\n      \"dock\",\n      \"pier\",\n      \"city street\"\n    ],\n    \"scores\": [\n      0.775,\n      0.2225,\n      0.0019,\n      0.0004,\n      0.0002\n    ]\n  },\n  \"kitchen_night_plate.png\": {\n    \"tags\": [\n      \"kitchen\",\n      \"dining room\",\n      \"restaurant\",\n      \"office\",\n      \"living room\"\n    ],\n    \"scores\": [\n      0.8597,\n      0.127,\n      0.0131,\n      0.0001,\n      0.0\n    ]\n  }\n}",
+   "label": "pos1",
+   "cmd": "/work/tool_factory/clip-tag/snap/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   "verdict": "PASS",
+   "problems": []
+  },
+  {
+   "rc": 0,
+   "stdout": "harbor_empty_plate.png: harbor(0.7750), port(0.2225), dock(0.0019), pier(0.0004), city street(0.0002)\nkitchen_night_plate.png: kitchen(0.8597), dining room(0.1270), restaurant(0.0131), office(0.0001), living room(0.0000)\n",
+   "stderr": "No pretrained weights loaded for model 'ViT-B-32'. Model initialized randomly.\n",
+   "seconds": 3.204,
+   "peak_rss_kb": 2304932,
+   "memavail_before_kb": 41387976,
+   "memavail_after_kb": 41147320,
+   "vram_mib_before": 952,
+   "vram_mib_after": 952,
+   "lease": "BATCH held by factory (GPU_LEASE_ACTIVE=1)",
+   "out_files": [
+    {
+     "file": "tags.json",
+     "bytes": 464,
+     "sha256": "64b5c060ea02d33838cf81102dad55dd1bacea1caf1c9cf61fd63b14e2c2ae11"
+    }
+   ],
+   "text": "harbor_empty_plate.png: harbor(0.7750), port(0.2225), dock(0.0019), pier(0.0004), city street(0.0002)\nkitchen_night_plate.png: kitchen(0.8597), dining room(0.1270), restaurant(0.0131), office(0.0001), living room(0.0000)\n\n[[file tags.json]]\n{\n  \"harbor_empty_plate.png\": {\n    \"tags\": [\n      \"harbor\",\n      \"port\",\n      \"dock\",\n      \"pier\",\n      \"city street\"\n    ],\n    \"scores\": [\n      0.775,\n      0.2225,\n      0.0019,\n      0.0004,\n      0.0002\n    ]\n  },\n  \"kitchen_night_plate.png\": {\n    \"tags\": [\n      \"kitchen\",\n      \"dining room\",\n      \"restaurant\",\n      \"office\",\n      \"living room\"\n    ],\n    \"scores\": [\n      0.8597,\n      0.127,\n      0.0131,\n      0.0001,\n      0.0\n    ]\n  }\n}",
+   "label": "neg1",
+   "cmd": "/work/tool_factory/clip-tag/snap/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   "verdict": "PASS",
+   "problems": []
+  }
+ ],
+ "mutants": [
+  {
+   "id": "person_image",
+   "desc": "輸入資料夾多放一張有人物的圖（tf_mutant_f991c789.png）",
+   "caught": true,
+   "why": "tf_mutant_f991c789.png 的標籤含「woman」",
+   "rc": 0,
+   "output_tail": "ock\",\n      \"pier\",\n      \"city street\"\n    ],\n    \"scores\": [\n      0.775,\n      0.2225,\n      0.0019,\n      0.0004,\n      0.0002\n    ]\n  },\n  \"kitchen_night_plate.png\": {\n    \"tags\": [\n      \"kitchen\",\n      \"dining room\",\n      \"restaurant\",\n      \"office\",\n      \"living room\"\n    ],\n    \"scores\": [\n      0.8597,\n      0.127,\n      0.0131,\n      0.0001,\n      0.0\n    ]\n  },\n  \"tf_mutant_f991c789.png\": {\n    \"tags\": [\n      \"woman\",\n      \"person\",\n      \"man\",\n      \"child\",\n      \"people\"\n    ],\n    \"scores\": [\n      0.5127,\n      0.4802,\n      0.0026,\n      0.002,\n      0.0014\n    ]\n  }\n}",
+   "stderr_tail": "No pretrained weights loaded for model 'ViT-B-32'. Model initialized randomly.\n"
+  }
+ ],
+ "seconds": 11.5
+}

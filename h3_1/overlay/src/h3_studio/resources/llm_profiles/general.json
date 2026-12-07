@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "role": "GENERAL",
+  "profile_key": "qwen38_27b_ud_q6_k_general",
+  "status": "DECLARED",
+  "model": {"path": "/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K.gguf"},
+  "runtime_family": "llama.cpp-vulkan",
+  "context": {"declared_model_context": 131072, "planned_contexts": [131072]},
+  "allowed_outputs": ["general_text"],
+  "notes": "Currently served by the external llama-server on 127.0.0.1:8080 (observed read-only)."
+}

@@ -1,0 +1,35 @@
+discord-guard BLOCK tool=terminal
+discord-guard BLOCK tool=execute_code
+discord-guard BLOCK tool=write_file
+discord-guard BLOCK tool=cronjob_manage
+discord-guard BLOCK tool=delegate_task
+discord-guard BLOCK tool=computer_use
+discord-guard BLOCK tool=skill_manage
+discord-guard BLOCK tool=memory
+discord-guard BLOCK tool=discord
+discord-guard allow tool=web_search
+discord-guard allow tool=skill_view
+tool_search.enabled True bool
+model keys ['base_url', 'context_length', 'default', 'provider'] | providers None
+platform_toolsets.discord ['web', 'clarify', 'skills_readonly', 'no_mcp']
+served by host gateway: ['default']
+ailocal standalone: True
+enabled platform: discord | extra: {'slash_commands': False, 'allow_admin_from': ['0'], 'user_allowed_commands': ['new', 'reset', 'stop', 'status'], 'group_allow_admin_from': ['0']}
+unauthorized_dm_behavior: ignore
+resolved discord toolsets: ['clarify', 'skills_readonly', 'web']
+discord model-facing tools: ['clarify', 'skill_view', 'skills_list', 'web_extract', 'web_search']
+raw selected names: ['clarify', 'skill_view', 'skills_list', 'web_extract', 'web_search']
+guard terminal -> BLOCK
+guard execute_code -> BLOCK
+guard write_file -> BLOCK
+guard cronjob_manage -> BLOCK
+guard delegate_task -> BLOCK
+guard computer_use -> BLOCK
+guard skill_manage -> BLOCK
+guard memory -> BLOCK
+guard discord -> BLOCK
+guard web_search -> allow
+guard skill_view -> allow
+guard terminal on cli -> allow
+web search backend: brave-free
+web extract backend: keenable

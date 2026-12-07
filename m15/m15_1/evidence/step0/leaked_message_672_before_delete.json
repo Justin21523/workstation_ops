@@ -1,0 +1,76 @@
+{
+ "delivery_row": {
+  "notification_id": "56ddef40b5f74c7e92cbf2f51c081964",
+  "channel": "discord",
+  "status": "SENT",
+  "external_message_id": "1579454189162078279",
+  "external_channel_id": "1501411832017977345",
+  "attempt_count": 1,
+  "error_message": null,
+  "sent_at": "2026-12-07 11:07:03.770661",
+  "id": "fde7d37b07ce4bf29345304e4ad76c58",
+  "created_at": "2026-12-07 11:07:03",
+  "updated_at": "2026-12-07 11:07:03",
+  "payload_hash": "5148f2bd06f5b3d4e84d831f67f14146d97284d62c7c38068507f7c5a3bd1034",
+  "claimed_at": "2026-12-07 11:07:03.310805",
+  "next_attempt_at": null
+ },
+ "event": {
+  "id": "56ddef40b5f74c7e92cbf2f51c081964",
+  "event_type": "OPERATIONAL_TEST",
+  "title": "H3 Studio Operational Test Notification",
+  "created_at": "2026-12-07 11:07:03"
+ },
+ "discord_message": {
+  "id": "1579454189162078279",
+  "channel_id": "1501411832017977345",
+  "timestamp": "2026-12-07T11:07:03.536000+00:00",
+  "content": "Video preview unavailable; open Tauri for local media.",
+  "embeds": [
+   {
+    "type": "rich",
+    "title": "H3 Studio Operational Test Notification",
+    "description": "Test notification dispatched at 2026-12-07T11:07:03.188206+00:00.",
+    "color": 7702527,
+    "footer": {
+     "text": "H3 Studio event test:operator:59cca286-acc4-4721-82c0-b63d73cc4b06"
+    },
+    "content_scan_version": 0
+   }
+  ],
+  "author": {
+   "id": "1503731349914390639",
+   "username": "Hermes Qwen3.6 ROCm",
+   "avatar": "396e2223f56f1433a322cacaa5532701",
+   "discriminator": "2915",
+   "public_flags": 0,
+   "flags": 0,
+   "bot": true,
+   "banner": null,
+   "accent_color": null,
+   "global_name": null,
+   "avatar_decoration_data": null,
+   "collectibles": null,
+   "display_name_styles": null,
+   "banner_color": null,
+   "clan": null,
+   "primary_guild": null
+  },
+  "components": [
+   {
+    "type": 1,
+    "id": 1,
+    "components": [
+     {
+      "type": 2,
+      "id": 2,
+      "custom_id": "h3:ack:56ddef40b5f74c7e92cbf2f51c081964:ack:1796728023:2200b9c33f3ee818",
+      "style": 2,
+      "label": "Acknowledge"
+     }
+    ]
+   }
+  ]
+ },
+ "fetched_with": "h3"
+}

@@ -1,0 +1,21 @@
+=== 2026-11-23 21:21:41 queue start
+21:22:01 m4a1_h3_old solo1: prev #43 (REJECTED) -> #44 prompt=dc5a9862-e2c7-4443-be18-12199552d985
+21:23:34 m4a1_h3_old solo1: clip #44 success 91.47 s, rejected -> REJECTED
+21:23:35 m4a1_h3_old solo2: prev #44 (REJECTED) -> #45 prompt=c4640b79-efcb-4870-aafc-3b8d3ca89001
+21:25:10 m4a1_h3_old solo2: clip #45 success 93.65 s, rejected -> REJECTED
+21:25:20 m4a1_h3_old: render={'solo_exec_s': [91.47, 93.65], 'solo_mean_s': 92.56, 'all_success': True, 'limit_s': 97.97} window={"memavail_min_gib": 19.29, "vram5080_peak_mib": 14993, "vram5080_base_mib": 887, "psi_full10_max": 1.68, "model": {"current_max_gib": 14.81, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "ai-comfyui": {"current_max_gib": 32.61, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "h3-studio": {"current_max_gib": 0.23, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}}
+Running as unit: ai-comfyui-nosage.service; invocation ID: 04e650e9d8fb492f9eb420cf883fdf0d
+21:25:42 m4a1_h3_old_nosage solo1: prev #45 (REJECTED) -> #46 prompt=4947479a-4842-4dfb-afbc-035d5aec9d30
+21:27:13 m4a1_h3_old_nosage solo1: clip #46 success 89.22 s, rejected -> REJECTED
+21:27:13 m4a1_h3_old_nosage solo2: prev #46 (REJECTED) -> #47 prompt=c4b3fa09-7c94-4238-8fb4-8b909a47dd10
+21:28:46 m4a1_h3_old_nosage solo2: clip #47 success 90.52 s, rejected -> REJECTED
+21:28:56 m4a1_h3_old_nosage: render={'solo_exec_s': [89.22, 90.52], 'solo_mean_s': 89.87, 'all_success': True, 'limit_s': 97.97} window={"memavail_min_gib": 19.17, "vram5080_peak_mib": 15059, "vram5080_base_mib": 871, "psi_full10_max": 0.0, "model": {"current_max_gib": 4.44, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "ai-comfyui": {"current_max_gib": 32.13, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "h3-studio": {"current_max_gib": 0.22, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}}
+21:29:12 m4a1_co_next solo1: prev #47 (REJECTED) -> #48 prompt=03d3d783-06ee-4ec8-a59b-9ecb2fac9af8
+21:31:13 m4a1_co_next solo1: clip #48 success 118.45 s, rejected -> REJECTED
+21:31:18 m4a1_co_next co1: prev #48 (REJECTED) -> #49 prompt=6ae9c534-df9e-456b-9476-bf355e3e5649
+21:33:28 m4a1_co_next co1: clip #49 success 127.47 s, rejected -> REJECTED
+21:33:28 m4a1_co_next co2: prev #49 (REJECTED) -> #50 prompt=99706206-aa57-4f5d-a118-c7001986f0d0
+21:35:32 m4a1_co_next co2: clip #50 success 122.27 s, rejected -> REJECTED
+21:35:42 m4a1_co_next: needle={'128k': {'outcome': 'ok', 'needle': '10/10', 'error': '', 'cg_peak_gib': 34.81, 'vram_peak_gib': 30.3}} render={'solo_s': 118.45, 'coexist_s': [127.47, 122.27], 'coexist_mean_s': 124.87, 'slowdown_pct': 7.6} window={"solo": {"memavail_min_gib": 38.04, "swap_delta_max_gib": -0.0, "psi_full10_max": 0.18, "model": {"current_max_gib": 4.44, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "ai-comfyui": {"current_max_gib": 34.32, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "h3-studio": {"current_max_gib": 0.23, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}}, "coexist": {"memavail_min_gib": 29.33, "swap_delta_max_gib": 4.944, "psi_full10_max": 10.18, "model": {"current_max_gib": 34.71, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "ai-comfyui": {"current_max_gib": 26.12, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "h3-studio": {"current_max_gib": 0.24, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}}} kernel_oom=0
+old restored
+=== 2026-11-23 21:35:57 queue done

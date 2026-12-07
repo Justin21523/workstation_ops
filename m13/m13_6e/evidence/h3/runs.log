@@ -1,0 +1,18 @@
+21:05:41 === group m13_6e_cold profile=iq3s clips=1 agents=[] llm=['active profile: iq3s (ai-llm-iq3s.service)']
+21:05:41 clip 1: rejected #74 -> new #75 seed=379005569322322412 prompt=9602e6a9-fef6-41d1-9541-a4678b23fe91 plan+submit 0.1 s
+21:05:41 ComfyUI executing first clip; starting agents
+21:07:22 clip 1: cand#75 success exec 100.08 s
+21:07:23 clip 1: h3-studio candidate status REVIEW_PENDING (canonical=None)
+21:07:23 === group m13_6e_cold done; oom lines=0
+21:07:23 === group m13_6e_warm profile=iq3s clips=3 agents=[] llm=['active profile: iq3s (ai-llm-iq3s.service)']
+21:07:23 clip 1: rejected #75 -> new #76 seed=3865369594162933326 prompt=e455f73c-e62e-46bd-a2d7-ed6b55f20999 plan+submit 0.1 s
+21:07:23 ComfyUI executing first clip; starting agents
+21:08:58 clip 1: cand#76 success exec 94.5 s
+21:08:59 clip 1: h3-studio candidate status REVIEW_PENDING (canonical=None)
+21:08:59 clip 2: rejected #76 -> new #77 seed=2000630318705923430 prompt=918c09c2-c754-496e-81d4-ee2e4a78fe55 plan+submit 0.1 s
+21:10:29 clip 2: cand#77 success exec 89.89 s
+21:10:30 clip 2: h3-studio candidate status REVIEW_PENDING (canonical=None)
+21:10:30 clip 3: rejected #77 -> new #78 seed=4174500121166516325 prompt=e7658a8b-c438-4354-a0c4-893334391504 plan+submit 0.1 s
+21:12:02 clip 3: cand#78 success exec 90.94 s
+21:12:03 clip 3: h3-studio candidate status REVIEW_PENDING (canonical=None)
+21:12:03 === group m13_6e_warm done; oom lines=0

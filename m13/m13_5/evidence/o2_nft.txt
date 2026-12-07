@@ -1,0 +1,31 @@
+table inet agent_guard {
+	set agent_local_ports {
+		type inet_service
+		flags timeout
+		comment "local tcp ports agent may reach on 127.0.0.1; agent-exec --local adds/removes entries per run"
+		elements = { 8080,
+			     18789 }
+	}
+
+	set onlink6 {
+		type ipv6_addr
+		flags interval
+		comment "global IPv6 prefixes of this LAN, filled by agent-netguard-lan6"
+		elements = { 2001:b011:2020:587d::/64 }
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+		meta skuid 1002 ct direction reply counter packets 0 bytes 0 accept comment "answers to connections others opened (the openclaw gateway)"
+		meta skuid 1002 ip daddr 127.0.0.53 udp dport 53 counter packets 20 bytes 1384 accept comment "systemd-resolved stub DNS"
+		meta skuid 1002 ip daddr 127.0.0.53 tcp dport 53 counter packets 0 bytes 0 accept comment "systemd-resolved stub DNS"
+		meta skgid 984 ip daddr 127.0.0.1 tcp dport { 8080, 18789 } counter packets 6 bytes 447 accept comment "openclaw: the model and its own gateway"
+		meta skgid 984 oif "lo" counter packets 18 bytes 1080 drop comment "openclaw: nothing else local, even while agent-run opens a port"
+		meta skuid 1002 ip daddr 127.0.0.1 tcp dport 8080 counter packets 0 bytes 0 accept comment "ai-llm proxy"
+		meta skuid 1002 ip daddr 127.0.0.1 tcp dport @agent_local_ports counter packets 0 bytes 0 accept comment "per-run local services (agent-exec --local)"
+		meta skuid 1002 oif "lo" counter packets 0 bytes 0 drop comment "no other local services"
+		meta skuid 1002 ip daddr { 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255 } counter packets 6 bytes 360 drop comment "no LAN / link-local / CGNAT / multicast"
+		meta skuid 1002 ip6 daddr { ::1, fc00::/7, fe80::/10, ff00::/8 } counter packets 0 bytes 0 drop comment "no IPv6 loopback / ULA / link-local / multicast"
+		meta skuid 1002 ip6 daddr @onlink6 counter packets 0 bytes 0 drop comment "no neighbours on this LAN by global IPv6"
+	}
+}

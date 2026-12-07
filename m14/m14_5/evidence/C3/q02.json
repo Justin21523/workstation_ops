@@ -1,0 +1,9 @@
+{
+ "n": 2,
+ "q": "三人聲紋名單校準後 margin_threshold 是多少？",
+ "t_start": 1796639196.304975,
+ "t_end": 1796639212.237289,
+ "rc": 0,
+ "answer": "三人聲紋名單（alberto、luca、marta_test）重新校準後的門檻是 **margin_threshold = 0.181**（2 人名單時是 0.186）。\n\n來源：RAG 關鍵字檢索命中 `/mnt/c/ai_projects/workstation_ops/h3_3c0/h3_3c0_report.md`（2026-12-05 報告），原文那一行：\n\n> **`margin_threshold`**：**`0.181`**（2 人時為 `0.186`）\n\n同一份校準（`roster.json`，16 genuine / 32 impostor 樣本）的其他數字：\n- genuine_margin_p5：0.362\n- impostor_margin_max：-0.33（安全間距 0.66 以上）\n",
+ "stderr_tail": ""
+}

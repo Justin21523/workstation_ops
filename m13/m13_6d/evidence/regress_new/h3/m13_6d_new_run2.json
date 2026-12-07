@@ -1,0 +1,127 @@
+{
+ "group": "m13_6d_new_run2",
+ "profile": "iq3s",
+ "n_clips": 1,
+ "agents": [],
+ "parent_candidate": "f2ff267b-d220-4fa1-82f8-0b14477f30f3",
+ "t_start": 1796203083.7314954,
+ "swap_used0_kib": 2954328,
+ "memavail0_kib": 37446460,
+ "cg0": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 2
+  }
+ },
+ "journal_since": "2026-12-02 17:18:03",
+ "render_running_at": 1796203084.2087247,
+ "renders_done_at": 1796203177.1387439,
+ "t_end": 1796203177.1389015,
+ "clips": [
+  {
+   "rejected_cand": 73,
+   "t_request": 1796203083.999537,
+   "http": 200,
+   "t_response": 1796203084.0350676,
+   "plan_submit_s": 0.2,
+   "resp_keys": {
+    "status": "rejected",
+    "candidate_id": "e7f050ed-c3d0-4fc8-b94e-7fcaa67677cf",
+    "auto_run_id": null,
+    "auto_candidate_id": null,
+    "auto_status": "MANUAL_WAITING",
+    "candidate_status": "REJECTED",
+    "clip_status": "PROMPT_READY"
+   },
+   "reroll_http": 202,
+   "reroll_job_status": "SUBMITTED",
+   "t_reroll": 1796203084.207149,
+   "candidate_number": 74,
+   "candidate_id": "36caf412-0c2d-48ed-b268-4ce480de5fb2",
+   "seed": 1960291319050166954,
+   "external_job_id": "451d5b9b-1e79-4ef2-a4b5-1e40b401bed0",
+   "canonical_candidate_id": null,
+   "seen_running_at": 1796203084.2086535,
+   "status": "success",
+   "completed": true,
+   "exec_start": 1796203084.203,
+   "exec_end": 1796203175.593,
+   "exec_s": 91.39,
+   "h3_candidate_status": "REVIEW_PENDING",
+   "t_synced": 1796203177.1385946
+  }
+ ],
+ "agents_res": [],
+ "swap_used1_kib": 5795848,
+ "cg1": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 3
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 6
+  }
+ },
+ "oom_kernel_lines": 0
+}

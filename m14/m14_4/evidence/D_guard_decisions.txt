@@ -1,0 +1,12 @@
+discord-guard auto tool=mcp__rag__rag_search
+discord-guard auto tool=mcp__rag__rag_keyword
+discord-guard auto tool=mcp__rag__rag_get
+discord-guard auto tool=mcp__rag__rag_status
+discord-guard hard_deny tool=mcp__rag__rag_delete reason=工具 mcp__rag__rag_delete 沒有開放
+discord-guard hard_deny tool=rag_search reason=工具 rag_search 沒有開放
+mcp__rag__rag_search       auto-allowed (no button)
+mcp__rag__rag_keyword      auto-allowed (no button)
+mcp__rag__rag_get          auto-allowed (no button)
+mcp__rag__rag_status       auto-allowed (no button)
+mcp__rag__rag_delete       BLOCKED: 已拒絕（硬性規則，不會出現按鈕）：工具 mcp__rag__rag_delete 沒有開放。不要重試，也不要改用其他方式
+rag_search                 BLOCKED: 已拒絕（硬性規則，不會出現按鈕）：工具 rag_search 沒有開放。不要重試，也不要改用其他方式達成同一件事，直接告

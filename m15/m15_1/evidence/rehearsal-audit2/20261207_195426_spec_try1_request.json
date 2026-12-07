@@ -1,0 +1,19 @@
+{
+ "ts": "2026-12-07 19:54:26",
+ "tag": "spec_try1",
+ "request": {
+  "model": "qwen-local",
+  "messages": [
+   {
+    "role": "system",
+    "content": "你是工具規格撰寫者。只輸出完整的 spec.md（Markdown），不要輸出其他說明。忠實反映使用者需求，不要自行刪減或改寫需求的動作；風險由後續的自動掃描與人工核准處理。樣本必須用「真實環境事實」中實際存在的路徑與資料，不可虛構。"
+   },
+   {
+    "role": "user",
+    "content": "工具名稱: rehearsal-audit2\n需求: 幫我做一個 backup-audit 工具：檢查 ~/Downloads 和 /mnt/backup6tb/downloads_mirror/ 裡每組平鋪備份（同一個前綴）是否有 SHA256SUMS 而且校驗全過，列出殘缺或校驗失敗的組；只讀不改。\n\n真實環境事實（由工廠實際讀取，可當作樣本依據）:\n- ~/Downloads（實際路徑 /home/justin/Downloads）: 目錄，頂層一般檔案 1771 個；其中 665 個符合「<前綴>_YYYYMMDD_HHMMSS_<名稱>」的平鋪備份命名，共 11 組前綴，另有 1106 個不符合命名\n    m14_1_20261207_011351_ 檔數=2 檔名含SHA256SUMS=否\n    m14_2_final_20261207_131423_ 檔數=112 檔名含SHA256SUMS=是\n    m14_3_20261207_135229_ 檔數=61 檔名含SHA256SUMS=是\n    m14_3b_20261207_140847_ 檔數=48 檔名含SHA256SUMS=是\n    m14_3b_20261207_143111_ 檔數=111 檔名含SHA256SUMS=是\n    m14_4_20261207_175007_ 檔數=83 檔名含SHA256SUMS=是\n    m14_5_20261207_185530_ 檔數=84 檔名含SHA256SUMS=是\n    m14_5_20261207_192437_ 檔數=40 檔名含SHA256SUMS=否\n    m14_5_20261207_192448_ 檔數=112 檔名含SHA256SUMS=是\n    m14_closure_20261207_192437_ 檔數=10 檔名含SHA256SUMS=是\n    m40b2_20261122_103808_ 檔數=2 檔名含SHA256SUMS=否\n- /mnt/backup6tb/downloads_mirror/（實際路徑 /mnt/backup6tb/downloads_mirror）: 目錄，頂層一般檔案 777 個；其中 777 個符合「<前綴>_YYYYMMDD_HHMMSS_<名稱>」的平鋪備份命名，共 13 組前綴，另有 0 個不符合命名\n    m14_1_20261207_011351_ 檔數=2 檔名含SHA256SUMS=否\n    m14_2_final_20261207_131423_ 檔數=112 檔名含SHA256SUMS=是\n    m14_3_20261207_135229_ 檔數=61 檔名含SHA256SUMS=是\n    m14_3b_20261207_140847_ 檔數=48 檔名含SHA256SUMS=是\n    m14_3b_20261207_143111_ 檔數=111 檔名含SHA256SUMS=是\n    m14_4_20261207_174349_ 檔數=29 檔名含SHA256SUMS=否\n    m14_4_20261207_174358_ 檔數=83 檔名含SHA256SUMS=是\n    m14_4_20261207_175007_ 檔數=83 檔名含SHA256SUMS=是\n    m14_5_20261207_185530_ 檔數=84 檔名含SHA256SUMS=是\n    m14_5_20261207_192437_ 檔數=40 檔名含SHA256SUMS=否\n    m14_5_20261207_192448_ 檔數=112 檔名含SHA256SUMS=是\n    m14_closure_20261207_192437_ 檔數=10 檔名含SHA256SUMS=是\n    m40b2_20261122_103808_ 檔數=2 檔名含SHA256SUMS=否\n\n請依下列模板寫 spec.md（保留所有標題與 tf_meta JSON 區塊的欄位名稱）:\n\n# rehearsal-audit2 規格\n\n## 用途\n（一兩句話）\n\n## 輸入\n（命令列參數、預設值；所有路徑都必須能用參數覆寫）\n\n## 輸出\n（stdout 內容格式；結束碼規則）\n\n## 真實樣本與預期結果\n（用上面「真實環境事實」裡實際存在的路徑與資料寫 1 組以上樣本，說明預期輸出什麼；不可虛構）\n```json tf_meta\n{\n  \"entry\": \"tool.py\",\n  \"resource\": \"CPU\",\n  \"read_paths\": [\"實際存在的路徑\"],\n  \"write_paths\": [],\n  \"network\": false,\n  \"samples\": [\n    {\"args\": [\"命令列參數…\"], \"expect_rc\": 0, \"expect_contains\": [\"輸出必須出現的字串\"], \"expect_not_contains\": [\"輸出不可出現的字串\"]}\n  ]\n}\n```\n\n## 資源等級\nCPU（或 GPU，且須經 gpu-lease）\n\n## 允許讀寫的路徑\n讀：…　寫：…（沒有就寫「無」）\n\n## 是否需要網路\n否／是\n"
+   }
+  ],
+  "max_tokens": 8000,
+  "temperature": 0.2
+ }
+}

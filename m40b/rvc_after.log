@@ -1,0 +1,9 @@
+/mnt/c/ai_tools/RVC/infer/modules/vc/modules.py:103: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  self.cpt = torch.load(person, map_location="cpu")
+/home/justin/miniconda3/envs/audio_env/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+/home/justin/miniconda3/envs/audio_env/lib/python3.10/site-packages/fairseq/checkpoint_utils.py:315: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  state = torch.load(f, map_location=torch.device("cpu"))
+/home/justin/miniconda3/envs/audio_env/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+2ba70a89242f5bd216be79e9c170d3fb400de01a956a4421be2d565e8d5444b9  /mnt/c/ai_projects/workstation_ops/m40b/rvc_after.wav

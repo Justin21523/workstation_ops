@@ -1,0 +1,29 @@
+{
+ "old_rows": 868,
+ "new_rows": 868,
+ "same_chunk_id_set": true,
+ "vectors_identical": true,
+ "text_identical": true,
+ "final_rows": 868,
+ "columns": [
+  "chunk_id",
+  "source_sha256",
+  "domain",
+  "truth_scope",
+  "media_type",
+  "file_path",
+  "title",
+  "page",
+  "chunk_index",
+  "caption_or_text",
+  "tags",
+  "timestamp_start",
+  "timestamp_end",
+  "speaker_id",
+  "extractor_version",
+  "batch_id",
+  "created_at",
+  "vector"
+ ],
+ "vector_type": "fixed_size_list<item: halffloat>[1024]"
+}

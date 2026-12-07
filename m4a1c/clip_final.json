@@ -1,0 +1,44 @@
+{
+ "model": "open_clip ViT-B-32 laion2b_s34b_b79k (laion/CLIP-ViT-B-32-laion2B-s34B-b79K@1a25a446712b)",
+ "threshold": 0.9,
+ "rows": [
+  {
+   "seed": "424242",
+   "clip_cos": 0.9995,
+   "pixels_equal": false,
+   "pass": true
+  },
+  {
+   "seed": "1001",
+   "clip_cos": 0.997,
+   "pixels_equal": false,
+   "pass": true
+  },
+  {
+   "seed": "2024",
+   "clip_cos": 0.9969,
+   "pixels_equal": false,
+   "pass": true
+  },
+  {
+   "seed": "31337",
+   "clip_cos": 0.9886,
+   "pixels_equal": false,
+   "pass": true
+  },
+  {
+   "seed": "777777",
+   "clip_cos": 0.9985,
+   "pixels_equal": false,
+   "pass": true
+  },
+  {
+   "seed": "20261123",
+   "clip_cos": 0.9833,
+   "pixels_equal": false,
+   "pass": true
+  }
+ ],
+ "min": 0.9833,
+ "all_pass": true
+}

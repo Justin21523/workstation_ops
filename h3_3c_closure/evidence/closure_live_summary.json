@@ -1,0 +1,446 @@
+{
+  "episodes": {
+    "closure": {
+      "episode_id": "50b088e3-2eec-4fcf-8f01-b84c69549966",
+      "preview_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4",
+      "assembly_output_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports/episodes/episode_0178/b05f6feb-dde0-4fb2-8ee9-c4722680effc/preview.mp4",
+      "assembly_passed": true,
+      "assembly_warnings": [
+        "speaker set changes at clip 2: review handoff",
+        "audio boundary level jump proxy >12dB between clips 1 and 2"
+      ],
+      "ffprobe_audit": {
+        "frames": 142,
+        "v_dur_s": 5.9167,
+        "a_dur_s": 5.916,
+        "av_diff_ms": 0.667,
+        "delta_gt_5ms_count": 0,
+        "delta_gt_5ms_sample": [],
+        "consecutive_dup_frames": []
+      },
+      "same_scene_join_timestamps": [
+        2.9167
+      ],
+      "cross_scene_join_timestamps": [],
+      "preview_same_scene_join_qc": {
+        "video": "/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4",
+        "join_verdict": "PASS",
+        "joins": [
+          {
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9922,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [],
+            "camera_motion_authorized": false,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "static"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "static"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.94,
+              "shift_max": 0.12,
+              "rel_width_min": 0.5
+            },
+            "shifts": {
+              "s1": 0.0023,
+              "s2": 0.0022
+            },
+            "max_shift": 0.0023,
+            "mouth_pairs": {
+              "s1": [
+                0.0313,
+                0.0312
+              ],
+              "s2": [
+                0.0042,
+                0.0025
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.0001,
+              "s2": 0.0017
+            },
+            "max_mouth_jump": 0.0017,
+            "join_index": 1,
+            "at_sec": 2.917,
+            "frame_a": 69,
+            "frame_b": 70
+          }
+        ]
+      },
+      "clips": [
+        {
+          "clip_index": 1,
+          "clip_id": "388c8352-f83a-41d0-a10d-b21814d0fec8",
+          "scene_id": "harbor_pier_dawn",
+          "workflow_role": "START",
+          "video_context": null,
+          "final_candidate_id": "ed31c980-f7de-4fd6-bf8f-06e95293eda5",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "ed31c980-f7de-4fd6-bf8f-06e95293eda5",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_50b088e32eec4fcf8f01b84c69549966/clip_001/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Look, the boats are finally back!",
+                "span": [
+                  1.22,
+                  3.3
+                ],
+                "seconds": 2.08,
+                "similarity": {
+                  "alberto": 0.196,
+                  "luca": 0.644,
+                  "marta_test": 0.046
+                },
+                "margin": 0.448,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Look! The boats are finally back!",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 1.634,
+            "speech_out": 3.3,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.03,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "human_review",
+                "own": 0.03086,
+                "others": 0.02433,
+                "reason": "the expected mouth moves, but not clearly the most"
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 0,
+            "at": "2026-12-07T00:41:12"
+          },
+          "final_qc": {
+            "candidate_id": "ed31c980-f7de-4fd6-bf8f-06e95293eda5",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_50b088e32eec4fcf8f01b84c69549966/clip_001/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "luca",
+                "text": "Look, the boats are finally back!",
+                "span": [
+                  1.22,
+                  3.3
+                ],
+                "seconds": 2.08,
+                "similarity": {
+                  "alberto": 0.196,
+                  "luca": 0.644,
+                  "marta_test": 0.046
+                },
+                "margin": 0.448,
+                "closest": "luca",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "Look! The boats are finally back!",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 1.634,
+            "speech_out": 3.3,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.03,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "human_review",
+            "mouth_turns": [
+              {
+                "expected": "s1",
+                "verdict": "human_review",
+                "own": 0.03086,
+                "others": 0.02433,
+                "reason": "the expected mouth moves, but not clearly the most"
+              }
+            ],
+            "join": "SKIP",
+            "join_detail": {},
+            "attempt": 0,
+            "at": "2026-12-07T00:41:12"
+          },
+          "trim_state": {
+            "speech_in": 1.634,
+            "speech_out": 3.3,
+            "trim_cut_frames": 90,
+            "trim_latent_path": null,
+            "video_context": null,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000001.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000001.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 90,
+              "source_context_frames": 0,
+              "trim_cut_mp4_frames": 90,
+              "latent_frames": 90,
+              "mp4_frames": 90
+            }
+          },
+          "join_qc_single": null
+        },
+        {
+          "clip_index": 2,
+          "clip_id": "d477b6d1-3b3b-40b5-b0c4-6e3a606c6f60",
+          "scene_id": "harbor_pier_dawn",
+          "workflow_role": "SPEAKER_FIX",
+          "video_context": 5,
+          "final_candidate_id": "8ea965bb-9f14-47d8-9c42-c44026df11ec",
+          "attempts": 1,
+          "rerolls": 0,
+          "first_attempt_qc": {
+            "candidate_id": "8ea965bb-9f14-47d8-9c42-c44026df11ec",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_50b088e32eec4fcf8f01b84c69549966/clip_002/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "About time, I am starving.",
+                "span": [
+                  0.0,
+                  2.62
+                ],
+                "seconds": 2.62,
+                "similarity": {
+                  "alberto": 0.587,
+                  "luca": 0.124,
+                  "marta_test": -0.025
+                },
+                "margin": 0.462,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "About time. I am starving.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.546,
+            "speech_out": 2.62,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.3,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.03517,
+                "others": 0.01252,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9789,
+              "max_shift": 0.0032,
+              "max_mouth_jump": 0.012,
+              "reasons": [],
+              "frame_a": 89,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-07T00:42:54"
+          },
+          "final_qc": {
+            "candidate_id": "8ea965bb-9f14-47d8-9c42-c44026df11ec",
+            "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_50b088e32eec4fcf8f01b84c69549966/clip_002/candidate_001_00001_.mp4",
+            "status": "REVIEW_PENDING",
+            "fail": [],
+            "text": "PASS",
+            "voice": "PASS",
+            "turns": [
+              {
+                "speaker": "alberto",
+                "text": "About time, I am starving.",
+                "span": [
+                  0.0,
+                  2.62
+                ],
+                "seconds": 2.62,
+                "similarity": {
+                  "alberto": 0.587,
+                  "luca": 0.124,
+                  "marta_test": -0.025
+                },
+                "margin": 0.462,
+                "closest": "alberto",
+                "verdict": "PASS"
+              }
+            ],
+            "asr": "About time. I am starving.",
+            "cer": 0.0,
+            "extra_chars": 0,
+            "words_complete": true,
+            "head_missing": [],
+            "tail_missing": [],
+            "speech_in": 0.546,
+            "speech_out": 2.62,
+            "extra_speech": {
+              "asr_sec": 0,
+              "vad_sec": 0.3,
+              "words": [],
+              "extra": false
+            },
+            "mouth": "PASS",
+            "mouth_turns": [
+              {
+                "expected": "s2",
+                "verdict": "PASS",
+                "own": 0.03517,
+                "others": 0.01252,
+                "reason": null
+              }
+            ],
+            "join": "PASS",
+            "join_detail": {
+              "scene_sim": 0.9789,
+              "max_shift": 0.0032,
+              "max_mouth_jump": 0.012,
+              "reasons": [],
+              "frame_a": 89,
+              "frame_b": 0
+            },
+            "attempt": 0,
+            "at": "2026-12-07T00:42:54"
+          },
+          "trim_state": {
+            "speech_in": 0.546,
+            "speech_out": 2.62,
+            "trim_cut_frames": 90,
+            "trim_latent_path": null,
+            "video_context": 5,
+            "canonical_video_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000002.mp4",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000002.safetensors",
+            "trim_metadata": {
+              "trim_cut_frames": 90,
+              "source_context_frames": 5,
+              "trim_cut_mp4_frames": 85,
+              "latent_frames": 90,
+              "mp4_frames": 85
+            }
+          },
+          "join_qc_single": {
+            "candidate_id": "8ea965bb-9f14-47d8-9c42-c44026df11ec",
+            "join_verdict": "PASS",
+            "verdict": "PASS",
+            "reasons": [],
+            "scene_sim": 0.9789,
+            "faces_a": 2,
+            "faces_b": 2,
+            "window_faces_a": 2,
+            "window_faces_b": 2,
+            "missing": [],
+            "appeared": [],
+            "authorized_appeared": [],
+            "authorized_shifts": [],
+            "camera_motion_authorized": false,
+            "camera_meta": {
+              "prev": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "static"
+              },
+              "next": {
+                "shot_size": "medium",
+                "camera_angle": "eye_level",
+                "camera_movement": "static"
+              }
+            },
+            "effective_thresholds": {
+              "scene_sim_min": 0.94,
+              "shift_max": 0.12,
+              "rel_width_min": 0.5
+            },
+            "shifts": {
+              "s1": 0.0009,
+              "s2": 0.0032
+            },
+            "max_shift": 0.0032,
+            "mouth_pairs": {
+              "s1": [
+                0.0382,
+                0.0261
+              ],
+              "s2": [
+                0.0032,
+                0.0026
+              ]
+            },
+            "mouth_jumps": {
+              "s1": 0.012,
+              "s2": 0.0005
+            },
+            "max_mouth_jump": 0.012,
+            "prev_video": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000001.mp4",
+            "next_video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_50b088e32eec4fcf8f01b84c69549966/clip_002/candidate_001_00001_.mp4",
+            "frame_a": 89,
+            "frame_b": 0,
+            "cut_prev": 3.75,
+            "cut_next": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "renders_used_total": 2,
+  "render_cap": 4,
+  "discord_before": 671,
+  "discord_after": 671,
+  "discord_delta": 0,
+  "final_safety": {
+    "health": "ok",
+    "mem_available_gib": 34.33,
+    "oom_count": 0
+  }
+}

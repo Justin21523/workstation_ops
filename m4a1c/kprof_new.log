@@ -1,0 +1,4 @@
+start --listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp rof.service; invocation ID: ace7587377714f5bbb318cb98c2c7996
+rep 0 125.9 [('MiniMaxH3ReferenceToVideo', 6.78, None), ('SamplerCustomAdvanced', 110.07, 5.278), ('VAEDecode', 7.46, None)]
+rep 1 118.6 [('MiniMaxH3ReferenceToVideo', 5.86, None), ('SamplerCustomAdvanced', 102.43, 4.97), ('VAEDecode', 7.38, None)]
+profile json exists: True

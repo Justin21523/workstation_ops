@@ -1,0 +1,189 @@
+{
+ "group": "m13_6e_warm",
+ "profile": "iq3s",
+ "n_clips": 3,
+ "agents": [],
+ "parent_candidate": "f2ff267b-d220-4fa1-82f8-0b14477f30f3",
+ "t_start": 1796216843.4856226,
+ "swap_used0_kib": 3156116,
+ "memavail0_kib": 41808908,
+ "cg0": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 9
+  }
+ },
+ "journal_since": "2026-12-02 21:07:23",
+ "render_running_at": 1796216843.8112543,
+ "renders_done_at": 1796217123.7516148,
+ "t_end": 1796217123.751714,
+ "clips": [
+  {
+   "rejected_cand": 75,
+   "t_request": 1796216843.7389123,
+   "http": 200,
+   "t_response": 1796216843.7736437,
+   "plan_submit_s": 0.1,
+   "resp_keys": {
+    "status": "rejected",
+    "candidate_id": "8101c369-2c73-44ee-9965-1e0b045b1ce8",
+    "auto_run_id": null,
+    "auto_candidate_id": null,
+    "auto_status": "MANUAL_WAITING",
+    "candidate_status": "REJECTED",
+    "clip_status": "PROMPT_READY"
+   },
+   "reroll_http": 202,
+   "reroll_job_status": "SUBMITTED",
+   "t_reroll": 1796216843.8098388,
+   "candidate_number": 76,
+   "candidate_id": "4ca3bbeb-ae35-497f-bef6-514c8ca1b87d",
+   "seed": 3865369594162933326,
+   "external_job_id": "e455f73c-e62e-46bd-a2d7-ed6b55f20999",
+   "canonical_candidate_id": null,
+   "seen_running_at": 1796216843.811192,
+   "status": "success",
+   "completed": true,
+   "exec_start": 1796216843.806,
+   "exec_end": 1796216938.304,
+   "exec_s": 94.5,
+   "h3_candidate_status": "REVIEW_PENDING",
+   "t_synced": 1796216939.5757794
+  },
+  {
+   "rejected_cand": 76,
+   "t_request": 1796216939.576487,
+   "http": 200,
+   "t_response": 1796216939.6061263,
+   "plan_submit_s": 0.1,
+   "resp_keys": {
+    "status": "rejected",
+    "candidate_id": "4ca3bbeb-ae35-497f-bef6-514c8ca1b87d",
+    "auto_run_id": null,
+    "auto_candidate_id": null,
+    "auto_status": "MANUAL_WAITING",
+    "candidate_status": "REJECTED",
+    "clip_status": "PROMPT_READY"
+   },
+   "reroll_http": 202,
+   "reroll_job_status": "SUBMITTED",
+   "t_reroll": 1796216939.6563666,
+   "candidate_number": 77,
+   "candidate_id": "b6233fa3-9d1e-4018-87b2-9b189a7a5d72",
+   "seed": 2000630318705923430,
+   "external_job_id": "918c09c2-c754-496e-81d4-ee2e4a78fe55",
+   "canonical_candidate_id": null,
+   "status": "success",
+   "completed": true,
+   "exec_start": 1796216939.647,
+   "exec_end": 1796217029.542,
+   "exec_s": 89.89,
+   "h3_candidate_status": "REVIEW_PENDING",
+   "t_synced": 1796217030.842206
+  },
+  {
+   "rejected_cand": 77,
+   "t_request": 1796217030.8428726,
+   "http": 200,
+   "t_response": 1796217030.8676026,
+   "plan_submit_s": 0.1,
+   "resp_keys": {
+    "status": "rejected",
+    "candidate_id": "b6233fa3-9d1e-4018-87b2-9b189a7a5d72",
+    "auto_run_id": null,
+    "auto_candidate_id": null,
+    "auto_status": "MANUAL_WAITING",
+    "candidate_status": "REJECTED",
+    "clip_status": "PROMPT_READY"
+   },
+   "reroll_http": 202,
+   "reroll_job_status": "SUBMITTED",
+   "t_reroll": 1796217030.9002094,
+   "candidate_number": 78,
+   "candidate_id": "0fdfe86f-05d1-4e46-ac5c-bd5ac45dacba",
+   "seed": 4174500121166516325,
+   "external_job_id": "e7658a8b-c438-4354-a0c4-893334391504",
+   "canonical_candidate_id": null,
+   "status": "success",
+   "completed": true,
+   "exec_start": 1796217030.896,
+   "exec_end": 1796217121.839,
+   "exec_s": 90.94,
+   "h3_candidate_status": "REVIEW_PENDING",
+   "t_synced": 1796217123.7514777
+  }
+ ],
+ "agents_res": [],
+ "swap_used1_kib": 6314896,
+ "cg1": {
+  "ai-llm": {
+   "low": 0,
+   "high": 5208,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 9
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 5
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 11
+  }
+ },
+ "oom_kernel_lines": 0
+}

@@ -1,0 +1,108 @@
+{
+ "verdict": "FAIL",
+ "round": 4,
+ "ts": "2026-12-07 23:19:10",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   800,
+   72151770,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   912,
+   79853933,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 0,
+   "stdout": "=== HEADER ===\nSource: /home/justin/Downloads\n  Top-level files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=13 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=0\n",
+   "stderr": "",
+   "seconds": 0.1,
+   "peak_rss_kb": 20964,
+   "memavail_before_kb": 41977700,
+   "memavail_after_kb": 41973020,
+   "lease": null,
+   "out_files": [],
+   "text": "=== HEADER ===\nSource: /home/justin/Downloads\n  Top-level files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=13 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=0\n",
+   "label": "pos1",
+   "cmd": "--source /work/tool_factory/backup-audit/snap/home/justin/Downloads --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "FAIL",
+   "problems": [
+    "輸出缺少預期字串「m15_1_20261207_224028_ev_rehearsal-audit4_20261207_200955_」"
+   ]
+  },
+  {
+   "rc": 0,
+   "stdout": "=== HEADER ===\nSource: /home/justin/Downloads\n  Top-level files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  FAIL  only in mirror, missing SHA256SUMS\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=13 OK_MIRROR_ONLY=1 KNOWN=0 FAIL=1\n",
+   "stderr": "",
+   "seconds": 0.101,
+   "peak_rss_kb": 20728,
+   "memavail_before_kb": 41975444,
+   "memavail_after_kb": 41974132,
+   "lease": null,
+   "out_files": [],
+   "text": "=== HEADER ===\nSource: /home/justin/Downloads\n  Top-level files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  FAIL  only in mirror, missing SHA256SUMS\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=13 OK_MIRROR_ONLY=1 KNOWN=0 FAIL=1\n",
+   "label": "pos2",
+   "cmd": "--source /work/tool_factory/backup-audit/snap/home/justin/Downloads --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror --known /work/tool_factory/backup-audit/snap/home/justin/Downloads/known_incomplete.json",
+   "verdict": "FAIL",
+   "problems": [
+    "輸出缺少預期字串「m15_1_20261207_224028_ev_rehearsal-audit4_20261207_200955_」"
+   ]
+  },
+  {
+   "rc": 0,
+   "stdout": "=== HEADER ===\nSource: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK  verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=14 OK_MIRROR_ONLY=0 KNOWN=1 FAIL=0\n",
+   "stderr": "",
+   "seconds": 0.108,
+   "peak_rss_kb": 20364,
+   "memavail_before_kb": 41971904,
+   "memavail_after_kb": 41977728,
+   "lease": null,
+   "out_files": [],
+   "text": "=== HEADER ===\nSource: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK  verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=14 OK_MIRROR_ONLY=0 KNOWN=1 FAIL=0\n",
+   "label": "pos3",
+   "cmd": "--source /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  },
+  {
+   "rc": 0,
+   "stdout": "=== HEADER ===\nSource: /home/justin/Downloads\n  Top-level files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=13 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=0\n",
+   "stderr": "",
+   "seconds": 0.101,
+   "peak_rss_kb": 21128,
+   "memavail_before_kb": 41976004,
+   "memavail_after_kb": 41967920,
+   "lease": null,
+   "out_files": [],
+   "text": "=== HEADER ===\nSource: /home/justin/Downloads\n  Top-level files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Top-level files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\n\n=== PER-GROUP STATUS ===\nagent_tool_backup-audit_20261207_222721_  OK  verified\nagent_tool_backup-audit_20261207_223840_  OK  verified\nm14_1_rebuild_20261207_224646_  OK  verified\nm14_2_final_20261207_131423_  OK  verified\nm14_3_20261207_135229_  OK  verified\nm14_3b_20261207_140847_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=13 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=0\n",
+   "label": "neg1",
+   "cmd": "--source /work/tool_factory/backup-audit/snap/home/justin/Downloads --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  }
+ ],
+ "mutants": [
+  {
+   "id": "tamper",
+   "desc": "竄改 agent_tool_backup-audit_20261207_222721_SKILL.md 的內容（SHA256SUMS 仍是舊值）",
+   "caught": true,
+   "why": "agent_tool_backup-audit_20261207_222721_  FAIL  checksum mismatch",
+   "rc": 0,
+   "output_tail": "7_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=12 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=1\n"
+  },
+  {
+   "id": "delete",
+   "desc": "刪除 agent_tool_backup-audit_20261207_222721_SKILL.md（SHA256SUMS 仍列著它）",
+   "caught": true,
+   "why": "agent_tool_backup-audit_20261207_222721_  FAIL  checksum mismatch",
+   "rc": 0,
+   "output_tail": "7_  OK  verified\nm14_3b_20261207_143111_  OK  verified\nm14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).\nm14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified\nm14_4_20261207_175007_  OK  verified\nm14_5_20261207_185530_  OK  verified\nm14_5_20261207_192448_  OK  verified\nm14_closure_20261207_192437_  OK  verified\nm15_1_20261207_224028_  OK  verified\nm40b2_rebuild_20261207_224646_  OK  verified\n\n=== NON-CONFORMING ===\nSource: 0 files\nMirror: 0 files\n\nSUMMARY OK=12 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=1\n"
+  }
+ ],
+ "seconds": 1.7
+}

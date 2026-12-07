@@ -1,0 +1,16 @@
+tools.tool_search.enabled 'true' str
+model keys ['base_url', 'context_length', 'default', 'max_tokens', 'provider']
+providers ['local-ollama']
+gateway = {'multiplex_profiles': True}
+platform_toolsets = {'discord': ['hermes-discord-minimal']}
+discord = None
+toolsets = ['hermes-cli']
+agent = {'max_turns': 100, 'gateway_timeout': 1800, 'restart_drain_timeout': 120, 'api_max_retries': 3, 'service_tier': '', 'tool_use_enforcement': 'always', 'gateway_timeout_warning': 1200, 'clarify_timeout': 1200, 'gateway_notify_interval': 60, 'gateway_auto_continue_freshness': 3600, 'image_input_mode': 'auto', 'disabled_toolsets': [], 'reasoning_effort': 'none', 'verbose': False}
+approvals = {'destructive_slash_confirm': False, 'mode': 'smart'}
+skills = None
+web = {'backend': ''}
+memory = None
+curator = None
+plugins = None
+known_plugin_toolsets = None
+local-ollama refs 1

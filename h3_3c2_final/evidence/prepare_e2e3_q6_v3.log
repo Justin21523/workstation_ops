@@ -1,0 +1,110 @@
+[CYDONIA] Reusing existing script (words=877, turns=43)
+[LLM] switching -> q6 ...
+ai-llm: stopping iq3s
+ai-llm: switched to q6 in 16.5 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+active profile: q6 (ai-llm-q6.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "models": [
+        {
+            "name": "qwen-local",
+            "model": "qwen-local",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+                ""
+            ],
+            "capabilities": [
+                "completion"
+            ],
+            "parameters": "",
+            "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                    ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+            }
+        }
+    ],
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "aliases": [
+                "qwen-local"
+            ],
+            "tags": [],
+            "object": "model",
+            "created": 1796534090,
+            "owned_by": "llamacpp",
+            "meta": {
+                "vocab_type": 2,
+                "n_vocab": 248320,
+                "n_ctx": 131072,
+                "n_ctx_train": 262144,
+                "n_embd": 5120,
+                "n_params": 27320697856,
+                "size": 21972680704
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 31231 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          18          36           0           8          43
+Swap:             15          11           4
+[Q6 DRYRUN STATS] {"expanded_clips_count": 95, "planned_clips_count": 26, "max_frames": 141, "estimated_runtime_sec": 462.46, "shot_size_count": 6, "shot_sizes": {"medium": 30, "medium_wide": 18, "wide": 17, "medium_close_up": 15, "close_up": 8, "over_the_shoulder": 7}, "camera_angle_count": 3, "camera_angles": {"eye_level": 62, "low_angle": 18, "over_the_shoulder": 15}, "camera_movement_count": 6, "camera_movements": {"push_in": 30, "pull_out": 18, "tilt_up": 17, "orbit_left": 15, "gentle_handheld": 8, "pan_right": 7}, "empty_clip_indices": [1, 33], "cross_scene_entries": [{"clip_index": 1, "scene_id": "harbor_stone_pier_dawn", "transition_style": "fade_black"}, {"clip_index": 2, "scene_id": "harbor_stone_pier_dawn", "transition_style": "dissolve"}, {"clip_index": 33, "scene_id": "lighthouse_cliffside_steps_afternoon", "transition_style": "fade_black"}, {"clip_index": 34, "scene_id": "lighthouse_cliffside_steps_afternoon", "transition_style": "dissolve"}, {"clip_index": 67, "scene_id": "marta_farmhouse_kitchen_night", "transition_style": "fade_black"}], "validation_issues": []}
+[Q6 LIVE INGEST] {"expanded_clips_count": 95, "planned_clips_count": 46, "max_frames": 141, "estimated_runtime_sec": 461.75, "shot_size_count": 6, "shot_sizes": {"wide": 15, "medium": 17, "medium_wide": 23, "medium_close_up": 13, "over_the_shoulder": 11, "close_up": 16}, "camera_angle_count": 3, "camera_angles": {"eye_level": 69, "low_angle": 14, "over_the_shoulder": 12}, "camera_movement_count": 9, "camera_movements": {"static": 25, "push_in": 12, "pull_out": 15, "tracking": 3, "tilt_up": 14, "orbit_left": 12, "pan_right": 7, "pan_left": 2, "gentle_handheld": 5}, "empty_clip_indices": [1, 33], "cross_scene_entries": [{"clip_index": 1, "scene_id": "harbor_stone_pier_dawn", "transition_style": "fade_black"}, {"clip_index": 2, "scene_id": "harbor_stone_pier_dawn", "transition_style": "dissolve"}, {"clip_index": 33, "scene_id": "lighthouse_cliffside_steps_afternoon", "transition_style": "fade_black"}, {"clip_index": 34, "scene_id": "lighthouse_cliffside_steps_afternoon", "transition_style": "dissolve"}, {"clip_index": 67, "scene_id": "marta_farmhouse_kitchen_night", "transition_style": "fade_black"}], "validation_issues": []}
+[LLM] switching -> iq3s ...
+ai-llm: stopping q6
+ai-llm: switched to iq3s in 313.5 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+active profile: iq3s (ai-llm-iq3s.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "object": "model",
+            "status": {
+                "value": "loaded"
+            },
+            "meta": {
+                "n_ctx": 262144
+            },
+            "architecture": {
+                "input_modalities": [
+                    "text",
+                    "image"
+                ],
+                "output_modalities": [
+                    "text"
+                ]
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 29829 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          22           0           4          43          39
+Swap:             15          11           4
+[STEP 1 DONE] {"live_episode_id": "918ee7f0-e1e1-4220-b38b-e6faa4bc2c15", "hermes_gateway": "active", "discord_delta": 0, "spoken_words": 877, "spoken_turns": 43}

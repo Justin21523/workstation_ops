@@ -1,0 +1,155 @@
+1795445768.299750 justin-Computer systemd[3296]: Started ai-comfyui-prof.service - [systemd-run] /mnt/c/ai_tools/comfyui-next/venv/bin/python main.py --listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp --disable-comfy-compiler.
+1795445768.503017 justin-Computer python[3314436]: [INFO] setup plugin alembic.autogenerate.schemas
+1795445768.503699 justin-Computer python[3314436]: [INFO] setup plugin alembic.autogenerate.tables
+1795445768.503699 justin-Computer python[3314436]: [INFO] setup plugin alembic.autogenerate.types
+1795445768.503699 justin-Computer python[3314436]: [INFO] setup plugin alembic.autogenerate.constraints
+1795445768.503699 justin-Computer python[3314436]: [INFO] setup plugin alembic.autogenerate.defaults
+1795445768.503699 justin-Computer python[3314436]: [INFO] setup plugin alembic.autogenerate.comments
+1795445768.503699 justin-Computer python[3314436]: [INFO] setup plugin alembic.ext.checkconstraint_byname
+1795445768.567683 justin-Computer python[3314436]: [INFO] Set cuda device to: 0
+1795445768.568220 justin-Computer python[3314436]: [INFO] Adding extra search path checkpoints /mnt/c/ai_models/diffusion/stable-diffusion/checkpoints
+1795445768.568256 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora
+1795445768.568256 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora/sdxl
+1795445768.568256 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora/ltxv/ltx2
+1795445768.568297 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora/video
+1795445768.568297 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/intrinsic_loras
+1795445768.568297 justin-Computer python[3314436]: [INFO] Adding extra search path diffusers /mnt/c/ai_models/diffusion/stable-diffusion
+1795445768.568297 justin-Computer python[3314436]: [INFO] Adding extra search path hypernetworks /mnt/c/ai_models/diffusion/hypernetworks
+1795445768.568297 justin-Computer python[3314436]: [INFO] Adding extra search path depth_models /mnt/c/ai_models/vision/depth
+1795445768.568361 justin-Computer python[3314436]: [INFO] Adding extra search path diffusion_models /mnt/c/ai_models/video/minimax-h3/comfyui/diffusion_models
+1795445768.568361 justin-Computer python[3314436]: [INFO] Adding extra search path text_encoders /mnt/c/ai_models/video/minimax-h3/comfyui/text_encoders
+1795445768.568361 justin-Computer python[3314436]: [INFO] Adding extra search path vae /mnt/c/ai_models/video/minimax-h3/comfyui/vae
+1795445768.568361 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/video/minimax-h3/comfyui/loras
+1795445768.568361 justin-Computer python[3314436]: [INFO] Adding extra search path embeddings /mnt/c/ai_models/video/minimax-h3/comfyui/embeddings
+1795445768.568726 justin-Computer python[3314436]: [INFO] Adding extra search path checkpoints /mnt/c/ai_models/diffusion/stable-diffusion/checkpoints
+1795445768.568743 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora
+1795445768.568750 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora/sdxl
+1795445768.568757 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora/ltxv/ltx2
+1795445768.568764 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/lora/video
+1795445768.568779 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/diffusion/intrinsic_loras
+1795445768.568786 justin-Computer python[3314436]: [INFO] Adding extra search path diffusers /mnt/c/ai_models/diffusion/stable-diffusion
+1795445768.568793 justin-Computer python[3314436]: [INFO] Adding extra search path hypernetworks /mnt/c/ai_models/diffusion/hypernetworks
+1795445768.568800 justin-Computer python[3314436]: [INFO] Adding extra search path depth_models /mnt/c/ai_models/vision/depth
+1795445768.568807 justin-Computer python[3314436]: [INFO] Adding extra search path diffusion_models /mnt/c/ai_models/video/minimax-h3/comfyui/diffusion_models
+1795445768.568814 justin-Computer python[3314436]: [INFO] Adding extra search path text_encoders /mnt/c/ai_models/video/minimax-h3/comfyui/text_encoders
+1795445768.568823 justin-Computer python[3314436]: [INFO] Adding extra search path vae /mnt/c/ai_models/video/minimax-h3/comfyui/vae
+1795445768.568830 justin-Computer python[3314436]: [INFO] Adding extra search path loras /mnt/c/ai_models/video/minimax-h3/comfyui/loras
+1795445768.568837 justin-Computer python[3314436]: [INFO] Adding extra search path embeddings /mnt/c/ai_models/video/minimax-h3/comfyui/embeddings
+1795445768.568849 justin-Computer python[3314436]: [INFO] Setting output directory to: /mnt/c/ai_tools/comfyui/output
+1795445768.568863 justin-Computer python[3314436]: [INFO] Setting input directory to: /mnt/c/ai_tools/comfyui/input
+1795445770.384976 justin-Computer python[3314436]: [INFO] Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+1795445770.384976 justin-Computer python[3314436]: [INFO] Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+1795445770.385394 justin-Computer python[3314436]: [INFO] Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+1795445770.385394 justin-Computer python[3314436]: [INFO] Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_attention']}
+1795445770.385441 justin-Computer python[3314436]: [INFO] Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_hit_on_mesh', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_attention']}
+1795445770.389524 justin-Computer python[3314436]: [INFO] Checkpoint files will always be loaded safely.
+1795445770.457076 justin-Computer python[3314436]: [INFO] Total VRAM 15842 MB, total RAM 49152 MB
+1795445770.457182 justin-Computer python[3314436]: [INFO] RAM limited by cgroup to 49152 MB (host has 63454 MB)
+1795445770.457201 justin-Computer python[3314436]: [INFO] pytorch version: 2.14.1+cu130
+1795445770.457331 justin-Computer python[3314436]: [INFO] Set vram state to: NORMAL_VRAM
+1795445770.457397 justin-Computer python[3314436]: [INFO] Device: cuda:0 NVIDIA GeForce RTX 5080 : cudaMallocAsync
+1795445770.457466 justin-Computer python[3314436]: [INFO] Using async weight offloading with 2 streams
+1795445770.511907 justin-Computer python[3314436]: [INFO] Using pytorch attention
+1795445771.971988 justin-Computer python[3314436]: [INFO] aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 5080 (VRAM: 15841 MB)
+1795445771.972205 justin-Computer python[3314436]: [INFO] DynamicVRAM support detected and enabled
+1795445771.972205 justin-Computer python[3314436]: [INFO] Python version: 3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]
+1795445771.972205 justin-Computer python[3314436]: [INFO] ComfyUI version: 0.46.2
+1795445771.972418 justin-Computer python[3314436]: [INFO] comfy-aimdo version: 0.6.0
+1795445771.972855 justin-Computer python[3314436]: [INFO] comfy-kitchen version: 0.2.41
+1795445771.972882 justin-Computer python[3314436]: [INFO] Setting temp directory to: /mnt/c/ai_tools/comfyui/temp/temp
+1795445771.974471 justin-Computer python[3314436]: [INFO] comfyui-frontend-package version: 1.59.6
+1795445771.974499 justin-Computer python[3314436]: [INFO] comfyui-workflow-templates version: 0.11.114
+1795445771.974499 justin-Computer python[3314436]: [INFO] comfyui-embedded-docs version: 0.5.17
+1795445771.974515 justin-Computer python[3314436]: [INFO] comfy-aimdo version: 0.6.0
+1795445771.974523 justin-Computer python[3314436]: [INFO] comfy-kitchen version: 0.2.41
+1795445771.974758 justin-Computer python[3314436]: [INFO] [Prompt Server] web root: /mnt/c/ai_tools/comfyui-next/venv/lib/python3.12/site-packages/comfyui_frontend_package/static
+1795445771.975156 justin-Computer python[3314436]: [INFO] Asset seeder disabled
+1795445772.231029 justin-Computer python[3314436]: [INFO] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+1795445772.269960 justin-Computer python[3314436]: [INFO] h3_motion_context: nodes registered. ComfyUI patches install on the first run of a Motion Context node.
+1795445772.270767 justin-Computer python[3314436]: [INFO]
+1795445772.270767 justin-Computer python[3314436]: Import times for custom nodes:
+1795445772.270809 justin-Computer python[3314436]: [INFO]    0.0 seconds: /mnt/c/ai_tools/comfyui-next/custom_nodes/websocket_image_save.py
+1795445772.270809 justin-Computer python[3314436]: [INFO]    0.0 seconds: /mnt/c/ai_tools/comfyui-next/custom_nodes/ComfyUI-H3-Motion-Context
+1795445772.270809 justin-Computer python[3314436]: [INFO]
+1795445772.483228 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445772.483335 justin-Computer python[3314436]: [INFO] ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+1795445772.483557 justin-Computer python[3314436]: [INFO] Starting server
+1795445772.483689 justin-Computer python[3314436]: [INFO] To see the GUI go to: http://127.0.0.1:8188
+1795445772.867971 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445774.903194 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445776.938621 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445778.973672 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445781.007684 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445783.042034 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445785.078943 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445787.221307 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445787.412614 justin-Computer python[3314436]: [INFO] got prompt
+1795445787.568994 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/vae/minimax_h3_audio_vae_fp32.safetensors']
+1795445787.592121 justin-Computer python[3314436]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+1795445787.596148 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/vae/minimax_h3_video_vae_fp16.safetensors']
+1795445787.672936 justin-Computer python[3314436]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+1795445787.682352 justin-Computer python[3314436]: [INFO] Found quantization metadata version 1
+1795445787.682698 justin-Computer python[3314436]: [INFO] Using MixedPrecisionOps for text encoder
+1795445787.864209 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors']
+1795445788.014244 justin-Computer python[3314436]: [INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+1795445788.037006 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3VideoVAE
+1795445788.067812 justin-Computer python[3314436]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+1795445788.544653 justin-Computer python[3314436]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+1795445788.609743 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3AudioVAE
+1795445788.637719 justin-Computer python[3314436]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+1795445789.007036 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3TEModel_
+1795445789.047941 justin-Computer python[3314436]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+1795445794.606850 justin-Computer python[3314436]: [INFO] Found quantization metadata version 1
+1795445794.606850 justin-Computer python[3314436]: [INFO] Detected mixed precision quantization
+1795445794.607137 justin-Computer python[3314436]: [INFO] Using mixed precision operations
+1795445794.607137 justin-Computer python[3314436]: [INFO] Native ops: nvfp4, convrot_w4a4, w6a8_int8, float8_e5m2, int8_tensorwise, float8_e4m3fn, mxfp8, asym_w4a8_int8
+1795445794.613341 justin-Computer python[3314436]: [INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+1795445794.614531 justin-Computer python[3314436]: [INFO] model_type FLOW_AV
+1795445794.614682 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors']
+1795445794.648666 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3
+1795445794.888175 justin-Computer python[3314436]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+1795445899.840358 justin-Computer python[3314436]: [1.5K blob data]
+1795445899.856425 justin-Computer python[3314436]: [INFO] h3_motion_context: saved AV latent to /mnt/c/ai_tools/comfyui/output/h3_studio/latents/ep_af7a4820ba3b4657ad9f4d2f79145d0a/clip_001/candidate_063_00001.safetensors (video (1, 24, 37, 26, 46), audio (1, 32, 2, 207))
+1795445899.885843 justin-Computer python[3314436]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+1795445900.106495 justin-Computer python[3314436]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+1795445907.966282 justin-Computer python[3314436]: [INFO] Prompt executed in 120.55 seconds
+1795445908.012911 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445909.018329 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795445909.219949 justin-Computer python[3314436]: [INFO] got prompt
+1795445909.360795 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/vae/minimax_h3_audio_vae_fp32.safetensors']
+1795445909.382604 justin-Computer python[3314436]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+1795445909.386947 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/vae/minimax_h3_video_vae_fp16.safetensors']
+1795445909.439750 justin-Computer python[3314436]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+1795445909.449937 justin-Computer python[3314436]: [INFO] Found quantization metadata version 1
+1795445909.450299 justin-Computer python[3314436]: [INFO] Using MixedPrecisionOps for text encoder
+1795445909.633818 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors']
+1795445909.780044 justin-Computer python[3314436]: [INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+1795445909.857695 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3VideoVAE
+1795445909.877120 justin-Computer python[3314436]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+1795445910.077130 justin-Computer python[3314436]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+1795445910.123907 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3AudioVAE
+1795445910.153177 justin-Computer python[3314436]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+1795445910.425789 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3TEModel_
+1795445910.468734 justin-Computer python[3314436]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+1795445915.925771 justin-Computer python[3314436]: [INFO] Found quantization metadata version 1
+1795445915.925771 justin-Computer python[3314436]: [INFO] Detected mixed precision quantization
+1795445915.926176 justin-Computer python[3314436]: [INFO] Using mixed precision operations
+1795445915.926176 justin-Computer python[3314436]: [INFO] Native ops: nvfp4, convrot_w4a4, w6a8_int8, float8_e5m2, int8_tensorwise, float8_e4m3fn, mxfp8, asym_w4a8_int8
+1795445915.938476 justin-Computer python[3314436]: [INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+1795445915.941424 justin-Computer python[3314436]: [INFO] model_type FLOW_AV
+1795445915.942557 justin-Computer python[3314436]: [INFO] Model storage policy: fast_disk=True paths=['/mnt/c/ai_models/video/minimax-h3/comfyui/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors']
+1795445916.069507 justin-Computer python[3314436]: [INFO] Requested to load MiniMaxH3
+1795445916.105335 justin-Computer python[3314436]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+1795446020.447709 justin-Computer python[3314436]: [1.5K blob data]
+1795446020.457698 justin-Computer python[3314436]: [INFO] h3_motion_context: saved AV latent to /mnt/c/ai_tools/comfyui/output/h3_studio/latents/ep_af7a4820ba3b4657ad9f4d2f79145d0a/clip_001/candidate_064_00001.safetensors (video (1, 24, 37, 26, 46), audio (1, 32, 2, 207))
+1795446020.487466 justin-Computer python[3314436]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+1795446020.685688 justin-Computer python[3314436]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+1795446028.554526 justin-Computer python[3314436]: [INFO] Prompt executed in 119.33 seconds
+1795446028.601499 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446030.765619 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446032.767424 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446034.768874 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446036.770907 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446038.773065 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446040.774398 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.
+1795446042.776192 justin-Computer python[3314436]: [INFO] Using RAM pressure cache.

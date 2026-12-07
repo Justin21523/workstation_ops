@@ -1,0 +1,1458 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+..................EEEEEEEEEEE.................F.........EEEEE.EE........ [ 66%]
+................................................................EEEEEEEE [ 69%]
+EEEEEEEEEEEEEEEEEEEEE.FEEEEEEEFEEEEEEEssssssssssssssssssssssssssss...... [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+................................s..........s............................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........                                                                 [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_unvalidated_p10_set_is_refused_in_production_selection _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_unvalidated_p10_set_is_re0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_a_new_scene_clip2_selects_start_and_inherits_no_latent _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_a_new_scene_clip2_selects0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_b_same_scene_continue_loads_approved_canonical_parent _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_b_same_scene_continue_loa0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+____ ERROR at setup of test_c_speaker_fix_5ctx_path_injects_audio5_video22 _____
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_c_speaker_fix_5ctx_path_i0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_d_unapproved_parent_blocks_before_any_fake_prompt[candidate_rejected] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_d_unapproved_parent_block0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_d_unapproved_parent_blocks_before_any_fake_prompt[clip_not_accepted] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_d_unapproved_parent_block1')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_d_unapproved_parent_blocks_before_any_fake_prompt[no_canonical] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_d_unapproved_parent_block2')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_new_scene_id-extra0-START] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_prepared_prompt_matches_a0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_same_scene_id-extra1-CONTINUE] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_prepared_prompt_matches_a1')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_slots_follow_reference_authority_and_outputs_avoid_canonical _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_slots_follow_reference_au0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+__ ERROR at setup of test_template_sha_mismatch_blocks_before_any_fake_prompt __
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_template_sha_mismatch_blo0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_all_p10_manifests_validate_against_production_templates _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_all_p10_manifests_validat0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_____ ERROR at setup of test_template_sha_pin_rejects_a_modified_template ______
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_template_sha_pin_rejects_0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_ ERROR at setup of test_new_scene_start_at_clip_gt_1_selects_start_and_builds_prompt _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_new_scene_start_at_clip_g0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+____ ERROR at setup of test_normal_continue_loads_approved_canonical_parent ____
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_normal_continue_loads_app0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_______ ERROR at setup of test_speaker_fix_retry_selects_audio_context_5 _______
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_speaker_fix_retry_selects0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_________ ERROR at setup of test_injector_rejects_non_n_minus_1_parent _________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_injector_rejects_non_n_mi0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_ ERROR at setup of test_slot_numbers_come_from_reference_authority_not_position _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-24/test_slot_numbers_come_from_re0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+______ ERROR at setup of test_attended_policy_values_and_hard_constraint _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ ERROR at setup of test_golden_baseline_would_be_stopped_by_attended_policy __
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw0] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw1] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw2] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw3] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw4] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw5] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_guard_sustained_psi_needs_the_full_window _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______________ ERROR at setup of test_guard_sustained_swapin_rate ______________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_guard_never_kills_only_interrupts ___________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[True-True-True-success-GUARD_STOPPED] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[True-False-True-success-RECOVERY_REQUIRED] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[False-None-False-success-SENSOR_FAILURE] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[False-None-True-error-COMFY_ERROR] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____ ERROR at setup of test_run_classification[False-None-True-success-OK] _____
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ ERROR at setup of test_guard_fired_run_is_never_valid_for_speed_in_source ___
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_confirm_interrupt_requires_idle_queue_and_stopped_job _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_confirm_interrupt_reports_unconfirmed_when_queue_never_converges _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__________ ERROR at setup of test_warm_without_seed_offset_is_refused __________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_cold_with_seed_offset_is_refused ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______ ERROR at setup of test_gpu_is_bound_by_bus_id_and_identity_checked ______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_sensor_errors_make_the_run_unsafe ___________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_sampling_gap_or_too_few_samples_is_unsafe _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_sampler_thread_records_exceptions_instead_of_hiding_them _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________________ ERROR at setup of test_stop_plan_never_kills _________________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_stop_plan_refuses_when_queue_busy ___________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_generated_launchers_have_no_pgrep_or_kill _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______ ERROR at setup of test_summary_contains_swapin_nvme_peak_and_mlock ______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb184b20f0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_____ ERROR at setup of test_cold_requires_a_process_that_has_run_nothing ______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_first_job_of_a_fresh_process_can_never_be_called_warm _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___ ERROR at setup of test_warm_needs_a_prior_successful_job_in_this_process ___
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______________ ERROR at setup of test_unknown_label_is_rejected _______________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_refuses_a_warm_label_on_a_fresh_process_before_submitting _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_diff_vs_golden_ignores_prefix_but_reports_a_seed_change _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_plan_output_is_labelled_as_plan_stage_and_names_the_planned_seed _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____ ERROR at setup of test_reclassify_writes_notes_and_never_edits_summary ____
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb24cd6c60>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ ERROR at setup of test_each_variant_changes_exactly_one_thing_vs_baseline ___
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb262503b0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_baseline_flags_equal_the_golden_running_process_flags _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb262503b0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______________ ERROR at setup of test_flag_mismatch_is_detected _______________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb262503b0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_contradictory_combinations_are_documented_not_tested __
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb262503b0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+________ ERROR at setup of test_summarize_rows_peaks_and_throttle_time _________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb262503b0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_warm_run_with_cached_sampler_is_flagged_invalid_for_speed _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x70bb262503b0>
+path = '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+=================================== FAILURES ===================================
+______________ test_cydonia_asset_size_matches_disk_when_present _______________
+
+    def test_cydonia_asset_size_matches_disk_when_present() -> None:
+        m = LLMProfileRegistry.load_builtin().get(LLMRole.CREATIVE_WRITER)
+        path = Path(m.model.path)
+>       assert path.is_file(), f"BLOCKED: {path} not found"
+E       AssertionError: BLOCKED: /mnt/c/ai_models/language/llm/Cydonia-24B-v4.3-GGUF/TheDrummer_Cydonia-24B-v4.3-Q6_K_L.gguf not found
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/mnt/c/ai_models/language/llm/Cydonia-24B-v4.3-GGUF/TheDrummer_Cydonia-24B-v4.3-Q6_K_L.gguf').is_file
+
+tests/test_p11_llm_profile_contract.py:40: AssertionError
+_______________________ test_p12_tools_pass_under_ai_env _______________________
+
+    def test_p12_tools_pass_under_ai_env():
+        assert AI_ENV_PY.is_file(), f"BLOCKED: {AI_ENV_PY} not found"
+        r = subprocess.run([str(AI_ENV_PY), "-m", "pytest", str(TESTS), "-q", "-p", "no:cacheprovider"],
+                           capture_output=True, text=True, timeout=300)
+>       assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-1000:]
+E       AssertionError: ImportError while loading conftest '/mnt/c/ai_projects/minimax-h3-comfyui/backend/tests/conftest.py'.
+E         tests/conftest.py:17: in <module>
+E             from h3_studio.core.config import AppSettings
+E         E   ModuleNotFoundError: No module named 'h3_studio'
+E         
+E       assert 4 == 0
+E        +  where 4 = CompletedProcess(args=['/home/justin/miniconda3/envs/ai_env/bin/python', '-m', 'pytest', '/mnt/c/ai_projects/minimax-h...n <module>\n    from h3_studio.core.config import AppSettings\nE   ModuleNotFoundError: No module named 'h3_studio'\n").returncode
+
+tests/test_p12_1_tools_via_ai_env.py:19: AssertionError
+___________ test_run_source_reports_effective_seed_and_comparability ___________
+
+    def test_run_source_reports_effective_seed_and_comparability():
+>       src = (ROOT / "p12_bench.py").read_text()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_p12_2_runner_evidence.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py'
+
+/home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /mnt/c/ai_projects/minimax-h3-comfyui/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_lf2_r4t_f14b3_2_approval_wiring.py: 6 warnings
+tests/test_lf2_r4t_f14b3_3_planner_roundtrip.py: 5 warnings
+tests/test_lf2_r4t_f14b3_4_autonomous_qc.py: 12 warnings
+tests/test_lf2_r4t_f14c1_zero_live_effect.py: 4 warnings
+tests/test_lf2_r4t_f14c2_live_path_on_off.py: 1 warning
+tests/test_lf2_r4t_f14d1_dialogue_continuation_live.py: 1 warning
+tests/test_lf2_r4t_f14d1r_rejected_middle_segment.py: 1 warning
+tests/test_lf2_r4t_f14d2_arc_production.py: 3 warnings
+tests/test_lf2_r4t_f14q3_runtime_rebalance_recomputed.py: 1 warning
+tests/test_lf2_r4t_f14q3_silent_arc_beats.py: 1 warning
+tests/test_lf2_r4t_f15a_recovery_integration.py: 1 warning
+tests/test_lf2_r4t_f15d_storymemory_proposal.py: 3 warnings
+tests/test_lf2_r4t_f9_contracts.py: 2 warnings
+tests/test_milestone5_discord_review.py: 1 warning
+tests/test_p12_13_director_http.py: 1 warning
+tests/test_pr5b_r4_final_frame_extraction.py: 1 warning
+  /mnt/c/ai_projects/minimax-h3-comfyui/backend/src/h3_studio/production/continuous_production.py:759: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    prepared = await auto_prepare_next_candidate(episode_id, payload, request)
+
+tests/test_lf2_r4t_f15b_advance_preflight.py::test_feasible_episode_preflight_recorded_and_advance_proceeds
+tests/test_lf2_r4t_f15b_advance_preflight.py::test_feasible_preflight_evidence_survives_downstream_planner_failure
+tests/test_lf2_r4t_f15c_advance_reserve_integration.py::test_advance_preflight_automatically_reflects_configured_reserve
+tests/test_lf2_r4t_f15c_advance_reserve_integration.py::test_advance_preflight_default_zero_reserve_matches_pre_f15c_baseline
+  /mnt/c/ai_projects/minimax-h3-comfyui/backend/src/h3_studio/api/routes/pipeline.py:1478: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    prepared = await auto_prepare_next_candidate(
+
+tests/test_milestone3_review_automation.py::test_approve_candidate_requires_ending_confirmation
+tests/test_pr5b_r7_prepared_workflow_parity.py::test_explicit_unknown_profile_id_rejected
+tests/test_preflight_safety.py::test_failed_preparation_does_not_persist_candidate
+tests/test_review_ux_closure.py::test_critical_false_checklist_blocks_approval
+  /mnt/c/ai_projects/minimax-h3-comfyui/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py:345: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    return await dependant.call(**values)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [11] tests/test_p1_p11_real_qwen_zero_h3.py:1061: Opt-in real Qwen qualification suite (requires live llama-server)
+SKIPPED [15] tests/test_p1_p11_real_qwen_zero_h3.py:1073: Opt-in real Qwen qualification suite (requires live llama-server)
+SKIPPED [1] tests/test_p1_p11_real_qwen_zero_h3.py:1086: Opt-in real Qwen qualification suite (requires live llama-server)
+SKIPPED [1] tests/test_p1_p11_real_qwen_zero_h3.py:1135: Opt-in real Qwen qualification suite (requires live llama-server)
+SKIPPED [1] tests/test_remediation_g_production_command_retirement.py:745: Opt-in live-database point-in-time acceptance check, not a deterministic regression test -- it hardcodes the specific production_command.id that existed in the real project.db at remediation-G acceptance time. Any later real production activity against that episode (a genuine, valid application behavior) legitimately creates a newer production_command, which this snapshot cannot anticipate. See acceptance_runs/phase_b2_r1c_regression_baseline_*/root_cause.md.
+SKIPPED [1] tests/test_remediation_h_pipeline_run_liveness.py:534: Opt-in live-database point-in-time acceptance check, not a deterministic regression test -- it hardcodes the specific production_command.id that existed in the real project.db at remediation-H acceptance time. Any later real production activity against that episode (a genuine, valid application behavior) legitimately creates a newer production_command, which this snapshot cannot anticipate. See acceptance_runs/phase_b2_r1c_regression_baseline_*/root_cause.md.
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_unvalidated_p10_set_is_refused_in_production_selection
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_a_new_scene_clip2_selects_start_and_inherits_no_latent
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_b_same_scene_continue_loads_approved_canonical_parent
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_c_speaker_fix_5ctx_path_injects_audio5_video22
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_d_unapproved_parent_blocks_before_any_fake_prompt[candidate_rejected]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_d_unapproved_parent_blocks_before_any_fake_prompt[clip_not_accepted]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_d_unapproved_parent_blocks_before_any_fake_prompt[no_canonical]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_new_scene_id-extra0-START]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_same_scene_id-extra1-CONTINUE]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_slots_follow_reference_authority_and_outputs_avoid_canonical
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_template_sha_mismatch_blocks_before_any_fake_prompt
+ERROR tests/test_p11_p10_workflow_integration.py::test_all_p10_manifests_validate_against_production_templates
+ERROR tests/test_p11_p10_workflow_integration.py::test_template_sha_pin_rejects_a_modified_template
+ERROR tests/test_p11_p10_workflow_integration.py::test_new_scene_start_at_clip_gt_1_selects_start_and_builds_prompt
+ERROR tests/test_p11_p10_workflow_integration.py::test_normal_continue_loads_approved_canonical_parent
+ERROR tests/test_p11_p10_workflow_integration.py::test_speaker_fix_retry_selects_audio_context_5
+ERROR tests/test_p11_p10_workflow_integration.py::test_injector_rejects_non_n_minus_1_parent
+ERROR tests/test_p11_p10_workflow_integration.py::test_slot_numbers_come_from_reference_authority_not_position
+ERROR tests/test_p12_1_runner_safety.py::test_attended_policy_values_and_hard_constraint
+ERROR tests/test_p12_1_runner_safety.py::test_golden_baseline_would_be_stopped_by_attended_policy
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw0]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw1]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw2]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw3]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw4]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw5]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_sustained_psi_needs_the_full_window
+ERROR tests/test_p12_1_runner_safety.py::test_guard_sustained_swapin_rate - F...
+ERROR tests/test_p12_1_runner_safety.py::test_guard_never_kills_only_interrupts
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[True-True-True-success-GUARD_STOPPED]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[True-False-True-success-RECOVERY_REQUIRED]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[False-None-False-success-SENSOR_FAILURE]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[False-None-True-error-COMFY_ERROR]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[False-None-True-success-OK]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_fired_run_is_never_valid_for_speed_in_source
+ERROR tests/test_p12_1_runner_safety.py::test_confirm_interrupt_requires_idle_queue_and_stopped_job
+ERROR tests/test_p12_1_runner_safety.py::test_confirm_interrupt_reports_unconfirmed_when_queue_never_converges
+ERROR tests/test_p12_1_runner_safety.py::test_warm_without_seed_offset_is_refused
+ERROR tests/test_p12_1_runner_safety.py::test_cold_with_seed_offset_is_refused
+ERROR tests/test_p12_1_runner_safety.py::test_gpu_is_bound_by_bus_id_and_identity_checked
+ERROR tests/test_p12_1_runner_safety.py::test_sensor_errors_make_the_run_unsafe
+ERROR tests/test_p12_1_runner_safety.py::test_sampling_gap_or_too_few_samples_is_unsafe
+ERROR tests/test_p12_1_runner_safety.py::test_sampler_thread_records_exceptions_instead_of_hiding_them
+ERROR tests/test_p12_1_runner_safety.py::test_stop_plan_never_kills - FileNot...
+ERROR tests/test_p12_1_runner_safety.py::test_stop_plan_refuses_when_queue_busy
+ERROR tests/test_p12_1_runner_safety.py::test_generated_launchers_have_no_pgrep_or_kill
+ERROR tests/test_p12_1_runner_safety.py::test_summary_contains_swapin_nvme_peak_and_mlock
+ERROR tests/test_p12_2_runner_evidence.py::test_cold_requires_a_process_that_has_run_nothing
+ERROR tests/test_p12_2_runner_evidence.py::test_first_job_of_a_fresh_process_can_never_be_called_warm
+ERROR tests/test_p12_2_runner_evidence.py::test_warm_needs_a_prior_successful_job_in_this_process
+ERROR tests/test_p12_2_runner_evidence.py::test_unknown_label_is_rejected - F...
+ERROR tests/test_p12_2_runner_evidence.py::test_run_refuses_a_warm_label_on_a_fresh_process_before_submitting
+ERROR tests/test_p12_2_runner_evidence.py::test_diff_vs_golden_ignores_prefix_but_reports_a_seed_change
+ERROR tests/test_p12_2_runner_evidence.py::test_plan_output_is_labelled_as_plan_stage_and_names_the_planned_seed
+ERROR tests/test_p12_2_runner_evidence.py::test_reclassify_writes_notes_and_never_edits_summary
+ERROR tests/test_p12_bench_runner.py::test_each_variant_changes_exactly_one_thing_vs_baseline
+ERROR tests/test_p12_bench_runner.py::test_baseline_flags_equal_the_golden_running_process_flags
+ERROR tests/test_p12_bench_runner.py::test_flag_mismatch_is_detected - FileNo...
+ERROR tests/test_p12_bench_runner.py::test_contradictory_combinations_are_documented_not_tested
+ERROR tests/test_p12_bench_runner.py::test_summarize_rows_peaks_and_throttle_time
+ERROR tests/test_p12_bench_runner.py::test_warm_run_with_cached_sampler_is_flagged_invalid_for_speed
+FAILED tests/test_p11_llm_profile_contract.py::test_cydonia_asset_size_matches_disk_when_present
+FAILED tests/test_p12_1_tools_via_ai_env.py::test_p12_tools_pass_under_ai_env
+FAILED tests/test_p12_2_runner_evidence.py::test_run_source_reports_effective_seed_and_comparability
+3 failed, 2290 passed, 30 skipped, 53 warnings, 61 errors in 105.01s (0:01:45)

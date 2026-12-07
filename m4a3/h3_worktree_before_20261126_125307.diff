@@ -1,0 +1,1395 @@
+diff --git a/backend/scripts/qualify_q1_runner.py b/backend/scripts/qualify_q1_runner.py
+index 19fa04f..df65245 100644
+--- a/backend/scripts/qualify_q1_runner.py
++++ b/backend/scripts/qualify_q1_runner.py
+@@ -264,6 +264,8 @@ def setup_or_get_qualification_project(session: Session) -> tuple[Project, Episo
+             act_id=act.id,
+             sequence_number=1,
+             title="Qualification Scene",
++            # Clip 1 of a scene needs an explicit execution-transition authority (the compiler no longer infers one).
++            transition_json={"execution_transition": "NEW_SCENE_REESTABLISH"},
+         )
+         session.add(scene)
+         session.flush()
+@@ -439,7 +441,7 @@ async def run_q1_prepare_and_validate(session: Session) -> Any:
+         ManifestRegistry.load_builtin(),
+     )
+ 
+-    req = build_candidate_generation_request(
++    req = await build_candidate_generation_request(
+         clip_id=clip.id,
+         workflow_profile_id=start_profile.id,
+         spec=spec,
+diff --git a/backend/src/h3_studio/api/routes/application_settings.py b/backend/src/h3_studio/api/routes/application_settings.py
+index 9c44c71..9e28f05 100644
+--- a/backend/src/h3_studio/api/routes/application_settings.py
++++ b/backend/src/h3_studio/api/routes/application_settings.py
+@@ -4,11 +4,12 @@ from typing import Any, cast
+ from uuid import UUID, uuid4
+ 
+ from fastapi import APIRouter, HTTPException, Request
+-from pydantic import BaseModel, ConfigDict, Field
++from pydantic import BaseModel, ConfigDict, Field, field_validator
+ from sqlalchemy import select
+ 
+ from h3_studio.audit_log import record_operator_audit
+ from h3_studio.db.models import ApplicationSettings
++from h3_studio.integrations.runtime.gpu_topology import normalize_bdf
+ 
+ router = APIRouter(prefix="/settings", tags=["application-settings"])
+ 
+@@ -155,6 +156,15 @@ class RuntimeProfileRequest(BaseModel):
+     input_root: str | None = Field(default=None, max_length=500)
+     output_root: str | None = Field(default=None, max_length=500)
+     workflow_source_roots: list[str] = Field(default_factory=list, max_length=20)
++    # Physical device this runtime owns, as a PCI BDF (e.g. 0000:05:00.0), never a
++    # GPU index. When an EXTERNAL LLM profile and the ComfyUI profile declare
++    # DIFFERENT devices they are independent owners (no cross-device handoff).
++    gpu_bdf: str | None = Field(default=None, max_length=20)
++
++    @field_validator("gpu_bdf")
++    @classmethod
++    def _normalize_gpu_bdf(cls, value: str | None) -> str | None:
++        return normalize_bdf(value)
+ 
+ 
+ class RuntimePolicyPatch(BaseModel):
+diff --git a/backend/src/h3_studio/api/routes/runtime.py b/backend/src/h3_studio/api/routes/runtime.py
+index 635801b..2310d17 100644
+--- a/backend/src/h3_studio/api/routes/runtime.py
++++ b/backend/src/h3_studio/api/routes/runtime.py
+@@ -62,6 +62,12 @@ class RuntimeStatusResponse(BaseModel):
+     comfyui_ownership: str
+     gpu: dict[str, int | str | None] | None
+     llm_startup: dict[str, Any] | None = None
++    # Dual-GPU workstation identity (PCI BDF -> owner), the declared topology
++    # and the model id discovered from an EXTERNAL LLM's /v1/models. None when
++    # no device identity is declared (shared-GPU deployments).
++    device_owners: dict[str, str] | None = None
++    gpu_topology: dict[str, Any] | None = None
++    llm_model: str | None = None
+     # PR-5A: read-only H3/ComfyUI compatibility readiness evidence -- never
+     # affects runtime mode/switching; queried fresh on every call, not
+     # cached, since the underlying file/root can change without an app
+diff --git a/backend/src/h3_studio/core/config.py b/backend/src/h3_studio/core/config.py
+index 8afa5dd..5657ef6 100644
+--- a/backend/src/h3_studio/core/config.py
++++ b/backend/src/h3_studio/core/config.py
+@@ -108,6 +108,14 @@ class AppSettings(BaseSettings):
+     qc_max_concurrency: int = Field(default=1, ge=1, le=4)
+     qc_require_advanced_models: bool = True
+     gpu_lease_path: Path = Path("/run/lock/h3-studio-gpu.lock")
++    # Dual-GPU workstation identity (PCI BDF, never a GPU index). When BOTH are
++    # set and differ, the external LLM device and the render device are
++    # independent owners and mode switches perform no cross-device handoff.
++    # Unset (the default) keeps the historical single-shared-GPU behaviour.
++    # A profile's own ``gpu_bdf`` overrides these. See
++    # h3_studio.integrations.runtime.gpu_topology.
++    llm_gpu_bdf: str | None = None
++    comfyui_gpu_bdf: str | None = None
+     llm_base_url: str = "http://127.0.0.1:8080/v1"
+     llm_model_id: str = "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf"
+     llm_timeout_sec: float = Field(default=120.0, gt=0, le=3600)
+@@ -153,6 +161,13 @@ class AppSettings(BaseSettings):
+             return tuple(str(item) for item in value)
+         return value
+ 
++    @field_validator("llm_gpu_bdf", "comfyui_gpu_bdf")
++    @classmethod
++    def normalize_gpu_bdf(cls, value: str | None) -> str | None:
++        from h3_studio.integrations.runtime.gpu_topology import normalize_bdf
++
++        return normalize_bdf(value)
++
+     @field_validator("database_filename")
+     @classmethod
+     def validate_database_filename(cls, value: str) -> str:
+diff --git a/backend/src/h3_studio/integrations/llm/llama_cpp.py b/backend/src/h3_studio/integrations/llm/llama_cpp.py
+index a2c30a3..1109dd6 100644
+--- a/backend/src/h3_studio/integrations/llm/llama_cpp.py
++++ b/backend/src/h3_studio/integrations/llm/llama_cpp.py
+@@ -23,6 +23,13 @@ from h3_studio.integrations.llm.protocol import (
+ )
+ 
+ 
++_REASONING_OFF = {"off", "none", "disabled", "no_think", "false"}
++
++
++def _reasoning_disabled(mode: Any) -> bool:
++    return isinstance(mode, str) and mode.strip().lower() in _REASONING_OFF
++
++
+ class LlamaCppProvider(LLMProvider):
+     """OpenAI-compatible llama-server adapter; it never executes model output."""
+ 
+@@ -153,6 +160,10 @@ class LlamaCppProvider(LLMProvider):
+         elif request.structured_output_mode == "json_object":
+             payload["response_format"] = {"type": "json_object"}
+         payload["cache_prompt"] = request.cache_prompt
++        if _reasoning_disabled(self.generation_defaults.get("reasoning_mode")):
++            # Reasoning-capable models (e.g. Qwen3.x) otherwise spend the bounded planning output budget on hidden
++            # thinking and the schema-constrained answer is truncated.  Profile-level, opt-in; never the default.
++            payload["chat_template_kwargs"] = {"enable_thinking": False}
+ 
+         last_error: Exception | None = None
+         for _attempt in range(self.max_retries + 1):
+diff --git a/backend/src/h3_studio/integrations/runtime/resource_manager.py b/backend/src/h3_studio/integrations/runtime/resource_manager.py
+index 9511ae8..b95afcb 100644
+--- a/backend/src/h3_studio/integrations/runtime/resource_manager.py
++++ b/backend/src/h3_studio/integrations/runtime/resource_manager.py
+@@ -45,6 +45,14 @@ class RuntimeResourceManager:
+         self.last_error: str | None = None
+         self.history: list[dict[str, Any]] = []
+         self._lock = asyncio.Lock()
++        # Dual-GPU workstation: independent owner label per physical device
++        # (PCI BDF -> owner). Informational and set only from the declared GPU
++        # topology; it never gates a transition. ``state``/``owner`` above keep
++        # their historical single-resource meaning for shared-GPU deployments.
++        self.device_owners: dict[str, str] = {}
++
++    def set_device_owners(self, owners: dict[str, str]) -> None:
++        self.device_owners = dict(owners)
+ 
+     @property
+     def active_resource(self) -> str | None:
+diff --git a/backend/src/h3_studio/integrations/runtime/resource_snapshot.py b/backend/src/h3_studio/integrations/runtime/resource_snapshot.py
+index 6299bab..37a8fba 100644
+--- a/backend/src/h3_studio/integrations/runtime/resource_snapshot.py
++++ b/backend/src/h3_studio/integrations/runtime/resource_snapshot.py
+@@ -39,6 +39,9 @@ class ResourceSnapshot:
+     system_swap_used_mb: float
+     comfyui_state: dict[str, Any]
+     llm_state: dict[str, Any]
++    # PCI BDF of the device this snapshot describes when the caller declared
++    # one (dual-GPU workstation); None when the first NVIDIA GPU was used.
++    gpu_bdf: str | None = None
+ 
+     def usable_vram_mb(self, headroom_mb: float = 1536.0) -> float:
+         return max(0.0, round(self.gpu_free_mb - headroom_mb, 1))
+@@ -129,8 +132,13 @@ async def capture_resource_snapshot(
+     current_app_pid: int | None = None,
+     comfyui_client: Any | None = None,
+     llm_info: dict[str, Any] | None = None,
++    nvidia_bdf: str | None = None,
+ ) -> ResourceSnapshot:
+-    """Capture an authoritative snapshot of GPU, processes, and RAM."""
++    """Capture an authoritative snapshot of GPU, processes, and RAM.
++
++    ``nvidia_bdf`` (canonical ``dddd:bb:dd.f``) selects the NVIDIA device by
++    PCI identity; unset keeps the historical "first NVIDIA GPU" behaviour.
++    """
+     now_str = datetime.now().isoformat()
+     meminfo = read_system_meminfo()
+     ram_total = meminfo.get("MemTotal", 0.0)
+@@ -183,7 +191,9 @@ async def capture_resource_snapshot(
+                 ).decode("utf-8", errors="replace"),
+             )
+             root = ET.fromstring(raw_xml)
+-            gpu_elem = root.find("gpu")
++            from h3_studio.integrations.runtime.gpu_topology import select_nvidia_gpu_element
++
++            gpu_elem = select_nvidia_gpu_element(root, nvidia_bdf)
+             if gpu_elem is not None:
+                 gpu_name = gpu_elem.findtext("product_name") or "NVIDIA GPU"
+                 fb = gpu_elem.find("fb_memory_usage")
+@@ -248,4 +258,5 @@ async def capture_resource_snapshot(
+         system_swap_used_mb=swap_used,
+         comfyui_state=comfy_state,
+         llm_state=llm_state,
++        gpu_bdf=nvidia_bdf,
+     )
+diff --git a/backend/src/h3_studio/integrations/runtime/service.py b/backend/src/h3_studio/integrations/runtime/service.py
+index e8896c5..4caabd1 100644
+--- a/backend/src/h3_studio/integrations/runtime/service.py
++++ b/backend/src/h3_studio/integrations/runtime/service.py
+@@ -13,6 +13,7 @@ from pathlib import Path
+ from typing import Any
+ from urllib.parse import urlparse
+ 
++import httpx
+ from sqlalchemy import select
+ from sqlalchemy.exc import SQLAlchemyError
+ 
+@@ -30,6 +31,7 @@ from h3_studio.integrations.runtime.adaptive_profiles import (
+     validate_ram_guard,
+ )
+ from h3_studio.integrations.runtime.controller import RuntimeMode
++from h3_studio.integrations.runtime.gpu_topology import GpuTopology, resolve_topology
+ from h3_studio.integrations.runtime.resource_manager import RuntimeResourceManager
+ from h3_studio.integrations.runtime.resource_snapshot import (
+     ResourceSnapshot,
+@@ -64,6 +66,10 @@ class RuntimeStatus(Mapping[str, Any]):
+     comfyui_ownership: str | None = None
+     llm_startup: dict[str, Any] | None = None
+     resource_snapshot: dict[str, Any] | None = None
++    # Dual-GPU workstation (None/empty when no device identity is declared).
++    device_owners: dict[str, str] | None = None
++    gpu_topology: dict[str, Any] | None = None
++    llm_model: str | None = None
+ 
+     def __getitem__(self, key: str) -> Any:
+         try:
+@@ -170,6 +176,8 @@ class RuntimeService:
+         self._llm_pid: int | None = None
+         self._comfy_proc: asyncio.subprocess.Process | None = None
+         self._comfy_pid: int | None = None
++        # Model id discovered from an EXTERNAL LLM's GET /v1/models (never guessed).
++        self._discovered_llm_model: str | None = None
+         self._llm_output_tail: list[str] = []
+         self._llm_output_tasks: list[asyncio.Task[None]] = []
+         self._llm_startup: dict[str, Any] = {
+@@ -317,6 +325,38 @@ class RuntimeService:
+             "websocket_url": "ws://127.0.0.1:8188/ws",
+         }
+ 
++    def gpu_topology(
++        self,
++        llm_profile: dict[str, Any] | None = None,
++        comfyui_profile: dict[str, Any] | None = None,
++    ) -> GpuTopology:
++        """Declared physical-device identity (PCI BDF) of the LLM and render owners."""
++        return resolve_topology(
++            settings=self.settings,
++            llm_profile=llm_profile if llm_profile is not None else self.get_active_llm_profile(),
++            comfyui_profile=(
++                comfyui_profile
++                if comfyui_profile is not None
++                else self.get_active_comfyui_profile()
++            ),
++        )
++
++    def is_dual_gpu_external_llm(
++        self,
++        llm_profile: dict[str, Any] | None = None,
++        comfyui_profile: dict[str, Any] | None = None,
++    ) -> bool:
++        """True when an EXTERNAL LLM and the render owner sit on DIFFERENT declared GPUs.
++
++        Only then are the two owners independent: no Comfy release before
++        planning, no LLM release before rendering, no global mode flip. In every
++        other configuration the historical single-shared-GPU handoff applies.
++        """
++        profile = llm_profile if llm_profile is not None else self.get_active_llm_profile()
++        if profile.get("ownership", "EXTERNAL") != "EXTERNAL":
++            return False
++        return self.gpu_topology(profile, comfyui_profile).separate_devices
++
+     async def get_current_free_vram_mb(self) -> int:
+         profile = self.get_active_comfyui_profile()
+         endpoint = profile.get("endpoint") or self.settings.comfyui_base_url
+@@ -358,6 +398,7 @@ class RuntimeService:
+                 current_app_pid=os.getpid(),
+                 comfyui_client=comfy_client,
+                 llm_info=llm_info,
++                nvidia_bdf=self.gpu_topology(llm_profile, comfy_profile).render_bdf,
+             )
+ 
+     async def get_gpu_memory_snapshot(self) -> dict[str, Any]:
+@@ -454,30 +495,71 @@ class RuntimeService:
+         endpoint = profile.get("endpoint") or self.settings.llm_base_url
+         model_id = Path(profile.get("model_id", self.settings.llm_model_id)).name
+         timeout_sec = profile.get("timeout_sec") or 5
++        external = profile.get("ownership", "EXTERNAL") == "EXTERNAL"
+ 
+-        async with LlamaCppProvider(
+-            endpoint,
+-            model_id,
+-            timeout_sec=timeout_sec,
+-            max_retries=0,
+-        ) as provider:
+-            health = await provider.health()
+-            if not health.available:
+-                raise RuntimeError(health.detail or "llama-server is not reachable")
+-            if probe_inference:
+-                # Lightweight inference probe ensures forward compute buffers and CUDA graphs work
+-                await provider.generate(
+-                    LLMGenerationRequest(
+-                        messages=(LLMMessage(role="user", content="ping"),),
+-                        max_tokens=1,
+-                        temperature=0.0,
++        try:
++            async with LlamaCppProvider(
++                endpoint,
++                model_id,
++                timeout_sec=timeout_sec,
++                max_retries=0,
++            ) as provider:
++                health = await provider.health()
++                if not health.available:
++                    raise RuntimeError(health.detail or "llama-server is not reachable")
++                if probe_inference:
++                    # Lightweight inference probe ensures forward compute buffers and CUDA graphs work
++                    await provider.generate(
++                        LLMGenerationRequest(
++                            messages=(LLMMessage(role="user", content="ping"),),
++                            max_tokens=1,
++                            temperature=0.0,
++                        )
+                     )
+-                )
++        except LLMRuntimeError:
++            raise
++        except (RuntimeError, OSError) as exc:
++            if not external:
++                raise
++            # An EXTERNAL LLM is owned by its own service manager: H3 reports it
++            # as unavailable and never starts, stops, restarts or reconfigures it.
++            raise LLMRuntimeError(
++                "EXTERNAL_LLM_UNAVAILABLE",
++                f"External local LLM at {endpoint} is unavailable ({exc}). "
++                "H3 does not start or restart external LLM services; "
++                "check the qwen-local-llm.service status.",
++                startup_stage="LLM_HEALTH_WAIT",
++            ) from exc
++        if external:
++            discovered = await self._discover_llm_model_id(endpoint, float(timeout_sec))
++            if discovered:
++                self._discovered_llm_model = discovered
++
++    async def _discover_llm_model_id(self, endpoint: str, timeout_sec: float) -> str | None:
++        """Read the served model id from the endpoint's ``GET /v1/models`` (never guess it)."""
++        url = str(endpoint).rstrip("/").removesuffix("/v1") + "/v1/models"
++        try:
++            async with httpx.AsyncClient(timeout=timeout_sec) as client:
++                response = await client.get(url)
++            if response.status_code >= 400:
++                return None
++            data = response.json().get("data")
++            if isinstance(data, list) and data and isinstance(data[0], dict):
++                model = data[0].get("id")
++                return model if isinstance(model, str) and model else None
++        except (httpx.HTTPError, ValueError, AttributeError):
++            return None
++        return None
+ 
+     def create_llm_provider(self, profile: dict[str, Any] | None = None) -> LlamaCppProvider:
+         active = profile or self.get_active_llm_profile()
+         endpoint = active.get("endpoint") or self.settings.llm_base_url
+-        model_id = Path(active.get("model_id", self.settings.llm_model_id)).name
++        raw_model = active.get("model_id", self.settings.llm_model_id)
++        if active.get("ownership", "EXTERNAL") == "EXTERNAL" and raw_model in (None, "", "auto"):
++            # External LLM: the served model id comes from its /v1/models (cached by
++            # the last health check), falling back to the process-level setting.
++            raw_model = self._discovered_llm_model or self.settings.llm_model_id
++        model_id = Path(raw_model).name
+         request_timeout = float(
+             active.get("request_timeout_sec")
+             or active.get("timeout_sec")
+@@ -502,6 +584,7 @@ class RuntimeService:
+                     "repeat_penalty",
+                     "max_tokens",
+                     "context_size",
++                    "reasoning_mode",
+                 )
+                 if active.get(key) is not None
+             },
+@@ -950,11 +1033,51 @@ class RuntimeService:
+         ) as client:
+             await client.health()
+ 
++    async def _switch_dual_gpu_llm(self) -> RuntimeStatus:
++        """LLM readiness on a workstation whose LLM and render owners use different GPUs.
++
++        The EXTERNAL LLM (its own service, its own device) needs no handoff:
++        ComfyUI is NOT released, no model is unloaded, no process is signalled,
++        and the global RENDER/LLM state is NOT flipped, so planning can run
++        while a render is in flight. This only proves the external LLM is
++        healthy (discovering its served model id) and records device owners.
++        """
++        profile = self.get_active_llm_profile()
++        started = datetime.now()
++        from_state = self.resource_manager.state
++        error: str | None = None
++        result = "SUCCESS"
++        try:
++            await self._verify_llm_connection(profile, probe_inference=False)
++            self._llm_startup["stage"] = "HEALTHY"
++            self._llm_startup["llm_healthy_at"] = datetime.now().isoformat()
++        except Exception as exc:
++            result = "FAILED"
++            error = str(exc)
++            raise
++        finally:
++            topology = self.gpu_topology(profile)
++            self.resource_manager.set_device_owners(
++                topology.device_owners(llm_ownership="EXTERNAL")
++            )
++            self.resource_manager.record_transition(
++                from_state=from_state,
++                to_state=self.resource_manager.state,
++                reason="dual_gpu_external_llm_ready",
++                actor="operator",
++                result=result,
++                duration=(datetime.now() - started).total_seconds(),
++                error_summary=error,
++            )
++        return await self.status()
++
+     async def switch(self, mode: RuntimeMode) -> RuntimeStatus:
+         """Switch current workflow resources utilizing state-machine transitions."""
+         target_state = "IDLE"
+         if mode == RuntimeMode.LLM:
+             target_state = "PREPARING_PLANNING"
++            if self.is_dual_gpu_external_llm():
++                return await self._switch_dual_gpu_llm()
+         elif mode == RuntimeMode.RENDER:
+             target_state = "PREPARING_RENDER"
+ 
+@@ -1004,8 +1127,12 @@ class RuntimeService:
+                 min_vram_mb = policy.get("min_free_vram_warning_mb") or 1024
+                 free_vram = await self.get_current_free_vram_mb()
+ 
+-                if policy.get("release_llm_before_render", True) or (
+-                    free_vram > 0 and free_vram < min_vram_mb
++                # Dual-GPU workstation: the EXTERNAL LLM lives on a different device,
++                # so rendering never releases it (and the VRAM check below is about
++                # the render device only). Shared-GPU behaviour is unchanged.
++                if not self.is_dual_gpu_external_llm() and (
++                    policy.get("release_llm_before_render", True)
++                    or (free_vram > 0 and free_vram < min_vram_mb)
+                 ):
+                     await self.stop_llm_process()
+                     free_vram = await self.get_current_free_vram_mb()
+@@ -1142,6 +1269,13 @@ class RuntimeService:
+         if hasattr(self, "_last_snapshot") and self._last_snapshot:
+             snapshot_dict = self._last_snapshot.to_dict()
+ 
++        llm_ownership = llm_profile.get("ownership", "EXTERNAL")
++        topology = self.gpu_topology(llm_profile, comfyui_profile)
++        declared = topology.llm_bdf is not None or topology.render_bdf is not None
++        device_owners = topology.device_owners(llm_ownership=llm_ownership) if declared else None
++        if device_owners is not None:
++            self.resource_manager.set_device_owners(device_owners)
++
+         return RuntimeStatus(
+             mode=current_mode,
+             switching=self.resource_manager.transition_in_progress,
+@@ -1166,4 +1300,7 @@ class RuntimeService:
+             comfyui_ownership=comfyui_profile.get("ownership", "EXTERNAL"),
+             llm_startup=self.llm_startup,
+             resource_snapshot=snapshot_dict,
++            device_owners=device_owners,
++            gpu_topology=topology.to_dict(llm_ownership=llm_ownership) if declared else None,
++            llm_model=self._discovered_llm_model,
+         )
+diff --git a/backend/src/h3_studio/planning/candidate_adapter.py b/backend/src/h3_studio/planning/candidate_adapter.py
+index 5018e08..7bc65b4 100644
+--- a/backend/src/h3_studio/planning/candidate_adapter.py
++++ b/backend/src/h3_studio/planning/candidate_adapter.py
+@@ -5,6 +5,7 @@ from typing import Any
+ 
+ from h3_studio.domain.enums import RetryAction, SceneTransitionMode, WorkflowRole
+ from h3_studio.planning.continuation_timeline import build_continuation_prompt_timeline
++from h3_studio.planning.creative_dialogue_director import creative_director_gate_evidence
+ from h3_studio.planning.h3_execution_prompt import (
+     H3_CONFORMANCE_VERSION,
+     H3_OFFICIAL_CLEAN_REF2VA_V1,
+@@ -181,6 +182,16 @@ async def build_candidate_generation_request(
+         validate_clip_quality,
+     )
+ 
++    # SPEAKER_FIX is a CONTINUE workflow with a different audio context; every
++    # prompt-semantic consumer (execution prompt, V3 task_role, contract recompile)
++    # keys on "CONTINUE". The SPEAKER_FIX identity stays on the request itself and
++    # in retry_action.
++    prompt_role = (
++        WorkflowRole.CONTINUE.value
++        if workflow_role is WorkflowRole.SPEAKER_FIX
++        else (workflow_role.value if workflow_role else None)
++    )
++
+     frozen_continuation_segment = bool(getattr(spec, "_frozen_continuation_segment", False))
+     try:
+         # The LLM may propose a Subject, but only the locked preset can assign
+@@ -418,7 +429,7 @@ async def build_candidate_generation_request(
+         # not apply here and would strip legitimate temporal data.
+         current_temporal_authority=(packet.current_temporal_authority if packet else None),
+         picture_authority_required=True,
+-        workflow_role=workflow_role.value if workflow_role else None,
++        workflow_role=prompt_role,
+     )
+     prompt = pm_result.final_prompt
+     validate_complete_prompt(prompt)
+@@ -461,7 +472,7 @@ async def build_candidate_generation_request(
+             if packet and packet.scene_transition_authority is SceneTransitionMode.NEW_SCENE_REESTABLISH
+             else (_previous_ending_for_execution(packet, spec) or None)
+         ),
+-        "workflow_role": workflow_role.value if workflow_role else None,
++        "workflow_role": prompt_role,
+         "sampled_duration_sec": timeline.sampled_duration_sec if timeline else None,
+         "trimmed_context_sec": timeline.trimmed_context_sec if timeline else None,
+         "effective_new_footage_sec": effective_footage,
+@@ -661,7 +672,7 @@ async def build_candidate_generation_request(
+         execution_result,
+         clip_id=str(clip_id),
+         coverage_stage=CoverageStage.PRE_BIND,
+-        workflow_role=workflow_role.value if workflow_role else None,
++        workflow_role=prompt_role,
+         environment_authority=execution_kwargs.get("environment_authority"),
+         actual_ending_authority={
+             "state": _previous_ending_for_execution(packet, spec),
+@@ -817,7 +828,7 @@ async def build_candidate_generation_request(
+                 "beat_id": packet.current_beat.get("id")
+                 if packet and packet.current_beat
+                 else None,
+-                "workflow_role": workflow_role.value if workflow_role else None,
++                "workflow_role": prompt_role,
+             },
+             "story_authority": {
+                 **(dict(packet.story_authority) if packet else {}),
+diff --git a/backend/src/h3_studio/planning/h3_prompt_semantic_coverage.py b/backend/src/h3_studio/planning/h3_prompt_semantic_coverage.py
+index d494026..62fb91c 100644
+--- a/backend/src/h3_studio/planning/h3_prompt_semantic_coverage.py
++++ b/backend/src/h3_studio/planning/h3_prompt_semantic_coverage.py
+@@ -81,6 +81,7 @@ from h3_studio.planning.h3_execution_prompt import (
+     _V2_AUTHORIZED_TRANSITION_LEAK_RE,
+     H3_OFFICIAL_NATIVE_REF2VA_V2,
+     H3ExecutionPromptResult,
++    _clean_model_facing_text,
+     _previous_ending_whitelist_text,
+     _silent_previous_ending_text,
+     _v2_soundscape_line,
+@@ -463,12 +464,28 @@ def evaluate_h3_prompt_semantic_coverage(
+             detail="no SceneDirectorPlan authored on this Clip.",
+         ))
+     else:
++        # B2-R2B: compare against the SAME model-facing text the renderer
++        # actually emits, not the raw authored value. director_prose()/
++        # director_prose_v2() route every SceneDirectorPlan subfield through
++        # _clean_model_facing_text() (h3_execution_prompt.py) before it ever
++        # reaches detailed_description -- e.g. a raw value containing a
++        # literal Beat/event identity token ("event-1") is deliberately,
++        # correctly stripped there. Cleaning here too (the exact same
++        # canonical helper, not a second divergent regex) closes that
++        # renderer-vs-checker parity gap without weakening genuine-omission
++        # detection: a value that cleans to nothing meaningful, or whose
++        # cleaned text still never reaches detailed_description, still
++        # reports MISSING below.
+         plan_values = [
+-            scene_plan.visual_objective, scene_plan.coverage_strategy,
+-            scene_plan.shot_rhythm, scene_plan.camera_style,
+-            scene_plan.reaction_coverage, scene_plan.spatial_continuity_guidance,
+-            scene_plan.environment_lighting_continuity, scene_plan.transition_language,
+-            scene_plan.axis_guidance,
++            _clean_model_facing_text(scene_plan.visual_objective),
++            _clean_model_facing_text(scene_plan.coverage_strategy),
++            _clean_model_facing_text(scene_plan.shot_rhythm),
++            _clean_model_facing_text(scene_plan.camera_style),
++            _clean_model_facing_text(scene_plan.reaction_coverage),
++            _clean_model_facing_text(scene_plan.spatial_continuity_guidance),
++            _clean_model_facing_text(scene_plan.environment_lighting_continuity),
++            _clean_model_facing_text(scene_plan.transition_language),
++            _clean_model_facing_text(scene_plan.axis_guidance),
+         ]
+         if execution_result.prompt_profile == H3_OFFICIAL_NATIVE_REF2VA_V2:
+             # V2 content policy deliberately drops this one specific
+@@ -482,20 +499,21 @@ def evaluate_h3_prompt_semantic_coverage(
+                 for value in plan_values
+                 if not _V2_AUTHORIZED_TRANSITION_LEAK_RE.fullmatch(f" {value}")
+             ]
+-            # V2 also drops SceneDirectorPlan.coverage_strategy's
+-            # near-duplicate default ("Keep the current story action
+-            # readable in one deliberate composition.") whenever
+-            # ShotIntent.subjects_framed already owns the same "readable
+-            # subjects" concept -- director_prose_v2's single-owner
+-            # resolution (production/director.py), not a missing field.
+-            shot = spec.shot_intent
+-            if (
+-                shot is not None
+-                and shot.subjects_framed
+-                and scene_plan.coverage_strategy.strip() == _V2_DEFAULT_COVERAGE_STRATEGY
+-            ):
++            # B2-R2B: director_prose_v2() excludes SceneDirectorPlan.
++            # coverage_strategy's near-duplicate default ("Keep the current
++            # story action readable in one deliberate composition.")
++            # UNCONDITIONALLY whenever it is still exactly that unmodified
++            # default -- not only when ShotIntent.subjects_framed happens to
++            # be populated (production/director.py's own docstring records
++            # this: "a real fixture with empty subjects_framed still
++            # exhibited this exact duplication"). The previous
++            # `shot.subjects_framed`-gated exemption here was stale relative
++            # to that renderer behavior and is removed.
++            if scene_plan.coverage_strategy.strip() == _V2_DEFAULT_COVERAGE_STRATEGY:
+                 plan_values = [
+-                    value for value in plan_values if value != scene_plan.coverage_strategy
++                    value
++                    for value in plan_values
++                    if value != _clean_model_facing_text(scene_plan.coverage_strategy)
+                 ]
+         missing_plan = [value for value in plan_values if value and value not in detailed]
+         rows.append(_row(
+diff --git a/backend/src/h3_studio/planning/service.py b/backend/src/h3_studio/planning/service.py
+index ea4a309..d18e82c 100644
+--- a/backend/src/h3_studio/planning/service.py
++++ b/backend/src/h3_studio/planning/service.py
+@@ -156,6 +156,10 @@ class PlanningService:
+         profile_key: str = "qwen3.6-35b-a3b",
+         output_tokens: int = 1536,
+         two_stage_dialogue_planning_enabled: bool = True,
++        director_planning_enabled: bool = False,
++        director_voice_config: Any = None,
++        director_calibration: Any = None,
++        director_headroom_profile: str = "STANDARD",
+     ) -> None:
+         self.provider = provider
+         self.max_repairs = max_repairs
+@@ -172,18 +176,120 @@ class PlanningService:
+         # remain independently callable for comparison, benchmarking, or an
+         # explicit emergency rollback.
+         self.two_stage_dialogue_planning_enabled = two_stage_dialogue_planning_enabled
++        # P12.14: Multi-Clip Dialogue Director is an EXPLICIT opt-in (default off).  With the flag off every
++        # existing entry point behaves exactly as before; a director proposal supplied while it is off is
++        # rejected (never silently ignored).
++        self.director_planning_enabled = director_planning_enabled
++        self.director_voice_config = director_voice_config
++        self.director_calibration = director_calibration
++        self.director_headroom_profile = director_headroom_profile
+         self.last_planning_evidence: dict[str, Any] = {}
+ 
+-    async def plan_active(self, packet: StoryPacket, creative_direction: str = "") -> ClipSpec:
++    async def plan_active(
++        self,
++        packet: StoryPacket,
++        creative_direction: str = "",
++        *,
++        director_proposal: Any = None,
++    ) -> ClipSpec:
+         """The one central dialogue-Clip planning entry point live
+         production call sites should use. Dispatches to the promoted
+         two-stage planner or the single-stage planner based on this
+         service's ``two_stage_dialogue_planning_enabled`` flag -- exactly
+-        one path is live per call, never both."""
++        one path is live per call, never both.
++
++        P12.14: ``director_proposal`` (a typed CreativeDialogueProposal) selects the opt-in Director path; it
++        is rejected unless ``director_planning_enabled`` was set on this service."""
++        if director_proposal is not None:
++            return await self.plan_with_director(packet, creative_direction, director_proposal=director_proposal)
+         if self.two_stage_dialogue_planning_enabled:
+             return await self.plan_two_stage(packet, creative_direction)
+         return await self.plan(packet, creative_direction)
+ 
++    async def plan_with_director(
++        self,
++        packet: StoryPacket,
++        creative_direction: str = "",
++        *,
++        director_proposal: Any,
++    ) -> ClipSpec:
++        """P12.14 opt-in: plan THIS Clip with the normal planner, then bind the Cydonia Multi-Clip Director's
++        allocation to it through the EXISTING DialogueArc mechanism (``spec._dialogue_arc_plan`` ->
++        candidate adapter -> ``materialize_dialogue_arc``).  Fails closed on any identity / schema / timing
++        mismatch.  Only THIS Clip's lines reach the planner prompt (no future-turn leakage); the speculative
++        future stays in the sidecar.  Nothing is approved, promoted or persisted here."""
++        from h3_studio.planning.creative_dialogue_director import (
++            CONTINUE_NEW_FOOTAGE_SEC,
++            SIDECAR_SCHEMA,
++            START_NEW_FOOTAGE_SEC,
++            CreativeDialogueProposal,
++            compile_director_proposal,
++        )
++        from h3_studio.production.adaptive_speech_timing import AdaptiveSpeechDurationModel, VoicePaceConfig
++        from h3_studio.production.dialogue_arc import SCHEMA_VERSION as ARC_SCHEMA_VERSION
++
++        def _fail(code: str, detail: str = "") -> PlanningServiceError:
++            self.last_planning_evidence = {"status": "REPLAN_REQUIRED", "error_code": code, "creative_director": {"status": "REJECTED", "reason": code, "detail": detail[:400]}}
++            return PlanningServiceError(f"REPLAN_REQUIRED: {code}", evidence=self.last_planning_evidence)
++
++        if not self.director_planning_enabled:
++            raise _fail("DIRECTOR_PLANNING_NOT_ENABLED")
++        try:
++            proposal = (
++                director_proposal
++                if isinstance(director_proposal, CreativeDialogueProposal)
++                else CreativeDialogueProposal.model_validate(director_proposal)
++            )
++        except (TypeError, ValueError) as exc:
++            raise _fail("DIRECTOR_PROPOSAL_SCHEMA_INVALID", str(exc)) from exc
++        envelope = packet.speech_production_envelope or {}
++        footage = envelope.get("effective_new_footage_sec")
++        if not isinstance(footage, (int, float)):
++            raise _fail("DIRECTOR_FOOTAGE_AUTHORITY_MISSING")
++        if abs(float(footage) - START_NEW_FOOTAGE_SEC) < 0.01:
++            first_kind = "START"
++        elif abs(float(footage) - CONTINUE_NEW_FOOTAGE_SEC) < 0.01:
++            first_kind = "CONTINUE"
++        else:
++            raise _fail("DIRECTOR_FOOTAGE_NOT_START_OR_CONTINUE", f"effective_new_footage_sec={footage}")
++        model = AdaptiveSpeechDurationModel(self.director_voice_config or VoicePaceConfig(), self.director_calibration)
++        beat_id = str((packet.beat_execution_plan or {}).get("beat_id") or "")
++        result = compile_director_proposal(
++            proposal, continuation_id=str(uuid.uuid4()), duration_model=model, first_clip_kind=first_kind, beat_id=beat_id,
++            headroom_profile=self.director_headroom_profile,
++        )
++        if not result.ok or result.arc_plan is None:
++            raise _fail("DIRECTOR_ALLOCATION_REJECTED", "; ".join(result.errors))
++        if result.sidecar.get("schema") != SIDECAR_SCHEMA or result.arc_plan.schema_version != ARC_SCHEMA_VERSION:
++            raise _fail("DIRECTOR_SCHEMA_VERSION_MISMATCH")
++        if abs(float(result.timing_records[0]["new_footage_sec"]) - float(footage)) > 0.01:
++            raise _fail("DIRECTOR_TIMING_MISMATCH")
++        first = result.arc_plan.segments[0]
++        if first.is_silent or not first.turns:
++            # a silent opening segment is legal arc content but cannot be bound to a dialogue Clip plan here
++            raise _fail("DIRECTOR_FIRST_SEGMENT_NOT_SPOKEN")
++        current_lines = [{"speaker_key": t.speaker_key, "text": t.text} for t in first.turns]
++        note = (
++            "\n\n[STUDIO DIALOGUE AUTHORITY - this Clip only] The exact lines for THIS Clip are fixed by the studio, in order: "
++            + json.dumps(current_lines, ensure_ascii=False)
++            + ". Plan action, camera and listener behaviour around them; do not add, drop or reword lines."
++        )
++        spec = await self.plan(packet, (creative_direction or "") + note)
++        if result.arc_plan.segment_count > 1:
++            object.__setattr__(spec, "_dialogue_arc_plan", result.arc_plan.model_dump(mode="json"))
++        object.__setattr__(spec, "_creative_director_sidecar", result.sidecar)
++        evidence = dict(self.last_planning_evidence or {})
++        evidence["creative_director"] = {
++            "status": "ACCEPTED",
++            "continuation_id": result.arc_plan.continuation_id,
++            "segment_count": result.arc_plan.segment_count,
++            "proposal_sha256": result.sidecar["proposal_sha256"],
++            "first_clip_kind": first_kind,
++            "speculative_future": result.sidecar["speculative_future"],
++        }
++        self.last_planning_evidence = evidence
++        return spec
++
+     async def plan(
+         self,
+         packet: StoryPacket,
+diff --git a/backend/src/h3_studio/production/contract.py b/backend/src/h3_studio/production/contract.py
+index 955d4ca..e40899b 100644
+--- a/backend/src/h3_studio/production/contract.py
++++ b/backend/src/h3_studio/production/contract.py
+@@ -105,6 +105,13 @@ def _temporal_execution_leaks(
+     return tuple(sorted(leaked))
+ 
+ 
++def _prompt_semantic_role(value: object) -> str | None:
++    """SPEAKER_FIX is composed and recompiled as a CONTINUE prompt; the Candidate
++    keeps its SPEAKER_FIX identity in scope/metadata and retry_action."""
++    role = str(value or "") or None
++    return "CONTINUE" if role == "SPEAKER_FIX" else role
++
++
+ def _check(
+     key: str,
+     status: Literal["PASS", "WARN", "BLOCK"],
+@@ -826,7 +833,7 @@ def evaluate_production_contract(
+                 coverage_report = evaluate_h3_prompt_semantic_coverage(
+                     coverage_clip_spec,
+                     coverage_execution_result,
+-                    workflow_role=str(scope.get("workflow_role") or "") or None,
++                    workflow_role=_prompt_semantic_role(scope.get("workflow_role")),
+                     environment_authority=unwrapped_environment_authority or None,
+                     actual_ending_authority=dict(actual_ending_authority) or None,
+                     quality_gate_report=quality,
+@@ -926,7 +933,7 @@ def evaluate_production_contract(
+                     if isinstance(prev_ending_state, dict) and prev_ending_state
+                     else None
+                 )
+-            recompile_workflow_role = str(scope.get("workflow_role") or "") or None
++            recompile_workflow_role = _prompt_semantic_role(scope.get("workflow_role"))
+             timeline = quality.get("continuation_prompt_timeline")
+             timeline = timeline if isinstance(timeline, dict) else None
+             recompile_speech_requirement = str(quality.get("speech_requirement") or "OPTIONAL")
+diff --git a/backend/src/h3_studio/production/dialogue_arc.py b/backend/src/h3_studio/production/dialogue_arc.py
+index 6ab9797..ce04a26 100644
+--- a/backend/src/h3_studio/production/dialogue_arc.py
++++ b/backend/src/h3_studio/production/dialogue_arc.py
+@@ -25,9 +25,9 @@ from __future__ import annotations
+ 
+ import hashlib
+ import re
+-from collections.abc import Iterable
++from collections.abc import Iterable, Mapping, Sequence
+ from itertools import pairwise
+-from typing import Literal
++from typing import TYPE_CHECKING, Literal
+ 
+ from pydantic import BaseModel, ConfigDict, Field, model_validator
+ 
+@@ -36,8 +36,12 @@ from h3_studio.production.speech_contract import (
+     DEFAULT_TIMING_PROFILES,
+     DialogueBoundaryHint,
+     _split_tokens_at_boundary,
++    compute_available_speech_seconds,
+ )
+ 
++if TYPE_CHECKING:  # P12.13: optional adaptive duration model (no import cycle at runtime)
++    from h3_studio.production.adaptive_speech_timing import AdaptiveSpeechDurationModel
++
+ SCHEMA_VERSION = "r4t-d2-arc-v1"
+ 
+ _WORD_RE = re.compile(r"\b[\w'-]+\b")
+@@ -284,7 +288,10 @@ def validate_dialogue_arc_structure(arc: DialogueArcPlan) -> tuple[str, ...]:
+     text_by_order = {turn.order: turn.text for turn in arc.turns}
+     for order, fragments in fragments_by_order.items():
+         original = text_by_order.get(order)
+-        if original is not None and " ".join(fragments) != original:
++        # P12.13: a CJK turn is split between characters, so the exact original is the DIRECT concatenation of
++        # its fragments; word languages keep the space-joined reconstruction.  Either way the full original
++        # text must come back byte for byte - a leaked or duplicated fragment still fails.
++        if original is not None and original not in {" ".join(fragments), "".join(fragments)}:
+             errors.append(f"DIALOGUE_ARC_FUTURE_TURN_LEAK: order {order}")
+ 
+     if arc.segments and not arc.segments[-1].is_final:
+@@ -322,6 +329,212 @@ def _join_deduped(values: Iterable[str], *, max_length: int = 400) -> str:
+     return joined if len(joined) <= max_length else joined[: max_length - 1].rstrip() + "…"
+ 
+ 
++def _make_segment_plan(
++    current: tuple[DialogueArcTurn, ...],
++    *,
++    speech_sec: float,
++    segment_index: int,
++    must_complete_points: tuple[DialogueArcSemanticPoint, ...],
++    relationship_progression: str,
++    is_final: bool,
++) -> DialogueArcSegmentPlan:
++    """Shared by the legacy and the adaptive packer: one segment's direction fields are derived from
++    the ACTUAL turns landing in it (never generic filler when real Arc/turn data exists)."""
++    covered = tuple(dict.fromkeys(turn.semantic_point_id for turn in current if turn.semantic_point_id))
++    must_ids = {point.point_id for point in must_complete_points}
++    performance_intent = _join_deduped((turn.performance_intent for turn in current), max_length=400)
++    listener_behavior = _join_deduped((turn.listener_reaction_expectation for turn in current), max_length=400)
++    subtext = _join_deduped((turn.subtext for turn in current), max_length=400)
++    micro_objective = performance_intent[:400] or "Continue the exchange toward its intended purpose."
++    return DialogueArcSegmentPlan(
++        segment_index=segment_index,
++        segment_count=1,  # patched by the caller once the total is known
++        turns=tuple(current),
++        micro_objective=micro_objective,
++        performance_intent=performance_intent,
++        listener_behavior=listener_behavior,
++        subtext=subtext,
++        relationship_delta_target=relationship_progression,
++        estimated_speech_sec=speech_sec,
++        must_complete_point_ids=tuple(pid for pid in covered if pid in must_ids),
++        is_final=is_final,
++    )
++
++
++def _silent_segment_plan(beat: DialogueArcSilentBeat, *, segment_index: int, footage_sec: float, is_final: bool) -> DialogueArcSegmentPlan:
++    return DialogueArcSegmentPlan(
++        segment_index=segment_index,
++        segment_count=1,
++        turns=(),
++        is_silent=True,
++        micro_objective=beat.micro_objective,
++        performance_intent=beat.performance_intent,
++        listener_behavior=beat.listener_behavior,
++        subtext=beat.subtext,
++        camera_intent=beat.camera_intent,
++        expected_handoff=beat.expected_handoff,
++        relationship_delta_target=beat.relationship_delta_target,
++        estimated_speech_sec=float(footage_sec),
++        must_complete_point_ids=(),
++        is_final=is_final,
++    )
++
++
++def _adaptive_cut(tokens: Sequence[str], fit: int) -> int:
++    """How many leading tokens go into this segment: the strongest natural boundary (the same tier order
++    the legacy splitter uses: sentence > strong clause > weak clause) among the LAST half of the tokens
++    that fit, else exactly ``fit``.  Never fewer than half (min 2) so a tiny early boundary cannot
++    fragment a line into one-word Clips."""
++    from h3_studio.production.adaptive_speech_timing import alias_tokens_for_boundary
++    from h3_studio.production.speech_contract import _BOUNDARY_TIERS
++
++    if fit >= len(tokens):
++        return len(tokens)
++    alias = alias_tokens_for_boundary(tokens)
++    floor = min(fit, max(2, -(-fit // 2)))
++    for tier in _BOUNDARY_TIERS:
++        for cand in range(fit, floor - 1, -1):
++            if tier.search(alias[cand - 1]):
++                return cand
++    return max(1, fit)
++
++
++def _avoid_orphan_tail(tokens: Sequence[str], take: int) -> int:
++    """Do not strand a single trailing token as its own Clip's dialogue when one fewer token still
++    leaves a >=2-token head (cosmetic; the split itself stays lossless either way)."""
++    return take - 1 if len(tokens) - take == 1 and take > 2 else take
++
++
++def _plan_dialogue_arc_segments_adaptive(
++    turns: tuple[DialogueArcTurn, ...],
++    *,
++    must_complete_points: tuple[DialogueArcSemanticPoint, ...],
++    effective_new_footage_sec: float,
++    footage_schedule: Sequence[float] | None,
++    model: AdaptiveSpeechDurationModel,
++    language: str,
++    turn_delivery: Mapping[int, str] | None,
++    camera_movement: bool,
++    silent_head_sec: float,
++    silent_tail_sec: float,
++    relationship_progression: str,
++    headroom_sec: float = 0.0,
++) -> tuple[DialogueArcSegmentPlan, ...]:
++    """The pre-existing packing contract (prefer breaking BETWEEN turns, then at the natural-boundary
++    hierarchy, never mid-word, never silently overflow a Clip), evaluated with the adaptive SAFE
++    duration and Studio's authoritative available-speech formula for THAT segment's footage."""
++    from h3_studio.production.adaptive_speech_timing import (
++        delivery_from_speech_rate,
++        join_tokens,
++        tokenize_for_split,
++    )
++
++    schedule = tuple(float(x) for x in footage_schedule) if footage_schedule else (float(effective_new_footage_sec),)
++
++    def footage(segment_zero_based: int) -> float:
++        return schedule[min(segment_zero_based, len(schedule) - 1)]
++
++    def lang_of(text: str) -> str:
++        return model.resolve_language(text, None if language in ("auto", "") else language)
++
++    def delivery_of(turn: DialogueArcTurn) -> str:
++        return (turn_delivery or {}).get(turn.order) or delivery_from_speech_rate(turn.speech_rate)
++
++    segments: list[DialogueArcSegmentPlan] = []
++    current: list[DialogueArcTurn] = []
++
++    def safe_of(turn: DialogueArcTurn) -> float:
++        return model.estimate_text(turn.text, turn.speaker_key, delivery=delivery_of(turn), language=lang_of(turn.text)).safe_duration_sec
++
++    def expected_of(turn: DialogueArcTurn) -> float:
++        return model.estimate_text(turn.text, turn.speaker_key, delivery=delivery_of(turn), language=lang_of(turn.text)).expected_duration_sec
++
++    def available(items: Sequence[DialogueArcTurn]) -> float:
++        handoffs = sum(1 for a, b in pairwise(items) if a.speaker_key != b.speaker_key)
++        return compute_available_speech_seconds(
++            footage(len(segments)),
++            silent_head_sec=silent_head_sec,
++            silent_tail_sec=silent_tail_sec,
++            handoff_count=handoffs,
++            has_turns=bool(items),
++            has_camera_movement=camera_movement,
++        )
++
++    def fits(items: Sequence[DialogueArcTurn]) -> bool:
++        # P12.14 headroom: keep ``headroom_sec`` of unused safe time (production candidate policy); 0 = unchanged.
++        return sum(safe_of(t) for t in items) + (headroom_sec if items else 0.0) <= available(items) + 1e-6
++
++    def flush(is_final: bool) -> None:
++        if not current:
++            return
++        segments.append(
++            _make_segment_plan(
++                tuple(current),
++                speech_sec=round(sum(expected_of(t) for t in current), 6),
++                segment_index=len(segments) + 1,
++                must_complete_points=must_complete_points,
++                relationship_progression=relationship_progression,
++                is_final=is_final,
++            )
++        )
++        current.clear()
++
++    for turn in turns:
++        if current and not fits([*current, turn]):
++            flush(is_final=False)
++        if fits([*current, turn]):
++            current.append(turn)
++        else:
++            # Even alone it does not fit one Clip: split its OWN text, never losing or rewriting a word.
++            lang = lang_of(turn.text)
++            delivery = delivery_of(turn)
++            remaining = tokenize_for_split(turn.text, lang)
++            pieces: list[str] = []
++            while remaining:
++                budget = compute_available_speech_seconds(
++                    footage(len(segments)),
++                    silent_head_sec=silent_head_sec,
++                    silent_tail_sec=silent_tail_sec,
++                    handoff_count=0,
++                    has_turns=True,
++                    has_camera_movement=camera_movement,
++                )
++                fit = model.max_tokens_fitting(remaining, turn.speaker_key, delivery, lang, budget - headroom_sec)
++                if fit == 0 and headroom_sec:
++                    fit = model.max_tokens_fitting(remaining, turn.speaker_key, delivery, lang, budget)   # headroom is a preference, never a reason to lose text
++                if fit == 0:
++                    model.diagnostics.setdefault("oversized_atoms", []).append({"order": turn.order, "token": remaining[0], "budget_sec": round(budget, 3)})
++                    fit = 1  # always progress; REPLAN_REQUIRED is reported by the timing assessment
++                take = _avoid_orphan_tail(remaining, _adaptive_cut(remaining, fit))
++                pieces.append(join_tokens(remaining[:take], lang))
++                remaining = remaining[take:]
++                if remaining:
++                    # this piece closes its own segment (the next piece starts a new, later Clip)
++                    last = False
++                else:
++                    last = True
++                piece_turn = turn.model_copy(
++                    update={
++                        "text": pieces[-1],
++                        "silent_beat_after": None,
++                        "utterance_state": turn.utterance_state if last else "COMPLETE",
++                        "interrupts_turn_order": turn.interrupts_turn_order if last else None,
++                        "boundary_hint": turn.boundary_hint if last else None,
++                    }
++                )
++                current.append(piece_turn)
++                if not last:
++                    flush(is_final=False)
++        if turn.silent_beat_after is not None:
++            flush(is_final=False)
++            segments.append(_silent_segment_plan(turn.silent_beat_after, segment_index=len(segments) + 1, footage_sec=footage(len(segments)), is_final=False))
++    flush(is_final=True)
++    if segments and not segments[-1].is_final:
++        segments[-1] = segments[-1].model_copy(update={"is_final": True})
++    total = len(segments)
++    return tuple(segment.model_copy(update={"segment_count": total}) for segment in segments)
++
++
+ def plan_dialogue_arc_segments(
+     turns: tuple[DialogueArcTurn, ...],
+     *,
+@@ -333,15 +546,43 @@ def plan_dialogue_arc_segments(
+     handoff_allowance_sec: float = 0.35,
+     non_speech_action_allowance_sec: float = 0.65,
+     relationship_progression: str = "",
++    duration_model: AdaptiveSpeechDurationModel | None = None,
++    footage_schedule: Sequence[float] | None = None,
++    turn_delivery: Mapping[int, str] | None = None,
++    camera_movement: bool = False,
++    silent_head_sec: float = 0.0,
++    silent_tail_sec: float = 0.0,
++    headroom_sec: float = 0.0,
+ ) -> tuple[DialogueArcSegmentPlan, ...]:
+     """Pack an arc's ordered turns into Clip-sized segments.
+ 
++    P12.13: with ``duration_model`` set the SAME packing contract is evaluated with the adaptive,
++    language/speaker/delivery-aware SAFE duration against Studio's own
++    ``compute_available_speech_seconds`` and a per-segment ``footage_schedule`` (e.g. START 5.167 s,
++    then CONTINUE 4.25 s).  Without it (default) behaviour is byte-for-byte the pre-existing
++    words/wps packing.
++
+     Prefers breaking BETWEEN turns (a naturally stronger boundary than any
+     punctuation split) over splitting inside one turn's text; a single turn
+     that alone exceeds one segment's budget is split at the same
+     sentence-first natural-boundary hierarchy speech_contract.py uses for
+     D1's single-line continuation (never mid-word).
+     """
++    if duration_model is not None:
++        return _plan_dialogue_arc_segments_adaptive(
++            turns,
++            must_complete_points=must_complete_points,
++            effective_new_footage_sec=effective_new_footage_sec,
++            footage_schedule=footage_schedule,
++            model=duration_model,
++            language=language,
++            turn_delivery=turn_delivery,
++            camera_movement=camera_movement,
++            silent_head_sec=silent_head_sec,
++            silent_tail_sec=silent_tail_sec,
++            relationship_progression=relationship_progression,
++            headroom_sec=headroom_sec,
++        )
+     profiles = timing_profiles or DEFAULT_TIMING_PROFILES
+     profile = profiles.get(language, profiles.get("English", DEFAULT_TIMING_PROFILES["English"]))
+     wps = float(profile.get("normal_wps", 2.65))
+@@ -362,38 +603,13 @@ def plan_dialogue_arc_segments(
+         if not current:
+             return
+         speech_sec = round(sum(_estimate_turn_speech_sec(turn.text, wps=wps) for turn in current), 6)
+-        covered = tuple(
+-            dict.fromkeys(turn.semantic_point_id for turn in current if turn.semantic_point_id)
+-        )
+-        must_ids = {point.point_id for point in must_complete_points}
+-        # LF2-R4T-F15-D: derive this segment's performance-direction fields
+-        # from the ACTUAL turns landing in it -- never generic filler when
+-        # real Arc/turn data exists. Deduped, order-preserving joins of each
+-        # non-empty per-turn field; a segment spanning multiple turns
+-        # combines all of their compatible direction, since every turn in
+-        # it is genuinely realized in the same Clip.
+-        performance_intent = _join_deduped((turn.performance_intent for turn in current), max_length=400)
+-        listener_behavior = _join_deduped(
+-            (turn.listener_reaction_expectation for turn in current), max_length=400
+-        )
+-        subtext = _join_deduped((turn.subtext for turn in current), max_length=400)
+-        # micro_objective: the most specific real signal available is the
+-        # segment's own performance_intent (what is actually driving this
+-        # moment); only fall back to a generic continuation clause when the
+-        # LLM genuinely supplied no per-turn direction at all for this segment.
+-        micro_objective = performance_intent[:400] or "Continue the exchange toward its intended purpose."
+         segments.append(
+-            DialogueArcSegmentPlan(
++            _make_segment_plan(
++                tuple(current),
++                speech_sec=speech_sec,
+                 segment_index=len(segments) + 1,
+-                segment_count=1,  # patched below once total is known
+-                turns=tuple(current),
+-                micro_objective=micro_objective,
+-                performance_intent=performance_intent,
+-                listener_behavior=listener_behavior,
+-                subtext=subtext,
+-                relationship_delta_target=relationship_progression,
+-                estimated_speech_sec=speech_sec,
+-                must_complete_point_ids=tuple(pid for pid in covered if pid in must_ids),
++                must_complete_points=must_complete_points,
++                relationship_progression=relationship_progression,
+                 is_final=is_final,
+             )
+         )
+@@ -487,6 +703,13 @@ def build_dialogue_arc_plan(
+     completion_condition: str = "",
+     effective_new_footage_sec: float,
+     language: str = "English",
++    duration_model: AdaptiveSpeechDurationModel | None = None,
++    footage_schedule: Sequence[float] | None = None,
++    turn_delivery: Mapping[int, str] | None = None,
++    camera_movement: bool = False,
++    silent_head_sec: float = 0.0,
++    silent_tail_sec: float = 0.0,
++    headroom_sec: float = 0.0,
+ ) -> DialogueArcPlan:
+     """Pure creative-planning-time construction: segment the full intended
+     turn sequence and assemble the durable, typed DialogueArc payload. Never
+@@ -498,6 +721,13 @@ def build_dialogue_arc_plan(
+         effective_new_footage_sec=effective_new_footage_sec,
+         language=language,
+         relationship_progression=relationship_progression,
++        duration_model=duration_model,
++        footage_schedule=footage_schedule,
++        turn_delivery=turn_delivery,
++        camera_movement=camera_movement,
++        silent_head_sec=silent_head_sec,
++        silent_tail_sec=silent_tail_sec,
++        headroom_sec=headroom_sec,
+     )
+     total_runtime = round(sum(segment.estimated_speech_sec for segment in segments), 6)
+     return DialogueArcPlan(
+diff --git a/backend/src/h3_studio/production/speech_contract.py b/backend/src/h3_studio/production/speech_contract.py
+index da37372..e0771cc 100644
+--- a/backend/src/h3_studio/production/speech_contract.py
++++ b/backend/src/h3_studio/production/speech_contract.py
+@@ -676,6 +676,38 @@ def compute_available_speech_seconds(
+     )
+ 
+ 
++# P12.14: script-aware word counting for the production timing gate.  The legacy ``\b[\w'-]+\b`` regex treats a whole
++# run of CJK characters as ONE word, so a 48-character Chinese sentence "fit" any Clip (false PASS).  The gate now
++# classifies every turn by script and never lets an unestimatable text pass silently.
++_CJK_SUPPORTED_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
++# Thai / Lao / Myanmar / Khmer: written without spaces, no pace model exists => cannot be estimated reliably.
++_UNSPACED_UNSUPPORTED_RE = re.compile(r"[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]")
++_LATIN_WORD_RE = re.compile(r"\b[\w'-]+\b")
++
++
++def classify_turn_script(text: str) -> Literal["SPACED", "CJK", "UNSUPPORTED_UNSPACED"]:
++    if _UNSPACED_UNSUPPORTED_RE.search(text):
++        return "UNSUPPORTED_UNSPACED"
++    if _CJK_SUPPORTED_RE.search(text):
++        return "CJK"
++    return "SPACED"
++
++
++def _cjk_turn_units(text: str) -> tuple[str, int, int]:
++    """(detected language, CJK/kana/hangul pace units, embedded spaced-language words) for a CJK or mixed turn."""
++    from h3_studio.production.adaptive_speech_timing import count_units, detect_language
++
++    lang = detect_language(text, "Chinese")
++    stripped = _CJK_SUPPORTED_RE.sub(" ", text)
++    latin_words = len(_LATIN_WORD_RE.findall(stripped))
++    cjk_units = count_units(_only_cjk(text), lang)
++    return lang, cjk_units, latin_words
++
++
++def _only_cjk(text: str) -> str:
++    return "".join(ch for ch in text if _CJK_SUPPORTED_RE.match(ch))
++
++
+ def build_dialogue_timing_budget(
+     spec: Any,
+     *,
+@@ -688,8 +720,17 @@ def build_dialogue_timing_budget(
+     camera_movement_allowance_sec: float = DEFAULT_CAMERA_MOVEMENT_ALLOWANCE_SEC,
+     uncertainty_margin: float = DEFAULT_UNCERTAINTY_MARGIN,
+     calibration_provider: Any = None,
++    adaptive_duration_model: Any = None,
+ ) -> DialogueTimingBudget:
+-    """Estimate available speech conservatively before H3 is called."""
++    """Estimate available speech conservatively before H3 is called.
++
++    P12.14: every turn is classified by SCRIPT.  Spaced scripts keep the exact legacy words/rate arithmetic.
++    CJK / kana / hangul (and mixed text) are counted in their own pace units (CJK units at the language's
++    bootstrap pace, embedded Latin words at the turn's wps), so a long Chinese sentence can no longer count as
++    one word.  Thai/Lao/Myanmar/Khmer have no pace model: the turn is UNESTIMATABLE and the budget is BLOCK
++    (fail closed) rather than being measured with an English default.  ``adaptive_duration_model`` (optional)
++    supplies the pace/voice authority for the informational expected/safe values of CJK turns.
++    """
+     turns = tuple(sorted(spec.dialogue_turns, key=lambda item: item.order))
+     profiles = timing_profiles or DEFAULT_TIMING_PROFILES
+     profile = dict(profiles.get(language, profiles.get("English", DEFAULT_TIMING_PROFILES["English"])))
+@@ -716,11 +757,14 @@ def build_dialogue_timing_budget(
+     )
+     estimator = resolve_speech_timing_estimator(language)
+     estimates: list[dict[str, Any]] = []
++    unestimatable_orders: list[int] = []
+     total = 0.0
+     expected_total = 0.0
+     safe_total = 0.0
+     for index, turn in enumerate(turns):
+-        words = len(re.findall(r"\b[\w'-]+\b", str(turn.text)))
++        turn_text = str(turn.text)
++        script_kind = classify_turn_script(turn_text)
++        words = len(re.findall(r"\b[\w'-]+\b", turn_text))
+         speech_rate = getattr(turn, "speech_rate", None)
+         delivery_intent = getattr(turn, "delivery_intent", None)
+         if speech_rate is not None:
+@@ -737,7 +781,37 @@ def build_dialogue_timing_budget(
+                 rate = profile.get("fast_wps", rate)
+             elif "slow" in delivery or "quiet" in delivery:
+                 rate = profile.get("slow_wps", rate)
+-        seconds = words / max(rate, 0.1)
++        is_speaker_change = index > 0 and turns[index - 1].speaker_key != turn.speaker_key
++        script_extra: dict[str, Any] = {"script_kind": script_kind}
++        if script_kind == "UNSUPPORTED_UNSPACED":
++            unestimatable_orders.append(int(turn.order))
++            seconds = 0.0
++            script_extra["unestimatable"] = True
++            expected_turn = safe_turn = 0.0
++        elif script_kind == "CJK":
++            from h3_studio.production.adaptive_speech_timing import (
++                AdaptiveSpeechDurationModel,
++                delivery_from_speech_rate,
++                language_pace,
++            )
++
++            cjk_lang, cjk_units, latin_words = _cjk_turn_units(turn_text)
++            pace = language_pace(cjk_lang)
++            pace_factor = rate / max(float(profile.get("normal_wps", 2.65)), 0.1)
++            cjk_rate = max(pace.normal_units_per_sec * pace_factor, 0.1)
++            seconds = cjk_units / cjk_rate + latin_words / max(rate, 0.1)
++            words = cjk_units + latin_words
++            model = adaptive_duration_model or AdaptiveSpeechDurationModel(legacy_gate_consistent=False)
++            adaptive = model.estimate_text(
++                turn_text, turn.speaker_key, delivery=delivery_from_speech_rate(speech_rate), language=cjk_lang
++            )
++            # Hard arithmetic stays like-for-like with the English path (lexical only; pauses/handoffs are already
++            # deducted from ``available``).  The adaptive model only informs expected/safe values.
++            expected_turn, safe_turn = max(seconds, adaptive.expected_duration_sec), max(seconds, adaptive.safe_duration_sec)
++            script_extra.update({"language": cjk_lang, "cjk_units": cjk_units, "latin_words": latin_words, "cjk_units_per_sec": round(cjk_rate, 3)})
++        else:
++            seconds = words / max(rate, 0.1)
++            expected_turn = safe_turn = None  # legacy estimator below
+         total += seconds
+         # Batch K: the full duration-model breakdown (punctuation pauses,
+         # explicit pauses, handoff cost, uncertainty) is computed alongside
+@@ -747,23 +821,25 @@ def build_dialogue_timing_budget(
+         # compatibility.  ``expected_speech_sec``/``safe_speech_sec`` are the
+         # new conservative values later callers (e.g. temporal packing) use
+         # for hard feasibility.
+-        is_speaker_change = index > 0 and turns[index - 1].speaker_key != turn.speaker_key
+-        turn_estimate = estimator.estimate(
+-            turn,
+-            profile=profile,
+-            is_speaker_change=is_speaker_change,
+-            uncertainty_margin=uncertainty_margin,
+-        )
+-        expected_total += turn_estimate.expected_duration_sec
+-        safe_total += turn_estimate.safe_duration_sec
++        if expected_turn is None:
++            turn_estimate = estimator.estimate(
++                turn,
++                profile=profile,
++                is_speaker_change=is_speaker_change,
++                uncertainty_margin=uncertainty_margin,
++            )
++            expected_turn, safe_turn = turn_estimate.expected_duration_sec, turn_estimate.safe_duration_sec
++        expected_total += expected_turn
++        safe_total += safe_turn
+         estimates.append({
+             "order": turn.order,
+             "speaker_key": turn.speaker_key,
+             "word_count": words,
+             "speech_rate_wps": rate,
+             "estimated_sec": round(seconds, 6),
+-            "expected_duration_sec": round(turn_estimate.expected_duration_sec, 6),
+-            "safe_duration_sec": round(turn_estimate.safe_duration_sec, 6),
++            "expected_duration_sec": round(expected_turn, 6),
++            "safe_duration_sec": round(safe_turn, 6),
++            **script_extra,
+         })
+     margin = available - total
+     density = total / available if available > 0 else (float("inf") if total else 0.0)
+@@ -786,9 +862,11 @@ def build_dialogue_timing_budget(
+         code_list.append("INSUFFICIENT_REACTION_SPACE")
+     if handoffs and float(effective_new_footage_sec) < handoffs * handoff_allowance_sec:
+         code_list.append("INSUFFICIENT_HANDOFF_TIME")
++    if unestimatable_orders:
++        code_list.append("SPEECH_DURATION_UNESTIMATABLE_UNSPACED_SCRIPT")
+     codes = tuple(code_list)
+     status: Literal["PASS", "WARNING", "BLOCK"] = (
+-        "BLOCK" if margin < 0 else "WARNING" if codes else "PASS"
++        "BLOCK" if margin < 0 or unestimatable_orders else "WARNING" if codes else "PASS"
+     )
+     return DialogueTimingBudget(
+         effective_new_footage_sec=float(effective_new_footage_sec),
+diff --git a/backend/src/h3_studio/workflows/manifest.py b/backend/src/h3_studio/workflows/manifest.py
+index a1cbee3..250239c 100644
+--- a/backend/src/h3_studio/workflows/manifest.py
++++ b/backend/src/h3_studio/workflows/manifest.py
+@@ -58,6 +58,7 @@ class SemanticManifest(BaseModel):
+     profile_key: str = Field(min_length=1, pattern=r"^[a-z0-9][a-z0-9_-]*$")
+     workflow_mode: WorkflowMode
+     template_filename: str
++    template_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+     nodes: dict[str, SemanticNode]
+     reference_slots: tuple[ReferenceSlotNode, ...] = ()
+     capabilities: WorkflowCapability
+@@ -156,6 +157,11 @@ class ManifestRegistry:
+ def validate_manifest_against_workflow(
+     manifest: SemanticManifest, workflow: LoadedWorkflow
+ ) -> None:
++    if manifest.template_sha256 is not None and manifest.template_sha256 != workflow.sha256:
++        raise WorkflowManifestError(
++            f"template sha256 mismatch for {manifest.profile_key}: "
++            f"expected {manifest.template_sha256}, found {workflow.sha256}"
++        )
+     for role, binding in manifest.nodes.items():
+         _validate_node(workflow, binding, role)
+     for slot in manifest.reference_slots:
+diff --git a/backend/tests/conftest.py b/backend/tests/conftest.py
+index f6fbd79..836d4ab 100644
+--- a/backend/tests/conftest.py
++++ b/backend/tests/conftest.py
+@@ -7,6 +7,9 @@ from pathlib import Path
+ # Production service settings live in backend/.env. Tests must not start the
+ # production render worker merely because pytest runs from that directory.
+ os.environ.setdefault("H3_STUDIO_RENDER_WORKER_ENABLED", "false")
++# Hermetic LLM: the workstation runs a persistent production Qwen on 127.0.0.1:8080. Tests that fall back to the default
++# AppSettings endpoint would otherwise issue real (slow, reasoning-model) requests to it. Port 9 (discard) refuses connections.
++os.environ["H3_STUDIO_LLM_BASE_URL"] = "http://127.0.0.1:9/v1"
+ 
+ import pytest
+ from sqlalchemy.orm import Session
+diff --git a/backend/tests/test_workflow_loader.py b/backend/tests/test_workflow_loader.py
+index 53aa00c..a31d598 100644
+--- a/backend/tests/test_workflow_loader.py
++++ b/backend/tests/test_workflow_loader.py
+@@ -118,10 +118,19 @@ def test_builtin_manifests_match_discovered_h3_workflows() -> None:
+     registry = ManifestRegistry.load_builtin()
+     loader = WorkflowTemplateLoader(template_root)
+ 
+-    assert {manifest.profile_key for manifest in registry.all()} == {
++    # P11 adds h3_p10_* candidate manifests whose templates are deliberately NOT
++    # deployed to the protected root; they are validated in
++    # test_p11_p10_workflow_integration.py against an isolated template root.
++    production = [m for m in registry.all() if not m.profile_key.startswith("h3_p10_")]
++    assert {manifest.profile_key for manifest in production} == {
+         "h3_start_voicelock",
+         "h3_continue_voicelock_22_22",
+         "h3_continue_voicelock_22_5",
+     }
+-    for manifest in registry.all():
++    assert {m.profile_key for m in registry.all()} - {m.profile_key for m in production} == {
++        "h3_p10_start",
++        "h3_p10_continue_22_22",
++        "h3_p10_speaker_switch_22_5",
++    }
++    for manifest in production:
+         validate_manifest_against_workflow(manifest, loader.load(manifest.template_filename))

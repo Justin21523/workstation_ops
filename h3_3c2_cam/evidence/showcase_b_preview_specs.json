@@ -1,0 +1,716 @@
+[
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_b clip 1 (medium_wide+gentle_handheld)",
+      "story_intent": "Showcase cinematic camera grammar (medium_wide / eye_level / gentle_handheld).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Medium wide shot with a subtle gentle handheld drift along the harbor quay.",
+      "shot_size": "medium_wide",
+      "camera_angle": "eye_level",
+      "camera_movement": "gentle_handheld",
+      "actions": "Luca stands beside Alberto watching the quiet golden bay before dusk settles.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "NEW_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium wide shot with a subtle gentle handheld drift along the harbor quay."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_b-c1",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Do you hear how quiet the harbor gets right before evening falls?"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s1",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "right",
+          "end": "right"
+        }
+      ],
+      "transition_style": "fade_black"
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_b clip 2 (medium+pull_out)",
+      "story_intent": "Showcase cinematic camera grammar (medium / eye_level / pull_out).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Medium shot, the camera pulls out slowly as harbor dusk lingers.",
+      "shot_size": "medium",
+      "camera_angle": "eye_level",
+      "camera_movement": "pull_out",
+      "actions": "Alberto tucks his hands into his pockets and glances toward the town lights calmly.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium shot, the camera pulls out slowly as harbor dusk lingers."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_b-c2",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s2",
+          "last_speaker": "s2",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "Yes, and Marta will have the warm kitchen lamp lit for us now."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s2",
+      "last_speaker": "s2",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s1",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  },
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_b clip 3 (wide+push_in)",
+      "story_intent": "Showcase cinematic camera grammar (wide / eye_level / push_in).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+      "camera": "Wide establishing shot inside the kitchen at night, the camera pushes in calmly.",
+      "shot_size": "wide",
+      "camera_angle": "eye_level",
+      "camera_movement": "push_in",
+      "actions": "Marta rests her hands calmly on the warm wooden kitchen table beside Luca and Alberto before speaking.",
+      "audio": "Quiet cozy kitchen ambience with soft evening crickets outside.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+        "character_states": {
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "NEW_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Wide establishing shot inside the kitchen at night, the camera pushes in calmly."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_b-c3",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside kitchen_night_test."
+        },
+        "continuity_notes": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+        "speaker_boundary": {
+          "first_speaker": "s3",
+          "last_speaker": "s3",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s3",
+          "text": "Welcome home, boys, sit down while the soup is still steaming hot."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s3",
+      "last_speaker": "s3",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "kitchen_night_test",
+      "blocking": [
+        {
+          "speaker_key": "s3",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "right",
+          "end": "right"
+        }
+      ],
+      "transition_style": "fade_black"
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_b clip 4 (over_the_shoulder+push_in)",
+      "story_intent": "Showcase cinematic camera grammar (over_the_shoulder / over_the_shoulder / push_in).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+      "camera": "Over-the-shoulder shot past Marta pushing in smoothly toward Luca by the kitchen table.",
+      "shot_size": "over_the_shoulder",
+      "camera_angle": "over_the_shoulder",
+      "camera_movement": "push_in",
+      "actions": "Luca steps closer to the wooden table under the warm pendant lamp with an eager nod.",
+      "audio": "Quiet cozy kitchen ambience with soft evening crickets outside.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+        "character_states": {
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Over-the-shoulder shot past Marta pushing in smoothly toward Luca by the kitchen table."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_b-c4",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside kitchen_night_test."
+        },
+        "continuity_notes": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Thanks, Marta, that wooden lantern down by the pier glowed like gold."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "kitchen_night_test",
+      "blocking": [
+        {
+          "speaker_key": "s3",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "left",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  },
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_b clip 4 (over_the_shoulder+push_in)",
+      "story_intent": "Showcase cinematic camera grammar (over_the_shoulder / over_the_shoulder / push_in).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+      "camera": "Over-the-shoulder shot past Marta pushing in smoothly toward Luca by the kitchen table.",
+      "shot_size": "over_the_shoulder",
+      "camera_angle": "over_the_shoulder",
+      "camera_movement": "push_in",
+      "actions": "Luca steps closer to the wooden table under the warm pendant lamp with an eager nod.",
+      "audio": "Quiet cozy kitchen ambience with soft evening crickets outside.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+        "character_states": {
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Over-the-shoulder shot past Marta pushing in smoothly toward Luca by the kitchen table."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_b-c4",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside kitchen_night_test."
+        },
+        "continuity_notes": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Thanks, Marta, that wooden lantern down by the pier glowed like gold."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "kitchen_night_test",
+      "blocking": [
+        {
+          "speaker_key": "s3",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "left",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_b clip 5 (medium_close_up+orbit_right)",
+      "story_intent": "Showcase cinematic camera grammar (medium_close_up / eye_level / orbit_right).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+      "camera": "Medium close-up shot, the camera arcs orbiting right gently around Alberto at the table.",
+      "shot_size": "medium_close_up",
+      "camera_angle": "eye_level",
+      "camera_movement": "orbit_right",
+      "actions": "Alberto leans against his chair grinning happily with Marta and Luca in the warm kitchen glow.",
+      "audio": "Quiet cozy kitchen ambience with soft evening crickets outside.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside kitchen_night_test.",
+        "character_states": {
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium close-up shot, the camera arcs orbiting right gently around Alberto at the table."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_b-c5",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside kitchen_night_test."
+        },
+        "continuity_notes": "Warm golden pendant kitchen lamp illuminates the wooden table at night.",
+        "speaker_boundary": {
+          "first_speaker": "s2",
+          "last_speaker": "s2",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "Tomorrow morning we will take the skiff out past the cove early."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s2",
+      "last_speaker": "s2",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "kitchen_night_test",
+      "blocking": [
+        {
+          "speaker_key": "s3",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  }
+]

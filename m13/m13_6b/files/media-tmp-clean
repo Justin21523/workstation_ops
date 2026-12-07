@@ -1,0 +1,154 @@
+#!/usr/bin/python3
+"""Daily cleanup (systemd --user timer media-tmp-clean) of temporary files older than 2 days.
+
+Files are not deleted at once: they are moved to the trash, agent_work/.trash/<YYYYMMDD>/<original path>.
+A trash folder is deleted for good after 7 days; while the trash holds more than 20 GB the oldest files go first.
+
+Only these intermediate files, owned by the current user and not open by any process; official output
+folders (ltx_previews, assets3d, motions, images, ComfyUI output) are never touched.
+  media-tmp-clean [--dry-run] [--cap-gb N]
+"""
+import datetime
+import fnmatch
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+AGE = 2 * 86400
+KEEP_DAYS = 7
+TRASH = "/mnt/c/ai_projects/agent_work/.trash"
+# (directory, file name patterns, recurse)
+TARGETS = [
+    ("/tmp/ltx-preview", ("*",), True),
+    ("/mnt/c/ai_tools/comfyui/temp", ("*",), True),
+    ("/mnt/c/ai_tools/comfyui/input", ("asset3d_*",), False),
+    ("/mnt/c/ai_tools/comfyui/input/3d", ("asset3d_*",), False),
+    ("/tmp", ("*.ply", "asset3d*", "motion3d*", "agent-*", "hermes-*"), False),
+]
+
+
+def open_files():
+    out = subprocess.run(["lsof", "-w", "-Fn"], capture_output=True, text=True).stdout
+    return {line[1:] for line in out.splitlines() if line.startswith("n/")}
+
+
+def move_to_trash(dry, today):
+    busy, now, moved, size, failed = open_files(), time.time(), 0, 0, 0
+    for root, patterns, recurse in TARGETS:
+        if not os.path.isdir(root) or os.path.islink(root):
+            continue
+        for directory, subdirs, files in os.walk(root, followlinks=False):
+            if not recurse:
+                subdirs.clear()
+            for name in files:
+                path = os.path.join(directory, name)
+                if not any(fnmatch.fnmatch(name, p) for p in patterns) or name.endswith((".lock", ".pid", ".sock")):
+                    continue
+                st = os.lstat(path)
+                if os.path.islink(path) or st.st_uid != os.getuid() or now - st.st_mtime < AGE or path in busy:
+                    continue
+                target = os.path.join(TRASH, today, path.lstrip("/"))
+                if os.path.lexists(target):
+                    target += f".{int(now)}"
+                print(f"{'would move' if dry else 'move'} {path} -> {target}")
+                if not dry:
+                    try:
+                        os.makedirs(os.path.dirname(target), exist_ok=True)
+                        shutil.move(path, target)   # across filesystems: copy, then remove
+                    except OSError as exc:
+                        print(f"  failed, left in place: {exc}")
+                        failed += 1
+                        continue
+                moved, size = moved + 1, size + st.st_size
+    print(f"{'dry-run: ' if dry else ''}{moved} files, {size / 1e6:.1f} MB to the trash" + (f", {failed} failed" if failed else ""))
+    return failed
+
+
+HANDOFF = "/mnt/c/ai_projects/agent_work/openclaw/handoff"
+OUTBOX = "/mnt/c/ai_projects/agent_work/openclaw/outbox"
+
+
+def handoff_clean(dry, today):
+    """M13-6b: handoff/<task_id>/ folders go to the trash 7 days after the task's result file appeared
+    (or 7 days after the folder itself when the task never produced one)."""
+    failed, now = 0, time.time()
+    if not os.path.isdir(HANDOFF) or os.path.islink(HANDOFF):
+        return 0
+    for task in sorted(os.listdir(HANDOFF)):
+        path = os.path.join(HANDOFF, task)
+        if os.path.islink(path) or not os.path.isdir(path) or not re.fullmatch(r"\d{8}_\d{6}_[0-9a-f]{6}", task):
+            continue
+        result = os.path.join(OUTBOX, task + ".md")
+        ref = os.path.getmtime(result) if os.path.isfile(result) else os.path.getmtime(path)
+        if now - ref < KEEP_DAYS * 86400:
+            continue
+        target = os.path.join(TRASH, today, "handoff", task)
+        print(f"{'would move' if dry else 'move'} {path} -> {target}")
+        if not dry:
+            try:
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.move(path, target)
+            except OSError as exc:
+                print(f"  failed, left in place: {exc}")
+                failed += 1
+    return failed
+
+
+def trash_files():
+    """(date folder, mtime, path, size), oldest first. Only YYYYMMDD folders; symlinks are never followed."""
+    found = []
+    if not os.path.isdir(TRASH) or os.path.islink(TRASH):
+        return found
+    for day in os.listdir(TRASH):
+        top = os.path.join(TRASH, day)
+        if not re.fullmatch(r"\d{8}", day) or os.path.islink(top) or not os.path.isdir(top):
+            continue
+        for directory, subdirs, files in os.walk(top, followlinks=False):
+            links = [d for d in subdirs if os.path.islink(os.path.join(directory, d))]
+            for name in files + links:
+                path = os.path.join(directory, name)
+                st = os.lstat(path)
+                found.append((day, st.st_mtime, path, st.st_size))
+    return sorted(found)
+
+
+def purge(dry, cap_bytes):
+    limit = (datetime.date.today() - datetime.timedelta(days=KEEP_DAYS)).strftime("%Y%m%d")
+    entries = trash_files()
+    total = sum(e[3] for e in entries)
+    gone, size = 0, 0
+    for day, _mtime, path, bytes_ in entries:
+        expired = day < limit
+        if not expired and total <= cap_bytes:
+            break
+        print(f"{'would delete' if dry else 'delete'} ({'older than ' + str(KEEP_DAYS) + ' days' if expired else 'trash over cap'}) {path}")
+        if not dry:
+            os.remove(path)
+        total -= bytes_
+        gone, size = gone + 1, size + bytes_
+    if not dry and os.path.isdir(TRASH):
+        for directory, _subdirs, _files in os.walk(TRASH, topdown=False):
+            if directory != TRASH and not os.listdir(directory):
+                os.rmdir(directory)
+    print(f"{'dry-run: ' if dry else ''}{gone} files, {size / 1e6:.1f} MB deleted for good; trash now {total / 1e9:.2f} GB")
+
+
+def main():
+    args = sys.argv[1:]
+    dry, cap = "--dry-run" in args, 20.0
+    if "--cap-gb" in args:
+        cap = float(args[args.index("--cap-gb") + 1])
+    elif set(args) - {"--dry-run"}:
+        print(__doc__)
+        return 0 if set(args) & {"-h", "--help"} else 2
+    today = datetime.date.today().strftime("%Y%m%d")
+    failed = move_to_trash(dry, today) + handoff_clean(dry, today)
+    purge(dry, cap * 1e9)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

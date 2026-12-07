@@ -1,0 +1,5 @@
+H3-3c-2 Phase 2A+ (h3_3c2_cinematic_camera):
+1. schemas.py + compiler.py + apply.py: Full MiniMax base-en cinematic framing/angle/movement grammar (wide, medium_wide, medium, medium_close_up, close_up, over_the_shoulder, low_angle, high_angle; static, push_in, pull_out, pan_left/right, tilt_up/down, orbit_left/right, tracking, gentle_handheld) + positive fallback + NEW_SCENE_REESTABLISH visual lead-in & extra head frames.
+2. episode_assembly.py: Cross-scene exit linger (>=0.45-0.60s) & entry visual buffer (>=0.65-0.90s, or 0.0s when raw speech_in < 0.65s) + fade_black / dissolve / hard_cut transitions with exact A/V frame/sample sync (switch-off zero diff).
+3. script_ingestion.py: Upgraded cinematic q6 prompt/schema + automatic Beat.max_clip_budget = max(7, len(beat_clips) + 2).
+4. backend/tests/test_h3_3c2_cinematic_camera.py: Unit & FFmpeg regression tests.

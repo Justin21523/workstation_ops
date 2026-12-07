@@ -1,0 +1,11 @@
+/home/justin/.local/bin/ai-inbox:113: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:142: DeprecatedWarning: create_fts_index is deprecated as of 0.25.0. Use create_index() with config=FTS() instead.
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+== plan == {"new": 0, "resume": 2, "changed": 0, "unchanged": 80, "duplicate": 2, "skipped": 0, "stale": 0} {"new": {}, "resume": {"h3_reference/video": 2}, "changed": {}, "duplicate": {"project_docs/text": 2}}
+  resume    h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4
+  resume    h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  lease job: stages=['asr', 'asr_register', 'embed_job', 'embed'] rc=0 indexed=108 87.9s
+RESULT {"batch_id": "ib_20261207_142502", "stale_removed": 0, "moved": 0, "files_registered": 0, "lease_requests": 1, "lease": {"rc": 0, "seconds": 87.9, "indexed": 108}, "indexed_chunks": 108, "seconds": 88.1, "rc": 0}

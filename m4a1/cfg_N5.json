@@ -1,0 +1,113 @@
+{
+ "label": "N5",
+ "mode": "gate",
+ "kind": "new",
+ "flags": "--listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp --disable-comfy-compiler",
+ "env": [],
+ "python": null,
+ "formal_rc": 0,
+ "formal_tail": ", \"high_delta_total\": 0, \"oom_delta_total\": 0, \"oom_kill_delta_total\": 0}, \"ai-comfyui\": {\"current_max_gib\": 31.0, \"high_delta_total\": 0, \"oom_delta_total\": 0, \"oom_kill_delta_total\": 0}, \"h3-studio\": {\"current_max_gib\": 0.26, \"high_delta_total\": 0, \"oom_delta_total\": 0, \"oom_kill_delta_total\": 0}}\n",
+ "formal": {
+  "label": "N5_formal",
+  "profile": "iq3s",
+  "tiers": "-",
+  "cgroups": {
+   "model": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/ai-llm-iq3s.service",
+   "ai-comfyui": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/ai-comfyui-prof.service",
+   "h3-studio": "/sys/fs/cgroup/system.slice/h3-studio.service"
+  },
+  "t_start": 1795445777.3520038,
+  "solo": {
+   "tag": "solo1",
+   "cand": 63,
+   "cand_id": "c2f6b9d4-cdda-4f7b-b840-105e500de8bf",
+   "comfy_status": "success",
+   "h3_status": "REVIEW_PENDING",
+   "exec_s": 120.55,
+   "exec_start": 1795445787.419,
+   "exec_end": 1795445907.965,
+   "t_submit": 1795445787.3611753,
+   "reject": "REJECTED"
+  },
+  "solo_clips": [
+   {
+    "tag": "solo1",
+    "cand": 63,
+    "cand_id": "c2f6b9d4-cdda-4f7b-b840-105e500de8bf",
+    "comfy_status": "success",
+    "h3_status": "REVIEW_PENDING",
+    "exec_s": 120.55,
+    "exec_start": 1795445787.419,
+    "exec_end": 1795445907.965,
+    "t_submit": 1795445787.3611753,
+    "reject": "REJECTED"
+   },
+   {
+    "tag": "solo2",
+    "cand": 64,
+    "cand_id": "c548eb00-a88a-4cad-9868-29c6b9758fd1",
+    "comfy_status": "success",
+    "h3_status": "REVIEW_PENDING",
+    "exec_s": 119.33,
+    "exec_start": 1795445909.228,
+    "exec_end": 1795446028.554,
+    "t_submit": 1795445909.197716,
+    "reject": "REJECTED"
+   }
+  ],
+  "window": {
+   "memavail_min_gib": 30.16,
+   "vram5080_peak_mib": 13515,
+   "vram5080_base_mib": 857,
+   "psi_full10_max": 0.55,
+   "model": {
+    "current_max_gib": 4.62,
+    "high_delta_total": 0,
+    "oom_delta_total": 0,
+    "oom_kill_delta_total": 0
+   },
+   "ai-comfyui": {
+    "current_max_gib": 31.0,
+    "high_delta_total": 0,
+    "oom_delta_total": 0,
+    "oom_kill_delta_total": 0
+   },
+   "h3-studio": {
+    "current_max_gib": 0.26,
+    "high_delta_total": 0,
+    "oom_delta_total": 0,
+    "oom_kill_delta_total": 0
+   }
+  },
+  "render": {
+   "solo_exec_s": [
+    120.55,
+    119.33
+   ],
+   "solo_mean_s": 119.94,
+   "all_success": true,
+   "limit_s": 97.97
+  }
+ },
+ "dmon": {
+  "n": 257,
+  "rx_GB_total": 492.35,
+  "tx_GB_total": 39.0,
+  "rx_GB_formal": 492.35,
+  "pwr_peak_W": 277.0,
+  "fb_peak_MB": 13547.0
+ },
+ "log_counts": {
+  "Requested to load": 8,
+  "loaded completely": 0,
+  "loaded partially": 0,
+  "Unloading|unloaded|Unload": 0,
+  "offload": 7,
+  "Staged": 14,
+  "Prompt executed in": 2
+ },
+ "prompt_executed_s": [
+  120.55,
+  119.33
+ ]
+}

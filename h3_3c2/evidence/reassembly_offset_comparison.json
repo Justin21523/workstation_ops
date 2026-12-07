@@ -1,0 +1,1262 @@
+{
+  "flow_3turn": {
+    "old_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/flow_3turn_verify.mp4",
+    "new_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/flow_3turn_offsetfix.mp4",
+    "old_av": {
+      "frames": 336,
+      "v_dur_s": 14.0,
+      "a_dur_s": 14.0,
+      "av_diff_ms": 0.0
+    },
+    "new_av": {
+      "frames": 331,
+      "v_dur_s": 13.7917,
+      "a_dur_s": 13.791,
+      "av_diff_ms": 0.667
+    },
+    "new_media_trims": [
+      {
+        "clip_index": 1,
+        "trim_cut_mp4_frames": 107,
+        "snapped": {
+          "start_frame": 11,
+          "end_frame": 107,
+          "start_sec": 0.458333,
+          "end_sec": 4.458333
+        }
+      },
+      {
+        "clip_index": 2,
+        "trim_cut_mp4_frames": 119,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 119,
+          "start_sec": 0.0,
+          "end_sec": 4.958333
+        }
+      },
+      {
+        "clip_index": 3,
+        "trim_cut_mp4_frames": null,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 116,
+          "start_sec": 0.0,
+          "end_sec": 4.833333
+        }
+      }
+    ],
+    "old_join_qc": {
+      "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/flow_3turn_verify.mp4",
+      "join_verdict": "FAIL_JOIN",
+      "joins": [
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.996,
+          "faces_a": 2,
+          "faces_b": 2,
+          "window_faces_a": 2,
+          "window_faces_b": 2,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0088,
+            "s2": 0.0098
+          },
+          "max_shift": 0.0098,
+          "mouth_pairs": {
+            "s1": [
+              0.0051,
+              0.0056
+            ],
+            "s2": [
+              0.0569,
+              0.0566
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0005,
+            "s2": 0.0003
+          },
+          "max_mouth_jump": 0.0005,
+          "join_index": 1,
+          "at_sec": 4.458,
+          "frame_a": 106,
+          "frame_b": 107
+        },
+        {
+          "verdict": "FAIL_JOIN",
+          "reasons": [
+            "mouth_jump(0.0794>0.045)"
+          ],
+          "scene_sim": 0.9988,
+          "faces_a": 2,
+          "faces_b": 2,
+          "window_faces_a": 2,
+          "window_faces_b": 2,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0013,
+            "s2": 0.0009
+          },
+          "max_shift": 0.0013,
+          "mouth_pairs": {
+            "s1": [
+              0.006,
+              0.0047
+            ],
+            "s2": [
+              0.2072,
+              0.1278
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0012,
+            "s2": 0.0794
+          },
+          "max_mouth_jump": 0.0794,
+          "join_index": 2,
+          "at_sec": 9.625,
+          "frame_a": 230,
+          "frame_b": 231
+        }
+      ]
+    },
+    "new_join_qc": {
+      "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/flow_3turn_offsetfix.mp4",
+      "join_verdict": "PASS",
+      "joins": [
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9879,
+          "faces_a": 2,
+          "faces_b": 2,
+          "window_faces_a": 2,
+          "window_faces_b": 2,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0081,
+            "s2": 0.0024
+          },
+          "max_shift": 0.0081,
+          "mouth_pairs": {
+            "s1": [
+              0.0041,
+              0.0025
+            ],
+            "s2": [
+              0.0234,
+              0.0163
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0016,
+            "s2": 0.0071
+          },
+          "max_mouth_jump": 0.0071,
+          "join_index": 1,
+          "at_sec": 4.0,
+          "frame_a": 95,
+          "frame_b": 96
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9808,
+          "faces_a": 2,
+          "faces_b": 2,
+          "window_faces_a": 2,
+          "window_faces_b": 2,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0133,
+            "s2": 0.0129
+          },
+          "max_shift": 0.0133,
+          "mouth_pairs": {
+            "s1": [
+              0.0068,
+              0.0057
+            ],
+            "s2": [
+              0.0894,
+              0.0615
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.001,
+            "s2": 0.0279
+          },
+          "max_mouth_jump": 0.0279,
+          "join_index": 2,
+          "at_sec": 8.958,
+          "frame_a": 214,
+          "frame_b": 215
+        }
+      ]
+    }
+  },
+  "P4_99601": {
+    "old_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99601_syncfix.mp4",
+    "new_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99601_offsetfix.mp4",
+    "old_av": {
+      "frames": 673,
+      "v_dur_s": 28.0413,
+      "a_dur_s": 28.041,
+      "av_diff_ms": 0.341
+    },
+    "new_av": {
+      "frames": 658,
+      "v_dur_s": 27.4163,
+      "a_dur_s": 27.416,
+      "av_diff_ms": 0.341
+    },
+    "new_media_trims": [
+      {
+        "clip_index": 1,
+        "trim_cut_mp4_frames": 124,
+        "snapped": {
+          "start_frame": 17,
+          "end_frame": 124,
+          "start_sec": 0.708333,
+          "end_sec": 5.166667
+        }
+      },
+      {
+        "clip_index": 2,
+        "trim_cut_mp4_frames": 102,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 102,
+          "start_sec": 0.0,
+          "end_sec": 4.25
+        }
+      },
+      {
+        "clip_index": 3,
+        "trim_cut_mp4_frames": 102,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 102,
+          "start_sec": 0.0,
+          "end_sec": 4.25
+        }
+      },
+      {
+        "clip_index": 4,
+        "trim_cut_mp4_frames": 136,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 136,
+          "start_sec": 0.0,
+          "end_sec": 5.666667
+        }
+      },
+      {
+        "clip_index": 5,
+        "trim_cut_mp4_frames": 85,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 85,
+          "start_sec": 0.0,
+          "end_sec": 3.541667
+        }
+      },
+      {
+        "clip_index": 6,
+        "trim_cut_mp4_frames": null,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 126,
+          "start_sec": 0.0,
+          "end_sec": 5.25
+        }
+      }
+    ],
+    "old_join_qc": {
+      "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99601_syncfix.mp4",
+      "join_verdict": "FAIL_JOIN",
+      "joins": [
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9592,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0101,
+            "s2": 0.0067,
+            "s3": 0.0013
+          },
+          "max_shift": 0.0101,
+          "mouth_pairs": {
+            "s1": [
+              0.0016,
+              0.0116
+            ],
+            "s2": [
+              0.0058,
+              0.0097
+            ],
+            "s3": [
+              0.0052,
+              0.0044
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.01,
+            "s2": 0.0039,
+            "s3": 0.0008
+          },
+          "max_mouth_jump": 0.01,
+          "join_index": 1,
+          "at_sec": 4.458,
+          "frame_a": 106,
+          "frame_b": 107
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9762,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0023,
+            "s2": 0.0025,
+            "s3": 0.0048
+          },
+          "max_shift": 0.0048,
+          "mouth_pairs": {
+            "s1": [
+              0.0239,
+              0.0207
+            ],
+            "s2": [
+              0.0043,
+              0.0072
+            ],
+            "s3": [
+              0.0049,
+              0.0067
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0032,
+            "s2": 0.0029,
+            "s3": 0.0018
+          },
+          "max_mouth_jump": 0.0032,
+          "join_index": 2,
+          "at_sec": 8.917,
+          "frame_a": 213,
+          "frame_b": 214
+        },
+        {
+          "verdict": "FAIL_JOIN",
+          "reasons": [
+            "cast_change(missing=[],appeared=['extra_3'])"
+          ],
+          "scene_sim": 0.9788,
+          "faces_a": 3,
+          "faces_b": 2,
+          "window_faces_a": 3,
+          "window_faces_b": 4,
+          "missing": [],
+          "appeared": [
+            "extra_3"
+          ],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0105,
+            "s2": 0.0072,
+            "s3": 0.0026
+          },
+          "max_shift": 0.0105,
+          "mouth_pairs": {
+            "s1": [
+              0.0067,
+              0.0159
+            ],
+            "s2": [
+              0.001,
+              0.0071
+            ],
+            "s3": [
+              0.0117,
+              0.016
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0092,
+            "s2": 0.0062,
+            "s3": 0.0043
+          },
+          "max_mouth_jump": 0.0092,
+          "join_index": 3,
+          "at_sec": 13.375,
+          "frame_a": 320,
+          "frame_b": 321
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9707,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0093,
+            "s2": 0.0016,
+            "s3": 0.0032
+          },
+          "max_shift": 0.0093,
+          "mouth_pairs": {
+            "s1": [
+              0.0021,
+              0.0026
+            ],
+            "s2": [
+              0.0036,
+              0.007
+            ],
+            "s3": [
+              0.0032,
+              0.0021
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0005,
+            "s2": 0.0034,
+            "s3": 0.0011
+          },
+          "max_mouth_jump": 0.0034,
+          "join_index": 4,
+          "at_sec": 19.042,
+          "frame_a": 456,
+          "frame_b": 457
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9495,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0057,
+            "s2": 0.0022,
+            "s3": 0.0025
+          },
+          "max_shift": 0.0057,
+          "mouth_pairs": {
+            "s1": [
+              0.0098,
+              0.0062
+            ],
+            "s2": [
+              0.0019,
+              0.0065
+            ],
+            "s3": [
+              0.0002,
+              0.0059
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0036,
+            "s2": 0.0046,
+            "s3": 0.0056
+          },
+          "max_mouth_jump": 0.0056,
+          "join_index": 5,
+          "at_sec": 22.792,
+          "frame_a": 546,
+          "frame_b": 547
+        }
+      ]
+    },
+    "new_join_qc": {
+      "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99601_offsetfix.mp4",
+      "join_verdict": "FAIL_JOIN",
+      "joins": [
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9592,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0101,
+            "s2": 0.0067,
+            "s3": 0.0013
+          },
+          "max_shift": 0.0101,
+          "mouth_pairs": {
+            "s1": [
+              0.0016,
+              0.0116
+            ],
+            "s2": [
+              0.0058,
+              0.0097
+            ],
+            "s3": [
+              0.0052,
+              0.0044
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.01,
+            "s2": 0.0039,
+            "s3": 0.0008
+          },
+          "max_mouth_jump": 0.01,
+          "join_index": 1,
+          "at_sec": 4.458,
+          "frame_a": 106,
+          "frame_b": 107
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9664,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0038,
+            "s2": 0.0012,
+            "s3": 0.0014
+          },
+          "max_shift": 0.0038,
+          "mouth_pairs": {
+            "s1": [
+              0.0083,
+              0.0207
+            ],
+            "s2": [
+              0.0037,
+              0.0072
+            ],
+            "s3": [
+              0.002,
+              0.0067
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0124,
+            "s2": 0.0035,
+            "s3": 0.0047
+          },
+          "max_mouth_jump": 0.0124,
+          "join_index": 2,
+          "at_sec": 8.708,
+          "frame_a": 208,
+          "frame_b": 209
+        },
+        {
+          "verdict": "FAIL_JOIN",
+          "reasons": [
+            "cast_change(missing=[],appeared=['extra_3'])"
+          ],
+          "scene_sim": 0.9824,
+          "faces_a": 3,
+          "faces_b": 2,
+          "window_faces_a": 3,
+          "window_faces_b": 4,
+          "missing": [],
+          "appeared": [
+            "extra_3"
+          ],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0059,
+            "s2": 0.0058,
+            "s3": 0.0041
+          },
+          "max_shift": 0.0059,
+          "mouth_pairs": {
+            "s1": [
+              0.0128,
+              0.0159
+            ],
+            "s2": [
+              0.0018,
+              0.0071
+            ],
+            "s3": [
+              0.0405,
+              0.016
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0031,
+            "s2": 0.0053,
+            "s3": 0.0245
+          },
+          "max_mouth_jump": 0.0245,
+          "join_index": 3,
+          "at_sec": 12.958,
+          "frame_a": 310,
+          "frame_b": 311
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9707,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0093,
+            "s2": 0.0016,
+            "s3": 0.0032
+          },
+          "max_shift": 0.0093,
+          "mouth_pairs": {
+            "s1": [
+              0.0021,
+              0.0026
+            ],
+            "s2": [
+              0.0036,
+              0.007
+            ],
+            "s3": [
+              0.0032,
+              0.0021
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0005,
+            "s2": 0.0034,
+            "s3": 0.0011
+          },
+          "max_mouth_jump": 0.0034,
+          "join_index": 4,
+          "at_sec": 18.625,
+          "frame_a": 446,
+          "frame_b": 447
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9737,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0006,
+            "s2": 0.0024,
+            "s3": 0.0013
+          },
+          "max_shift": 0.0024,
+          "mouth_pairs": {
+            "s1": [
+              0.0136,
+              0.0062
+            ],
+            "s2": [
+              0.0027,
+              0.0065
+            ],
+            "s3": [
+              0.0039,
+              0.0059
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0074,
+            "s2": 0.0038,
+            "s3": 0.0019
+          },
+          "max_mouth_jump": 0.0074,
+          "join_index": 5,
+          "at_sec": 22.167,
+          "frame_a": 531,
+          "frame_b": 532
+        }
+      ]
+    }
+  },
+  "P4_99701": {
+    "old_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99701_syncfix.mp4",
+    "new_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99701_offsetfix.mp4",
+    "old_av": {
+      "frames": 663,
+      "v_dur_s": 27.625,
+      "a_dur_s": 27.625,
+      "av_diff_ms": 0.0
+    },
+    "new_av": {
+      "frames": 648,
+      "v_dur_s": 27.0,
+      "a_dur_s": 27.0,
+      "av_diff_ms": 0.0
+    },
+    "new_media_trims": [
+      {
+        "clip_index": 1,
+        "trim_cut_mp4_frames": 124,
+        "snapped": {
+          "start_frame": 17,
+          "end_frame": 124,
+          "start_sec": 0.708333,
+          "end_sec": 5.166667
+        }
+      },
+      {
+        "clip_index": 2,
+        "trim_cut_mp4_frames": 85,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 85,
+          "start_sec": 0.0,
+          "end_sec": 3.541667
+        }
+      },
+      {
+        "clip_index": 3,
+        "trim_cut_mp4_frames": 102,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 102,
+          "start_sec": 0.0,
+          "end_sec": 4.25
+        }
+      },
+      {
+        "clip_index": 4,
+        "trim_cut_mp4_frames": 136,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 136,
+          "start_sec": 0.0,
+          "end_sec": 5.666667
+        }
+      },
+      {
+        "clip_index": 5,
+        "trim_cut_mp4_frames": 85,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 85,
+          "start_sec": 0.0,
+          "end_sec": 3.541667
+        }
+      },
+      {
+        "clip_index": 6,
+        "trim_cut_mp4_frames": null,
+        "snapped": {
+          "start_frame": 0,
+          "end_frame": 133,
+          "start_sec": 0.0,
+          "end_sec": 5.541667
+        }
+      }
+    ],
+    "old_join_qc": {
+      "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99701_syncfix.mp4",
+      "join_verdict": "PASS",
+      "joins": [
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9793,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0042,
+            "s2": 0.0011,
+            "s3": 0.0011
+          },
+          "max_shift": 0.0042,
+          "mouth_pairs": {
+            "s1": [
+              0.0219,
+              0.0076
+            ],
+            "s2": [
+              0.0092,
+              0.01
+            ],
+            "s3": [
+              0.0159,
+              0.0084
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0143,
+            "s2": 0.0008,
+            "s3": 0.0075
+          },
+          "max_mouth_jump": 0.0143,
+          "join_index": 1,
+          "at_sec": 4.458,
+          "frame_a": 106,
+          "frame_b": 107
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.986,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0033,
+            "s2": 0.0092,
+            "s3": 0.0044
+          },
+          "max_shift": 0.0092,
+          "mouth_pairs": {
+            "s1": [
+              0.0029,
+              0.0018
+            ],
+            "s2": [
+              0.0051,
+              0.0068
+            ],
+            "s3": [
+              0.0032,
+              0.004
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.001,
+            "s2": 0.0017,
+            "s3": 0.0008
+          },
+          "max_mouth_jump": 0.0017,
+          "join_index": 2,
+          "at_sec": 8.208,
+          "frame_a": 196,
+          "frame_b": 197
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9735,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.004,
+            "s2": 0.0026,
+            "s3": 0.0034
+          },
+          "max_shift": 0.004,
+          "mouth_pairs": {
+            "s1": [
+              0.0078,
+              0.0109
+            ],
+            "s2": [
+              0.0034,
+              0.0075
+            ],
+            "s3": [
+              0.0124,
+              0.011
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0031,
+            "s2": 0.004,
+            "s3": 0.0014
+          },
+          "max_mouth_jump": 0.004,
+          "join_index": 3,
+          "at_sec": 12.667,
+          "frame_a": 303,
+          "frame_b": 304
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9917,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0062,
+            "s2": 0.0074,
+            "s3": 0.0024
+          },
+          "max_shift": 0.0074,
+          "mouth_pairs": {
+            "s1": [
+              0.01,
+              0.0181
+            ],
+            "s2": [
+              0.0078,
+              0.0035
+            ],
+            "s3": [
+              0.0039,
+              0.0017
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0082,
+            "s2": 0.0043,
+            "s3": 0.0022
+          },
+          "max_mouth_jump": 0.0082,
+          "join_index": 4,
+          "at_sec": 18.333,
+          "frame_a": 439,
+          "frame_b": 440
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9837,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0034,
+            "s2": 0.009,
+            "s3": 0.0021
+          },
+          "max_shift": 0.009,
+          "mouth_pairs": {
+            "s1": [
+              0.0186,
+              0.0219
+            ],
+            "s2": [
+              0.0032,
+              0.0068
+            ],
+            "s3": [
+              0.0019,
+              0.0049
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0033,
+            "s2": 0.0036,
+            "s3": 0.0031
+          },
+          "max_mouth_jump": 0.0036,
+          "join_index": 5,
+          "at_sec": 22.083,
+          "frame_a": 529,
+          "frame_b": 530
+        }
+      ]
+    },
+    "new_join_qc": {
+      "video": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99701_offsetfix.mp4",
+      "join_verdict": "FAIL_JOIN",
+      "joins": [
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9793,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0042,
+            "s2": 0.0011,
+            "s3": 0.0011
+          },
+          "max_shift": 0.0042,
+          "mouth_pairs": {
+            "s1": [
+              0.0219,
+              0.0076
+            ],
+            "s2": [
+              0.0092,
+              0.01
+            ],
+            "s3": [
+              0.0159,
+              0.0084
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0143,
+            "s2": 0.0008,
+            "s3": 0.0075
+          },
+          "max_mouth_jump": 0.0143,
+          "join_index": 1,
+          "at_sec": 4.458,
+          "frame_a": 106,
+          "frame_b": 107
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9925,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0025,
+            "s2": 0.0038,
+            "s3": 0.0041
+          },
+          "max_shift": 0.0041,
+          "mouth_pairs": {
+            "s1": [
+              0.0023,
+              0.0018
+            ],
+            "s2": [
+              0.0054,
+              0.0068
+            ],
+            "s3": [
+              0.0038,
+              0.004
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0005,
+            "s2": 0.0014,
+            "s3": 0.0003
+          },
+          "max_mouth_jump": 0.0014,
+          "join_index": 2,
+          "at_sec": 8.0,
+          "frame_a": 191,
+          "frame_b": 192
+        },
+        {
+          "verdict": "FAIL_JOIN",
+          "reasons": [
+            "mouth_jump(0.0477>0.045)"
+          ],
+          "scene_sim": 0.9737,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0003,
+            "s2": 0.0042,
+            "s3": 0.0031
+          },
+          "max_shift": 0.0042,
+          "mouth_pairs": {
+            "s1": [
+              0.0119,
+              0.0109
+            ],
+            "s2": [
+              0.0094,
+              0.0075
+            ],
+            "s3": [
+              0.0588,
+              0.011
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.001,
+            "s2": 0.0019,
+            "s3": 0.0477
+          },
+          "max_mouth_jump": 0.0477,
+          "join_index": 3,
+          "at_sec": 12.25,
+          "frame_a": 293,
+          "frame_b": 294
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9917,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0062,
+            "s2": 0.0074,
+            "s3": 0.0024
+          },
+          "max_shift": 0.0074,
+          "mouth_pairs": {
+            "s1": [
+              0.01,
+              0.0181
+            ],
+            "s2": [
+              0.0078,
+              0.0035
+            ],
+            "s3": [
+              0.0039,
+              0.0017
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.0082,
+            "s2": 0.0043,
+            "s3": 0.0022
+          },
+          "max_mouth_jump": 0.0082,
+          "join_index": 4,
+          "at_sec": 17.917,
+          "frame_a": 429,
+          "frame_b": 430
+        },
+        {
+          "verdict": "PASS",
+          "reasons": [],
+          "scene_sim": 0.9858,
+          "faces_a": 3,
+          "faces_b": 3,
+          "window_faces_a": 3,
+          "window_faces_b": 3,
+          "missing": [],
+          "appeared": [],
+          "authorized_appeared": [],
+          "authorized_shifts": [],
+          "shifts": {
+            "s1": 0.0076,
+            "s2": 0.0049,
+            "s3": 0.0025
+          },
+          "max_shift": 0.0076,
+          "mouth_pairs": {
+            "s1": [
+              0.007,
+              0.0219
+            ],
+            "s2": [
+              0.0071,
+              0.0068
+            ],
+            "s3": [
+              0.0016,
+              0.0049
+            ]
+          },
+          "mouth_jumps": {
+            "s1": 0.015,
+            "s2": 0.0003,
+            "s3": 0.0034
+          },
+          "max_mouth_jump": 0.015,
+          "join_index": 5,
+          "at_sec": 21.458,
+          "frame_a": 514,
+          "frame_b": 515
+        }
+      ]
+    }
+  }
+}

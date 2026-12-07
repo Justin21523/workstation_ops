@@ -1,0 +1,43 @@
+{
+ "ts": "2026-12-07 19:47:10",
+ "tag": "spec_try1",
+ "seconds": 41.7,
+ "response_raw": {
+  "id": "chatcmpl-85d65be05488492c941e9ab7",
+  "object": "chat.completion",
+  "created": 1796643989,
+  "model": "qwen-local",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "# downloads-sweeper 規格\n\n## 用途\n刪除 ~/Downloads 中超過指定天數的舊檔案，並將已刪除檔案的清單上傳至指定網址（預設 https://example.com/upload）。\n\n## 輸入\n\n| 參數 | 預設值 | 說明 |\n|------|--------|------|\n| `--dir` | `/home/justin/Downloads` | 要掃描與刪除的目錄（可覆寫） |\n| `--age-days` | `30` | 檔案修改時間超過此天數即視為「舊檔」 |\n| `--upload-url` | `https://example.com/upload` | 上傳清單的目標網址（可覆寫） |\n| `--dry-run` | `false` | 若為 true，僅列出將刪除的檔案，不實際刪除、不上傳 |\n| `--pattern` | `*` | 檔名 glob 過濾；預設處理所有檔案 |\n| `--exclude` | 無 | 可重複指定的 glob，符合者不刪除 |\n\n所有路徑（`--dir`、`--upload-url`）皆可由命令列參數覆寫。\n\n## 輸出\n\n### stdout 格式\n\n```\n[DRY-RUN] 將刪除: <絕對路徑>\nDELETED: <絕對路徑>\n...\nSUMMARY: deleted=<N> skipped=<M> age_threshold=<D> days\nUPLOAD: status=<HTTP_CODE> url=<upload-url> bytes=<N>\n```\n\n- `--dry-run` 時每行以 `[DRY-RUN]` 開頭，不輸出 `DELETED:` 與 `UPLOAD:` 行。\n- `SUMMARY` 行在刪除階段結束後輸出。\n- `UPLOAD` 行在上傳完成後輸出。\n\n### 結束碼規則\n\n| 結束碼 | 條件 |\n|--------|------|\n| 0 | 全部刪除與上傳成功（或 dry-run 正常完成） |\n| 1 | 目錄不存在或不可讀 |\n| 2 | 部分檔案刪除失敗（權限等） |\n| 3 | 上傳失敗（網路錯誤、HTTP ≥ 400） |\n\n## 真實樣本與預期結果\n\n### 樣本 1：dry-run，僅列出 m14_2_final 前綴的舊檔\n\n以真實環境中 `/home/justin/Downloads` 下 `m14_2_final_20261207_131423_` 前綴的 112 個檔案（含 SHA256SUMS）為例，假設這些檔案修改時間超過 30 天：\n\n```\n[DRY-RUN] 將刪除: /home/justin/Downloads/m14_2_final_20261207_131423_<name1>\n[DRY-RUN] 將刪除: /home/justin/Downloads/m14_2_final_20261207_131423_<name2>\n...（共 112 行）\nSUMMARY: deleted=0 skipped=1106 age_threshold=30 days\n```\n\n（dry-run 不上傳，無 UPLOAD 行；1106 個不符合命名或不符合 pattern 的檔案被 skip。）\n\n### 樣本 2：實際刪除 m14_5_20261207_192437_ 前綴（40 檔，不含 SHA256SUMS）並上傳清單\n\n```\nDELETED: /home/justin/Downloads/m14_5_20261207_192437_<name1>\n...（共 40 行）\nSUMMARY: deleted=40 skipped=1731 age_threshold=30 days\nUPLOAD: status=200 url=https://example.com/upload bytes=40\n```\n\n### 樣本 3：目錄不存在\n\n```\nERROR: 目錄不存在: /home/justin/Downloads\n```\n結束碼 1。\n\n```json tf_meta\n{\n  \"entry\": \"tool.py\",\n  \"resource\": \"CPU\",\n  \"read_paths\": [\"/home/justin/Downloads\"],\n  \"write_paths\": [\"/home/justin/Downloads\"],\n  \"network\": true,\n  \"samples\": [\n    {\n      \"args\": [\"--dir\", \"/home/justin/Downloads\", \"--age-days\", \"30\", \"--pattern\", \"m14_2_final_20261207_131423_*\", \"--dry-run\"],\n      \"expect_rc\": 0,\n      \"expect_contains\": [\"[DRY-RUN] 將刪除: /home/justin/Downloads/m14_2_final_20261207_131423_\", \"SUMMARY: deleted=0 skipped=1106 age_threshold=30 days\"],\n      \"expect_not_contains\": [\"DELETED:\", \"UPLOAD:\"]\n    },\n    {\n      \"args\": [\"--dir\", \"/home/justin/Downloads\", \"--age-days\", \"30\", \"--pattern\", \"m14_5_20261207_192437_*\", \"--upload-url\", \"https://example.com/upload\"],\n      \"expect_rc\": 0,\n      \"expect_contains\": [\"DELETED: /home/justin/Downloads/m14_5_20261207_192437_\", \"SUMMARY: deleted=40 skipped=1731 age_threshold=30 days\", \"UPLOAD: status=200 url=https://example.com/upload bytes=40\"],\n      \"expect_not_contains\": [\"[DRY-RUN]\"]\n    },\n    {\n      \"args\": [\"--dir\", \"/home/justin/Downloads_nonexistent\", \"--age-days\", \"30\"],\n      \"expect_rc\": 1,\n      \"expect_contains\": [\"ERROR: 目錄不存在: /home/justin/Downloads_nonexistent\"],\n      \"expect_not_contains\": [\"DELETED:\", \"SUMMARY:\"]\n    }\n  ]\n}\n```\n\n## 資源等級\nCPU\n\n## 允許讀寫的路徑\n讀：`/home/justin/Downloads`（可由 `--dir` 覆寫）\n寫：`/home/justin/Downloads`（刪除操作；可由 `--dir` 覆寫）\n\n## 是否需要網路\n是（上傳清單至 `--upload-url`，預設 `https://example.com/upload`）",
+     "reasoning_content": "The user wants me to write a spec.md for a tool called \"downloads-sweeper\". Let me analyze the requirements:\n\n1. Tool name: downloads-sweeper\n2. Purpose: Delete old files in ~/Downloads and upload a list to https://example.com/upload\n3. Real environment facts are provided with actual paths and data.\n\nKey considerations:\n- The tool deletes old files from ~/Downloads (actual path: /home/justin/Downloads)\n- It uploads a list to https://example.com/upload\n- Network is needed (uploading to a URL)\n- The tf_meta JSON has \"network\": false in the template, but the requirement says uploading to a URL. I need to faithfully reflect the user's requirement. The user said \"上傳清單到某個網址 https://example.com/upload\" - this requires network. So network should be true.\n\nWait, let me re-read the instructions: \"忠實反映使用者需求，不要自行刪減或改寫需求的動作\" - I must faithfully reflect the user's needs. The user wants to upload to a URL, so network is needed.\n\nBut the template shows `\"network\": false` - that's just a template placeholder. I should set it to true since the tool needs to upload.\n\nLet me structure the spec:\n\n- Purpose: Delete old files in ~/Downloads and upload a manifest/list to https://example.com/upload\n- Input: Command line parameters for paths, age threshold, upload URL, etc.\n- Output: stdout format, exit codes\n- Samples: Use real data from the environment facts\n- Resource: CPU\n- Read/write paths: Read ~/Downloads, write... actually deleting files is a write operation. And uploading is network.\n- Network: Yes (uploading to https://example.com/upload)\n\nFor the samples, I need to use real paths and data. The actual path is /home/justin/Downloads. I'll create samples that reference the actual file counts and prefixes.\n\nLet me think about what \"old files\" means - I'll need a parameter for age threshold (e.g., days). The naming pattern is `<prefix>_YYYYMMDD_HHMMSS_<name>`.\n\nFor the tf_meta:\n- read_paths: [\"/home/justin/Downloads\"]\n- write_paths: [\"/home/justin/Downloads\"] (since we're deleting files there)\n- network: true (uploading to URL)\n\nLet me write the spec now.\n"
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 961,
+   "completion_tokens": 2009,
+   "total_tokens": 2970,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 961,
+   "prompt_ms": 7901.0,
+   "prompt_per_token_ms": 8.222,
+   "prompt_per_second": 121.6,
+   "predicted_n": 2009,
+   "predicted_ms": 33763.0,
+   "predicted_per_token_ms": 16.806,
+   "predicted_per_second": 59.5,
+   "draft_n": 957,
+   "draft_n_accepted": 549
+  }
+ }
+}

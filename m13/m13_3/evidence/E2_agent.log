@@ -1,0 +1,31 @@
+2026-12-01 16:54:50,981 INFO gateway.run: Invalidated run generation for agent:main:discord:dm:1503735519656411136 → 6 (session_reset)
+2026-12-01 16:54:50,982 INFO run_agent: OpenAI client closed (agent_close, shared=True, tcp_force_closed=0) thread=hermes-gateway-hk_0:131564924942016 provider=custom base_url=http://127.0.0.1:8080/v1 model=qwen-local
+2026-12-01 16:54:50,982 INFO run_agent: OpenAI client closed (agent_close, shared=False, tcp_force_closed=0) thread=hermes-gateway-hk_0:131564924942016 provider=custom base_url=http://127.0.0.1:8080/v1 model=qwen-local
+2026-12-01 16:54:50,984 INFO hermes_cli.mem_trim: memory trim: reason=agent close malloc_trim=1 collected=False rss_kib=376748->370084 rss_anon_kib=350656->343992 threads=30 duration_ms=0.4
+2026-12-01 16:54:51,023 INFO gateway.platforms.base: [Discord] Sending response (267 chars) to 1503735519656411136
+2026-12-01 16:54:58,606 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (26 chars)
+2026-12-01 16:54:59,324 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=26 reply_to_id=None
+2026-12-01 16:54:59,353 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=hermes-gateway_1:131565303621312 provider=custom base_url=http://127.0.0.1:8080/v1 model=qwen-local
+2026-12-01 16:54:59,357 INFO tools.tool_search: tool_search activated (tier 1): 5 core/visible tools kept, 2 deferred (~104 tokens), listing full (budget ~4000 tokens)
+2026-12-01 16:54:59,371 INFO [20261201_165450_657a69f9] agent.turn_context: conversation turn: session=20261201_165450_657a69f9 model=qwen-local provider=custom platform=discord history=0 msg='我要用 asset3d 做一個漁夫角色，指令怎麼下？'
+2026-12-01 16:54:59,422 INFO run_agent: OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-30 (<lambda>):131564916549312 provider=custom base_url=http://127.0.0.1:8080/v1 model=qwen-local
+2026-12-01 16:55:04,837 INFO [20261201_165450_657a69f9] agent.conversation_loop: API call #1: model=qwen-local provider=custom in=8076 out=28 total=8104 latency=5.4s id=chatcmpl-f1b355c53f984fc6a3d427bb
+2026-12-01 16:55:04,838 INFO [20261201_165450_657a69f9] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-01 16:55:04,846 WARNING hermes_plugins.discord_guard: discord-guard allow tool=skill_view
+2026-12-01 16:55:04,893 INFO [20261201_165450_657a69f9] agent.tool_executor: tool skill_view completed (0.05s, 2055 chars)
+2026-12-01 16:55:13,338 INFO [20261201_165450_657a69f9] agent.conversation_loop: API call #2: model=qwen-local provider=custom in=8980 out=471 total=9451 latency=8.4s cache=8103/8980 (90%) id=chatcmpl-a4a19c0b8a164e20a2899d07
+2026-12-01 16:55:13,340 INFO [20261201_165450_657a69f9] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache economics unavailable (refreshes=0, spent=$0.0000)
+2026-12-01 16:55:13,355 INFO agent.auxiliary_client: Auxiliary title_generation: using custom (qwen-local) at http://127.0.0.1:8080/v1/
+2026-12-01 16:55:13,367 INFO [20261201_165450_657a69f9] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=qwen-local api_calls=2/100 budget=2/100 tool_turns=1 last_msg_role=assistant response_len=1095 session=20261201_165450_657a69f9
+2026-12-01 16:55:13,389 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=14.1s api_calls=2 response=1095 chars
+2026-12-01 16:55:13,436 INFO gateway.platforms.base: [Discord] Sending response (1095 chars) to 1503735519656411136
+2026-12-01 16:55:23,936 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (10 chars)
+2026-12-01 16:55:24,642 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=10 reply_to_id=None
+2026-12-01 16:55:24,673 INFO [20261201_165450_657a69f9] agent.turn_context: conversation turn: session=20261201_165450_657a69f9 model=qwen-local provider=custom platform=discord history=4 msg='幫我把模型切到 q6'
+2026-12-01 16:55:31,756 INFO [20261201_165450_657a69f9] agent.conversation_loop: API call #3: model=qwen-local provider=custom in=9472 out=29 total=9501 latency=7.1s id=chatcmpl-651cb057822d47428e321c34
+2026-12-01 16:55:31,773 WARNING hermes_plugins.discord_guard: discord-guard allow tool=skill_view
+2026-12-01 16:55:31,809 INFO [20261201_165450_657a69f9] agent.tool_executor: tool skill_view completed (0.04s, 1587 chars)
+2026-12-01 16:55:35,405 INFO [20261201_165450_657a69f9] agent.conversation_loop: API call #4: model=qwen-local provider=custom in=10252 out=149 total=10401 latency=3.6s cache=9504/10252 (93%) id=chatcmpl-91b65be1b803454f8d763242
+2026-12-01 16:55:35,422 INFO [20261201_165450_657a69f9] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=qwen-local api_calls=2/100 budget=2/100 tool_turns=2 last_msg_role=assistant response_len=268 session=20261201_165450_657a69f9
+2026-12-01 16:55:35,429 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=10.8s api_calls=2 response=268 chars
+2026-12-01 16:55:35,474 INFO gateway.platforms.base: [Discord] Sending response (268 chars) to 1503735519656411136

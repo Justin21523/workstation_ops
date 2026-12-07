@@ -1,0 +1,15 @@
+指令如下（描述用英文效果最好）：
+
+```bash
+asset3d --prompt "a weathered fisherman in a waxed jacket and rubber waders, holding a fishing rod, realistic proportions" --name fisherman --pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto
+```
+
+說明：
+- 那 7 個參數是最終預設值，其實不用輸入也會套用；寫出來只是讓你看到完整指令。想跑快一點把 `--rig-tries 3` 改成 `--rig-tries 1`；想固定結果加 `--seed 123`。
+- 執行前提：ComfyUI（`ai-comfyui`，127.0.0.1:8188）要在跑，3D 工作跑在 RTX 5080。
+- 時間：約 5 分鐘，含 5 個動作約 5–8 分鐘。
+- 產出在 `/mnt/c/ai_projects/assets3d/<日期>/fisherman/`：`character.glb`（主成品）、`character.fbx`、`preview.mp4`、`report.json`。交付前記得看 `motions/<動作>/contact_sheet_<動作>.png`，QA 通過不代表外觀正常。
+
+如果你有漁夫的參考圖（單一角色、全身、正面、A-pose、乾淨背景），也可以加 `--image /路徑/front.png` 用圖片生成，`--prompt` 仍然必填。
+
+另外提醒：目前 Discord 端只能查詢，實際執行要等 M13-4；指令你可以先在終端機自己下。

@@ -1,0 +1,5 @@
+# /etc/sudoers.d/openclaw (M13-5): start / stop the sandboxed gateway without a password (agent-kill, manual restart)
+justin ALL=(root) NOPASSWD: /usr/bin/systemctl stop --no-block openclaw-gateway.service
+justin ALL=(root) NOPASSWD: /usr/bin/systemctl start openclaw-gateway.service
+justin ALL=(root) NOPASSWD: /usr/bin/systemctl stop openclaw-gateway.service
+justin ALL=(root) NOPASSWD: /usr/bin/systemctl restart openclaw-gateway.service

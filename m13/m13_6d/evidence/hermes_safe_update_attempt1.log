@@ -1,0 +1,41 @@
+目前版本: Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+commit: a428f5344f777ccafe389c79d5b09384abef1437
+$ /home/justin/.local/bin/hermes update --yes
+☤ Updating Hermes Agent...
+
+→ Fleet: 1 running service(s) across profiles: default
+◆ Pre-update snapshot: 20261202-080942-pre-update
+◆ Sibling profile snapshot(s): ailocal, analyst, architect, automation, browser, code, data, engagement-bot, gpu, image, librarian, media-lab, monitor, news-anchor, ops, planner, research, scraper, secretary, server-stats, social, video, vlm-game, web-scout, writer
+
+→ Update channel: stable
+✗ Could not resolve the stable source channel: No published stable release could be verified: Command '['git', 'ls-remote', '--tags', 'origin', 'refs/tags/v0.23.6', 'refs/tags/v0.23.6^{}']' timed out after 60 seconds. No update was applied.
+更新後檢查失敗，開始回復
+$ systemctl --user stop hermes-gateway
+$ git -C /home/justin/.hermes/hermes-agent checkout --detach a428f5344f777ccafe389c79d5b09384abef1437
+HEAD is now at a428f5344f fix(cli): decode raw arrows at the read, keep every other key as it was
+$ /home/justin/.local/bin/hermes --run-module pm.cli install
+✓ ffmpeg
+✓ node
+✓ npm
+✓ pnpm
+✓ python
+✓ ripgrep
+✓ venv
+$ cp /home/justin/.hermes.safe_update_20261202_160940/config.yaml /home/justin/.hermes/config.yaml
+$ systemctl --user restart hermes-gateway
+$ /home/justin/.local/bin/hermes --run-module cProfile -o /dev/null /mnt/c/ai_projects/workstation_ops/m13/m13_4/preflight.py
+toolsets: ['clarify', 'code_execution', 'delegation', 'file', 'kwin', 'memory', 'pw', 'skills_readonly', 'terminal', 'web', 'ws_readonly']
+model-facing: ['clarify', 'delegate_task', 'execute_code', 'memory', 'patch', 'read_file', 'search_files', 'skill_view', 'skills_list', 'terminal', 'tool_call', 'tool_describe', 'tool_search', 'web_extract', 'web_search', 'write_file']
+reachable: ['clarify', 'delegate_task', 'execute_code', 'h3_status', 'mcp__kwin__accessibility_tree', 'mcp__kwin__active_window', 'mcp__kwin__clipboard_get', 'mcp__kwin__clipboard_set', 'mcp__kwin__dbus_call', 'mcp__kwin__find_ui_elements', 'mcp__kwin__focus_window', 'mcp__kwin__get_prompt', 'mcp__kwin__invoke_ui_action', 'mcp__kwin__keyboard_key', 'mcp__kwin__keyboard_key_down', 'mcp__kwin__keyboard_key_up', 'mcp__kwin__keyboard_type', 'mcp__kwin__keyboard_type_unicode', 'mcp__kwin__launch_app', 'mcp__kwin__list_prompts', 'mcp__kwin__list_resources', 'mcp__kwin__list_windows', 'mcp__kwin__mouse_button_down', 'mcp__kwin__mouse_button_up', 'mcp__kwin__mouse_click', 'mcp__kwin__mouse_drag', 'mcp__kwin__mouse_move', 'mcp__kwin__mouse_scroll', 'mcp__kwin__read_app_log', 'mcp__kwin__read_resource', 'mcp__kwin__screenshot', 'mcp__kwin__session_connect', 'mcp__kwin__session_start', 'mcp__kwin__session_stop', 'mcp__kwin__touch_multi_swipe', 'mcp__kwin__touch_pinch', 'mcp__kwin__touch_swipe', 'mcp__kwin__touch_tap', 'mcp__kwin__virtual_desktops', 'mcp__kwin__wait_for_element', 'mcp__kwin__wayland_info', 'mcp__kwin__window_close', 'mcp__kwin__window_geometry', 'mcp__kwin__window_set_desktop', 'mcp__kwin__window_set_geometry', 'mcp__pw__browser_click', 'mcp__pw__browser_close', 'mcp__pw__browser_console_messages', 'mcp__pw__browser_drag', 'mcp__pw__browser_drop', 'mcp__pw__browser_emulate_media', 'mcp__pw__browser_evaluate', 'mcp__pw__browser_file_upload', 'mcp__pw__browser_fill_form', 'mcp__pw__browser_find', 'mcp__pw__browser_handle_dialog', 'mcp__pw__browser_hover', 'mcp__pw__browser_navigate', 'mcp__pw__browser_navigate_back', 'mcp__pw__browser_network_request', 'mcp__pw__browser_network_requests', 'mcp__pw__browser_press_key', 'mcp__pw__browser_resize', 'mcp__pw__browser_run_code_unsafe', 'mcp__pw__browser_select_option', 'mcp__pw__browser_snapshot', 'mcp__pw__browser_tabs', 'mcp__pw__browser_take_screenshot', 'mcp__pw__browser_type', 'mcp__pw__browser_wait_for', 'memory', 'openclaw_task', 'patch', 'process_manage', 'read_file', 'search_files', 'skill_view', 'skills_list', 'terminal', 'web_extract', 'web_search', 'write_file', 'ws_status']
+not in allowlist: []
+patched: terminal_guard code_guard card
+unclassified slash commands (refused until added to slash.py): []
+checks: {'allowlist_covers_tools': True, 'browser_tools_present': True, 'browser_submit_needs_button': True, 'execution_tools_present': True, 'native_guards_patched': True, 'guard_hook_blocks_unlisted_tool': True, 'plugin_enabled_in_config': True, 'slash_guard_live': True, 'slash_admin_is_the_approver': True}
+PREFLIGHT PASS
+discord-guard hard_deny tool=computer_use reason=工具 computer_use 沒有開放
+$ /usr/bin/python3 /mnt/c/ai_projects/workstation_ops/m13/m13_4/test_policy.py
+cases 389  failed 0
+preflight: 通過；test_policy: 通過（cases 389  failed 0）
+⚠️ Hermes 更新失敗，已回復到 Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77（a428f5344f77）。log: /home/justin/.hermes.safe_update_20261202_160940/run.log
+$ /home/justin/.local/bin/hermes send --to discord:1503735519656411136 --quiet ⚠️ Hermes 更新失敗，已回復到 Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77（a428f5344f77）。log: /home/justin/.hermes.safe_update_20261202_160940/run.log
+Discord 通知: 已送出

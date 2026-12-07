@@ -1,0 +1,211 @@
+類別	路徑	實際可釋放大小_bytes	理由	是否有任何地方引用	本次處理
+A	/var/cache/apt/archives	0	apt 下載快取（OS 碟），可重新下載	無	清：sudo apt-get clean（印給 Owner）
+A	journal（/var/log/journal）	3221225472	journal 4G → vacuum 到 1G（OS 碟；估計值）	無	清：sudo journalctl --vacuum-size=1G（印給 Owner）
+A	/home/justin/miniconda3/pkgs	2795024212	conda 套件快取（OS 碟）；env 不動	無	清：conda clean --all -y
+A	/mnt/c/ai_cache/pip	152716526	pip cache（PIP 快取在 XDG_CACHE_HOME）	無	清
+A	/mnt/c/ai_cache/uv	43045453	uv cache	無	清
+A	/mnt/c/ai_cache/npm	457207276	npm cache	無	清
+A	/mnt/c/ai_cache/ccache	163761907	ccache 編譯快取	無	清
+A	/mnt/c/ai_cache/comgr	258912888	ROCm comgr 編譯快取（會重建）	無	清
+A	/home/justin/.cache/comgr	119575976	ROCm comgr 編譯快取（OS 碟）	無	清
+A	/home/justin/.cache/thumbnails	216133397	縮圖快取（OS 碟）	無	清
+A	/mnt/c/ai_cache/pnpm	251229965	pnpm store；只 prune 未被專案引用的部分（實際釋放 ≤ 此值）	專案 node_modules 以 hardlink 引用部分內容	清：pnpm store prune
+A	podman 懸空映像 / 建置快取	0	podman system df：Images 2（alpine:latest、vllm-radiance <none> 為 fast 使用中），無懸空映像、無建置快取	vllm-radiance 為 fast 使用	不處理（0）
+A	HF *.incomplete	0	/mnt/c/ai_cache 與 /mnt/c/ai_models 內 0 個 *.incomplete	無	不處理（0）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--Qwen--Qwen-Image-2512	57702921790	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--Qwen--Qwen-Image-2512/blobs/1abb592dfb6 @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_XXS	47039860096	Owner 點名退役；00002 分片與 iq3s 使用中的 IQ3_S 00002 同一 inode（26.82 GiB 共用，不釋放、store 保留）	h3 llm_profiles/director_planner.json（status DECLARED）；p12 僅歷史引用（1029 檔）	備份 6TB → retire
+B-4A後	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/ltx-2.3-22b-dev.safetensors	46149344974	已被 M4 選型取代（ltx-2.3 dev），新模型尚未驗收	weak：ltx-2.3-22b-dev.safetensors @ om_nodes/ComfyUI-LTXVideo/example_workflows/2.3/LTX-2.3_ICLoRA_Motion_Track_Distilled.json	4-A 驗收後再退役（本次不刪）
+B-4A後	/mnt/c/ai_models/huggingface/hub/models--Lightricks--LTX-Video	33408531552	已被 M4 選型取代（ltxv 0.9.x），新模型尚未驗收	weak：ltxv-2b-0.9.8-distilled.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	4-A 驗收後再退役（本次不刪）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--Tongyi-MAI--Z-Image-Turbo	32883796097	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：Tongyi-MAI/Z-Image-Turbo @ rty code: /mnt/c/ai_tools/Comfy-LTX-Desktop/backend/runtime_config/model_download_specs.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/CogView/CogView4-6B	31129025003	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/CogView/CogView4-6B/text_encoder/model-00001-of-00004 @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/diffusers/Kolors	28466678815	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/Kolors/ @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 3 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/stable-diffusion-xl-1.0-inpainting-0.1	20813796574	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/stable-diffusion-xl-1.0-inpainting-0.1/ @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 4 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/blobs	17745268979	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：Wan-AI/Wan2.1-T2V-1.3B-Diffusers @ third-party code: /mnt/c/ai_tools/finetrainers/examples/inference/wan/wan_text_to_video.sh	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/audio/vibevoice-asr/models--microsoft--VibeVoice-ASR-HF	16623508673	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/audio/vibevoice-asr/models--microsoft--VibeVoice-ASR-HF/blobs/3 @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--Salesforce--blip2-opt-2.7b/blobs	14984145224	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：Salesforce/blip2-opt-2.7b @ name-only in third-party code: /mnt/c/ai_tools/kohya_ss/kohya_gui/blip2_caption_gui.py	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/language/llm/blobs	13649348974	舊 ollama 模型庫（llama3、qwen2.5-coder:14b；目前 OLLAMA_MODELS 指向 ollama/models）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/language/llm/manifests	0	舊 ollama manifests（配 blobs）	無	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0	13550759257	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：stabilityai/stable-diffusion-xl-base-1.0 @  third-party code: /mnt/c/ai_tools/AnimateDiff/animatediff/pipelines/pipeline_animation.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--Kwai-Kolors--Kolors-diffusers	12488684621	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--Kwai-Kolors--Kolors-diffusers/blobs/035 @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/video/CogVideo/CogVideoX-5b-1.5	11574635121	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/CogVideo/ @ party code: /mnt/c/ai_tools/comfyui/custom_nodes/ComfyUI-CogVideoXWrapper/model_loading.py；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-openpose-sdxl	10790914564	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：OpenPoseXL2.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 3 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-softedge-sdxl	10023801074	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/controlnet/controlnet-softedge-sdxl/diffusion_pytorch @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 2 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/xet/https___cas_serv-tGqkUaZf_CBPHQ6h	9976409367	HF xet 下載 chunk 快取（可重建）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blobs/9f29f9edcfdae452a653ffb51a534ca4decd389952c225724ff3b94042612a6e	7751109744	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blob @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/stable-diffusion-xl-base-1.0	7006139392	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：sd_xl_offset_example-lora_1.0.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 2 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/novaAnimeXL_ilV140.safetensors	6938436084	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/novaAnimeXL_ilV140.safet @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_turbo_1.0_fp16.safetensors	6938081905	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：sd_xl_turbo_1.0_fp16.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/yw_all53_merged_r0p5.safetensors	6938044960	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/yw_all53_merged_r0p5.saf @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/inazuma_multichar_trial1_merged.safetensors	6938043360	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/inazuma_multichar_trial1 @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/ponyDiffusionV6XL_v6StartWithThisOne.safetensors	6938041050	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：ponyDiffusionV6XL_v6StartWithThisOne.safetensors @ name-only in third-party code: /mnt/c/ai_tools/kohya_ss/test/config/t5clrs.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/illustriousXL_v01.safetensors	6938040760	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/illustriousXL_v01.safete @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/text_encoders/ltx/gemma-3-12b-it-Q4_0.gguf	6886960896	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/text_encoders/ltx/gemma-3-12b-it-Q4_0.gguf @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/language/reranker/bge-reranker-large	6719544212	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/language/reranker/bge-reranker-large/pytorch_model.bin @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 2 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_refiner_1.0.safetensors	6075981930	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：sd_xl_refiner_1.0.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/diffusion_models/sdxl_lightning_8step_unet.safetensors	5135149736	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/diffusion_models/sdxl_lightning_8step_unet.safetensor @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blobs/8c0506e7f4936fa7e26183a4fd8da4e2bdbc5990ba64ae441f965d51228f36ea	4967215360	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blob @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/language/sentence_transformers/bge-m3	4577179601	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/language/sentence_transformers/bge-m3/pytorch_model.bin @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-4A後	/mnt/c/ai_models/huggingface/models--stabilityai--stable-video-diffusion-img2vid-xt/blobs	4509185018	已被 M4 選型取代（svd），新模型尚未驗收	weak：stabilityai/stable-video-diffusion-img2vid-xt @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	4-A 驗收後再退役（本次不刪）
+B-僅弱引用	/mnt/c/ai_models/language/sentence_transformers/paraphrase-multilingual-MiniLM-L12-v2	3899323608	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/language/sentence_transformers/paraphrase-multilingual-MiniLM-L @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 2 檔	保留（Owner 可指定加入）
+B-4A後	/mnt/c/ai_models/huggingface/diffusers/models--runwayml--stable-diffusion-v1-5	3772811559	已被 M4 選型取代（sd1.5），新模型尚未驗收	weak：runwayml/stable-diffusion-v1-5 @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	4-A 驗收後再退役（本次不刪）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blobs/82f2bd839378541b0557bfabaf37c7d3d637071fdcb73302dedd7cf61162ce07	3077766632	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blob @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-lineart-sdxl	2513292897	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：preview.png @ name-only in third-party code: /mnt/c/ai_tools/comfyui/app/model_manager.py；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-canny-sdxl	2513159668	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/controlnet/controlnet-canny-sdxl/diffusion_pytorch_mo @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 2 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-tile-sdxl	2512822440	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/controlnet/controlnet-tile-sdxl/diffusion_pytorch_mod @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-depth-sdxl	2511988596	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/controlnet/controlnet-depth-sdxl/diffusion_pytorch_mo @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-zoe-depth-sdxl	2504480275	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/controlnet/controlnet-zoe-depth-sdxl/diffusion_pytorc @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/vision/riganything/riganything_ckpt.pt	2344595770	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：riganything_ckpt.pt @ name-only in third-party code: /mnt/c/ai_tools/RigAnything/scripts/inference.sh	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/language/reranker/bge-reranker-large-tei	2239615764	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/language/reranker/bge-reranker-large-tei/ @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/AnythingXL_v50.safetensors	2132626102	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/AnythingXL_v50.safetenso @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/diffusion/clip/models--timm--vit_large_patch14_clip_224.openai	1710517764	timm CLIP HF cache，ComfyUI 清單不可見	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--Systran--faster-whisper-medium	1530571775	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--Systran--faster-whisper-medium/blobs/9b @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--LiheYoung--depth-anything-large-hf	1341324778	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：LiheYoung/depth-anything-large-hf @ stom_nodes/comfyui_controlnet_aux/src/custom_controlnet_aux/depth_anything/transformers.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/clip/Wan2.1-I2V-14B-480P-Diffusers	1264217884	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/clip/Wan2.1-I2V-14B-480P-Diffusers/image_encoder/mode @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--mzvltr--poem_cartoon_images	1091910435	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/video/latent_upscale_models/ltx-2.3-spatial-upscaler-x1.5-1.0.safetensors	1090125794	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/video/latent_upscale_models/ltx-2.3-spatial-upscaler-x1.5-1.0.s @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/ipadapter/sdxl_models/ip-adapter-faceid_sdxl.bin	1071149741	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：ip-adapter-faceid_sdxl.bin @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/video/ltx-2/latent_upsampler	995743748	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/video/ltx-2/latent_upsampler/diffusion_pytorch_model.safetensor @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpq71poyx9	870318080	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/audio/free-svc/G_00014_0225000.pth	861739692	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/audio/free-svc/G_00014_0225000.pth @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmppg3z2rab	859832320	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/language/sentence_transformers/all-MiniLM-L6-v2	839321573	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/language/sentence_transformers/all-MiniLM-L6-v2/pytorch_model.b @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 2 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmph_1rpnj9	838860800	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpb9wn6cqf	775946240	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--facebook--wav2vec2-base/blobs	760474653	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：facebook/wav2vec2-base @ fyUI-WanVideoWrapper/example_workflows/wanvideo_2_1_14B_I2V_FantasyTalking_example_01.json	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--lowres--anime	742021544	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/diffusion/ipadapter/sdxl_models/ip-adapter_sdxl_vit-h.safetensors	698391064	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：ip-adapter_sdxl_vit-h.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/diffusion/clip/models--timm--vit_base_patch32_clip_224.openai	605143324	timm CLIP HF cache，ComfyUI 清單不可見	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/audio/free-svc/spin.ckpt	500185599	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：spin.ckpt @ in third-party code: /mnt/c/ai_tools/free-svc/configs/config-online-spin-language-emb.yaml	保留（Owner 可指定加入）
+B-4A後	/mnt/c/ai_models/huggingface/models--runwayml--stable-diffusion-v1-5/blobs	492267297	已被 M4 選型取代（sd1.5），新模型尚未驗收	weak：runwayml/stable-diffusion-v1-5 @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	4-A 驗收後再退役（本次不刪）
+B-僅弱引用	/mnt/c/ai_models/vision/birefnet/BiRefNet-general	444570979	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/vision/birefnet/BiRefNet-general/model.safetensors @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--hipete12--anime-image	443040428	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--sentence-transformers--all-mpnet-base-v2/blobs	438670602	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/models--sentence-transformers--all-mpnet-base-v2/bl @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/vision/segmentation/U-2-Net	418346396	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	"weak：figures/	/mnt/c/ai_tools/TripoSR/README.md
+/mnt/c/ai_models/vision/segmentation/ @ ；ComfyUI 清單可見 1 檔"	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/vision/inpainting/lama	415769213	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/vision/inpainting/lama/checkpoints/best.ckpt @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/vision/depth/depth_anything_v2_vitb.pth	389961218	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：depth_anything_v2_vitb.pth @ /c/ai_tools/comfyui/custom_nodes/comfyui_controlnet_aux/node_wrappers/depth_anything_v2.py；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpj0bogi1i	387973120	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/vision/face_restore/Codeformer	376637898	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：codeformer.pth @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/audio/rvc/pretrained	370692431	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：rmvpe.pt @ name-only in third-party code: /mnt/c/ai_tools/RVC/Dockerfile	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/audio/free-svc/rmvpe.pt	368492925	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：rmvpe.pt @ name-only in third-party code: /mnt/c/ai_tools/RVC/Dockerfile	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmppmlmrg2c	356515840	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/vision/face_restore/GFPGAN	348632874	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：GFPGANv1.4.pth @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmp4q3h_l8y	346030080	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--madebyollin--sdxl-vae-fp16-fix	334643909	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：madebyollin/sdxl-vae-fp16-fix @ s/SimpleTuner/simpletuner/simpletuner_sdk/server/services/field_registry/sections/model.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/vae/vae-ft-mse-840000-ema-pruned.safetensors	334641190	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/stable-diffusion/vae/vae-ft-mse-840000-ema-pruned.saf @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/stable-diffusion/vae/sdxl_vae.safetensors	334641164	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：sdxl_vae.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpf6l6a6jq	314572800	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--svjack--Yi_Chen_Dancing_Animation_Frames_4	310052165	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/language/llm/paiton_mxfp4	272804204	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/paiton-runtime/ @ _tools/paiton-vllm-plugin-p2-lab/integrations/runtime_compat/tests/test_cache_namespace.py；ComfyUI 清單可見 6 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/audio/gpt_sovits/pretrained	261067936	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt @ name-only in third-party code: /mnt/c/ai_tools/GPT-SoVITS/api_v2.py	保留（Owner 可指定加入）
+B-不處理	/mnt/c/ai_models/language/llm/PAITON_P2_LAB	223205800	實驗室目錄，可釋放極少且含共用 inode	無	保留
+B-僅弱引用	/mnt/c/ai_models/language/llm/PAITON_LAB	214457485	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/paiton-runtime/ @ _tools/paiton-vllm-plugin-p2-lab/integrations/runtime_compat/tests/test_cache_namespace.py；ComfyUI 清單可見 8 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/vision/face_restore/facelib	194828954	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：detection_Resnet50_Final.pth @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--skytnt--anime-segmentation	182272279	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blobs/ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04	168120878	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blob @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmp1kcvy3t0	167772160	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmp30lcy87k	167772160	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmp81ck9xq1	167772160	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpur3l0v7g	167772160	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpdjmc8ye1	157286400	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpmaqkz2j6	157286400	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpp_dt85li	157286400	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--Systran--faster-whisper-base.en	147769550	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--Systran--faster-whisper-base.en/blobs/2 @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/vision/detection/yolov8x.pt	136890692	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/detection/ @ third-party code: /mnt/c/ai_tools/comfyui/blueprints/Image Face Detection (Mediapipe).json	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--Jenthe--ECAPA2	108895653	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--Jenthe--ECAPA2/blobs/9b12f6bfdb641297eb @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/video/ltx-2/audio_vae	106508477	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/video/ltx-2/audio_vae/diffusion_pytorch_model.safetensors @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-執行	/mnt/c/ai_models/huggingface/hub/tmpq9y27pay	104857600	HF 下載中斷殘留暫存檔	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-4A後	/mnt/c/ai_models/diffusion/ipadapter/models/ip-adapter-plus_sd15.safetensors	98183288	已被 M4 選型取代（sd1.5），新模型尚未驗收	weak：ip-adapter-plus_sd15.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json	4-A 驗收後再退役（本次不刪）
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--TrainingDataPro--asos-e-commerce-dataset	56321250	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/huggingface/hub/datasets--bitext--Bitext-retail-ecommerce-llm-chatbot-training-dataset	42634153	HF dataset（非模型）	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-執行	/mnt/c/ai_models/audio/vibevoice-asr/xet	40333469	未被引用	無（strong/weak/hist 皆無）	備份 6TB → retire
+B-僅弱引用	/mnt/c/ai_models/diffusion/controlnet/controlnet-scribble-sdxl	11447280	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/diffusion/controlnet/controlnet-scribble-sdxl/diffusion_pytorch @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/video/interpolation/RIFE	38595	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：flownet.pkl @ ui/custom_nodes/ComfyUI-Frame-Interpolation/vfi_models/gmfss_fortuna/GMFSS_Fortuna_arch.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/video/interpolation/Practical-RIFE	23260	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：flownet.pkl @ ui/custom_nodes/ComfyUI-Frame-Interpolation/vfi_models/gmfss_fortuna/GMFSS_Fortuna_arch.py	保留（Owner 可指定加入）
+B-不處理	/mnt/c/ai_models/language/llm/paiton_w3a4	14664	實驗室目錄，可釋放極少且含共用 inode	無	保留
+B-僅弱引用	/mnt/c/ai_models/vision/flow/rife_v4.25	8735	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：flownet.pkl @ ui/custom_nodes/ComfyUI-Frame-Interpolation/vfi_models/gmfss_fortuna/GMFSS_Fortuna_arch.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/video/frame-interpolation/rife-model	226	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：flownet.pkl @ ui/custom_nodes/ComfyUI-Frame-Interpolation/vfi_models/gmfss_fortuna/GMFSS_Fortuna_arch.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/audio/tts/tts_models--multilingual--multi-dataset--xtts_v2	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/audio/tts/tts_models--multilingual--multi-dataset--xtts_v2/mode @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/diffusion/ipadapter/sdxl_models/ip-adapter-faceid_sdxl_lora.safetensors	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：ip-adapter-faceid_sdxl_lora.safetensors @ name-only in third-party code: /mnt/c/ai_tools/comfyui/ComfyUI-Manager/model-list.json；ComfyUI 清單可見 1 檔	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blobs/aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/blob @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--microsoft--VibeVoice-ASR-HF	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/hub/models--microsoft--VibeVoice-ASR-HF/blobs/a66ce @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--openai--clip-vit-base-patch32	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：openai/clip-vit-base-patch32 @ name-only in third-party code: /mnt/c/ai_tools/OpenMontage/lib/clip_embedder.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--openai--clip-vit-large-patch14	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：openai/clip-vit-large-patch14 @  third-party code: /mnt/c/ai_tools/AnimateDiff/animatediff/pipelines/pipeline_animation.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：sentence-transformers/all-MiniLM-L6-v2 @ third-party code: /mnt/c/ai_tools/FireRed-OpenStoryline/src/open_storyline/utils/recall.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--openai--clip-vit-base-patch32/blobs	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：openai/clip-vit-base-patch32 @ name-only in third-party code: /mnt/c/ai_tools/OpenMontage/lib/clip_embedder.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--openai--clip-vit-large-patch14/blobs	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：openai/clip-vit-large-patch14 @  third-party code: /mnt/c/ai_tools/AnimateDiff/animatediff/pipelines/pipeline_animation.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--sentence-transformers--all-MiniLM-L6-v2/blobs	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：sentence-transformers/all-MiniLM-L6-v2 @ third-party code: /mnt/c/ai_tools/FireRed-OpenStoryline/src/open_storyline/utils/recall.py	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/huggingface/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/blobs	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：/mnt/c/ai_models/huggingface/models--sentence-transformers--paraphrase-multiling @ /mnt/c/ai_projects/workstation_ops/m40b/m40b_corpus_cgsx6ct5/h3db_weak.txt	保留（Owner 可指定加入）
+B-僅弱引用	/mnt/c/ai_models/language/quantization/Qwen3.8-27B	0	沒有 strong 引用；名稱只出現在第三方程式目錄、文件、停用設定或 h3 DISCOVERED 登錄表	weak：imatrix_unsloth.gguf @ a-boosts/archive/work/issue-30-mtp-decode-regression/results/2026-09-15-launchdump-fw1.txt	保留（Owner 可指定加入）
+C	/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12	286286784	只列出	—	不處理
+C	/mnt/c/ai_tools/comfyui/output	1516611890	只列出	—	不處理
+C	/mnt/c/ai_tools/comfyui-rocm/output	168476629	只列出	—	不處理
+C	/mnt/c/ai_projects/minimax-h3-comfyui/backend/var	2733473395	只列出	—	不處理
+C	/var/log/h3-studio	13117006219	只列出	—	不處理
+C	/home/justin/.local/share/Trash	9664168434	只列出	—	不處理
+C	/home/justin/Downloads	12020478691	只列出	—	不處理
+C	LoRA/RVC training state (optimizer.bin, *-state) in protected dirs	13228177746	只列出	—	不處理
+C	/home/justin/comfy/ComfyUI/.venv	34173	venv（不搬不刪）	—	不處理
+C	/home/justin/comfy/venv	6329512154	venv（不搬不刪）	—	不處理
+C	/home/justin/.hermes/hermes-agent/venv	868424867	venv（不搬不刪）	—	不處理
+C	/home/justin/.local/share/pypoetry/venv	150442085	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/calendar-mcp/.venv	171063119	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/code-mcp/.venv	62962740	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/crawler-mcp/.venv	62699182	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/discord-mcp/.venv	73785913	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/email-mcp/.venv	167969604	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/file-mcp/.venv	61057437	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/google-drive-mcp/.venv	171065991	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/google-sheets-mcp/.venv	171066709	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/google-slides-mcp/.venv	171066709	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/image-mcp/.venv	63113829	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/monitor-mcp/.venv	61809734	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/systemctl-mcp/.venv	61059662	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/mcp-servers/youtube-mcp/.venv	171062401	venv（不搬不刪）	—	不處理
+C	/home/justin/.openclaw/workspace/vlm-adventure-game/.venv	250187259	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/agentic-bi-dataops-copilot/.venv	5669095077	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/agentic-bi-dataops-copilot/.venv-local	236	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/dataagent-analyst/.venv	897960716	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/discord-clone/venv	94297012	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/edge-deid-studio/.venv	5784721	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/lost-yokai-campus-rpg/server/.venv	52529374	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/quant-strategy-agent-lab/.venv	279012846	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/recsys-benchmark-suite/backend/.venv	600143375	venv（不搬不刪）	—	不處理
+C	/home/justin/web-projects/text2sql-evaluation-harness/.venv	153165082	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/anime-adventure-lab/.venv	265181048	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/civicgraph-rag/backend/.venv	213344625	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/localmind-studio/apps/backend/.venv	304510423	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/minimax-h3-comfyui/backend/.venv	151737738	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/urbanpulse-taiwan/backend/.venv	612584462	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/video-gen/venv-rocm	9611220	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_tools/ai-llm-proxy/venv	24663555	venv（不搬不刪）	—	不處理
+C	/mnt/c/ai_tools/BetterBench-pinned/.venv	82399732	venv（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/ai_env	16677978191	conda env（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/ai_env_backup_20261007	16680828364	conda env（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/ai_env_modified_20261007	16683891526	conda env（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/audio_env	14549500773	conda env（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/comfyui	179584310	conda env（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/kohya_ss	12077467517	conda env（不搬不刪）	—	不處理
+C	/home/justin/miniconda3/envs/rocm-r9700	19748310710	conda env（不搬不刪）	—	不處理
+C	/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project	352159106	h3-studio 資料	h3-studio	不處理
+OS-前20大目錄	/home/justin/Downloads	12020478691	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/var/lib/snapd	12684843318	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/var/log/h3-studio	13117006219	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/brave-recovery-backup	14094040208	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/snap	14187739896	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/var/lib/flatpak	15660003677	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/usr/lib	18502171118	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/var/log	18928806888	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/hf3u_auto8_work	21796642870	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/usr/share/ollama	21798547095	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/usr/share	26026789298	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/.local	28101864955	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/var/lib	29079127456	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/var	49494781345	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/usr	52499242101	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/web-projects	88205774914	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/strata_assets	103228495144	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin/miniconda3	103970043980	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home/justin	470944148004	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/home	470944148048	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出
+OS-前20大目錄	/	591718375179	du -x --max-depth=3 /（一般使用者權限，不可讀目錄未計）	—	只列出

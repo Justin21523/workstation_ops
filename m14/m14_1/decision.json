@@ -1,0 +1,12 @@
+{
+ "dims": 1024,
+ "dtype": "float16",
+ "index": "flat (no ANN index at <=100k; IVF_PQ re-evaluate at >=1M)",
+ "reranker": "on (Qwen3-VL-Reranker-2B, top20->top5, English instruction)",
+ "hybrid_bm25_rrf": "off for image-capable queries; optional for text-only",
+ "int8": "not usable in LanceDB 0.42.1",
+ "lancedb_version": "0.42.1",
+ "embedding_model": "Qwen/Qwen3-VL-Embedding-2B@9f2f7e710d6d",
+ "reranker_model": "Qwen/Qwen3-VL-Reranker-2B@4bd860ac4f15",
+ "queries_gold_sha256": "0e2f3dd506f5ac2f7cea374dd56b286e2e0432ba43efa318933a5d229823ce18"
+}

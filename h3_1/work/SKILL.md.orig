@@ -1,0 +1,39 @@
+---
+name: h3-studio
+description: H3 Production Studio（長片動畫製作）的唯讀查詢
+metadata:
+  version: "1.0"
+  source: h3 專案 README.md、h3-studio.service、後端路由原始碼（唯讀端點）
+---
+# H3 Production Studio
+
+> 權限：H3 只能唯讀（程式碼與資料庫一律不可寫）。核准、重新生成等寫入操作尚未開放，需 Justin 先同意修改 h3。
+
+本機、人工把關的 MiniMax H3 長片動畫製作系統（FastAPI＋專案內 SQLite＋ComfyUI）。
+- 服務：`h3-studio.service`（system），API 127.0.0.1:8000，前綴 `/api/v1`。
+- 專案路徑：/mnt/c/ai_projects/minimax-h3-comfyui
+
+## 查現況
+呼叫 `h3_status`（不可用記憶回答）。它只讀這些端點：
+`/api/v1/health`、`/api/v1/pipeline/queue`、`/api/v1/review/projects`、`/api/v1/review/projects/{id}`、
+`/api/v1/review/episodes/{id}/timeline`，以及 ComfyUI `127.0.0.1:8188/queue`。
+
+## 判讀
+- 「正在渲染」＝H3 佇列有 SUBMITTED 或 RUNNING 的工作，或 ComfyUI running 大於 0。
+- episode 的 `production_status` 是資料庫紀錄，QUEUED 不代表此刻有工作在跑；以佇列為準。
+
+## 唯讀分析（找 ERROR 原因）
+- log：`/var/log/h3-studio/backend.log`（`grep`、`tail`）。
+- 資料庫：`sqlite3 -readonly /mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/project.db "SELECT ..."`；先用 `".tables"`、`"PRAGMA table_info(表名)"` 看欄位。
+- 查到的原因要附證據（log 行或查詢結果）；沒有證據的寫成「推測」。報告存到 /mnt/c/ai_projects/agent_work/（新檔名）。
+
+## 不要做
+不可直接寫資料庫、不可改 h3 程式碼。有些 GET 端點會寫入或改狀態（例如 `/runtime/status`、`/studio/episodes/{id}/readiness`），不要用。
+
+## 套用已準備好的 H3 修正（唯一能改 H3 程式碼的方式）
+使用者要求套用修正時，用終端機執行（會跳核准按鈕，由使用者決定）：
+```bash
+h3-apply-patch m13_4c --check   # 只看內容與狀態
+h3-apply-patch m13_4c           # 套用並重啟 h3-studio；加 --undo 還原
+```
+照實回報輸出。不可用其他方式改 H3 程式碼。

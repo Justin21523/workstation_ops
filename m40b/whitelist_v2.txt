@@ -1,0 +1,35 @@
+# W1
+/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K.gguf
+/mnt/c/ai_models/language/llm/PROFILE_V
+/mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_S
+/mnt/c/ai_models/language/llm/RADIANCE_R9700_REFERENCE
+# W2 h3 production: ComfyUI H3 models + QC adapters actually loaded (model_artifacts AVAILABLE, qc_jobs)
+/mnt/c/ai_models/video/minimax-h3
+/mnt/c/ai_models/video/whisper/large-v3.pt
+/mnt/c/ai_models/language/llm/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+/mnt/c/ai_models/language/llm/Qwen3.6-35B-A3B-GGUF/mmproj-F16.gguf
+/mnt/c/ai_models/vision/depth/depth_anything_v2_vits.pth
+/mnt/c/ai_models/vision/flow/RAFT
+/mnt/c/ai_models/vision/insightface/models/buffalo_l
+/mnt/c/ai_models/audio/voice_embedding/ecapa_voxceleb_local
+/mnt/c/ai_models/video/lipsync/Wav2Lip
+/mnt/c/ai_models/video/lipsync/SyncNet
+/mnt/c/ai_models/audio/diarization
+# W3 protected + RVC deps + SDXL bases of protected LoRAs (ss_sd_model_name / ss_base_model)
+/mnt/c/ai_models/diffusion/lora
+/mnt/c/ai_models/diffusion/intrinsic_loras
+/mnt/c/ai_models/audio/elio/rvc
+/mnt/c/ai_models/audio/rvc
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_base_1.0.safetensors
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/illustriousXL_v01.safetensors
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/ponyDiffusionV6XL_v6StartWithThisOne.safetensors
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/inazuma_multichar_trial1_merged.safetensors
+/mnt/c/ai_models/diffusion/stable-diffusion/stable-diffusion-xl-base-1.0
+/mnt/c/ai_models/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0
+# W4 M4 models present locally
+/mnt/c/ai_models/language/embedding/BAAI-bge-m3
+/mnt/c/ai_models/language/sentence_transformers/bge-m3
+/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF/mmproj-F16.gguf
+/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF/mmproj-BF16.gguf
+# pending Owner (stop b): workstation-agent (active service) -> PAITON_PROD
+/mnt/c/ai_models/language/llm/PAITON_PROD

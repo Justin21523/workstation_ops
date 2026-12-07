@@ -1,0 +1,3 @@
+H3-3b follow-up (needed for D4): hand-planned Clips could never CONTINUE, because only the automatic planner writes
+previous_canonical_clip_id. With the r5-v3.1 switch on only, /prepare-candidate now links a PLANNED Clip that directly
+follows the Episode's last canonical Clip. Switch off: no change. Undo: h3-apply-patch h3_3b_link --undo (before undoing h3_3b_v31).

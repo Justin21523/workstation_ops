@@ -1,0 +1,70 @@
+{
+ "before": {
+  "worker_pid": 2587552,
+  "worker_vram_mib": 8646,
+  "used_mib": 10047
+ },
+ "t_launch_to_queue_nonempty_s": 0.055,
+ "queue_nonempty_to_worker_gone_s": 0.459,
+ "queue_nonempty_to_worker_vram_released_s": 0.418,
+ "worker_gone": true,
+ "worker_vram_released": true,
+ "imggen_rc": 0,
+ "images": [
+  "/mnt/c/ai_projects/workstation_ops/m14/m14_4/evidence/C2_img_r3/c2r3_qwen-turbo_8811.png"
+ ],
+ "imggen_tail": "/mnt/c/ai_projects/workstation_ops/m14/m14_4/evidence/C2_img_r3/c2r3_qwen-turbo_8811.png",
+ "lease_audit": [
+  {
+   "event": "preempt_detect",
+   "trigger": "comfy_queue_nonempty",
+   "after_term_s": null,
+   "sigkill_needed": null,
+   "detect_to_sigterm_s": null,
+   "sigterm_to_pids_gone_s": null,
+   "sigterm_to_vram_back_s": null,
+   "used_mib": 10655
+  },
+  {
+   "event": "sigterm",
+   "trigger": null,
+   "after_term_s": null,
+   "sigkill_needed": null,
+   "detect_to_sigterm_s": null,
+   "sigterm_to_pids_gone_s": null,
+   "sigterm_to_vram_back_s": null,
+   "used_mib": null
+  },
+  {
+   "event": "lease_pids_gone",
+   "trigger": null,
+   "after_term_s": 0.2,
+   "sigkill_needed": null,
+   "detect_to_sigterm_s": null,
+   "sigterm_to_pids_gone_s": null,
+   "sigterm_to_vram_back_s": null,
+   "used_mib": 2484
+  },
+  {
+   "event": "vram_back_to_baseline",
+   "trigger": null,
+   "after_term_s": 0.2,
+   "sigkill_needed": null,
+   "detect_to_sigterm_s": null,
+   "sigterm_to_pids_gone_s": null,
+   "sigterm_to_vram_back_s": null,
+   "used_mib": 2484
+  },
+  {
+   "event": "preempt_done",
+   "trigger": "comfy_queue_nonempty",
+   "after_term_s": null,
+   "sigkill_needed": false,
+   "detect_to_sigterm_s": 0.0,
+   "sigterm_to_pids_gone_s": 0.199,
+   "sigterm_to_vram_back_s": 0.199,
+   "used_mib": null
+  }
+ ],
+ "sigkill_seen": false
+}

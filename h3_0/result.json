@@ -1,0 +1,257 @@
+{
+ "task": "H3-0",
+ "date": "2026-12-02",
+ "asr": {
+  "model": "faster-whisper large-v3 int8, CPU, cpu_threads=8, language=en"
+ },
+ "clips": [
+  {
+   "label": "EP1c2#4",
+   "group": "real",
+   "status": "APPROVED",
+   "canonical": true,
+   "h3_qc": "PASS",
+   "script": "It was huge!",
+   "asr": "It was huge!",
+   "cer": 0.0,
+   "wer": 0.0,
+   "script_chars": 9,
+   "asr_chars": 9,
+   "speech_span_s": 0.94,
+   "asr_chars_per_s": 9.57
+  },
+  {
+   "label": "EP1c6#1",
+   "group": "real",
+   "status": "APPROVED",
+   "canonical": true,
+   "h3_qc": "PASS",
+   "script": "The creature was bigger than our boat.",
+   "asr": "The creature was bigger than our boat.",
+   "cer": 0.0,
+   "wer": 0.0,
+   "script_chars": 31,
+   "asr_chars": 31,
+   "speech_span_s": 2.28,
+   "asr_chars_per_s": 13.6
+  },
+  {
+   "label": "EP1c10#1",
+   "group": "real",
+   "status": "APPROVED",
+   "canonical": true,
+   "h3_qc": "PASS",
+   "script": "...and then we mapped the constellations properly!",
+   "asr": "And then we map the constellations properly.",
+   "cer": 0.065,
+   "wer": 0.143,
+   "script_chars": 40,
+   "asr_chars": 37,
+   "speech_span_s": 2.06,
+   "asr_chars_per_s": 17.96
+  },
+  {
+   "label": "EP1c4#1",
+   "group": "real",
+   "status": "APPROVED",
+   "canonical": true,
+   "h3_qc": "UNAVAILABLE",
+   "script": "Really? Yeah. Promise?",
+   "asr": "Really? Yeah. Promise?",
+   "cer": 0.0,
+   "wer": 0.0,
+   "script_chars": 17,
+   "asr_chars": 17,
+   "speech_span_s": 3.36,
+   "asr_chars_per_s": 5.06
+  },
+  {
+   "label": "EP5c1#2",
+   "group": "real",
+   "status": "REVIEW_PENDING",
+   "canonical": false,
+   "h3_qc": "UNAVAILABLE",
+   "script": "I finally saw it myself.",
+   "asr": "I finally saw it myself!",
+   "cer": 0.0,
+   "wer": 0.0,
+   "script_chars": 19,
+   "asr_chars": 19,
+   "speech_span_s": 1.48,
+   "asr_chars_per_s": 12.84
+  },
+  {
+   "label": "EP6c1#3",
+   "group": "real",
+   "status": "REVIEW_PENDING",
+   "canonical": false,
+   "h3_qc": "UNAVAILABLE",
+   "script": "I finally saw it myself.",
+   "asr": "I finally saw it myself!",
+   "cer": 0.0,
+   "wer": 0.0,
+   "script_chars": 19,
+   "asr_chars": 19,
+   "speech_span_s": 1.34,
+   "asr_chars_per_s": 14.18
+  },
+  {
+   "label": "EP7c1#75",
+   "group": "control",
+   "status": "REJECTED",
+   "canonical": false,
+   "h3_qc": "FAIL",
+   "script": "I finally saw it myself.",
+   "asr": "Lutra turns the incest major, and then she launched a cantindo. I finally saw it myself.",
+   "cer": 2.696,
+   "wer": 2.2,
+   "script_chars": 19,
+   "asr_chars": 70,
+   "speech_span_s": 4.58,
+   "asr_chars_per_s": 15.28
+  },
+  {
+   "label": "EP7c1#76",
+   "group": "control",
+   "status": "REJECTED",
+   "canonical": false,
+   "h3_qc": "FAIL",
+   "script": "I finally saw it myself.",
+   "asr": "i finally saw it myself used to reach a defragation it's secretly ticklish can't play this remal",
+   "cer": 3.174,
+   "wer": 2.4,
+   "script_chars": 19,
+   "asr_chars": 80,
+   "speech_span_s": 4.98,
+   "asr_chars_per_s": 16.06
+  },
+  {
+   "label": "EP7c1#77",
+   "group": "control",
+   "status": "REJECTED",
+   "canonical": false,
+   "h3_qc": "FAIL",
+   "script": "I finally saw it myself.",
+   "asr": "I might think an idiot tuned the teachers, and Doris Douglas, yes. I finally saw it myself.",
+   "cer": 2.783,
+   "wer": 2.4,
+   "script_chars": 19,
+   "asr_chars": 71,
+   "speech_span_s": 4.58,
+   "asr_chars_per_s": 15.5
+  },
+  {
+   "label": "EP7c1#78",
+   "group": "control",
+   "status": "REJECTED",
+   "canonical": false,
+   "h3_qc": "FAIL",
+   "script": "I finally saw it myself.",
+   "asr": "i finally saw it myself to go on dd and attribute this they get to show him something here at doy",
+   "cer": 3.217,
+   "wer": 3.2,
+   "script_chars": 19,
+   "asr_chars": 77,
+   "speech_span_s": 4.92,
+   "asr_chars_per_s": 15.65
+  },
+  {
+   "label": "EP7c1#79(base,H3-path)",
+   "group": "control",
+   "status": "REJECTED",
+   "canonical": false,
+   "h3_qc": "FAIL",
+   "script": "I finally saw it myself.",
+   "asr": "Luca turns in time versus of the chemistry to particulars tension. I finally saw it myself",
+   "cer": 2.87,
+   "wer": 2.2,
+   "script_chars": 19,
+   "asr_chars": 74,
+   "speech_span_s": 4.62,
+   "asr_chars_per_s": 16.02
+  },
+  {
+   "label": "REF_luca_audio",
+   "group": "reference",
+   "status": "-",
+   "canonical": false,
+   "h3_qc": null,
+   "script": "",
+   "asr": "Mamma mia, it's, it's magnificent. I've never seen this much pasta in one place, not even at the festival. Alberto always says I eat too slow. Well, watch this. Ha ha! Okay, maybe not that fast, but it's worth the wait. You have to try some. Buon appetito!",
+   "cer": null,
+   "wer": null,
+   "script_chars": 0,
+   "asr_chars": 195,
+   "speech_span_s": 13.64,
+   "asr_chars_per_s": 14.3
+  }
+ ],
+ "ab_experiments": [
+  {
+   "variant": "AB_nolead",
+   "cer": 3.391,
+   "asr": "I finally saw it myself! The Glurr CD we're seeking this hit has been nominjained akin to Seva's stamp!",
+   "note": "line spoken first and correctly, garbled extra speech AFTER it"
+  },
+  {
+   "variant": "AB_noneg",
+   "cer": 2.696,
+   "asr": "Luca Gulli in time vertides of decenestita persiculus disited. I finally saw it myself.",
+   "note": "garbled speech BEFORE the line (reads the lead-in description)"
+  },
+  {
+   "variant": "AB_plain",
+   "cer": 1.565,
+   "asr": "It's like a tennis data to the star. I finally saw it myself",
+   "note": "garbled speech BEFORE the line, shorter (8 words)"
+  }
+ ],
+ "ab_renders_total": 4,
+ "ab_renders_detail": "1 H3-path base render (#79, REJECTED) + 3 direct ComfyUI variants (nolead, noneg, plain), same seed 6735884027234974125",
+ "cause_ranking": [
+  {
+   "rank": 1,
+   "cause": "the model speaks text that is not dialogue: the pre-speech 'Continued physical lead-in' description (Luca turns his head...) is read aloud and delays the real line",
+   "evidence": "5/5 control ASR transcripts start with narration-like words matching the lead-in; 74/75 candidates with a lead-in are QC FAIL vs 13/30 without; removing the closing clause did not help (noneg); with the lead-in removed the garble moved to after the line",
+   "confidence": "medium"
+  },
+  {
+   "rank": 2,
+   "cause": "delivery hint text ('speaking this single line quickly and urgently, then stopping at once') on a short line in a 5.17 s clip: model fills the remaining time with babble",
+   "evidence": "80/83 candidates with a delivery hint are QC FAIL vs 7/22 without; nolead variant (hint kept) produced extra speech after the line",
+   "confidence": "medium-low (confounded with rank 1: both appear together in 69 of the EP7 candidates)"
+  },
+  {
+   "rank": 3,
+   "cause": "voice reference audio is a ~14 s expressive monologue (14.3 chars/s), so the model tends to keep talking in that style",
+   "evidence": "reference transcript is long chatty speech; garble speed 15-16 chars/s matches it; not isolated by an experiment",
+   "confidence": "low"
+  },
+  {
+   "rank": 4,
+   "cause": "closing clause 'NO additional intelligible dialogue occurs'",
+   "evidence": "noneg variant still garbled",
+   "confidence": "low (not the main cause)"
+  },
+  {
+   "rank": 5,
+   "cause": "dialogue format (<d>[English] ...</d>, speaker tag) and language",
+   "evidence": "EP1 approved clips use the same format and are clean (CER 0-0.065)",
+   "confidence": "low / ruled out as main cause"
+  }
+ ],
+ "notification_patch": {
+  "name": "h3_0_notify",
+  "applied": true,
+  "files": [
+   "backend/src/h3_studio/notification_channels.py",
+   "backend/tests/test_h3_0_notify.py"
+  ],
+  "tests": "10 new + 32 existing pass"
+ },
+ "incident": "M13-6e legacy ComfyUI deletion removed comfy_extras/nodes_minimax_h3.py that H3's compatibility gate reads; renders failed with H3_COMFYUI_INCOMPATIBLE:MISSING_FILE until the file was restored from the archive (sha 6c38809a...)",
+ "pending": [
+  "Justin: decide whether to apply the prompt-compiler fix (outside H3-0 scope)",
+  "follow-up A/B: no lead-in + no delivery hint (EP5-style prompt), 2 renders"
+ ]
+}

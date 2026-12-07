@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "role": "CODING_AGENT",
+  "profile_key": "qwen38_27b_radiance_dflash2",
+  "status": "DECLARED",
+  "model": {"path": "/mnt/c/ai_models/language/llm/RADIANCE_R9700_REFERENCE/Qwen3.8-27B-DFlash2-W4A16"},
+  "runtime_family": "unspecified",
+  "allowed_outputs": ["code_patch_proposal"],
+  "notes": "Candidate. General Q6 is the fallback. Regression: E8 CONTEXT_TOKEN_BUDGET failures (34/96 in the E8 pilot) must be retested via tests/fixtures/coding_agent_bench."
+}

@@ -1,0 +1,1193 @@
+[
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 1 (wide+push_in)",
+      "story_intent": "Showcase cinematic camera grammar (wide / eye_level / push_in).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Wide shot, the camera pushes in slowly toward Luca and Alberto on the stone pier.",
+      "shot_size": "wide",
+      "camera_angle": "eye_level",
+      "camera_movement": "push_in",
+      "actions": "Alberto waves warmly in greeting as Luca stands beside him along the harbor breakwater.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "NEW_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Wide shot, the camera pushes in slowly toward Luca and Alberto on the stone pier."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c1",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s2",
+          "last_speaker": "s2",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "Look at the tide rolling in along the breakwater today!"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s2",
+      "last_speaker": "s2",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 2 (medium+tracking)",
+      "story_intent": "Showcase cinematic camera grammar (medium / eye_level / tracking).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Medium shot, the camera pans right in a smooth tracking shot following Luca.",
+      "shot_size": "medium",
+      "camera_angle": "eye_level",
+      "camera_movement": "tracking",
+      "actions": "Luca walks forward two steps toward the stone edge and points across the sparkling bay.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium shot, the camera pans right in a smooth tracking shot following Luca."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c2",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Look out past those rocks where the green buoy is drifting."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s1",
+          "start": "right",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        }
+      ]
+    }
+  },
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 2 (medium+tracking)",
+      "story_intent": "Showcase cinematic camera grammar (medium / eye_level / tracking).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Medium shot, the camera pans right in a smooth tracking shot following Luca.",
+      "shot_size": "medium",
+      "camera_angle": "eye_level",
+      "camera_movement": "tracking",
+      "actions": "Luca walks forward two steps toward the stone edge and points across the sparkling bay.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium shot, the camera pans right in a smooth tracking shot following Luca."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c2",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Look out past those rocks where the green buoy is drifting."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s1",
+          "start": "right",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        }
+      ]
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 3 (medium+orbit_left)",
+      "story_intent": "Showcase cinematic camera grammar (medium / eye_level / orbit_left).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Medium group shot, the camera performs an orbit left arc shot around all three.",
+      "shot_size": "medium",
+      "camera_angle": "eye_level",
+      "camera_movement": "orbit_left",
+      "actions": "Marta enters naturally from the right carrying a woven basket, joining Luca and Alberto together on the quay.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium group shot, the camera performs an orbit left arc shot around all three."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c3",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s3",
+          "last_speaker": "s3",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s3",
+          "text": "Good afternoon, you two, what caught your eyes out on the bay?"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s3",
+      "last_speaker": "s3",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  },
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 3 (medium+orbit_left)",
+      "story_intent": "Showcase cinematic camera grammar (medium / eye_level / orbit_left).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Medium group shot, the camera performs an orbit left arc shot around all three.",
+      "shot_size": "medium",
+      "camera_angle": "eye_level",
+      "camera_movement": "orbit_left",
+      "actions": "Marta enters naturally from the right carrying a woven basket, joining Luca and Alberto together on the quay.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Medium group shot, the camera performs an orbit left arc shot around all three."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c3",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s3",
+          "last_speaker": "s3",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s3",
+          "text": "Good afternoon, you two, what caught your eyes out on the bay?"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s3",
+      "last_speaker": "s3",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 4 (close_up+push_in)",
+      "story_intent": "Showcase cinematic camera grammar (close_up / eye_level / push_in).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Close-up shot framing Luca as the camera pushes in gently toward his face.",
+      "shot_size": "close_up",
+      "camera_angle": "eye_level",
+      "camera_movement": "push_in",
+      "actions": "Luca leans forward excitedly with bright eyes as Marta and Alberto listen beside him.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Close-up shot framing Luca as the camera pushes in gently toward his face."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c4",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Marta, there is an old wooden lantern floating beside the pier!"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  },
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 4 (close_up+push_in)",
+      "story_intent": "Showcase cinematic camera grammar (close_up / eye_level / push_in).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Close-up shot framing Luca as the camera pushes in gently toward his face.",
+      "shot_size": "close_up",
+      "camera_angle": "eye_level",
+      "camera_movement": "push_in",
+      "actions": "Luca leans forward excitedly with bright eyes as Marta and Alberto listen beside him.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Close-up shot framing Luca as the camera pushes in gently toward his face."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c4",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s1",
+          "last_speaker": "s1",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Marta, there is an old wooden lantern floating beside the pier!"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s1",
+      "last_speaker": "s1",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 5 (medium+tilt_up)",
+      "story_intent": "Showcase cinematic camera grammar (medium / low_angle / tilt_up).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Low-angle medium shot looking upward at Alberto as the camera tilts up gently.",
+      "shot_size": "medium",
+      "camera_angle": "low_angle",
+      "camera_movement": "tilt_up",
+      "actions": "Alberto lifts his chin proudly and gestures toward the open harbor with a warm smile.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Low-angle medium shot looking upward at Alberto as the camera tilts up gently."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c5",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s2",
+          "last_speaker": "s2",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "A fishing boat probably dropped it before sunrise, let us check!"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s2",
+      "last_speaker": "s2",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  },
+  {
+    "prev_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 5 (medium+tilt_up)",
+      "story_intent": "Showcase cinematic camera grammar (medium / low_angle / tilt_up).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Low-angle medium shot looking upward at Alberto as the camera tilts up gently.",
+      "shot_size": "medium",
+      "camera_angle": "low_angle",
+      "camera_movement": "tilt_up",
+      "actions": "Alberto lifts his chin proudly and gestures toward the open harbor with a warm smile.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Low-angle medium shot looking upward at Alberto as the camera tilts up gently."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c5",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s2",
+          "last_speaker": "s2",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "A fishing boat probably dropped it before sunrise, let us check!"
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s2",
+      "last_speaker": "s2",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    },
+    "next_spec": {
+      "purpose": "H3-3c-2 Cam showcase_a clip 6 (wide+pull_out)",
+      "story_intent": "Showcase cinematic camera grammar (wide / eye_level / pull_out).",
+      "style": "Warm, cinematic, stylized 3D feature-animation look.",
+      "continuity": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+      "camera": "Wide shot, the camera pulls out smoothly to reveal all three on the stone harbor pier.",
+      "shot_size": "wide",
+      "camera_angle": "eye_level",
+      "camera_movement": "pull_out",
+      "actions": "Marta smiles calmly while holding her woven basket beside Alberto and Luca as the water shimmers.",
+      "audio": "Gentle harbor waves and seagulls by the quay.",
+      "ending_state": "All present subjects settle calmly in natural continuity inside harbor_test.",
+      "planned_ending_state": {
+        "description": "All present subjects settle calmly in natural continuity inside harbor_test.",
+        "character_states": {
+          "luca": {
+            "subject_index": 1,
+            "character_label": "Luca",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "alberto": {
+            "subject_index": 2,
+            "character_label": "Alberto",
+            "motion_state": "listening attentively",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          },
+          "marta_test": {
+            "subject_index": 3,
+            "character_label": "Marta",
+            "motion_state": "expressive engagement",
+            "speech_state": "silent at clip boundary",
+            "mouth_state": "closed at clip boundary"
+          }
+        },
+        "environment_state": {
+          "scene_continuity_mode": "SAME_SCENE",
+          "source": "SCENE_BEAT_AUTHORITY"
+        },
+        "camera_state": {
+          "description": "Wide shot, the camera pulls out smoothly to reveal all three on the stone harbor pier."
+        },
+        "story_state": {
+          "purpose": "showcase-showcase_a-c6",
+          "expected_ending": "All present subjects settle calmly in natural continuity inside harbor_test."
+        },
+        "continuity_notes": "Late afternoon coastal sunlight holds across the stone harbor quay.",
+        "speaker_boundary": {
+          "first_speaker": "s3",
+          "last_speaker": "s3",
+          "active_speaker_at_boundary": null,
+          "silent_tail_seconds": 0.4,
+          "all_mouths_closed_at_boundary": true
+        }
+      },
+      "bindings": [
+        {
+          "speaker_key": "s1",
+          "subject_index": 1,
+          "character_label": "Luca",
+          "picture_slot_indexes": [
+            1
+          ],
+          "audio_slot_index": 1
+        },
+        {
+          "speaker_key": "s2",
+          "subject_index": 2,
+          "character_label": "Alberto",
+          "picture_slot_indexes": [
+            2
+          ],
+          "audio_slot_index": 2
+        },
+        {
+          "speaker_key": "s3",
+          "subject_index": 3,
+          "character_label": "Marta",
+          "picture_slot_indexes": [
+            3
+          ],
+          "audio_slot_index": 3
+        }
+      ],
+      "present_subject_keys": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s3",
+          "text": "Careful on those wet stones and come inside before supper tonight."
+        }
+      ],
+      "intentional_vocal_events": [],
+      "clip_mode": "ACTION",
+      "first_speaker": "s3",
+      "last_speaker": "s3",
+      "silent_tail_seconds": 0.4,
+      "scene_id": "harbor_test",
+      "blocking": [
+        {
+          "speaker_key": "s2",
+          "start": "left",
+          "end": "left"
+        },
+        {
+          "speaker_key": "s1",
+          "start": "center",
+          "end": "center"
+        },
+        {
+          "speaker_key": "s3",
+          "start": "right",
+          "end": "right"
+        }
+      ]
+    }
+  }
+]

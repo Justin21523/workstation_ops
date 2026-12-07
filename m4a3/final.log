@@ -1,0 +1,22 @@
+=== 2026-11-26 16:27:58 start
+{"seed": "424242", "file": "/mnt/c/ai_projects/workstation_ops/m4a3/sdxl/new_s424242.png", "sec": 9.68, "sha256": "f1855f2ea946d537e5394d0a0abcf5cc93d4845bcf48ed53073a0c866922a8ce"}
+{"seed": "1001", "file": "/mnt/c/ai_projects/workstation_ops/m4a3/sdxl/new_s1001.png", "sec": 5.03, "sha256": "957acf59aaa9bc5c38ad7b16c434c951378b15e54c267ee59967d74d52175fe7"}
+{"seed": "2024", "file": "/mnt/c/ai_projects/workstation_ops/m4a3/sdxl/new_s2024.png", "sec": 4.72, "sha256": "b07736471196f1be1fc26c747e34f49824397e6866311c4b456c3b56c3957d9c"}
+{"seed": "31337", "file": "/mnt/c/ai_projects/workstation_ops/m4a3/sdxl/new_s31337.png", "sec": 4.59, "sha256": "04e5a930c756c1285e182df3999e5c7e8ed2a5281f2fc4bb462454e6831e37c3"}
+{"seed": "777777", "file": "/mnt/c/ai_projects/workstation_ops/m4a3/sdxl/new_s777777.png", "sec": 4.69, "sha256": "511ce137973fe153bc0caa2e21bc620a21cceb1d921048d67fc07f5fb4d8fd43"}
+{"seed": "20261123", "file": "/mnt/c/ai_projects/workstation_ops/m4a3/sdxl/new_s20261123.png", "sec": 4.6, "sha256": "33ff8783b952d8a5a362b66a6fc94d8df6cecb47c96bbe1185b23af781dc8415"}
+SDXL 424242 pixel_identical
+SDXL 1001 pixel_identical
+SDXL 2024 pixel_identical
+SDXL 31337 pixel_identical
+SDXL 777777 pixel_identical
+SDXL 20261123 pixel_identical
+=== SDXL done
+ai-llm: stopping iq3s
+ai-llm: switched to q6 in 20.7 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+q6 up
+H3 try1 OK
+{"label": "m4a3_reg_h3_try1", "n": 1, "expected_candidate_number": 6, "http": 202, "resp": {"episode_id": "2e636940-959e-4345-9b31-b56525f477ea", "run_id": "c7f3a9c8-230d-43cb-845a-71d85540622d", "candidate_id": "33411869-2ebb-47e8-978c-18c4cb23bdde", "render_job_id": "ef4641ef-fa17-459c-9e66-a1870c1c8330", "submitted": true, "human_approval_required": true}, "advance_s": 16.2, "clip_id": "501e5524a33447b0886a86099c685f31", "clip_index": 1, "candidate_number": 6, "candidate_id": "33411869-2ebb-47e8-978c-18c4cb23bdde", "status_after_advance": "GENERATING", "external_job_id": "163e093c-cef8-4380-a351-4e72a03ee2c2", "workflow_role": "START", "profile_key": "h3_start_voicelock", "seed": 20261127, "pipeline_run": ["c7f3a9c8230d43cb845a71d85540622d", "SUBMITTED", "RUNNING", null], "exec_s": 82.12, "comfy_status": "success", "final_status": "REVIEW_PENDING", "reject_http": 200, "after_reject": "REJECTED"}
+=== H3 done
+=== 2026-11-26 16:37:25 ALLDONE

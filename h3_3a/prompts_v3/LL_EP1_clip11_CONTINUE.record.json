@@ -1,0 +1,56 @@
+{
+ "compiler_version": "v3-proto-2",
+ "mode": "CONTINUE",
+ "frames": 107,
+ "split_required": false,
+ "content_seconds": 3.2,
+ "clip_duration_value": 4.4583,
+ "output_frames": 85,
+ "ref_images": [
+  "s1",
+  "s2"
+ ],
+ "ref_audios": [
+  "s1",
+  "s2"
+ ],
+ "empty_scene": false,
+ "description_words": 292,
+ "log": [
+  {
+   "field": "continuity",
+   "dropped": "Continues directly from clip 10.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "continuity",
+   "dropped": "Luca is speaking (mouth open) and Alberto is listening (mouth closed).",
+   "reason": "speech clause"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Luca continues walking and talking, his energy high.",
+   "to": "Luca continues walking"
+  },
+  {
+   "field": "actions",
+   "dropped": "As he mentions a specific detail about a school friend, his expression remains bright and uninhibited.",
+   "reason": "speech clause"
+  },
+  {
+   "field": "ending_state",
+   "rewritten": "Luca continues walking and talking, unaware of the shift.",
+   "to": "Luca continues walking"
+  },
+  {
+   "field": "audio",
+   "dropped": "Dialogue: Luca speaks excitedly about a school friend's astronomy knowledge.",
+   "reason": "speech clause"
+  },
+  {
+   "field": "audio",
+   "dropped": "Alberto makes a short, affirmative interjection ('Cool') that is slightly clipped or delayed compared to his previous warmth.",
+   "reason": "speech clause"
+  }
+ ]
+}

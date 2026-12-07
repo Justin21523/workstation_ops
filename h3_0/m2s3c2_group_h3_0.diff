@@ -1,0 +1,27 @@
+--- /mnt/c/ai_tools/ops/acceptance/m2s3c2_group.py.bak_h3_0	2026-11-22 10:22:46.165378813 +0800
++++ /mnt/c/ai_tools/ops/acceptance/m2s3c2_group.py	2026-12-02 21:48:49.714506585 +0800
+@@ -15,6 +15,8 @@
+ Per clip seconds = ComfyUI execution_start .. execution_success (/history).  Writes <D>/<group>.json.
+ """
+ import json, os, shutil, urllib.error, subprocess, sys, threading, time, urllib.request
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import h3_test_flag  # H3-0: renders driven by this script are test runs (no public Discord posts)
+ 
+ D = os.environ.get("ACCEPT_OUT", "/mnt/c/ai_tools/ops/acceptance/runs/h3")  # promoted into ai_tools (M40B)
+ os.makedirs(D, exist_ok=True)
+@@ -147,6 +149,7 @@
+     agents = [] if agents == "none" else agents.split(",")
+     cg = cgroups(profile)
+     rec = {"group": group, "profile": profile, "n_clips": n, "agents": agents, "parent_candidate": PARENT}
++    h3_test_flag.arm(45, clip_ids=[CLIP] if "CLIP" in globals() else None, note=f"m2s3c2_group {group}")
+     m0 = meminfo()
+     rec.update(t_start=time.time(), swap_used0_kib=m0["SwapTotal"] - m0["SwapFree"], memavail0_kib=m0["MemAvailable"],
+                cg0={k: events(v) for k, v in cg.items()}, journal_since=time.strftime("%Y-%m-%d %H:%M:%S"))
+@@ -240,6 +243,7 @@
+     oom = subprocess.run(["journalctl", "-k", "--since", rec["journal_since"], "--no-pager"], capture_output=True, text=True).stdout
+     rec["oom_kernel_lines"] = sum(1 for l in oom.splitlines() if any(s in l.lower() for s in ("out of memory", "oom-kill", "oom_reaper")))
+     label("idle")
++    h3_test_flag.disarm(10)   # keep the flag for 10 more minutes: QC-complete events arrive after the last render
+     json.dump(rec, open(f"{D}/{group}.json", "w"), indent=1, default=str)
+     log(f"=== group {group} done; oom lines={rec['oom_kernel_lines']}")
+ 

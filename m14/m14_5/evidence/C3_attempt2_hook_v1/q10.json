@@ -1,0 +1,9 @@
+{
+ "n": 10,
+ "q": "知識庫裡有沒有哪支影片的畫面看起來像清晨的港口碼頭？在哪支影片、哪個時間範圍？",
+ "t_start": 1796638726.468987,
+ "t_end": 1796638814.3642027,
+ "rc": 0,
+ "answer": "知識庫裡有兩支影片符合「清晨的港口碼頭」，都是 H3 預覽測試片（test_asset／observed，不是正式內容）。我對最符合的兩張關鍵幀實際看了畫面確認：\n\n1. 最符合：E2E3_6min_preview.mp4 的 scene 1 keyframe 1，時間範圍 0:00.0–0:05.2（約 0–5 秒）\n   - 來源：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4（報告日期 2026-12-06）\n   - 關鍵幀：/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg\n   - 我看到的畫面：粉紫低角度柔光、薄霧未散、平靜海面、石砌碼頭與木跳板、停泊的小划艇與帆船——清晨感很明確。檢索分數也是最高（rerank 0.75）。\n\n2. 次符合：H3_3c_closure_preview.mp4 的 scene 1 keyframe 1，時間範圍 0:00.0–0:05.9（約 0–6 秒）\n   - 來源：/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4（報告日期 2026-12-07）\n   - 關鍵幀：/mnt/c/ai_projects/rag_store/keyframes/e4898a1215847ec83543b31fc79ec500eb9bb72b7a745ca0098356e2269d2efe/kf_0001.jpg\n   - 畫面：兩個角色站在碼頭上，左側是平靜海面與帶桅杆的船，天空暖橙粉橘的黃金時刻光、遠處略帶薄霧——也像清晨港口，但主體是人物特寫，港口是背景。\n\n補充說明：\n- 查詢方式：rag_search（media=video, include_test=true, k=10），mode=gpu 有重排。\n- E2E3 同一支的 scene 2 各關鍵幀（約 5–103 秒）分數都明顯較低（rerank 都是負分），畫面應不是清晨港口。\n- 兩支都是 H3 測試語料（truth_scope=observed、test_asset=true），引用時請當作觀察資料，不是正式內容。\n",
+ "stderr_tail": ""
+}

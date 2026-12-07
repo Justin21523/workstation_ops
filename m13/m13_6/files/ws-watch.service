@@ -1,0 +1,7 @@
+[Unit]
+Description=ws-watch live alerts (no LLM)
+[Service]
+Type=oneshot
+ExecStart=/mnt/c/ai_tools/agent/ws-watch
+TimeoutStartSec=300
+Nice=10

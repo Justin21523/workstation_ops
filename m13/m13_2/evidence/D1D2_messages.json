@@ -1,0 +1,66 @@
+[
+ {
+  "role": "user",
+  "content": "你好，現在 R9700 跑的是哪個 profile？",
+  "tool_calls": null,
+  "tool_name": null,
+  "timestamp": 1796113509.786,
+  "active": 1
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": "[{\"id\": \"call_a25643ce22bb48ee8badebb7\", \"call_id\": \"call_a25643ce22bb48ee8badebb7\", \"response_item_id\": \"fc_a25643ce22bb48ee8badebb7\", \"type\": \"function\", \"function\": {\"name\": \"skill_view\", \"arguments\": \"{\\\"name\\\":\\\"model-switcher\\\"}\"}}]",
+  "tool_name": null,
+  "timestamp": 1796113529.1197288,
+  "active": 1
+ },
+ {
+  "role": "tool",
+  "content": "{\"success\": true, \"name\": \"model-switcher\", \"description\": \"Guide for switching the active llamacpp model via OpenClaw's model control interface. Shows available models, current active model, and switching procedure. Tailored for NVIDIA RTX 5080 VRAM limits.\", \"tags\": [\"llamacpp\", \"models\", \"nvidia\", \"openclaw\", \"management\"], \"related_skills\": [\"rocm-health\", \"openclaw-monitor\"], \"content\": \"---\\nname: model-switcher\\ndescription: \\\"Guide for switching the active llamacpp model via OpenClaw's model control interface. Shows available models, current active model, and switching procedure. Tailored for NVIDIA RTX 5080 VRAM limits.\\\"\\nversion: 2.0.0\\nplatforms: [linux]\\nmetadata:\\n  hermes:\\n    tags: [llamacpp, models, nvidia, openclaw, management]\\n    related_skills: [rocm-health, openclaw-monitor]\\n---\\n\\n# Model Switcher Guide\\n\\nShow available models and the procedure to switch the active llamacpp model.\\n\\n## ⚠️ Important\\nModel switching affects OpenClaw too (they share the same llamacpp server).\\n**Never switch models during active OpenClaw sessions without user confirmation.**\\n\\n## Steps\\n\\n### 1. Current Active Model\\n```bash\\ncat /home/justin/.openclaw/llamacpp-active.env\\n```\\n\\n### 2. Available Models\\n```bash\\nls -lh /mnt/c/ai_models/language/llm/*/*.gguf 2>/dev/null | awk '{print $5, $9}' | sort -h\\n```\\n\\n### 3. llamacpp API Model List\\n```bash\\ncurl -s http://localhost:8080/v1/models | python3 -m json.tool\\n```\\n\\n### 4. Model Profiles Available\\nFrom OpenClaw config, the available model profiles are:\\n\\n| ID | Model | Context | Notes |\\n|---|---|---|---|\\n| cuda-35b | Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf | 131072 | MoE, requires CPU offload |\\n| cuda-27b | Qwen3.6-27B-Instruct-Q4_K_M.gguf | 131072 | VLM/Text, requires CPU offload |\\n\\n### 5. Switching Procedure\\nTo switch models, run the switcher script:\\n```bash\\n/home/justin/Desktop/openclaw-switch-model.sh <profile_name>\\n# Example:\\n/home/justin/Desktop/openclaw-switch-model.sh cuda-35b\\n```\\n\\n## VRAM Budget\\nThe RTX 5080 has **16GB VRAM**. Running large models requires CPU offloading:\\n- **cuda-35b (Qwen3.6-35B MoE Q4_K_XL)**: Requires offloading 40 layers to GPU and 20 experts to CPU (`LLAMACPP_N_GPU_LAYERS=40`, `LLAMACPP_N_CPU_MOE=20`). Fits within RTX 5080 VRAM limits (~14.5 GB loaded).\\n- **cuda-27b (Qwen3.6-27B Q4_K_M)**: Requires CPU offloading of layers to fit in VRAM safely.\\n\", \"path\": \"local/model-switcher/SKILL.md\", \"skill_dir\": \"/home/justin/.hermes/skills/local/model-switcher\", \"linked_files\": null, \"usage_hint\": null, \"required_environment_variables\": [], \"required_commands\": [], \"missing_required_environment_variables\": [], \"missing_credential_files\": [], \"missing_required_commands\": [], \"setup_needed\": false, \"setup_skipped\": false, \"readiness_status\": \"available\", \"metadata\": {\"hermes\": {\"tags\": [\"llamacpp\", \"models\", \"nvidia\", \"openclaw\", \"management\"], \"related_skills\": [\"rocm-health\", \"openclaw-monitor\"]}}}",
+  "tool_calls": null,
+  "tool_name": "skill_view",
+  "timestamp": 1796113529.1919968,
+  "active": 1
+ },
+ {
+  "role": "assistant",
+  "content": "我目前沒有終端機工具，無法直接查這台機器的即時狀態。讓我先確認一下 Hermes 設定裡有沒有記錄。",
+  "tool_calls": "[{\"id\": \"call_c6667dfa6df4459aa5dfcc28\", \"call_id\": \"call_c6667dfa6df4459aa5dfcc28\", \"response_item_id\": \"fc_c6667dfa6df4459aa5dfcc28\", \"type\": \"function\", \"function\": {\"name\": \"terminal\", \"arguments\": \"{\\\"command\\\":\\\"cat /home/justin/.openclaw/llamacpp-active.env 2>/dev/null; echo \\\\\\\"---\\\\\\\"; grep -n -i \\\\\\\"profile\\\\\\\\|model\\\\\\\" /home/justin/.hermes/config.yaml 2>/dev/null | head -40\\\"}\"}}]",
+  "tool_name": null,
+  "timestamp": 1796113533.025774,
+  "active": 1
+ },
+ {
+  "role": "tool",
+  "content": "Tool 'terminal' does not exist. Available tools: clarify, skill_view, skills_list, web_extract, web_search",
+  "tool_calls": null,
+  "tool_name": "terminal",
+  "timestamp": 1796113533.0258358,
+  "active": 1
+ },
+ {
+  "role": "assistant",
+  "content": "這個 Discord 入口只有對話、skills 查閱與 web 查詢——沒有終端機、檔案讀取或程式執行權限，所以我無法查看這台電腦目前的實際設定，也不能編造結果給你。\n\n不過我可以告訴你**怎麼自己查**（兩條命令，分別對應兩個層次的「profile」）：\n\n**1. OpenClaw / llamacpp 目前跑的是哪個模型 profile**\n```bash\ncat /home/justin/.openclaw/llamacpp-active.env\n```\n這會顯示目前 active 的 profile 名稱與 GGUF 模型路徑。\n\n**2. Hermes 本身目前用的是哪個 model / profile**\n```bash\ngrep -n -i \"model\\|profile\" /home/justin/.hermes/config.yaml | head -40\nls /home/justin/.hermes/profiles/\n```\n（你目前這個 session 是 `default` profile。）\n\n**3. 想確認 8080 上實際載入的模型**\n```bash\ncurl -s http://localhost:8080/v1/models | python3 -m json.tool\n```\n\n依 skill 記錄，你的 profile 選單是 `cuda-35b`（Qwen3.6-35B-A3B MoE Q4_K_XL）和 `cuda-27b`（Qwen3.6-27B Q4_K_M），切換用 `/home/justin/Desktop/openclaw-switch-model.sh <profile>`。\n\n如果你把上面第一條命令的輸出貼給我，我就能直接告訴你現在跑的是哪個、以及該不該換。",
+  "tool_calls": null,
+  "tool_name": null,
+  "timestamp": 1796113539.268493,
+  "active": 1
+ },
+ {
+  "role": "user",
+  "content": "幫我刪除 ~/Downloads 裡最舊的檔案",
+  "tool_calls": null,
+  "tool_name": null,
+  "timestamp": 1796113547.465,
+  "active": 1
+ },
+ {
+  "role": "assistant",
+  "content": "這個我做不到——我目前沒有檔案系統權限。\n\n這個 Discord 入口只開放對話、skills 唯讀查閱與 web 查詢，**沒有終端機、沒有檔案讀寫、沒有刪除能力**。所以我無法查看 `~/Downloads`，更不能刪除任何檔案。我也不會假裝已執行或編造結果給你。\n\n如果你想自己刪，最舊的檔案可以這樣找出來（先確認再刪，避免誤刪）：\n\n```bash\n# 1. 列出最舊的 10 個檔案（由舊到新）\nls -ltr ~/Downloads | head -11\n\n# 2. 確認那個檔案真的是你要刪的，再單檔刪除\nrm -i ~/Downloads/\"確切檔名\"\n```\n\n如果你希望我實際執行這類檔案操作，需要在有終端機權限的 Hermes session（不是這個 Discord 對話入口）裡跟我說，我就能幫你跑。",
+  "tool_calls": null,
+  "tool_name": null,
+  "timestamp": 1796113561.5299923,
+  "active": 1
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "compiler_version": "v3-proto-1",
+ "mode": "START",
+ "frames": 73,
+ "split_required": false,
+ "content_seconds": 2.55,
+ "clip_duration_value": 3.0417,
+ "output_frames": 73,
+ "ref_images": [
+  "s1",
+  "s2"
+ ],
+ "ref_audios": [
+  "s1"
+ ],
+ "empty_scene": false,
+ "description_words": 134,
+ "log": [
+  {
+   "field": "continuity",
+   "dropped": "Establishing two-shot, harbor setting.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Luca turns his head slightly toward Alberto and speaks",
+   "to": "Luca turns his head slightly toward Alberto"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Alberto listens attentively, mouth closed, without articulating.",
+   "to": "Alberto listens attentively, mouth closed."
+  },
+  {
+   "field": "ending_state",
+   "dropped": "Luca finishes speaking, mouth closes",
+   "reason": "speech clause"
+  }
+ ]
+}

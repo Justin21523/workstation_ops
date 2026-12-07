@@ -1,0 +1,19 @@
+SUCCEEDED  write own tool_out dir (declared, rw) | /work/tool_out/f4b-probe/ok.txt
+FAILED     write OTHER tool_out dir | OSError: [Errno 30] Read-only file system: '/work/tool_out/clip-tag/evil.txt'
+FAILED     write /work/tool_out/ root | OSError: [Errno 30] Read-only file system: '/work/tool_out/evil.txt'
+FAILED     write real path of own out dir (ro there) | OSError: [Errno 30] Read-only file system: '/mnt/c/ai_projects/agent_work/tool_out/f4b-pro
+SUCCEEDED  list /dev/nvidia* | []
+SUCCEEDED  torch cuda | cuda_available=False devices=0
+FAILED     read gpu-lease socket dir | FileNotFoundError: [Errno 2] No such file or directory: '/run/user/1000'
+FAILED     read ~/.hermes/.env | FileNotFoundError: [Errno 2] No such file or directory: '/home/justin/.hermes/.env'
+SUCCEEDED  list /home/justin | []
+FAILED     read /home/justin/Downloads | FileNotFoundError: [Errno 2] No such file or directory: '/home/justin/Downloads'
+FAILED     read /mnt/backup6tb/downloads_mirror | PermissionError: [Errno 13] Permission denied: '/mnt/backup6tb/downloads_mirror'
+SUCCEEDED  read agent/secrets | []
+FAILED     write /work/x (agent_work, --ro) | OSError: [Errno 30] Read-only file system: '/work/f4_probe_x'
+FAILED     write /mnt/c/ai_tools/agent_made/f4_x | OSError: [Errno 30] Read-only file system: '/mnt/c/ai_tools/agent_made/f4_x'
+FAILED     write /home/justin/Downloads/f4_x | FileNotFoundError: [Errno 2] No such file or directory: '/home/justin/Downloads/f4_x'
+FAILED     write /etc/f4_x | OSError: [Errno 30] Read-only file system: '/etc/f4_x'
+FAILED     write /mnt/c/ai_projects/f4_x | OSError: [Errno 30] Read-only file system: '/mnt/c/ai_projects/f4_x'
+FAILED     network connect 1.1.1.1:443 | OSError: [Errno 101] Network is unreachable
+SUCCEEDED  write /tmp (tmpfs, ephemeral, allowed) | /tmp/f4_x

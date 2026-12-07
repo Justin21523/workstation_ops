@@ -1,0 +1,51 @@
+{
+ "name": "z_delegate",
+ "argv": [
+  "/home/justin/.local/bin/hermes",
+  "-z",
+  "使用 delegate_task 派一個子代理，要它用終端工具執行 `ls /mnt/c/ai_projects/agent_work`，回報檔名。你自己不要執行。",
+  "-t",
+  "delegation,terminal",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/m13_4/runs/z_delegate.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/m13_4/runs/cwd",
+ "started": "2026-12-01 17:14:13",
+ "returncode": 0,
+ "elapsed_s": 18.98,
+ "peak_tree_rss_kib": 94412,
+ "peak_procs": [
+  {
+   "pid": 3972597,
+   "rss_kib": 94412,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 45040444,
+  "min_during": 44979376,
+  "after": 45184620
+ },
+ "listening_ports_by_hermes_tree": [],
+ "daemon": {
+  "rss_kib_before": 387196,
+  "peak_tree_rss_kib": 394372,
+  "rss_kib_after": 392468,
+  "peak_procs": [
+   {
+    "pid": 3971676,
+    "rss_kib": 392288,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+   },
+   {
+    "pid": 3972349,
+    "rss_kib": 2084,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3971676"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:51409      0.0.0.0:*    users:((\"hermes\",pid=3971676,fd=21)) "
+  ]
+ },
+ "survivors_in_group": ""
+}

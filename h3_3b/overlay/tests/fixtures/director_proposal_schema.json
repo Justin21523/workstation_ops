@@ -1,0 +1,283 @@
+{
+ "$defs": {
+  "DialogueArcSemanticPoint": {
+   "additionalProperties": false,
+   "description": "A creative obligation the arc must (or may optionally) realize.\n``mandatory`` is the only field backend completion authority reads;\neverything else is descriptive.",
+   "properties": {
+    "description": {
+     "maxLength": 400,
+     "minLength": 1,
+     "title": "Description",
+     "type": "string"
+    },
+    "mandatory": {
+     "default": true,
+     "title": "Mandatory",
+     "type": "boolean"
+    },
+    "point_id": {
+     "maxLength": 80,
+     "minLength": 1,
+     "title": "Point Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "point_id",
+    "description"
+   ],
+   "title": "DialogueArcSemanticPoint",
+   "type": "object"
+  },
+  "DialogueArcSilentBeat": {
+   "additionalProperties": false,
+   "description": "LF2-R4T-F14-Q3: an explicit, richly-authored request for a full\ncinematic silent/reaction Clip immediately after this turn -- NOT a\nbrief conversational handoff pause (that stays timing metadata on the\nnormal Clip boundary; see speech_contract.py's silent_head/tail_sec).\nThis is its own real production unit worth zero spoken dialogue: the\nmodel must give it real creative intent (what is being reacted to, how,\nwhat the listener does, why it matters) -- never a generic\nbackend-boilerplate placeholder. Deliberately narrower than\nDialogueArcSegmentPlan: no segment_index/segment_count/turns/is_final,\nsince those are backend-assigned once segmentation happens.",
+   "properties": {
+    "camera_intent": {
+     "default": "",
+     "maxLength": 400,
+     "title": "Camera Intent",
+     "type": "string"
+    },
+    "expected_handoff": {
+     "default": "",
+     "maxLength": 400,
+     "title": "Expected Handoff",
+     "type": "string"
+    },
+    "listener_behavior": {
+     "default": "",
+     "maxLength": 400,
+     "title": "Listener Behavior",
+     "type": "string"
+    },
+    "micro_objective": {
+     "maxLength": 400,
+     "minLength": 1,
+     "title": "Micro Objective",
+     "type": "string"
+    },
+    "performance_intent": {
+     "default": "",
+     "maxLength": 400,
+     "title": "Performance Intent",
+     "type": "string"
+    },
+    "relationship_delta_target": {
+     "default": "",
+     "maxLength": 400,
+     "title": "Relationship Delta Target",
+     "type": "string"
+    },
+    "subtext": {
+     "default": "",
+     "maxLength": 400,
+     "title": "Subtext",
+     "type": "string"
+    }
+   },
+   "required": [
+    "micro_objective"
+   ],
+   "title": "DialogueArcSilentBeat",
+   "type": "object"
+  },
+  "DirectorTurn": {
+   "additionalProperties": false,
+   "properties": {
+    "allow_cross_clip": {
+     "default": true,
+     "title": "Allow Cross Clip",
+     "type": "boolean"
+    },
+    "delivery": {
+     "default": "NORMAL",
+     "maxLength": 40,
+     "title": "Delivery",
+     "type": "string"
+    },
+    "emotion": {
+     "default": "",
+     "maxLength": 120,
+     "title": "Emotion",
+     "type": "string"
+    },
+    "intent": {
+     "default": "",
+     "maxLength": 240,
+     "title": "Intent",
+     "type": "string"
+    },
+    "nonverbal_sec": {
+     "default": 0.0,
+     "maximum": 2.0,
+     "minimum": 0.0,
+     "title": "Nonverbal Sec",
+     "type": "number"
+    },
+    "pause_after_sec": {
+     "default": 0.0,
+     "maximum": 1.5,
+     "minimum": 0.0,
+     "title": "Pause After Sec",
+     "type": "number"
+    },
+    "preferred_split_phrases": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 6,
+     "title": "Preferred Split Phrases",
+     "type": "array"
+    },
+    "semantic_point_id": {
+     "anyOf": [
+      {
+       "maxLength": 80,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Semantic Point Id"
+    },
+    "silent_beat_after": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/DialogueArcSilentBeat"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "speaker_key": {
+     "maxLength": 160,
+     "minLength": 1,
+     "title": "Speaker Key",
+     "type": "string"
+    },
+    "speculative": {
+     "default": false,
+     "title": "Speculative",
+     "type": "boolean"
+    },
+    "text": {
+     "maxLength": 2000,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "utterance_state": {
+     "default": "COMPLETE",
+     "enum": [
+      "COMPLETE",
+      "INTERRUPTED",
+      "TRAILING_OFF"
+     ],
+     "title": "Utterance State",
+     "type": "string"
+    }
+   },
+   "required": [
+    "speaker_key",
+    "text"
+   ],
+   "title": "DirectorTurn",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Typed Creative Proposal returned by Cydonia (JSON-schema constrained).",
+ "properties": {
+  "beat_completion_conditions": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 8,
+   "title": "Beat Completion Conditions",
+   "type": "array"
+  },
+  "completion_condition": {
+   "default": "",
+   "maxLength": 400,
+   "title": "Completion Condition",
+   "type": "string"
+  },
+  "emotional_progression": {
+   "default": "",
+   "maxLength": 400,
+   "title": "Emotional Progression",
+   "type": "string"
+  },
+  "estimated_clips_needed": {
+   "default": 0,
+   "maximum": 64,
+   "minimum": 0,
+   "title": "Estimated Clips Needed",
+   "type": "integer"
+  },
+  "must_complete_points": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DialogueArcSemanticPoint"
+   },
+   "maxItems": 8,
+   "title": "Must Complete Points",
+   "type": "array"
+  },
+  "optional_points": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DialogueArcSemanticPoint"
+   },
+   "maxItems": 8,
+   "title": "Optional Points",
+   "type": "array"
+  },
+  "participants": {
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 8,
+   "minItems": 1,
+   "title": "Participants",
+   "type": "array"
+  },
+  "relationship_progression": {
+   "default": "",
+   "maxLength": 400,
+   "title": "Relationship Progression",
+   "type": "string"
+  },
+  "speculative_future": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 12,
+   "title": "Speculative Future",
+   "type": "array"
+  },
+  "turns": {
+   "items": {
+    "$ref": "#/$defs/DirectorTurn"
+   },
+   "maxItems": 64,
+   "minItems": 1,
+   "title": "Turns",
+   "type": "array"
+  }
+ },
+ "required": [
+  "participants",
+  "turns"
+ ],
+ "title": "CreativeDialogueProposal",
+ "type": "object"
+}

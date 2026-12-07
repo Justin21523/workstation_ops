@@ -1,0 +1,366 @@
+{
+ "label": "prof_new",
+ "mode": "profile",
+ "kind": "new",
+ "flags": "--listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp --verbose DEBUG",
+ "env": [],
+ "python": null,
+ "formal_rc": 0,
+ "formal_tail": " \"high_delta_total\": 0, \"oom_delta_total\": 0, \"oom_kill_delta_total\": 0}, \"ai-comfyui\": {\"current_max_gib\": 22.26, \"high_delta_total\": 0, \"oom_delta_total\": 0, \"oom_kill_delta_total\": 0}, \"h3-studio\": {\"current_max_gib\": 0.24, \"high_delta_total\": 0, \"oom_delta_total\": 0, \"oom_kill_delta_total\": 0}}\n",
+ "formal": {
+  "label": "prof_new_formal",
+  "profile": "iq3s",
+  "tiers": "-",
+  "cgroups": {
+   "model": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/ai-llm-iq3s.service",
+   "ai-comfyui": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/ai-comfyui-prof.service",
+   "h3-studio": "/sys/fs/cgroup/system.slice/h3-studio.service"
+  },
+  "t_start": 1795444226.9499059,
+  "solo": {
+   "tag": "solo1",
+   "cand": 54,
+   "cand_id": "533032b2-a3ae-4163-a447-2cb723d27203",
+   "comfy_status": "success",
+   "h3_status": "REVIEW_PENDING",
+   "exec_s": 119.1,
+   "exec_start": 1795444237.024,
+   "exec_end": 1795444356.128,
+   "t_submit": 1795444236.959942,
+   "reject": "REJECTED"
+  },
+  "solo_clips": [
+   {
+    "tag": "solo1",
+    "cand": 54,
+    "cand_id": "533032b2-a3ae-4163-a447-2cb723d27203",
+    "comfy_status": "success",
+    "h3_status": "REVIEW_PENDING",
+    "exec_s": 119.1,
+    "exec_start": 1795444237.024,
+    "exec_end": 1795444356.128,
+    "t_submit": 1795444236.959942,
+    "reject": "REJECTED"
+   }
+  ],
+  "window": {
+   "memavail_min_gib": 38.1,
+   "vram5080_peak_mib": 13609,
+   "vram5080_base_mib": 855,
+   "psi_full10_max": 0.51,
+   "model": {
+    "current_max_gib": 12.47,
+    "high_delta_total": 0,
+    "oom_delta_total": 0,
+    "oom_kill_delta_total": 0
+   },
+   "ai-comfyui": {
+    "current_max_gib": 22.26,
+    "high_delta_total": 0,
+    "oom_delta_total": 0,
+    "oom_kill_delta_total": 0
+   },
+   "h3-studio": {
+    "current_max_gib": 0.24,
+    "high_delta_total": 0,
+    "oom_delta_total": 0,
+    "oom_kill_delta_total": 0
+   }
+  },
+  "render": {
+   "solo_exec_s": [
+    119.1
+   ],
+   "solo_mean_s": 119.1,
+   "all_success": true,
+   "limit_s": 97.97
+  }
+ },
+ "replay": {
+  "wall_s": 119.37,
+  "nodes": [
+   {
+    "node": "123",
+    "class": "KSamplerSelect",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "129",
+    "class": "RandomNoise",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "120",
+    "class": "VAELoader",
+    "sec": 0.05,
+    "rx_MB": 0,
+    "tx_MB": 1,
+    "pwr_W": 44.0,
+    "sm_pct": 0.0
+   },
+   {
+    "node": "170",
+    "class": "LoadImage",
+    "sec": 0.05,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "169",
+    "class": "LoadImage",
+    "sec": 0.07,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "184",
+    "class": "LoadAudio",
+    "sec": 0.02,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "132",
+    "class": "PrimitiveFloat",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "131",
+    "class": "ComfyMathExpression",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "115",
+    "class": "ResolutionSelector",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "138",
+    "class": "PrimitiveStringMultiline",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "119",
+    "class": "VAELoader",
+    "sec": 0.09,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "128",
+    "class": "CLIPLoader",
+    "sec": 1.49,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": 43.0,
+    "sm_pct": 0.0
+   },
+   {
+    "node": "136",
+    "class": "MiniMaxH3ReferenceToVideo",
+    "sec": 6.95,
+    "rx_MB": 20148,
+    "tx_MB": 1692,
+    "pwr_W": 91.3,
+    "sm_pct": 34.7
+   },
+   {
+    "node": "146",
+    "class": "PrimitiveBoolean",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "142",
+    "class": "ComfySwitchNode",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "127",
+    "class": "UNETLoader",
+    "sec": 0.13,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "141",
+    "class": "ComfySwitchNode",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "141",
+    "class": "ComfySwitchNode",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "126",
+    "class": "BasicGuider",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "143",
+    "class": "PrimitiveInt",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "142",
+    "class": "ComfySwitchNode",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "124",
+    "class": "BasicScheduler",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "125",
+    "class": "SamplerCustomAdvanced",
+    "sec": 102.32,
+    "rx_MB": 139815,
+    "tx_MB": 19706,
+    "pwr_W": 243.9,
+    "sm_pct": 95.3,
+    "steps": 20,
+    "first_step_s": 8.21,
+    "s_per_it_mean": 4.953,
+    "s_per_it_median": 4.938,
+    "s_per_it_max": 5.175
+   },
+   {
+    "node": "167",
+    "class": "MiniMaxH3MotionContextSaveLatent",
+    "sec": 0.03,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "121",
+    "class": "VAEDecodeAudio",
+    "sec": 0.2,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "122",
+    "class": "VAEDecode",
+    "sec": 7.37,
+    "rx_MB": 5340,
+    "tx_MB": 576,
+    "pwr_W": 221.3,
+    "sm_pct": 77.6
+   },
+   {
+    "node": "130",
+    "class": "CreateVideo",
+    "sec": 0.0,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   },
+   {
+    "node": "92",
+    "class": "SaveVideo",
+    "sec": 0.55,
+    "rx_MB": 0,
+    "tx_MB": 0,
+    "pwr_W": null,
+    "sm_pct": null
+   }
+  ],
+  "changed_inputs": 1,
+  "cached_nodes": 0,
+  "t0": 1795444368.4649005,
+  "t1": 1795444487.8331096
+ },
+ "dmon": {
+  "n": 254,
+  "rx_GB_total": 347.16,
+  "tx_GB_total": 36.83,
+  "rx_GB_formal": 185.73,
+  "pwr_peak_W": 276.0,
+  "fb_peak_MB": 13677.0
+ },
+ "log_counts": {
+  "Requested to load": 8,
+  "loaded completely": 0,
+  "loaded partially": 0,
+  "Unloading|unloaded|Unload": 8,
+  "offload": 7,
+  "Staged": 14,
+  "Prompt executed in": 2
+ },
+ "prompt_executed_s": [
+  119.1,
+  119.35
+ ]
+}

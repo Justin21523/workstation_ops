@@ -1,0 +1,94 @@
+{
+ "name": "T3_hermes_local_default_tools",
+ "argv": [
+  "/home/justin/.local/bin/hermes-local",
+  "-z",
+  "不要使用任何工具，只回覆兩個字：正常",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/runs/T3_hermes_local_default_tools.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/runs/cwd",
+ "started": "2026-12-01 15:42:37",
+ "returncode": 0,
+ "elapsed_s": 22.92,
+ "peak_tree_rss_kib": 78956,
+ "peak_procs": [
+  {
+   "pid": 3930519,
+   "rss_kib": 78956,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 44786816,
+  "min_during": 44614256,
+  "after": 45879696
+ },
+ "listening_ports_by_hermes_tree": [],
+ "daemon": {
+  "rss_kib_before": 743436,
+  "peak_tree_rss_kib": 745964,
+  "rss_kib_after": 573716,
+  "peak_procs": [
+   {
+    "pid": 3926204,
+    "rss_kib": 497112,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -m hermes_cli.main --profile default gateway run --quiet --idle-exit"
+   },
+   {
+    "pid": 3927354,
+    "rss_kib": 2100,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3926204"
+   },
+   {
+    "pid": 3927352,
+    "rss_kib": 14028,
+    "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/playwright/pw-mcp-gated --client hermes-local"
+   },
+   {
+    "pid": 3927358,
+    "rss_kib": 15996,
+    "cmd": "python3 /home/justin/.local/bin/agent-run --level W1 --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3927360,
+    "rss_kib": 6588,
+    "cmd": "sudo -n /usr/local/sbin/agent-exec --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3927362,
+    "rss_kib": 2336,
+    "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+   },
+   {
+    "pid": 3927369,
+    "rss_kib": 1516,
+    "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+   },
+   {
+    "pid": 3927370,
+    "rss_kib": 4032,
+    "cmd": "/bin/bash /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3927374,
+    "rss_kib": 106228,
+    "cmd": "node /mnt/c/ai_tools/agent/playwright/node_modules/@playwright/mcp/cli.js --browser chromium --headless --isolated --no-sandbox --output-dir /work/web --allow-unrestricted-file-access --image-response"
+   },
+   {
+    "pid": 3927351,
+    "rss_kib": 18808,
+    "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit --client hermes-local --screenshot-images"
+   },
+   {
+    "pid": 3927356,
+    "rss_kib": 77220,
+    "cmd": "/mnt/c/ai_tools/agent/kwin-mcp/venv/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/venv/bin/kwin-mcp --screenshot-images"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:((\"hermes\",pid=3926204,fd=5))  "
+  ]
+ },
+ "survivors_in_group": ""
+}

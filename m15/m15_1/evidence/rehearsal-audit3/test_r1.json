@@ -1,0 +1,55 @@
+{
+ "verdict": "FAIL",
+ "round": 1,
+ "ts": "2026-12-07 20:01:08",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   665,
+   66575295,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   777,
+   74277458,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 1,
+   "stdout": "=== rehearsal-audit3 報告 ===\n掃描目錄: /work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads, /work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror\n命名規則: <prefix>_YYYYMMDD_HHMMSS_<name>\n校驗檔名: SHA256SUMS\n\n--- 缺少 SHA256SUMS 的組 ---\n[MISSING] m14_1_20261207_011351_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=2\n[MISSING] m14_1_20261207_011351_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=2\n[MISSING] m14_2_final_20261207_131423_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=112\n[MISSING] m14_2_final_20261207_131423_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=112\n[MISSING] m14_3_20261207_135229_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=61\n[MISSING] m14_3_20261207_135229_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=61\n[MISSING] m14_3b_20261207_140847_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=48\n[MISSING] m14_3b_20261207_140847_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=48\n[MISSING] m14_3b_20261207_143111_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=111\n[MISSING] m14_3b_20261207_143111_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=111\n[MISSING] m14_4_20261207_174349_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=29\n[MISSING] m14_4_20261207_174358_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=83\n[MISSING] m14_4_20261207_175007_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=83\n[MISSING] m14_4_20261207_175007_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=83\n[MISSING] m14_5_20261207_185530_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=84\n[MISSING] m14_5_20261207_185530_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=84\n[MISSING] m14_5_20261207_192437_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=40\n[MISSING] m14_5_20261207_192437_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=40\n[MISSING] m14_5_20261207_192448_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=112\n[MISSING] m14_5_20261207_192448_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=112\n[MISSING] m14_closure_20261207_192437_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=10\n[MISSING] m14_closure_20261207_192437_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=10\n[MISSING] m40b2_20261122_103808_  目錄=/work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads  檔數=2\n[MISSING] m40b2_20261122_103808_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=2\n\n--- 校驗失敗的組 ---\n(無)\n\n--- 通過校驗的組 ---\n(無)\n\n摘要: 共 24 組 | 缺少SHA256SUMS=24 | 校驗失敗=0 | 通過=0\n",
+   "stderr": "",
+   "seconds": 0.029,
+   "peak_rss_kb": 19976,
+   "memavail_before_kb": 44070852,
+   "memavail_after_kb": 44067804,
+   "sample": 1,
+   "cmd": "--dir /work/tool_factory/rehearsal-audit3/snap/home/justin/Downloads --dir /work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "FAIL",
+   "problems": [
+    "輸出缺少預期字串「缺少SHA256SUMS=7」"
+   ]
+  },
+  {
+   "rc": 1,
+   "stdout": "=== rehearsal-audit3 報告 ===\n掃描目錄: /work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror\n命名規則: <prefix>_YYYYMMDD_HHMMSS_<name>\n校驗檔名: SHA256SUMS\n\n--- 缺少 SHA256SUMS 的組 ---\n[MISSING] m14_1_20261207_011351_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=2\n[MISSING] m14_2_final_20261207_131423_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=112\n[MISSING] m14_3_20261207_135229_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=61\n[MISSING] m14_3b_20261207_140847_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=48\n[MISSING] m14_3b_20261207_143111_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=111\n[MISSING] m14_4_20261207_174349_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=29\n[MISSING] m14_4_20261207_174358_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=83\n[MISSING] m14_4_20261207_175007_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=83\n[MISSING] m14_5_20261207_185530_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=84\n[MISSING] m14_5_20261207_192437_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=40\n[MISSING] m14_5_20261207_192448_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=112\n[MISSING] m14_closure_20261207_192437_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=10\n[MISSING] m40b2_20261122_103808_  目錄=/work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror  檔數=2\n\n摘要: 共 13 組 | 缺少SHA256SUMS=13 | 校驗失敗=0 | 通過=0\n",
+   "stderr": "",
+   "seconds": 0.026,
+   "peak_rss_kb": 19952,
+   "memavail_before_kb": 44056448,
+   "memavail_after_kb": 44049420,
+   "sample": 2,
+   "cmd": "--dir /work/tool_factory/rehearsal-audit3/snap/mnt/backup6tb/downloads_mirror --quiet",
+   "verdict": "FAIL",
+   "problems": [
+    "輸出缺少預期字串「[MISSING] m14_4_20261207_174349_  目錄=/mnt/backup6tb/downloads_mirror  檔數=29」",
+    "輸出缺少預期字串「[MISSING] m14_1_20261207_011351_  目錄=/mnt/backup6tb/downloads_mirror  檔數=2」",
+    "輸出缺少預期字串「[MISSING] m14_5_20261207_192437_  目錄=/mnt/backup6tb/downloads_mirror  檔數=40」",
+    "輸出缺少預期字串「[MISSING] m40b2_20261122_103808_  目錄=/mnt/backup6tb/downloads_mirror  檔數=2」"
+   ]
+  }
+ ],
+ "seconds": 1.5
+}

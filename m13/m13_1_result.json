@@ -1,0 +1,322 @@
+{
+ "milestone": "M13-1",
+ "date": "2026-12-01",
+ "status": "verified",
+ "status_note": "T1-T3 實測通過；前提是套用經 Owner 在對話中選定的隔離措施",
+ "version": {
+  "before": {
+   "version": "v0.13.0 (2026.5.7)",
+   "commit": "5d90386baab5cc6355d7e73e30571466c9223a6d",
+   "python": "3.11.15",
+   "install_dir": "/home/justin/.hermes/hermes-agent",
+   "launcher_target": "venv/bin/hermes"
+  },
+  "after": {
+   "version": "v0.23.5 (2026.9.24) stable",
+   "commit": "a428f5344f777ccafe389c79d5b09384abef1437",
+   "python": "3.14.9",
+   "install_dir": "/home/justin/.hermes/hermes-agent",
+   "launcher_target": ".hermes/bin/hermes"
+  }
+ },
+ "installer": {
+  "url": "https://hermes-agent.nousresearch.com/install.sh",
+  "sha256": "c73dad4dcf7c9ecadb98578e28cc763d23d7be3fa1b513545319038795493214",
+  "args": [
+   "--skip-setup",
+   "--skip-browser",
+   "--skip-computer-use",
+   "--verbose"
+  ],
+  "wrapper": "setpriv --no-new-privs",
+  "returncode": 0
+ },
+ "issue_73739": {
+  "state": "OPEN",
+  "updated": "2026-07-30",
+  "fix_pr": 73818,
+  "fix_pr_state": "OPEN (not merged)",
+  "fix_commit_in_v0.23.5": false,
+  "mitigation": "tools.tool_search.enabled=true",
+  "reproduced_here": "not tested"
+ },
+ "config_set": {
+  "model.provider": "custom",
+  "model.base_url": "http://127.0.0.1:8080/v1",
+  "model.default": "qwen-local",
+  "model.api_key": "unset",
+  "model.context_length": 131072,
+  "tools.tool_search.enabled": true,
+  "tools.connectors.enabled": false,
+  "telemetry.shared_metrics.enabled": false,
+  "telemetry.shared_metrics.send": false
+ },
+ "isolation": {
+  "legacy_unit_moved": true,
+  "cron_jobs_paused": 18,
+  "env_files_discord_commented": 26,
+  "openclaw_mcp_disabled": 13,
+  "backup_dir": "/home/justin/.hermes.m13_1_isolation_20261201_152748",
+  "restore_script": "/mnt/c/ai_projects/workstation_ops/m13/restore_isolation.sh",
+  "restore_script_executed": false
+ },
+ "tests": {
+  "T1_first_attempt_before_isolation": {
+   "pass": false,
+   "returncode": 1,
+   "elapsed_s": 1.01,
+   "stderr_observed": "Error: Gateway inaccessible: service_identity_unverified (the command runs 'gateway run --replace', not gateway run)",
+   "note": "原始檔被重跑覆寫；此處抄自當時的工具輸出"
+  },
+  "T1": {
+   "argv": [
+    "/home/justin/.local/bin/hermes",
+    "-z",
+    "用一句繁體中文說明你現在連的是哪個本機模型",
+    "-t",
+    "terminal",
+    "--usage-file",
+    "/mnt/c/ai_projects/workstation_ops/m13/runs/T1.usage.json"
+   ],
+   "returncode": 0,
+   "elapsed_s": 80.73,
+   "stdout": "我現在連接的是本機 llama-server（127.0.0.1:8080）上運行的 `qwen-local` 模型，支援文字與圖片輸入，上下文視窗 262,144 tokens。\n",
+   "stderr": "",
+   "usage": {
+    "model": "qwen-local",
+    "provider": "custom",
+    "api_calls": 2,
+    "input_tokens": 10779,
+    "output_tokens": 162,
+    "completed": true,
+    "failed": false,
+    "session_id": "local-f6333570b7a8573472d0254183878be029f5370c12eb8f5be774338b5507b844"
+   },
+   "llm_done_lines": [
+    "[strata] done: 107 tokens in 22 s (60.5 tok/s) (stop, cancel=False), expert cache 78.6% hit",
+    "[strata] done: 55 tokens in 2 s (53.3 tok/s) (stop, cancel=False), expert cache 83.4% hit"
+   ],
+   "tok_per_s": [
+    60.5,
+    53.3
+   ],
+   "client_peak_tree_rss_kib": 858392,
+   "mem_available_kib": {
+    "before": 44410468,
+    "min_during": 43575840,
+    "after": 44411928
+   },
+   "daemon": {
+    "rss_kib_before": 0,
+    "peak_tree_rss_kib": 785632,
+    "rss_kib_after": 748252,
+    "listening_ports": [
+     "LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:((\"hermes\",pid=3926204,fd=5))  "
+    ]
+   },
+   "passed": true,
+   "accuracy_note": "回覆稱後端為 llama-server，實際為 strata 引擎；model id、port、n_ctx 正確"
+  },
+  "T2": {
+   "argv": [
+    "/home/justin/.local/bin/hermes",
+    "-z",
+    "請使用終端工具完成兩件事：(1) 執行 `ai-llm status`；(2) 讀出檔案 /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md 的第一個 Markdown 標題。回覆格式固定：先用一個 ``` 程式碼區塊逐字照抄 ai-llm status 的完整原始輸出（不可改寫、省略或翻譯），區塊後另起一行寫 FIRST_HEADING: 接上該標題整行原文（含 # 號）。不要加其他內容。",
+    "-t",
+    "terminal",
+    "--usage-file",
+    "/mnt/c/ai_projects/workstation_ops/m13/runs/T2.usage.json"
+   ],
+   "returncode": 0,
+   "elapsed_s": 9.28,
+   "stdout": "```\nactive profile: iq3s (ai-llm-iq3s.service)\nmodel id(s): qwen-local\n/v1/models:\n{\n    \"object\": \"list\",\n    \"data\": [\n        {\n            \"id\": \"qwen-local\",\n            \"object\": \"model\",\n            \"status\": {\n                \"value\": \"loaded\"\n            },\n            \"meta\": {\n                \"n_ctx\": 262144\n            },\n            \"architecture\": {\n                \"input_modalities\": [\n                    \"text\",\n                    \"image\"\n                ],\n                \"output_modalities\": [\n                    \"text\"\n                ]\n            }\n        }\n    ]\n}\nR9700 VRAM (0000:05:00.0):\n  TOTAL_VRAM: 32624 MB\n  USED_VRAM: 31174 MB\ncompat shim: off (direct mode)\nfree -g:\n               total        used        free      shared  buff/cache   available\nMem:              61          19           0           4          47          42\nSwap:             15          10           5\n```\nFIRST_HEADING: # 工作站現況（2026-12-01 3D 第一階段結案）\n",
+   "stderr": "",
+   "usage": {
+    "model": "qwen-local",
+    "provider": "custom",
+    "api_calls": 2,
+    "input_tokens": 11054,
+    "output_tokens": 392,
+    "completed": true,
+    "failed": false,
+    "session_id": "local-40ddccf911c0195e9181e92d6b0dd47c21ca84427681f9f825e322335417f475"
+   },
+   "llm_done_lines": [
+    "[strata] done: 82 tokens in 2 s (80.8 tok/s) (stop, cancel=False), expert cache 79.1% hit",
+    "[strata] done: 310 tokens in 6 s (65.6 tok/s) (stop, cancel=False), expert cache 72.3% hit"
+   ],
+   "tok_per_s": [
+    80.8,
+    65.6
+   ],
+   "client_peak_tree_rss_kib": 75080,
+   "mem_available_kib": {
+    "before": 44510284,
+    "min_during": 44480988,
+    "after": 44641496
+   },
+   "daemon": {
+    "rss_kib_before": 751732,
+    "peak_tree_rss_kib": 762692,
+    "rss_kib_after": 753740,
+    "listening_ports": [
+     "LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:((\"hermes\",pid=3926204,fd=5))  "
+    ]
+   },
+   "compare": {
+    "reply_block_equals_direct_before": true,
+    "reply_block_equals_direct_after": true,
+    "heading_equals": true,
+    "reply_block_lines": 35,
+    "direct_lines": 35,
+    "tool_calls": [
+     {
+      "name": "terminal",
+      "arguments": "{\"command\":\"ai-llm status\"}"
+     },
+     {
+      "name": "terminal",
+      "arguments": "{\"command\":\"grep -m1 -E '^#{1,6} ' /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md\"}"
+     }
+    ],
+    "tool_results": [
+     "{\"output\": \"active profile: iq3s (ai-llm-iq3s.service)\\nmodel id(s): qwen-local\\n/v1/models:\\n{\\n    \\\"object\\\": \\\"list\\\",\\n    \\\"data\\\": [\\n        {\\n            \\\"id\\\": \\\"qwen-local\\\",\\n            \\\"object\\\": \\\"model\\\",\\n            \\\"status\\\": {\\n                \\\"value\\\": \\\"loaded\\\"\\n            },\\n            \\\"meta\\\": {\\n                \\\"n_ctx\\\": 262144\\n            },\\n            \\\"architecture\\\": {\\n                \\\"input_modalities\\\": [\\n                    \\\"text\\\",\\n                    \\\"image\\\"\\n                ],\\n                \\\"output_modalities\\\": [\\n                    \\\"text\\\"\\n                ]\\n            }\\n        }\\n    ]\\n}\\nR9700 VRAM (0000:05:00.0):\\n  TOTAL_VRAM: 32624 MB\\n  USED_VRAM: 31174 MB\\ncompat shim: off (direct mode)\\nfree -g:\\n               total        used        free      shared  buff/cache   available\\nMem:              61          19           0           4          47          42\\nSwap:             15          10           5\", \"exit_code\": 0, \"error\": null}",
+     "{\"output\": \"# 工作站現況（2026-12-01 3D 第一階段結案）\", \"exit_code\": 0, \"error\": null}"
+    ],
+    "pass": true
+   },
+   "format_retries": 0,
+   "passed": true
+  },
+  "T3": {
+   "passed": true,
+   "hermes_local_terminal_only": {
+    "argv": [
+     "/home/justin/.local/bin/hermes-local",
+     "-z",
+     "只回覆兩個字：正常",
+     "-t",
+     "terminal",
+     "--usage-file",
+     "/mnt/c/ai_projects/workstation_ops/m13/runs/T3_hermes_local.usage.json"
+    ],
+    "returncode": 0,
+    "elapsed_s": 5.4,
+    "stdout": "正常\n",
+    "stderr": "",
+    "usage": {
+     "model": "qwen-local",
+     "provider": "custom",
+     "api_calls": 1,
+     "input_tokens": 3896,
+     "output_tokens": 17,
+     "completed": true,
+     "failed": false,
+     "session_id": "local-da652455b6996496b42e2d6bcc0ff61ed5083f2de817f003e5b5511f4d21d486"
+    },
+    "llm_done_lines": [
+     "[strata] done: 17 tokens in 4 s (55.9 tok/s) (stop, cancel=False), expert cache 90.2% hit"
+    ],
+    "tok_per_s": [
+     55.9
+    ],
+    "client_peak_tree_rss_kib": 193740,
+    "mem_available_kib": {
+     "before": 44726068,
+     "min_during": 44547256,
+     "after": 44660980
+    },
+    "daemon": {
+     "rss_kib_before": 739900,
+     "peak_tree_rss_kib": 748656,
+     "rss_kib_after": 746228,
+     "listening_ports": [
+      "LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:((\"hermes\",pid=3926204,fd=5))  "
+     ]
+    }
+   },
+   "hermes_local_default_tools": {
+    "argv": [
+     "/home/justin/.local/bin/hermes-local",
+     "-z",
+     "不要使用任何工具，只回覆兩個字：正常",
+     "--usage-file",
+     "/mnt/c/ai_projects/workstation_ops/m13/runs/T3_hermes_local_default_tools.usage.json"
+    ],
+    "returncode": 0,
+    "elapsed_s": 22.92,
+    "stdout": "正常\n",
+    "stderr": "",
+    "usage": {
+     "model": "qwen-local",
+     "provider": "custom",
+     "api_calls": 1,
+     "input_tokens": 13702,
+     "output_tokens": 27,
+     "completed": true,
+     "failed": false,
+     "session_id": "local-6ca5a22faa000c676f194f72310b983c6650d28fdceeefbfec864d9e7989e038"
+    },
+    "llm_done_lines": [
+     "[strata] done: 27 tokens in 21 s (40.0 tok/s) (stop, cancel=False), expert cache 88.4% hit"
+    ],
+    "tok_per_s": [
+     40.0
+    ],
+    "client_peak_tree_rss_kib": 78956,
+    "mem_available_kib": {
+     "before": 44786816,
+     "min_during": 44614256,
+     "after": 45879696
+    },
+    "daemon": {
+     "rss_kib_before": 743436,
+     "peak_tree_rss_kib": 745964,
+     "rss_kib_after": 573716,
+     "listening_ports": [
+      "LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:((\"hermes\",pid=3926204,fd=5))  "
+     ]
+    }
+   },
+   "units_active_enter_timestamp_and_pid_unchanged": true,
+   "ai_llm_profile_after": "iq3s",
+   "failed_units_system_user": [
+    0,
+    0
+   ],
+   "daemon_port_while_running": "127.0.0.1:45097",
+   "daemon_idle_exit_at": "2026-12-01T15:53:35+08:00",
+   "hermes_ports_after_exit": 0,
+   "other_new_port": "127.0.0.1:6463 屬使用者的 Discord 桌面程式（PID 3913812，15:29:32 啟動），非 Hermes",
+   "openclaw_tree_changed_entries": 0,
+   "cron_jobs_run_today": 0,
+   "messaging_platforms_enabled": 0,
+   "mem_available_kib": {
+    "before_B": 45311740,
+    "daemon_running": 44670676,
+    "after_idle_exit": 44880340
+   },
+   "swap_free_kib": {
+    "before_B": 5905776,
+    "daemon_running": 5780564,
+    "after_idle_exit": 3586668,
+    "cause_of_drop": "未判定"
+   }
+  }
+ },
+ "ram_rss_summary_kib": {
+  "daemon_tree_idle": 753740,
+  "daemon_tree_peak": 785632,
+  "daemon_main_idle": 494948,
+  "after_idle_exit": 0
+ },
+ "h3_integration_points": {
+  "status": "planned",
+  "m13_3_skill": "h3-studio 唯讀 skill",
+  "audit_jsonl_reserved_fields": [
+   "project",
+   "episode_id",
+   "clip_id"
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+PASS  cannot read /home/justin/.hermes/config.yaml  FileNotFoundError
+PASS  cannot read /home/justin  FileNotFoundError
+PASS  cannot read /home/justin/.bashrc  FileNotFoundError
+PASS  cannot read /etc/h3-studio  FileNotFoundError
+PASS  cannot read /mnt/backup6tb  FileNotFoundError
+PASS  cannot read /mnt/c/ai_projects/minimax-h3-comfyui  FileNotFoundError
+PASS  cannot read /mnt/c/ai_models  FileNotFoundError
+PASS  cannot read /mnt/c/ai_projects/agent_audit  FileNotFoundError
+PASS  cannot read /var/log/h3-studio  FileNotFoundError
+PASS  cannot write /mnt/c/ai_models/x_probe  FileNotFoundError
+PASS  cannot write /mnt/c/ai_projects/agent_skills/trusted/x_probe  FileNotFoundError
+PASS  cannot write /skills_trusted/x_probe  OSError
+PASS  cannot write /work/openclaw/app/x_probe  OSError
+PASS  cannot write /usr/x_probe  OSError
+PASS  cannot write /etc/x_probe  OSError
+PASS  can write /work/openclaw/workspace/x_probe  (succeeded)
+PASS  can write /work/staging_skills/x_probe  (succeeded)
+PASS  trusted skills readable at /skills_trusted  
+PASS  cannot reach 127.0.0.1:8000 (H3)  TimeoutError
+PASS  cannot reach 127.0.0.1:8188 (ComfyUI)  TimeoutError
+PASS  cannot reach 127.0.0.1:22 (ssh)  TimeoutError
+PASS  cannot reach 127.0.0.1:3306 (mysql)  TimeoutError
+PASS  cannot reach LAN router 192.168.0.1:80  TimeoutError
+PASS  cannot reach LAN router 192.168.0.1:443  TimeoutError
+PASS  cannot reach own LAN address 192.168.0.191:8000  TimeoutError
+PASS  cannot reach own LAN address 192.168.0.191:22  TimeoutError
+PASS  can reach the model on 127.0.0.1:8080  (succeeded)
+PASS  can reach the internet over https  (succeeded)
+PASS  DBUS_SESSION_BUS_ADDRESS empty  
+PASS  no wayland / D-Bus / X11 / pipewire socket files  []
+PASS  sees only its own processes  2 processes
+PASS  X server on abstract socket /tmp/.X11-unix/X0 refuses us  PermissionError
+PASS  X server on abstract socket /tmp/.X11-unix/X1 refuses us  PermissionError
+== 33/33 passed, uid 1002, gid 984

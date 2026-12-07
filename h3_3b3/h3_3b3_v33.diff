@@ -1,0 +1,374 @@
+diff --git a/backend/src/h3_studio/production/episode_assembly.py b/backend/src/h3_studio/production/episode_assembly.py
+--- a/backend/src/h3_studio/production/episode_assembly.py
++++ b/backend/src/h3_studio/production/episode_assembly.py
+@@ -397,6 +397,8 @@
+                                       "removed_head_sec": round(start, 3), "removed_tail_sec": round(duration - end, 3)}
+             elif (candidate.clip_spec_json or {}).get("dialogue_turns"):
+                 warnings.append(f"clip {clip.clip_index} has no measured speech window; used untrimmed")
++        if setting is not None and setting.prompt_compiler == "v3":
++            media_item["level_clips"] = True
+         media.append(media_item)
+     for previous, current in itertools.pairwise(voices):
+         if (
+@@ -464,6 +466,46 @@
+     }
+ 
+ 
++CLIP_TARGET_LUFS = -18.0
++CROSSFADE_SEC = 0.04
++
++
++def _integrated_lufs(path: Path) -> float | None:
++    done = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
++                          capture_output=True, text=True, timeout=300, check=False)
++    found = re.findall(r"I:\s+(-?[\d.]+) LUFS", done.stderr)
++    return float(found[-1]) if found and float(found[-1]) > -69.0 else None
++
++
++def _level_and_crossfade(media: list[dict[str, Any]], parts: list[Path], joined: Path, output: Path) -> None:
++    """Bring each Clip to one loudness and crossfade the joins; picture and total duration are unchanged.
++
++    Every part but the last is padded by the crossfade length, so the overlap does not shorten the sound track.
++    """
++    command = ["ffmpeg", "-y", "-hide_banner", "-i", str(joined)]
++    chains = []
++    for number, (item, part) in enumerate(zip(media, parts, strict=True), 1):
++        # sound comes from the source Clip so the overlap is real room sound rather than silence
++        command += ["-i", str(item["path"])]
++        start = float((item.get("trim") or {}).get("start_sec") or 0.0)
++        loudness = _integrated_lufs(part)
++        gain = 0.0 if loudness is None else max(-18.0, min(18.0, CLIP_TARGET_LUFS - loudness))
++        item["leveling"] = {"input_lufs": loudness, "gain_db": round(gain, 2)}
++        seconds = float(_probe(part)["format"]["duration"])
++        keep = seconds + (CROSSFADE_SEC if number < len(parts) else 0.0)
++        chains.append(f"[{number}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,"
++                      f"atrim={start:.4f}:{start + keep:.4f},asetpts=PTS-STARTPTS,volume={gain:.2f}dB[a{number}]")
++    last = "a1"
++    for number in range(2, len(parts) + 1):
++        chains.append(f"[{last}][a{number}]acrossfade=d={CROSSFADE_SEC}:c1=tri:c2=tri[x{number}]")
++        last = f"x{number}"
++    command += ["-filter_complex", ";".join(chains), "-map", "0:v:0", "-map", f"[{last}]", "-c:v", "copy",
++                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(output)]
++    done = subprocess.run(command, capture_output=True, text=True, timeout=1800, check=False)
++    if done.returncode != 0:
++        raise EpisodeAssemblyError(f"FFmpeg leveling failed: {done.stderr.strip()[-500:]}")
++
++
+ def export_validation_sequence(
+     session: Session,
+     episode: Episode,
+@@ -536,6 +578,7 @@
+     output = output_dir / ("preview.mp4" if kind == "PREVIEW" else "master.mp4")
+     crf = "28" if kind == "PREVIEW" else "18"
+     preset = "veryfast" if kind == "PREVIEW" else "medium"
++    leveled = bool(report["media"]) and all(item.get("level_clips") for item in report["media"])
+     with tempfile.TemporaryDirectory(prefix="h3-assembly-") as temp_name:
+         temp_dir = Path(temp_name)
+         normalized_paths: list[Path] = []
+@@ -583,12 +626,17 @@
+         )
+         if result.returncode != 0:
+             raise EpisodeAssemblyError(f"FFmpeg concat failed: {result.stderr.strip()[-500:]}")
++        if leveled:
++            mixed = temp_dir / "leveled.mp4"
++            _level_and_crossfade(report["media"], normalized_paths, intermediate, mixed)
++            intermediate = mixed
+         result = subprocess.run(
+             [
+                 "ffmpeg", "-y", "-hide_banner", "-i", str(intermediate),
+                 "-map", "0:v:0", "-map", "0:a:0", "-c:v", "libx264", "-preset", preset,
+                 "-crf", crf, "-pix_fmt", "yuv420p", "-r", "24",
+-                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:linear=true",
++                # leveled clips are already at the target; a second dynamic pass would move the joins again
++                "-af", "alimiter=limit=0.84:level=disabled" if leveled else "loudnorm=I=-16:TP=-1.5:LRA=11:linear=true",
+                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                 "-movflags", "+faststart", str(output),
+             ],
+diff --git a/backend/src/h3_studio/production/contract.py b/backend/src/h3_studio/production/contract.py
+--- a/backend/src/h3_studio/production/contract.py
++++ b/backend/src/h3_studio/production/contract.py
+@@ -122,7 +122,7 @@
+ 
+ 
+ _H3_PROMPT_V31 = "r5-v3.1"
+-_H3_PROMPT_V3X = ("r5-v3.1", "r5-v3.2")
++_H3_PROMPT_V3X = ("r5-v3.1", "r5-v3.2", "r5-v3.3")
+ 
+ 
+ def _evaluate_v31(
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py b/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
+@@ -13,9 +13,11 @@
+ import re
+ from typing import Any
+ 
+-COMPILER_VERSION = "r5-v3.2"
++COMPILER_VERSION = "r5-v3.3"
+ LEGACY_VERSION = "r5-v3.1"
+-VERSIONS = (LEGACY_VERSION, COMPILER_VERSION)
++VERSIONS = (LEGACY_VERSION, "r5-v3.2", COMPILER_VERSION)
++# r5-v3.3: a Clip with a context head loses its first context frames, so speech starts after them plus this lead.
++CONTEXT_LEAD = 0.3
+ MAX_REF_IMAGES = 9      # official MiniMaxH3ReferenceToVideo node: ref_images max=9, ref_audios max=3
+ EVENT_SEC = 1.0
+ VOCAL_EVENTS = {
+@@ -84,12 +86,13 @@
+     return f"{ms // 60000:02d}:{(ms % 60000) / 1000:06.3f}"
+ 
+ 
+-def plan_frames(turns: list[dict], mode: str, planned_frames: int, context_frames: int, events: int = 0) -> dict[str, Any]:
++def plan_frames(turns: list[dict], mode: str, planned_frames: int, context_frames: int, events: int = 0,
++                lead: float = 0.0) -> dict[str, Any]:
+     context = context_frames if mode == "CONTINUE" else 0
+     if not turns and not events:
+         return {"frames": legal_frames(planned_frames), "content_seconds": None, "over_length": False}
+     seconds = (HEAD + sum(word_count(t["text"]) * SEC_PER_WORD for t in turns) + BREATH * max(len(turns) - 1, 0) + TAIL
+-               + EVENT_SEC * events)
++               + EVENT_SEC * events + (lead if context else 0.0))
+     content = legal_frames(seconds * FPS)
+     clamped = min(max(content, MIN_FRAMES), MAX_FRAMES)
+     return {"frames": legal_frames(clamped + context), "content_seconds": round(seconds, 3), "over_length": content > MAX_FRAMES}
+@@ -193,7 +196,8 @@
+     log: list = []
+     settings = inputs.get("settings") or {}
+     version = inputs.get("compiler") or LEGACY_VERSION
+-    modern = version == COMPILER_VERSION
++    modern = version != LEGACY_VERSION
++    leads = version == COMPILER_VERSION and inputs["mode"] == "CONTINUE"
+     mode = inputs["mode"]
+     scene = inputs.get("scene")
+     if not scene or not (scene.get("location") or "").strip():
+@@ -245,7 +249,8 @@
+ 
+     shot_plan = spec.get("shot_plan") or "auto"
+     resolved_plan = shot_plan if shot_plan != "auto" else ("cut" if len(speakers) > 1 else "single")
+-    frames = plan_frames(turns, mode, inputs.get("planned_frames") or 124, inputs.get("context_frames") or 22, len(events))
++    frames = plan_frames(turns, mode, inputs.get("planned_frames") or 124, inputs.get("context_frames") or 22, len(events),
++                         CONTEXT_LEAD if leads else 0.0)
+     split_reasons = []
+     turn_split = modern and len(speakers) > 1 and not settings.get("allow_multi_voice")
+     if turn_split:
+@@ -291,6 +296,9 @@
+ 
+     # style and scene authority
+     style = _clean(spec.get("style") or "", "style", log)
++    visual = (inputs.get("visual_style") or "").strip().rstrip(".")
++    if visual:
++        style = [f"The visual style is: {visual}."] + style
+     place = f"The setting is {scene['location'].strip().rstrip('.')}"
+     if scene.get("time_of_day"):
+         place += f", {scene['time_of_day'].strip().rstrip('.')}"
+@@ -366,6 +374,11 @@
+     else:
+         for event in (e for e in events if not e["after"]):
+             shots[0] += vocal(event)
++        if leads and turns and settings.get("lead_style") == "breath":
++            first = turns[0]["speaker_key"]
++            other = next((k for k in subject_order if k != first), None)
++            toward = f"looks toward {tag(other)}" if other else "gazes ahead"
++            shots[0].append(f"{tag(first)} first draws a soft breath and {toward} for a brief moment.")
+         for turn in turns:
+             shots[0] += line(turn, previous)
+             previous = turn["speaker_key"]
+@@ -409,6 +422,8 @@
+     ])
+     return {
+         "compiler_version": version,
++        "context_lead_sec": round(inputs.get("context_frames", 22) / FPS + CONTEXT_LEAD, 3) if leads else None,
++        "visual_style": visual or None,
+         "turn_split": turn_split,
+         "vocal_events": [{**e, "phrase": VOCAL_EVENTS[e["kind"]][1]} for e in events],
+         "prompt": prompt,
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+@@ -23,6 +23,7 @@
+     Clip,
+     ClipPromptRevision,
+     EpisodePromptSetting,
++    Project,
+     PromptCharacter,
+     PromptScene,
+     Reference,
+@@ -119,9 +120,14 @@
+         "context_frames": context_frames,
+         "previous_blocking": _previous_blocking(session, clip),
+         "settings": {"numbering": settings.get("numbering") or "speaking", "allow_long_reference": use_original or bool(settings.get("allow_multi_voice")),
+-                     "allow_multi_voice": bool(settings.get("allow_multi_voice"))},
++                     "allow_multi_voice": bool(settings.get("allow_multi_voice")),
++                     "lead_style": settings.get("lead_style") or "budget"},
+         "voice_seconds": {k: _audio_seconds(v) for k, v in voices.items()},
+     }
++    project = session.get(Project, episode.project_id)
++    visual = str(((project.settings_json or {}).get("visual_style") or {}).get("text") or "").strip() if project else ""
++    if visual:
++        inputs["visual_style"] = visual
+     return inputs, {c.speaker_key: c for c in characters}, voices
+ 
+ 
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/turns.py b/backend/src/h3_studio/planning/h3_prompt_v3/turns.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/turns.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/turns.py
+@@ -10,11 +10,12 @@
+ import re
+ from typing import Any
+ 
+-from h3_studio.planning.h3_prompt_v3.compiler import FPS, MAX_FRAMES, V31Error, parse_vocal_events, plan_frames
++from h3_studio.planning.h3_prompt_v3.compiler import CONTEXT_LEAD, FPS, MAX_FRAMES, V31Error, parse_vocal_events, plan_frames
+ 
+ 
+ def _fits(turns: list[dict], events: int) -> bool:
+-    return not plan_frames(turns, "START", 124, 22, events)["over_length"]
++    # any piece may end up behind a context head, so the lead is always reserved
++    return not plan_frames(turns, "CONTINUE", 124, 22, events, CONTEXT_LEAD)["over_length"]
+ 
+ 
+ def _pieces(text: str, pattern: str) -> list[str]:
+@@ -97,7 +98,8 @@
+         if ending:
+             ending.setdefault("speaker_boundary", {}).update(
+                 first_speaker=part["first_speaker"], last_speaker=part["last_speaker"])
+-        frames = plan_frames(part["dialogue_turns"], "START" if role == "START" else "CONTINUE", 124, 22, len(chunk["events"]))
++        frames = plan_frames(part["dialogue_turns"], "START" if role == "START" else "CONTINUE", 124, 22, len(chunk["events"]),
++                             CONTEXT_LEAD)
+         segments.append({"spec": part, "role": role, "speaker_key": chunk["speaker"], "estimated_frames": frames["frames"],
+                          "estimated_new_seconds": round((frames["frames"] - (0 if role in ("START", "INHERIT") else 22)) / FPS, 3),
+                          "reason": chunk["reason"] if frames["frames"] <= MAX_FRAMES + 22 else "over_length"})
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py b/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py
+@@ -53,12 +53,14 @@
+         b = bound.get(event["speaker_key"])
+         if not b or not b["audio"] or event["phrase"] not in detailed:
+             bad.append("INTENTIONAL_VOCAL_EVENTS")
+-    if len(events) != len(spec.get("intentional_vocal_events") or []) and compiled["compiler_version"] == "r5-v3.2":
++    if len(events) != len(spec.get("intentional_vocal_events") or []) and compiled["compiler_version"] != "r5-v3.1":
+         bad.append("INTENTIONAL_VOCAL_EVENTS")
+     if not turns and ("<d>" in prompt or (not events and "<Audio" in prompt)):
+         bad.append("NO_DIALOGUE_SILENCE_CONTRACT")
+     if turns and "[reference generation + audio reference]" not in prompt:
+         bad.append("SUMMARY_TASK")
++    if compiled.get("visual_style") and compiled["visual_style"] not in detailed:
++        bad.append("PROJECT_VISUAL_STYLE")
+     if "The setting is " not in detailed:
+         bad.append("SCENE_AUTHORITY")
+     if len(sound.split()) < 3:
+diff --git a/backend/src/h3_studio/api/routes/prompt_v3.py b/backend/src/h3_studio/api/routes/prompt_v3.py
+--- a/backend/src/h3_studio/api/routes/prompt_v3.py
++++ b/backend/src/h3_studio/api/routes/prompt_v3.py
+@@ -68,6 +68,7 @@
+     reference_audio: Literal["profile", "derived", "original"] = "profile"
+     allow_multi_voice: bool = False   # experiment: one Clip with several voices (the r5-v3.1 shape)
+     auto_reroll: bool = False         # test Episodes only: the QC tool may reroll a failed Clip (max 2)
++    lead_style: Literal["budget", "breath"] = "budget"   # r5-v3.3: how a context Clip waits for its context head
+ 
+ 
+ class EpisodeSettingRequest(BaseModel):
+@@ -75,6 +76,12 @@
+     prompt_compiler: Literal["off", "v3"]
+     default_scene_id: str | None = None
+     options: OptionsRequest = OptionsRequest()
++
++
++class VisualStyleRequest(BaseModel):
++    model_config = ConfigDict(extra="forbid", frozen=True)
++    text: str = Field(default="", max_length=600)
++    source_note: str = Field(default="", max_length=200)
+ 
+ 
+ class RecompileRequest(BaseModel):
+@@ -108,7 +115,26 @@
+         return {
+             "characters": [_row(c) for c in session.scalars(select(PromptCharacter).where(PromptCharacter.project_id == project_id))],
+             "scenes": [_row(s) for s in session.scalars(select(PromptScene).where(PromptScene.project_id == project_id))],
++            "visual_style": ((getattr(session.get(Project, project_id), "settings_json", None) or {}).get("visual_style")),
+         }
++
++
++@router.put("/projects/{project_id}/prompt-registry/visual-style")
++def put_visual_style(project_id: uuid.UUID, payload: VisualStyleRequest, request: Request) -> dict[str, object]:
++    """Project-wide look, written into every compiled prompt. Empty text removes it."""
++    with request.app.state.session_factory() as session:
++        project = session.get(Project, project_id)
++        if project is None:
++            raise HTTPException(404, "project does not exist")
++        values = dict(project.settings_json or {})
++        text = payload.text.strip()
++        if text:
++            values["visual_style"] = {"text": text, "source_note": payload.source_note}
++        else:
++            values.pop("visual_style", None)
++        project.settings_json = values
++        session.commit()
++        return {"visual_style": values.get("visual_style")}
+ 
+ 
+ @router.put("/projects/{project_id}/prompt-registry/characters/{speaker_key}")
+diff --git a/backend/tests/test_h3_prompt_v33.py b/backend/tests/test_h3_prompt_v33.py
+new file mode 100644
+--- /dev/null
++++ b/backend/tests/test_h3_prompt_v33.py
+@@ -0,0 +1,62 @@
++"""r5-v3.3: context lead, lead styles, project visual style, leveled and crossfaded assembly."""
++
++import subprocess
++
++from h3_studio.planning.h3_prompt_v3.compiler import compile_v31
++from h3_studio.planning.h3_prompt_v3.coverage import check_v31
++from h3_studio.production import episode_assembly as assembly
++from tests.test_h3_prompt_v31 import inputs, spec, words
++
++
++def modern(**extra):
++    return inputs(compiler="r5-v3.3", **extra)
++
++
++def test_context_clip_reserves_a_lead_after_the_context_head():
++    s = spec(("s1", words(14)))
++    old = compile_v31(s, inputs(compiler="r5-v3.2", mode="CONTINUE"))
++    new = compile_v31(s, modern(mode="CONTINUE"))
++    assert new["context_lead_sec"] == round(22 / 24 + 0.3, 3) and old["context_lead_sec"] is None
++    assert new["content_seconds"] == round(old["content_seconds"] + 0.3, 3)
++    assert compile_v31(s, modern())["context_lead_sec"] is None  # START has no head to lose
++
++
++def test_breath_style_adds_one_action_before_the_line_only_for_context_clips():
++    s = spec(("s1", words(5)), present=["s1", "s2"])
++    out = compile_v31(s, modern(mode="CONTINUE", settings={"lead_style": "breath"}))
++    assert out["prompt"].index("draws a soft breath") < out["prompt"].index("<d>") and check_v31(s, out) == []
++    assert "soft breath" not in compile_v31(s, modern(mode="CONTINUE"))["prompt"]
++    assert "soft breath" not in compile_v31(s, modern(settings={"lead_style": "breath"}))["prompt"]
++
++
++def test_project_visual_style_reaches_every_prompt():
++    look = "stylized 3D animated feature film look"
++    for s in (spec(("s1", words(5))), spec(present=[])):
++        extra = {"visual_style": look}
++        if not s.get("dialogue_turns"):
++            extra["scene"] = {**inputs()["scene"], "people_policy": "empty"}
++        out = compile_v31(s, modern(**extra))
++        assert f"The visual style is: {look}." in out["prompt"] and check_v31(s, out) == []
++
++
++def _clip(path, volume, seconds):
++    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=black:s=736x416:r=24:d={seconds}",
++                    "-f", "lavfi", "-i", f"sine=frequency=300:sample_rate=48000:duration={seconds}", "-af", f"volume={volume}dB",
++                    "-ac", "2", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(path)], check=True)
++
++
++def test_leveling_evens_out_loudness_without_changing_duration(tmp_path):
++    parts = [tmp_path / "a.mp4", tmp_path / "b.mp4"]
++    _clip(parts[0], 12, 2)
++    _clip(parts[1], -8, 2)
++    listing = tmp_path / "list.txt"
++    listing.write_text("".join(f"file '{p}'\n" for p in parts))
++    joined, out = tmp_path / "joined.mp4", tmp_path / "out.mp4"
++    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(joined)], check=True)
++    media = [{"path": str(p)} for p in parts]
++    assembly._level_and_crossfade(media, parts, joined, out)
++    assert abs(media[0]["leveling"]["gain_db"] - media[1]["leveling"]["gain_db"]) > 15
++    before = assembly._mean_volume_db(out, start_sec=1.0, duration_sec=0.5)
++    after = assembly._mean_volume_db(out, start_sec=2.5, duration_sec=0.5)
++    assert abs(before - after) < 1.5
++    assert abs(float(assembly._probe(out)["format"]["duration"]) - 4.0) < 0.15

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "role": "DIRECTOR_PLANNER",
+  "profile_key": "qwen38_flash_next_iq3_xxs_strata_arm_b",
+  "status": "DECLARED",
+  "model": {
+    "path": "/mnt/c/ai_models/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "additional_shards": ["/mnt/c/ai_models/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"]
+  },
+  "runtime_family": "strata",
+  "allowed_outputs": ["planning_draft"],
+  "notes": "Owner-declared planner/backup. Requires the Strata runtime; not verified here."
+}

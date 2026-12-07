@@ -1,0 +1,21 @@
+來源	目的地	大小_bytes	誰引用	方式
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_16o/strata_src_v2	/mnt/c/ai_tools/llm/strata/strata_src_v2	1839578	ai-llm-iq3s(.max).service WorkingDirectory；strata_iq3s(_max).json cwd	cp -a 後改設定；原處留在 p12（步驟 4 才封存）
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/r9700_watchdog.py	/mnt/c/ai_tools/ops/r9700-watchdog/r9700_watchdog.py	34643	r9700-sensor-watchdog.service ExecStart（狀態目錄在 ~/.local/state，不受影響）	cp -a
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/r9700_sensors.py	/mnt/c/ai_tools/ops/r9700-watchdog/r9700_sensors.py	13377	r9700_watchdog.py 以同目錄 import	cp -a
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/p12_bench.py	/mnt/c/ai_tools/power/h3bench/p12_bench.py	45809	ai-power-sweep 的 h3_clip 模式（cwd=P12）	cp -a；ai-power-sweep 的 P12 常數改指新目錄
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/power_policy.py	/mnt/c/ai_tools/power/h3bench/power_policy.py	8992	p12_bench.py 同目錄 import	cp -a
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/variants.json	/mnt/c/ai_tools/power/h3bench/variants.json	3943	p12_bench.py 讀 HERE/variants.json	cp -a
+/mnt/c/ai_projects/minimax-h3-comfyui/benchmarks/p12/policies.json	/mnt/c/ai_tools/power/h3bench/policies.json	3160	p12_bench.py 讀 HERE/policies.json	cp -a
+/mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/strata_src/data/expert-profile.bin	/mnt/c/ai_tools/llm/strata/data/expert-profile.bin	196632	strata_iq3s(_max).json --expert-profile	cp -a（ai_workstation_migration 也是紀錄目錄）
+/mnt/c/ai_projects/ai_workstation_migration/phase_v0_vllm_alternative_profile_2026-10-02/overlay/qwen3.6-vllm-gfx1201-launchers/patches/rdna_hybrid_w4a16.py	/mnt/c/ai_tools/llm/vllm-radiance-patches/rdna_hybrid_w4a16.py	31849	ai-llm-fast.service podman -v	cp -a
+/mnt/c/ai_projects/ai_workstation_migration/phase_v0_vllm_alternative_profile_2026-10-02/overlay/qwen3.6-vllm-gfx1201-launchers/patches/radiance-0.9.3/vllm/v1/core/kv_cache_utils.py	/mnt/c/ai_tools/llm/vllm-radiance-patches/radiance-0.9.3/vllm/v1/core/kv_cache_utils.py	97452	ai-llm-fast.service podman -v	cp -a
+/mnt/c/ai_projects/ai_workstation_migration/phase_v0_vllm_alternative_profile_2026-10-02/overlay/qwen3.6-vllm-gfx1201-launchers/patches/radiance-0.9.3/vllm/model_executor/models/qwen3_dflash.py	/mnt/c/ai_tools/llm/vllm-radiance-patches/radiance-0.9.3/vllm/model_executor/models/qwen3_dflash.py	37606	ai-llm-fast.service podman -v	cp -a
+/mnt/c/ai_projects/ai_workstation_migration/results/ubuntu26_dual_gpu_workstation_20261010_015200/stage_f3_guardian/adaptive_resource_guardian.py	/mnt/c/ai_tools/ops/guardian/adaptive_resource_guardian.py	10867	adaptive-resource-guardian.service（timer enabled）	cp -a
+/mnt/c/ai_projects/workstation_ops/m40/m40_h3.py	/mnt/c/ai_tools/ops/acceptance/m40_h3.py	10822	H3 clip 驗收	cp -a；sys.path、D 改指 acceptance/
+/mnt/c/ai_projects/workstation_ops/m2s3c2/m2s3c2_group.py	/mnt/c/ai_tools/ops/acceptance/m2s3c2_group.py	13173	m40_h3.py import（latest/post/get/hist/meminfo/API/COMFY/CLIP）	cp -a；D 改指 acceptance/runs（m2s3c2 步驟 4 會刪）
+/mnt/c/ai_projects/workstation_ops/m40b/sdxl_lora_min_api.json	/mnt/c/ai_tools/ops/acceptance/sdxl_lora_min_api.json	1118	ComfyUI 圖片 SHA 驗收	cp -a
+/mnt/c/ai_projects/workstation_ops/m40b/render_png.py	/mnt/c/ai_tools/ops/acceptance/render_png.py	1242	ComfyUI 圖片 SHA 驗收	cp -a
+/mnt/c/ai_projects/workstation_ops/m40b/objinfo_extract.py	/mnt/c/ai_tools/ops/acceptance/objinfo_extract.py	869	object_info 7 清單驗收	cp -a
+/mnt/c/ai_projects/workstation_ops/m40b/rvc_run.sh	/mnt/c/ai_tools/ops/acceptance/rvc_run.sh	977	RVC SHA 驗收	cp -a；D 與 rvc_seeded.py 路徑改指 acceptance/（目前仍指 m40/rvc_seeded.py）
+/mnt/c/ai_projects/workstation_ops/m40b/rvc_seeded.py	/mnt/c/ai_tools/ops/acceptance/rvc_seeded.py	398	rvc_run.sh	cp -a
+/mnt/c/ai_projects/workstation_ops/m40b/rvc_input.wav	/mnt/c/ai_tools/ops/acceptance/rvc_input.wav	240058	rvc_run.sh 輸入	cp -a

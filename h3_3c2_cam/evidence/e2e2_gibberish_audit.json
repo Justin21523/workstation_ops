@@ -1,0 +1,152 @@
+{
+  "audit_id": "h3_3c2_cam_e2e2_gibberish_audit",
+  "episode_id": "7992de68-14d9-412a-a3d4-4a0f6e27ea2e",
+  "clips": {
+    "clip_03": {
+      "clip_id": "935e4a78-e1d0-4c8b-af45-bbd61cd9cf03",
+      "script": "For the last time, yes! The shipment arrives in twenty minutes.",
+      "selected_candidate_id": "d0625621-0e4a-4c08-a36c-ae582d709105",
+      "diagnosis": "ASR_NUMBER_NORMALIZATION_FALSE_POSITIVE",
+      "finding": "Both attempts spoke cleanly with 0 gibberish; faster-whisper normalized spoken word \"twenty\" to digits \"20\", causing dlg_align to flag tail_missing=[\"twenty\"] and cer=0.12 (FAIL_TAIL_DROP). Only 2 attempts were run and best kept.",
+      "attempts": {
+        "attempt_0_approved": {
+          "asr": "For the last time, yes, the shipment arrives in 20 minutes.",
+          "cer": 0.12,
+          "text_verdict": "FAIL_TAIL_DROP",
+          "words_complete": false,
+          "head_missing": [],
+          "tail_missing": [
+            "twenty"
+          ],
+          "extra_speech": {
+            "asr_sec": 0,
+            "vad_sec": 0.21,
+            "words": [],
+            "extra": false
+          },
+          "speech_in": 0.578,
+          "speech_out": 4.5,
+          "vad": [
+            [
+              0.58,
+              1.66
+            ],
+            [
+              1.89,
+              2.53
+            ],
+            [
+              2.98,
+              4.96
+            ]
+          ]
+        },
+        "attempt_1_rejected": {
+          "asr": "For the last time, yes, the shipment arrives in 20 minutes.",
+          "cer": 0.12,
+          "text_verdict": "FAIL_TAIL_DROP",
+          "words_complete": false,
+          "head_missing": [],
+          "tail_missing": [
+            "twenty"
+          ],
+          "extra_speech": {
+            "asr_sec": 0,
+            "vad_sec": 0.19,
+            "words": [],
+            "extra": false
+          },
+          "speech_in": 0.61,
+          "speech_out": 4.52,
+          "vad": [
+            [
+              0.61,
+              1.66
+            ],
+            [
+              1.86,
+              2.49
+            ],
+            [
+              2.95,
+              4.96
+            ]
+          ]
+        }
+      }
+    },
+    "clip_08": {
+      "clip_id": "01b7d046-fe93-45fe-97a0-de8c692ca6a9",
+      "script": "That was personal business. This is just business.",
+      "selected_candidate_id": "fda92f16-8c52-4dca-ab74-abec0c39f5ad",
+      "diagnosis": "CONFIRMED_POST_LINE_EXTRA_VOCAL_BABBLE_INSIDE_CUT",
+      "finding": "Both attempt 0 (vad_sec=0.42s) and attempt 1 (vad_sec=0.43s) triggered FAIL_EXTRA_SPEECH with non-empty trailing VAD activity [4.23, 4.96]s after final word \"business.\" ended at 4.28s. Because F_cut=124 -> trim_cut_mp4_frames=119 (4.9583s), the unintelligible 0.43s vocal noise remained inside the assembled cut. Both attempts failed text QC equally in old score_attempt lacking high vad_sec>=0.35s penalty.",
+      "attempts": {
+        "attempt_0_rejected": {
+          "asr": "That was personal business. This is just business.",
+          "cer": 0.0,
+          "text_verdict": "FAIL_EXTRA_SPEECH",
+          "words_complete": true,
+          "head_missing": [],
+          "tail_missing": [],
+          "extra_speech": {
+            "asr_sec": 0,
+            "vad_sec": 0.42,
+            "words": [],
+            "extra": true
+          },
+          "speech_in": 0.226,
+          "speech_out": 4.1,
+          "vad": [
+            [
+              0.23,
+              1.79
+            ],
+            [
+              2.5,
+              3.36
+            ],
+            [
+              4.1,
+              4.77
+            ]
+          ]
+        },
+        "attempt_1_approved": {
+          "asr": "That was personal business. This is just business.",
+          "cer": 0.0,
+          "text_verdict": "FAIL_EXTRA_SPEECH",
+          "words_complete": true,
+          "head_missing": [],
+          "tail_missing": [],
+          "extra_speech": {
+            "asr_sec": 0,
+            "vad_sec": 0.43,
+            "words": [],
+            "extra": true
+          },
+          "speech_in": 0.194,
+          "speech_out": 4.28,
+          "vad": [
+            [
+              0.19,
+              1.76
+            ],
+            [
+              2.75,
+              3.55
+            ],
+            [
+              4.23,
+              4.96
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "remediations": [
+    "Backup and upgrade /mnt/c/ai_tools/agent/h3-qc-autoreroll score_attempt() to heavily penalize non-empty FAIL_EXTRA_SPEECH with vad_sec >= 0.35s and missing words so Best-of-N rejects babble/gibberish first.",
+    "Auto-expand Beat.max_clip_budget = max(default, len(beat_clips) + 2) in script_ingestion.py."
+  ]
+}

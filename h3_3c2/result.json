@@ -1,0 +1,54 @@
+{
+  "task": "H3-3c-2 Phase 1c",
+  "status": "PASSED_PAUSED_FOR_APPROVAL",
+  "date": "2026-12-06",
+  "comfyui_renders": {
+    "fresh_3turn_episode": 3,
+    "render_cap": 6,
+    "reassembly_and_e2e": 0
+  },
+  "global_prompt_compiler_switch": "off",
+  "alembic_version": "j9k0l1m2n3o4",
+  "ws_patches_commits_unpushed": [
+    "70fb13f",
+    "49a1170",
+    "304bee7",
+    "5e75220",
+    "f36bd39"
+  ],
+  "offset_proof": {
+    "flow_clip2_latent_frames": 141,
+    "flow_clip2_mp4_frames": 136,
+    "p4_clip2_latent_frames": 141,
+    "p4_clip2_mp4_frames": 136,
+    "flow_clip2_to_clip3_old_123": {"pixel_rmse": 19.3508, "scene_sim": 0.9863, "max_mouth_jump": 0.0845, "verdict": "FAIL_JOIN"},
+    "flow_clip2_to_clip3_new_118": {"pixel_rmse": 13.828, "scene_sim": 0.9912, "max_mouth_jump": 0.0224, "verdict": "PASS"}
+  },
+  "reassembly_offsetfix": {
+    "flow_3turn_offsetfix": {"old_verdict": "FAIL_JOIN", "new_verdict": "PASS", "old_jumps": [0.0005, 0.0794], "new_jumps": [0.0071, 0.0279], "av_diff_ms": 0.667},
+    "P4_99601_offsetfix": {"old_verdict": "FAIL_JOIN", "new_verdict": "FAIL_JOIN", "note": "Join 3 pre-existing extra_3 false detection", "av_diff_ms": 0.341},
+    "P4_99701_offsetfix": {"old_verdict": "PASS", "new_verdict": "FAIL_JOIN", "note": "Clip 3 pre-Phase1c render had f_cut=107 without +5 buffer -> mp4 cut 102 yielded mouth_jump=0.0477", "av_diff_ms": 0.0}
+  },
+  "flow_3turn_fresh": {
+    "episode_id": "ae533f34-d819-489e-9eb5-cd50a780721e",
+    "archived": true,
+    "renders_used": 3,
+    "tail_margins_mp4_s": [0.4983, 0.9067, 0.5383],
+    "preview_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/flow_3turn_fresh.mp4",
+    "frames": 347,
+    "av_diff_ms": 0.333,
+    "preview_join_verdict": "PASS",
+    "preview_join_mouth_jumps": [0.0138, 0.0036],
+    "preview_join_pixel_rmse": [7.2693, 7.0493]
+  },
+  "e2e_dry_run_post_phase1c": {
+    "planner_profile": "q6",
+    "restored_profile": "iq3s",
+    "discord_delta": 0,
+    "e2e1": {"pass": true, "expanded_clips": 18, "max_frames": 141, "issues": []},
+    "e2e2": {"pass": true, "expanded_clips": 29, "max_frames": 141, "same_scene_5_5": 27, "cross_scene_start": 1, "issues": []}
+  },
+  "pytest_regression": {"passed": 78, "failed": 0, "warnings": 1},
+  "undo_script": "/mnt/c/ai_tools/agent/h3-3c2-phase1-undo.sh",
+  "undo_rehearsal": "PASSED"
+}

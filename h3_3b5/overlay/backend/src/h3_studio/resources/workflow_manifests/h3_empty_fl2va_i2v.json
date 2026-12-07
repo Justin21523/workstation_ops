@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "profile_key": "h3_empty_fl2va_i2v",
+  "workflow_mode": "START",
+  "template_filename": "H3_EMPTY_FL2VA_I2V_16GB.json",
+  "nodes": {
+    "clip_duration": {"node_id": 132, "class_type": "PrimitiveFloat"},
+    "prompt": {"node_id": 138, "class_type": "PrimitiveStringMultiline"},
+    "h3_reference": {"node_id": 136, "class_type": "MiniMaxH3ImageToVideo"},
+    "seed": {"node_id": 129, "class_type": "RandomNoise"},
+    "save_video": {"node_id": 92, "class_type": "SaveVideo"},
+    "save_latent": {"node_id": 167, "class_type": "MiniMaxH3MotionContextSaveLatent"},
+    "unet_loader": {"node_id": 127, "class_type": "UNETLoader"},
+    "clip_loader": {"node_id": 128, "class_type": "CLIPLoader"},
+    "video_vae": {"node_id": 119, "class_type": "VAELoader"},
+    "audio_vae": {"node_id": 120, "class_type": "VAELoader"},
+    "sampler": {"node_id": 123, "class_type": "KSamplerSelect"},
+    "scheduler": {"node_id": 124, "class_type": "BasicScheduler"}
+  },
+  "reference_slots": [
+    {"slot_kind": "PICTURE", "slot_index": 1, "node_id": 169, "class_type": "LoadImage"}
+  ],
+  "capabilities": {
+    "picture_slots": 1,
+    "video_slots": 0,
+    "audio_slots": 0,
+    "paired_video_audio_slots": 0,
+    "supports_start": true,
+    "supports_continue": false,
+    "supports_motion_context": false,
+    "required_models": [
+      "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors"
+    ],
+    "optional_features": []
+  },
+  "defaults": {"ref_image_size": "match"},
+  "manifest_version": 1,
+  "controls": [
+    {"key": "aspect_ratio", "label": "Aspect ratio", "value_type": "SELECT", "state": "FIXED", "source": "resolution_selector.aspect_ratio", "default": "16:9 (Widescreen)", "overrideable": false, "options": ["16:9 (Widescreen)"], "description": "Validated empty-scene I2V aspect ratio."},
+    {"key": "megapixels", "label": "Resolution quality", "value_type": "NUMBER", "state": "PARTIAL", "source": "resolution_selector.megapixels", "default": 0.3, "overrideable": false, "description": "736x416 canvas matching H3 long-form resolution."},
+    {"key": "fps", "label": "Frame rate", "value_type": "NUMBER", "state": "FIXED", "source": "create_video.fps", "default": 24, "overrideable": false, "description": "24 fps video rate."},
+    {"key": "full_steps", "label": "Full steps", "value_type": "INTEGER", "state": "FIXED", "source": "full_steps_primitive", "default": 20, "overrideable": false, "description": "Validated full-quality step count."},
+    {"key": "scheduler", "label": "Scheduler", "value_type": "SELECT", "state": "FIXED", "source": "scheduler", "default": "simple", "overrideable": false, "description": "Validated workflow-fixed scheduler."},
+    {"key": "denoise", "label": "Denoise", "value_type": "NUMBER", "state": "FIXED", "source": "basic_scheduler.denoise", "default": 1, "overrideable": false, "description": "Validated workflow-fixed denoise value."},
+    {"key": "seed", "label": "Seed", "value_type": "INTEGER", "state": "PROTECTED", "source": "runtime_candidate_seed", "default": null, "overrideable": false, "description": "Candidate seed is runtime-derived."},
+    {"key": "output_prefix", "label": "Output path", "value_type": "STRING", "state": "PROTECTED", "source": "runtime_candidate_storage", "default": null, "overrideable": false, "description": "Candidate output path is backend-derived."},
+    {"key": "latent_index", "label": "Latent clip index", "value_type": "INTEGER", "state": "PROTECTED", "source": "runtime_clip_index", "default": null, "overrideable": false, "description": "Runtime clip index."},
+    {"key": "resolution", "label": "Resolution", "value_type": "SELECT", "state": "PARTIAL", "source": "template_resolution_selector", "default": "736x416", "overrideable": false, "description": "736x416 output canvas."},
+    {"key": "clip_duration", "label": "Clip duration", "value_type": "NUMBER", "state": "PARTIAL", "source": "template_duration_to_frame_math", "default": 5.166666666666667, "overrideable": false, "description": "124 frames at 24 fps."},
+    {"key": "sampler", "label": "Sampler", "value_type": "SELECT", "state": "FIXED", "source": "sampler", "default": "res_multistep", "overrideable": false, "description": "Validated workflow-fixed sampler."},
+    {"key": "latent_chain", "label": "Canonical latent chain", "value_type": "STRING", "state": "PROTECTED", "source": "save_latent", "default": "SAVE current candidate", "overrideable": false, "description": "Backend-authoritative AV latent save."}
+  ]
+}

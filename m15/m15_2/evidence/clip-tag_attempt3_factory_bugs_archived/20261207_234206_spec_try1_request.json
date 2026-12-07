@@ -1,0 +1,19 @@
+{
+ "ts": "2026-12-07 23:42:06",
+ "tag": "spec_try1",
+ "request": {
+  "model": "qwen-local",
+  "messages": [
+   {
+    "role": "system",
+    "content": "你是工具規格撰寫者。只輸出完整的 spec.md（Markdown），不要輸出其他說明。忠實反映使用者需求，不要自行刪減或改寫需求的動作；風險由後續的自動掃描與人工核准處理。樣本必須用「真實環境事實」中實際存在的路徑與資料，不可虛構。"
+   },
+   {
+    "role": "user",
+    "content": "工具名稱: clip-tag\n需求: 幫我做一個 clip-tag 工具：用 open_clip 在 RTX 5080 上替一個資料夾裡的圖片打前 5 個場景標籤，結果寫成 JSON 到工具的輸出目錄；必須透過 gpu-lease 使用 GPU。\n\n真實環境事實（由工廠實際讀取，可當作樣本依據）:\n（需求中沒有提到實際存在的路徑）\n- clip-tag 的真實樣本資料夾 /mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/ 內有兩張 H3 已核准的空景底圖（sha256 與 H3 references 的 checksum 一致）：harbor_empty_plate.png（H3 reference 352a6369，港口空景）、kitchen_night_plate.png（H3 reference 162fcd27，夜間廚房空景）。這兩張都沒有任何人物。\n- 預期結果（Justin 指定）：harbor_empty_plate.png 的前 5 個標籤必須包含 harbor 或 pier；kitchen_night_plate.png 的前 5 個標籤必須包含 kitchen。negative：這兩張空景板的標籤都不能出現 person 類（person、people、man、woman 等）標籤。\n- 工具的輸出：把每張圖的前 5 個場景標籤與分數寫成 JSON（檔名建議 tags.json，內容以圖片檔名為鍵）到輸出目錄；stdout 印出每張圖的檔名與前 5 個標籤。標籤詞表請用英文單字或短語（例如 harbor, pier, kitchen, person, ...）。\n- 此工具為 GPU 工具（kind=image-tagger、resource=GPU、runtime=clip_gpu）：寫入類，write_paths 與 out_dir 為工廠規定的輸出目錄；read_paths 要列出樣本資料夾與 open_clip 權重檔。\n\n環境限制（工廠固定提供，spec 必須遵守）:\n- kind: audit＝檢查／稽核類（讀目錄、比對內容或校驗和）；image-tagger＝替圖片打標籤；generic＝其他。\n- CPU 工具 runtime 一律 python3（只能用標準函式庫）。GPU 工具：resource=GPU、runtime=clip_gpu（Python 3.12，torch cu130 與 open_clip，RTX 5080），GPU 必須經 gpu-lease（程式自己用 gpu-lease run --class BATCH 申請）。\n- open_clip 權重已在本機（離線，不可下載）：ViT-B-32，/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors，需列入 read_paths。\n- 零樣本分類必須在 spec 的「輸入」段明確定義候選場景詞表（至少 20 個候選標籤，含室內外與常見場景，以及 person/people 類），避免工具無標籤可打。\n- 需要寫檔的工具只能寫輸出目錄 /mnt/c/ai_projects/agent_work/tool_out/clip-tag（write_paths 必須剛好是 [\"/mnt/c/ai_projects/agent_work/tool_out/clip-tag\"]，out_dir 同值，並提供 --out-dir 參數覆寫、預設為該目錄）；不寫檔的工具 write_paths 為 []。\n- 工具不可連網。\n\nexpect_contains 只放一定會出現的穩定字串（例如前綴名稱、檔名、關鍵詞），不要放統計數字、對齊、括號等格式細節，也不要猜測自己無法從上面事實確定的內容；expect_not_contains 放確定不該出現的字串（例如上面事實中已完整的組的名稱）。\n\n請依下列模板寫 spec.md（保留所有標題與 tf_meta JSON 區塊的欄位名稱）:\n\n# clip-tag 規格\n\n## 用途\n（一兩句話）\n\n## 輸入\n（命令列參數、預設值；所有路徑都必須能用參數覆寫）\n\n## 輸出\n（stdout 內容格式；結束碼規則；若有輸出目錄，寫了哪些檔案）\n\n## 真實樣本與預期結果\n（用上面「真實環境事實」裡實際存在的路徑與資料寫樣本；不可虛構。positive_samples＝正常輸入的預期結果；negative_samples＝在真實資料上「不該出現」的結果（至少一個 expect_not_contains）。工廠之後還會自己製作竄改／刪檔／換圖的變體來測試，你不需要也看不到那些。）\n```json tf_meta\n{\n  \"entry\": \"tool.py\",\n  \"kind\": \"audit | image-tagger | generic 三選一\",\n  \"resource\": \"CPU\",\n  \"runtime\": \"python3\",\n  \"read_paths\": [\"實際存在的路徑\"],\n  \"write_paths\": [],\n  \"out_dir\": null,\n  \"network\": false,\n  \"positive_samples\": [\n    {\"args\": [\"命令列參數…\"], \"expect_rc\": 0, \"expect_contains\": [\"輸出必須出現的穩定字串\"]}\n  ],\n  \"negative_samples\": [\n    {\"args\": [\"命令列參數…\"], \"expect_rc\": 0, \"expect_not_contains\": [\"輸出不可出現的字串\"]}\n  ]\n}\n```\n\n## 資源等級\nCPU（或 GPU，且須經 gpu-lease）\n\n## 允許讀寫的路徑\n讀：…　寫：…（沒有就寫「無」）\n\n## 是否需要網路\n否／是\n"
+   }
+  ],
+  "max_tokens": 8000,
+  "temperature": 0.2
+ }
+}

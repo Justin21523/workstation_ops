@@ -1,0 +1,13 @@
+{
+ "patch_sha256": "0247ca9a0cd97a3f190e7a4269b954a71b6ca043389b9222765f15319d8ec09f",
+ "before": {
+  "backend/src/h3_studio/notification_channels.py": "5086e14abc17d25b418d143e783827ebdfa46fab0b0345289e3a238aab659897"
+ },
+ "after": {
+  "backend/src/h3_studio/notification_channels.py": "99e07df6138d4ed72c95a585f41942b5a612e92640ccd9f9ec129d65173c8688"
+ },
+ "new_files": [
+  "backend/tests/test_h3_0_notify.py"
+ ],
+ "test": "backend/tests/test_h3_0_notify.py"
+}

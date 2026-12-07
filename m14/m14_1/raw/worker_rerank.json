@@ -1,0 +1,17 @@
+{
+ "name": "rerank",
+ "rc": 0,
+ "gpu_index": "0",
+ "pci_bus": "00000000:01:00.0",
+ "vram_baseline_mib": 1089,
+ "vram_peak_mib": 6078,
+ "elapsed_s": 41.0,
+ "memavail_before_kib": 36722416,
+ "memavail_min_kib": 34156232,
+ "memavail_after_kib": 36354320,
+ "vram_after_5s_mib": 1089,
+ "vram_back_to_baseline_s": 5.0,
+ "vram_after_5s_ok": true,
+ "comfy_idle_at_start": true,
+ "worker_stdout_tail": "\nLoading weights:   0%|          | 0/625 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 625/625 [00:00<00:00, 30921.96it/s]\nDefault prompt name is set to 'query'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.\n{\"n_pairs\": 1383, \"load_s\": 3.05, \"score_s\": 36.4, \"torch_max_allocated_mib\": 4541.3, \"device\": \"NVIDIA GeForce RTX 5080\"}\n"
+}

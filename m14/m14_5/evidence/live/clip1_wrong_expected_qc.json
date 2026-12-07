@@ -1,0 +1,20 @@
+{
+ "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_9fe29745dd01404fab9367bbd90451b9/clip_001/candidate_001_00001_.mp4",
+ "script": "The submarine launched yesterday at midnight.",
+ "asr": "Look! The boats are finally back!",
+ "cer": 0.841,
+ "extra_chars": 0,
+ "verdict": "FAIL_HEAD_DROP",
+ "head_missing": [
+  "submarine"
+ ],
+ "tail_missing": [
+  "at",
+  "midnight"
+ ],
+ "speech_start_s": 0.0,
+ "speech_end_s": 2.16,
+ "candidate_id": "2641d276-7db9-46bc-91f8-43c47d09f648",
+ "label": "M14-5 deliberately wrong --expected",
+ "status": "REVIEW_PENDING"
+}

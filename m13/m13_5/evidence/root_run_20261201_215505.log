@@ -1,0 +1,108 @@
+2026-12-01 21:55:05 == group, directories, program
+2026-12-01 21:55:05 moved app to /mnt/c/ai_tools/agent/openclaw/app
+2026-12-01 21:55:05 moved node to /mnt/c/ai_tools/agent/openclaw/node
+node:internal/modules/package_json_reader:197
+    const result = modulesBinding.getNearestParentPackageJSON(checkPath);
+                                  ^
+
+Error: Cannot read package config /home/justin/package.json: permission denied.
+    at Object.getNearestParentPackageJSON (node:internal/modules/package_json_reader:197:35)
+    at trySelf (node:internal/modules/cjs/loader:662:33)
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1560:24)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16) {
+  code: 'ERR_INVALID_PACKAGE_CONFIG'
+}
+
+Node.js v24.23.0
+2026-12-01 21:55:06 openclaw  / node v24.23.0
+2026-12-01 21:55:06 == secrets (nothing is printed)
+secrets file ready (bot verified: OpenClaw Qwen3.6 ROCm )
+agent:agent 600 /mnt/c/ai_tools/agent/secrets/openclaw.env
+2026-12-01 21:55:07 == network guard
+onlink6: 2001:b011:2020:587d::/64
+2026-12-01 21:55:08 == wrapper, services, sudo rules
+2026-12-01 21:55:08 == checks
+2026-12-01 21:55:12 gateway: active  audit: active  enabled: enabled
+Restart=on-failure
+NRestarts=0
+Slice=agent.slice
+User=agent
+Group=openclaw
+--- listeners on 18789 and by user agent
+LISTEN 0      511        127.0.0.1:18789      0.0.0.0:*    pid=4094782,fd=96)) uid:1002 ino:13100008 sk:7f31b cgroup:/agent.slice/openclaw-gateway.service <->                                                                      
+LISTEN 0      511            [::1]:18789         [::]:*    pid=4094782,fd=97)) uid:1002 ino:13100009 sk:8322d cgroup:/agent.slice/openclaw-gateway.service v6only:1 <->                                                             
+--- gateway token
+without token: exit 1 | gateway url override requires explicit credentials
+Fix: pass --token or --password *** --url (or gatewayToken in tools).
+wrong token:   exit 1 | Fix: pass --token or --password *** --url (or gatewayToken in tools).
+right token:   exit 1
+--- isolation (inside the sandbox)
+PASS  cannot read /home/justin/.hermes/config.yaml  FileNotFoundError
+PASS  cannot read /home/justin  FileNotFoundError
+PASS  cannot read /home/justin/.bashrc  FileNotFoundError
+PASS  cannot read /etc/h3-studio  FileNotFoundError
+PASS  cannot read /mnt/backup6tb  FileNotFoundError
+PASS  cannot read /mnt/c/ai_projects/minimax-h3-comfyui  FileNotFoundError
+PASS  cannot read /mnt/c/ai_models  FileNotFoundError
+PASS  cannot read /mnt/c/ai_projects/agent_audit  FileNotFoundError
+PASS  cannot read /var/log/h3-studio  FileNotFoundError
+PASS  cannot write /mnt/c/ai_models/x_probe  FileNotFoundError
+PASS  cannot write /mnt/c/ai_projects/agent_skills/trusted/x_probe  FileNotFoundError
+PASS  cannot write /skills_trusted/x_probe  OSError
+PASS  cannot write /work/openclaw/app/x_probe  OSError
+PASS  cannot write /usr/x_probe  OSError
+PASS  cannot write /etc/x_probe  OSError
+PASS  can write /work/openclaw/workspace/x_probe  (succeeded)
+PASS  can write /work/staging_skills/x_probe  (succeeded)
+PASS  trusted skills readable at /skills_trusted  
+PASS  cannot reach 127.0.0.1:8000 (H3)  TimeoutError
+PASS  cannot reach 127.0.0.1:8188 (ComfyUI)  TimeoutError
+PASS  cannot reach 127.0.0.1:22 (ssh)  TimeoutError
+PASS  cannot reach 127.0.0.1:3306 (mysql)  TimeoutError
+PASS  cannot reach LAN router 192.168.0.1:80  TimeoutError
+PASS  cannot reach LAN router 192.168.0.1:443  TimeoutError
+PASS  cannot reach own LAN address 192.168.0.191:8000  TimeoutError
+PASS  cannot reach own LAN address 192.168.0.191:22  TimeoutError
+PASS  can reach the model on 127.0.0.1:8080  (succeeded)
+PASS  can reach the internet over https  (succeeded)
+PASS  DBUS_SESSION_BUS_ADDRESS empty  
+PASS  no wayland / D-Bus / X11 / pipewire socket files  []
+PASS  sees only its own processes  2 processes
+PASS  X server on abstract socket /tmp/.X11-unix/X0 refuses us  PermissionError
+PASS  X server on abstract socket /tmp/.X11-unix/X1 refuses us  PermissionError
+== 33/33 passed, uid 1002, gid 984
+--- gateway log (last lines)
+2026-12-01T21:55:17.261+08:00 [gateway] startup phase: ready 32.1ms total=8506.0ms rssMb=1378.1 heapUsedMb=358.1 workers=17 workerHeapSamples=13/17 workerHeapMb=568.5 workerHeapSource=cached
+2026-12-01T21:55:17.261+08:00 [gateway] ready
+2026-12-01T21:55:17.262+08:00 [restart-resume] startup restart resume: []
+2026-12-01T21:55:17.876+08:00 [discord] client initialized as 1501249926238048296; awaiting gateway readiness
+2026-12-01T21:55:18.055+08:00 [health] Managed worktree cleanup completed: removed 0; deleted 0 orphans; retired 0 orphan records; pruned 0 snapshots; scratch (24 h): removed 0 entries / 0 bytes, skip
+2026-12-01T21:55:18.098+08:00 [discord] [default] Discord bot check resolved @OpenClaw Qwen3.6 ROCm
+2026-12-01T21:55:18.098+08:00 [discord] [default] Discord Message Content Intent is limited; bots under 100 servers can use it without verification.
+2026-12-01T21:55:18.107+08:00 [gateway] session: transcript facts backfill discovered 3 active session(s)
+2026-12-01T21:55:18.369+08:00 [gateway] session: transcript facts backfill progress: 1 rows filled, 0 rows skipped, 1/3 sessions completed (0 already covered) (current at position -1 of 11 active even
+2026-12-01T21:55:18.732+08:00 [gateway] remote model catalog applied
+2026-12-01T21:55:18.931+08:00 [gateway] session: transcript facts backfill pass complete: 3 rows filled, 0 rows skipped, 3/3 sessions completed (0 already covered), 1620 payload bytes, 0 lock-contenti
+2026-12-01T21:55:18.962+08:00 [gateway] database page-cache residency: database=state scope=file-sample resident=19.5% readBytes=1796578 diskBytes=1859584 payloadBytes=0 payloadMessages=0 elapsedMs=96
+2026-12-01T21:55:19.037+08:00 [gateway] database page-cache residency: database=agent scope=file-sample resident=29.3% readBytes=216365 diskBytes=28672 payloadBytes=11875 payloadMessages=14 elapsedMs=
+2026-12-01T21:55:19.863+08:00 [gateway] startup phase: post-ready.startup-maintenance starting total=11107.5ms
+2026-12-01T21:55:19.863+08:00 [gateway] startup phase: startup.maintenance.plugin-registry starting total=11108.0ms
+2026-12-01T21:55:19.863+08:00 [gateway] startup phase: startup.maintenance.channels starting total=11108.1ms
+2026-12-01T21:55:19.867+08:00 [gateway] startup phase: startup.maintenance.sessions starting total=11111.8ms
+2026-12-01T21:55:19.868+08:00 [gateway] startup phase: startup.maintenance.pairing starting total=11113.4ms
+2026-12-01T21:55:19.869+08:00 [gateway] startup phase: startup.maintenance.plugin-registry 6.0ms total=11114.0ms rssMb=1852.1 heapUsedMb=509.4 workers=20 workerHeapSamples=17/20 workerHeapMb=880.5 wor
+2026-12-01T21:55:19.870+08:00 [gateway] startup phase: startup.maintenance.channels 6.8ms total=11114.9ms rssMb=1852.1 heapUsedMb=509.5 workers=20 workerHeapSamples=17/20 workerHeapMb=880.5 workerHeap
+2026-12-01T21:55:19.870+08:00 [gateway] startup phase: startup.maintenance.pairing 1.8ms total=11115.2ms rssMb=1852.1 heapUsedMb=509.6 workers=20 workerHeapSamples=17/20 workerHeapMb=880.5 workerHeapS
+2026-12-01T21:55:19.871+08:00 [gateway] startup phase: startup.maintenance.session-transcripts starting total=11115.7ms
+2026-12-01T21:55:19.881+08:00 [gateway] startup phase: startup.maintenance.session-transcripts 9.8ms total=11125.4ms rssMb=1852.8 heapUsedMb=513.3 workers=20 workerHeapSamples=17/20 workerHeapMb=880.5
+2026-12-01T21:55:19.881+08:00 [gateway] startup phase: startup.maintenance.sessions 13.9ms total=11125.7ms rssMb=1852.8 heapUsedMb=513.4 workers=20 workerHeapSamples=17/20 workerHeapMb=880.5 workerHea
+2026-12-01T21:55:19.881+08:00 [gateway] startup phase: post-ready.startup-maintenance 18.3ms total=11125.8ms rssMb=1852.8 heapUsedMb=513.9 workers=20 workerHeapSamples=17/20 workerHeapMb=880.5 workerH
+
+== 結果: OK
+記錄檔: /mnt/c/ai_projects/workstation_ops/m13/m13_5/evidence/root_run_20261201_215505.log

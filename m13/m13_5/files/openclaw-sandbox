@@ -1,0 +1,56 @@
+#!/bin/bash
+# openclaw-sandbox (root-owned, installed in /usr/local/libexec): runs as user agent from openclaw-gateway.service.
+#   openclaw-sandbox                    start the gateway inside the sandbox
+#   openclaw-sandbox --run CMD [ARG..]  run one command in the same sandbox (isolation checks)
+set -euo pipefail
+export PATH=/usr/bin:/bin
+WORK=${OCS_WORK:-/mnt/c/ai_projects/agent_work}
+APP=${OCS_APP:-/mnt/c/ai_tools/agent/openclaw}
+PW=/mnt/c/ai_tools/agent/playwright
+TRUSTED=/mnt/c/ai_projects/agent_skills/trusted
+SKILLS_AT=${OCS_SKILLS_AT:-/skills_trusted}
+SECRETS=${OCS_SECRETS:-/mnt/c/ai_tools/agent/secrets/openclaw.env}
+WS=$WORK/openclaw
+STAGING=$WORK/staging_skills
+die() { echo "openclaw-sandbox: $*" >&2; exit 78; }
+for d in "$WS" "$STAGING" "$APP/app" "$APP/node" "$PW" "$TRUSTED" "$SKILLS_AT" /work; do [ -d "$d" ] && [ ! -L "$d" ] || die "missing directory: $d"; done
+[ -f "$SECRETS" ] && [ -r "$SECRETS" ] || die "secrets file not readable: $SECRETS"
+# mount points that have to exist inside the writable workspace
+for d in "$WS/app" "$WS/node" "$WS/workspace" "$WS/workspace/skills" "$WS/state" "$WS/state/skills" "$WS/home" "$WS/logs" "$WS/web"; do
+    [ -L "$d" ] && die "refusing symlink at $d"
+    [ -d "$d" ] || mkdir -m 750 "$d"
+done
+# OpenClaw refuses temp files below group-writable directories
+chmod go-w "$WS" "$WS/workspace" "$WS/state" "$WS/home" "$WS/logs" "$WS/web"
+S=/work/openclaw
+B=(/usr/bin/bwrap --ro-bind / /
+   # hide everything private: homes, all of /mnt (models, projects, H3, backups, other tools), service data
+   --tmpfs /home --tmpfs /root --tmpfs /mnt --tmpfs /media --tmpfs /srv
+   --tmpfs /run --tmpfs /tmp --tmpfs /var/tmp --tmpfs /var/log --tmpfs /var/backups --proc /proc --dev /dev)
+for d in /etc/h3-studio /var/lib/h3-studio /boot; do [ -d "$d" ] && B+=(--tmpfs "$d"); done
+[ -d /run/systemd/resolve ] && B+=(--ro-bind /run/systemd/resolve /run/systemd/resolve)   # DNS
+B+=(--tmpfs /work
+    --bind "$WS" "$S"
+    --bind "$STAGING" /work/staging_skills
+    # skills installed by OpenClaw (workspace or shared) land in staging_skills
+    --bind "$STAGING" "$S/workspace/skills"
+    --bind "$STAGING" "$S/state/skills"
+    # the program itself is read-only inside the sandbox
+    --ro-bind "$APP/app" "$S/app"
+    --ro-bind "$APP/node" "$S/node"
+    --ro-bind "$PW" "$PW"
+    --ro-bind "$TRUSTED" "$SKILLS_AT"
+    --ro-bind "$SECRETS" /run/openclaw.env
+    --unshare-user --disable-userns --unshare-pid --unshare-ipc --unshare-uts --unshare-cgroup-try
+    --new-session --die-with-parent --cap-drop ALL
+    --clearenv
+    --setenv PATH "$S/node/bin:/usr/local/bin:/usr/bin:/bin"
+    --setenv HOME "$S/home" --setenv LANG C.UTF-8
+    --setenv OPENCLAW_STATE_DIR "$S/state" --setenv OPENCLAW_CONFIG_PATH "$S/state/openclaw.json"
+    --setenv DBUS_SESSION_BUS_ADDRESS "" --setenv DBUS_SYSTEM_BUS_ADDRESS "unix:path=/nonexistent"
+    --chdir "$S/workspace")
+umask 027
+if [ "${1:-}" = --run ]; then shift; [ $# -ge 1 ] || die "--run needs a command"; exec "${B[@]}" -- "$@"; fi
+[ $# -eq 0 ] || die "unknown argument: $1"
+# the secrets are read inside the sandbox, so no token ever appears in a command line
+exec "${B[@]}" -- /bin/bash -c 'set -a; . /run/openclaw.env; set +a; exec node /work/openclaw/app/node_modules/openclaw/openclaw.mjs gateway run'

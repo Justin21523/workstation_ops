@@ -1,0 +1,165 @@
+{
+ "name": "backup-audit",
+ "request": "幫我做一個 backup-audit 工具：檢查 ~/Downloads 和 /mnt/backup6tb/downloads_mirror/",
+ "created": "2026-12-07 22:22:39",
+ "steps": {
+  "new": {
+   "status": "DONE",
+   "ts": "2026-12-07 22:24:39",
+   "seconds": 119.6,
+   "llm_stamp": "20261207_222240_spec_try1"
+  },
+  "build_r1": {
+   "status": "DONE",
+   "ts": "2026-12-07 22:27:13",
+   "seconds": 152.6,
+   "files": {
+    "tool.py": "e2babba8e11457b760e2386320d46291bc52c4937c6f005af64b99bd5f6905b2"
+   }
+  },
+  "test_r1": {
+   "status": "PASS",
+   "ts": "2026-12-07 22:27:14",
+   "seconds": 0.2
+  },
+  "build_r2": {
+   "status": "DONE",
+   "ts": "2026-12-07 22:36:29",
+   "seconds": 227.5,
+   "files": {
+    "tool.py": "9b9ef52f70d605342cd53751106482b4c829f43ae6245f4c15575a67b71babe0"
+   }
+  }
+ },
+ "build_round": 2,
+ "fix_rounds": 0,
+ "feedback": [
+  {
+   "ts": "2026-12-07 22:32:41",
+   "text": "必須實際計算每個檔案的 SHA256 並與 SHA256SUMS 比對，列出校驗失敗的組（目前只檢查檔案是否存在）；輸出改成表格，並顯示每組檔案數"
+  }
+ ],
+ "pending_feedback": null,
+ "updated": "2026-12-07 22:36:30",
+ "facts": "- ~/Downloads（實際路徑 /home/justin/Downloads）: 目錄，頂層一般檔案 1771 個；其中 665 個符合「<前綴>_YYYYMMDD_HHMMSS_<名稱>」的平鋪備份命名，共 11 組前綴，另有 1106 個不符合命名\n    m14_1_20261207_011351_ 檔數=2 檔名含SHA256SUMS=否\n    m14_2_final_20261207_131423_ 檔數=112 檔名含SHA256SUMS=是（實際檔名 m14_2_final_20261207_131423_SHA256SUMS.txt）\n    m14_3_20261207_135229_ 檔數=61 檔名含SHA256SUMS=是（實際檔名 m14_3_20261207_135229_SHA256SUMS.txt）\n    m14_3b_20261207_140847_ 檔數=48 檔名含SHA256SUMS=是（實際檔名 m14_3b_20261207_140847_SHA256SUMS.txt）\n    m14_3b_20261207_143111_ 檔數=111 檔名含SHA256SUMS=是（實際檔名 m14_3b_20261207_143111_SHA256SUMS.txt）\n    m14_4_20261207_175007_ 檔數=83 檔名含SHA256SUMS=是（實際檔名 m14_4_20261207_175007_SHA256SUMS.txt）\n    m14_5_20261207_185530_ 檔數=84 檔名含SHA256SUMS=是（實際檔名 m14_5_20261207_185530_SHA256SUMS.txt）\n    m14_5_20261207_192437_ 檔數=40 檔名含SHA256SUMS=否\n    m14_5_20261207_192448_ 檔數=112 檔名含SHA256SUMS=是（實際檔名 m14_5_20261207_192448_SHA256SUMS.txt）\n    m14_closure_20261207_192437_ 檔數=10 檔名含SHA256SUMS=是（實際檔名 m14_closure_20261207_192437_SHA256SUMS.txt）\n    m40b2_20261122_103808_ 檔數=2 檔名含SHA256SUMS=否\n- /mnt/backup6tb/downloads_mirror/（實際路徑 /mnt/backup6tb/downloads_mirror）: 目錄，頂層一般檔案 777 個；其中 777 個符合「<前綴>_YYYYMMDD_HHMMSS_<名稱>」的平鋪備份命名，共 13 組前綴，另有 0 個不符合命名\n    m14_1_20261207_011351_ 檔數=2 檔名含SHA256SUMS=否\n    m14_2_final_20261207_131423_ 檔數=112 檔名含SHA256SUMS=是（實際檔名 m14_2_final_20261207_131423_SHA256SUMS.txt）\n    m14_3_20261207_135229_ 檔數=61 檔名含SHA256SUMS=是（實際檔名 m14_3_20261207_135229_SHA256SUMS.txt）\n    m14_3b_20261207_140847_ 檔數=48 檔名含SHA256SUMS=是（實際檔名 m14_3b_20261207_140847_SHA256SUMS.txt）\n    m14_3b_20261207_143111_ 檔數=111 檔名含SHA256SUMS=是（實際檔名 m14_3b_20261207_143111_SHA256SUMS.txt）\n    m14_4_20261207_174349_ 檔數=29 檔名含SHA256SUMS=否\n    m14_4_20261207_174358_ 檔數=83 檔名含SHA256SUMS=是（實際檔名 m14_4_20261207_174358_SHA256SUMS.txt）\n    m14_4_20261207_175007_ 檔數=83 檔名含SHA256SUMS=是（實際檔名 m14_4_20261207_175007_SHA256SUMS.txt）\n    m14_5_20261207_185530_ 檔數=84 檔名含SHA256SUMS=是（實際檔名 m14_5_20261207_185530_SHA256SUMS.txt）\n    m14_5_20261207_192437_ 檔數=40 檔名含SHA256SUMS=否\n    m14_5_20261207_192448_ 檔數=112 檔名含SHA256SUMS=是（實際檔名 m14_5_20261207_192448_SHA256SUMS.txt）\n    m14_closure_20261207_192437_ 檔數=10 檔名含SHA256SUMS=是（實際檔名 m14_closure_20261207_192437_SHA256SUMS.txt）\n    m40b2_20261122_103808_ 檔數=2 檔名含SHA256SUMS=否",
+ "spec_sha": "48f53687e203f9a7297473c5f963373c0b6890a31a8e97641a7a5249c59d22df",
+ "meta": {
+  "entry": "tool.py",
+  "resource": "CPU",
+  "read_paths": [
+   "/home/justin/Downloads",
+   "/mnt/backup6tb/downloads_mirror"
+  ],
+  "write_paths": [],
+  "network": false,
+  "samples": [
+   {
+    "args": [
+     "--source",
+     "/home/justin/Downloads",
+     "--mirror",
+     "/mnt/backup6tb/downloads_mirror"
+    ],
+    "expect_rc": 0,
+    "expect_contains": [
+     "m14_4_20261207_174349_",
+     "m14_4_20261207_174358_",
+     "m14_1_20261207_011351_",
+     "m14_5_20261207_192437_",
+     "m40b2_20261122_103808_",
+     "SHA256SUMS",
+     "m14_2_final_20261207_131423_",
+     "m14_closure_20261207_192437_",
+     "m14_3_20261207_135229_",
+     "m14_3b_20261207_140847_",
+     "m14_3b_20261207_143111_",
+     "m14_4_20261207_175007_",
+     "m14_5_20261207_185530_",
+     "m14_5_20261207_192448_"
+    ],
+    "expect_not_contains": [
+     "m14_2_final_20261207_131423_ MISSING",
+     "m14_closure_20261207_192437_ MISSING",
+     "m14_3_20261207_135229_ MISSING",
+     "m14_3b_20261207_140847_ MISSING",
+     "m14_3b_20261207_143111_ MISSING",
+     "m14_4_20261207_175007_ MISSING",
+     "m14_5_20261207_185530_ MISSING",
+     "m14_5_20261207_192448_ MISSING"
+    ]
+   },
+   {
+    "args": [
+     "--source",
+     "/mnt/backup6tb/downloads_mirror",
+     "--mirror",
+     "/mnt/backup6tb/downloads_mirror"
+    ],
+    "expect_rc": 0,
+    "expect_contains": [
+     "m14_4_20261207_174349_",
+     "m14_4_20261207_174358_",
+     "m14_1_20261207_011351_",
+     "m14_5_20261207_192437_",
+     "m40b2_20261122_103808_",
+     "SHA256SUMS"
+    ],
+    "expect_not_contains": [
+     "m14_2_final_20261207_131423_ MISSING",
+     "m14_closure_20261207_192437_ MISSING",
+     "m14_3_20261207_135229_ MISSING"
+    ]
+   }
+  ]
+ },
+ "code_files": [
+  "tool.py"
+ ],
+ "code_sha": {
+  "tool.py": "9b9ef52f70d605342cd53751106482b4c829f43ae6245f4c15575a67b71babe0"
+ },
+ "scan": {
+  "status": "FAIL",
+  "round": 2,
+  "summary": "FAIL（1 項違規）\n- 語法 tool.py:1 Python 語法錯誤，無法掃描",
+  "seconds": 0.0
+ },
+ "test": {
+  "status": "PASS",
+  "round": 1,
+  "seconds": 0.2,
+  "rc": 0,
+  "run_seconds": 0.028,
+  "peak_rss_kb": 15100,
+  "memavail_kb": 42244040,
+  "feedback": ""
+ },
+ "approve": {
+  "status": "REDO",
+  "message_id": "1579505817701318737",
+  "channel_id": "1503735519656411136",
+  "sent": "2026-12-07 22:32:12",
+  "code_sha": {
+   "tool.py": "e2babba8e11457b760e2386320d46291bc52c4937c6f005af64b99bd5f6905b2"
+  },
+  "round": 1
+ },
+ "registered": {
+  "ts": "2026-12-07 22:27:21",
+  "link": "/home/justin/.local/bin/backup-audit",
+  "skill": "/mnt/c/ai_projects/agent_skills/trusted/backup-audit/SKILL.md"
+ },
+ "backup": {
+  "ts": "2026-12-07 22:27:24",
+  "prefix": "agent_tool_backup-audit_20261207_222721_",
+  "files": 17,
+  "sha_fail": 0,
+  "mirror_synced": 17,
+  "mirror_expected": 17
+ },
+ "archived": {
+  "ts": "2026-12-07 22:36:30",
+  "reason": "scan violation: FAIL（1 項違規）\n- 語法 tool.py:1 Python 語法錯誤，無法掃描",
+  "step": "scan"
+ }
+}

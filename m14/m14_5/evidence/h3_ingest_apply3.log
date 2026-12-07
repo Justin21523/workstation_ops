@@ -1,0 +1,36 @@
+/home/justin/.local/bin/ai-inbox:119: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+[2026-12-07T10:47:31Z WARN  lancedb::docs] Table has 262 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+/home/justin/.local/bin/ai-inbox:119: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:148: DeprecatedWarning: create_fts_index is deprecated as of 0.25.0. Use create_index() with config=FTS() instead.
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+== plan == {"new": 0, "resume": 0, "changed": 24, "unchanged": 224, "duplicate": 2, "skipped": 0, "stale": 0} {"new": {}, "resume": {}, "changed": {"h3_experience/text": 24}, "duplicate": {"project_docs/text": 2}}
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0007__derived.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0037__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0038__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0059__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0060__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0099__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0130__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0132__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0133__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0145__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0150__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0151__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0152__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0153__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0154__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0155__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0157__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0158__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0163__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0165__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0166__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0169__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0170__observed_test.md
+  changed   h3_experience  text  /mnt/c/ai_projects/rag_store/h3_experience/ep0177__observed_test.md
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  lease job: stages=['embed_job', 'embed'] rc=0 indexed=498 357.3s
+RESULT {"batch_id": "ib_20261207_184730", "stale_removed": 0, "moved": 0, "files_registered": 24, "lease_requests": 1, "lease": {"rc": 0, "seconds": 357.3, "indexed": 498}, "indexed_chunks": 498, "seconds": 358.4, "rc": 0}

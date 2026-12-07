@@ -1,0 +1,197 @@
+{
+  "milestone": "H3-3b5",
+  "status": "PASSED",
+  "base_commit": "2764d45",
+  "repo_branch": "ws/patches",
+  "commits": {
+    "h3_3b5_a1": "1811ff36dcff09b75cbe41790f4a777061a5adfa",
+    "h3_3b5_b3": "a7929eb2c7e5bbe9f5955586a671745140367752"
+  },
+  "alembic_revision": "j9k0l1m2n3o4",
+  "global_switch": "off",
+  "render_budget": {
+    "used": 84,
+    "cap": 100
+  },
+  "step1_a3_join_qc": {
+    "tool": "/mnt/c/ai_tools/agent/h3-join-qc",
+    "autoreroll": "/mnt/c/ai_tools/agent/h3-qc-autoreroll",
+    "cuda_visible_devices_forced_empty": true,
+    "calib_sheet": "/mnt/c/ai_projects/workstation_ops/h3_3b5/sheets/join_calib_3b4_fails.jpg"
+  },
+  "step2_a1_trim_continuation": {
+    "patch": "h3_3b5_a1",
+    "migration": "i8j9k0l1m2n3",
+    "grid_rule": "17g+5",
+    "unit_tests_passed": true,
+    "comfyui_cpu_verified": true
+  },
+  "step3_a2_short_vs_legacy": {
+    "winner": "short",
+    "short": {
+      "continuation_clips": 10,
+      "text_pass": 10,
+      "voice_pass": 7,
+      "mouth_pass": 7,
+      "join_pass": 10,
+      "preview_joins": 10,
+      "preview_join_pass": 9,
+      "speaker_gaps_sec": [
+        0.501,
+        0.502,
+        0.533,
+        0.533,
+        0.553,
+        0.628,
+        0.629,
+        0.728,
+        0.853,
+        1.327
+      ],
+      "gap_median_sec": 0.628,
+      "gap_max_sec": 1.327,
+      "gap_over_035s": 10
+    },
+    "legacy": {
+      "continuation_clips": 10,
+      "text_pass": 3,
+      "voice_pass": 3,
+      "mouth_pass": 4,
+      "join_pass": 10,
+      "preview_joins": 10,
+      "preview_join_pass": 9,
+      "speaker_gaps_sec": [
+        0.337,
+        0.375,
+        0.385,
+        0.473,
+        0.596,
+        0.725,
+        0.792
+      ],
+      "gap_median_sec": 0.473,
+      "gap_max_sec": 0.792,
+      "gap_over_035s": 6
+    }
+  },
+  "step4_b2_b3_empty_scene": {
+    "winner": "Q2_h3_i2v",
+    "plate": "/mnt/c/ai_projects/workstation_ops/h3_3b5/scene_ref/plate_h3_3b5_qwen-turbo_53005.png",
+    "reference_id": "352a6369-3608-43d2-91e5-381d85e79ad4",
+    "patch": "h3_3b5_b3",
+    "migration": "j9k0l1m2n3o4",
+    "workflow_profile_key": "h3_empty_fl2va_i2v",
+    "showdown": {
+      "Q1_h3_t2v": {
+        "pass": 3,
+        "warn": 1,
+        "fail": 0,
+        "avg_wall_sec": 71.38,
+        "avg_clip_diff": -0.0807
+      },
+      "Q2_h3_i2v": {
+        "pass": 3,
+        "warn": 1,
+        "fail": 0,
+        "avg_wall_sec": 75.1,
+        "avg_clip_diff": -0.12
+      },
+      "Q3_ltx_i2v": {
+        "pass": 3,
+        "warn": 0,
+        "fail": 1,
+        "avg_wall_sec": 41.57,
+        "avg_clip_diff": -0.0877
+      }
+    },
+    "sheet": "/mnt/c/ai_projects/workstation_ops/h3_3b5/sheets/b2_empty_showdown.jpg"
+  },
+  "step5_c_regression": {
+    "episodes_total": 14,
+    "dialogue_episodes": 10,
+    "empty_episodes": 4,
+    "dialogue_clips": 28,
+    "text_pass": 28,
+    "voice_pass": 23,
+    "voice_human_review": 5,
+    "voice_fail": 0,
+    "mouth_pass": 26,
+    "mouth_human_review": 2,
+    "mouth_fail": 0,
+    "dialogue_rerolls": 7,
+    "preview_joins_total": 18,
+    "preview_joins_pass": 17,
+    "preview_join_fail_cases": [
+      "D4_99201 j1 (['mouth_jump(0.0484>0.045)'])"
+    ],
+    "speaker_change_gaps_sec": [
+      0.4157,
+      0.4353,
+      0.4687,
+      0.5007,
+      0.5327,
+      0.5327,
+      0.732,
+      0.7533,
+      0.7553,
+      0.8217,
+      0.8533,
+      0.996,
+      1.0233,
+      1.2993
+    ],
+    "speaker_change_gaps_over_035s": 14,
+    "all_gaps_sec": [
+      0.335,
+      0.355,
+      0.3783,
+      0.4157,
+      0.4353,
+      0.4687,
+      0.5007,
+      0.5327,
+      0.5327,
+      0.6783,
+      0.732,
+      0.7533,
+      0.7553,
+      0.8217,
+      0.8533,
+      0.996,
+      1.0233,
+      1.2993
+    ],
+    "trim_cut_frames_seen": [
+      22,
+      39,
+      56,
+      73,
+      90,
+      107,
+      124,
+      141
+    ],
+    "empty_pass": 2,
+    "empty_warn": 2,
+    "empty_fail": 0,
+    "empty_max_clip_pos_prob": 0.0,
+    "empty_clip_diffs": [
+      -0.1168,
+      -0.1264,
+      -0.1047,
+      -0.1166
+    ],
+    "sheet": "/mnt/c/ai_projects/workstation_ops/h3_3b5/sheets/c_regression_empty_and_joins.jpg"
+  },
+  "verification": {
+    "backend_targeted_pytest": "159 passed, 2 warnings (12.55s)",
+    "undo_rehearsal": "PASSED (h7i8j9k0l1m2 + PRAGMA integrity_check=ok + git diff 2764d45 clean)",
+    "health_endpoint": {
+      "status": "ok",
+      "schema_revision": "j9k0l1m2n3o4"
+    },
+    "unarchived_test_episodes": 0,
+    "oom_count": 0,
+    "mem_available_gib": 39.89
+  }
+}

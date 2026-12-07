@@ -1,0 +1,24 @@
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 58% >= 10%), vram_free(7.1<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.4<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(59s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(59s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(59s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(54s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(49s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(44s left), util_high(max 99% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(39s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(34s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(29s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(24s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(19s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(14s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(9s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(4s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(-1s left)
+gpu-lease: lease #1 granted (BATCH, m14_2_T3) after 121.24 s
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 33347.41it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+{"n": 312, "kind": "doc", "device": "NVIDIA GeForce RTX 5080", "load_s": 2.91, "encode_s": 7.47, "torch_max_allocated_mib": 4882.2, "torch_max_reserved_mib": 4986.0, "dtype": "bfloat16", "norms_min_max": [0.9977797865867615, 1.002284049987793], "dim": 2048}

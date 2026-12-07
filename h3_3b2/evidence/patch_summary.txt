@@ -1,0 +1,7 @@
+h3_3b2_v32 — H3-3b2（Justin 核准修改 H3 程式與 DB）
+1. 編譯器 r5-v3.2：一支片段一個聲音（turn_split / duration_split）、聲音事件、spatial_blocking、參考圖上限 9。舊 r5-v3.1 candidate 重新編譯結果不變。
+2. 後端自動展開成輪次 clip（SPEAKER_FIX / CONTINUE / START）；手動與自動規劃兩條路徑。
+3. voice_profile 版本化、名單門檻、回退 API；prompt revision 回退 API；speech window API。
+4. 組片：開關開啟且有量測的說話區間時，只修剪匯出副本。
+5. migration h7i8j9k0l1m2（只新增 4 表 + 1 欄；downgrade 已在副本驗證）。
+全域開關維持 off。

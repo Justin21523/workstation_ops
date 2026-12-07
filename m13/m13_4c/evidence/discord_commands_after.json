@@ -1,0 +1,603 @@
+[
+ {
+  "source": "hermes",
+  "application_id": "1503731349914390639",
+  "name": "Hermes Qwen3.6 ROCm",
+  "global_status": 200,
+  "global": [
+   {
+    "id": "1577303747221258350",
+    "application_id": "1503731349914390639",
+    "version": "1577303747221258351",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "new",
+    "description": "Start a new conversation",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303767957774441",
+    "application_id": "1503731349914390639",
+    "version": "1577303767957774442",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reset",
+    "description": "Reset your Hermes session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303789973672020",
+    "application_id": "1503731349914390639",
+    "version": "1577303789973672021",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "model",
+    "description": "Show or change the model",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Model name (e.g. anthropic/claude-sonnet-4). Leave empty to see current."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303810668498974",
+    "application_id": "1503731349914390639",
+    "version": "1577303810668498975",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reasoning",
+    "description": "Show/change reasoning effort, or toggle showing it",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "effort",
+      "description": "Pick a level, reset the override, or show/hide reasoning. Leave empty to see current.",
+      "choices": [
+       {
+        "name": "none — disable reasoning",
+        "value": "none"
+       },
+       {
+        "name": "minimal",
+        "value": "minimal"
+       },
+       {
+        "name": "low",
+        "value": "low"
+       },
+       {
+        "name": "medium",
+        "value": "medium"
+       },
+       {
+        "name": "high",
+        "value": "high"
+       },
+       {
+        "name": "xhigh",
+        "value": "xhigh"
+       },
+       {
+        "name": "max",
+        "value": "max"
+       },
+       {
+        "name": "ultra — maximum reasoning",
+        "value": "ultra"
+       },
+       {
+        "name": "reset — clear this session's override",
+        "value": "reset"
+       },
+       {
+        "name": "show — reveal reasoning in replies",
+        "value": "show"
+       },
+       {
+        "name": "hide — hide reasoning from replies",
+        "value": "hide"
+       }
+      ]
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303831610392576",
+    "application_id": "1503731349914390639",
+    "version": "1577303831610392577",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "personality",
+    "description": "Set a personality",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Personality name. Leave empty to list available."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303889160441856",
+    "application_id": "1503731349914390639",
+    "version": "1577303889160441857",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "retry",
+    "description": "Retry your last message",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303910509453403",
+    "application_id": "1503731349914390639",
+    "version": "1577303910509453404",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "undo",
+    "description": "Remove the last exchange",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303931082768556",
+    "application_id": "1503731349914390639",
+    "version": "1577303931082768557",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "status",
+    "description": "Show Hermes session status",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303952188248074",
+    "application_id": "1503731349914390639",
+    "version": "1577303952188248075",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "sethome",
+    "description": "Set this chat as the home channel",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303972937596929",
+    "application_id": "1503731349914390639",
+    "version": "1577303972937596930",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "stop",
+    "description": "Stop the running Hermes agent",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303994844319885",
+    "application_id": "1503731349914390639",
+    "version": "1577303994844319886",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "steer",
+    "description": "Inject a message after the next tool call (no interrupt)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "prompt",
+      "description": "Text to inject into the agent's next tool result",
+      "required": true
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304015727890574",
+    "application_id": "1503731349914390639",
+    "version": "1577304015727890575",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "plan",
+    "description": "Write a markdown implementation plan (no execution)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "task",
+      "description": "What to plan. Leave empty to infer from the conversation."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304036476977276",
+    "application_id": "1503731349914390639",
+    "version": "1577304036476977277",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "compress",
+    "description": "Compress conversation context",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304057142575248",
+    "application_id": "1503731349914390639",
+    "version": "1577304057142575249",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "title",
+    "description": "Set or show the session title",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Session title. Leave empty to show current."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304078009110649",
+    "application_id": "1503731349914390639",
+    "version": "1577304078009110650",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "resume",
+    "description": "Resume a previously-named session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Session name to resume. Leave empty to list sessions."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304099680952490",
+    "application_id": "1503731349914390639",
+    "version": "1577304099680952491",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "usage",
+    "description": "Show token usage for this session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304120753266738",
+    "application_id": "1503731349914390639",
+    "version": "1577304120753266739",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "help",
+    "description": "Show available commands",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304142064648232",
+    "application_id": "1503731349914390639",
+    "version": "1577304142064648233",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "insights",
+    "description": "Show usage insights and analytics",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 4,
+      "name": "days",
+      "description": "Number of days to analyze (default: 7)"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304162574671872",
+    "application_id": "1503731349914390639",
+    "version": "1577304162574671873",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reload-mcp",
+    "description": "Reload MCP servers from config",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   }
+  ],
+  "guild_commands": [
+   {
+    "guild_id": "1419056518388519054",
+    "guild": "NeoJustin215's server",
+    "status": 200,
+    "commands": [
+     {
+      "id": "1577289158559531111",
+      "application_id": "1503731349914390639",
+      "version": "1577289158559531117",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-review",
+      "description": "Show H3 Production Studio review instructions",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531112",
+      "application_id": "1503731349914390639",
+      "version": "1577289158559531118",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-status",
+      "description": "Show H3 Production Studio runtime status",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531113",
+      "application_id": "1503731349914390639",
+      "version": "1577289158559531119",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-runtime",
+      "description": "Show H3 Studio GPU runtime status",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531114",
+      "application_id": "1503731349914390639",
+      "version": "1577289158790086829",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-recovery",
+      "description": "Show interrupted and uncertain render jobs",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531115",
+      "application_id": "1503731349914390639",
+      "version": "1577289158790086830",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-queue",
+      "description": "Show and control the render queue",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531116",
+      "application_id": "1503731349914390639",
+      "version": "1577289158790086831",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-audit",
+      "description": "Show notification action audit history",
+      "guild_id": "1419056518388519054",
+      "options": [
+       {
+        "type": 3,
+        "name": "notification_id",
+        "description": "Notification UUID",
+        "required": true
+       }
+      ],
+      "nsfw": false
+     }
+    ]
+   },
+   {
+    "guild_id": "1453222006723051634",
+    "guild": "Dream catchers",
+    "status": 200,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "source": "channels.discord",
+  "application_id": "1501249926238048296",
+  "name": "OpenClaw Qwen3.6 ROCm",
+  "global_status": 200,
+  "global": [],
+  "guild_commands": [
+   {
+    "guild_id": "1419056518388519054",
+    "guild": "NeoJustin215's server",
+    "status": 200,
+    "commands": []
+   },
+   {
+    "guild_id": "1453222006723051634",
+    "guild": "Dream catchers",
+    "status": 200,
+    "commands": []
+   }
+  ]
+ }
+]

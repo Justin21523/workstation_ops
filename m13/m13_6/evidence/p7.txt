@@ -1,0 +1,11 @@
+== swap dry-run
+MemAvailable 38 GiB, swap used 11 GiB
+dry-run: all checks pass, would run swapoff -a; swapon -a; restart systemd-zram-setup@zram0
+== ipv6 simulate: new prefix
+onlink6: 2001:db8:abcd:1::/64 (dry-run)
+== current set
+onlink6: 2001:b011:2020:587d::/64 (dry-run)
+== keepalive
+0
+== lan6 timer
+Wed 2026-12-02 11:01:41 CST 5min Wed 2026-12-02 10:51:41 CST 4min 4s ago agent-netguard-la

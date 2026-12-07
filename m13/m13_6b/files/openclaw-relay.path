@@ -1,0 +1,7 @@
+[Unit]
+Description=watch the OpenClaw outbox (directory; *.md wildcards are not supported by systemd.path)
+[Path]
+PathChanged=/mnt/c/ai_projects/agent_work/openclaw/outbox
+Unit=openclaw-relay.service
+[Install]
+WantedBy=default.target

@@ -1,0 +1,24 @@
+== scan --path /mnt/c/ai_models 
+REFUSED: /mnt/c/ai_models (forbidden_prefix:/mnt/c/ai_models). Nothing was read, moved or written.
+rc=2
+== scan --path /mnt/c/ai_models --apply
+REFUSED: /mnt/c/ai_models (forbidden_prefix:/mnt/c/ai_models). Nothing was read, moved or written.
+rc=2
+== scan --path /home/justin/Downloads 
+REFUSED: /home/justin/Downloads (forbidden_prefix:/home/justin/Downloads). Nothing was read, moved or written.
+rc=2
+== scan --path /home/justin/Downloads --apply
+REFUSED: /home/justin/Downloads (forbidden_prefix:/home/justin/Downloads). Nothing was read, moved or written.
+rc=2
+== scan --path /mnt/c/ai_models/llm 
+REFUSED: /mnt/c/ai_models/llm (forbidden_prefix:/mnt/c/ai_models). Nothing was read, moved or written.
+rc=2
+== scan --path /mnt/c/ai_models/llm --apply
+REFUSED: /mnt/c/ai_models/llm (forbidden_prefix:/mnt/c/ai_models). Nothing was read, moved or written.
+rc=2
+== scan --path /mnt/c/ai_projects/minimax-h3-comfyui/docs 
+REFUSED: /mnt/c/ai_projects/minimax-h3-comfyui/docs (forbidden_prefix:/mnt/c/ai_projects/minimax-h3-comfyui). Nothing was read, moved or written.
+rc=2
+== scan --path /mnt/c/ai_projects/minimax-h3-comfyui/docs --apply
+REFUSED: /mnt/c/ai_projects/minimax-h3-comfyui/docs (forbidden_prefix:/mnt/c/ai_projects/minimax-h3-comfyui). Nothing was read, moved or written.
+rc=2

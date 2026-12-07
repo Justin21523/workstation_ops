@@ -1,0 +1,8 @@
+STOP: worker rc=75 (preempted by higher-priority GPU work; rerun scan --apply to resume from checkpoints)
+== plan == {"new": 2, "resume": 0, "changed": 0, "unchanged": 80, "duplicate": 2, "skipped": 0, "stale": 0} {"new": {"h3_reference/video": 2}, "resume": {}, "changed": {}, "duplicate": {"project_docs/text": 2}}
+  new       h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4
+  new       h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  lease job: stages=['asr', 'asr_register', 'embed_job', 'embed'] rc=75 indexed=0 28.4s
+RESULT {"batch_id": "ib_20261207_142423", "stale_removed": 0, "moved": 0, "files_registered": 2, "lease_requests": 1, "lease": {"rc": 75, "seconds": 28.4, "indexed": 0}, "indexed_chunks": 0, "seconds": 30.7, "rc": 75}

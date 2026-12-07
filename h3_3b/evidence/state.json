@@ -1,0 +1,42 @@
+{
+ "D6_revision": {
+  "revision": 1,
+  "source": "0f30ac3a-d6f0-437e-9a1f-7372ede73d43",
+  "sha": "847d03e4e5ed051a9b40ea02a1cba601d3d717ca025a0a386ca0e6293819eef8",
+  "frames": 73,
+  "prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nWarm, cinematic, high-fidelity stylized 3D feature-animation look. The setting is a small coastal harbor with stone walkways and distant water. Soft golden evening light over a small harbor.\n[Shot 1] A medium two-shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. The camera holds a static shot. <Subject 1> turns his head slightly toward <Subject 2>. <Subject 2> listens attentively, mouth closed. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says quickly and urgently in the voice timbre of <Audio 1>, <d>[English] I finally saw it myself.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Both remain quietly at the rail. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A"
+ },
+ "D1": {
+  "episode_id": "2148b073-b3a6-42e6-adbd-6cf30ef46756",
+  "clip_ids": [
+   "447eb953-e4e7-4afe-acb9-012b158f9645"
+  ]
+ },
+ "D5": {
+  "episode_id": "7ab4ff4d-4e47-4e4b-8726-974554473275",
+  "clip_ids": [
+   "396fbb0b-1a01-41d1-a577-80b129fd938a"
+  ]
+ },
+ "D3": {
+  "episode_id": "31fa3d1b-193e-49fa-b6ad-aeb3c2b806a8",
+  "clip_ids": [
+   "b2f02674-b134-4553-8262-84b4bcb7937b"
+  ]
+ },
+ "D2": {
+  "episode_id": "b377846b-7b1d-49d4-82b2-eac2d04c069b",
+  "clip_ids": [
+   "5326cd8a-04d8-4dcb-a929-429e5d62f481"
+  ]
+ },
+ "D4": {
+  "episode_id": "cc03c689-b57c-4f50-920a-5d8e7b8652f1",
+  "clip_ids": [
+   "1070e7a6-c8fb-4add-8b95-4d0310d3ed7f",
+   "a5cb46f1-cd42-4929-aef1-495c70b013ab",
+   "55e10417-0b0f-463a-b7e6-30c132612fbb"
+  ]
+ },
+ "D4_scene_patched": true
+}

@@ -1,0 +1,28 @@
+GROUP V1r START seconds 3.0417 refs ['ref_audios.ref_audio_0', 'ref_images.ref_image_0', 'ref_images.ref_image_1'] n 8
+CHECK {'oom': 0, 'oom_kill': 0, 'mem_available_gib': 38, 'health': 'ok', 'type': 'check', 'before': 'V1r', 't': '01:25:12'}
+01:26:22 V1r 4511027763925838095 PASS 0.0 0
+01:27:21 V1r 2904425273101612419 PASS 0.0 0
+01:28:25 V1r 3531769846061361683 PASS 0.0 0
+01:29:25 V1r 3135379310976691051 PASS 0.0 0
+01:30:21 V1r 3185199751279304240 PASS 0.0 0
+01:31:18 V1r 339359125582424131 PASS 0.0 0
+01:32:15 V1r 692188672884932309 PASS 0.0 0
+GROUP V2e6r START seconds 3.0417 refs ['ref_audios.ref_audio_0', 'ref_images.ref_image_0', 'ref_images.ref_image_1'] n 4
+CHECK {'oom': 0, 'oom_kill': 0, 'mem_available_gib': 39, 'health': 'ok', 'type': 'check', 'before': 'V2e6r', 't': '01:33:07'}
+01:33:12 V1r 1450445623232407424 PASS 0.0 0
+01:34:10 V2e6r 3835281531811010059 PASS 0.0 0
+01:35:07 V2e6r 2168091174877995271 PASS 0.0 0
+01:36:04 V2e6r 4113432652692508902 PASS 0.0 0
+GROUP V3r START seconds 3.0417 refs ['ref_audios.ref_audio_0', 'ref_audios.ref_audio_1', 'ref_images.ref_image_0', 'ref_images.ref_image_1'] n 8
+CHECK {'oom': 0, 'oom_kill': 0, 'mem_available_gib': 39, 'health': 'ok', 'type': 'check', 'before': 'V3r', 't': '01:36:56'}
+01:37:01 V2e6r 4331221270920667228 PASS 0.0 0
+01:38:07 V3r 895660864 PASS 0.0 0
+01:39:14 V3r 831042856 PASS 0.0 0
+01:40:20 V3r 261524870 PASS 0.0 0
+01:41:27 V3r 905186272 PASS 0.0 0
+01:42:33 V3r 554186902 PASS 0.0 0
+01:43:39 V3r 429683153 PASS 0.0 0
+01:44:45 V3r 287819062 PASS 0.0 0
+01:45:50 V3r 698619340 PASS 0.0 0
+CHECK {'oom': 0, 'oom_kill': 0, 'mem_available_gib': 38, 'health': 'ok', 'type': 'check', 'after': 'V1r,V2e6r,V3r', 't': '01:45:50'}
+ALL_DONE

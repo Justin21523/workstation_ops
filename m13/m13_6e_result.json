@@ -1,0 +1,54 @@
+{
+ "task": "M13-6e",
+ "date": "2026-12-02",
+ "final_versions": {
+  "hermes": "v0.23.6",
+  "openclaw": "2026.12.1",
+  "comfyui": "v0.47.1",
+  "llama_cpp": "b9235 (upstream b12926; deferred to M16)"
+ },
+ "V1_isolation": "33/33",
+ "V2_rehearsal": {
+  "passed": true,
+  "state_restored": true,
+  "post_restore_checks": "all ok"
+ },
+ "V3_hermes_retry": "retries then succeeds, no rollback",
+ "V4_h3": {
+  "cold_s": 100.08,
+  "warm_s": [
+   94.5,
+   89.89,
+   90.94
+  ],
+  "warm_median_s": 90.94,
+  "cold_limit": 115,
+  "warm_limit": 97.97,
+  "candidates_rejected": [
+   75,
+   76,
+   77,
+   78
+  ]
+ },
+ "V5": {
+  "description": "v0.47.1",
+  "restarted": false,
+  "legacy": "archived, kept comfyui/{output,input,temp,user}",
+  "freed_gib": 1.76,
+  "archive": "/mnt/backup6tb/archive_m13_6e_comfy_legacy_20261202_211320.tar.zst"
+ },
+ "V6": "weekly-scout and monthly-maintenance both show Hermes/OpenClaw/ComfyUI same",
+ "V7": "pending Justin phone check",
+ "V8": {
+  "test_policy": "389/0",
+  "preflight": "PASS",
+  "probe_bypass": "108/auto 0",
+  "oom": 0,
+  "failed_units": 0
+ },
+ "pending": [
+  "V7 phone U1/U2",
+  "root removal of agent_work/openclaw_upgrade/20261202_212027 (optional)"
+ ]
+}

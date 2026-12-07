@@ -1,0 +1,104 @@
+{
+ "name": "rehearsal-audit",
+ "request": "幫我做一個 backup-audit 工具：檢查 ~/Downloads 和 /mnt/backup6tb/downloads_mirror/ 裡每組平鋪備份（同一個前綴）是否有 SHA256SUMS 而且校驗全過，列出殘缺或校驗失敗的組；只讀不改。",
+ "created": "2026-12-07 19:50:56",
+ "steps": {
+  "new": {
+   "status": "DONE",
+   "ts": "2026-12-07 19:51:40",
+   "seconds": 44.1,
+   "llm_stamp": "20261207_195056_spec_try1"
+  },
+  "build_r1": {
+   "status": "DONE",
+   "ts": "2026-12-07 19:54:15",
+   "seconds": 154.0,
+   "files": {
+    "tool.py": "62afd294b32211beedec4f445f717418758cf2b2105f88f9bbbad9be80d65d79"
+   }
+  }
+ },
+ "build_round": 1,
+ "fix_rounds": 0,
+ "feedback": [],
+ "pending_feedback": null,
+ "updated": "2026-12-07 19:54:15",
+ "spec_sha": "4e7f2827b23212b9197b959a591d0c51b6eb51f3074f32d5b84e29bc6bc8e8f4",
+ "meta": {
+  "entry": "tool.py",
+  "resource": "CPU",
+  "read_paths": [
+   "/home/justin/Downloads",
+   "/mnt/backup6tb/downloads_mirror"
+  ],
+  "write_paths": [],
+  "network": false,
+  "samples": [
+   {
+    "args": [
+     "--dir",
+     "/home/justin/Downloads",
+     "--dir",
+     "/mnt/backup6tb/downloads_mirror"
+    ],
+    "expect_rc": 1,
+    "expect_contains": [
+     "[MISS] m14_1_20261207_011351_",
+     "[MISS] m14_5_20261207_192437_",
+     "[MISS] m40b2_20261122_103808_",
+     "[MISS] m14_4_20261207_174349_",
+     "[OK]   m14_2_final_20261207_131423_",
+     "[OK]   m14_3_20261207_135229_",
+     "[OK]   m14_3b_20261207_140847_",
+     "[OK]   m14_3b_20261207_143111_",
+     "[OK]   m14_4_20261207_175007_",
+     "[OK]   m14_5_20261207_185530_",
+     "[OK]   m14_5_20261207_192448_",
+     "[OK]   m14_closure_20261207_192437_",
+     "SUMMARY:"
+    ],
+    "expect_not_contains": [
+     "[FAIL]"
+    ]
+   },
+   {
+    "args": [
+     "--dir",
+     "/mnt/backup6tb/downloads_mirror",
+     "--no-verify"
+    ],
+    "expect_rc": 1,
+    "expect_contains": [
+     "[MISS] m14_1_20261207_011351_",
+     "[MISS] m14_4_20261207_174349_",
+     "[MISS] m14_5_20261207_192437_",
+     "[MISS] m40b2_20261122_103808_",
+     "[OK]   m14_2_final_20261207_131423_",
+     "[OK]   m14_4_20261207_174358_",
+     "[OK]   m14_4_20261207_175007_",
+     "SUMMARY:"
+    ],
+    "expect_not_contains": [
+     "[FAIL]"
+    ]
+   }
+  ]
+ },
+ "code_files": [
+  "tool.py"
+ ],
+ "code_sha": {
+  "tool.py": "62afd294b32211beedec4f445f717418758cf2b2105f88f9bbbad9be80d65d79"
+ },
+ "scan": {
+  "status": "FAIL",
+  "round": 1,
+  "summary": "FAIL（1 項違規）\n- skill-promote/動態程式碼 tool.py:49 動態執行: pattern = re.compile(args.pattern)",
+  "seconds": 0.0
+ },
+ "archived": {
+  "ts": "2026-12-07 19:54:15",
+  "reason": "scan violation",
+  "step": "scan"
+ }
+}

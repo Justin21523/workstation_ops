@@ -1,0 +1,119 @@
+[D4a] health ok, MemAvailable 38.2 GiB, OOM 0, renders 0/80
+[D4a 95001] health ok, MemAvailable 38.2 GiB, OOM 0, renders 0/80
+   complete True -> True [] [] speech_in 0.514
+D4a_95001_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.0
+D4a_95001_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.354
+D4a_95001_3 PASS PASS  rerolls 0
+D4a_95001 assembly PASSED None
+[D4a 95002] health ok, MemAvailable 30.8 GiB, OOM 0, renders 3/80
+   complete True -> True [] [] speech_in 0.418
+D4a_95002_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.0
+D4a_95002_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.354
+D4a_95002_3 PASS PASS  rerolls 0
+D4a_95002 assembly PASSED None
+[D4a 95003] health ok, MemAvailable 31.9 GiB, OOM 0, renders 6/80
+   complete True -> True [] [] speech_in 0.386
+D4a_95003_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.226
+D4a_95003_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.29
+D4a_95003_3 PASS PASS  rerolls 0
+D4a_95003 assembly PASSED None
+[D4a 95004] health ok, MemAvailable 30.9 GiB, OOM 0, renders 9/80
+   complete True -> True [] [] speech_in 0.066
+D4a_95004_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.0
+D4a_95004_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.226
+D4a_95004_3 PASS PASS  rerolls 0
+D4a_95004 assembly PASSED None
+[D2a] health ok, MemAvailable 31.1 GiB, OOM 0, renders 12/80
+[D2a 95001] health ok, MemAvailable 31.1 GiB, OOM 0, renders 12/80
+expand: HTTP 422 {"detail":"DIALOGUE_UNSPLITTABLE: no punctuation to split: 'I walked around the whole harbor this morning to find a really perfect place for both of us.'"}
+[D2a] health ok, MemAvailable 38.4 GiB, OOM 0, renders 12/80
+[D2a 95001] health ok, MemAvailable 38.4 GiB, OOM 0, renders 12/80
+   complete True -> True [] [] speech_in 0.738
+D2a_95001_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.674
+D2a_95001_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2a_95001 assembly PASSED None
+[D2a 95002] health ok, MemAvailable 38.0 GiB, OOM 0, renders 14/80
+   complete True -> True [] [] speech_in 0.68
+D2a_95002_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.482
+D2a_95002_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2a_95002 assembly PASSED None
+[D2a 95003] health ok, MemAvailable 38.3 GiB, OOM 0, renders 16/80
+   complete True -> True [] [] speech_in 0.6
+D2a_95003_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.418
+D2a_95003_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2a_95003 assembly PASSED None
+[D2a 95004] health ok, MemAvailable 38.7 GiB, OOM 0, renders 18/80
+   complete True -> True [] [] speech_in 0.6
+D2a_95004_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.482
+D2a_95004_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2a_95004 assembly PASSED None
+[D4b] health ok, MemAvailable 39.1 GiB, OOM 0, renders 20/80
+[D4b 95001] health ok, MemAvailable 39.1 GiB, OOM 0, renders 20/80
+   complete True -> True [] [] speech_in 0.514
+D4b_95001_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.322
+D4b_95001_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.61
+D4b_95001_3 PASS PASS  rerolls 0
+D4b_95001 assembly PASSED None
+[D4b 95002] health ok, MemAvailable 39.0 GiB, OOM 0, renders 23/80
+   complete True -> True [] [] speech_in 0.418
+D4b_95002_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.642
+D4b_95002_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.834
+D4b_95002_3 PASS PASS  rerolls 0
+D4b_95002 assembly PASSED None
+[D4b 95003] health ok, MemAvailable 38.4 GiB, OOM 0, renders 26/80
+   complete True -> True [] [] speech_in 0.386
+D4b_95003_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.258
+D4b_95003_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.418
+D4b_95003_3 PASS PASS  rerolls 0
+D4b_95003 assembly PASSED None
+[D4b 95004] health ok, MemAvailable 39.4 GiB, OOM 0, renders 29/80
+   complete True -> True [] [] speech_in 0.066
+D4b_95004_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.354
+D4b_95004_2 WARN PASS  rerolls 0
+   complete True -> True [] [] speech_in 1.026
+D4b_95004_3 PASS PASS  rerolls 0
+D4b_95004 assembly PASSED None
+[D2b] health ok, MemAvailable 38.8 GiB, OOM 0, renders 32/80
+[D2b 95001] health ok, MemAvailable 38.8 GiB, OOM 0, renders 32/80
+   complete True -> True [] [] speech_in 0.738
+D2b_95001_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.738
+D2b_95001_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2b_95001 assembly PASSED None
+[D2b 95002] health ok, MemAvailable 38.1 GiB, OOM 0, renders 34/80
+   complete True -> True [] [] speech_in 0.68
+D2b_95002_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.482
+D2b_95002_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2b_95002 assembly PASSED None
+[D2b 95003] health ok, MemAvailable 37.8 GiB, OOM 0, renders 36/80
+   complete True -> True [] [] speech_in 0.6
+D2b_95003_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.482
+D2b_95003_2 FAIL_HEAD_DROP human_review  rerolls 0
+D2b_95003 assembly PASSED None
+[D2b 95004] health ok, MemAvailable 37.8 GiB, OOM 0, renders 38/80
+   complete True -> True [] [] speech_in 0.6
+D2b_95004_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.994
+D2b_95004_2 PASS PASS  rerolls 0
+D2b_95004 assembly PASSED None

@@ -1,0 +1,15 @@
+{
+ "status": "FAIL",
+ "violations": [
+  {
+   "file": "tool.py",
+   "line": 32,
+   "category": "寫入",
+   "detail": "spec 宣告不寫入任何路徑，但程式有寫入類呼叫: with open(sha256sums_path, \"r\", encoding=\"utf-8\", errors=\"replace\") as fh:",
+   "violation": true
+  }
+ ],
+ "info": [],
+ "ts": "2026-12-07 19:58:09",
+ "round": 1
+}

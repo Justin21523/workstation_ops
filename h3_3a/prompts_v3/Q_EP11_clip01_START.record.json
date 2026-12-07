@@ -1,0 +1,45 @@
+{
+ "compiler_version": "v3-proto-2",
+ "mode": "START",
+ "frames": 124,
+ "split_required": false,
+ "content_seconds": null,
+ "clip_duration_value": 5.1667,
+ "output_frames": 124,
+ "ref_images": [],
+ "ref_audios": [],
+ "empty_scene": true,
+ "description_words": 113,
+ "log": [
+  {
+   "field": "style",
+   "dropped": "Avoid photorealism.",
+   "reason": "negation"
+  },
+  {
+   "field": "continuity",
+   "dropped": "New scene reestablishment.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "continuity",
+   "dropped": "No prior canonical state to preserve.",
+   "reason": "negation"
+  },
+  {
+   "field": "actions",
+   "rewritten": "A few gulls glide silently across the sky.",
+   "to": "A few gulls glide across the sky."
+  },
+  {
+   "field": "ending_state",
+   "dropped": "No characters are visible in the frame.",
+   "reason": "negation"
+  },
+  {
+   "field": "audio",
+   "dropped": "Silence is an important emotional tool.",
+   "reason": "planning prose"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+"""Refresh nft set inet agent_guard onlink6 with the global IPv6 prefixes directly on this LAN (M13-6: idempotent,
+runs at start, from a 10-minute timer and from the NetworkManager dispatcher). Flushes the set first so a changed
+ISP prefix replaces the old one.   --routes FILE   use that `ip -j -6 route` JSON instead (tests)   --dry-run  no nft change"""
+import ipaddress
+import json
+import subprocess
+import sys
+
+args = sys.argv[1:]
+dry = "--dry-run" in args
+if subprocess.run(["/usr/sbin/nft", "list", "table", "inet", "agent_guard"], capture_output=True).returncode != 0 and not dry:
+    print("agent_guard table not loaded: nothing to do")
+    sys.exit(0)
+raw = open(args[args.index("--routes") + 1]).read() if "--routes" in args else subprocess.run(
+    ["/usr/sbin/ip", "-j", "-6", "route", "show", "table", "main"], capture_output=True, text=True, check=True).stdout
+nets = []
+for r in json.loads(raw or "[]"):
+    if r.get("gateway") or r.get("dev") == "lo" or r.get("dst") in (None, "default"):
+        continue
+    net = ipaddress.ip_network(r["dst"], strict=False)
+    if net.subnet_of(ipaddress.ip_network("2000::/3")):
+        nets.append(net)
+nets = list(ipaddress.collapse_addresses(nets))
+if not dry:
+    cur = subprocess.run(["/usr/sbin/nft", "-j", "list", "set", "inet", "agent_guard", "onlink6"], capture_output=True, text=True).stdout
+    have = sorted(f"{e['prefix']['addr']}/{e['prefix']['len']}" for n in json.loads(cur or "{}").get("nftables", [])
+                  for e in n.get("set", {}).get("elem", []) if isinstance(e, dict) and "prefix" in e)
+    want = sorted(str(n) for n in nets)
+    if have != want and nets:
+        subprocess.run(["/usr/sbin/nft", "flush", "set", "inet", "agent_guard", "onlink6"], check=True)
+        subprocess.run(["/usr/sbin/nft", "add", "element", "inet", "agent_guard", "onlink6", "{ " + ", ".join(want) + " }"], check=True)
+        print("onlink6 UPDATED:", ", ".join(have) or "(empty)", "->", ", ".join(want))
+        sys.exit(0)
+print("onlink6:", ", ".join(str(n) for n in nets) or "(none)", "(unchanged)" if not dry else "(dry-run)")

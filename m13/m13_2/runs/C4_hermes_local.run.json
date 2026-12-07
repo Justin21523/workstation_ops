@@ -1,0 +1,224 @@
+{
+ "name": "C4_hermes_local",
+ "argv": [
+  "/home/justin/.local/bin/hermes-local",
+  "-z",
+  "只回覆兩個字：正常",
+  "-t",
+  "terminal",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/m13_2/runs/C4_hermes_local.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/m13_2/runs/cwd",
+ "started": "2026-12-01 16:19:52",
+ "returncode": 0,
+ "elapsed_s": 17.71,
+ "peak_tree_rss_kib": 698736,
+ "peak_procs": [
+  {
+   "pid": 3946172,
+   "rss_kib": 84376,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  },
+  {
+   "pid": 3946205,
+   "rss_kib": 312436,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -m hermes_cli.main gateway run --quiet --idle-exit"
+  },
+  {
+   "pid": 3946599,
+   "rss_kib": 5064,
+   "cmd": "git ls-remote --tags origin refs/tags/v0.23.5 refs/tags/v0.23.5^{}"
+  },
+  {
+   "pid": 3946600,
+   "rss_kib": 2092,
+   "cmd": "/bin/sh -c ssh -o BatchMode=yes \"$@\" ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+  },
+  {
+   "pid": 3946601,
+   "rss_kib": 10188,
+   "cmd": "ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+  },
+  {
+   "pid": 3946555,
+   "rss_kib": 5168,
+   "cmd": "git ls-remote --tags origin refs/tags/v0.23.5 refs/tags/v0.23.5^{}"
+  },
+  {
+   "pid": 3946556,
+   "rss_kib": 2092,
+   "cmd": "/bin/sh -c ssh -o BatchMode=yes \"$@\" ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+  },
+  {
+   "pid": 3946557,
+   "rss_kib": 10096,
+   "cmd": "ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+  },
+  {
+   "pid": 3946398,
+   "rss_kib": 2096,
+   "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3946205"
+  },
+  {
+   "pid": 3946397,
+   "rss_kib": 14096,
+   "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/playwright/pw-mcp-gated --client hermes-local"
+  },
+  {
+   "pid": 3946402,
+   "rss_kib": 15988,
+   "cmd": "python3 /home/justin/.local/bin/agent-run --level W1 --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+  },
+  {
+   "pid": 3946404,
+   "rss_kib": 6648,
+   "cmd": "sudo -n /usr/local/sbin/agent-exec --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+  },
+  {
+   "pid": 3946406,
+   "rss_kib": 2388,
+   "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+  },
+  {
+   "pid": 3946410,
+   "rss_kib": 1512,
+   "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+  },
+  {
+   "pid": 3946411,
+   "rss_kib": 3968,
+   "cmd": "/bin/bash /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+  },
+  {
+   "pid": 3946415,
+   "rss_kib": 118052,
+   "cmd": "node /mnt/c/ai_tools/agent/playwright/node_modules/@playwright/mcp/cli.js --browser chromium --headless --isolated --no-sandbox --output-dir /work/web --allow-unrestricted-file-access --image-response"
+  },
+  {
+   "pid": 3946382,
+   "rss_kib": 18976,
+   "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit --client hermes-local --screenshot-images"
+  },
+  {
+   "pid": 3946400,
+   "rss_kib": 83500,
+   "cmd": "/mnt/c/ai_tools/agent/kwin-mcp/venv/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/venv/bin/kwin-mcp --screenshot-images"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 44598076,
+  "min_during": 44159992,
+  "after": 44884288
+ },
+ "listening_ports_by_hermes_tree": [
+  "LISTEN 0      2048       127.0.0.1:42513      0.0.0.0:*    users:((\"hermes\",pid=3946205,fd=20)) "
+ ],
+ "daemon": {
+  "rss_kib_before": 397628,
+  "peak_tree_rss_kib": 1007548,
+  "rss_kib_after": 907380,
+  "peak_procs": [
+   {
+    "pid": 3944211,
+    "rss_kib": 390436,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+   },
+   {
+    "pid": 3945981,
+    "rss_kib": 2080,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3944211"
+   },
+   {
+    "pid": 3946205,
+    "rss_kib": 312536,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -m hermes_cli.main gateway run --quiet --idle-exit"
+   },
+   {
+    "pid": 3946599,
+    "rss_kib": 5068,
+    "cmd": "git ls-remote --tags origin refs/tags/v0.23.5 refs/tags/v0.23.5^{}"
+   },
+   {
+    "pid": 3946600,
+    "rss_kib": 2092,
+    "cmd": "/bin/sh -c ssh -o BatchMode=yes \"$@\" ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+   },
+   {
+    "pid": 3946601,
+    "rss_kib": 10204,
+    "cmd": "ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+   },
+   {
+    "pid": 3946555,
+    "rss_kib": 5404,
+    "cmd": "git ls-remote --tags origin refs/tags/v0.23.5 refs/tags/v0.23.5^{}"
+   },
+   {
+    "pid": 3946556,
+    "rss_kib": 2092,
+    "cmd": "/bin/sh -c ssh -o BatchMode=yes \"$@\" ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+   },
+   {
+    "pid": 3946557,
+    "rss_kib": 10412,
+    "cmd": "ssh -o BatchMode=yes -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'NousResearch/hermes-agent.git'"
+   },
+   {
+    "pid": 3946398,
+    "rss_kib": 2096,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3946205"
+   },
+   {
+    "pid": 3946397,
+    "rss_kib": 14096,
+    "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/playwright/pw-mcp-gated --client hermes-local"
+   },
+   {
+    "pid": 3946402,
+    "rss_kib": 15988,
+    "cmd": "python3 /home/justin/.local/bin/agent-run --level W1 --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3946404,
+    "rss_kib": 6648,
+    "cmd": "sudo -n /usr/local/sbin/agent-exec --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3946406,
+    "rss_kib": 2388,
+    "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+   },
+   {
+    "pid": 3946410,
+    "rss_kib": 1512,
+    "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+   },
+   {
+    "pid": 3946411,
+    "rss_kib": 3968,
+    "cmd": "/bin/bash /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3946415,
+    "rss_kib": 118052,
+    "cmd": "node /mnt/c/ai_tools/agent/playwright/node_modules/@playwright/mcp/cli.js --browser chromium --headless --isolated --no-sandbox --output-dir /work/web --allow-unrestricted-file-access --image-response"
+   },
+   {
+    "pid": 3946382,
+    "rss_kib": 18976,
+    "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit --client hermes-local --screenshot-images"
+   },
+   {
+    "pid": 3946400,
+    "rss_kib": 83500,
+    "cmd": "/mnt/c/ai_tools/agent/kwin-mcp/venv/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/venv/bin/kwin-mcp --screenshot-images"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:42513      0.0.0.0:*    users:((\"hermes\",pid=3946205,fd=20)) ",
+   "LISTEN 0      2048       127.0.0.1:48473      0.0.0.0:*    users:((\"hermes\",pid=3944211,fd=21)) "
+  ]
+ },
+ "survivors_in_group": ""
+}

@@ -1,0 +1,6 @@
+[Unit]
+Description=refresh agent_guard onlink6 (IPv6 prefix change)
+After=agent-netguard.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/agent-netguard-lan6

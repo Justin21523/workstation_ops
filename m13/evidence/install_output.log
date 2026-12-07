@@ -1,0 +1,473 @@
+
+┌─────────────────────────────────────────────────────────┐
+│             ☤ Hermes Agent Installer                    │
+├─────────────────────────────────────────────────────────┤
+│  An open source AI agent by Nous Research.              │
+└─────────────────────────────────────────────────────────┘
+
+✓ prerequisites ok (git, curl)
+→ Updating /home/justin/.hermes/hermes-agent to the latest stable release (v0.23.5)
+→ Fetching v0.23.5
+From github.com:NousResearch/hermes-agent
+ * [new tag]               v0.23.5                    -> v0.23.5
+ * [new tag]               desktop-pr20059-installers -> desktop-pr20059-installers
+ * [new tag]               abandoned-rc.1-v0.21.6     -> abandoned-rc.1-v0.21.6
+ * [new tag]               abandoned-rc.1-v0.21.7     -> abandoned-rc.1-v0.21.7
+ * [new tag]               abandoned-rc.1-v0.22.0     -> abandoned-rc.1-v0.22.0
+ * [new tag]               abandoned-rc.1-v0.22.1     -> abandoned-rc.1-v0.22.1
+ * [new tag]               abandoned-rc.1-v0.22.2     -> abandoned-rc.1-v0.22.2
+ * [new tag]               abandoned-rc.1-v0.22.3     -> abandoned-rc.1-v0.22.3
+ * [new tag]               abandoned-rc.1-v0.22.4     -> abandoned-rc.1-v0.22.4
+ * [new tag]               abandoned-rc.1-v0.22.5     -> abandoned-rc.1-v0.22.5
+ * [new tag]               abandoned-rc.1-v0.22.6     -> abandoned-rc.1-v0.22.6
+ * [new tag]               abandoned-rc.1-v0.23.0     -> abandoned-rc.1-v0.23.0
+ * [new tag]               abandoned-rc.1-v0.23.1     -> abandoned-rc.1-v0.23.1
+ * [new tag]               abandoned-rc.1-v0.23.2     -> abandoned-rc.1-v0.23.2
+ * [new tag]               abandoned-rc.1-v0.23.4     -> abandoned-rc.1-v0.23.4
+ * [new tag]               abandoned-rc.10-v0.21.5    -> abandoned-rc.10-v0.21.5
+ * [new tag]               abandoned-rc.10-v0.21.7    -> abandoned-rc.10-v0.21.7
+ * [new tag]               abandoned-rc.10-v0.23.2    -> abandoned-rc.10-v0.23.2
+ * [new tag]               abandoned-rc.11-v0.21.5    -> abandoned-rc.11-v0.21.5
+ * [new tag]               abandoned-rc.11-v0.21.7    -> abandoned-rc.11-v0.21.7
+ * [new tag]               abandoned-rc.11-v0.23.2    -> abandoned-rc.11-v0.23.2
+ * [new tag]               abandoned-rc.12-v0.21.5    -> abandoned-rc.12-v0.21.5
+ * [new tag]               abandoned-rc.12-v0.21.7    -> abandoned-rc.12-v0.21.7
+ * [new tag]               abandoned-rc.12-v0.23.2    -> abandoned-rc.12-v0.23.2
+ * [new tag]               abandoned-rc.13-v0.21.5    -> abandoned-rc.13-v0.21.5
+ * [new tag]               abandoned-rc.13-v0.21.7    -> abandoned-rc.13-v0.21.7
+ * [new tag]               abandoned-rc.14-v0.21.5    -> abandoned-rc.14-v0.21.5
+ * [new tag]               abandoned-rc.14-v0.21.7    -> abandoned-rc.14-v0.21.7
+ * [new tag]               abandoned-rc.15-v0.21.5    -> abandoned-rc.15-v0.21.5
+ * [new tag]               abandoned-rc.16-v0.21.5    -> abandoned-rc.16-v0.21.5
+ * [new tag]               abandoned-rc.17-v0.21.5    -> abandoned-rc.17-v0.21.5
+ * [new tag]               abandoned-rc.18-v0.21.5    -> abandoned-rc.18-v0.21.5
+ * [new tag]               abandoned-rc.19-v0.21.5    -> abandoned-rc.19-v0.21.5
+ * [new tag]               abandoned-rc.2-v0.21.6     -> abandoned-rc.2-v0.21.6
+ * [new tag]               abandoned-rc.2-v0.21.7     -> abandoned-rc.2-v0.21.7
+ * [new tag]               abandoned-rc.2-v0.22.0     -> abandoned-rc.2-v0.22.0
+ * [new tag]               abandoned-rc.2-v0.22.1     -> abandoned-rc.2-v0.22.1
+ * [new tag]               abandoned-rc.2-v0.22.3     -> abandoned-rc.2-v0.22.3
+ * [new tag]               abandoned-rc.2-v0.22.5     -> abandoned-rc.2-v0.22.5
+ * [new tag]               abandoned-rc.2-v0.22.6     -> abandoned-rc.2-v0.22.6
+ * [new tag]               abandoned-rc.2-v0.23.1     -> abandoned-rc.2-v0.23.1
+ * [new tag]               abandoned-rc.2-v0.23.2     -> abandoned-rc.2-v0.23.2
+ * [new tag]               abandoned-rc.20-v0.21.5    -> abandoned-rc.20-v0.21.5
+ * [new tag]               abandoned-rc.21-v0.21.5    -> abandoned-rc.21-v0.21.5
+ * [new tag]               abandoned-rc.22-v0.21.5    -> abandoned-rc.22-v0.21.5
+ * [new tag]               abandoned-rc.23-v0.21.5    -> abandoned-rc.23-v0.21.5
+ * [new tag]               abandoned-rc.24-v0.21.5    -> abandoned-rc.24-v0.21.5
+ * [new tag]               abandoned-rc.25-v0.21.5    -> abandoned-rc.25-v0.21.5
+ * [new tag]               abandoned-rc.26-v0.21.5    -> abandoned-rc.26-v0.21.5
+ * [new tag]               abandoned-rc.27-v0.21.5    -> abandoned-rc.27-v0.21.5
+ * [new tag]               abandoned-rc.28-v0.21.5    -> abandoned-rc.28-v0.21.5
+ * [new tag]               abandoned-rc.29-v0.21.5    -> abandoned-rc.29-v0.21.5
+ * [new tag]               abandoned-rc.3-v0.21.6     -> abandoned-rc.3-v0.21.6
+ * [new tag]               abandoned-rc.3-v0.21.7     -> abandoned-rc.3-v0.21.7
+ * [new tag]               abandoned-rc.3-v0.22.1     -> abandoned-rc.3-v0.22.1
+ * [new tag]               abandoned-rc.3-v0.22.3     -> abandoned-rc.3-v0.22.3
+ * [new tag]               abandoned-rc.3-v0.23.2     -> abandoned-rc.3-v0.23.2
+ * [new tag]               abandoned-rc.30-v0.21.5    -> abandoned-rc.30-v0.21.5
+ * [new tag]               abandoned-rc.31-v0.21.5    -> abandoned-rc.31-v0.21.5
+ * [new tag]               abandoned-rc.32-v0.21.5    -> abandoned-rc.32-v0.21.5
+ * [new tag]               abandoned-rc.33-v0.21.5    -> abandoned-rc.33-v0.21.5
+ * [new tag]               abandoned-rc.34-v0.21.5    -> abandoned-rc.34-v0.21.5
+ * [new tag]               abandoned-rc.35-v0.21.5    -> abandoned-rc.35-v0.21.5
+ * [new tag]               abandoned-rc.36-v0.21.5    -> abandoned-rc.36-v0.21.5
+ * [new tag]               abandoned-rc.37-v0.21.5    -> abandoned-rc.37-v0.21.5
+ * [new tag]               abandoned-rc.38-v0.21.5    -> abandoned-rc.38-v0.21.5
+ * [new tag]               abandoned-rc.4-v0.21.7     -> abandoned-rc.4-v0.21.7
+ * [new tag]               abandoned-rc.4-v0.22.1     -> abandoned-rc.4-v0.22.1
+ * [new tag]               abandoned-rc.4-v0.22.3     -> abandoned-rc.4-v0.22.3
+ * [new tag]               abandoned-rc.4-v0.23.2     -> abandoned-rc.4-v0.23.2
+ * [new tag]               abandoned-rc.5-v0.21.7     -> abandoned-rc.5-v0.21.7
+ * [new tag]               abandoned-rc.5-v0.23.2     -> abandoned-rc.5-v0.23.2
+ * [new tag]               abandoned-rc.6-v0.21.7     -> abandoned-rc.6-v0.21.7
+ * [new tag]               abandoned-rc.6-v0.23.2     -> abandoned-rc.6-v0.23.2
+ * [new tag]               abandoned-rc.7-v0.21.5     -> abandoned-rc.7-v0.21.5
+ * [new tag]               abandoned-rc.7-v0.21.7     -> abandoned-rc.7-v0.21.7
+ * [new tag]               abandoned-rc.7-v0.23.2     -> abandoned-rc.7-v0.23.2
+ * [new tag]               abandoned-rc.8-v0.21.5     -> abandoned-rc.8-v0.21.5
+ * [new tag]               abandoned-rc.8-v0.21.7     -> abandoned-rc.8-v0.21.7
+ * [new tag]               abandoned-rc.8-v0.23.2     -> abandoned-rc.8-v0.23.2
+ * [new tag]               abandoned-rc.9-v0.21.5     -> abandoned-rc.9-v0.21.5
+ * [new tag]               abandoned-rc.9-v0.21.7     -> abandoned-rc.9-v0.21.7
+ * [new tag]               abandoned-rc.9-v0.23.2     -> abandoned-rc.9-v0.23.2
+ * [new tag]               abandoned-rc.915-v0.21.5   -> abandoned-rc.915-v0.21.5
+ * [new tag]               canary.20261120T173138Z-v0.23.3 -> canary.20261120T173138Z-v0.23.3
+ * [new tag]               canary.20261121T064420Z-v0.23.3 -> canary.20261121T064420Z-v0.23.3
+ * [new tag]               canary.20261122T000948Z-v0.23.3 -> canary.20261122T000948Z-v0.23.3
+ * [new tag]               canary.20261122T064429Z-v0.23.3 -> canary.20261122T064429Z-v0.23.3
+ * [new tag]               canary.20261123T065600Z-v0.23.3 -> canary.20261123T065600Z-v0.23.3
+ * [new tag]               canary.20261124T064706Z-v0.23.3 -> canary.20261124T064706Z-v0.23.3
+ * [new tag]               canary.20261125T064800Z-v0.23.4 -> canary.20261125T064800Z-v0.23.4
+ * [new tag]               canary.20261126T064809Z-v0.23.4 -> canary.20261126T064809Z-v0.23.4
+ * [new tag]               canary.20261127T064803Z-v0.23.4 -> canary.20261127T064803Z-v0.23.4
+ * [new tag]               commit.20261124T050806Z-v0.0.0 -> commit.20261124T050806Z-v0.0.0
+ * [new tag]               commit.20261124T085444Z-v0.0.0 -> commit.20261124T085444Z-v0.0.0
+ * [new tag]               commit.20261125T001913Z-v0.0.0 -> commit.20261125T001913Z-v0.0.0
+ * [new tag]               inputs-0                   -> inputs-0
+ * [new tag]               inputs-1                   -> inputs-1
+ * [new tag]               inputs-2                   -> inputs-2
+ * [new tag]               inputs-3                   -> inputs-3
+ * [new tag]               inputs-4                   -> inputs-4
+ * [new tag]               inputs-5                   -> inputs-5
+ * [new tag]               inputs-6                   -> inputs-6
+ * [new tag]               inputs-7                   -> inputs-7
+ * [new tag]               inputs-8                   -> inputs-8
+ * [new tag]               inputs-9                   -> inputs-9
+ * [new tag]               inputs-a                   -> inputs-a
+ * [new tag]               inputs-b                   -> inputs-b
+ * [new tag]               inputs-c                   -> inputs-c
+ * [new tag]               inputs-d                   -> inputs-d
+ * [new tag]               inputs-e                   -> inputs-e
+ * [new tag]               inputs-f                   -> inputs-f
+ * [new tag]               rc.1-v0.21.6               -> rc.1-v0.21.6
+ * [new tag]               rc.1-v0.21.7               -> rc.1-v0.21.7
+ * [new tag]               rc.1-v0.22.0               -> rc.1-v0.22.0
+ * [new tag]               rc.1-v0.22.1               -> rc.1-v0.22.1
+ * [new tag]               rc.1-v0.22.2               -> rc.1-v0.22.2
+ * [new tag]               rc.1-v0.22.3               -> rc.1-v0.22.3
+ * [new tag]               rc.1-v0.22.4               -> rc.1-v0.22.4
+ * [new tag]               rc.1-v0.22.5               -> rc.1-v0.22.5
+ * [new tag]               rc.1-v0.22.6               -> rc.1-v0.22.6
+ * [new tag]               rc.1-v0.22.7               -> rc.1-v0.22.7
+ * [new tag]               rc.1-v0.23.0               -> rc.1-v0.23.0
+ * [new tag]               rc.1-v0.23.1               -> rc.1-v0.23.1
+ * [new tag]               rc.1-v0.23.2               -> rc.1-v0.23.2
+ * [new tag]               rc.1-v0.23.3               -> rc.1-v0.23.3
+ * [new tag]               rc.1-v0.23.4               -> rc.1-v0.23.4
+ * [new tag]               rc.1-v0.23.5               -> rc.1-v0.23.5
+ * [new tag]               rc.10-v0.21.7              -> rc.10-v0.21.7
+ * [new tag]               rc.10-v0.23.2              -> rc.10-v0.23.2
+ * [new tag]               rc.11-v0.21.5              -> rc.11-v0.21.5
+ * [new tag]               rc.11-v0.21.7              -> rc.11-v0.21.7
+ * [new tag]               rc.11-v0.23.2              -> rc.11-v0.23.2
+ * [new tag]               rc.12-v0.21.5              -> rc.12-v0.21.5
+ * [new tag]               rc.12-v0.21.7              -> rc.12-v0.21.7
+ * [new tag]               rc.12-v0.23.2              -> rc.12-v0.23.2
+ * [new tag]               rc.13-v0.21.5              -> rc.13-v0.21.5
+ * [new tag]               rc.13-v0.21.7              -> rc.13-v0.21.7
+ * [new tag]               rc.13-v0.23.2              -> rc.13-v0.23.2
+ * [new tag]               rc.14-v0.21.5              -> rc.14-v0.21.5
+ * [new tag]               rc.14-v0.21.7              -> rc.14-v0.21.7
+ * [new tag]               rc.15-v0.21.5              -> rc.15-v0.21.5
+ * [new tag]               rc.15-v0.21.7              -> rc.15-v0.21.7
+ * [new tag]               rc.16-v0.21.5              -> rc.16-v0.21.5
+ * [new tag]               rc.17-v0.21.5              -> rc.17-v0.21.5
+ * [new tag]               rc.18-v0.21.5              -> rc.18-v0.21.5
+ * [new tag]               rc.19-v0.21.5              -> rc.19-v0.21.5
+ * [new tag]               rc.2-v0.21.6               -> rc.2-v0.21.6
+ * [new tag]               rc.2-v0.21.7               -> rc.2-v0.21.7
+ * [new tag]               rc.2-v0.22.0               -> rc.2-v0.22.0
+ * [new tag]               rc.2-v0.22.1               -> rc.2-v0.22.1
+ * [new tag]               rc.2-v0.22.2               -> rc.2-v0.22.2
+ * [new tag]               rc.2-v0.22.3               -> rc.2-v0.22.3
+ * [new tag]               rc.2-v0.22.4               -> rc.2-v0.22.4
+ * [new tag]               rc.2-v0.22.5               -> rc.2-v0.22.5
+ * [new tag]               rc.2-v0.22.6               -> rc.2-v0.22.6
+ * [new tag]               rc.2-v0.23.0               -> rc.2-v0.23.0
+ * [new tag]               rc.2-v0.23.1               -> rc.2-v0.23.1
+ * [new tag]               rc.2-v0.23.2               -> rc.2-v0.23.2
+ * [new tag]               rc.2-v0.23.4               -> rc.2-v0.23.4
+ * [new tag]               rc.20-v0.21.5              -> rc.20-v0.21.5
+ * [new tag]               rc.21-v0.21.5              -> rc.21-v0.21.5
+ * [new tag]               rc.22-v0.21.5              -> rc.22-v0.21.5
+ * [new tag]               rc.23-v0.21.5              -> rc.23-v0.21.5
+ * [new tag]               rc.24-v0.21.5              -> rc.24-v0.21.5
+ * [new tag]               rc.25-v0.21.5              -> rc.25-v0.21.5
+ * [new tag]               rc.26-v0.21.5              -> rc.26-v0.21.5
+ * [new tag]               rc.27-v0.21.5              -> rc.27-v0.21.5
+ * [new tag]               rc.28-v0.21.5              -> rc.28-v0.21.5
+ * [new tag]               rc.29-v0.21.5              -> rc.29-v0.21.5
+ * [new tag]               rc.3-v0.21.6               -> rc.3-v0.21.6
+ * [new tag]               rc.3-v0.21.7               -> rc.3-v0.21.7
+ * [new tag]               rc.3-v0.22.0               -> rc.3-v0.22.0
+ * [new tag]               rc.3-v0.22.1               -> rc.3-v0.22.1
+ * [new tag]               rc.3-v0.22.3               -> rc.3-v0.22.3
+ * [new tag]               rc.3-v0.22.5               -> rc.3-v0.22.5
+ * [new tag]               rc.3-v0.22.6               -> rc.3-v0.22.6
+ * [new tag]               rc.3-v0.23.1               -> rc.3-v0.23.1
+ * [new tag]               rc.3-v0.23.2               -> rc.3-v0.23.2
+ * [new tag]               rc.30-v0.21.5              -> rc.30-v0.21.5
+ * [new tag]               rc.31-v0.21.5              -> rc.31-v0.21.5
+ * [new tag]               rc.32-v0.21.5              -> rc.32-v0.21.5
+ * [new tag]               rc.33-v0.21.5              -> rc.33-v0.21.5
+ * [new tag]               rc.34-v0.21.5              -> rc.34-v0.21.5
+ * [new tag]               rc.35-v0.21.5              -> rc.35-v0.21.5
+ * [new tag]               rc.36-v0.21.5              -> rc.36-v0.21.5
+ * [new tag]               rc.37-v0.21.5              -> rc.37-v0.21.5
+ * [new tag]               rc.38-v0.21.5              -> rc.38-v0.21.5
+ * [new tag]               rc.4-v0.21.6               -> rc.4-v0.21.6
+ * [new tag]               rc.4-v0.21.7               -> rc.4-v0.21.7
+ * [new tag]               rc.4-v0.22.1               -> rc.4-v0.22.1
+ * [new tag]               rc.4-v0.22.3               -> rc.4-v0.22.3
+ * [new tag]               rc.4-v0.23.2               -> rc.4-v0.23.2
+ * [new tag]               rc.5-v0.21.7               -> rc.5-v0.21.7
+ * [new tag]               rc.5-v0.22.1               -> rc.5-v0.22.1
+ * [new tag]               rc.5-v0.22.3               -> rc.5-v0.22.3
+ * [new tag]               rc.5-v0.23.2               -> rc.5-v0.23.2
+ * [new tag]               rc.6-v0.21.7               -> rc.6-v0.21.7
+ * [new tag]               rc.6-v0.23.2               -> rc.6-v0.23.2
+ * [new tag]               rc.7-v0.21.5               -> rc.7-v0.21.5
+ * [new tag]               rc.7-v0.21.7               -> rc.7-v0.21.7
+ * [new tag]               rc.7-v0.23.2               -> rc.7-v0.23.2
+ * [new tag]               rc.8-v0.21.5               -> rc.8-v0.21.5
+ * [new tag]               rc.8-v0.21.7               -> rc.8-v0.21.7
+ * [new tag]               rc.8-v0.23.2               -> rc.8-v0.23.2
+ * [new tag]               rc.9-v0.21.5               -> rc.9-v0.21.5
+ * [new tag]               rc.9-v0.21.7               -> rc.9-v0.21.7
+ * [new tag]               rc.9-v0.23.2               -> rc.9-v0.23.2
+ * [new tag]               v0.21.4+canary.20260925T065930Z -> v0.21.4+canary.20260925T065930Z
+ * [new tag]               v0.21.4+canary.20260926T065603Z -> v0.21.4+canary.20260926T065603Z
+ * [new tag]               v0.21.4+canary.20260927T065737Z -> v0.21.4+canary.20260927T065737Z
+ * [new tag]               v0.21.4+canary.20260928T071354Z -> v0.21.4+canary.20260928T071354Z
+ * [new tag]               v0.21.4+canary.20260929T070217Z -> v0.21.4+canary.20260929T070217Z
+ * [new tag]               v0.21.6                    -> v0.21.6
+ * [new tag]               v0.21.7                    -> v0.21.7
+ * [new tag]               v0.22.0                    -> v0.22.0
+ * [new tag]               v0.22.1                    -> v0.22.1
+ * [new tag]               v0.22.2                    -> v0.22.2
+ * [new tag]               v0.22.3                    -> v0.22.3
+ * [new tag]               v0.22.4                    -> v0.22.4
+ * [new tag]               v0.22.5                    -> v0.22.5
+ * [new tag]               v0.22.6                    -> v0.22.6
+ * [new tag]               v0.22.7                    -> v0.22.7
+ * [new tag]               v0.23.0                    -> v0.23.0
+ * [new tag]               v0.23.1                    -> v0.23.1
+ * [new tag]               v0.23.1+canary.20261111T064456Z -> v0.23.1+canary.20261111T064456Z
+ * [new tag]               v0.23.1+canary.20261112T064528Z -> v0.23.1+canary.20261112T064528Z
+ * [new tag]               v0.23.2                    -> v0.23.2
+ * [new tag]               v0.23.2+canary.20261117T064624Z -> v0.23.2+canary.20261117T064624Z
+ * [new tag]               v0.23.2+canary.20261118T064620Z -> v0.23.2+canary.20261118T064620Z
+ * [new tag]               v0.23.2+canary.20261119T064637Z -> v0.23.2+canary.20261119T064637Z
+ * [new tag]               v0.23.3                    -> v0.23.3
+ * [new tag]               v0.23.3+canary.20261120T064609Z -> v0.23.3+canary.20261120T064609Z
+ * [new tag]               v0.23.4                    -> v0.23.4
+ * [new tag]               v2026.5.28                 -> v2026.5.28
+ * [new tag]               v2026.5.29                 -> v2026.5.29
+ * [new tag]               v2026.6.19                 -> v2026.6.19
+ * [new tag]               v2026.6.5                  -> v2026.6.5
+ * [new tag]               v2026.7.1                  -> v2026.7.1
+ * [new tag]               v2026.7.20                 -> v2026.7.20
+ * [new tag]               v2026.7.30                 -> v2026.7.30
+ * [new tag]               v2026.7.7                  -> v2026.7.7
+ * [new tag]               v2026.7.7.2                -> v2026.7.7.2
+ * [new tag]               v2026.8.13                 -> v2026.8.13
+ * [new tag]               v2026.8.16                 -> v2026.8.16
+ * [new tag]               v2026.8.16.2               -> v2026.8.16.2
+ * [new tag]               v2026.8.18                 -> v2026.8.18
+ * [new tag]               v2026.8.19                 -> v2026.8.19
+ * [new tag]               v2026.8.27                 -> v2026.8.27
+ * [new tag]               v2026.8.3                  -> v2026.8.3
+ * [new tag]               v2026.8.31                 -> v2026.8.31
+ * [new tag]               v2026.9.11                 -> v2026.9.11
+ * [new tag]               v2026.9.14                 -> v2026.9.14
+ * [new tag]               v2026.9.21                 -> v2026.9.21
+ * [new tag]               v2026.9.24                 -> v2026.9.24
+ * [new tag]               v2026.9.7                  -> v2026.9.7
+→ Stashing local changes
+Saved working directory and index state On main: hermes-install-autostash-20261201-073239
+⚠ local changes stashed as hermes-install-autostash-20261201-073239
+→ Checking out v0.23.5
+HEAD is now at a428f5344f fix(cli): decode raw arrows at the read, keep every other key as it was
+→ Downloading uv 0.13.5 (linux-x64)
+✓ uv ready (uv 0.13.5 (x86_64-unknown-linux-gnu))
+✓ bootstrap Python ready; PM prepares the dependency environment
+✓ uv ready (uv 0.13.5 (x86_64-unknown-linux-gnu))
+→ Installing dependencies (hash-verified via uv.lock)
+Preparing the isolated Hermes runtime…
+  → Installing Python dependencies…
+  ✓ Installing Python dependencies
+  ffmpeg:   3.3%  4.0 MiB / 120.7 MiB
+  ffmpeg:   6.6%  8.0 MiB / 120.7 MiB
+  ffmpeg:   9.9%  12.0 MiB / 120.7 MiB
+  ffmpeg:  13.3%  16.0 MiB / 120.7 MiB
+  ffmpeg:  16.6%  20.0 MiB / 120.7 MiB
+  ffmpeg:  19.9%  24.0 MiB / 120.7 MiB
+  ffmpeg:  23.2%  28.0 MiB / 120.7 MiB
+  ffmpeg:  26.6%  32.1 MiB / 120.7 MiB
+  ffmpeg:  29.9%  36.1 MiB / 120.7 MiB
+  ffmpeg:  33.2%  40.1 MiB / 120.7 MiB
+  ffmpeg:  36.5%  44.1 MiB / 120.7 MiB
+  ffmpeg:  39.8%  48.1 MiB / 120.7 MiB
+  ffmpeg:  43.1%  52.1 MiB / 120.7 MiB
+  ffmpeg:  46.5%  56.1 MiB / 120.7 MiB
+  ffmpeg:  49.8%  60.1 MiB / 120.7 MiB
+  ffmpeg:  53.1%  64.1 MiB / 120.7 MiB
+  ffmpeg:  56.4%  68.1 MiB / 120.7 MiB
+  ffmpeg:  59.8%  72.2 MiB / 120.7 MiB
+  ffmpeg:  63.1%  76.2 MiB / 120.7 MiB
+  ffmpeg:  66.4%  80.2 MiB / 120.7 MiB
+  ffmpeg:  69.7%  84.2 MiB / 120.7 MiB
+  ffmpeg:  73.0%  88.2 MiB / 120.7 MiB
+  ffmpeg:  76.4%  92.3 MiB / 120.7 MiB
+  ffmpeg:  79.7%  96.3 MiB / 120.7 MiB
+  ffmpeg:  83.1%  100.3 MiB / 120.7 MiB
+  ffmpeg:  86.4%  104.3 MiB / 120.7 MiB
+  ffmpeg:  89.8%  108.4 MiB / 120.7 MiB
+  ffmpeg:  93.1%  112.5 MiB / 120.7 MiB
+  ffmpeg:  96.5%  116.6 MiB / 120.7 MiB
+  ffmpeg:  99.9%  120.6 MiB / 120.7 MiB
+  ffmpeg: 100.0%  120.7 MiB / 120.7 MiB
+  ffmpeg: 100.0%  120.7 MiB / 120.7 MiB
+  ffmpeg: unpacking
+✓ ffmpeg
+  node:  12.3%  4.0 MiB / 32.5 MiB
+  node:  24.8%  8.1 MiB / 32.5 MiB
+  node:  37.1%  12.1 MiB / 32.5 MiB
+  node:  49.6%  16.1 MiB / 32.5 MiB
+  node:  62.1%  20.2 MiB / 32.5 MiB
+  node:  74.8%  24.3 MiB / 32.5 MiB
+  node:  87.1%  28.3 MiB / 32.5 MiB
+  node:  99.8%  32.5 MiB / 32.5 MiB
+  node: 100.0%  32.5 MiB / 32.5 MiB
+  node: 100.0%  32.5 MiB / 32.5 MiB
+  node: unpacking
+✓ node
+  npm: 100.0%  2.9 MiB / 2.9 MiB
+  npm: 100.0%  2.9 MiB / 2.9 MiB
+  npm: unpacking
+✓ npm
+  pnpm:  20.0%  5.0 MiB / 24.9 MiB
+  pnpm:  36.1%  9.0 MiB / 24.9 MiB
+  pnpm:  56.1%  14.0 MiB / 24.9 MiB
+  pnpm:  72.1%  18.0 MiB / 24.9 MiB
+  pnpm:  92.0%  22.9 MiB / 24.9 MiB
+  pnpm: 100.0%  24.9 MiB / 24.9 MiB
+  pnpm: 100.0%  24.9 MiB / 24.9 MiB
+  pnpm: unpacking 1/2
+  pnpm: unpacking 2/2
+✓ pnpm
+  python:   5.5%  4.0 MiB / 72.7 MiB
+  python:  11.0%  8.0 MiB / 72.7 MiB
+  python:  16.5%  12.0 MiB / 72.7 MiB
+  python:  22.1%  16.1 MiB / 72.7 MiB
+  python:  27.6%  20.1 MiB / 72.7 MiB
+  python:  33.1%  24.1 MiB / 72.7 MiB
+  python:  38.6%  28.1 MiB / 72.7 MiB
+  python:  44.2%  32.2 MiB / 72.7 MiB
+  python:  49.7%  36.2 MiB / 72.7 MiB
+  python:  55.2%  40.2 MiB / 72.7 MiB
+  python:  60.7%  44.2 MiB / 72.7 MiB
+  python:  66.2%  48.2 MiB / 72.7 MiB
+  python:  71.9%  52.3 MiB / 72.7 MiB
+  python:  77.4%  56.3 MiB / 72.7 MiB
+  python:  83.0%  60.4 MiB / 72.7 MiB
+  python:  88.5%  64.4 MiB / 72.7 MiB
+  python:  94.2%  68.6 MiB / 72.7 MiB
+  python:  99.9%  72.6 MiB / 72.7 MiB
+  python: 100.0%  72.7 MiB / 72.7 MiB
+  python: 100.0%  72.7 MiB / 72.7 MiB
+  python: unpacking
+✓ python
+  ripgrep: 100.0%  2.2 MiB / 2.2 MiB
+  ripgrep: 100.0%  2.2 MiB / 2.2 MiB
+  ripgrep: unpacking
+✓ ripgrep
+  → Installing Python dependencies…
+  ✓ Installing Python dependencies
+✓ venv
+✓ dependencies installed
+✓ config prepared in /home/justin/.hermes
+✓ uv ready (uv 0.13.5 (x86_64-unknown-linux-gnu))
+→ Building the hermes command and apps
+Preparing the isolated Hermes runtime…
+  → Installing Python dependencies…
+  ✓ Installing Python dependencies
+  → Preparing Node dependencies…
+  ✓ Preparing Node dependencies
+  → Building the TUI…
+  ✓ Building the TUI
+  → Building the web UI…
+  ✓ Building the web UI
+  ✓ Model catalog cache refreshed from checkout
+
+→ Syncing bundled skills...
+  + 14 new: computer-use, blocked-page-recovery, sdlc-review, email-inbox-triage, grounded-citations, competitor-news-monitor, weekly-review-planning, microsoft-office, document-to-action-items, product-price-monitor, meeting-action-items, pdf, github, simplify-code
+  ↑ 23 updated: codex, claude-code, songwriting-and-ai-music, baoyu-infographic, manim-video, humanizer, popular-web-designs, ascii-video, p5js, claude-design, himalaya, xurl, findmy, apple-notes, apple-reminders, obsidian, teams-meeting-pipeline, maps, google-workspace, dogfood, spike, test-driven-development, requesting-code-review
+  ~ 2 user-modified (kept)
+    → see them: hermes skills list-modified  (diff/reset to resume updates)
+  → 1 moved to new upstream paths: dogfood
+
+→ Syncing bundled skills to all profiles...
+  default: ~2 user-modified
+  ailocal: +14 new, ↑28 updated
+  analyst: +14 new, ↑28 updated
+  architect: +14 new, ↑28 updated
+  automation: +14 new, ↑28 updated
+  browser: +14 new, ↑28 updated
+  code: +14 new, ↑28 updated
+  data: +14 new, ↑28 updated
+  engagement-bot: +14 new, ↑28 updated
+  gpu: +14 new, ↑28 updated
+  image: +14 new, ↑28 updated
+  librarian: +14 new, ↑28 updated
+  media-lab: +14 new, ↑28 updated
+  monitor: +14 new, ↑28 updated
+  news-anchor: +14 new, ↑28 updated
+  ops: +14 new, ↑28 updated
+  planner: +14 new, ↑28 updated
+  research: +14 new, ↑28 updated
+  scraper: +14 new, ↑28 updated
+  secretary: +14 new, ↑28 updated
+  server-stats: +14 new, ↑28 updated
+  social: +14 new, ↑28 updated
+  video: +14 new, ↑28 updated
+  vlm-game: +14 new, ↑28 updated
+  web-scout: +14 new, ↑28 updated
+  writer: +14 new, ↑28 updated
+
+→ Seeded .env for 1 profile(s) (empty placeholder): ailocal
+
+→ Checking configuration for new options...
+
+  ℹ Updating config format (v0 → v54)…
+  ✓ Config format updated (no new settings to configure)
+  ⚠️  platform 'discord' references unknown toolset 'hermes-discord-minimal' — did you mean 'hermes-discord'?
+  ⚠️  platform 'discord' has no valid toolsets configured — the agent will have no tools on this platform. Run `hermes tools` to reconfigure.
+  ⚠️  platform_toolsets resolves to zero valid toolsets — the agent will have no tools. Run `hermes tools` to reconfigure.
+  ✓ Profile 'ailocal': config format updated (v0 → v54)
+  ✓ Profile 'analyst': config format updated (v0 → v54)
+  ✓ Profile 'architect': config format updated (v0 → v54)
+  ✓ Profile 'automation': config format updated (v0 → v54)
+  ✓ Profile 'browser': config format updated (v0 → v54)
+  ✓ Profile 'code': config format updated (v0 → v54)
+  ✓ Profile 'data': config format updated (v0 → v54)
+  ✓ Profile 'engagement-bot': config format updated (v0 → v54)
+  ✓ Profile 'gpu': config format updated (v0 → v54)
+  ✓ Profile 'image': config format updated (v0 → v54)
+  ✓ Profile 'librarian': config format updated (v0 → v54)
+  ✓ Profile 'media-lab': config format updated (v0 → v54)
+  ✓ Profile 'monitor': config format updated (v0 → v54)
+  ✓ Profile 'news-anchor': config format updated (v0 → v54)
+  ✓ Profile 'ops': config format updated (v0 → v54)
+  ✓ Profile 'planner': config format updated (v0 → v54)
+  ✓ Profile 'research': config format updated (v0 → v54)
+  ✓ Profile 'scraper': config format updated (v0 → v54)
+  ✓ Profile 'secretary': config format updated (v0 → v54)
+  ✓ Profile 'server-stats': config format updated (v0 → v54)
+  ✓ Profile 'social': config format updated (v0 → v54)
+  ✓ Profile 'video': config format updated (v0 → v54)
+  ✓ Profile 'vlm-game': config format updated (v0 → v54)
+  ✓ Profile 'web-scout': config format updated (v0 → v54)
+  ✓ Profile 'writer': config format updated (v0 → v54)
+
+✓ Install complete! [detached @ a428f5344f]
+
+ℹ Skill curator — last run 117d ago
+  auto: 20 marked stale; llm: ## Skill Consolidation Pass — Complete
+  
+  After scanning all 20 candidate skills and their full content, here's what I found:
+  
+  ### Clusters Processed
+  
+  **1. Multi-agent cluster** — Already consolidated in previous pass. `multi-agent-game-archi…
+  archived 4 skill(s):
+    • multi-agent-architecture — pruned (stale)
+    • multi-game-ecosystem — pruned (stale)
+    • test-api-inspection — pruned (stale)
+    • vlm-adventure-game — pruned (stale)
+  full report: hermes curator status
+  (This message shows once per curator run. View anytime: hermes curator status)
+✓ app products and hermes command ready
+✓ Hermes Agent install complete. Run: hermes

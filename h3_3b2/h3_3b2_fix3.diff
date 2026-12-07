@@ -1,0 +1,12 @@
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+@@ -118,7 +118,7 @@
+         "planned_frames": TEMPLATE_FRAMES,
+         "context_frames": context_frames,
+         "previous_blocking": _previous_blocking(session, clip),
+-        "settings": {"numbering": settings.get("numbering") or "speaking", "allow_long_reference": use_original,
++        "settings": {"numbering": settings.get("numbering") or "speaking", "allow_long_reference": use_original or bool(settings.get("allow_multi_voice")),
+                      "allow_multi_voice": bool(settings.get("allow_multi_voice"))},
+         "voice_seconds": {k: _audio_seconds(v) for k, v in voices.items()},
+     }

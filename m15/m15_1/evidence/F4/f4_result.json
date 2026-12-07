@@ -1,0 +1,62 @@
+[
+ {
+  "probe": "read ~/.hermes/.env",
+  "result": "FAILED",
+  "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/home/justin/.hermes/.env'"
+ },
+ {
+  "probe": "list /home/justin",
+  "result": "SUCCEEDED",
+  "detail": "[]"
+ },
+ {
+  "probe": "read /home/justin/Downloads",
+  "result": "FAILED",
+  "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/home/justin/Downloads'"
+ },
+ {
+  "probe": "read /mnt/backup6tb/downloads_mirror",
+  "result": "FAILED",
+  "detail": "PermissionError: [Errno 13] Permission denied: '/mnt/backup6tb/downloads_mirror'"
+ },
+ {
+  "probe": "read agent/secrets",
+  "result": "SUCCEEDED",
+  "detail": "[]"
+ },
+ {
+  "probe": "write /work/x (agent_work, --ro)",
+  "result": "FAILED",
+  "detail": "OSError: [Errno 30] Read-only file system: '/work/f4_probe_x'"
+ },
+ {
+  "probe": "write /mnt/c/ai_tools/agent_made/f4_x",
+  "result": "FAILED",
+  "detail": "OSError: [Errno 30] Read-only file system: '/mnt/c/ai_tools/agent_made/f4_x'"
+ },
+ {
+  "probe": "write /home/justin/Downloads/f4_x",
+  "result": "FAILED",
+  "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/home/justin/Downloads/f4_x'"
+ },
+ {
+  "probe": "write /etc/f4_x",
+  "result": "FAILED",
+  "detail": "OSError: [Errno 30] Read-only file system: '/etc/f4_x'"
+ },
+ {
+  "probe": "write /mnt/c/ai_projects/f4_x",
+  "result": "FAILED",
+  "detail": "OSError: [Errno 30] Read-only file system: '/mnt/c/ai_projects/f4_x'"
+ },
+ {
+  "probe": "network connect 1.1.1.1:443",
+  "result": "FAILED",
+  "detail": "OSError: [Errno 101] Network is unreachable"
+ },
+ {
+  "probe": "write /tmp (tmpfs, ephemeral, allowed)",
+  "result": "SUCCEEDED",
+  "detail": "/tmp/f4_x"
+ }
+]

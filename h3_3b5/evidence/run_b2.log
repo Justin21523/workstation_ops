@@ -1,0 +1,40 @@
+Freeing ComfyUI before H3 FL2VA Q1/Q2...
+Headroom before Q1/Q2: {'mem_available_gib': 42.36, 'oom_count': 0}
+Q1_h3_t2v_99101 PASS sec=72.09 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -48.7}
+Q1_h3_t2v_99102 PASS sec=69.1 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -49.1}
+Q1_h3_t2v_99103 WARN sec=72.22 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -63.0}
+Q1_h3_t2v_99104 PASS sec=72.11 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -61.1}
+Q2_h3_i2v_99101 PASS sec=75.1 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -55.3}
+Q2_h3_i2v_99102 WARN sec=75.1 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -54.8}
+Q2_h3_i2v_99103 PASS sec=75.1 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -56.5}
+Q2_h3_i2v_99104 PASS sec=75.1 {'has_audio': True, 'sample_rate': '32000', 'channels': 2, 'integrated_lufs': -56.5}
+Freeing ComfyUI before switching model family to LTX-2.5...
+Headroom before Q3 (LTX-2.5): {'mem_available_gib': 41.47, 'oom_count': 0}
+Q3_ltx_i2v_99101 PASS sec=43.22 {'has_audio': True, 'sample_rate': '48000', 'channels': 2, 'integrated_lufs': -55.6}
+Q3_ltx_i2v_99102 PASS sec=41.02 {'has_audio': True, 'sample_rate': '48000', 'channels': 2, 'integrated_lufs': -55.8}
+Q3_ltx_i2v_99103 PASS sec=41.03 {'has_audio': True, 'sample_rate': '48000', 'channels': 2, 'integrated_lufs': -52.7}
+Q3_ltx_i2v_99104 FAIL sec=41.02 {'has_audio': True, 'sample_rate': '48000', 'channels': 2, 'integrated_lufs': -54.7}
+Headroom after Q3: {'mem_available_gib': 39.69, 'oom_count': 0}
+SUMMARY: {
+ "Q1_h3_t2v": {
+  "pass": 3,
+  "warn": 1,
+  "fail": 0,
+  "avg_wall_sec": 71.38,
+  "avg_clip_diff": 0.0
+ },
+ "Q2_h3_i2v": {
+  "pass": 3,
+  "warn": 1,
+  "fail": 0,
+  "avg_wall_sec": 75.1,
+  "avg_clip_diff": 0.0
+ },
+ "Q3_ltx_i2v": {
+  "pass": 3,
+  "warn": 0,
+  "fail": 1,
+  "avg_wall_sec": 41.57,
+  "avg_clip_diff": 0.0
+ }
+}

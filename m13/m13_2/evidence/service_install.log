@@ -1,0 +1,12 @@
+Linger=yes
+Installing user systemd service to: /home/justin/.config/systemd/user/hermes-gateway.service
+Created symlink '/home/justin/.config/systemd/user/default.target.wants/hermes-gateway.service' → '/home/justin/.config/systemd/user/hermes-gateway.service'.
+
+✓ User service installed and enabled!
+
+Next steps:
+  hermes gateway start              # Start the service
+  hermes gateway status             # Check status
+  journalctl --user -u hermes-gateway -f  # View logs
+
+✓ Systemd linger is enabled (service survives logout)

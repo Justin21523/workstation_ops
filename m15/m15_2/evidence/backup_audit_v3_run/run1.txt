@@ -1,0 +1,35 @@
+=== HEADER ===
+Source: /home/justin/Downloads
+  Top-level files: 1938
+  Conforming: 832
+  Non-conforming: 1106
+  Groups: 14
+Mirror: /mnt/backup6tb/downloads_mirror
+  Top-level files: 944
+  Conforming: 944
+  Non-conforming: 0
+  Groups: 16
+
+=== PER-GROUP STATUS ===
+agent_tool_backup-audit_20261207_222721_  OK  verified
+agent_tool_backup-audit_20261207_223840_  OK  verified
+agent_tool_backup-audit_20261207_233015_  OK  verified
+m14_1_rebuild_20261207_224646_  OK  verified
+m14_2_final_20261207_131423_  OK  verified
+m14_3_20261207_135229_  OK  verified
+m14_3b_20261207_140847_  OK  verified
+m14_3b_20261207_143111_  OK  verified
+m14_4_20261207_174349_  KNOWN  known: Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).
+m14_4_20261207_174358_  OK_MIRROR_ONLY  only in mirror, verified
+m14_4_20261207_175007_  OK  verified
+m14_5_20261207_185530_  OK  verified
+m14_5_20261207_192448_  OK  verified
+m14_closure_20261207_192437_  OK  verified
+m15_1_20261207_224028_  OK  verified
+m40b2_rebuild_20261207_224646_  OK  verified
+
+=== NON-CONFORMING ===
+Source: 1106 files
+Mirror: 0 files
+
+SUMMARY OK=14 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=0

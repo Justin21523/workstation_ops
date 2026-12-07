@@ -1,0 +1,17 @@
+{
+ "name": "queries",
+ "rc": 0,
+ "gpu_index": "0",
+ "pci_bus": "00000000:01:00.0",
+ "vram_baseline_mib": 1094,
+ "vram_peak_mib": 5593,
+ "elapsed_s": 4.2,
+ "memavail_before_kib": 36821080,
+ "memavail_min_kib": 35407004,
+ "memavail_after_kib": 36866348,
+ "vram_after_5s_mib": 1094,
+ "vram_back_to_baseline_s": 5.0,
+ "vram_after_5s_ok": true,
+ "comfy_idle_at_start": true,
+ "worker_stdout_tail": "\nLoading weights:   0%|          | 0/625 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 625/625 [00:00<00:00, 34578.62it/s]\nDefault prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.\n{\"n\": 50, \"kind\": \"query\", \"device\": \"NVIDIA GeForce RTX 5080\", \"load_s\": 3.0, \"encode_s\": 0.43, \"torch_max_allocated_mib\": 4145.8, \"torch_max_reserved_mib\": 4166.0, \"dtype\": \"bfloat16\", \"norms_min_max\": [0.9977478384971619, 1.0021886825561523], \"dim\": 2048}\n"
+}

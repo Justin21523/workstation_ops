@@ -1,0 +1,20 @@
+#!/usr/bin/python3
+"""Fill nft set inet agent_guard onlink6 with the global IPv6 prefixes that are directly on this LAN."""
+import ipaddress
+import json
+import subprocess
+
+routes = json.loads(subprocess.run(["/usr/sbin/ip", "-j", "-6", "route", "show", "table", "main"], capture_output=True,
+                                   text=True, check=True).stdout or "[]")
+nets = []
+for r in routes:
+    if r.get("gateway") or r.get("dev") == "lo" or r.get("dst") in (None, "default"):
+        continue
+    net = ipaddress.ip_network(r["dst"], strict=False)
+    if net.subnet_of(ipaddress.ip_network("2000::/3")):
+        nets.append(net)
+nets = list(ipaddress.collapse_addresses(nets))
+if nets:
+    subprocess.run(["/usr/sbin/nft", "add", "element", "inet", "agent_guard", "onlink6",
+                    "{ " + ", ".join(str(n) for n in nets) + " }"], check=True)
+print("onlink6:", ", ".join(str(n) for n in nets) or "(none)")

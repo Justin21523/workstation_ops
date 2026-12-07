@@ -1,0 +1,1130 @@
+{
+ "custom_nodes": {
+  "ComfyUI-AnimateDiff-Evolved": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 145
+  },
+  "ComfyUI-CameraPack": {
+   "used_by": [
+    "user-workflow"
+   ],
+   "n_files": {
+    "user-workflow": 1
+   },
+   "nodes_in_object_info": 3
+  },
+  "ComfyUI-CogVideoXWrapper": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 25
+  },
+  "ComfyUI-Custom-Scripts": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 13
+  },
+  "ComfyUI-Env-Manager": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 0
+  },
+  "ComfyUI-Frame-Interpolation": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 14
+  },
+  "ComfyUI-GGUF": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 6
+  },
+  "ComfyUI-H3-Motion-Context": {
+   "used_by": [
+    "h3-studio"
+   ],
+   "n_files": {
+    "h3-studio": 3
+   },
+   "nodes_in_object_info": 5
+  },
+  "ComfyUI-Impact-Pack": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 197
+  },
+  "ComfyUI-InstantID": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 7
+  },
+  "ComfyUI-KJNodes": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 237
+  },
+  "ComfyUI-KwaiKolorsWrapper": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 5
+  },
+  "ComfyUI-LTXVideo": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 70
+  },
+  "ComfyUI-Majoor-AssetsManager": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 2
+  },
+  "ComfyUI-Manager": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 0
+  },
+  "ComfyUI-RookieUI": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 3
+  },
+  "ComfyUI-TeaCache": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 3
+  },
+  "ComfyUI-UniRig": {
+   "used_by": [
+    "user-workflow"
+   ],
+   "n_files": {
+    "user-workflow": 6
+   },
+   "nodes_in_object_info": 16
+  },
+  "ComfyUI-VideoHelperSuite": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 40
+  },
+  "ComfyUI-WanVideoWrapper": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 146
+  },
+  "ComfyUI_CogView4_Wrapper": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 1
+  },
+  "ComfyUI_IPAdapter_plus": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 37
+  },
+  "ComfyUI_essentials": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 85
+  },
+  "ImageMetaHub-ComfyUI-Save": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 3
+  },
+  "RES4LYF": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 293
+  },
+  "comfyui-rmbg": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 42
+  },
+  "comfyui_controlnet_aux": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 64
+  },
+  "rs-nodes": {
+   "used_by": [],
+   "n_files": {},
+   "nodes_in_object_info": 25
+  }
+ },
+ "workflows": [
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/src/h3_studio/resources/workflow_sets/h3_longform_ref2va_fullref_voicelock_16gb.json",
+   "classes": 0,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/src/h3_studio/resources/workflow_sets/h3_p10_longform_production.json",
+   "classes": 0,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_04_T2V_Turbo4_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_05_I2V_FirstFrame_Standard_16GB.json",
+   "classes": 23,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_R2V_MotionVoice_Studio_16GB.json",
+   "classes": 25,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_02_T2V_Balanced_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_10_R2V_DualCharacter_Dialogue_16GB.json",
+   "classes": 25,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_24_Embedding_DarkMagic_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_17_T2V_Product_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_30_Benchmark_Standard20.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_20_Embedding_BulletTime_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_23_Embedding_StormMagic_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_22_Embedding_KissCamera_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_21_Embedding_FourSeasons_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_R2V_IdentityStyle_Studio_16GB.json",
+   "classes": 25,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_08_I2V_FirstLast_Standard_16GB.json",
+   "classes": 23,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_07_I2V_LastFrame_Standard_16GB.json",
+   "classes": 23,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_32_Benchmark_Turbo4.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_26_Embedding_SpiralAscent_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_15_T2V_Dialogue_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_03_T2V_Turbo8_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_19_T2V_TextRendering_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_16_T2V_MultiShot_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_27_Embedding_BloomingFlowers_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_31_Benchmark_Turbo8.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_LONGFORM_REF2VA_02_CONTINUE_FULLREF_VOICELOCK_SPEAKER_SWITCH_5CTX_16GB.json",
+   "classes": 29,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_06_I2V_FirstFrame_Turbo8_16GB.json",
+   "classes": 23,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_01_T2V_Standard_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_LONGFORM_REF2VA_02_CONTINUE_FULLREF_VOICELOCK_16GB.json",
+   "classes": 29,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_25_Embedding_FireBreath_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/workflow_index.json",
+   "classes": 0,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_09_R2V_Universal_Hub_16GB.json",
+   "classes": 25,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_29_Embedding_ArtIsExplosion_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_28_Embedding_TrumanShow_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_LONGFORM_REF2VA_01_START_FULLREF_VOICELOCK_16GB.json",
+   "classes": 26,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "h3-studio",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/MiniMax_H3_Custom/H3_18_T2V_Animation_16GB.json",
+   "classes": 20,
+   "models": 5,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "acceptance",
+   "file": "/mnt/c/ai_tools/ops/acceptance/sdxl_lora_min_api.json",
+   "classes": 7,
+   "models": 2,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_i2v_two_stage_distilled_16gb_gguf.json",
+   "classes": 31,
+   "models": 7,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx-2.3-22b-dev_video_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+    "ltx/ltx-2.3_text_projection_bf16.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_union_control_lora_refine.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/luca_ltx23_i2v_deduped_LTX23_OFFICIAL_16GB_CONTINUITY_PRIORITY.json",
+   "classes": 26,
+   "models": 3,
+   "missing_models": [
+    "gemma_3_12B_it_fp4_mixed.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_3frame_inject.json",
+   "classes": 29,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_instantx_controlnet_refine.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/rs-nodes LTXV Luca Miguel Duo Test GUI.json",
+   "classes": 23,
+   "models": 8,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/LTX 2.3 Dual Character LoRA Video.json",
+   "classes": 18,
+   "models": 7,
+   "missing_models": [
+    "character_a_lora.safetensors",
+    "character_b_lora.safetensors",
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_2frame_inject.json",
+   "classes": 29,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/wan_t2v_30fps_lora.json",
+   "classes": 12,
+   "models": 5,
+   "missing_models": [
+    "rife47.pth",
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "video/wan2.1_identity_eval/example/example.safetensors",
+    "wan2.1_t2v_1.3B_fp16.safetensors",
+    "wan_2.1_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_klein_text_to_image.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_klein"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_t2v_two_stage_distilled_16gb_gguf.json",
+   "classes": 31,
+   "models": 7,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx-2.3-22b-dev_video_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+    "ltx/ltx-2.3_text_projection_bf16.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_klein_4b_distilled_image_edit_refine.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_klein"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_3frame_inject_duo_3lora_audio.json",
+   "classes": 29,
+   "models": 8,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/wan_t2v_10s_rife_upscale.json",
+   "classes": 13,
+   "models": 5,
+   "missing_models": [
+    "RealESRGAN_x4plus_anime_6B.pth",
+    "rife47.pth",
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan2.1_t2v_1.3B_fp16.safetensors",
+    "wan_2.1_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/RS Single Character LTXV LoRA Trainer.json",
+   "classes": 6,
+   "models": 4,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/cogvideox_v2v.json",
+   "classes": 11,
+   "models": 1,
+   "missing_models": [
+    "t5/google_t5-v1_1-xxl_encoderonly-fp8_e4m3fn.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/svd_i2v_10s_rife_upscale.json",
+   "classes": 10,
+   "models": 3,
+   "missing_models": [
+    "RealESRGAN_x4plus_anime_6B.pth",
+    "rife47.pth",
+    "svd_xt.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/rs-nodes LTXV.json",
+   "classes": 14,
+   "models": 7,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+    "ltx-2.3-temporal-upscaler-x2-1.0.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": [
+    "RTXVideoSuperResolution"
+   ]
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_t2v_16gb_maxspeed.json",
+   "classes": 31,
+   "models": 7,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx-2.3-22b-dev_video_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+    "ltx/ltx-2.3_text_projection_bf16.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_t2i.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/luca_ltx23_i2v_deduped_LTX23_OFFICIAL_16GB_FAST_GPU_TEXT.json",
+   "classes": 26,
+   "models": 3,
+   "missing_models": [
+    "gemma_3_12B_it_fp4_mixed.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_text_to_image.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_text_"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_2512_t2i.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_3frame_inject_single_lora_audio.json",
+   "classes": 29,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/luca_ltx23_i2v_deduped.json",
+   "classes": 28,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx-2.3/luca_lora_step3000.safetensors",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors",
+    "ltx/ltx-2.3_text_projection_bf16.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/animatediff_sdxl_t2v.json",
+   "classes": 9,
+   "models": 2,
+   "missing_models": [
+    "mm_sdxl_v10_beta.ckpt",
+    "p3d_multichar_sdxl_final_latest.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_2512_lightning_2steps.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_qwen_image_"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx2.3_frame_injection.json",
+   "classes": 40,
+   "models": 7,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_turbo_2k_upscaler_refine.app.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_tur"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_2frame_inject_duo_3lora_audio.json",
+   "classes": 29,
+   "models": 8,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_base_t2i.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_bas"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/wan_i2v_refined_10s_rife_upscale.json",
+   "classes": 17,
+   "models": 6,
+   "missing_models": [
+    "RealESRGAN_x4plus_anime_6B.pth",
+    "clip_vision_h.safetensors",
+    "rife47.pth",
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan2.1-i2v-14b-480p-Q5_K_M.gguf",
+    "wan_2.1_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx2.3_i2v.json",
+   "classes": 23,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_2frame_inject_single_lora_audio.json",
+   "classes": 29,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/animatediff_sdxl_t2v_10s_upscale.json",
+   "classes": 13,
+   "models": 4,
+   "missing_models": [
+    "RealESRGAN_x4plus_anime_6B.pth",
+    "mm_sdxl_v10_beta.ckpt",
+    "p3d_multichar_sdxl_final_latest.safetensors",
+    "rife47.pth"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx2.3_video.json",
+   "classes": 18,
+   "models": 6,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx/ltx-2.3-22b-distilled-Q4_0.gguf",
+    "ltx/ltx-2.3-22b-distilled_video_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/flux2_klein_ultimate_v2.json",
+   "classes": 35,
+   "models": 8,
+   "missing_models": [
+    "4x-UltraSharpV2.pth",
+    "V2_flux_klein_4.safetensors",
+    "depth_anything_v2_vitl.pth",
+    "flux-2-klein-9b-Q8_0.gguf",
+    "flux-2-klein-9b.safetensors",
+    "flux2-vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": [
+    "DownloadAndLoadFlorence2Model",
+    "EsesImageCompare",
+    "Florence2Run",
+    "NormalizedAttentionGuidance"
+   ]
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/luca_ltx23_i2v_deduped_LTX23_OFFICIAL_16GB_HQ_CONTINUITY_PRIORITY.json",
+   "classes": 28,
+   "models": 4,
+   "missing_models": [
+    "gemma_3_12B_it_fp4_mixed.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/wan_i2v_10s_rife_upscale.json",
+   "classes": 16,
+   "models": 6,
+   "missing_models": [
+    "RealESRGAN_x4plus_anime_6B.pth",
+    "clip_vision_h.safetensors",
+    "rife47.pth",
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan2.1-i2v-14b-480p-Q5_K_M.gguf",
+    "wan_2.1_vae.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/animatediff_sdxl_i2v_ref_10s_rife_upscale.json",
+   "classes": 17,
+   "models": 6,
+   "missing_models": [
+    "RealESRGAN_x4plus_anime_6B.pth",
+    "mm_sdxl_v10_beta.ckpt",
+    "p3d_multichar_sdxl_final_latest.safetensors",
+    "rife47.pth",
+    "sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_turbo_t2i.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_tur"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx2.3_ICLora_Depth+Pose.json",
+   "classes": 42,
+   "models": 11,
+   "missing_models": [
+    "depth_anything_vitl14.pth",
+    "dw-ll_ucoco_384_bs5.torchscript.pt",
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-distilled_audio_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_turbo_fun_union_controlnet_refine.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_z_image_tur"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/animatediff_sdxl_i2v_ref.json",
+   "classes": 13,
+   "models": 4,
+   "missing_models": [
+    "mm_sdxl_v10_beta.ckpt",
+    "p3d_multichar_sdxl_final_latest.safetensors",
+    "sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_iclora_depth_pose_test_assets.json",
+   "classes": 42,
+   "models": 11,
+   "missing_models": [
+    "depth_anything_vitl14.pth",
+    "dw-ll_ucoco_384_bs5.torchscript.pt",
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-distilled_audio_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D - hunyuan3d21_image_to_model.json",
+   "classes": 10,
+   "models": 1,
+   "missing_models": [
+    "hunyuan_3d_v2.1.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/ltx23_i2v_16gb_maxspeed.json",
+   "classes": 31,
+   "models": 7,
+   "missing_models": [
+    "gemma-3-12b/model-00001-of-00005.safetensors",
+    "ltx-2.3-22b-dev-fp8.safetensors",
+    "ltx-2.3-22b-dev_audio_vae.safetensors",
+    "ltx-2.3-22b-dev_video_vae.safetensors",
+    "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+    "ltx/ltx-2.3_text_projection_bf16.safetensors"
+   ],
+   "valid": false,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_fp8_t2i.json",
+   "error": "[Errno 2] No such file or directory: '/mnt/c/ai_tools/comfyui/user/default/workflows/aas_flux2_fp8_t"
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D-UniRig/mia_humanoid.json",
+   "classes": 4,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D-UniRig/unirig_humanoid.json",
+   "classes": 4,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D-UniRig/rigged_manipulator.json",
+   "classes": 2,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D-UniRig/skeleton_comparison.json",
+   "classes": 2,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D-UniRig/unirig_bird.json",
+   "classes": 4,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  },
+  {
+   "group": "user-workflow",
+   "file": "/mnt/c/ai_tools/comfyui/user/default/workflows/AI3D-UniRig/apply_animation.json",
+   "classes": 4,
+   "models": 0,
+   "missing_models": [],
+   "valid": true,
+   "unknown_classes": []
+  }
+ ]
+}

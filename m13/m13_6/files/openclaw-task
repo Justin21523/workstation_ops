@@ -1,0 +1,78 @@
+#!/usr/bin/python3
+"""openclaw-task: hand a task to the sandboxed OpenClaw through its hooks ingress (/hooks/agent).
+Uses a send-only hooks token (NOT the gateway admin token) from ~/.config/ai-secrets/openclaw-hooks.env.
+OpenClaw writes its result to /work/openclaw/outbox/<task_id>.md (host: agent_work/openclaw/outbox/) and, unless
+--no-deliver, reports to Justin's Discord DM.   usage: openclaw-task [--no-deliver] [--wait N] "task text"
+Prints JSON: {ok, task_id, outbox_file, outbox_dir, status}."""
+import json
+import os
+import secrets
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ENV = os.path.expanduser("~/.config/ai-secrets/openclaw-hooks.env")
+OUTBOX = "/mnt/c/ai_projects/agent_work/openclaw/outbox"
+LEDGER = "/mnt/c/ai_projects/agent_work/openclaw_tasks.jsonl"
+URL = "http://127.0.0.1:18789/hooks/agent"
+OWNER_DM = "user:1398257678689763499"
+
+
+def token():
+    for line in open(ENV):
+        if line.startswith("OPENCLAW_HOOKS_TOKEN="):
+            return line.split("=", 1)[1].strip()
+    raise SystemExit("no hooks token")
+
+
+def submit(task, deliver=True, wait=0):
+    task_id = time.strftime("%Y%m%d_%H%M%S_") + secrets.token_hex(3)
+    res, outdir = f"/work/openclaw/outbox/{task_id}.md", f"/work/openclaw/outbox/{task_id}"
+    message = (
+        f"[Hermes 轉交任務 {task_id}] 你在受限沙盒內，可自由安裝、下載、執行程式（不需要詢問）。\n"
+        f"任務：{task}\n\n"
+        f"規則：1) 最終結果寫成 Markdown 存到 {res}（含做了什麼、結果、遇到的問題）；"
+        f"2) 若產生檔案（如 PDF、圖片），放在 {outdir}/ 並在結果檔列出完整路徑；"
+        f"3) 工作目錄用 /work/openclaw/workspace，不要寫到別處；4) 完成後用繁體中文簡短回報重點。"
+    )
+    payload = {"message": message, "name": f"hermes-{task_id}", "agentId": "main", "sessionMode": "isolated",
+               "deliver": bool(deliver), "timeoutSeconds": 1800}
+    if deliver:
+        payload.update(channel="discord", to=OWNER_DM)
+    if wait:
+        payload["waitForCompletion"] = True
+    req = urllib.request.Request(URL, data=json.dumps(payload).encode(), method="POST", headers={
+        "Authorization": f"Bearer {token()}", "Content-Type": "application/json", "Idempotency-Key": task_id})
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=wait + 30 if wait else 30) as r:
+            body = json.load(r)
+        out = {"ok": bool(body.get("ok")), "task_id": task_id, "status": body.get("completion", {}).get("status", "admitted"),
+               "run_id": body.get("runId")}
+    except urllib.error.HTTPError as exc:
+        out = {"ok": False, "task_id": task_id, "status": f"http {exc.code}", "error": exc.read()[:200].decode("utf-8", "replace")}
+    except Exception as exc:
+        out = {"ok": False, "task_id": task_id, "status": type(exc).__name__}
+    out.update(outbox_file=f"{OUTBOX}/{task_id}.md", outbox_dir=f"{OUTBOX}/{task_id}")
+    try:
+        with open(LEDGER, "a") as f:
+            f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "task": task[:300], "deliver": deliver, **out}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    deliver, wait = True, 0
+    while a and a[0].startswith("--"):
+        o = a.pop(0)
+        if o == "--no-deliver":
+            deliver = False
+        elif o == "--wait":
+            wait = int(a.pop(0))
+        else:
+            raise SystemExit(__doc__)
+    if not a:
+        raise SystemExit(__doc__)
+    print(json.dumps(submit(" ".join(a), deliver, wait), ensure_ascii=False))

@@ -1,0 +1,2297 @@
+diff --git a/backend/src/h3_studio/api/router.py b/backend/src/h3_studio/api/router.py
+--- a/backend/src/h3_studio/api/router.py
++++ b/backend/src/h3_studio/api/router.py
+@@ -16,6 +16,7 @@
+ from h3_studio.api.routes.pipeline import router as pipeline_router
+ from h3_studio.api.routes.planned_clips import router as planned_clips_router
+ from h3_studio.api.routes.planning import router as planning_router
++from h3_studio.api.routes.prompt_v3 import router as prompt_v3_router
+ from h3_studio.api.routes.quality import router as quality_router
+ from h3_studio.api.routes.recovery import router as recovery_router
+ from h3_studio.api.routes.reference_authority import router as reference_authority_router
+@@ -61,3 +62,4 @@
+ api_router.include_router(story_authoring_router)
+ api_router.include_router(studio_router)
+ api_router.include_router(workflows_router)
++api_router.include_router(prompt_v3_router)
+diff --git a/backend/src/h3_studio/api/routes/overrides.py b/backend/src/h3_studio/api/routes/overrides.py
+--- a/backend/src/h3_studio/api/routes/overrides.py
++++ b/backend/src/h3_studio/api/routes/overrides.py
+@@ -9,6 +9,8 @@
+ from h3_studio.db.models import Candidate
+ from h3_studio.domain.enums import CandidateStatus, RetryAction
+ from h3_studio.planning.candidate_adapter import build_candidate_generation_request
++from h3_studio.planning.h3_prompt_v3.apply import maybe_apply_v31, uses_v31
++from h3_studio.planning.h3_prompt_v3.budget import compiler_owns_timing
+ from h3_studio.planning.schemas import ExecutableClipSpec
+ from h3_studio.production.candidate_generation import (
+     CandidateGenerationError,
+@@ -165,35 +167,37 @@
+                 )
+             else:
+                 spec = ExecutableClipSpec.model_validate({**parent.clip_spec_json, **payload.overrides})
+-                generation = await build_candidate_generation_request(
+-                    clip_id=parent.clip_id,
+-                    workflow_profile_id=profile.id,
+-                    spec=spec,
+-                    seed=payload.seed if payload.seed is not None else secrets.randbelow(2**63),
+-                    output_prefix=f"h3_studio/override/clip_{parent.clip.clip_index:03d}",
+-                    latent_prefix="h3_studio/override/latents",
+-                    references=references,
+-                    video_context=(
+-                        payload.video_context
+-                        if payload.video_context is not None
+-                        else parent.video_context
+-                    ),
+-                    audio_context=(
+-                        payload.audio_context
+-                        if payload.audio_context is not None
+-                        else parent.audio_context
+-                    ),
+-                    retry_action=payload.retry_action,
+-                    manual_override_json={
+-                        "parent_candidate_id": str(parent.id),
+-                        "retry_action": payload.retry_action.value,
+-                        "overrides": payload.overrides,
+-                        "semantic_controls": {
+-                            "video_context": payload.video_context,
+-                            "audio_context": payload.audio_context,
++                with compiler_owns_timing(uses_v31(session, parent.clip_id)):
++                    generation = await build_candidate_generation_request(
++                        clip_id=parent.clip_id,
++                        workflow_profile_id=profile.id,
++                        spec=spec,
++                        seed=payload.seed if payload.seed is not None else secrets.randbelow(2**63),
++                        output_prefix=f"h3_studio/override/clip_{parent.clip.clip_index:03d}",
++                        latent_prefix="h3_studio/override/latents",
++                        references=references,
++                        video_context=(
++                            payload.video_context
++                            if payload.video_context is not None
++                            else parent.video_context
++                        ),
++                        audio_context=(
++                            payload.audio_context
++                            if payload.audio_context is not None
++                            else parent.audio_context
++                        ),
++                        retry_action=payload.retry_action,
++                        manual_override_json={
++                            "parent_candidate_id": str(parent.id),
++                            "retry_action": payload.retry_action.value,
++                            "overrides": payload.overrides,
++                            "semantic_controls": {
++                                "video_context": payload.video_context,
++                                "audio_context": payload.audio_context,
++                            },
+                         },
+-                    },
+-                )
++                    )
++                generation = maybe_apply_v31(session, generation)
+             prepared = prepare_candidate_generation(
+                 session,
+                 WorkflowInjector(
+diff --git a/backend/src/h3_studio/api/routes/planning.py b/backend/src/h3_studio/api/routes/planning.py
+--- a/backend/src/h3_studio/api/routes/planning.py
++++ b/backend/src/h3_studio/api/routes/planning.py
+@@ -46,6 +46,9 @@
+ from h3_studio.integrations.llm.protocol import LLMCapabilities, LLMHealth
+ from h3_studio.integrations.runtime.controller import RuntimeMode
+ from h3_studio.planning.candidate_adapter import build_candidate_generation_request
++from h3_studio.planning.h3_prompt_v3.apply import maybe_apply_v31, promote_planned, uses_v31
++from h3_studio.planning.h3_prompt_v3.budget import compiler_owns_timing
++from h3_studio.planning.h3_prompt_v3.compiler import V31Error
+ from h3_studio.planning.critic import ClipCritique
+ from h3_studio.planning.execution_contract import compile_llm_proposal
+ from h3_studio.planning.prompt_master import PromptMaster
+@@ -2241,31 +2244,32 @@
+                 # Ordering matters: PromptCompilerInvariantFailed is a subclass
+                 # of PromptCompilationError and must be caught first.
+                 try:
+-                    generation_request = await build_candidate_generation_request(
+-                        clip_id=clip.id,
+-                        workflow_profile_id=profile.id,
+-                        spec=planned.clip_spec,
+-                        seed=payload.seed,
+-                        output_prefix=payload.output_prefix,
+-                        latent_prefix=payload.latent_prefix,
+-                        references=references,
+-                        video_context=payload.video_context,
+-                        audio_context=payload.audio_context,
+-                        ref_image_size=payload.ref_image_size,
+-                        workflow_set_key=selection.workflow_set.key,
+-                        workflow_role=selection.role,
+-                        reference_preset_id=reference_preset_id,
+-                        parent_candidate_id=payload.parent_candidate_id,
+-                        retry_action=payload.retry_action,
+-                        creative_context_provenance=planned.story_packet.creative_context_provenance,
+-                        packet=planned.story_packet,
+-                        quality_report=planned.quality_report,
+-                        repair_history=planned.repair_history,
+-                        production_command_key=payload.idempotency_key,
+-                        dialogue_continuation_plan=planned.dialogue_continuation_plan,
+-                        dialogue_arc_plan=planned.dialogue_arc_plan,
+-                        scene_transition_mode=planned.story_packet.scene_transition_authority,
+-                    )
++                    with compiler_owns_timing(uses_v31(session, clip.id)):
++                        generation_request = await build_candidate_generation_request(
++                            clip_id=clip.id,
++                            workflow_profile_id=profile.id,
++                            spec=planned.clip_spec,
++                            seed=payload.seed,
++                            output_prefix=payload.output_prefix,
++                            latent_prefix=payload.latent_prefix,
++                            references=references,
++                            video_context=payload.video_context,
++                            audio_context=payload.audio_context,
++                            ref_image_size=payload.ref_image_size,
++                            workflow_set_key=selection.workflow_set.key,
++                            workflow_role=selection.role,
++                            reference_preset_id=reference_preset_id,
++                            parent_candidate_id=payload.parent_candidate_id,
++                            retry_action=payload.retry_action,
++                            creative_context_provenance=planned.story_packet.creative_context_provenance,
++                            packet=planned.story_packet,
++                            quality_report=planned.quality_report,
++                            repair_history=planned.repair_history,
++                            production_command_key=payload.idempotency_key,
++                            dialogue_continuation_plan=planned.dialogue_continuation_plan,
++                            dialogue_arc_plan=planned.dialogue_arc_plan,
++                            scene_transition_mode=planned.story_packet.scene_transition_authority,
++                        )
+                 except PromptCompilerInvariantFailed as exc:
+                     raise PreparationStageError(
+                         PreparationStage.H3_PROMPT_COMPILE,
+@@ -2289,6 +2293,13 @@
+                         str(exc),
+                         exc,
+                         retryable=True,
++                    ) from exc
++
++                try:
++                    generation_request = maybe_apply_v31(session, generation_request)
++                except V31Error as exc:
++                    raise PreparationStageError(
++                        PreparationStage.H3_PROMPT_COMPILE, exc.code, str(exc), exc, retryable=False
+                     ) from exc
+ 
+                 try:
+@@ -3014,29 +3025,33 @@
+                 executable_spec = compile_llm_proposal(
+                     llm_proposal, story_packet, authority_bindings=payload.spec.bindings,
+                 )
++                v31_fields = {k: getattr(payload.spec, k) for k in ("scene_id", "blocking", "shot_plan") if getattr(payload.spec, k)}
++                if v31_fields:
++                    executable_spec = executable_spec.model_copy(update=v31_fields)
+             except ValueError as exc:
+                 raise CandidateGenerationError(f"EXECUTABLE_CLIPSPEC_UNRESOLVED: {exc}") from exc
+ 
+-            generation_request = await build_candidate_generation_request(
+-                clip_id=payload.clip_id,
+-                workflow_profile_id=profile.id,
+-                spec=executable_spec,
+-                seed=payload.seed,
+-                output_prefix=payload.output_prefix,
+-                latent_prefix=payload.latent_prefix,
+-                references=references,
+-                video_context=payload.video_context,
+-                audio_context=payload.audio_context,
+-                ref_image_size=payload.ref_image_size,
+-                workflow_set_key=selection.workflow_set.key,
+-                workflow_role=workflow_role,
+-                reference_preset_id=reference_preset_id,
+-                manual_override_json=payload.manual_override_json,
+-                production_command_key=None,
+-                dialogue_continuation_plan=payload.dialogue_continuation_plan,
+-                dialogue_arc_plan=payload.dialogue_arc_plan,
+-                packet=story_packet,
+-            )
++            with compiler_owns_timing(uses_v31(session, payload.clip_id)):
++                generation_request = await build_candidate_generation_request(
++                    clip_id=payload.clip_id,
++                    workflow_profile_id=profile.id,
++                    spec=executable_spec,
++                    seed=payload.seed,
++                    output_prefix=payload.output_prefix,
++                    latent_prefix=payload.latent_prefix,
++                    references=references,
++                    video_context=payload.video_context,
++                    audio_context=payload.audio_context,
++                    ref_image_size=payload.ref_image_size,
++                    workflow_set_key=selection.workflow_set.key,
++                    workflow_role=workflow_role,
++                    reference_preset_id=reference_preset_id,
++                    manual_override_json=payload.manual_override_json,
++                    production_command_key=None,
++                    dialogue_continuation_plan=payload.dialogue_continuation_plan,
++                    dialogue_arc_plan=payload.dialogue_arc_plan,
++                    packet=story_packet,
++                )
+ 
+             # Parity with auto_plan_next_clip: stage the exact resolved
+             # references into ComfyUI's input root before candidate
+@@ -3046,6 +3061,8 @@
+             # obligation) is permanently unsatisfiable for any dialogue
+             # Candidate prepared through this route (see
+             # docs/PR5B_PREFLIGHT_APP_ACCEPTANCE.md, Finding 2).
++            generation_request = maybe_apply_v31(session, generation_request)
++            promote_planned(session, generation_request.clip_id)
+             try:
+                 staged = stage_reference_injections(
+                     session,
+@@ -3101,7 +3118,7 @@
+                     prepared.candidate.prompt_master_version or PromptMaster.version
+                 ),
+             )
+-    except (SpeakerBindingError, WorkflowSelectionError) as exc:
++    except (SpeakerBindingError, WorkflowSelectionError, V31Error) as exc:
+         raise HTTPException(
+             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+             detail=str(exc),
+diff --git a/backend/src/h3_studio/api/routes/review_actions.py b/backend/src/h3_studio/api/routes/review_actions.py
+--- a/backend/src/h3_studio/api/routes/review_actions.py
++++ b/backend/src/h3_studio/api/routes/review_actions.py
+@@ -37,6 +37,8 @@
+ from h3_studio.integrations.runtime.controller import RuntimeMode
+ from h3_studio.notifications import acknowledge_notification, enqueue_notification
+ from h3_studio.planning.candidate_adapter import build_candidate_generation_request
++from h3_studio.planning.h3_prompt_v3.apply import maybe_apply_v31, uses_v31
++from h3_studio.planning.h3_prompt_v3.budget import compiler_owns_timing
+ from h3_studio.planning.service import PlanningService
+ from h3_studio.production.candidate_approval import (
+     CandidateApprovalError,
+@@ -987,26 +989,28 @@
+             if parent.workflow_profile_id is None:
+                 raise HTTPException(status_code=400, detail="parent has no workflow profile")
+ 
+-            generation_request = await build_candidate_generation_request(
+-                clip_id=clip.id,
+-                workflow_profile_id=parent.workflow_profile_id,
+-                spec=parent_spec,
+-                seed=(parent.seed or 1000) + 2,
+-                output_prefix=parent.output_metadata_json.get(
+-                    "output_prefix", "h3_studio/candidates"
+-                ),
+-                latent_prefix=parent.output_metadata_json.get("latent_prefix", "h3_studio/latents"),
+-                references=references,
+-                video_context=22,
+-                audio_context=5,
+-                ref_image_size=parent.manual_override_json.get("ref_image_size", "match"),
+-                workflow_set_key=selection.workflow_set.key,
+-                workflow_role=selection.role,
+-                reference_preset_id=preset.id if preset else None,
+-                retry_action=RetryAction.SPEAKER_FIX_5CTX,
+-                creative_context_provenance=dict(parent.qc_review_json or {}).get("provenance"),
+-            )
+-
++            with compiler_owns_timing(uses_v31(session, clip.id)):
++                generation_request = await build_candidate_generation_request(
++                    clip_id=clip.id,
++                    workflow_profile_id=parent.workflow_profile_id,
++                    spec=parent_spec,
++                    seed=(parent.seed or 1000) + 2,
++                    output_prefix=parent.output_metadata_json.get(
++                        "output_prefix", "h3_studio/candidates"
++                    ),
++                    latent_prefix=parent.output_metadata_json.get("latent_prefix", "h3_studio/latents"),
++                    references=references,
++                    video_context=22,
++                    audio_context=5,
++                    ref_image_size=parent.manual_override_json.get("ref_image_size", "match"),
++                    workflow_set_key=selection.workflow_set.key,
++                    workflow_role=selection.role,
++                    reference_preset_id=preset.id if preset else None,
++                    retry_action=RetryAction.SPEAKER_FIX_5CTX,
++                    creative_context_provenance=dict(parent.qc_review_json or {}).get("provenance"),
++                )
++
++            generation_request = maybe_apply_v31(session, generation_request)
+             from h3_studio.production.candidate_generation import prepare_candidate_generation
+ 
+             prepared = prepare_candidate_generation(
+diff --git a/backend/src/h3_studio/core/config.py b/backend/src/h3_studio/core/config.py
+--- a/backend/src/h3_studio/core/config.py
++++ b/backend/src/h3_studio/core/config.py
+@@ -37,6 +37,9 @@
+     )
+     project_root: Path = Path("var/dev-project")
+     database_filename: str = "project.db"
++    # r5-v3.1 prompt compiler: Episodes opt in; the global default stays "off".
++    prompt_compiler: Literal["off", "v3"] = "off"
++    ffprobe_path: Path = Path("/usr/bin/ffprobe")
+     database_url: str | None = None
+     comfyui_base_url: str = "http://127.0.0.1:8188"
+     comfyui_timeout_sec: float = Field(default=30.0, gt=0, le=3600)
+diff --git a/backend/src/h3_studio/db/models.py b/backend/src/h3_studio/db/models.py
+--- a/backend/src/h3_studio/db/models.py
++++ b/backend/src/h3_studio/db/models.py
+@@ -1524,3 +1524,69 @@
+     "WorkflowProfile",
+     "WorkflowSet",
+ ]
++
++
++class PromptCharacter(TimestampMixin, Base):
++    """Character registry for the r5-v3.1 prompt compiler (appearance text is draft until the Owner approves it)."""
++
++    __tablename__ = "prompt_characters"
++
++    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True)
++    speaker_key: Mapped[str] = mapped_column(String(40), primary_key=True)
++    character_id: Mapped[str] = mapped_column(String(80), nullable=False)
++    display_name: Mapped[str] = mapped_column(String(120), nullable=False)
++    possessive: Mapped[str] = mapped_column(String(12), nullable=False)
++    appearance_text: Mapped[str] = mapped_column(Text, nullable=False)
++    identity_marker: Mapped[str] = mapped_column(String(200), nullable=False)
++    appearance_status: Mapped[str] = mapped_column(String(16), default="draft", nullable=False)
++    picture_reference_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
++    original_audio_reference_id: Mapped[uuid.UUID | None] = mapped_column()
++    derived_audio_reference_id: Mapped[uuid.UUID | None] = mapped_column()
++    derived_audio_sha256: Mapped[str | None] = mapped_column(String(64))
++
++
++class PromptScene(TimestampMixin, Base):
++    """Scene registry: only authored descriptions; empty fields stay empty."""
++
++    __tablename__ = "prompt_scenes"
++
++    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True)
++    scene_id: Mapped[str] = mapped_column(String(80), primary_key=True)
++    location: Mapped[str] = mapped_column(Text, default="", nullable=False)
++    time_of_day: Mapped[str] = mapped_column(Text, default="", nullable=False)
++    lighting: Mapped[str] = mapped_column(Text, default="", nullable=False)
++    landmarks: Mapped[str] = mapped_column(Text, default="", nullable=False)
++    ambience: Mapped[str] = mapped_column(Text, default="", nullable=False)
++    people_policy: Mapped[str] = mapped_column(String(16), default="cast_only", nullable=False)
++    default_blocking_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
++    reference_image_id: Mapped[uuid.UUID | None] = mapped_column()
++    reference_image_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
++    source_note: Mapped[str] = mapped_column(Text, default="", nullable=False)
++
++
++class EpisodePromptSetting(TimestampMixin, Base):
++    """Per-Episode opt-in switch. No row = global default (off)."""
++
++    __tablename__ = "episode_prompt_settings"
++
++    episode_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("episodes.id", ondelete="CASCADE"), primary_key=True)
++    prompt_compiler: Mapped[str] = mapped_column(String(8), default="off", nullable=False)
++    default_scene_id: Mapped[str | None] = mapped_column(String(80))
++    options_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
++
++
++class ClipPromptRevision(UUIDPrimaryKeyMixin, TimestampMixin, Base):
++    """A recompiled prompt version of one Clip. Older Candidates and prompts are never overwritten."""
++
++    __tablename__ = "clip_prompt_revisions"
++    __table_args__ = (UniqueConstraint("clip_id", "revision", name="clip_prompt_revision_number"),)
++
++    clip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("clips.id", ondelete="CASCADE"), nullable=False, index=True)
++    revision: Mapped[int] = mapped_column(Integer, nullable=False)
++    compiler_version: Mapped[str] = mapped_column(String(32), nullable=False)
++    source_candidate_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
++    scene_id: Mapped[str | None] = mapped_column(String(80))
++    overrides_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
++    prompt: Mapped[str] = mapped_column(Text, nullable=False)
++    prompt_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
++    compile_log_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+diff --git a/backend/src/h3_studio/planning/candidate_adapter.py b/backend/src/h3_studio/planning/candidate_adapter.py
+--- a/backend/src/h3_studio/planning/candidate_adapter.py
++++ b/backend/src/h3_studio/planning/candidate_adapter.py
+@@ -40,6 +40,7 @@
+     resolve_effective_speaker_audio_tags,
+     select_speaker_aware_references,
+ )
++from h3_studio.planning.h3_prompt_v3.budget import COMPILER_OWNS_TIMING
+ from h3_studio.production.speech_contract import (
+     build_dialogue_timing_budget,
+     execution_audio_summary,
+@@ -341,6 +342,7 @@
+         effective_footage is not None
+         and not isinstance(continuation_plan, dict)
+         and not frozen_continuation_segment
++        and not COMPILER_OWNS_TIMING.get()
+     ):
+         operating_point = evaluate_speech_operating_point(
+             spec,
+diff --git a/backend/src/h3_studio/planning/quality_gate.py b/backend/src/h3_studio/planning/quality_gate.py
+--- a/backend/src/h3_studio/planning/quality_gate.py
++++ b/backend/src/h3_studio/planning/quality_gate.py
+@@ -9,6 +9,7 @@
+ from h3_studio.production.director import assess_shot_continuity, assess_spatial_continuity
+ from h3_studio.production.ending_consistency import validate_ending_state_consistency
+ from h3_studio.production.ending_state import validate_planned_ending_state
++from h3_studio.planning.h3_prompt_v3.budget import COMPILER_OWNS_TIMING
+ from h3_studio.production.speech_contract import (
+     build_dialogue_timing_budget,
+     validate_silent_text_audio,
+@@ -1199,7 +1200,7 @@
+             f"DialogueTimingBudget: available={timing_budget.available_speech_sec:.3f}s "
+             f"estimated={timing_budget.estimated_speech_sec:.3f}s words={word_count}"
+         )
+-        if timing_budget.status == "BLOCK":
++        if timing_budget.status == "BLOCK" and not COMPILER_OWNS_TIMING.get():
+             density_errors.extend(timing_budget.codes)
+     boundary_warnings = []
+     if spec.dialogue_turns:
+diff --git a/backend/src/h3_studio/planning/schemas.py b/backend/src/h3_studio/planning/schemas.py
+--- a/backend/src/h3_studio/planning/schemas.py
++++ b/backend/src/h3_studio/planning/schemas.py
+@@ -126,6 +126,16 @@
+     speaker_boundary: dict[str, Any] = Field(default_factory=dict)
+ 
+ 
++class CharacterBlocking(BaseModel):
++    """Start / end screen position of one character."""
++
++    model_config = ConfigDict(extra="forbid", frozen=True)
++
++    speaker_key: str = Field(min_length=1)
++    start: Literal["left", "center", "right"]
++    end: Literal["left", "center", "right"] | None = None
++
++
+ class ClipSpec(BaseModel):
+     """Validated creative proposal consumed by PromptMaster, never by ComfyUI directly."""
+ 
+@@ -202,6 +212,10 @@
+     # framing above. See story/pacing_authority.py's current_progression_mode.
+     scheduled_event_ids: tuple[str, ...] = ()
+     progression_mode: Literal["ADVANCE", "BRIDGE", "EXIT"] = "ADVANCE"
++    # r5-v3.1 optional authority; omitted from dumps when unset so existing hashes do not change.
++    scene_id: str | None = Field(default=None, max_length=80, exclude_if=lambda v: v is None)
++    blocking: tuple[CharacterBlocking, ...] | None = Field(default=None, max_length=8, exclude_if=lambda v: v is None)
++    shot_plan: Literal["auto", "cut", "continuous_two_shot", "split"] | None = Field(default=None, exclude_if=lambda v: v is None)
+ 
+     @property
+     def is_silent(self) -> bool:
+diff --git a/backend/src/h3_studio/production/candidate_generation.py b/backend/src/h3_studio/production/candidate_generation.py
+--- a/backend/src/h3_studio/production/candidate_generation.py
++++ b/backend/src/h3_studio/production/candidate_generation.py
+@@ -562,8 +562,11 @@
+         f"/candidate_{candidate_number:03d}"
+     )
+ 
++    v31 = request.quality_gate_json.get("v31") or None
+     workflow = injector.build(
+         WorkflowInjectionRequest(
++            clip_frames=int(v31["frames"]) if v31 else None,
++            allow_no_references=bool(v31 and v31.get("empty_scene")),
+             profile_key=profile.key,
+             clip_index=clip.clip_index,
+             prompt=request.prompt,
+@@ -686,6 +689,13 @@
+         # geometry. New production preflight treats the missing evidence as a
+         # blocker; preparation itself remains inspectable for compatibility.
+         runtime_geometry = {"status": "UNRESOLVED"}
++    if v31 and runtime_geometry.get("output_frames"):
++        # r5-v3.1 Clips have their own length: every budget below uses the injected frames, not the template's.
++        fps = float(runtime_geometry["fps"])
++        frames = int(v31["frames"])
++        new_frames = frames - int(runtime_geometry.get("video_context_frames") or 0)
++        runtime_geometry.update(requested_duration_sec=frames / fps, output_frames=frames,
++                                effective_new_duration_sec=new_frames / fps)
+ 
+     dialogue_timing_budget: dict[str, Any] = {}
+     effective_duration = runtime_geometry.get("effective_new_duration_sec")
+@@ -701,6 +711,9 @@
+             timing = build_dialogue_timing_budget(
+                 executable_spec, effective_new_footage_sec=float(effective_duration)
+             )
++            if v31 and timing.status == "BLOCK":
++                # the r5-v3.1 compiler owns this budget (it already sized the Clip from the words or asked for a split)
++                timing = timing.model_copy(update={"status": "WARN", "split_required": False})
+             dialogue_timing_budget = timing.model_dump(mode="json")
+             if timing.status == "BLOCK":
+                 from h3_studio.production.speech_contract import build_dialogue_split_plan
+diff --git a/backend/src/h3_studio/production/candidate_retry.py b/backend/src/h3_studio/production/candidate_retry.py
+--- a/backend/src/h3_studio/production/candidate_retry.py
++++ b/backend/src/h3_studio/production/candidate_retry.py
+@@ -606,6 +606,16 @@
+         scene_transition_mode=scene_transition_mode,
+     )
+ 
++    # A recompiled prompt revision (r5-v3.1) replaces the parent's frozen prompt for later rerolls.
++    from h3_studio.planning.h3_prompt_v3.apply import apply_revision, needs_rebase, stage
++
++    revision = needs_rebase(session, parent)
++    if revision is not None:
++        try:
++            generation_request = stage(session, apply_revision(session, generation_request, revision))
++        except ValueError as exc:
++            raise CandidateRerollError(str(exc)) from exc
++
+     try:
+         prepared = prepare_candidate_generation(
+             session,
+@@ -686,7 +696,7 @@
+ 
+         references.append(reference)
+ 
+-    if not references:
++    if not references and not ((parent.qc_review_json or {}).get("v31") or {}).get("empty_scene"):
+         raise CandidateRerollError("parent candidate has no reusable references")
+ 
+     return tuple(references)
+diff --git a/backend/src/h3_studio/production/contract.py b/backend/src/h3_studio/production/contract.py
+--- a/backend/src/h3_studio/production/contract.py
++++ b/backend/src/h3_studio/production/contract.py
+@@ -119,6 +119,37 @@
+     evidence: Mapping[str, Any] | None = None,
+ ) -> ContractCheck:
+     return ContractCheck(key=key, status=status, reason=reason, evidence=dict(evidence or {}))
++
++
++_H3_PROMPT_V31 = "r5-v3.1"
++
++
++def _evaluate_v31(
++    *, clip_spec: Mapping[str, Any], quality: Mapping[str, Any], prompt_hash: str, runtime_workflow: Mapping[str, Any]
++) -> list[ContractCheck]:
++    """Version-aware SHADOW check: recompile r5-v3.1 from the server-frozen inputs and the current ClipSpec."""
++    from h3_studio.planning.h3_prompt_v3.apply import recompile_sha
++
++    try:
++        server_sha, violations, compiled = recompile_sha(dict(clip_spec), dict(quality))
++    except Exception as exc:  # fail closed
++        reason = f"H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN (r5-v3.1 recompile failed: {exc})"
++        return [_check("H3_PROMPT_CONTRACT_AUDIT", "BLOCK", reason, {"produced_via_real_compiler": False})]
++    effective = str(runtime_workflow.get("comfyui_effective_prompt_sha256") or "")
++    parity = server_sha == prompt_hash and effective in ("", prompt_hash)
++    evidence = {"produced_via_real_compiler": True, "compiler_profile": _H3_PROMPT_V31,
++                "server_recompiled_prompt_sha256": server_sha, "candidate_prompt_sha256": prompt_hash,
++                "frames": compiled["frames"]}
++    violations = violations + (["SPLIT_REQUIRED"] if compiled["split_required"] else [])
++    return [
++        _check("H3_PROMPT_SEMANTIC_COVERAGE", "BLOCK" if violations else "PASS",
++               "H3_PROMPT_SEMANTIC_COVERAGE_FAILED" if violations else "r5-v3.1 ClipSpec authority and structure verified.",
++               {"violations": violations, "prompt_profile": _H3_PROMPT_V31}),
++        _check("H3_PROMPT_CONTRACT_AUDIT", "PASS" if parity else "BLOCK",
++               "r5-v3.1 server recompile matches the submitted prompt." if parity
++               else "H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN (server-recompiled prompt does not match)",
++               evidence),
++    ]
+ 
+ 
+ def _evaluate_v3_prompt_contract_audit(
+@@ -589,6 +620,8 @@
+     reference_ok = bool(reference_authority.get("valid", False))
+     reference_errors = reference_authority.get("errors") or []
+     bindings = clip_spec.get("bindings") or []
++    if (quality.get("v31") or {}).get("empty_scene"):
++        bindings = []  # an empty scene connects no character references
+     present_subjects = set(clip_spec.get("present_subject_keys") or [])
+     if present_subjects:
+         # A bound-but-absent character has no Picture reference by design
+@@ -782,7 +815,10 @@
+         recompile_prompt_profile = str(
+             quality.get("prompt_profile") or "h3_official_clean_ref2va_v1"
+         )
+-        if recompile_prompt_profile == _H3_TIMELINE_FIRST_HYBRID_REF2VA_V3:
++        if recompile_prompt_profile == _H3_PROMPT_V31:
++            checks.extend(_evaluate_v31(clip_spec=clip_spec, quality=quality, prompt_hash=prompt_hash,
++                                        runtime_workflow=runtime_workflow))
++        elif recompile_prompt_profile == _H3_TIMELINE_FIRST_HYBRID_REF2VA_V3:
+             checks.append(
+                 _check(
+                     "H3_PROMPT_SEMANTIC_COVERAGE",
+@@ -900,192 +936,193 @@
+         # a hand-authored prompt paired with a hand-crafted audit object no
+         # longer has any way to satisfy this gate, because the gate no
+         # longer looks at the caller's audit object at all.
+-        try:
+-            from h3_studio.planning.h3_execution_prompt import project_h3_execution_prompt
+-            from h3_studio.planning.schemas import ClipSpec
+-
+-            recompile_spec = ClipSpec.model_validate(
+-                {key: value for key, value in clip_spec.items() if key in ClipSpec.model_fields}
+-            )
+-            recompile_speaker_audio_tags = dict(quality.get("speaker_audio_tags") or {})
+-            env_state = environment_authority.get("current_temporal_state")
+-            recompile_environment_authority = (
+-                dict(env_state) if isinstance(env_state, dict) and env_state else None
+-            )
+-            transition_mode = (
+-                (story_authority or {}).get("scene_transition_authority")
+-                or (story_authority or {}).get("scene_transition_mode")
+-                or quality.get("scene_transition_mode")
+-                or getattr(recompile_spec, "scene_transition_mode", None)
+-            )
+-            if transition_mode is not None and isinstance(transition_mode, str):
+-                import contextlib
+-
+-                with contextlib.suppress(Exception):
+-                    transition_mode = SceneTransitionMode(transition_mode)
+-
+-            prev_ending_state = actual_ending_authority.get("state")
+-            if transition_mode is SceneTransitionMode.NEW_SCENE_REESTABLISH:
+-                recompile_previous_approved_ending = None
+-            else:
+-                recompile_previous_approved_ending = (
+-                    dict(prev_ending_state)
+-                    if isinstance(prev_ending_state, dict) and prev_ending_state
+-                    else None
++        if str(quality.get("prompt_profile") or "") != _H3_PROMPT_V31:  # r5-v3.1 was recompiled above
++            try:
++                from h3_studio.planning.h3_execution_prompt import project_h3_execution_prompt
++                from h3_studio.planning.schemas import ClipSpec
++
++                recompile_spec = ClipSpec.model_validate(
++                    {key: value for key, value in clip_spec.items() if key in ClipSpec.model_fields}
+                 )
+-            recompile_workflow_role = _prompt_semantic_role(scope.get("workflow_role"))
+-            timeline = quality.get("continuation_prompt_timeline")
+-            timeline = timeline if isinstance(timeline, dict) else None
+-            recompile_speech_requirement = str(quality.get("speech_requirement") or "OPTIONAL")
+-            # H3 MODEL-FACING PROMPT ARCHITECTURE HARDENING (2026-09): read
+-            # back the SAME serializer-content profile candidate_adapter.py
+-            # actually used -- recompiling with a different default profile
+-            # would produce a false SHADOW_ORIGIN-style parity mismatch for
+-            # a perfectly legitimate V2 Candidate.
+-            from h3_studio.planning.h3_execution_prompt import H3_OFFICIAL_CLEAN_REF2VA_V1
+-
+-            recompile_prompt_profile = str(
+-                quality.get("prompt_profile") or H3_OFFICIAL_CLEAN_REF2VA_V1
+-            )
+-
+-            if recompile_prompt_profile == _H3_TIMELINE_FIRST_HYBRID_REF2VA_V3:
+-                # H3 MODEL-FACING PROMPT ARCHITECTURE HARDENING (2026-09),
+-                # timeline-first hybrid Composer: T2-H0A's V3 split-verification
+-                # branch. Composition is stochastic and already happened exactly
+-                # ONCE, server-side, inside candidate_adapter.py's trusted
+-                # request-preparation boundary -- this gate must NEVER
+-                # re-invoke the Composer (that would defeat the "compose once,
+-                # inside the trusted boundary" trust anchor). It instead
+-                # resolves the server-owned frozen composition from
+-                # `quality["v3_frozen_composition"]` (written only by
+-                # candidate_adapter.py, never a caller-suppliable request
+-                # field -- same trust pattern as V1/V2's own
+-                # execution_snapshot_json fields) and deterministically
+-                # re-finalizes it via `verify_v3_prompt_origin`, which also
+-                # re-derives `current_authority_packet` from the SAME
+-                # recompile_spec used above and fails closed if the
+-                # underlying dialogue/camera/reference/temporal authority has
+-                # changed since composition -- even if re-finalization would
+-                # otherwise still mechanically reproduce the submitted prompt.
+-                _v3_check = _evaluate_v3_prompt_contract_audit(
+-                    recompile_spec=recompile_spec,
+-                    quality=quality,
+-                    prompt_hash=prompt_hash,
+-                    final_prompt=final_prompt,
+-                    selected_references=selected_references,
+-                    story_authority=story_authority,
++                recompile_speaker_audio_tags = dict(quality.get("speaker_audio_tags") or {})
++                env_state = environment_authority.get("current_temporal_state")
++                recompile_environment_authority = (
++                    dict(env_state) if isinstance(env_state, dict) and env_state else None
+                 )
+-                checks.append(_v3_check)
+-            else:
+-                server_recompiled = project_h3_execution_prompt(
+-                    recompile_spec,
+-                    speaker_audio_tags=recompile_speaker_audio_tags,
+-                    environment_authority=recompile_environment_authority,
+-                    previous_approved_ending=recompile_previous_approved_ending,
+-                    workflow_role=recompile_workflow_role,
+-                    prompt_profile=recompile_prompt_profile,
+-                    sampled_duration_sec=(
+-                        timeline.get("sampled_duration_sec") if timeline else None
+-                    ),
+-                    trimmed_context_sec=(timeline.get("trimmed_context_sec") if timeline else None),
+-                    effective_new_footage_sec=(
+-                        timeline.get("effective_new_footage_sec")
+-                        if timeline
+-                        else quality.get("effective_new_footage_sec")
+-                    ),
+-                    speech_requirement=recompile_speech_requirement,
++                transition_mode = (
++                    (story_authority or {}).get("scene_transition_authority")
++                    or (story_authority or {}).get("scene_transition_mode")
++                    or quality.get("scene_transition_mode")
++                    or getattr(recompile_spec, "scene_transition_mode", None)
+                 )
+-                server_recompiled_prompt_sha256 = server_recompiled.sha256
+-                compiler_prompt_parity = (
+-                    "PASS" if server_recompiled_prompt_sha256 == prompt_hash else "FAIL"
++                if transition_mode is not None and isinstance(transition_mode, str):
++                    import contextlib
++
++                    with contextlib.suppress(Exception):
++                        transition_mode = SceneTransitionMode(transition_mode)
++
++                prev_ending_state = actual_ending_authority.get("state")
++                if transition_mode is SceneTransitionMode.NEW_SCENE_REESTABLISH:
++                    recompile_previous_approved_ending = None
++                else:
++                    recompile_previous_approved_ending = (
++                        dict(prev_ending_state)
++                        if isinstance(prev_ending_state, dict) and prev_ending_state
++                        else None
++                    )
++                recompile_workflow_role = _prompt_semantic_role(scope.get("workflow_role"))
++                timeline = quality.get("continuation_prompt_timeline")
++                timeline = timeline if isinstance(timeline, dict) else None
++                recompile_speech_requirement = str(quality.get("speech_requirement") or "OPTIONAL")
++                # H3 MODEL-FACING PROMPT ARCHITECTURE HARDENING (2026-09): read
++                # back the SAME serializer-content profile candidate_adapter.py
++                # actually used -- recompiling with a different default profile
++                # would produce a false SHADOW_ORIGIN-style parity mismatch for
++                # a perfectly legitimate V2 Candidate.
++                from h3_studio.planning.h3_execution_prompt import H3_OFFICIAL_CLEAN_REF2VA_V1
++
++                recompile_prompt_profile = str(
++                    quality.get("prompt_profile") or H3_OFFICIAL_CLEAN_REF2VA_V1
+                 )
+-                comfyui_effective_prompt_sha256 = str(
+-                    runtime_workflow.get("comfyui_effective_prompt_sha256") or ""
++
++                if recompile_prompt_profile == _H3_TIMELINE_FIRST_HYBRID_REF2VA_V3:
++                    # H3 MODEL-FACING PROMPT ARCHITECTURE HARDENING (2026-09),
++                    # timeline-first hybrid Composer: T2-H0A's V3 split-verification
++                    # branch. Composition is stochastic and already happened exactly
++                    # ONCE, server-side, inside candidate_adapter.py's trusted
++                    # request-preparation boundary -- this gate must NEVER
++                    # re-invoke the Composer (that would defeat the "compose once,
++                    # inside the trusted boundary" trust anchor). It instead
++                    # resolves the server-owned frozen composition from
++                    # `quality["v3_frozen_composition"]` (written only by
++                    # candidate_adapter.py, never a caller-suppliable request
++                    # field -- same trust pattern as V1/V2's own
++                    # execution_snapshot_json fields) and deterministically
++                    # re-finalizes it via `verify_v3_prompt_origin`, which also
++                    # re-derives `current_authority_packet` from the SAME
++                    # recompile_spec used above and fails closed if the
++                    # underlying dialogue/camera/reference/temporal authority has
++                    # changed since composition -- even if re-finalization would
++                    # otherwise still mechanically reproduce the submitted prompt.
++                    _v3_check = _evaluate_v3_prompt_contract_audit(
++                        recompile_spec=recompile_spec,
++                        quality=quality,
++                        prompt_hash=prompt_hash,
++                        final_prompt=final_prompt,
++                        selected_references=selected_references,
++                        story_authority=story_authority,
++                    )
++                    checks.append(_v3_check)
++                else:
++                    server_recompiled = project_h3_execution_prompt(
++                        recompile_spec,
++                        speaker_audio_tags=recompile_speaker_audio_tags,
++                        environment_authority=recompile_environment_authority,
++                        previous_approved_ending=recompile_previous_approved_ending,
++                        workflow_role=recompile_workflow_role,
++                        prompt_profile=recompile_prompt_profile,
++                        sampled_duration_sec=(
++                            timeline.get("sampled_duration_sec") if timeline else None
++                        ),
++                        trimmed_context_sec=(timeline.get("trimmed_context_sec") if timeline else None),
++                        effective_new_footage_sec=(
++                            timeline.get("effective_new_footage_sec")
++                            if timeline
++                            else quality.get("effective_new_footage_sec")
++                        ),
++                        speech_requirement=recompile_speech_requirement,
++                    )
++                    server_recompiled_prompt_sha256 = server_recompiled.sha256
++                    compiler_prompt_parity = (
++                        "PASS" if server_recompiled_prompt_sha256 == prompt_hash else "FAIL"
++                    )
++                    comfyui_effective_prompt_sha256 = str(
++                        runtime_workflow.get("comfyui_effective_prompt_sha256") or ""
++                    )
++                    if comfyui_effective_prompt_sha256:
++                        final_parity = (
++                            "PASS" if comfyui_effective_prompt_sha256 == prompt_hash else "FAIL"
++                        )
++                    else:
++                        final_parity = compiler_prompt_parity
++
++                    if compiler_prompt_parity == "FAIL":
++                        # Server output is authoritative, not advisory: the submitted
++                        # prompt does not match what the real compiler produces from
++                        # the backend's own typed authority for this exact request --
++                        # fail closed before running the (now moot) content audit.
++                        # This is the SHADOW_ORIGIN failure, distinct from a mere
++                        # textual/grammar defect.
++                        checks.append(
++                            _check(
++                                "H3_PROMPT_CONTRACT_AUDIT",
++                                "BLOCK",
++                                "H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN "
++                                "(server-recompiled prompt does not match the submitted prompt)",
++                                {
++                                    "produced_via_real_compiler": True,
++                                    "compiler_profile": server_recompiled.version,
++                                    "server_recompiled_prompt_sha256": server_recompiled_prompt_sha256,
++                                    "candidate_prompt_sha256": prompt_hash,
++                                    "compiler_prompt_parity": compiler_prompt_parity,
++                                },
++                            )
++                        )
++                    else:
++                        from h3_studio.planning.h3_prompt_contract_audit import (
++                            build_h3_prompt_contract_audit,
++                        )
++
++                        audit = build_h3_prompt_contract_audit(
++                            recompile_spec,
++                            server_recompiled,
++                            speech_requirement=recompile_speech_requirement,
++                            selected_references=selected_references,
++                            speaker_audio_tags=recompile_speaker_audio_tags,
++                            final_comfy_prompt_sha256=comfyui_effective_prompt_sha256 or None,
++                        )
++                        audit_blocking = list(audit.blocking_violations)
++                        if final_parity == "FAIL":
++                            audit_blocking.append("PROMPT_PARITY_MISMATCH")
++                        checks.append(
++                            _check(
++                                "H3_PROMPT_CONTRACT_AUDIT",
++                                "PASS" if not audit_blocking else "BLOCK",
++                                "H3 prompt contract audit found no blocking violations."
++                                if not audit_blocking
++                                else "H3_PROMPT_CONTRACT_AUDIT_FAILED",
++                                {
++                                    "blocking_violations": audit_blocking,
++                                    "final_prompt_parity": final_parity,
++                                    "produced_via_real_compiler": True,
++                                    "compiler_profile": server_recompiled.version,
++                                    "server_recompiled_prompt_sha256": server_recompiled_prompt_sha256,
++                                    "candidate_prompt_sha256": prompt_hash,
++                                    "compiler_prompt_parity": compiler_prompt_parity,
++                                    "comfyui_effective_prompt_sha256": comfyui_effective_prompt_sha256
++                                    or None,
++                                    "staged_audio_reference_count": audit.staged_audio_reference_count,
++                                    "mapped_audio_reference_count": audit.mapped_audio_reference_count,
++                                    "unmapped_audio_references": list(audit.unmapped_audio_references),
++                                    "camera_instruction_count": audit.camera_instruction_count,
++                                    "transition_instruction_count": audit.transition_instruction_count,
++                                    # Advisory only during burn-in -- see H3PromptContractAudit.warnings.
++                                    "warnings": list(audit.warnings),
++                                    "internal_metadata_leak": list(audit.internal_metadata_leak),
++                                },
++                            )
++                        )
++            except (
++                Exception
++            ) as exc:  # pragma: no cover - defensive: never crash the contract on an audit bug
++                checks.append(
++                    _check(
++                        "H3_PROMPT_CONTRACT_AUDIT",
++                        "BLOCK",
++                        "H3_PROMPT_CONTRACT_AUDIT_FAILED",
++                        {"error": f"{type(exc).__name__}: {exc}"},
++                    )
+                 )
+-                if comfyui_effective_prompt_sha256:
+-                    final_parity = (
+-                        "PASS" if comfyui_effective_prompt_sha256 == prompt_hash else "FAIL"
+-                    )
+-                else:
+-                    final_parity = compiler_prompt_parity
+-
+-                if compiler_prompt_parity == "FAIL":
+-                    # Server output is authoritative, not advisory: the submitted
+-                    # prompt does not match what the real compiler produces from
+-                    # the backend's own typed authority for this exact request --
+-                    # fail closed before running the (now moot) content audit.
+-                    # This is the SHADOW_ORIGIN failure, distinct from a mere
+-                    # textual/grammar defect.
+-                    checks.append(
+-                        _check(
+-                            "H3_PROMPT_CONTRACT_AUDIT",
+-                            "BLOCK",
+-                            "H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN "
+-                            "(server-recompiled prompt does not match the submitted prompt)",
+-                            {
+-                                "produced_via_real_compiler": True,
+-                                "compiler_profile": server_recompiled.version,
+-                                "server_recompiled_prompt_sha256": server_recompiled_prompt_sha256,
+-                                "candidate_prompt_sha256": prompt_hash,
+-                                "compiler_prompt_parity": compiler_prompt_parity,
+-                            },
+-                        )
+-                    )
+-                else:
+-                    from h3_studio.planning.h3_prompt_contract_audit import (
+-                        build_h3_prompt_contract_audit,
+-                    )
+-
+-                    audit = build_h3_prompt_contract_audit(
+-                        recompile_spec,
+-                        server_recompiled,
+-                        speech_requirement=recompile_speech_requirement,
+-                        selected_references=selected_references,
+-                        speaker_audio_tags=recompile_speaker_audio_tags,
+-                        final_comfy_prompt_sha256=comfyui_effective_prompt_sha256 or None,
+-                    )
+-                    audit_blocking = list(audit.blocking_violations)
+-                    if final_parity == "FAIL":
+-                        audit_blocking.append("PROMPT_PARITY_MISMATCH")
+-                    checks.append(
+-                        _check(
+-                            "H3_PROMPT_CONTRACT_AUDIT",
+-                            "PASS" if not audit_blocking else "BLOCK",
+-                            "H3 prompt contract audit found no blocking violations."
+-                            if not audit_blocking
+-                            else "H3_PROMPT_CONTRACT_AUDIT_FAILED",
+-                            {
+-                                "blocking_violations": audit_blocking,
+-                                "final_prompt_parity": final_parity,
+-                                "produced_via_real_compiler": True,
+-                                "compiler_profile": server_recompiled.version,
+-                                "server_recompiled_prompt_sha256": server_recompiled_prompt_sha256,
+-                                "candidate_prompt_sha256": prompt_hash,
+-                                "compiler_prompt_parity": compiler_prompt_parity,
+-                                "comfyui_effective_prompt_sha256": comfyui_effective_prompt_sha256
+-                                or None,
+-                                "staged_audio_reference_count": audit.staged_audio_reference_count,
+-                                "mapped_audio_reference_count": audit.mapped_audio_reference_count,
+-                                "unmapped_audio_references": list(audit.unmapped_audio_references),
+-                                "camera_instruction_count": audit.camera_instruction_count,
+-                                "transition_instruction_count": audit.transition_instruction_count,
+-                                # Advisory only during burn-in -- see H3PromptContractAudit.warnings.
+-                                "warnings": list(audit.warnings),
+-                                "internal_metadata_leak": list(audit.internal_metadata_leak),
+-                            },
+-                        )
+-                    )
+-        except (
+-            Exception
+-        ) as exc:  # pragma: no cover - defensive: never crash the contract on an audit bug
+-            checks.append(
+-                _check(
+-                    "H3_PROMPT_CONTRACT_AUDIT",
+-                    "BLOCK",
+-                    "H3_PROMPT_CONTRACT_AUDIT_FAILED",
+-                    {"error": f"{type(exc).__name__}: {exc}"},
+-                )
+-            )
+ 
+     planned = clip_spec.get("planned_ending_state")
+     planned_ending_ok = (
+diff --git a/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_22.json b/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_22.json
+--- a/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_22.json
++++ b/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_22.json
+@@ -4,6 +4,7 @@
+   "workflow_mode": "CONTINUE",
+   "template_filename": "H3_LONGFORM_REF2VA_02_CONTINUE_FULLREF_VOICELOCK_16GB.json",
+   "nodes": {
++    "clip_duration": {"node_id": 132, "class_type": "PrimitiveFloat"},
+     "prompt": {"node_id": 138, "class_type": "PrimitiveStringMultiline"},
+     "h3_reference": {"node_id": 136, "class_type": "MiniMaxH3ReferenceToVideo"},
+     "seed": {"node_id": 129, "class_type": "RandomNoise"},
+diff --git a/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_5.json b/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_5.json
+--- a/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_5.json
++++ b/backend/src/h3_studio/resources/workflow_manifests/h3_continue_voicelock_22_5.json
+@@ -4,6 +4,7 @@
+   "workflow_mode": "CONTINUE",
+   "template_filename": "H3_LONGFORM_REF2VA_02_CONTINUE_FULLREF_VOICELOCK_SPEAKER_SWITCH_5CTX_16GB.json",
+   "nodes": {
++    "clip_duration": {"node_id": 132, "class_type": "PrimitiveFloat"},
+     "prompt": {"node_id": 138, "class_type": "PrimitiveStringMultiline"},
+     "h3_reference": {"node_id": 136, "class_type": "MiniMaxH3ReferenceToVideo"},
+     "seed": {"node_id": 129, "class_type": "RandomNoise"},
+diff --git a/backend/src/h3_studio/resources/workflow_manifests/h3_start_voicelock.json b/backend/src/h3_studio/resources/workflow_manifests/h3_start_voicelock.json
+--- a/backend/src/h3_studio/resources/workflow_manifests/h3_start_voicelock.json
++++ b/backend/src/h3_studio/resources/workflow_manifests/h3_start_voicelock.json
+@@ -4,6 +4,7 @@
+   "workflow_mode": "START",
+   "template_filename": "H3_LONGFORM_REF2VA_01_START_FULLREF_VOICELOCK_16GB.json",
+   "nodes": {
++    "clip_duration": {"node_id": 132, "class_type": "PrimitiveFloat"},
+     "prompt": {"node_id": 138, "class_type": "PrimitiveStringMultiline"},
+     "h3_reference": {"node_id": 136, "class_type": "MiniMaxH3ReferenceToVideo"},
+     "seed": {"node_id": 129, "class_type": "RandomNoise"},
+diff --git a/backend/src/h3_studio/workflows/injector.py b/backend/src/h3_studio/workflows/injector.py
+--- a/backend/src/h3_studio/workflows/injector.py
++++ b/backend/src/h3_studio/workflows/injector.py
+@@ -1,5 +1,7 @@
+ # backend/src/h3_studio/workflows/injector.py
+ from __future__ import annotations
++
++import re
+ 
+ import hashlib
+ import json
+@@ -72,6 +74,8 @@
+     silence_audio_path: str | None = None
+     ref_image_size: Literal["match", "max"] | None = None
+     scene_transition_mode: SceneTransitionMode | None = None
++    clip_frames: int | None = Field(default=None, ge=5)
++    allow_no_references: bool = False  # r5-v3.1 empty scenes (people_policy=empty)
+ 
+     @model_validator(mode="after")
+     def validate_text_and_paths(self) -> WorkflowInjectionRequest:
+@@ -104,6 +108,10 @@
+         api = ui_workflow_to_api(loaded.clone_document())
+ 
+         self._set(api, manifest, "prompt", "value", request.prompt.strip())
++        if request.clip_frames is not None:
++            if (request.clip_frames - 5) % 17 or "clip_duration" not in manifest.nodes:
++                raise WorkflowInjectionError("clip length override requires a 17k+5 value and a clip_duration node")
++            self._set(api, manifest, "clip_duration", "value", request.clip_frames / 24)
+         self._set(api, manifest, "seed", "noise_seed", request.seed)
+         self._set(api, manifest, "save_video", "filename_prefix", request.output_prefix)
+         self._set(api, manifest, "save_latent", "filename_prefix", request.latent_prefix)
+@@ -326,9 +334,9 @@
+     def _validate_request(
+         self, request: WorkflowInjectionRequest, manifest: SemanticManifest
+     ) -> None:
+-        if not request.references:
++        if not request.references and not request.allow_no_references:
+             raise WorkflowInjectionError("at least one reference is required")
+-        if not any(
++        if request.references and not any(
+             ref.slot_kind in {ReferenceSlotKind.PICTURE, ReferenceSlotKind.VIDEO}
+             for ref in request.references
+         ):
+@@ -481,6 +489,12 @@
+                     raise WorkflowInjectionError("LOAD clip index invariant failed")
+             if video_context is None or audio_context is None:
+                 raise WorkflowInjectionError("CONTINUE context values are required")
++        # ComfyUI Autogrow inputs must use flat dotted keys; a nested form silently drops references (issue #15667).
++        for key, value in api[str(manifest.nodes["h3_reference"].node_id)]["inputs"].items():
++            if key.startswith(("ref_images", "ref_audios")) and not (
++                re.fullmatch(r"ref_images\.ref_image_\d+|ref_audios\.ref_audio_\d+", key) and isinstance(value, list)
++            ):
++                raise WorkflowInjectionError(f"reference input must use a flat key: {key}")
+ 
+ 
+ def _compact_index_ranks(
+diff --git a/backend/migrations/versions/g6h7i8j9k0l1_prompt_compiler_v31.py b/backend/migrations/versions/g6h7i8j9k0l1_prompt_compiler_v31.py
+new file mode 100644
+--- /dev/null
++++ b/backend/migrations/versions/g6h7i8j9k0l1_prompt_compiler_v31.py
+@@ -0,0 +1,77 @@
++"""Add the r5-v3.1 prompt compiler tables (character/scene registry, Episode switch, Clip prompt revisions).
++
++Additive only: no existing table or row is changed. Downgrade drops just these four tables.
++"""
++
++from collections.abc import Sequence
++
++import sqlalchemy as sa
++from alembic import op
++
++revision: str = "g6h7i8j9k0l1"
++down_revision: str | None = "f5g6h7i8j9k0"
++branch_labels: str | Sequence[str] | None = None
++depends_on: str | Sequence[str] | None = None
++
++
++def _stamps() -> list[sa.Column]:
++    return [sa.Column(n, sa.DateTime(), server_default=sa.func.now(), nullable=False) for n in ("created_at", "updated_at")]
++
++
++def upgrade() -> None:
++    project = lambda: sa.Column("project_id", sa.Uuid(), sa.ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True)  # noqa: E731
++    op.create_table(
++        "prompt_characters", project(),
++        sa.Column("speaker_key", sa.String(40), primary_key=True),
++        sa.Column("character_id", sa.String(80), nullable=False),
++        sa.Column("display_name", sa.String(120), nullable=False),
++        sa.Column("possessive", sa.String(12), nullable=False),
++        sa.Column("appearance_text", sa.Text(), nullable=False),
++        sa.Column("identity_marker", sa.String(200), nullable=False),
++        sa.Column("appearance_status", sa.String(16), nullable=False),
++        sa.Column("picture_reference_id", sa.Uuid(), nullable=False),
++        sa.Column("original_audio_reference_id", sa.Uuid()),
++        sa.Column("derived_audio_reference_id", sa.Uuid()),
++        sa.Column("derived_audio_sha256", sa.String(64)),
++        *_stamps(),
++    )
++    op.create_table(
++        "prompt_scenes", project(),
++        sa.Column("scene_id", sa.String(80), primary_key=True),
++        *[sa.Column(n, sa.Text(), nullable=False) for n in ("location", "time_of_day", "lighting", "landmarks", "ambience")],
++        sa.Column("people_policy", sa.String(16), nullable=False),
++        sa.Column("default_blocking_json", sa.JSON(), nullable=False),
++        sa.Column("reference_image_id", sa.Uuid()),
++        sa.Column("reference_image_enabled", sa.Boolean(), nullable=False),
++        sa.Column("source_note", sa.Text(), nullable=False),
++        *_stamps(),
++    )
++    op.create_table(
++        "episode_prompt_settings",
++        sa.Column("episode_id", sa.Uuid(), sa.ForeignKey("episodes.id", ondelete="CASCADE"), primary_key=True),
++        sa.Column("prompt_compiler", sa.String(8), nullable=False),
++        sa.Column("default_scene_id", sa.String(80)),
++        sa.Column("options_json", sa.JSON(), nullable=False),
++        *_stamps(),
++    )
++    op.create_table(
++        "clip_prompt_revisions",
++        sa.Column("id", sa.Uuid(), primary_key=True),
++        sa.Column("clip_id", sa.Uuid(), sa.ForeignKey("clips.id", ondelete="CASCADE"), nullable=False),
++        sa.Column("revision", sa.Integer(), nullable=False),
++        sa.Column("compiler_version", sa.String(32), nullable=False),
++        sa.Column("source_candidate_id", sa.Uuid(), nullable=False),
++        sa.Column("scene_id", sa.String(80)),
++        sa.Column("overrides_json", sa.JSON(), nullable=False),
++        sa.Column("prompt", sa.Text(), nullable=False),
++        sa.Column("prompt_sha256", sa.String(64), nullable=False),
++        sa.Column("compile_log_json", sa.JSON(), nullable=False),
++        *_stamps(),
++        sa.UniqueConstraint("clip_id", "revision", name="clip_prompt_revision_number"),
++    )
++    op.create_index("ix_clip_prompt_revisions_clip_id", "clip_prompt_revisions", ["clip_id"])
++
++
++def downgrade() -> None:
++    for table in ("clip_prompt_revisions", "episode_prompt_settings", "prompt_scenes", "prompt_characters"):
++        op.drop_table(table)
+diff --git a/backend/src/h3_studio/api/routes/prompt_v3.py b/backend/src/h3_studio/api/routes/prompt_v3.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/h3_studio/api/routes/prompt_v3.py
+@@ -0,0 +1,211 @@
++"""Registry, Episode switch and recompile endpoints for the r5-v3.1 prompt compiler."""
++
++from __future__ import annotations
++
++import uuid
++from dataclasses import dataclass
++from typing import Any, Literal
++
++from fastapi import APIRouter, HTTPException, Request
++from pydantic import BaseModel, ConfigDict, Field
++from sqlalchemy import select
++
++from h3_studio.db.models import (
++    Candidate,
++    Clip,
++    ClipPromptRevision,
++    Episode,
++    EpisodePromptSetting,
++    Project,
++    PromptCharacter,
++    PromptScene,
++    Reference,
++)
++from h3_studio.planning.h3_prompt_v3.apply import apply_v31
++from h3_studio.planning.h3_prompt_v3.compiler import COMPILER_VERSION, V31Error
++from h3_studio.planning.schemas import CharacterBlocking
++
++router = APIRouter(tags=["prompt-v3"])
++
++
++class CharacterRequest(BaseModel):
++    model_config = ConfigDict(extra="forbid", frozen=True)
++    character_id: str = Field(min_length=1, max_length=80)
++    display_name: str = Field(min_length=1, max_length=120)
++    possessive: Literal["his", "her", "their", "its"]
++    appearance_text: str = Field(min_length=1)
++    identity_marker: str = Field(min_length=1, max_length=200)
++    appearance_status: Literal["draft", "approved"] = "draft"
++    picture_reference_id: uuid.UUID
++    original_audio_reference_id: uuid.UUID | None = None
++    derived_audio_reference_id: uuid.UUID | None = None
++
++
++class SceneRequest(BaseModel):
++    model_config = ConfigDict(extra="forbid", frozen=True)
++    location: str = ""
++    time_of_day: str = ""
++    lighting: str = ""
++    landmarks: str = ""
++    ambience: str = ""
++    people_policy: Literal["empty", "extras_allowed", "cast_only"] = "cast_only"
++    default_blocking: dict[str, Literal["left", "center", "right"]] = Field(default_factory=dict)
++    reference_image_id: uuid.UUID | None = None
++    reference_image_enabled: bool = False
++    source_note: str = ""
++
++
++class OptionsRequest(BaseModel):
++    """Experiment knobs; the defaults are the production behaviour."""
++
++    model_config = ConfigDict(extra="forbid", frozen=True)
++    numbering: Literal["speaking", "roster"] = "speaking"
++    reference_audio: Literal["derived", "original"] = "derived"
++
++
++class EpisodeSettingRequest(BaseModel):
++    model_config = ConfigDict(extra="forbid", frozen=True)
++    prompt_compiler: Literal["off", "v3"]
++    default_scene_id: str | None = None
++    options: OptionsRequest = OptionsRequest()
++
++
++class RecompileRequest(BaseModel):
++    model_config = ConfigDict(extra="forbid", frozen=True)
++    source_candidate_id: uuid.UUID | None = None
++    scene_id: str | None = None
++    blocking: tuple[CharacterBlocking, ...] | None = None
++    shot_plan: Literal["auto", "cut", "continuous_two_shot", "split"] | None = None
++
++
++@dataclass(frozen=True, slots=True)
++class _Source:
++    clip_id: uuid.UUID
++    workflow_profile_id: uuid.UUID
++    workflow_role: Any
++    video_context: int | None
++    clip_spec_json: dict[str, Any]
++    references: tuple[Any, ...]
++    quality_gate_json: dict[str, Any]
++    production_contract_json: dict[str, Any] | None
++    prompt: str
++
++
++def _row(item: Any) -> dict[str, Any]:
++    return {c.name: getattr(item, c.name) for c in item.__table__.columns}
++
++
++@router.get("/projects/{project_id}/prompt-registry")
++def get_registry(project_id: uuid.UUID, request: Request) -> dict[str, object]:
++    with request.app.state.session_factory() as session:
++        return {
++            "characters": [_row(c) for c in session.scalars(select(PromptCharacter).where(PromptCharacter.project_id == project_id))],
++            "scenes": [_row(s) for s in session.scalars(select(PromptScene).where(PromptScene.project_id == project_id))],
++        }
++
++
++@router.put("/projects/{project_id}/prompt-registry/characters/{speaker_key}")
++def put_character(project_id: uuid.UUID, speaker_key: str, payload: CharacterRequest, request: Request) -> dict[str, object]:
++    with request.app.state.session_factory() as session:
++        if session.get(Project, project_id) is None:
++            raise HTTPException(404, "project does not exist")
++        values = payload.model_dump()
++        digest = None
++        for field in ("picture_reference_id", "original_audio_reference_id", "derived_audio_reference_id"):
++            if values[field] is None:
++                continue
++            reference = session.get(Reference, values[field])
++            if reference is None or reference.project_id != project_id:
++                raise HTTPException(422, f"{field} is not a reference of this project")
++            if field == "derived_audio_reference_id":
++                digest = reference.checksum
++        row = session.get(PromptCharacter, (project_id, speaker_key))
++        if row is None:
++            row = PromptCharacter(project_id=project_id, speaker_key=speaker_key)
++            session.add(row)
++        for key, value in values.items():
++            setattr(row, key, value)
++        row.derived_audio_sha256 = digest
++        session.commit()
++        return _row(row)
++
++
++@router.put("/projects/{project_id}/prompt-registry/scenes/{scene_id}")
++def put_scene(project_id: uuid.UUID, scene_id: str, payload: SceneRequest, request: Request) -> dict[str, object]:
++    with request.app.state.session_factory() as session:
++        if session.get(Project, project_id) is None:
++            raise HTTPException(404, "project does not exist")
++        row = session.get(PromptScene, (project_id, scene_id))
++        if row is None:
++            row = PromptScene(project_id=project_id, scene_id=scene_id)
++            session.add(row)
++        values = payload.model_dump()
++        row.default_blocking_json = values.pop("default_blocking")
++        for key, value in values.items():
++            setattr(row, key, value)
++        session.commit()
++        return _row(row)
++
++
++@router.put("/episodes/{episode_id}/prompt-compiler")
++def put_episode_setting(episode_id: uuid.UUID, payload: EpisodeSettingRequest, request: Request) -> dict[str, object]:
++    with request.app.state.session_factory() as session:
++        if session.get(Episode, episode_id) is None:
++            raise HTTPException(404, "episode does not exist")
++        row = session.get(EpisodePromptSetting, episode_id)
++        if row is None:
++            row = EpisodePromptSetting(episode_id=episode_id)
++            session.add(row)
++        row.prompt_compiler = payload.prompt_compiler
++        row.default_scene_id = payload.default_scene_id
++        row.options_json = payload.options.model_dump()
++        session.commit()
++        return _row(row)
++
++
++@router.post("/clips/{clip_id}/recompile-prompt", status_code=201)
++def recompile_prompt(clip_id: uuid.UUID, payload: RecompileRequest, request: Request) -> dict[str, object]:
++    """Store a new r5-v3.1 prompt revision for one Clip. Nothing is overwritten and nothing is rendered."""
++    from h3_studio.production.candidate_retry import (
++        CandidateRerollError,
++        _references_from_parent,
++        production_contract_input_from_parent,
++    )
++
++    with request.app.state.session_factory() as session:
++        clip = session.get(Clip, clip_id)
++        if clip is None:
++            raise HTTPException(404, "clip does not exist")
++        query = select(Candidate).where(Candidate.clip_id == clip_id)
++        if payload.source_candidate_id:
++            query = query.where(Candidate.id == payload.source_candidate_id)
++        source = session.scalar(query.order_by(Candidate.candidate_number.desc()).limit(1))
++        if source is None or source.workflow_profile_id is None:
++            raise HTTPException(409, "clip has no source candidate to recompile")
++        overrides = {k: v for k, v in payload.model_dump(mode="json").items() if k in ("blocking", "shot_plan") and v}
++        try:
++            applied = apply_v31(
++                session,
++                _Source(
++                    clip_id=clip_id, workflow_profile_id=source.workflow_profile_id, workflow_role=None,
++                    video_context=source.video_context, clip_spec_json=dict(source.clip_spec_json),
++                    references=_references_from_parent(source), quality_gate_json=dict(source.qc_review_json or {}),
++                    production_contract_json=production_contract_input_from_parent(source), prompt=source.final_prompt or "",
++                ),
++                overrides=overrides,
++                scene_override=payload.scene_id,
++            )
++        except (V31Error, CandidateRerollError) as exc:
++            raise HTTPException(422, str(exc)) from exc
++        latest = session.scalar(select(ClipPromptRevision.revision).where(ClipPromptRevision.clip_id == clip_id)
++                                .order_by(ClipPromptRevision.revision.desc()).limit(1))
++        revision = ClipPromptRevision(
++            clip_id=clip_id, revision=(latest or 0) + 1, compiler_version=COMPILER_VERSION, source_candidate_id=source.id,
++            scene_id=payload.scene_id, overrides_json=overrides, prompt=applied.prompt,
++            prompt_sha256=applied.quality_gate_json["prompt_sha256"], compile_log_json=applied.quality_gate_json["v31"],
++        )
++        session.add(revision)
++        session.commit()
++        return {"clip_id": str(clip_id), "revision": revision.revision, "compiler_version": COMPILER_VERSION,
++                "source_candidate_id": str(source.id), "prompt_sha256": revision.prompt_sha256, "prompt": revision.prompt,
++                "compile": revision.compile_log_json}
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/__init__.py b/backend/src/h3_studio/planning/h3_prompt_v3/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/__init__.py
+@@ -0,0 +1,11 @@
++"""H3 prompt compiler r5-v3.1 (official six-section Ref2VA format), opt-in per episode."""
++
++from h3_studio.planning.h3_prompt_v3.compiler import (
++    COMPILER_VERSION,
++    V31Error,
++    compile_v31,
++    legal_frames,
++)
++from h3_studio.planning.h3_prompt_v3.coverage import check_v31
++
++__all__ = ["COMPILER_VERSION", "V31Error", "check_v31", "compile_v31", "legal_frames"]
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+@@ -0,0 +1,271 @@
++"""Opt-in bridge between the existing candidate pipeline and the r5-v3.1 compiler.
++
++``maybe_apply_v31`` returns the SAME request object unless the Episode switch is "v3" or the Clip has a recompiled
++prompt revision, so the default path is untouched. Registry data is frozen into ``quality_gate_json["v31_inputs"]``;
++the submission contract recompiles from that plus the ClipSpec and compares hashes.
++"""
++
++from __future__ import annotations
++
++import hashlib
++import json
++import subprocess
++import uuid
++from dataclasses import replace
++from typing import Any
++
++from sqlalchemy import select
++from sqlalchemy.orm import Session
++
++from h3_studio.core.config import get_settings
++from h3_studio.db.models import (
++    Candidate,
++    Clip,
++    ClipPromptRevision,
++    EpisodePromptSetting,
++    PromptCharacter,
++    PromptScene,
++    Reference,
++    WorkflowProfile,
++)
++from h3_studio.domain.enums import ClipStatus, ReferenceSlotKind, WorkflowMode, WorkflowRole
++from h3_studio.domain.state_machine import assert_clip_transition
++from h3_studio.planning.h3_execution_prompt import H3ExecutionPromptResult
++from h3_studio.planning.h3_prompt_v3.compiler import COMPILER_VERSION, V31Error, compile_v31
++from h3_studio.planning.h3_prompt_v3.coverage import check_v31
++
++TEMPLATE_FRAMES = 124
++OVERRIDE_FIELDS = ("scene_id", "blocking", "shot_plan")
++
++
++def _sha(text: str) -> str:
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def _active_revision(session: Session, clip_id: uuid.UUID) -> ClipPromptRevision | None:
++    return session.scalar(select(ClipPromptRevision).where(ClipPromptRevision.clip_id == clip_id)
++                          .order_by(ClipPromptRevision.revision.desc()).limit(1))
++
++
++def episode_compiler(session: Session, episode_id: uuid.UUID) -> str:
++    row = session.get(EpisodePromptSetting, episode_id)
++    return row.prompt_compiler if row else get_settings().prompt_compiler
++
++
++def _audio_seconds(reference: Reference) -> float:
++    path = get_settings().resolved_project_root / str(reference.managed_path)
++    done = subprocess.run([get_settings().ffprobe_path, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
++                           str(path)], capture_output=True, text=True, timeout=30)
++    if done.returncode:
++        raise V31Error("VOICE_REFERENCE_UNREADABLE", reference.key)
++    return round(float(done.stdout.strip()), 3)
++
++
++def _previous_blocking(session: Session, clip: Clip) -> dict[str, str]:
++    if clip.clip_index <= 1:
++        return {}
++    previous = session.scalar(select(Clip).where(Clip.episode_id == clip.episode_id, Clip.clip_index == clip.clip_index - 1))
++    if previous is None or previous.canonical_candidate_id is None:
++        return {}
++    candidate = session.get(Candidate, previous.canonical_candidate_id)
++    compiled = ((candidate.qc_review_json or {}) if candidate else {}).get("v31") or {}
++    return dict(compiled.get("end_blocking") or {})
++
++
++def build_inputs(session: Session, clip: Clip, spec: dict, *, mode: str, context_frames: int,
++                 scene_override: str | None = None) -> tuple[dict, dict[str, PromptCharacter], dict[str, Reference]]:
++    """Resolve registry authority for one Clip into the frozen compiler inputs."""
++    episode = clip.episode
++    setting = session.get(EpisodePromptSetting, episode.id)
++    settings = dict((setting.options_json if setting else None) or {})
++    characters = list(session.scalars(select(PromptCharacter).where(PromptCharacter.project_id == episode.project_id)
++                                      .order_by(PromptCharacter.speaker_key)))
++    scene_key = scene_override or spec.get("scene_id") or (setting.default_scene_id if setting else None)
++    scene = session.scalar(select(PromptScene).where(PromptScene.project_id == episode.project_id,
++                                                     PromptScene.scene_id == scene_key)) if scene_key else None
++    if scene is None:
++        raise V31Error("SCENE_AUTHORITY_MISSING", f"scene_id={scene_key!r}")
++    use_original = settings.get("reference_audio") == "original"
++    voices: dict[str, Reference] = {}
++    for char in characters:
++        ref_id = char.original_audio_reference_id if use_original else char.derived_audio_reference_id
++        reference = session.get(Reference, ref_id) if ref_id else None
++        if reference is not None:
++            voices[char.speaker_key] = reference
++    inputs = {
++        "characters": [
++            {"character_id": c.character_id, "speaker_key": c.speaker_key, "name": c.display_name, "possessive": c.possessive,
++             "appearance": c.appearance_text, "marker": c.identity_marker, "appearance_status": c.appearance_status}
++            for c in characters
++        ],
++        "scene": {"scene_id": scene.scene_id, "location": scene.location, "time_of_day": scene.time_of_day,
++                  "lighting": scene.lighting, "landmarks": scene.landmarks, "ambience": scene.ambience,
++                  "people_policy": scene.people_policy, "default_blocking": dict(scene.default_blocking_json or {})},
++        "mode": mode,
++        "planned_frames": TEMPLATE_FRAMES,
++        "context_frames": context_frames,
++        "previous_blocking": _previous_blocking(session, clip),
++        "settings": {"numbering": settings.get("numbering") or "speaking", "allow_long_reference": use_original},
++        "voice_seconds": {k: _audio_seconds(v) for k, v in voices.items()},
++    }
++    return inputs, {c.speaker_key: c for c in characters}, voices
++
++
++def _compile_spec(clip_spec_json: dict) -> dict:
++    return json.loads(json.dumps(clip_spec_json))
++
++
++def compile_checked(spec: dict, inputs: dict) -> dict:
++    compiled = compile_v31(spec, inputs)
++    if compiled["split_required"]:
++        raise V31Error("SPLIT_REQUIRED", "; ".join(compiled["split_reasons"]))
++    failures = check_v31(spec, compiled)
++    if failures:
++        raise V31Error("V31_COVERAGE_FAILED", ", ".join(failures))
++    return compiled
++
++
++def apply_v31(session: Session, request: Any, *, overrides: dict | None = None, scene_override: str | None = None) -> Any:
++    """Return a new CandidateGenerationRequest whose prompt, bindings, references and length come from r5-v3.1."""
++    clip = session.get(Clip, request.clip_id)
++    profile = session.get(WorkflowProfile, request.workflow_profile_id)
++    role = request.workflow_role
++    continues = role in (WorkflowRole.CONTINUE, WorkflowRole.SPEAKER_FIX) or (role is None and profile.mode is WorkflowMode.CONTINUE)
++    spec = _compile_spec(request.clip_spec_json)
++    spec.update({k: v for k, v in (overrides or {}).items() if k in OVERRIDE_FIELDS and v is not None})
++    inputs, characters, voices = build_inputs(session, clip, spec, mode="CONTINUE" if continues else "START",
++                                              context_frames=request.video_context or 22, scene_override=scene_override)
++    compiled = compile_checked(spec, inputs)
++
++    # references: pictures keep the preset's rows, renumbered to the compiled Subject order; voices come from the registry
++    old = tuple(request.references)
++    if any(r.slot_kind not in (ReferenceSlotKind.PICTURE, ReferenceSlotKind.AUDIO) for r in old):
++        raise V31Error("UNSUPPORTED_REFERENCE_KIND", "r5-v3.1 handles picture and voice references only")
++    new_refs = []
++    for b in compiled["bindings"]:
++        char = characters[b["speaker_key"]]
++        picture = session.get(Reference, char.picture_reference_id)
++        if picture is None:
++            raise V31Error("PICTURE_REFERENCE_MISSING", char.display_name)
++        template = next((r for r in old if r.slot_kind is ReferenceSlotKind.PICTURE and r.reference_id == str(picture.id)), None) \
++            or next((r for r in old if r.slot_kind is ReferenceSlotKind.PICTURE
++                     and (r.speaker_key == b["speaker_key"] or (r.subject_key or "").casefold() == char.character_id.casefold())), None)
++        if template is None:
++            raise V31Error("PICTURE_REFERENCE_MISSING", f"{char.display_name} is not part of the resolved reference set")
++        new_refs.append(template.model_copy(update={
++            "slot_index": b["picture_slot"], "reference_id": str(picture.id), "reference_version": picture.version,
++            "checksum": picture.checksum, "input_path": picture.managed_path}))
++    for b in sorted((b for b in compiled["bindings"] if b["audio"]), key=lambda item: item["audio"]):
++        voice = voices[b["speaker_key"]]
++        template = next((r for r in old if r.slot_kind is ReferenceSlotKind.AUDIO and r.speaker_key == b["speaker_key"]), None)
++        if template is None:
++            raise V31Error("VOICE_REFERENCE_MISSING", f"{b['character_id']} is not part of the resolved reference set")
++        new_refs.append(template.model_copy(update={
++            "slot_index": b["audio"], "reference_id": str(voice.id), "reference_version": voice.version,
++            "checksum": voice.checksum, "input_path": voice.managed_path, "is_primary_voice": True}))
++
++    # ClipSpec bindings follow the compiled numbering so the reference / voice authority checks prove the same mapping
++    bound = {b["speaker_key"]: b for b in compiled["bindings"]}
++    spare = len(bound)
++    bindings = []
++    for binding in spec.get("bindings") or []:
++        b = bound.get(binding["speaker_key"])
++        item = dict(binding)
++        if b:
++            item["subject_index"], item["picture_slot_indexes"] = b["subject"], [b["picture_slot"]]
++        else:
++            spare += 1
++            item["subject_index"], item["picture_slot_indexes"] = spare, []
++        item["audio_slot_index"] = (b["audio"] if b and b["audio"] else item["subject_index"] + 10)
++        bindings.append(item)
++    spec["bindings"] = bindings
++
++    prompt = compiled["prompt"]
++    tags = {k: f"<Audio {b['audio']}>" for k, b in bound.items() if b["sx"]}
++    turns = spec.get("dialogue_turns") or []
++    result = H3ExecutionPromptResult(
++        version=COMPILER_VERSION, prompt_profile=COMPILER_VERSION, text=prompt, sha256=_sha(prompt),
++        mode="SPEECH" if turns else "SILENT", active_speakers=tuple(tags), active_audio_slots=tuple(bound[k]["audio"] for k in tags),
++        dialogue_occurrences={str(t.get("order")): 1 for t in turns},
++        dialogue_sha256=str(request.quality_gate_json.get("dialogue_sha256") or _sha("\n".join(t["text"] for t in turns))),
++    )
++    summary = {k: v for k, v in compiled.items() if k != "prompt"}
++    quality = dict(request.quality_gate_json)
++    quality.update({
++        "prompt_profile": COMPILER_VERSION, "prompt_sha256": result.sha256, "h3_execution_prompt_sha256": result.sha256,
++        "h3_execution_prompt": result.model_dump(mode="json"), "speaker_audio_tags": tags, "v3_frozen_composition": None,
++        "v31": summary, "v31_inputs": inputs,
++        "h3_prompt_semantic_coverage": {"profile": COMPILER_VERSION, "violations": []},
++        "h3_prompt_contract_audit": {"profile": COMPILER_VERSION, "checked_at_submission": True},
++        "h3_prompt_provenance": {"h3_prompt_mode": result.mode, "official_prompt_spec_version": COMPILER_VERSION},
++    })
++    audio_contract = dict(quality.get("audio_contract") or {})
++    audio_contract.update({"active_audio_slot_indexes": sorted(bound[k]["audio"] for k in tags),
++                           "primary_voice_slots": {k: bound[k]["audio"] for k in tags}})
++    quality["audio_contract"] = audio_contract
++    contract = dict(request.production_contract_json or {})
++    contract["speaker_voice_authority"] = {"valid": True, "bindings": tags}
++    clip_spec_json = dict(request.clip_spec_json)
++    clip_spec_json.update({"bindings": bindings, **{k: spec[k] for k in OVERRIDE_FIELDS if spec.get(k) is not None}})
++    return replace(request, prompt=prompt, references=tuple(new_refs), quality_gate_json=quality,
++                   production_contract_json=contract, clip_spec_json=clip_spec_json)
++
++
++def uses_v31(session: Session, clip_id: uuid.UUID) -> bool:
++    clip = session.get(Clip, clip_id)
++    if clip is None:
++        return False
++    return _active_revision(session, clip.id) is not None or episode_compiler(session, clip.episode_id) == "v3"
++
++
++def promote_planned(session: Session, clip_id: uuid.UUID) -> None:
++    """Switch-on only: a hand-planned Clip may enter PROMPT_READY (a legal state-machine step) once its prompt compiled."""
++    clip = session.get(Clip, clip_id)
++    if clip is not None and clip.status is ClipStatus.PLANNED and uses_v31(session, clip_id):
++        assert_clip_transition(clip.status, ClipStatus.PROMPT_READY)
++        clip.status = ClipStatus.PROMPT_READY
++        session.flush()
++
++
++def maybe_apply_v31(session: Session, request: Any) -> Any:
++    """Switch off and no recompiled revision -> the very same object (legacy behaviour)."""
++    clip = session.get(Clip, request.clip_id)
++    if clip is None:
++        return request
++    revision = _active_revision(session, clip.id)
++    if revision is None and episode_compiler(session, clip.episode_id) != "v3":
++        return request
++    return apply_revision(session, request, revision) if revision else apply_v31(session, request)
++
++
++def apply_revision(session: Session, request: Any, revision: ClipPromptRevision) -> Any:
++    applied = apply_v31(session, request, overrides=dict(revision.overrides_json or {}), scene_override=revision.scene_id)
++    quality = dict(applied.quality_gate_json)
++    quality["v31_revision"] = {"id": str(revision.id), "revision": revision.revision}
++    return replace(applied, quality_gate_json=quality)
++
++
++def needs_rebase(session: Session, parent: Candidate) -> ClipPromptRevision | None:
++    """A reroll uses a recompiled revision that is newer than what the parent Candidate was built from."""
++    revision = _active_revision(session, parent.clip_id)
++    if revision is None:
++        return None
++    used = ((parent.qc_review_json or {}).get("v31_revision") or {}).get("revision")
++    return revision if used != revision.revision else None
++
++
++def stage(session: Session, request: Any) -> Any:
++    from h3_studio.production.reference_staging import stage_reference_injections
++
++    settings = get_settings()
++    staged = stage_reference_injections(session, request.references, project_root=settings.resolved_project_root,
++                                        input_root=settings.comfyui_input_root)
++    return replace(request, references=staged.references,
++                   reference_staging_json={"required": len(staged.records), "staged": len(staged.records),
++                                           "ready": staged.ready, "references": list(staged.records)})
++
++
++def recompile_sha(spec: dict, quality: dict) -> tuple[str, list[str], dict]:
++    """Server-side recompile for the submission contract."""
++    compiled = compile_v31(spec, quality["v31_inputs"])
++    return _sha(compiled["prompt"].strip()), check_v31(spec, compiled), compiled
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/budget.py b/backend/src/h3_studio/planning/h3_prompt_v3/budget.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/budget.py
+@@ -0,0 +1,20 @@
++"""Who owns the dialogue time budget for the request being built.
++
++Default False: the legacy fixed-template budget applies unchanged. For Episodes switched to r5-v3.1 the compiler sizes
++the Clip from the words (or reports split_required), so the legacy block must not run first.
++"""
++
++from collections.abc import Iterator
++from contextlib import contextmanager
++from contextvars import ContextVar
++
++COMPILER_OWNS_TIMING: ContextVar[bool] = ContextVar("h3_v31_owns_timing", default=False)
++
++
++@contextmanager
++def compiler_owns_timing(active: bool) -> Iterator[None]:
++    token = COMPILER_OWNS_TIMING.set(active)
++    try:
++        yield
++    finally:
++        COMPILER_OWNS_TIMING.reset(token)
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py b/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
+@@ -0,0 +1,382 @@
++"""Pure r5-v3.1 compiler: (ClipSpec dict, frozen inputs) -> prompt, frames, binding log. No I/O, no clock.
++
++Per Clip bindings: <Subject k> follows speaking order then silent present characters; (Sx) follows the order of
++actual vocal events (MiniMax ref-en.txt section 5); <Audio n> = n = x and ref_audios.ref_audio_{n-1}; <Picture k>
++belongs to <Subject k>. ``settings.numbering == "roster"`` (experiment only) keeps registry order instead.
++Free text from the ClipSpec is rewritten, never copied blindly; every removal is logged. Nothing about a place, a
++look or a screen side is invented here: all of it comes from ``inputs``.
++"""
++
++from __future__ import annotations
++
++import math
++import re
++from typing import Any
++
++COMPILER_VERSION = "r5-v3.1"
++FPS = 24
++MIN_FRAMES, MAX_FRAMES = 73, 141
++SEC_PER_WORD, BREATH, HEAD, TAIL = 0.25, 0.4, 0.3, 1.0
++MIN_TURN_SEC, MAX_SPEAKER_CHANGES = 0.6, 3
++REF_MIN_SEC, REF_MAX_SEC, REF_TOTAL_SEC = 2.0, 15.0, 15.0
++
++NEGATION = re.compile(r"\b(no|not|never|none|nothing|nobody|without|avoid|cannot|can't|don't|doesn't|isn't|aren't|neither|nor)\b", re.I)
++PLANNING = re.compile(r"\b(canonical|clip|continuity|scene_continuity|authorized|prior|boundary|establishing|tool|director|purpose|"
++                      r"audience|beat|dialogue|tail|silent|silence|silently|reestablishment)\b", re.I)
++SPEECH_VERB = re.compile(r"\b(speak\w*|say\w*|said|ask\w*|answer\w*|repl\w+|question\w*|affirm\w*|press\w+|tell\w*|talk\w*|call\w*|"
++                         r"shout\w*|whisper\w*|exclaim\w*|explain\w*|describ\w*|promis\w*|confirm\w*|respond\w*|greet\w*|laugh\w*|"
++                         r"voice\w*|word\w*|line|lines|conversation|chat\w*|mention\w*|recount\w*|shar(?:e|es|ing))\b", re.I)
++DELIVERY = {"FAST_URGENT": "quickly and urgently", "SLOW_DELIBERATE": "slowly and deliberately"}
++POSITIVE_REWRITES = [
++    (re.compile(r",?\s*without (articulating|speaking|vocalizing)", re.I), ""),
++    (re.compile(r"\bglide silently\b", re.I), "glide"),
++    (re.compile(r"\bcompletely silent\b", re.I), "quiet"),
++]
++SIDES = {"left": "on the left side of the frame", "right": "on the right side of the frame",
++         "center": "at the center of the frame", "centre": "at the center of the frame"}
++
++
++class V31Error(ValueError):
++    def __init__(self, code: str, message: str = "") -> None:
++        self.code = code
++        super().__init__(f"{code}: {message}" if message else code)
++
++
++def word_count(text: str) -> int:
++    return len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text))
++
++
++def legal_frames(frames: float) -> int:
++    """Smallest 17k+5 frame count >= frames."""
++    k = math.ceil((math.ceil(frames - 1e-9) - 5) / 17)
++    return 17 * max(k, 0) + 5
++
++
++def timestamp(seconds: float) -> str:
++    ms = round(seconds * 1000)
++    return f"{ms // 60000:02d}:{(ms % 60000) / 1000:06.3f}"
++
++
++def plan_frames(turns: list[dict], mode: str, planned_frames: int, context_frames: int) -> dict[str, Any]:
++    context = context_frames if mode == "CONTINUE" else 0
++    if not turns:
++        return {"frames": legal_frames(planned_frames), "content_seconds": None, "over_length": False}
++    seconds = HEAD + sum(word_count(t["text"]) * SEC_PER_WORD for t in turns) + BREATH * (len(turns) - 1) + TAIL
++    content = legal_frames(seconds * FPS)
++    clamped = min(max(content, MIN_FRAMES), MAX_FRAMES)
++    return {"frames": legal_frames(clamped + context), "content_seconds": round(seconds, 3), "over_length": content > MAX_FRAMES}
++
++
++def _sentences(text: str) -> list[str]:
++    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|;\s*", text or "") if s.strip(" .;")]
++
++
++def _period(text: str) -> str:
++    text = text.strip().rstrip(";,")
++    text = re.sub(r"^(Ambience|Ambient|Audio|SFX)\s*:\s*", "", text)
++    text = text[:1].upper() + text[1:]
++    return text if text.endswith((".", "!", "?")) else text + "."
++
++
++def _clean(text: str, field: str, log: list, *, planning: bool = False, speech: bool = False, absent: tuple[str, ...] = ()) -> list[str]:
++    out = []
++    for sentence in _sentences(text):
++        original = sentence
++        for pattern, repl in POSITIVE_REWRITES:
++            sentence = pattern.sub(repl, sentence)
++        if speech and SPEECH_VERB.search(sentence):
++            head = re.split(r",?\s+(?:and|as|while|then)\s+(?=\S*\s*(?:" + SPEECH_VERB.pattern + "))", sentence, maxsplit=1, flags=re.I)[0]
++            head = re.sub(r"\s+(?:and|then)\s*$", "", head)
++            sentence = "" if SPEECH_VERB.search(head) else head
++        reason = None
++        if not sentence.strip(" ."):
++            reason = "speech clause"
++        elif NEGATION.search(sentence):
++            reason = "negation"
++        elif planning and PLANNING.search(sentence):
++            reason = "planning prose"
++        elif any(re.search(rf"\b{re.escape(n)}\b", sentence, re.I) for n in absent):
++            reason = "mentions an absent character"
++        if reason:
++            log.append({"field": field, "dropped": original, "reason": reason})
++            continue
++        if sentence != original:
++            log.append({"field": field, "rewritten": original, "to": sentence})
++        out.append(_period(sentence))
++    return out
++
++
++def _camera(spec: dict, log: list) -> str:
++    text = f"{spec.get('camera') or ''} {(spec.get('shot_intent') or {}).get('camera_movement') or ''}".lower()
++    moves = []
++    for pattern, phrase in (
++        (r"push[- ]?in|dolly[- ]?in", "pushes in with small amplitude at slow speed"),
++        (r"pull[- ]?(?:out|back)|dolly[- ]?out", "pulls out with small amplitude at slow speed"),
++        (r"pan(?:s|ning)? left", "pans left at slow speed"),
++        (r"pan(?:s|ning)? right", "pans right at slow speed"),
++        (r"lateral pan|slow pan", "pans at slow speed"),
++        (r"tracking", "follows in a tracking shot at slow speed"),
++        (r"tilt(?:s|ing)? up", "tilts up at slow speed"),
++        (r"tilt(?:s|ing)? down", "tilts down at slow speed"),
++    ):
++        found = re.search(pattern, text)
++        if found:
++            moves.append((found.start(), phrase))
++    return "The camera " + (", then ".join(p for _, p in sorted(moves)) if moves else "holds a static shot") + "."
++
++
++def _shot_size(spec: dict, count: int) -> str:
++    text = (spec.get("camera") or "").lower()
++    for key, phrase in (("two-shot", "A medium two-shot"), ("close-up", "A close-up"), ("closeup", "A close-up"),
++                        ("wide", "A wide shot"), ("medium", "A medium shot")):
++        if key in text and not (key == "two-shot" and count != 2):
++            return phrase
++    return {0: "A wide shot", 1: "A medium shot", 2: "A medium two-shot"}.get(count, "A medium group shot")
++
++
++def _resolve_blocking(spec: dict, inputs: dict, present: list[dict]) -> tuple[dict[str, dict], dict[str, str]]:
++    """Per character: ClipSpec blocking -> previous APPROVED Clip's end position -> scene default -> unstated."""
++    authored = {b["speaker_key"]: b for b in (spec.get("blocking") or [])}
++    previous = inputs.get("previous_blocking") or {}
++    default = (inputs.get("scene") or {}).get("default_blocking") or {}
++    blocking, source = {}, {}
++    for char in present:
++        key = char["speaker_key"]
++        if key in authored:
++            start = authored[key].get("start") or authored[key].get("end")
++            blocking[key], source[key] = {"start": start, "end": authored[key].get("end") or start}, "clip_spec"
++        elif previous.get(key):
++            blocking[key], source[key] = {"start": previous[key], "end": previous[key]}, "previous_approved_clip"
++        elif default.get(char["character_id"]):
++            side = default[char["character_id"]]
++            blocking[key], source[key] = {"start": side, "end": side}, "scene_default"
++        else:
++            source[key] = "unstated"
++    return blocking, source
++
++
++def compile_v31(spec: dict, inputs: dict) -> dict[str, Any]:
++    """``inputs``: characters (registry), scene, mode, planned_frames, context_frames, previous_blocking,
++    settings {numbering, allow_long_reference}, voice_seconds {speaker_key: seconds of the attached reference}."""
++    log: list = []
++    settings = inputs.get("settings") or {}
++    mode = inputs["mode"]
++    scene = inputs.get("scene")
++    if not scene or not (scene.get("location") or "").strip():
++        raise V31Error("SCENE_AUTHORITY_MISSING", "no scene with a location is assigned to this Clip")
++    policy = scene.get("people_policy") or "cast_only"
++    turns = sorted(spec.get("dialogue_turns") or [], key=lambda t: t.get("order", 0))
++    if policy == "empty" and turns:
++        raise V31Error("SCENE_PEOPLE_POLICY_CONFLICT", "an empty scene cannot carry dialogue")
++    registry = {c["speaker_key"]: c for c in inputs["characters"]}
++    order = [c["speaker_key"] for c in inputs["characters"]]
++    wanted = spec.get("present_subject_keys") or [b["speaker_key"] for b in spec.get("bindings") or []]
++    present_keys = [] if policy == "empty" else [k for k in order if k in wanted]
++    missing = [k for k in ([] if policy == "empty" else wanted) if k not in registry]
++    if missing:
++        raise V31Error("CHARACTER_AUTHORITY_MISSING", f"not in the character registry: {missing}")
++    speakers = list(dict.fromkeys(t["speaker_key"] for t in turns))
++    if any(k not in present_keys for k in speakers):
++        raise V31Error("SPEAKER_NOT_PRESENT", str(speakers))
++
++    numbering = settings.get("numbering") or "speaking"
++    if numbering == "roster":
++        subject_order = list(present_keys)
++        subject = {k: i for i, k in enumerate(subject_order, 1)}
++        sx = {k: subject[k] for k in speakers}
++        audio_keys = subject_order[: max(sx.values(), default=0)]
++    else:
++        subject_order = speakers + [k for k in present_keys if k not in speakers]
++        subject = {k: i for i, k in enumerate(subject_order, 1)}
++        sx = {k: i for i, k in enumerate(speakers, 1)}
++        audio_keys = list(speakers)
++    audio = {k: i for i, k in enumerate(audio_keys, 1)}
++    if len(audio_keys) > 3:
++        raise V31Error("TOO_MANY_VOICE_REFERENCES", "the H3 node accepts at most 3 reference audios")
++
++    seconds = inputs.get("voice_seconds") or {}
++    for key in audio_keys:
++        if key not in seconds:
++            raise V31Error("VOICE_REFERENCE_MISSING", registry[key]["name"])
++    if audio_keys and not settings.get("allow_long_reference"):
++        bad = {registry[k]["name"]: seconds[k] for k in audio_keys if not REF_MIN_SEC <= seconds[k] <= REF_MAX_SEC}
++        total = sum(seconds[k] for k in audio_keys)
++        if bad or total > REF_TOTAL_SEC:
++            raise V31Error("VOICE_REFERENCE_DURATION", f"each 2-15 s and total <= 15 s; outside={bad} total={total:.2f}")
++
++    shot_plan = spec.get("shot_plan") or "auto"
++    resolved_plan = shot_plan if shot_plan != "auto" else ("cut" if len(speakers) > 1 else "single")
++    frames = plan_frames(turns, mode, inputs.get("planned_frames") or 124, inputs.get("context_frames") or 22)
++    split_reasons = []
++    if frames["over_length"]:
++        split_reasons.append("dialogue is longer than 141 frames")
++    if shot_plan == "split":
++        split_reasons.append("ClipSpec asks for a split")
++    groups: list[list[dict]] = []
++    for turn in turns:
++        if groups and groups[-1][-1]["speaker_key"] == turn["speaker_key"]:
++            groups[-1].append(turn)
++        else:
++            groups.append([turn])
++    if resolved_plan == "cut":
++        if len(groups) - 1 > MAX_SPEAKER_CHANGES:
++            split_reasons.append(f"{len(groups) - 1} speaker changes (more than {MAX_SPEAKER_CHANGES})")
++        if any(word_count(t["text"]) * SEC_PER_WORD < MIN_TURN_SEC for t in turns):
++            split_reasons.append(f"a line is estimated shorter than {MIN_TURN_SEC} s")
++
++    present = [registry[k] for k in subject_order]
++    absent = tuple(c["name"] for c in inputs["characters"] if c["speaker_key"] not in present_keys)
++
++    def label(text: str) -> str:
++        for key in subject_order:
++            text = re.sub(rf"\b{re.escape(registry[key]['name'])}\b", f"<Subject {subject[key]}>", text, flags=re.I)
++        return text
++
++    def tag(key: str) -> str:
++        return f"<Subject {subject[key]}>"
++
++    blocking, blocking_source = _resolve_blocking(spec, inputs, present)
++
++    definitions = [f"{tag(k)} is {registry[k]['name']}, {registry[k]['appearance']}, whose appearance comes from <Picture {subject[k]}>."
++                   for k in subject_order]
++    retention = [f"{tag(k)} (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture {subject[k]}> are retained."
++                 for k in subject_order]
++    for key in audio_keys:
++        token = f" (S{sx[key]})" if key in sx else ""
++        definitions.append(f"<Audio {audio[key]}> is the voice-timbre reference for {tag(key)}{token}.")
++        retention.append(f"<Audio {audio[key]}>: reference - its voice timbre guides the new dialogue of {tag(key)}, "
++                         "using the timbre alone with newly written words.")
++
++    # style and scene authority
++    style = _clean(spec.get("style") or "", "style", log)
++    place = f"The setting is {scene['location'].strip().rstrip('.')}"
++    if scene.get("time_of_day"):
++        place += f", {scene['time_of_day'].strip().rstrip('.')}"
++    scene_lines = [_period(place)]
++    for field in ("lighting", "landmarks"):
++        scene_lines += _clean(scene.get(field) or "", f"scene.{field}", log)
++    setting = _clean(spec.get("continuity") or "", "continuity", log, planning=True, speech=True, absent=absent)
++
++    # people policy, stated positively
++    if policy == "empty":
++        people = "Only the scenery fills the frame, and the location stays empty of people from the first frame to the last."
++    elif policy == "extras_allowed":
++        people = "A few distant passers-by may move through the far background while the main characters hold the foreground."
++    else:
++        people = ("Only " + " and ".join(tag(k) for k in subject_order) + (" occupy" if len(subject_order) > 1 else " occupies")
++                  + " the scene.") if subject_order else "Only the scenery fills the frame."
++
++    stand = [f"{tag(k)} " + (f"is {SIDES[blocking[k]['start']]}" if blocking[k]["start"] == blocking[k]["end"]
++             else f"moves from the {blocking[k]['start']} to the {blocking[k]['end']} of the frame") + "."
++             for k in subject_order if blocking.get(k) and blocking[k]["start"] in SIDES and blocking[k]["end"] in SIDES]
++    actions = _clean(spec.get("actions") or "", "actions", log, speech=bool(turns), absent=absent)
++    if policy == "empty":
++        actions = [a for a in actions if not a.lower().startswith("the camera")]
++
++    def line(turn: dict, previous: str | None) -> list[str]:
++        key = turn["speaker_key"]
++        char = registry[key]
++        others = [k for k in subject_order if k != key]
++        text = turn["text"].strip()
++        if text[-1:].isalnum():
++            text += "."
++        manner = DELIVERY.get(turn.get("delivery_intent") or "", "")
++        verb = "replies" if previous not in (None, key) else "says"
++        out = [f"{tag(key)} (S{sx[key]}), {char['marker']}, {verb}{' ' + manner if manner else ''} in the voice timbre of "
++               f"<Audio {audio[key]}>, <d>[{turn.get('language') or 'English'}] {text}</d>"]
++        closing = f"{tag(key)} closes {char['possessive']} lips"
++        closing += (f" and keeps {char['possessive']} eyes on {tag(others[0])}." if others and resolved_plan != "cut"
++                    else " and holds a calm, quiet expression.")
++        out.append(closing)
++        if others and resolved_plan != "cut":
++            out.append(f"{' and '.join(tag(o) for o in others)} listens with lips gently closed and a small attentive reaction in the eyes and brows.")
++        return out
++
++    head = [_period(f"{_shot_size(spec, len(present))} frames " + (" and ".join(tag(k) for k in subject_order) or "the location"))]
++    head += [people, *stand, *[label(s) for s in setting], _camera(spec, log), *[label(a) for a in actions]]
++    cuts: list[dict[str, Any]] = []
++    shots: list[list[str]] = [head]
++    previous: str | None = None
++    if resolved_plan == "cut" and len(groups) > 1:
++        offset = (inputs.get("context_frames") or 22) / FPS if mode == "CONTINUE" else 0.0
++        elapsed = offset + HEAD
++        for index, group in enumerate(groups):
++            key = group[0]["speaker_key"]
++            if index:
++                at = round(elapsed - BREATH / 2, 3)
++                cuts.append({"shot": index + 1, "at_seconds": at, "speaker_key": key})
++                shots.append([f"At {timestamp(at)}, the camera cuts to a medium close-up of {tag(key)}, who is the main subject of this shot."]
++                             + ([f"{tag(key)} is {SIDES[blocking[key]['end']]}."] if blocking.get(key) and blocking[key]["end"] in SIDES else []))
++            else:
++                shots[0].append(f"{tag(key)} is the main subject of this shot.")
++            for turn in group:
++                shots[-1] += line(turn, previous)
++                previous = key
++                elapsed += word_count(turn["text"]) * SEC_PER_WORD + BREATH
++    else:
++        for turn in turns:
++            shots[0] += line(turn, previous)
++            previous = turn["speaker_key"]
++    if not turns and subject_order:
++        who = " and ".join(tag(k) for k in subject_order)
++        shots[0].append(f"{who} {'keep their' if len(present) > 1 else 'keeps ' + present[0]['possessive']} lips gently closed and "
++                        "expresses everything through eyes, posture and movement.")
++
++    ending = _clean(spec.get("ending_state") or "", "ending_state", log, speech=bool(turns), absent=absent)
++    ending = [label(e) for e in ending]
++    if policy == "empty":
++        ending.append("The final frame shows only the location itself: scenery, sky and light.")
++    elif subject_order:
++        ending.append("The shot ends on " + " and ".join(tag(k) for k in subject_order) + " at rest with mouths closed.")
++    shots[-1] += ending
++
++    narrative = " ".join(f"[Shot {n}] " + " ".join(parts) for n, parts in enumerate(shots, 1))
++
++    soundscape = _clean(spec.get("audio") or "", "audio", log, planning=True, speech=True)
++    soundscape += [s for s in _clean(scene.get("ambience") or "", "scene.ambience", log, planning=True, speech=True) if s not in soundscape]
++    if not soundscape:
++        raise V31Error("AMBIENCE_AUTHORITY_MISSING", "neither the ClipSpec nor the scene gives usable ambience")
++
++    task = "[reference generation + audio reference]" if audio_keys else "[reference generation]"
++    count = "one continuous shot" if len(shots) == 1 else f"{len(shots)} shots"
++    summary = f"{task} The target video is {count} of {' and '.join(tag(k) for k in subject_order) or 'the location'}."
++    if turns:
++        summary += (" It uses " + " and ".join(f"<Audio {audio[k]}>" for k in speakers)
++                    + " as voice-timbre reference for the spoken English dialogue.")
++
++    description = " ".join(style + scene_lines)
++    prompt = "\n".join([
++        "subject_definitions:", *(definitions or ["N/A"]), "",
++        "summary:", summary, "",
++        "retention_analysis:", *(retention or ["N/A"]), "",
++        "detailed_description:", description, narrative, "",
++        "overall_soundscape:", " ".join(soundscape), "",
++        "non_diegetic_music:", "N/A",
++    ])
++    return {
++        "compiler_version": COMPILER_VERSION,
++        "prompt": prompt,
++        "mode": mode,
++        "frames": frames["frames"],
++        "content_seconds": frames["content_seconds"],
++        "split_required": bool(split_reasons),
++        "split_reasons": split_reasons,
++        "shot_plan": resolved_plan,
++        "shot_count": len(shots),
++        "cuts": cuts,
++        "voice_qc_required": resolved_plan == "continuous_two_shot" and len(speakers) > 1,
++        "empty_scene": policy == "empty",
++        "scene_id": scene.get("scene_id"),
++        "numbering": numbering,
++        "bindings": [
++            {"character_id": registry[k]["character_id"], "speaker_key": k, "subject": subject[k], "sx": sx.get(k),
++             "audio": audio.get(k), "picture_slot": subject[k],
++             "ref_image_input": f"ref_images.ref_image_{subject[k] - 1}",
++             "ref_audio_input": f"ref_audios.ref_audio_{audio[k] - 1}" if k in audio else None}
++            for k in subject_order
++        ],
++        "blocking": blocking,
++        "blocking_source": blocking_source,
++        "end_blocking": {k: v["end"] for k, v in blocking.items()},
++        "log": log,
++    }
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py b/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/coverage.py
+@@ -0,0 +1,64 @@
++"""Semantic coverage for r5-v3.1: authority fields exist in the ClipSpec, the compile log accounts for them, and the
++prompt has the required structure (see h3_3a/h3_semantic_coverage_map.md). Free text is not compared verbatim."""
++
++from __future__ import annotations
++
++import re
++from typing import Any
++
++SECTIONS = ("subject_definitions:", "summary:", "retention_analysis:", "detailed_description:",
++            "overall_soundscape:", "non_diegetic_music:")
++PLANNING_PHRASES = ("dramatic objective", "director guidance", "shot purpose", "scene continuity mode", "execution timeline",
++                    "preserve the authorized", "additional authored continuity")
++
++
++def check_v31(spec: dict, compiled: dict[str, Any]) -> list[str]:
++    """Return the list of violated obligations (empty = pass)."""
++    bad: list[str] = []
++    prompt = compiled["prompt"]
++    positions = [prompt.find(s) for s in SECTIONS]
++    if -1 in positions or positions != sorted(positions):
++        return ["SECTION_STRUCTURE"]
++    detailed = prompt[positions[3]:positions[4]]
++    sound = prompt[positions[4]:positions[5]]
++    outside = re.sub(r"<d>.*?</d>", "", prompt)
++    for field in ("purpose", "story_intent", "actions", "audio", "camera", "ending_state", "continuity", "style"):
++        if not str(spec.get(field) or "").strip():
++            bad.append(f"AUTHORITY_FIELD_MISSING:{field}")
++    if any(p in outside.lower() for p in PLANNING_PHRASES):
++        bad.append("PLANNING_PROSE")
++    if re.search(r"\d+\.\d+s\s*-", outside):
++        bad.append("TIME_WINDOW")
++    if re.search(r"\b(no|not|never|without|avoid|don't|nothing)\b", outside.replace("N/A", ""), re.I):
++        bad.append("NEGATION")
++    turns = sorted(spec.get("dialogue_turns") or [], key=lambda t: t.get("order", 0))
++    spoken = re.findall(r"<d>\[\w+\] (.*?)</d>", prompt)
++    if len(spoken) != len(turns) or any(s not in (t["text"].strip(), t["text"].strip() + ".") for s, t in zip(spoken, turns)):
++        bad.append("DIALOGUE_EXACT_SEGMENT_OR_ORDER")
++    bound = {b["speaker_key"]: b for b in compiled["bindings"]}
++    for turn, before in zip(turns, detailed.split("<d>")):
++        b = bound.get(turn["speaker_key"])
++        if not b or f"<Subject {b['subject']}> (S{b['sx']})" not in before[-320:] or f"<Audio {b['audio']}>" not in before[-120:]:
++            bad.append("SPEAKER_DIALOGUE_ASSOCIATION")
++    for after in detailed.split("</d>")[1:]:
++        if not re.match(r"^ <Subject \d+> closes \w+ lips", after):
++            bad.append("SPEAKER_HANDOFF")
++    for b in compiled["bindings"]:
++        if f"<Subject {b['subject']}> is " not in prompt or f"<Picture {b['picture_slot']}>" not in prompt:
++            bad.append("PRESENT_SUBJECTS")
++        if b["audio"] and f"<Audio {b['audio']}>: reference - " not in prompt:
++            bad.append("REFERENCE_VOICE_ROLES")
++    if not turns and ("<d>" in prompt or "<Audio" in prompt):
++        bad.append("NO_DIALOGUE_SILENCE_CONTRACT")
++    if turns and "[reference generation + audio reference]" not in prompt:
++        bad.append("SUMMARY_TASK")
++    if "The setting is " not in detailed:
++        bad.append("SCENE_AUTHORITY")
++    if len(sound.split()) < 3:
++        bad.append("AMBIENCE_FOLEY")
++    if detailed.count("[Shot ") != compiled["shot_count"]:
++        bad.append("SHOT_STRUCTURE")
++    for key, block in compiled["blocking"].items():
++        if compiled["blocking_source"].get(key) == "clip_spec" and block["start"] not in detailed:
++            bad.append("DIRECTOR_SPATIAL_BLOCKING")
++    return list(dict.fromkeys(bad))
+diff --git a/backend/tests/test_h3_prompt_v31.py b/backend/tests/test_h3_prompt_v31.py
+new file mode 100644
+--- /dev/null
++++ b/backend/tests/test_h3_prompt_v31.py
+@@ -0,0 +1,159 @@
++"""r5-v3.1 compiler: long-form dialogue shapes (pure Python), switch-off identity, ClipSpec field omission."""
++
++import copy
++import re
++
++import pytest
++
++from h3_studio.planning.h3_prompt_v3.compiler import V31Error, compile_v31, legal_frames
++from h3_studio.planning.h3_prompt_v3.coverage import check_v31
++
++
++def character(key, name):
++    return {"character_id": name.lower(), "speaker_key": key, "name": name, "possessive": "his",
++            "appearance": f"a boy called {name} in a plain shirt", "marker": f"the boy who is {name}"}
++
++
++CAST = [character("s1", "Luca"), character("s2", "Alberto"), character("s3", "Giulia")]
++
++
++def inputs(mode="START", seconds=None, **extra):
++    base = {"characters": CAST, "mode": mode, "planned_frames": 124, "context_frames": 22,
++            "scene": {"scene_id": "harbor", "location": "a harbor", "people_policy": "cast_only"},
++            "voice_seconds": seconds or {"s1": 5.0, "s2": 5.0, "s3": 5.0}}
++    base.update(extra)
++    return base
++
++
++def spec(*lines, present=None, **extra):
++    base = {"purpose": "p", "story_intent": "s", "actions": "They stand by the water.", "audio": "Water laps the quay.",
++            "camera": "Static medium shot.", "ending_state": "They stand by the water.", "continuity": "A harbor setting.",
++            "style": "Warm animation.", "present_subject_keys": present or sorted({k for k, _ in lines}),
++            "dialogue_turns": [{"order": i, "speaker_key": k, "text": t} for i, (k, t) in enumerate(lines, 1)]}
++    base.update(extra)
++    return base
++
++
++def words(n):
++    return " ".join(["word"] * n) + "."
++
++
++def by_key(out):
++    return {b["speaker_key"]: b for b in out["bindings"]}
++
++
++def test_a_long_monologue_requires_split():
++    out = compile_v31(spec(("s1", words(30))), inputs())
++    assert out["split_required"] and out["frames"] == 141
++
++
++def test_b_long_then_short_cuts_after_the_long_line():
++    out = compile_v31(spec(("s1", words(10)), ("s2", words(3))), inputs())
++    assert not out["split_required"] and out["shot_count"] == 2
++    assert out["cuts"][0]["at_seconds"] == pytest.approx(0.3 + 2.5 + 0.2)
++    assert "[Shot 2] At 00:03.000, the camera cuts" in out["prompt"]
++    assert out["frames"] == legal_frames((0.3 + 3.25 + 0.4 + 1.0) * 24)
++    assert check_v31(spec(("s1", words(10)), ("s2", words(3))), out) == []
++
++
++def test_c_a_b_a_keeps_one_token_per_speaker():
++    s = spec(("s2", words(3)), ("s1", words(8)), ("s2", words(3)))
++    out = compile_v31(s, inputs())
++    b = by_key(out)
++    assert (b["s2"]["subject"], b["s2"]["sx"], b["s2"]["audio"]) == (1, 1, 1)
++    assert (b["s1"]["subject"], b["s1"]["sx"], b["s1"]["audio"]) == (2, 2, 2)
++    assert b["s2"]["ref_audio_input"] == "ref_audios.ref_audio_0" and b["s2"]["ref_image_input"] == "ref_images.ref_image_0"
++    assert out["shot_count"] == 3 and [c["speaker_key"] for c in out["cuts"]] == ["s1", "s2"]
++    assert not out["split_required"]
++    assert re.findall(r"<Subject \d> \(S(\d)\)", out["prompt"].split("detailed_description:")[1]) == ["1", "2", "1"]
++    assert check_v31(s, out) == []
++
++
++def test_d_more_than_three_speaker_changes_requires_split():
++    out = compile_v31(spec(*[(("s1", "s2")[i % 2], words(3)) for i in range(5)]), inputs())
++    assert out["split_required"] and any("speaker changes" in r for r in out["split_reasons"])
++
++
++def test_e_three_speakers_follow_speaking_order_and_audio_total():
++    s = spec(("s3", words(3)), ("s1", words(3)), ("s2", words(3)))
++    out = compile_v31(s, inputs())
++    assert [(b["speaker_key"], b["sx"], b["audio"]) for b in out["bindings"]] == [("s3", 1, 1), ("s1", 2, 2), ("s2", 3, 3)]
++    with pytest.raises(V31Error) as error:
++        compile_v31(s, inputs(seconds={"s1": 6.0, "s2": 6.0, "s3": 6.0}))
++    assert error.value.code == "VOICE_REFERENCE_DURATION"
++    with pytest.raises(V31Error):
++        compile_v31(s, inputs(seconds={"s1": 1.5, "s2": 5.0, "s3": 5.0}))
++
++
++def test_f_very_short_line_requires_split():
++    out = compile_v31(spec(("s1", words(8)), ("s2", "Yeah.")), inputs())
++    assert out["split_required"] and any("shorter than" in r for r in out["split_reasons"])
++
++
++def test_continue_adds_context_frames_and_shifts_cuts():
++    s = spec(("s1", words(6)), ("s2", words(6)))
++    start, cont = compile_v31(s, inputs()), compile_v31(s, inputs("CONTINUE"))
++    assert cont["frames"] == start["frames"] + 17 * round((cont["frames"] - start["frames"]) / 17)
++    assert cont["frames"] >= start["frames"] + 22
++    assert cont["cuts"][0]["at_seconds"] - start["cuts"][0]["at_seconds"] == pytest.approx(22 / 24, abs=0.002)
++
++
++def test_numbering_roster_experiment_and_continuous_two_shot():
++    s = spec(("s2", words(6)), ("s1", words(6)), shot_plan="continuous_two_shot")
++    out = compile_v31(s, inputs(settings={"numbering": "roster"}))
++    assert by_key(out)["s2"]["sx"] == 2 and out["shot_count"] == 1 and out["voice_qc_required"]
++    assert check_v31(s, out) == []
++
++
++def test_blocking_priority_and_no_hardcoded_sides():
++    s = spec(("s1", words(6)), present=["s1", "s2"])
++    assert "side of the frame" not in compile_v31(s, inputs())["prompt"]
++    scene = {"scene_id": "h", "location": "a harbor", "people_policy": "cast_only", "default_blocking": {"luca": "right"}}
++    assert compile_v31(s, inputs(scene=scene))["blocking_source"]["s1"] == "scene_default"
++    out = compile_v31(s, inputs(scene=scene, previous_blocking={"s1": "left"}))
++    assert out["blocking_source"]["s1"] == "previous_approved_clip" and out["end_blocking"]["s1"] == "left"
++    s["blocking"] = [{"speaker_key": "s1", "start": "center", "end": "right"}]
++    out = compile_v31(s, inputs(scene=scene, previous_blocking={"s1": "left"}))
++    assert out["blocking_source"]["s1"] == "clip_spec" and "from the center to the right" in out["prompt"]
++
++
++def test_scene_authority_and_empty_policy():
++    with pytest.raises(V31Error) as error:
++        compile_v31(spec(("s1", words(6))), inputs(scene=None))
++    assert error.value.code == "SCENE_AUTHORITY_MISSING"
++    s = spec(present=["s1", "s2"])
++    out = compile_v31(s, inputs(scene={"scene_id": "h", "location": "a harbor", "people_policy": "empty"}))
++    assert out["bindings"] == [] and "<Subject" not in out["prompt"] and "<Audio" not in out["prompt"]
++    assert out["frames"] == 124 and check_v31(s, out) == []
++
++
++def test_pure():
++    s = spec(("s1", words(6)))
++    before = copy.deepcopy(s)
++    assert compile_v31(s, inputs()) == compile_v31(s, inputs()) and s == before
++
++
++def test_clip_spec_omits_unset_v31_fields():
++    from h3_studio.planning.schemas import ClipSpec
++
++    fields = {"scene_id", "blocking", "shot_plan"}
++    assert fields <= set(ClipSpec.model_fields)
++    built = ClipSpec.model_construct()
++    assert not fields & set(built.model_dump(mode="json", warnings=False))
++
++
++def test_switch_off_returns_the_same_request(monkeypatch):
++    from h3_studio.planning.h3_prompt_v3 import apply
++
++    class Clip:
++        id = episode_id = "x"
++
++    class Session:
++        def get(self, model, key):
++            return Clip() if model.__name__ == "Clip" else None
++
++        def scalar(self, query):
++            return None
++
++    request = type("R", (), {"clip_id": "x"})()
++    assert apply.maybe_apply_v31(Session(), request) is request

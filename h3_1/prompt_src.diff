@@ -1,0 +1,131 @@
+--- a/planning/target_timeline.py
++++ b/planning/target_timeline.py
+@@ -74,6 +74,21 @@
+     return max(0.8, round(words / max(wps, 0.1), 2))
+ 
+ 
++_ADAPTIVE_DELIVERY_BY_INTENT = {"SLOW_DELIBERATE": "SLOW", "NATURAL": "NORMAL", "FAST_URGENT": "FAST"}
++
++
++def _safe_speech_duration_sec(turn) -> float:
++    """H3-1: ``safe_duration_sec`` of the adaptive duration model (the one dialogue_timing_budget reports) for this turn."""
++    from h3_studio.production.adaptive_speech_timing import AdaptiveSpeechDurationModel, delivery_from_speech_rate
++
++    intent = getattr(turn, "delivery_intent", None)
++    delivery = _ADAPTIVE_DELIVERY_BY_INTENT.get(getattr(intent, "value", intent)) or delivery_from_speech_rate(getattr(turn, "speech_rate", None))
++    estimate = AdaptiveSpeechDurationModel(legacy_gate_consistent=False).estimate_text(
++        turn.text, turn.speaker_key, delivery=delivery, language=getattr(turn, "language", None) or "English"
++    )
++    return round(float(estimate.safe_duration_sec), 2)
++
++
+ def _sanitize_silent_event_prose(text: str) -> str:
+     """LF2-R4T-F16: Ensure silent timeline intervals never contain speech prose."""
+     cleaned = re.sub(r"\bevent-\d+\s*", "", text, flags=re.I)
+@@ -176,10 +191,13 @@
+     bindings_by_key = {b.speaker_key: b for b in spec.bindings}
+ 
+     estimated_turn_durs = [
+-        _estimate_speech_duration_sec(
+-            turn.text,
+-            speech_rate=getattr(turn, "speech_rate", None),
+-            delivery_intent=getattr(turn, "delivery_intent", None),
++        max(
++            _estimate_speech_duration_sec(
++                turn.text,
++                speech_rate=getattr(turn, "speech_rate", None),
++                delivery_intent=getattr(turn, "delivery_intent", None),
++            ),
++            _safe_speech_duration_sec(turn),
+         )
+         for turn in ordered_turns
+     ]
+@@ -190,59 +208,10 @@
+     if total_est_speech > available_speech_window:
+         scale = available_speech_window / total_est_speech
+ 
+-    # Bounded closure on BOTH edges: when a turn carries a typed
+-    # SpeechDeliveryIntent and the spec authored an explicit
+-    # silent_tail_seconds, cap how much silent time can concentrate into
+-    # any single contiguous span. A first fix (commit f6ffdec) anchored
+-    # the tail to the authored duration and put 100% of the remaining
+-    # slack into ONE pre-dialogue lead-in span -- a real, confirmed
+-    # improvement (the tail no longer balloons for a fast/short line),
+-    # but a real post-fix GPU diagnostic (T2-A FAST_URGENT, candidate
+-    # b1888626, seed 80304) showed unauthorized speech during that new,
+-    # now-longest, lead-in span instead -- the dead-air-filling behavior
+-    # relocated rather than disappeared. Direct computation confirmed
+-    # WHY: concentrating 100% of slack into the lead-in made FAST's lead-in
+-    # (2.73s) the single LONGEST silent span across all three conditions
+-    # (SLOW 2.04s, NATURAL 2.48s, FAST 2.73s) -- worse than the original
+-    # bug's uniform 2.97s tail was for none of the three specifically, but
+-    # comparably long. The delivery-prose text itself ("speaking quickly,
+-    # with urgency") is embedded only inside the DIALOGUE_TURN event, never
+-    # present during the lead-in span, which argues against a prose-
+-    # semantic cause and for a pure silent-span-length cause instead.
+-    # Next single-variable test: split the leftover slack across BOTH
+-    # edges (lead-in and tail) instead of concentrating it in one, so no
+-    # single silent span grows disproportionately long for any rate.
+-    any_typed_delivery = any(
+-        getattr(turn, "delivery_intent", None) is not None for turn in ordered_turns
+-    )
+-    tail_reserve = float(getattr(spec, "silent_tail_seconds", 0.0) or 0.0)
+-    if any_typed_delivery and tail_reserve > 0.0:
+-        total_scaled_speech = sum(max(0.6, round(d * scale, 2)) for d in estimated_turn_durs)
+-        handoff_count = sum(
+-            1
+-            for i in range(1, len(ordered_turns))
+-            if ordered_turns[i - 1].speaker_key != ordered_turns[i].speaker_key
+-        )
+-        total_span = total_scaled_speech + handoff_count * 0.25
+-        excess_slack = max(0.0, duration - silent_head - total_span - tail_reserve)
+-        lead_in_extra = round(excess_slack / 2.0, 2)
+-        shifted_head = round(silent_head + lead_in_extra, 2)
+-        shifted_head = min(shifted_head, duration - 0.15)
+-        if shifted_head > silent_head + 0.05:
+-            clean_actions = _sanitize_silent_event_prose(spec.actions)
+-            events.append(
+-                TimelineEvent(
+-                    start_sec=silent_head,
+-                    end_sec=shifted_head,
+-                    event_type="SILENT_LEAD_IN",
+-                    description=(
+-                        f"Continued physical lead-in before speaking: {clean_actions}. "
+-                        "All visible subjects remain silent with closed lips."
+-                    ),
+-                )
+-            )
+-        t = shifted_head
+-
++    # H3-1 (P1): the first spoken turn starts right after the silent head (0.20 s on the approved clips). The earlier
++    # "Continued physical lead-in before speaking" span (and its shifted speech start) is gone: H3-0 measured that the
++    # model read that narration aloud / filled the long silent span with garbled speech (74/75 lead-in candidates
++    # failed QC; the real approved clips have no lead-in).
+     for idx, turn in enumerate(ordered_turns):
+         turn_dur = max(0.6, round(estimated_turn_durs[idx] * scale, 2))
+         speaker_binding = bindings_by_key.get(turn.speaker_key)
+--- a/production/speech_delivery.py
++++ b/production/speech_delivery.py
+@@ -20,19 +20,9 @@
+ _PROSE_BY_INTENT: dict[SpeechDeliveryIntent, str] = {
+     SpeechDeliveryIntent.SLOW_DELIBERATE: "speaking slowly and deliberately",
+     SpeechDeliveryIntent.NATURAL: "speaking at a natural pace",
+-    # T2-A FAST_URGENT diagnostic finding (2026-09-09): with geometry
+-    # confirmed balanced (both silent edges bounded, no span dominates)
+-    # and pure stochasticity ruled out (0/3 same-checkpoint reroll
+-    # seeds clean), the open-ended "with urgency" framing is the next
+-    # single variable under test -- it describes a quality without
+-    # explicitly bounding it to this one line, which may read as an
+-    # invitation to continue rather than a bounded instruction. This
+-    # phrasing keeps the quick/urgent rate descriptor (never weakened
+-    # to a slower rate) but explicitly bounds it to the single
+-    # authorized line and an immediate stop.
+-    SpeechDeliveryIntent.FAST_URGENT: (
+-        "speaking this single line quickly and urgently, then stopping at once"
+-    ),
++    # H3-1 (P2): H3-0 found "this single line ... then stopping at once" next to short lines in a 5 s clip
++    # coincided with garbled extra speech; keep only the pace/urgency descriptor (rate stays in the timing table).
++    SpeechDeliveryIntent.FAST_URGENT: "brisk, urgent pace",
+ }
+ 
+ _PROFILE_KEY_BY_RATE: dict[SpeechRate, str] = {

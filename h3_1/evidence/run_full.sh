@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /mnt/c/ai_projects/minimax-h3-comfyui/backend
+PYTHONPATH=/mnt/c/ai_projects/workstation_ops/h3_1/overlay/src PYTHONDONTWRITEBYTECODE=1 nice -n 10 .venv/bin/python -m pytest -q -p no:cacheprovider --ignore=tests/test_t2_a_speech_delivery_intent.py --ignore=tests/test_lf2_r4t_f14g_semantic_coverage.py --ignore=tests/test_p12_9_director_plan_maps_to_prefetch_draft.py tests > /mnt/c/ai_projects/workstation_ops/h3_1/evidence/full_with_patch.log 2>&1
+PYTHONDONTWRITEBYTECODE=1 nice -n 10 .venv/bin/python -m pytest -q -p no:cacheprovider --ignore=tests/test_t2_a_speech_delivery_intent.py --ignore=tests/test_lf2_r4t_f14g_semantic_coverage.py --ignore=tests/test_p12_9_director_plan_maps_to_prefetch_draft.py tests > /mnt/c/ai_projects/workstation_ops/h3_1/evidence/full_baseline.log 2>&1

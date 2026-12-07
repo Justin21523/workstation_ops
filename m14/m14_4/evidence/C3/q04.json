@@ -1,0 +1,9 @@
+{
+ "n": 4,
+ "q": "Discord 105 個原生 slash 指令是怎麼分類的？封鎖了幾個？",
+ "t_start": 1796636268.5126367,
+ "t_end": 1796636372.0511894,
+ "rc": 0,
+ "answer": "先講結論，再講數字從哪來（有 105 這個數字的地方其實不是 slash 指令，見最後）。\n\n查證方式（都是即時跑指令算的，不是記憶）：\n\n1. 指令總表：hermes_cli/commands.py 的 COMMAND_REGISTRY\n   算法：venv python 匯入 COMMAND_REGISTRY 後計數 → 總共 90 個內建指令，分 5 類：\n   - Session 40\n   - Info 17\n   - Configuration 16\n   - Tools & Skills 16\n   - Exit 1\n\n2. 封鎖（不註冊到 Discord）的：27 個\n   算法：同一支程式用 Hermes 自己的 `_is_gateway_available()` 過濾 → 63 個可上 Discord、27 個被擋。27 個全是 `cli_only=True`（只在終端 CLI 有效，Discord 不會出現）：\n   - Session（9）：/clear /redraw /history /prompt /rewind /handoff /worktree /backup /journey\n   - Configuration（6）：/config /statusbar /timestamps /verbose /skin /wake\n   - Tools & Skills（7）：/tools /toolsets /skills /pet /cron /browser /plugins\n   - Info（4）：/palette /copy /paste /image\n   - Exit（1）：/quit\n\n3. 目前 Discord 實際註冊的 slash 指令：74 個\n   算法：63（registry 可用）+ 8（外掛指令：/cancel /h3 /h3qc /jobs /llm /reports /todo /ws）+ 1（/skill）= 72，與 gateway.log 最近一次同步記錄吻合：\n   `2026-12-02 22:33:08 ... Safely reconciled 74 slash command(s)`（12/02 16:13 那次是 73，之後 +1）。上限是 Discord 每 app 100 個，還沒頂到。\n\n4. 「105」的出處：log 原文是\n   `[Discord] Registered /skill command with 105 skill(s) via autocomplete`\n   也就是 /skill 這一條指令背後的技能清單有 105 個技能（用 autocomplete 動態選），不是 105 條 slash 指令。技能的分類是 skill 目錄（devops、research、productivity、mlops 等），跟 slash 指令的 4 大類是兩套東西。\n\n一句話總結：Discord 目前註冊 74 條 slash 指令（Session 32、Info 12、Configuration 10、Tools & Skills 9，加外掛 8 條和 /skill）；指令表裡 90 條內建有 27 條被標 cli_only 封鎖不上 Discord；「105」是 /skill 裡的技能數，不是指令數。\n",
+ "stderr_tail": ""
+}

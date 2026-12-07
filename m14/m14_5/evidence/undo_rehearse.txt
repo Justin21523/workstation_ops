@@ -1,0 +1,12 @@
+[1/4] patch file matches manifest sha
+  sha ok 50ad2961e7d85b1a60c6469d59ab3fed5b644226f62f07158aee659428eb0bd4
+[2/4] clone live HEAD (no hardlinks) and forward-apply
+  clone files == manifest 'before' (5 files): OK
+  forward apply ok
+  patched files == manifest 'after' (5 files): OK
+[3/4] reverse-apply -> must equal HEAD again
+  reverse apply == HEAD (all patched files restored, new files removed)
+  after reverse files == manifest 'before': OK
+[4/4] live state
+  狀態: 尚未套用，可以套用
+REHEARSAL PASSED

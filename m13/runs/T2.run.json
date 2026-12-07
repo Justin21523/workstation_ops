@@ -1,0 +1,106 @@
+{
+ "name": "T2",
+ "argv": [
+  "/home/justin/.local/bin/hermes",
+  "-z",
+  "請使用終端工具完成兩件事：(1) 執行 `ai-llm status`；(2) 讀出檔案 /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md 的第一個 Markdown 標題。回覆格式固定：先用一個 ``` 程式碼區塊逐字照抄 ai-llm status 的完整原始輸出（不可改寫、省略或翻譯），區塊後另起一行寫 FIRST_HEADING: 接上該標題整行原文（含 # 號）。不要加其他內容。",
+  "-t",
+  "terminal",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/runs/T2.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/runs/cwd",
+ "started": "2026-12-01 15:41:47",
+ "returncode": 0,
+ "elapsed_s": 9.28,
+ "peak_tree_rss_kib": 75080,
+ "peak_procs": [
+  {
+   "pid": 3929163,
+   "rss_kib": 75080,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 44510284,
+  "min_during": 44480988,
+  "after": 44641496
+ },
+ "listening_ports_by_hermes_tree": [],
+ "daemon": {
+  "rss_kib_before": 751732,
+  "peak_tree_rss_kib": 762692,
+  "rss_kib_after": 753740,
+  "peak_procs": [
+   {
+    "pid": 3926204,
+    "rss_kib": 499420,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -m hermes_cli.main --profile default gateway run --quiet --idle-exit"
+   },
+   {
+    "pid": 3929339,
+    "rss_kib": 4440,
+    "cmd": "/usr/bin/bash -c source /dev/fd/162 >/dev/null 2>&1 || true IFS= builtin read -r -d '' __hermes_d <&184 || :; builtin eval \"${__hermes_d-}\"; builtin unset __hermes_d __hermes_sgen export AI_AGENT=\"${A"
+   },
+   {
+    "pid": 3929341,
+    "rss_kib": 4380,
+    "cmd": "bash /home/justin/.local/bin/ai-llm status"
+   },
+   {
+    "pid": 3927354,
+    "rss_kib": 2100,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3926204"
+   },
+   {
+    "pid": 3927352,
+    "rss_kib": 14028,
+    "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/playwright/pw-mcp-gated --client hermes-local"
+   },
+   {
+    "pid": 3927358,
+    "rss_kib": 15996,
+    "cmd": "python3 /home/justin/.local/bin/agent-run --level W1 --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3927360,
+    "rss_kib": 6592,
+    "cmd": "sudo -n /usr/local/sbin/agent-exec --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3927362,
+    "rss_kib": 2336,
+    "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+   },
+   {
+    "pid": 3927369,
+    "rss_kib": 1516,
+    "cmd": "/usr/bin/bwrap --ro-bind / / --bind /mnt/c/ai_projects/agent_work /work --tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev --unshare-user --disable-userns --"
+   },
+   {
+    "pid": 3927370,
+    "rss_kib": 4032,
+    "cmd": "/bin/bash /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh"
+   },
+   {
+    "pid": 3927374,
+    "rss_kib": 111160,
+    "cmd": "node /mnt/c/ai_tools/agent/playwright/node_modules/@playwright/mcp/cli.js --browser chromium --headless --isolated --no-sandbox --output-dir /work/web --allow-unrestricted-file-access --image-response"
+   },
+   {
+    "pid": 3927351,
+    "rss_kib": 18932,
+    "cmd": "/usr/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit --client hermes-local --screenshot-images"
+   },
+   {
+    "pid": 3927356,
+    "rss_kib": 77760,
+    "cmd": "/mnt/c/ai_tools/agent/kwin-mcp/venv/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/venv/bin/kwin-mcp --screenshot-images"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:((\"hermes\",pid=3926204,fd=5))  "
+  ]
+ },
+ "survivors_in_group": ""
+}

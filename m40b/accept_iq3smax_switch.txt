@@ -1,0 +1,5 @@
+ai-llm: refusing to start iq3s-max (exclusive mode needs an idle RTX 5080 side):
+  - h3-studio.service is active (system)
+  - ComfyUI process(es):
+      2641349 /home/justin/miniconda3/bin/python /home/justin/miniconda3/bin/conda run --no-capture-output -n ai_env python main.py --listen 127.0.0.1 --port 8188 --extra-model-paths-config /mnt/c/ai_tools/comfyui/extra_model_paths.yaml --use-sage-attention --disable-xformers --disable-api-nodes --preview-method auto --enable-assets --reserve-vram 2 --fast-disk --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp
+      2641791 python main.py --listen 127.0.0.1 --port 8188 --extra-model-paths-config /mnt/c/ai_tools/comfyui/extra_model_paths.yaml --use-sage-attention --disable-xformers --disable-api-nodes --preview-method auto --enable-assets --reserve-vram 2 --fast-disk --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp

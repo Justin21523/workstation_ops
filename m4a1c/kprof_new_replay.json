@@ -1,0 +1,533 @@
+{
+ "label": "new",
+ "flags": "--listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp",
+ "env": [],
+ "reps": [
+  {
+   "rep": 0,
+   "wall_s": 125.87,
+   "nodes": [
+    {
+     "node": "123",
+     "class": "KSamplerSelect",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "129",
+     "class": "RandomNoise",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "120",
+     "class": "VAELoader",
+     "sec": 0.03,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "170",
+     "class": "LoadImage",
+     "sec": 0.05,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "169",
+     "class": "LoadImage",
+     "sec": 0.06,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "184",
+     "class": "LoadAudio",
+     "sec": 0.02,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "132",
+     "class": "PrimitiveFloat",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "131",
+     "class": "ComfyMathExpression",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "115",
+     "class": "ResolutionSelector",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "138",
+     "class": "PrimitiveStringMultiline",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "119",
+     "class": "VAELoader",
+     "sec": 0.09,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "128",
+     "class": "CLIPLoader",
+     "sec": 0.38,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "136",
+     "class": "MiniMaxH3ReferenceToVideo",
+     "sec": 6.78,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "146",
+     "class": "PrimitiveBoolean",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "142",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "127",
+     "class": "UNETLoader",
+     "sec": 0.05,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "141",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "141",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "126",
+     "class": "BasicGuider",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "143",
+     "class": "PrimitiveInt",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "142",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "124",
+     "class": "BasicScheduler",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "125",
+     "class": "SamplerCustomAdvanced",
+     "sec": 110.07,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null,
+     "steps": 20,
+     "first_step_s": 9.77,
+     "s_per_it_mean": 5.278,
+     "s_per_it_median": 4.967,
+     "s_per_it_max": 10.78
+    },
+    {
+     "node": "167",
+     "class": "MiniMaxH3MotionContextSaveLatent",
+     "sec": 0.01,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "121",
+     "class": "VAEDecodeAudio",
+     "sec": 0.23,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "122",
+     "class": "VAEDecode",
+     "sec": 7.46,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "130",
+     "class": "CreateVideo",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "92",
+     "class": "SaveVideo",
+     "sec": 0.61,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    }
+   ]
+  },
+  {
+   "rep": 1,
+   "wall_s": 118.6,
+   "nodes": [
+    {
+     "node": "123",
+     "class": "KSamplerSelect",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "129",
+     "class": "RandomNoise",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "120",
+     "class": "VAELoader",
+     "sec": 0.03,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "170",
+     "class": "LoadImage",
+     "sec": 0.04,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "169",
+     "class": "LoadImage",
+     "sec": 0.06,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "184",
+     "class": "LoadAudio",
+     "sec": 0.01,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "132",
+     "class": "PrimitiveFloat",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "131",
+     "class": "ComfyMathExpression",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "115",
+     "class": "ResolutionSelector",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "138",
+     "class": "PrimitiveStringMultiline",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "119",
+     "class": "VAELoader",
+     "sec": 0.05,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "128",
+     "class": "CLIPLoader",
+     "sec": 0.4,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "136",
+     "class": "MiniMaxH3ReferenceToVideo",
+     "sec": 5.86,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "146",
+     "class": "PrimitiveBoolean",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "142",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "127",
+     "class": "UNETLoader",
+     "sec": 0.04,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "141",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "141",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "126",
+     "class": "BasicGuider",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "143",
+     "class": "PrimitiveInt",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "142",
+     "class": "ComfySwitchNode",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "124",
+     "class": "BasicScheduler",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "125",
+     "class": "SamplerCustomAdvanced",
+     "sec": 102.43,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null,
+     "steps": 20,
+     "first_step_s": 7.99,
+     "s_per_it_mean": 4.97,
+     "s_per_it_median": 4.969,
+     "s_per_it_max": 4.988
+    },
+    {
+     "node": "167",
+     "class": "MiniMaxH3MotionContextSaveLatent",
+     "sec": 0.03,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "121",
+     "class": "VAEDecodeAudio",
+     "sec": 0.44,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "122",
+     "class": "VAEDecode",
+     "sec": 7.38,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "130",
+     "class": "CreateVideo",
+     "sec": 0.0,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    },
+    {
+     "node": "92",
+     "class": "SaveVideo",
+     "sec": 0.5,
+     "rx_MB": 0,
+     "tx_MB": 0,
+     "pwr_W": null,
+     "sm_pct": null
+    }
+   ]
+  }
+ ]
+}

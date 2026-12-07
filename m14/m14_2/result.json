@@ -1,0 +1,134 @@
+{
+ "generated": "2026-12-07",
+ "T1": {
+  "granted_after_s": 0.01,
+  "rc": 0,
+  "seconds": 11.99,
+  "peak_vram_mib_nvidia_smi": 6408,
+  "peak_lease_process_mib_nvml": 5314.0,
+  "baseline_mib_nvidia_smi": 1089,
+  "final_mib_nvidia_smi": 1089,
+  "back_to_baseline_within_s": 0,
+  "pass": true
+ },
+ "T2": [
+  {
+   "run": 1,
+   "img_gen_submit": 1796579725.3380036,
+   "harness_queue_nonempty": 1796579726.146649,
+   "daemon_queue_nonempty_detect": 1796579726.2782536,
+   "sigterm": 1796579726.2785926,
+   "batch_pids_gone_from_5080": 1796579726.7265441,
+   "vram_back_to_baseline": 1796579726.7265441,
+   "submit_to_sigterm_s": 0.941,
+   "sigterm_to_pids_gone_s": 0.448,
+   "sigterm_to_vram_back_s": 0.448,
+   "sigkill_needed": false,
+   "img_gen_rc": 0,
+   "image_ok": true,
+   "batch_exit_rc": 75,
+   "oom": 0,
+   "queued_before_grant_s": 0.18
+  },
+  {
+   "run": 2,
+   "img_gen_submit": 1796579811.594409,
+   "harness_queue_nonempty": 1796579811.8884032,
+   "daemon_queue_nonempty_detect": 1796579812.238463,
+   "sigterm": 1796579812.2386909,
+   "batch_pids_gone_from_5080": 1796579812.7377918,
+   "vram_back_to_baseline": 1796579812.7377918,
+   "submit_to_sigterm_s": 0.644,
+   "sigterm_to_pids_gone_s": 0.499,
+   "sigterm_to_vram_back_s": 0.499,
+   "sigkill_needed": false,
+   "img_gen_rc": 0,
+   "image_ok": true,
+   "batch_exit_rc": 75,
+   "oom": 0,
+   "queued_before_grant_s": 58.79
+  },
+  {
+   "run": 3,
+   "img_gen_submit": 1796579898.218181,
+   "harness_queue_nonempty": 1796579898.4096394,
+   "daemon_queue_nonempty_detect": 1796579898.7487028,
+   "sigterm": 1796579898.7489188,
+   "batch_pids_gone_from_5080": 1796579899.2486749,
+   "vram_back_to_baseline": 1796579899.2486749,
+   "submit_to_sigterm_s": 0.531,
+   "sigterm_to_pids_gone_s": 0.5,
+   "sigterm_to_vram_back_s": 0.5,
+   "sigkill_needed": false,
+   "img_gen_rc": 0,
+   "image_ok": true,
+   "batch_exit_rc": 75,
+   "oom": 0,
+   "queued_before_grant_s": 59.67
+  }
+ ],
+ "T3": {
+  "note": "img-gen qwen --n 3 1536x1536 real ComfyUI jobs; BATCH requested 3 ms after queue became non-empty",
+  "last_comfy_busy_to_idle": 1796580193.75,
+  "grant": 1796580254.26,
+  "gap_s": 60.51,
+  "batch_wait_audit": "comfy_queue -> util_high -> cooldown -> []",
+  "pre_patch_run_gap_s": 59.5,
+  "patch": "cooldown + comfy_poll(1 s)"
+ },
+ "T4": {
+  "status": "PASS (3rd run)",
+  "run1": "FAIL: grant ~1s after llm_switch_start, no llm_switch_done (evidence/pre_fix_T4/)",
+  "run2": "switch OK, threshold 45 GiB unreachable -> BATCH timeout rc=124 (test design)",
+  "fix": "llm_switching blocker, profile verification, 60s retry holdoff, shutdown wait, TimeoutStopSec=800, SIGHUP reload_cfg",
+  "order": [
+   "llm_switch_start 1796600387.156",
+   "llm_switch_done 1796600650.389 rc=0 verified_profile=iq3s",
+   "grant 1796600655.183",
+   "release rc=0 1796600666.439"
+  ],
+  "caveat": "memory threshold released by SIGHUP config_reload (46->20), not by MemAvailable rising"
+ },
+ "T5": {
+  "restart": "batch rc 75, orphans [], daemon_stopped orphans [], VRAM 1089 MiB, service active after",
+  "crash_kill9": "client detects EOF -> kills own group, rc 75, orphans [], VRAM 1089 MiB, systemd restarted daemon"
+ },
+ "T2_oom_count_kernel_journal": 0,
+ "extra": {
+  "comfy_free_path": "POST /free HTTP 200 exercised (threshold forced to 15 GiB, FREE_test): free_mib 14754 -> 14753 (nothing cached to release)",
+  "ws_watch": "gpu-lease added to USER_UNITS; snapshot shows 'gpu-lease (user)': active; evaluate() flags failed state",
+  "skill": "/mnt/c/ai_projects/agent_skills/trusted/gpu-lease/SKILL.md"
+ },
+ "T6": {
+  "pass": true,
+  "trigger": "unknown_gpu_pid",
+  "detect_to_sigterm_s": 0.0,
+  "sigterm_to_pids_gone_s": 0.498,
+  "sigterm_to_vram_back_s": 0.498,
+  "sigkill_needed": false,
+  "batch1_rc": 75,
+  "foreign_exit_to_next_grant_s": 60.4,
+  "batch2_rc": 0,
+  "oom": 0
+ },
+ "T7": {
+  "pass": true,
+  "trigger": "explicit_high",
+  "sigterm_to_vram_back_s": 0.5,
+  "high_grant_after_vram_back_s": 0.5,
+  "high_queued_s": 1.2,
+  "high_end_to_batch_grant_s": 60.4,
+  "batch2_rc": 0,
+  "oom": 0,
+  "sigkill_needed": false
+ },
+ "known_limitations": [
+  "/free verified only as sent HTTP 200, no observed VRAM release",
+  "ws-watch alert verified via evaluate() only, no Discord DM sent",
+  "T4 memory threshold released via SIGHUP reload",
+  "15 s util window after daemon restart",
+  "one HIGH at a time; HIGH does not wait for ComfyUI",
+  "NVML vs nvidia-smi ~460 MiB offset",
+  "IGNORE_RE name-based"
+ ]
+}

@@ -1,0 +1,19 @@
+{"ts": "2026-12-07 23:42:06", "tool": "clip-tag", "step": "new", "request": "幫我做一個 clip-tag 工具：用 open_clip 在 RTX 5080 上替一個資料夾裡的圖片打前 5 個場景標籤，結果寫成 JSON 到工具的輸出目錄；必須透過 gpu-lease 使用 GPU。"}
+{"ts": "2026-12-07 23:43:04", "tool": "clip-tag", "step": "llm:spec_try1", "seconds": 57.5, "finish": "stop", "completion_tokens": 3416, "content_chars": 3429, "budget": 8000}
+{"ts": "2026-12-07 23:43:04", "tool": "clip-tag", "step": "spec_done", "seconds": 57.5, "resource": "GPU", "read_paths": ["/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/", "/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors"], "network": false}
+{"ts": "2026-12-07 23:43:49", "tool": "clip-tag", "step": "llm:build_r1", "seconds": 44.2, "finish": "stop", "completion_tokens": 2344, "content_chars": 5875, "budget": 16000}
+{"ts": "2026-12-07 23:43:49", "tool": "clip-tag", "step": "build_done", "round": 1, "seconds": 44.2, "files": "tool.py:6bdf76b5f384"}
+{"ts": "2026-12-07 23:43:49", "tool": "clip-tag", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:44:15", "tool": "clip-tag", "step": "test", "round": 1, "verdict": "FAIL", "seconds": 25.9, "rc": 1, "rss_kb": 1923904, "mutants": "0/1"}
+{"ts": "2026-12-07 23:46:14", "tool": "clip-tag", "step": "llm:build_r2", "seconds": 118.3, "finish": "stop", "completion_tokens": 7471, "content_chars": 7312, "budget": 16000}
+{"ts": "2026-12-07 23:46:14", "tool": "clip-tag", "step": "build_done", "round": 2, "seconds": 118.3, "files": "tool.py:bfa8e460b567"}
+{"ts": "2026-12-07 23:46:14", "tool": "clip-tag", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:46:41", "tool": "clip-tag", "step": "test", "round": 2, "verdict": "FAIL", "seconds": 26.5, "rc": 0, "rss_kb": 1923252, "mutants": "0/1"}
+{"ts": "2026-12-07 23:48:24", "tool": "clip-tag", "step": "llm:build_r3", "seconds": 102.7, "finish": "stop", "completion_tokens": 6470, "content_chars": 7978, "budget": 16000}
+{"ts": "2026-12-07 23:48:24", "tool": "clip-tag", "step": "build_done", "round": 3, "seconds": 102.7, "files": "tool.py:5e03ff9e5efc"}
+{"ts": "2026-12-07 23:48:24", "tool": "clip-tag", "step": "scan", "status": "PASS", "violations": 0}
+{"ts": "2026-12-07 23:48:33", "tool": "clip-tag", "step": "test", "round": 3, "verdict": "FAIL", "seconds": 8.6, "rc": 1, "rss_kb": 849584, "mutants": "0/1"}
+{"ts": "2026-12-07 23:51:08", "tool": "clip-tag", "step": "llm:build_r4", "seconds": 153.9, "finish": "stop", "completion_tokens": 9678, "content_chars": 8893, "budget": 16000}
+{"ts": "2026-12-07 23:51:08", "tool": "clip-tag", "step": "build_done", "round": 4, "seconds": 153.9, "files": "tool.py:6ab733d39c64"}
+{"ts": "2026-12-07 23:51:08", "tool": "clip-tag", "step": "scan", "status": "FAIL", "violations": 5}
+{"ts": "2026-12-07 23:51:11", "tool": "clip-tag", "step": "archived", "at": "scan", "reason": "scan violation: FAIL（5 項違規）\n- skill-promote/讀環境變數 tool.py:112 讀環境變數: val = os.environ.get(env_var)\n- 未宣告路徑 tool.py:120 程式內寫死了 spec 沒有宣告的路徑 /snap/\n- 未宣告路徑 tool.py:127 程式內寫死了 spec 沒有宣告的路徑 /work/tool_fac"}

@@ -1,0 +1,24 @@
+[Unit]
+Description=OpenClaw gateway in the untrusted sandbox (M13-5)
+# fail closed: no gateway without the network guard
+Requires=agent-netguard.service
+After=agent-netguard.service network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/c/ai_projects /mnt/c/ai_tools
+ConditionPathExists=/mnt/c/ai_tools/agent/secrets/openclaw.env
+
+[Service]
+Type=simple
+User=agent
+Group=openclaw
+SupplementaryGroups=agent
+Slice=agent.slice
+UMask=0027
+ExecStart=/usr/local/libexec/openclaw-sandbox
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=5
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

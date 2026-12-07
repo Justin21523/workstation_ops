@@ -1,0 +1,6 @@
+h3_3b5_a1 — H3-3b5 Step 2: 依剪點截短 Latent (trim-aware continuation)
+只影響開關開啟（prompt_compiler == "v3"）的 episode；全域開關 off 時 100% 維持原行為。
+1. CandidateSpeechWindow 新增 nullable 欄位 trim_cut_frames, trim_latent_path（migration i8j9k0l1m2n3；downgrade 可無損回退）。
+2. PUT /candidates/{id}/speech-window 依 speech_out + 0.04s 計算最小 17g+5 格 F_cut，切片寫入 trims/ 衍生檔（絕不覆寫原 canonical latent），保留所有 metadata。
+3. candidate_generation.py 在續拍與 reroll 時優先載入 trim_latent_path 並記錄 trim_continuation。
+4. episode_assembly.py 對實際使用 trim-aware continuation 的接點固定對齊 F_cut/24.0 -> 0.0，不被 _tighten_speaker_changes 覆寫；第一支開頭與最後一支結尾仍照常修剪。

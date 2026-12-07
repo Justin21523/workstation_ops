@@ -1,0 +1,3388 @@
+{
+ "BasicGuider": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "conditioning": [
+     "CONDITIONING",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "conditioning"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "GUIDER"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "GUIDER"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "BasicGuider",
+  "display_name": "Basic Guider",
+  "description": "",
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "category": "model/sampling/guiders",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "BasicScheduler": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "scheduler": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "simple",
+       "sgm_uniform",
+       "karras",
+       "exponential",
+       "ddim_uniform",
+       "beta",
+       "normal",
+       "linear_quadratic",
+       "kl_optimal",
+       "bong_tangent",
+       "beta57"
+      ]
+     }
+    ],
+    "steps": [
+     "INT",
+     {
+      "default": 20,
+      "min": 1,
+      "max": 10000
+     }
+    ],
+    "denoise": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "scheduler",
+    "steps",
+    "denoise"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "SIGMAS"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "SIGMAS"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "BasicScheduler",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "category": "model/sampling/schedulers",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "CLIPLoader": {
+  "input": {
+   "required": {
+    "clip_name": [
+     [
+      "IP-Adapter-image-encoder/models/image_encoder/model.safetensors",
+      "IP-Adapter-image-encoder/models/image_encoder/pytorch_model.bin",
+      "Wan2.1-I2V-14B-480P-Diffusers/image_encoder/model.safetensors",
+      "clip_l.safetensors",
+      "clip_vision_h.safetensors",
+      "comfy_gemma_3_12B_it.safetensors",
+      "gemma-2-2b-it.safetensors",
+      "gemma-3-12b-it-qat-q4_0-unquantized/model-00001-of-00005.safetensors",
+      "gemma-3-12b-it-qat-q4_0-unquantized/model-00002-of-00005.safetensors",
+      "gemma-3-12b-it-qat-q4_0-unquantized/model-00003-of-00005.safetensors",
+      "gemma-3-12b-it-qat-q4_0-unquantized/model-00004-of-00005.safetensors",
+      "gemma-3-12b-it-qat-q4_0-unquantized/model-00005-of-00005.safetensors",
+      "gemma-3-12b/model-00001-of-00005.safetensors",
+      "gemma-3-12b/model-00002-of-00005.safetensors",
+      "gemma-3-12b/model-00003-of-00005.safetensors",
+      "gemma-3-12b/model-00004-of-00005.safetensors",
+      "gemma-3-12b/model-00005-of-00005.safetensors",
+      "gemma_3_12B_it_fp4_mixed.safetensors",
+      "google_t5-v1_1-xxl_encoderonly-fp8_e4m3fn.safetensors",
+      "ltx/ltx-2.3_text_projection_bf16.safetensors",
+      "mistral_3_small_flux2_fp8.safetensors",
+      "models--timm--vit_base_patch32_clip_224.openai/snapshots/a6f597a30f7b82c51704746581f9a4e41421e878/open_clip_model.safetensors",
+      "models--timm--vit_large_patch14_clip_224.openai/snapshots/18d0535469bb561bf468d76c1d73aa35156c922b/open_clip_model.safetensors",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "qwen_3_4b.safetensors",
+      "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "split_files/text_encoders/model.safetensors",
+      "t5/google_t5-v1_1-xxl_encoderonly-fp8_e4m3fn.safetensors",
+      "t5xxl_fp8_e4m3fn.safetensors",
+      "umt5-xxl-enc-bf16.safetensors",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+     ]
+    ],
+    "type": [
+     [
+      "stable_diffusion",
+      "stable_cascade",
+      "sd3",
+      "stable_audio",
+      "mochi",
+      "ltxv",
+      "pixart",
+      "cosmos",
+      "lumina2",
+      "wan",
+      "hidream",
+      "chroma",
+      "ace",
+      "omnigen2",
+      "qwen_image",
+      "hunyuan_image",
+      "flux2",
+      "ovis",
+      "longcat_image",
+      "cogvideox",
+      "lens",
+      "pixeldit",
+      "ideogram4",
+      "boogu",
+      "krea2",
+      "joyimage",
+      "mage",
+      "minimax"
+     ]
+    ]
+   },
+   "optional": {
+    "device": [
+     [
+      "default",
+      "cpu"
+     ],
+     {
+      "advanced": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_name",
+    "type"
+   ],
+   "optional": [
+    "device"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CLIP"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "CLIP"
+  ],
+  "name": "CLIPLoader",
+  "display_name": "Load CLIP",
+  "description": "Recipes:\nsd: clip-l\nstable cascade: clip-g\nsd3: t5 xxl / clip-g / clip-l\nstable audio: t5 base\nmochi: t5 xxl\ncogvideox: t5 xxl (226-token padding)\ncosmos: old t5 xxl\nlumina2: gemma 2 2B\nwan: umt5 xxl\nhidream: llama-3.1 (Recommend) or t5\nomnigen2: qwen vl 2.5 3B\njoyimage: qwen3-vl 8B\nlens: gpt-oss-20b\npixeldit: gemma 2 2B elm\nminimax: MiniMax H3 Qwen3-VL or Music3 Qwen/RVQ",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "ComfyMathExpression": {
+  "input": {
+   "required": {
+    "expression": [
+     "STRING",
+     {
+      "default": "a + b",
+      "multiline": true
+     }
+    ],
+    "values": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "value": [
+          "FLOAT,INT,BOOLEAN",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+       ],
+       "min": 1
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "expression",
+    "values"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FLOAT",
+   "INT",
+   "BOOLEAN"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "FLOAT",
+   "INT",
+   "BOOL"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ComfyMathExpression",
+  "display_name": "Math Expression",
+  "description": "",
+  "python_module": "comfy_extras.nodes_math",
+  "category": "utilities",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "expression",
+   "formula",
+   "calculate",
+   "calculator",
+   "eval",
+   "math"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ComfySwitchNode": {
+  "input": {
+   "required": {
+    "switch": [
+     "BOOLEAN",
+     {}
+    ],
+    "on_false": [
+     "COMFY_MATCHTYPE_V3",
+     {
+      "lazy": true,
+      "template": {
+       "template_id": "switch",
+       "allowed_types": "*"
+      }
+     }
+    ],
+    "on_true": [
+     "COMFY_MATCHTYPE_V3",
+     {
+      "lazy": true,
+      "template": {
+       "template_id": "switch",
+       "allowed_types": "*"
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "switch",
+    "on_false",
+    "on_true"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "COMFY_MATCHTYPE_V3"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "output"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": [
+   "switch"
+  ],
+  "name": "ComfySwitchNode",
+  "display_name": "If/Else Switch",
+  "description": "",
+  "python_module": "comfy_extras.nodes_logic",
+  "category": "utilities/logic",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "if",
+   "then",
+   "switch",
+   "conditional",
+   "branch"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "CreateVideo": {
+  "input": {
+   "required": {
+    "images": [
+     "IMAGE",
+     {
+      "tooltip": "The images to create a video from."
+     }
+    ],
+    "fps": [
+     "FLOAT",
+     {
+      "default": 30.0,
+      "min": 1.0,
+      "max": 120.0,
+      "step": 1.0
+     }
+    ]
+   },
+   "optional": {
+    "audio": [
+     "AUDIO",
+     {
+      "tooltip": "The audio to add to the video."
+     }
+    ],
+    "bit_depth": [
+     "COMBO",
+     {
+      "tooltip": "Auto uses 8-bit for sRGB and 10-bit for HDR. Explicit 8-bit and 10-bit choices are independent of colorspace.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       8,
+       10
+      ]
+     }
+    ],
+    "color_space": [
+     "COMBO",
+     {
+      "tooltip": "Colorspace of the input images. HDR selects BT.2020/HLG and HDR PQ selects BT.2020/PQ.",
+      "default": "sRGB",
+      "multiselect": false,
+      "options": [
+       "sRGB",
+       "HDR",
+       "HDR PQ"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "images",
+    "fps"
+   ],
+   "optional": [
+    "audio",
+    "bit_depth",
+    "color_space"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "CreateVideo",
+  "display_name": "Create Video",
+  "description": "Create a video from images.",
+  "python_module": "comfy_extras.nodes_video",
+  "category": "video",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "images to video"
+  ],
+  "essentials_category": "Video Tools",
+  "has_intermediate_output": false
+ },
+ "KSamplerSelect": {
+  "input": {
+   "required": {
+    "sampler_name": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "euler",
+       "euler_cfg_pp",
+       "euler_ancestral",
+       "euler_ancestral_cfg_pp",
+       "heun",
+       "heunpp2",
+       "exp_heun_2_x0",
+       "exp_heun_2_x0_sde",
+       "dpm_2",
+       "dpm_2_ancestral",
+       "lms",
+       "dpm_fast",
+       "dpm_adaptive",
+       "dpmpp_2s_ancestral",
+       "dpmpp_2s_ancestral_cfg_pp",
+       "dpmpp_sde",
+       "dpmpp_sde_gpu",
+       "dpmpp_2m",
+       "dpmpp_2m_cfg_pp",
+       "dpmpp_2m_sde",
+       "dpmpp_2m_sde_gpu",
+       "dpmpp_2m_sde_heun",
+       "dpmpp_2m_sde_heun_gpu",
+       "dpmpp_3m_sde",
+       "dpmpp_3m_sde_gpu",
+       "ddpm",
+       "lcm",
+       "ipndm",
+       "ipndm_v",
+       "deis",
+       "res_multistep",
+       "res_multistep_cfg_pp",
+       "res_multistep_ancestral",
+       "res_multistep_ancestral_cfg_pp",
+       "gradient_estimation",
+       "gradient_estimation_cfg_pp",
+       "er_sde",
+       "seeds_2",
+       "seeds_3",
+       "sa_solver",
+       "sa_solver_pece",
+       "ddim",
+       "uni_pc",
+       "uni_pc_bh2",
+       "legacy_rk",
+       "rk",
+       "rk_beta",
+       "deis_3m_ode",
+       "deis_2m_ode",
+       "deis_3m",
+       "deis_2m",
+       "res_6s_ode",
+       "res_5s_ode",
+       "res_3s_ode",
+       "res_2s_ode",
+       "res_3m_ode",
+       "res_2m_ode",
+       "res_6s",
+       "res_5s",
+       "res_3s",
+       "res_2s",
+       "res_3m",
+       "res_2m"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "sampler_name"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "SAMPLER"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "SAMPLER"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "KSamplerSelect",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "category": "model/sampling/samplers",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "LoadAudio": {
+  "input": {
+   "required": {
+    "audio": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "h3_studio_013ff3a5-a1fa-414b-80d4-45bd6e1a0ce5_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_01c7723e-2471-43fc-8d33-5c7196c4c904_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_0566229d-d586-4f4a-84d2-d2d997a3ebb1_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_07912006-1f9e-44c9-8585-f964becb6514_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_0bced3be-0d4a-43e0-bb4d-e2f206183f21_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_0ebfc4f0-e78a-4e31-bbe0-25b573ce051e_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_10fc6ac1-8ce1-4c9d-a774-05feeee9b1cc_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_11178697-018f-4863-a391-23558a8d01a6_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_15a3f0cb-261c-4c39-b261-6a64b677a9c0_v1_9db1cbdd9dc0fd4e_alberto_aud.v1.mp4",
+       "h3_studio_15c2f96d-b2e2-453a-8984-4364b2d4b2a6_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_18413ef1-bf3c-47c2-a9c7-e83b4693e1e7_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_1a27f94c-a627-4609-9ad6-27f2cc0a79fe_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_1add21fe-c711-44a6-b946-4cb406150b0a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_1e44dbf5-b312-4d7d-9cb0-0a87310aba5f_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_1e66e830-c034-434d-aada-7cd6ed2e0b0c_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_1ec1fc70-4101-4861-8361-b809a77c1cdf_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_1f0d2019-f658-4972-a4cb-601a9947c4af_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_20775a0e-bfd1-41c3-b2c9-ce637fa62134_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_21dd8363-3f30-4e02-9ba4-9d06c9bdddc3_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_225ccbe8-be20-486a-9072-698f89dc2290_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_2297cb65-484b-4fe6-b874-b5296389d3bf_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_22e6f8bb-8ab9-4cc2-8a71-9e762df769eb_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_239d4f26-c30b-4cfb-9b65-4b4c9b8412e5_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_247f8904-70cd-4b8e-aa07-3cd5dc1ccdd2_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_2664ccd6-d2a9-400b-bd78-1e5427a95e9d_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_27df9046-1a48-41f5-bc39-01999c96c754_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_2b915ce6-9504-408a-b12f-4a5c19723c52_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_2e0d8c32-3b65-4323-85b6-54f3de7dd0a6_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_2e67ca73-5c56-4872-88e0-804064f211a2_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_2e716164-52b1-4245-9923-8cf5fa3153f2_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_2f8144d2-f4d7-4821-864e-0d8442d83485_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_2f926d5c-003a-4cd1-a9f3-08a134be4aa9_v1_9db1cbdd9dc0fd4e_alberto_aud.v1.mp4",
+       "h3_studio_2fba9329-447f-4129-9e26-8ce7e2902931_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_319fb8e6-4d4d-4c53-a0d9-72e5b4518839_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_35590c42-3352-486a-a6d1-b292e4ca4dd0_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_35ffab4c-5d38-41cf-b09e-89646e455669_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_3730899b-071b-4c3f-ac80-7feda8c9718a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_38afb6a7-34c9-45aa-94cd-4e07cf773a05_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_3a5653e7-c0c6-4f89-85bb-9295bc071477_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_3b9711e8-25de-4bf7-aa18-852c2d5ea921_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_3c31d064-cec8-48e9-a953-ec12557d752c_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_3cc53925-d71f-4cc0-bb2a-2d409cf8237a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_3d844298-157d-4b24-bb04-71d1af140893_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_3e157e31-6450-4f24-b7cb-c42389de9b29_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_4037afce-fed3-4195-ab56-cdd9079f7438_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_40c1dfd7-540e-427e-b7b7-eb49d0a1a309_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_414ad897-423d-40db-828c-03e15562afe1_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_43e50a42-1d0e-4e3c-bc6a-d782670ffc13_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_4602cf20-19a5-4a2f-a68e-7c97e95ed369_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_462d3693-6376-48d0-910a-3aba32d0399c_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_47d02724-b3c2-4108-86e8-32b5af06e641_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_47d12cf4-4ea3-42fa-9058-196a7af3defe_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_4af844bf-07ab-4339-97f6-079cfecb77d1_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_4cff06af-335c-4be7-96c8-e49f70fa275a_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_5049f73a-77ff-4fc6-9a05-aecabaed97b5_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_51346f10-bcc6-4af0-9144-84a2229ea086_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_524a56fa-abc5-4c54-bd50-ba98ea9f5042_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_53845fe7-9f7f-4e16-8bfe-4b4b5d2dcb81_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_54b97af2-808a-45c3-8296-aedd9df45f7d_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_54df5909-7107-478e-b130-372566b69793_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_5550fe56-056a-42e4-9962-56a691f7e9d3_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_55b6cbcf-80f8-4da1-bd7b-679feed09e9a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_55e14816-3bb0-44e4-9a73-b53f3499bac0_v1_9db1cbdd9dc0fd4e_alberto_aud.v1.mp4",
+       "h3_studio_5744be54-89d3-481f-b3d7-9347477ef997_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_5ad71a6a-758e-4a95-8641-8a76ea836efc_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_5bce30d0-f301-4a3a-b3bd-efd946f60f17_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_5c8c5ddc-7c13-42cb-8b79-4d9f1abbe249_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_5d0e0202-98e7-414d-9e09-fd00edc3a677_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_5d195a6f-4c0d-42f6-a78a-1ffcc659134d_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_5e64049c-2c2b-4d04-9e8f-6547486a5971_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_60ff8f3d-782d-475d-a332-d3d3a2ae6111_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_6112e48c-078f-4d51-ac01-55ddc137fb72_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_613b69c8-4e44-4dcf-a0cc-afd19b60e30a_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_667c4bdb-18df-48d5-a241-3259fe682c7a_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_68d2e4a2-1697-4aea-93ab-91937ca27888_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_69502c0b-a26c-444d-89e7-dbb314c54d35_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_6a0ef67e-2b1c-429b-a847-58d4d717eb38_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_6b68b00b-d7e0-40b5-a0c7-d93bd33d0579_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_6c9630a8-78c1-4d2c-9370-85d8506c3cec_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_705a29c5-145f-4665-8f25-b2756de66064_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_706b81fd-d230-430f-88d2-577145519a79_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_79c07cd9-baf8-4c69-b9fe-090f6b781f24_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_826e4345-b0b0-4e9a-ae9d-c819266cc632_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_8633da8b-0ba3-4fc0-9fea-c5f688f1b665_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_8b0dc670-35d0-4414-8078-67367f47069e_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_8bd2a753-b5e5-4add-9bb9-2ea1053001b1_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_8d20e250-2e76-42ec-94e7-f1f6b5f0dde9_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_8e11b99e-74a9-4b69-890d-2010bf0a23a7_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_91a751de-9759-4d2f-92c5-e544fc2d4a0a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_98d6698a-55c1-4f0c-a0e1-7f61c74027ba_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_99437b12-2feb-44ff-a8f0-def9bf6d90d8_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_a0582ec6-eaf6-4d0c-86b6-df15abd715a1_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_a3378f27-fdf5-4cd0-b2f1-7b437293f212_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_a3d6d2bd-3348-403f-8d6f-90aece8bb4a6_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_a4196458-1885-4502-b5bb-0cbce7a7f6cf_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_a49a79c7-e398-4b91-a72e-bada75eaab35_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_a74c2326-1aa9-4cf2-88b2-316732eccc7b_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_a7da6a9b-47cc-4b54-839f-204598d1a7f5_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_a9cd44bf-63c9-4def-a471-748adfa0491b_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_aa468b91-d26b-4cb4-b98e-77340806af4d_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_af3614ec-1d6f-40b5-8de2-c0079093623e_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_b02ca804-ed5f-42a0-a82a-3849919f6d1c_v1_9db1cbdd9dc0fd4e_alberto_aud.v1.mp4",
+       "h3_studio_b4fc4cad-7f81-468d-8b4e-85b36aa13200_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_b63c19bf-8512-4d10-a3cb-d631e782a166_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_b65f31f7-dcdf-4af4-b381-935c7d1e28cc_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_b9bd0f24-8b44-49dd-bedc-bb2a155e165a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_ba0b32f8-e6c5-48b5-901e-8df91aaf3529_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_bbe3af40-ff6a-4b9f-aced-4acb86318ebb_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_bc1fdcbc-8f35-4145-9a05-759ab868d918_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_bc84b7af-914a-4d4d-b851-0a3a3ac8c097_v1_04ff20c6c4fc1a5a_luca_aud.v1.mp4",
+       "h3_studio_bd6bb26d-a987-487e-a636-4dfd7f94490b_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_c41fdbea-7a16-48df-a8a2-3f7a23fa067c_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_c5a717d6-7e9c-4413-8c8b-55a8b84fd27e_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_c77d65c2-94de-4453-bd9f-e7c507be576b_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_c799ac2f-7707-479f-ad21-d0fac94cf21e_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_c8919f9e-11de-46fc-ab3f-f9bf36668e98_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_ccb25d26-7f93-46b7-af49-3c86740f0a73_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_cf7176d3-52c2-430b-bcd0-c87a67a18682_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_context_79238023243c0627_clip_000001.mp4",
+       "h3_studio_context_8168239865fe247c_clip_000011.mp4",
+       "h3_studio_context_8302e99533d133c9_clip_000010.mp4",
+       "h3_studio_context_a9ad75aa866aaa79_clip_000001_bootstrap.mp4",
+       "h3_studio_context_d0e066c54d267a96_clip_000001_bootstrap.mp4",
+       "h3_studio_d04f39e8-148a-4ec7-97e4-1a55400bcee1_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_d2cffadf-7086-4106-9825-6f9dfcc4ef22_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_d32c6b38-1f86-4fad-85af-16adb5c9240a_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_d3b2e6b0-afcd-4eb4-bf08-6f7cbed952e4_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_d66e7686-c5fa-4901-9378-0cf17a6348ce_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_d810a285-0b2c-4535-8e7a-8128d4ad8f8b_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_dbac21fd-f90c-491a-b951-13c8f537d6bb_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_de844ae1-3810-4574-b9f1-57f035a95091_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_e1674f33-bd44-454a-8a66-84de2f97b701_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_e2a1fd8d-3870-48b8-9c25-5767413aa77e_v1_04ff20c6c4fc1a5a_luca_aud.v1.mp4",
+       "h3_studio_e49745b7-bf98-4c99-9390-fcb692a3df40_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_e55de153-a0d6-4501-bb54-05f0ac5c22b5_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_e59ab7f3-87d0-4bec-afcc-b38b08dc573d_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_e9072ab7-d0cf-49ae-bcc7-cac8798ae4d7_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_ea60fd8a-e1f8-4eae-9cab-d3a9016641eb_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_ed0c065e-2057-47ea-bfbb-026298cc7f27_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_ed14e631-9812-4dc2-aab7-cd508c72c4f5_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_f3572967-1056-4b35-a23f-52bc487cd356_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_f3e81158-64f7-4704-85c3-882a473a7c20_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_f55323c5-d846-4347-8f38-898a697f4ab1_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_f90453b6-0605-4771-90e4-3d36e9cc1a1d_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_f940bcdf-b084-45a3-b92d-b35b164b1d7e_v1_9db1cbdd9dc0fd4e_luca_ltx23_HQ_two_stage_00059_.mp4",
+       "h3_studio_fa65f707-36a3-4c70-b531-f72b162be220_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_fbcc7485-221e-4a37-8cdf-e25e668c17fc_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_fccb452d-f53c-4aa7-ac66-dab05f952640_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "h3_studio_ff9a316d-061d-4f74-a8f3-f5f9353b714b_v1_04ff20c6c4fc1a5a_luca_ltx23_local_00015_.mp4",
+       "luca_ltx23_HQ_two_stage_00059_.mp4",
+       "luca_ltx23_local_00015_.mp4",
+       "mo.wav",
+       "ref_55e14816-3bb0-44e4-9a73-b53f3499bac0_alberto_aud.mp4",
+       "ref_e2a1fd8d-3870-48b8-9c25-5767413aa77e_luca_aud.mp4",
+       "zara.wav"
+      ],
+      "audio_upload": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "audio"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "AUDIO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "AUDIO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "LoadAudio",
+  "display_name": "Load Audio",
+  "description": "",
+  "python_module": "comfy_extras.nodes_audio",
+  "category": "audio",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "import audio",
+   "open audio",
+   "audio file"
+  ],
+  "essentials_category": "Audio",
+  "has_intermediate_output": false
+ },
+ "LoadImage": {
+  "input": {
+   "required": {
+    "image": [
+     [],
+     {
+      "image_upload": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "MASK"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "IMAGE",
+   "MASK"
+  ],
+  "name": "LoadImage",
+  "display_name": "Load Image",
+  "description": "",
+  "python_module": "nodes",
+  "category": "image",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": [
+   "load image",
+   "open image",
+   "import image",
+   "image input",
+   "upload image",
+   "read image",
+   "image loader"
+  ],
+  "essentials_category": "Basics"
+ },
+ "LoraLoaderModelOnly": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL"
+    ],
+    "lora_name": [
+     [
+      "BEST_CHECKPOINTS_COLLECTION/BEST_alberto_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_alberto_seamonster_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_barley_lightfoot_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_bryce_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_caleb_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_elio_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_giulia_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_ian_lightfoot_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_luca_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_luca_seamonster_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_miguel_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_orion_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_russell_lora_sdxl.safetensors",
+      "BEST_CHECKPOINTS_COLLECTION/BEST_tyler_lora_sdxl.safetensors",
+      "Flux2TurboComfyv2.safetensors",
+      "Flux_2-Turbo-LoRA_comfyui.safetensors",
+      "Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors",
+      "Qwen-Image-Lightning-4steps-V1.0.safetensors",
+      "Qwen-Image-Lightning-8steps-V1.0.safetensors",
+      "Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors",
+      "alberto_lora_weights_step_06750.safetensors",
+      "alberto_token_v1_5000.safetensors",
+      "alberto_token_v1_8000.safetensors",
+      "inazuma-eleven/Arion_Sherwind_-_ILL.safetensors",
+      "inazuma-eleven/Austin_Hobbes_-_ILL.safetensors",
+      "inazuma-eleven/Caleb_Stonewall_-_ILL.safetensors",
+      "inazuma-eleven/Endou_Mamoru.safetensors",
+      "inazuma-eleven/Gouenji_Shuuya_-_ILL.safetensors",
+      "inazuma-eleven/Heath_Moore_ILL.safetensors",
+      "inazuma-eleven/Mamoru_Endou_-_ILL.safetensors",
+      "inazuma-eleven/Noboru.safetensors",
+      "inazuma-eleven/Sonny_Wright_ILL.safetensors",
+      "inazuma-eleven/multichar/trial1_lora/inazuma_multichar_sdxl_trial1.safetensors",
+      "inazuma-eleven/multichar/trial2_pairconsistency_lora/inazuma_multichar_sdxl_trial2_pairconsistency.safetensors",
+      "ip-adapter-faceid_sdxl_lora.safetensors",
+      "lcm-lora-sdxl.safetensors",
+      "ltx-2.3-22b-distilled-lora-384.safetensors",
+      "ltx/ltx-2.3-22b-distilled-lora-dynamic_fro09_avg_rank_105_bf16.safetensors",
+      "ltx/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "ltxv/ltx2/ltx-2.3-22b-distilled-lora-384.safetensors",
+      "luca_miguel_duo_v1_6000.safetensors",
+      "luca_token_v5_5000.safetensors",
+      "miguel_token_v1_5000.safetensors",
+      "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "qwen_image_union_diffsynth_lora.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_alberto_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_alberto_seamonster_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_barley_lightfoot_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_bryce_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_caleb_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_elio_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_giulia_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_ian_lightfoot_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_luca_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_luca_seamonster_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_miguel_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_orion_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_russell_lora_sdxl.safetensors",
+      "sdxl/BEST_CHECKPOINTS_COLLECTION/BEST_tyler_lora_sdxl.safetensors",
+      "sdxl/inazuma-eleven/Arion_Sherwind_-_ILL.safetensors",
+      "sdxl/inazuma-eleven/Austin_Hobbes_-_ILL.safetensors",
+      "sdxl/inazuma-eleven/Caleb_Stonewall_-_ILL.safetensors",
+      "sdxl/inazuma-eleven/Endou_Mamoru.safetensors",
+      "sdxl/inazuma-eleven/Gouenji_Shuuya_-_ILL.safetensors",
+      "sdxl/inazuma-eleven/Heath_Moore_ILL.safetensors",
+      "sdxl/inazuma-eleven/Mamoru_Endou_-_ILL.safetensors",
+      "sdxl/inazuma-eleven/Noboru.safetensors",
+      "sdxl/inazuma-eleven/Sonny_Wright_ILL.safetensors",
+      "sdxl/inazuma-eleven/multichar/trial1_lora/inazuma_multichar_sdxl_trial1.safetensors",
+      "sdxl/inazuma-eleven/multichar/trial2_pairconsistency_lora/inazuma_multichar_sdxl_trial2_pairconsistency.safetensors",
+      "sdxl/ip-adapter-faceid_sdxl_lora.safetensors",
+      "sdxl/lcm-lora-sdxl.safetensors",
+      "sdxl/yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/ash_seven/ash_seven_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/ash_seven/ash_seven_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/ash_seven/ash_seven_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/baby_nyanshi/baby_nyanshi_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/baby_nyanshi/baby_nyanshi_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/baby_nyanshi/baby_nyanshi_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/badude_yo_kai_watch/badude_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/badude_yo_kai_watch/badude_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/badude_yo_kai_watch/badude_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/blazion/blazion_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/blazion/blazion_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/blazion/blazion_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/blazion/blazion_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/blazion_martial/blazion_martial_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/blazion_martial/blazion_martial_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/blazion_martial/blazion_martial_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/blazion_samurai/blazion_samurai_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/blazion_samurai/blazion_samurai_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/blazion_samurai/blazion_samurai_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/cannonball_yo_kai_watch/cannonball_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/cannonball_yo_kai_watch/cannonball_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/cannonball_yo_kai_watch/cannonball_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/chocolate_dog_yo_kai_watch/chocolate_dog_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/chocolate_dog_yo_kai_watch/chocolate_dog_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/chocolate_dog_yo_kai_watch/chocolate_dog_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/crimson_two/crimson_two_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/crimson_two/crimson_two_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/crimson_two/crimson_two_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/frogetmen/frogetmen_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/frogetmen/frogetmen_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/frogetmen/frogetmen_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/frostail/frostail_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/frostail/frostail_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/frostail/frostail_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/frostail/frostail_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/hungramps_yo_kai_watch/hungramps_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/hungramps_yo_kai_watch/hungramps_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/hungramps_yo_kai_watch/hungramps_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/kappa_blue_jacket/kappa_blue_jacket_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/kappa_blue_jacket/kappa_blue_jacket_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/kappa_blue_jacket/kappa_blue_jacket_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/kappa_gourd/kappa_gourd_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/kappa_gourd/kappa_gourd_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/kappa_gourd/kappa_gourd_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000003.safetensors",
+      "sdxl/yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/kappandante/kappandante_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/kappandante/kappandante_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/kappandante/kappandante_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano/keita_amano_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano/keita_amano_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano/keita_amano_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano/keita_amano_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000008.safetensors",
+      "sdxl/yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komajiro/komajiro_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komajiro/komajiro_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komajiro/komajiro_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/komajiro/komajiro_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_s/komajiro_s_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_s/komajiro_s_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_s/komajiro_s_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_flame/komasan_blue_flame_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_flame/komasan_blue_flame_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_flame/komasan_blue_flame_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komasan_chef_blue/komasan_chef_blue_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komasan_chef_blue/komasan_chef_blue_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komasan_chef_blue/komasan_chef_blue_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/komasan_yellow_headband/komasan_yellow_headband_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/komasan_yellow_headband/komasan_yellow_headband_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/komasan_yellow_headband/komasan_yellow_headband_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000003.safetensors",
+      "sdxl/yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/noko_yo_kai_watch/noko_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/noko_yo_kai_watch/noko_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/noko_yo_kai_watch/noko_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000003.safetensors",
+      "sdxl/yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/oni_yokaiwatch/oni_yokaiwatch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/oni_yokaiwatch/oni_yokaiwatch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/oni_yokaiwatch/oni_yokaiwatch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/pearl_six/pearl_six_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/pearl_six/pearl_six_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/pearl_six/pearl_six_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/pink_bowlcut_spear_imp/pink_bowlcut_spear_imp_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/pink_bowlcut_spear_imp/pink_bowlcut_spear_imp_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/pink_bowlcut_spear_imp/pink_bowlcut_spear_imp_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/question_mark_yo_kai_watch/question_mark_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/question_mark_yo_kai_watch/question_mark_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/question_mark_yo_kai_watch/question_mark_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/robonyan_yellow_variant/robonyan_yellow_variant_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/robonyan_yellow_variant/robonyan_yellow_variant_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/robonyan_yellow_variant/robonyan_yellow_variant_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/roughraff/roughraff_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/roughraff/roughraff_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/roughraff/roughraff_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/sandmeh/sandmeh_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/sandmeh/sandmeh_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/sandmeh/sandmeh_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/sandmeh/sandmeh_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000008.safetensors",
+      "sdxl/yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000010.safetensors",
+      "sdxl/yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000003.safetensors",
+      "sdxl/yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000008.safetensors",
+      "sdxl/yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/shogunyan_christmas/shogunyan_christmas_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/shogunyan_christmas/shogunyan_christmas_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/shogunyan_christmas/shogunyan_christmas_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/slate_five/slate_five_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/slate_five/slate_five_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/slate_five/slate_five_identity_sdxl-000006.safetensors",
+      "sdxl/yokai-watch-all53/slate_five/slate_five_identity_sdxl-000008.safetensors",
+      "sdxl/yokai-watch-all53/slate_five/slate_five_identity_sdxl-000010.safetensors",
+      "sdxl/yokai-watch-all53/slate_five/slate_five_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000003.safetensors",
+      "sdxl/yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/steppa/steppa_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/steppa/steppa_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/steppa/steppa_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000003.safetensors",
+      "sdxl/yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/tengu_yo_kai_watch/tengu_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/tengu_yo_kai_watch/tengu_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/tengu_yo_kai_watch/tengu_yo_kai_watch_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/terrorpotta/terrorpotta_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/terrorpotta/terrorpotta_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/terrorpotta/terrorpotta_identity_sdxl.safetensors",
+      "sdxl/yokai-watch-all53/whisper_party_hat/whisper_party_hat_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch-all53/whisper_party_hat/whisper_party_hat_identity_sdxl-000004.safetensors",
+      "sdxl/yokai-watch-all53/whisper_party_hat/whisper_party_hat_identity_sdxl.safetensors",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000001-state/model.safetensors",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000001-state/optimizer.bin",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000001-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000001-state/scheduler.bin",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000001.safetensors",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000002-state/model.safetensors",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000002-state/optimizer.bin",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000002-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000002-state/scheduler.bin",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-000002.safetensors",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Amber/Amber_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Amber2/Amber2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Amber2/Amber2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Amber2/Amber2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Amber2/Amber2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Amber2/Amber2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Amber3/Amber3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Amber3/Amber3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Amber3/Amber3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Amber3/Amber3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Amber3/Amber3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Aqua/Aqua_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Aqua/Aqua_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Aqua/Aqua_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Aqua/Aqua_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Aqua/Aqua_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000002-state/model.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000002-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000002-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000002-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000002.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000004-state/model.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000004-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000004-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000004-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000004.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000006-state/model.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000006-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000006-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000006-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-000006.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash/Ash_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash2/Ash2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash2/Ash2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash2/Ash2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash2/Ash2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash2/Ash2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash3/Ash3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash3/Ash3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash3/Ash3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash3/Ash3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash3/Ash3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash4/Ash4_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash4/Ash4_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash4/Ash4_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash4/Ash4_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash4/Ash4_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash5/Ash5_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash5/Ash5_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash5/Ash5_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash5/Ash5_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash5/Ash5_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash6/Ash6_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash6/Ash6_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash6/Ash6_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash6/Ash6_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash6/Ash6_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ash7/Ash7_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ash7/Ash7_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ash7/Ash7_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ash7/Ash7_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ash7/Ash7_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Blaze/Blaze_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Blaze/Blaze_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Blaze/Blaze_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Blaze/Blaze_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Blaze/Blaze_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Blaze2/Blaze2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Blaze2/Blaze2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Blaze2/Blaze2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Blaze2/Blaze2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Blaze2/Blaze2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Blaze3/Blaze3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Blaze3/Blaze3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Blaze3/Blaze3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Blaze3/Blaze3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Blaze3/Blaze3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Cinder/Cinder_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Cinder/Cinder_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Cinder/Cinder_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Cinder/Cinder_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Cinder/Cinder_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Cobalt/Cobalt_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Cobalt/Cobalt_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Cobalt/Cobalt_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Cobalt/Cobalt_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Cobalt/Cobalt_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Copper/Copper_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Copper/Copper_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Copper/Copper_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Copper/Copper_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Copper/Copper_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Copper2/Copper2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Copper2/Copper2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Copper2/Copper2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Copper2/Copper2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Copper2/Copper2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Copper3/Copper3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Copper3/Copper3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Copper3/Copper3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Copper3/Copper3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Copper3/Copper3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Crimson/Crimson_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Crimson/Crimson_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Crimson/Crimson_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Crimson/Crimson_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Crimson/Crimson_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Crimson2/Crimson2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Crimson2/Crimson2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Crimson2/Crimson2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Crimson2/Crimson2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Crimson2/Crimson2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ember/Ember_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ember/Ember_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ember/Ember_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ember/Ember_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ember/Ember_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Jade/Jade_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Jade/Jade_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Jade/Jade_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Jade/Jade_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Jade/Jade_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Mint/Mint_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Mint/Mint_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Mint/Mint_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Mint/Mint_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Mint/Mint_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Nimbus/Nimbus_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Nimbus/Nimbus_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Nimbus/Nimbus_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Nimbus/Nimbus_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Nimbus/Nimbus_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Nimbus2/Nimbus2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Nimbus3/Nimbus3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pearl/Pearl_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pearl/Pearl_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pearl/Pearl_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pearl/Pearl_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pearl/Pearl_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pearl2/Pearl2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pearl2/Pearl2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pearl2/Pearl2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pearl2/Pearl2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pearl2/Pearl2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pearl3/Pearl3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pearl3/Pearl3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pearl3/Pearl3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pearl3/Pearl3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pearl3/Pearl3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pearl4/Pearl4_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pearl4/Pearl4_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pearl4/Pearl4_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pearl4/Pearl4_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pearl4/Pearl4_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pearl5/Pearl5_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pearl5/Pearl5_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pearl5/Pearl5_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pearl5/Pearl5_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pearl5/Pearl5_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pearl6/Pearl6_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pearl6/Pearl6_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pearl6/Pearl6_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pearl6/Pearl6_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pearl6/Pearl6_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pumpkin/Pumpkin_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ruby/Ruby_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ruby/Ruby_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ruby/Ruby_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ruby/Ruby_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ruby/Ruby_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ruby2/Ruby2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ruby2/Ruby2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ruby2/Ruby2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ruby2/Ruby2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ruby2/Ruby2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Ruby3/Ruby3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Ruby3/Ruby3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Ruby3/Ruby3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Ruby3/Ruby3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Ruby3/Ruby3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Saffron/Saffron_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Saffron/Saffron_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Saffron/Saffron_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Saffron/Saffron_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Saffron/Saffron_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Saffron2/Saffron2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Saffron2/Saffron2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Saffron2/Saffron2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Saffron2/Saffron2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Saffron2/Saffron2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Scarlet/Scarlet_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Scarlet/Scarlet_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Scarlet/Scarlet_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Scarlet/Scarlet_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Scarlet/Scarlet_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Scarlet2/Scarlet2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Silver/Silver_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Silver/Silver_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Silver/Silver_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Silver/Silver_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Silver/Silver_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Silver2/Silver2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Silver2/Silver2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Silver2/Silver2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Silver2/Silver2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Silver2/Silver2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Silver3/Silver3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Silver3/Silver3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Silver3/Silver3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Silver3/Silver3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Silver3/Silver3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Silver4/Silver4_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Silver4/Silver4_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Silver4/Silver4_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Silver4/Silver4_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Silver4/Silver4_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Silver5/Silver5_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Silver5/Silver5_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Silver5/Silver5_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Silver5/Silver5_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Silver5/Silver5_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Slate/Slate_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Slate/Slate_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Slate/Slate_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Slate/Slate_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Slate/Slate_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Slate2/Slate2_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Slate2/Slate2_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Slate2/Slate2_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Slate2/Slate2_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Slate2/Slate2_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Slate3/Slate3_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Slate3/Slate3_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Slate3/Slate3_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Slate3/Slate3_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Slate3/Slate3_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Slate4/Slate4_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Slate4/Slate4_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Slate4/Slate4_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Slate4/Slate4_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Slate4/Slate4_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/Slate5/Slate5_sdxl_lora-state/model.safetensors",
+      "sdxl/yokai-watch/Slate5/Slate5_sdxl_lora-state/optimizer.bin",
+      "sdxl/yokai-watch/Slate5/Slate5_sdxl_lora-state/random_states_0.pkl",
+      "sdxl/yokai-watch/Slate5/Slate5_sdxl_lora-state/scheduler.bin",
+      "sdxl/yokai-watch/Slate5/Slate5_sdxl_lora.safetensors",
+      "sdxl/yokai-watch/happykid_identity/happykid_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch/happykid_identity/happykid_identity_sdxl.safetensors",
+      "sdxl/yokai-watch/komajiro_s_identity/komajiro_s_identity_sdxl-000002.safetensors",
+      "sdxl/yokai-watch/komajiro_s_identity/komajiro_s_identity_sdxl.safetensors",
+      "sdxl/yokai-watch/thiefman_identity/thiefman_identity_sdxl-000001.safetensors",
+      "sdxl/yokai-watch/thiefman_identity/thiefman_identity_sdxl.safetensors",
+      "sdxl/yokai_watch/komajiro_s/latest.safetensors",
+      "sdxl/yokai_watch/komajiro_s/pytorch_lora_weights.safetensors",
+      "sdxl/yw53_phase2_unified/yw53_unified_phase2-000001.safetensors",
+      "sdxl/yw53_phase2_unified/yw53_unified_phase2-000002.safetensors",
+      "sdxl/yw53_phase2_unified/yw53_unified_phase2.safetensors",
+      "yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/appmon_archer/appmon_archer_identity_sdxl.safetensors",
+      "yokai-watch-all53/ash_seven/ash_seven_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/ash_seven/ash_seven_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/ash_seven/ash_seven_identity_sdxl.safetensors",
+      "yokai-watch-all53/baby_nyanshi/baby_nyanshi_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/baby_nyanshi/baby_nyanshi_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/baby_nyanshi/baby_nyanshi_identity_sdxl.safetensors",
+      "yokai-watch-all53/badude_yo_kai_watch/badude_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/badude_yo_kai_watch/badude_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/badude_yo_kai_watch/badude_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/blazion/blazion_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/blazion/blazion_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/blazion/blazion_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/blazion/blazion_identity_sdxl.safetensors",
+      "yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/blazion_cape/blazion_cape_identity_sdxl.safetensors",
+      "yokai-watch-all53/blazion_martial/blazion_martial_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/blazion_martial/blazion_martial_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/blazion_martial/blazion_martial_identity_sdxl.safetensors",
+      "yokai-watch-all53/blazion_samurai/blazion_samurai_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/blazion_samurai/blazion_samurai_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/blazion_samurai/blazion_samurai_identity_sdxl.safetensors",
+      "yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/blazion_tuxedo/blazion_tuxedo_identity_sdxl.safetensors",
+      "yokai-watch-all53/cannonball_yo_kai_watch/cannonball_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/cannonball_yo_kai_watch/cannonball_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/cannonball_yo_kai_watch/cannonball_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/chocolate_dog_yo_kai_watch/chocolate_dog_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/chocolate_dog_yo_kai_watch/chocolate_dog_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/chocolate_dog_yo_kai_watch/chocolate_dog_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/crimson_two/crimson_two_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/crimson_two/crimson_two_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/crimson_two/crimson_two_identity_sdxl.safetensors",
+      "yokai-watch-all53/frogetmen/frogetmen_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/frogetmen/frogetmen_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/frogetmen/frogetmen_identity_sdxl.safetensors",
+      "yokai-watch-all53/frostail/frostail_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/frostail/frostail_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/frostail/frostail_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/frostail/frostail_identity_sdxl.safetensors",
+      "yokai-watch-all53/hungramps_yo_kai_watch/hungramps_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/hungramps_yo_kai_watch/hungramps_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/hungramps_yo_kai_watch/hungramps_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/kappa_blue_jacket/kappa_blue_jacket_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/kappa_blue_jacket/kappa_blue_jacket_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/kappa_blue_jacket/kappa_blue_jacket_identity_sdxl.safetensors",
+      "yokai-watch-all53/kappa_gourd/kappa_gourd_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/kappa_gourd/kappa_gourd_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/kappa_gourd/kappa_gourd_identity_sdxl.safetensors",
+      "yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000003.safetensors",
+      "yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/kappa_yo_kai_watch/kappa_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/kappandante/kappandante_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/kappandante/kappandante_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/kappandante/kappandante_identity_sdxl.safetensors",
+      "yokai-watch-all53/keita_amano/keita_amano_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/keita_amano/keita_amano_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/keita_amano/keita_amano_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/keita_amano/keita_amano_identity_sdxl.safetensors",
+      "yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl-000008.safetensors",
+      "yokai-watch-all53/keita_amano_blue_cap/keita_amano_blue_cap_identity_sdxl.safetensors",
+      "yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/keita_yo_kai_watch/keita_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/komajiro/komajiro_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komajiro/komajiro_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komajiro/komajiro_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/komajiro/komajiro_identity_sdxl.safetensors",
+      "yokai-watch-all53/komajiro_s/komajiro_s_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komajiro_s/komajiro_s_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komajiro_s/komajiro_s_identity_sdxl.safetensors",
+      "yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/komajiro_yellow_hair/komajiro_yellow_hair_identity_sdxl.safetensors",
+      "yokai-watch-all53/komasan_blue_flame/komasan_blue_flame_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komasan_blue_flame/komasan_blue_flame_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komasan_blue_flame/komasan_blue_flame_identity_sdxl.safetensors",
+      "yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/komasan_blue_robe/komasan_blue_robe_identity_sdxl.safetensors",
+      "yokai-watch-all53/komasan_chef_blue/komasan_chef_blue_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komasan_chef_blue/komasan_chef_blue_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komasan_chef_blue/komasan_chef_blue_identity_sdxl.safetensors",
+      "yokai-watch-all53/komasan_yellow_headband/komasan_yellow_headband_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/komasan_yellow_headband/komasan_yellow_headband_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/komasan_yellow_headband/komasan_yellow_headband_identity_sdxl.safetensors",
+      "yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000003.safetensors",
+      "yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/lantern_frog_explorer/lantern_frog_explorer_identity_sdxl.safetensors",
+      "yokai-watch-all53/noko_yo_kai_watch/noko_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/noko_yo_kai_watch/noko_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/noko_yo_kai_watch/noko_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000003.safetensors",
+      "yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/oni_yo_kai_watch/oni_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/oni_yokaiwatch/oni_yokaiwatch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/oni_yokaiwatch/oni_yokaiwatch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/oni_yokaiwatch/oni_yokaiwatch_identity_sdxl.safetensors",
+      "yokai-watch-all53/pearl_six/pearl_six_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/pearl_six/pearl_six_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/pearl_six/pearl_six_identity_sdxl.safetensors",
+      "yokai-watch-all53/pink_bowlcut_spear_imp/pink_bowlcut_spear_imp_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/pink_bowlcut_spear_imp/pink_bowlcut_spear_imp_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/pink_bowlcut_spear_imp/pink_bowlcut_spear_imp_identity_sdxl.safetensors",
+      "yokai-watch-all53/question_mark_yo_kai_watch/question_mark_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/question_mark_yo_kai_watch/question_mark_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/question_mark_yo_kai_watch/question_mark_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/robonyan_yellow_variant/robonyan_yellow_variant_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/robonyan_yellow_variant/robonyan_yellow_variant_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/robonyan_yellow_variant/robonyan_yellow_variant_identity_sdxl.safetensors",
+      "yokai-watch-all53/roughraff/roughraff_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/roughraff/roughraff_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/roughraff/roughraff_identity_sdxl.safetensors",
+      "yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/roughraff_red_vest/roughraff_red_vest_identity_sdxl.safetensors",
+      "yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/samurai_hovernyan/samurai_hovernyan_identity_sdxl.safetensors",
+      "yokai-watch-all53/sandmeh/sandmeh_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/sandmeh/sandmeh_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/sandmeh/sandmeh_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/sandmeh/sandmeh_identity_sdxl.safetensors",
+      "yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000008.safetensors",
+      "yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl-000010.safetensors",
+      "yokai-watch-all53/scarlet_two/scarlet_two_identity_sdxl.safetensors",
+      "yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000003.safetensors",
+      "yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/shark_mask_wrestler/shark_mask_wrestler_identity_sdxl.safetensors",
+      "yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/shindou_takuto/shindou_takuto_identity_sdxl.safetensors",
+      "yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl-000008.safetensors",
+      "yokai-watch-all53/shmoopie_yo_kai_watch/shmoopie_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/shogunyan_christmas/shogunyan_christmas_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/shogunyan_christmas/shogunyan_christmas_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/shogunyan_christmas/shogunyan_christmas_identity_sdxl.safetensors",
+      "yokai-watch-all53/slate_five/slate_five_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/slate_five/slate_five_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/slate_five/slate_five_identity_sdxl-000006.safetensors",
+      "yokai-watch-all53/slate_five/slate_five_identity_sdxl-000008.safetensors",
+      "yokai-watch-all53/slate_five/slate_five_identity_sdxl-000010.safetensors",
+      "yokai-watch-all53/slate_five/slate_five_identity_sdxl.safetensors",
+      "yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000003.safetensors",
+      "yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/snail_hat_kappa/snail_hat_kappa_identity_sdxl.safetensors",
+      "yokai-watch-all53/steppa/steppa_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/steppa/steppa_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/steppa/steppa_identity_sdxl.safetensors",
+      "yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000001.safetensors",
+      "yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000003.safetensors",
+      "yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/surf_sun_spirit/surf_sun_spirit_identity_sdxl.safetensors",
+      "yokai-watch-all53/tengu_yo_kai_watch/tengu_yo_kai_watch_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/tengu_yo_kai_watch/tengu_yo_kai_watch_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/tengu_yo_kai_watch/tengu_yo_kai_watch_identity_sdxl.safetensors",
+      "yokai-watch-all53/terrorpotta/terrorpotta_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/terrorpotta/terrorpotta_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/terrorpotta/terrorpotta_identity_sdxl.safetensors",
+      "yokai-watch-all53/whisper_party_hat/whisper_party_hat_identity_sdxl-000002.safetensors",
+      "yokai-watch-all53/whisper_party_hat/whisper_party_hat_identity_sdxl-000004.safetensors",
+      "yokai-watch-all53/whisper_party_hat/whisper_party_hat_identity_sdxl.safetensors",
+      "yokai-watch/Amber/Amber_sdxl_lora-000001-state/model.safetensors",
+      "yokai-watch/Amber/Amber_sdxl_lora-000001-state/optimizer.bin",
+      "yokai-watch/Amber/Amber_sdxl_lora-000001-state/random_states_0.pkl",
+      "yokai-watch/Amber/Amber_sdxl_lora-000001-state/scheduler.bin",
+      "yokai-watch/Amber/Amber_sdxl_lora-000001.safetensors",
+      "yokai-watch/Amber/Amber_sdxl_lora-000002-state/model.safetensors",
+      "yokai-watch/Amber/Amber_sdxl_lora-000002-state/optimizer.bin",
+      "yokai-watch/Amber/Amber_sdxl_lora-000002-state/random_states_0.pkl",
+      "yokai-watch/Amber/Amber_sdxl_lora-000002-state/scheduler.bin",
+      "yokai-watch/Amber/Amber_sdxl_lora-000002.safetensors",
+      "yokai-watch/Amber/Amber_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Amber/Amber_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Amber/Amber_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Amber/Amber_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Amber/Amber_sdxl_lora.safetensors",
+      "yokai-watch/Amber2/Amber2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Amber2/Amber2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Amber2/Amber2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Amber2/Amber2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Amber2/Amber2_sdxl_lora.safetensors",
+      "yokai-watch/Amber3/Amber3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Amber3/Amber3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Amber3/Amber3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Amber3/Amber3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Amber3/Amber3_sdxl_lora.safetensors",
+      "yokai-watch/Aqua/Aqua_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Aqua/Aqua_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Aqua/Aqua_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Aqua/Aqua_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Aqua/Aqua_sdxl_lora.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-000002-state/model.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-000002-state/optimizer.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-000002-state/random_states_0.pkl",
+      "yokai-watch/Ash/Ash_sdxl_lora-000002-state/scheduler.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-000002.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-000004-state/model.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-000004-state/optimizer.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-000004-state/random_states_0.pkl",
+      "yokai-watch/Ash/Ash_sdxl_lora-000004-state/scheduler.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-000004.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-000006-state/model.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-000006-state/optimizer.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-000006-state/random_states_0.pkl",
+      "yokai-watch/Ash/Ash_sdxl_lora-000006-state/scheduler.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-000006.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash/Ash_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash/Ash_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash/Ash_sdxl_lora.safetensors",
+      "yokai-watch/Ash2/Ash2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash2/Ash2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash2/Ash2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash2/Ash2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash2/Ash2_sdxl_lora.safetensors",
+      "yokai-watch/Ash3/Ash3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash3/Ash3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash3/Ash3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash3/Ash3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash3/Ash3_sdxl_lora.safetensors",
+      "yokai-watch/Ash4/Ash4_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash4/Ash4_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash4/Ash4_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash4/Ash4_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash4/Ash4_sdxl_lora.safetensors",
+      "yokai-watch/Ash5/Ash5_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash5/Ash5_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash5/Ash5_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash5/Ash5_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash5/Ash5_sdxl_lora.safetensors",
+      "yokai-watch/Ash6/Ash6_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash6/Ash6_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash6/Ash6_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash6/Ash6_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash6/Ash6_sdxl_lora.safetensors",
+      "yokai-watch/Ash7/Ash7_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ash7/Ash7_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ash7/Ash7_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ash7/Ash7_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ash7/Ash7_sdxl_lora.safetensors",
+      "yokai-watch/Blaze/Blaze_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Blaze/Blaze_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Blaze/Blaze_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Blaze/Blaze_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Blaze/Blaze_sdxl_lora.safetensors",
+      "yokai-watch/Blaze2/Blaze2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Blaze2/Blaze2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Blaze2/Blaze2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Blaze2/Blaze2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Blaze2/Blaze2_sdxl_lora.safetensors",
+      "yokai-watch/Blaze3/Blaze3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Blaze3/Blaze3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Blaze3/Blaze3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Blaze3/Blaze3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Blaze3/Blaze3_sdxl_lora.safetensors",
+      "yokai-watch/Cinder/Cinder_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Cinder/Cinder_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Cinder/Cinder_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Cinder/Cinder_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Cinder/Cinder_sdxl_lora.safetensors",
+      "yokai-watch/Cobalt/Cobalt_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Cobalt/Cobalt_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Cobalt/Cobalt_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Cobalt/Cobalt_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Cobalt/Cobalt_sdxl_lora.safetensors",
+      "yokai-watch/Copper/Copper_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Copper/Copper_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Copper/Copper_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Copper/Copper_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Copper/Copper_sdxl_lora.safetensors",
+      "yokai-watch/Copper2/Copper2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Copper2/Copper2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Copper2/Copper2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Copper2/Copper2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Copper2/Copper2_sdxl_lora.safetensors",
+      "yokai-watch/Copper3/Copper3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Copper3/Copper3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Copper3/Copper3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Copper3/Copper3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Copper3/Copper3_sdxl_lora.safetensors",
+      "yokai-watch/Crimson/Crimson_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Crimson/Crimson_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Crimson/Crimson_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Crimson/Crimson_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Crimson/Crimson_sdxl_lora.safetensors",
+      "yokai-watch/Crimson2/Crimson2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Crimson2/Crimson2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Crimson2/Crimson2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Crimson2/Crimson2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Crimson2/Crimson2_sdxl_lora.safetensors",
+      "yokai-watch/Ember/Ember_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ember/Ember_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ember/Ember_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ember/Ember_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ember/Ember_sdxl_lora.safetensors",
+      "yokai-watch/Jade/Jade_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Jade/Jade_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Jade/Jade_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Jade/Jade_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Jade/Jade_sdxl_lora.safetensors",
+      "yokai-watch/Mint/Mint_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Mint/Mint_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Mint/Mint_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Mint/Mint_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Mint/Mint_sdxl_lora.safetensors",
+      "yokai-watch/Nimbus/Nimbus_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Nimbus/Nimbus_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Nimbus/Nimbus_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Nimbus/Nimbus_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Nimbus/Nimbus_sdxl_lora.safetensors",
+      "yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Nimbus2/Nimbus2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Nimbus2/Nimbus2_sdxl_lora.safetensors",
+      "yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Nimbus3/Nimbus3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Nimbus3/Nimbus3_sdxl_lora.safetensors",
+      "yokai-watch/Pearl/Pearl_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pearl/Pearl_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pearl/Pearl_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pearl/Pearl_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pearl/Pearl_sdxl_lora.safetensors",
+      "yokai-watch/Pearl2/Pearl2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pearl2/Pearl2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pearl2/Pearl2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pearl2/Pearl2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pearl2/Pearl2_sdxl_lora.safetensors",
+      "yokai-watch/Pearl3/Pearl3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pearl3/Pearl3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pearl3/Pearl3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pearl3/Pearl3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pearl3/Pearl3_sdxl_lora.safetensors",
+      "yokai-watch/Pearl4/Pearl4_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pearl4/Pearl4_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pearl4/Pearl4_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pearl4/Pearl4_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pearl4/Pearl4_sdxl_lora.safetensors",
+      "yokai-watch/Pearl5/Pearl5_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pearl5/Pearl5_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pearl5/Pearl5_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pearl5/Pearl5_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pearl5/Pearl5_sdxl_lora.safetensors",
+      "yokai-watch/Pearl6/Pearl6_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pearl6/Pearl6_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pearl6/Pearl6_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pearl6/Pearl6_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pearl6/Pearl6_sdxl_lora.safetensors",
+      "yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pumpkin/Pumpkin_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pumpkin/Pumpkin_sdxl_lora.safetensors",
+      "yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Pumpkin2/Pumpkin2_sdxl_lora.safetensors",
+      "yokai-watch/Ruby/Ruby_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ruby/Ruby_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ruby/Ruby_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ruby/Ruby_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ruby/Ruby_sdxl_lora.safetensors",
+      "yokai-watch/Ruby2/Ruby2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ruby2/Ruby2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ruby2/Ruby2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ruby2/Ruby2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ruby2/Ruby2_sdxl_lora.safetensors",
+      "yokai-watch/Ruby3/Ruby3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Ruby3/Ruby3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Ruby3/Ruby3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Ruby3/Ruby3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Ruby3/Ruby3_sdxl_lora.safetensors",
+      "yokai-watch/Saffron/Saffron_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Saffron/Saffron_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Saffron/Saffron_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Saffron/Saffron_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Saffron/Saffron_sdxl_lora.safetensors",
+      "yokai-watch/Saffron2/Saffron2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Saffron2/Saffron2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Saffron2/Saffron2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Saffron2/Saffron2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Saffron2/Saffron2_sdxl_lora.safetensors",
+      "yokai-watch/Scarlet/Scarlet_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Scarlet/Scarlet_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Scarlet/Scarlet_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Scarlet/Scarlet_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Scarlet/Scarlet_sdxl_lora.safetensors",
+      "yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Scarlet2/Scarlet2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Scarlet2/Scarlet2_sdxl_lora.safetensors",
+      "yokai-watch/Silver/Silver_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Silver/Silver_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Silver/Silver_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Silver/Silver_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Silver/Silver_sdxl_lora.safetensors",
+      "yokai-watch/Silver2/Silver2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Silver2/Silver2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Silver2/Silver2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Silver2/Silver2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Silver2/Silver2_sdxl_lora.safetensors",
+      "yokai-watch/Silver3/Silver3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Silver3/Silver3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Silver3/Silver3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Silver3/Silver3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Silver3/Silver3_sdxl_lora.safetensors",
+      "yokai-watch/Silver4/Silver4_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Silver4/Silver4_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Silver4/Silver4_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Silver4/Silver4_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Silver4/Silver4_sdxl_lora.safetensors",
+      "yokai-watch/Silver5/Silver5_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Silver5/Silver5_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Silver5/Silver5_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Silver5/Silver5_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Silver5/Silver5_sdxl_lora.safetensors",
+      "yokai-watch/Slate/Slate_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Slate/Slate_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Slate/Slate_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Slate/Slate_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Slate/Slate_sdxl_lora.safetensors",
+      "yokai-watch/Slate2/Slate2_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Slate2/Slate2_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Slate2/Slate2_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Slate2/Slate2_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Slate2/Slate2_sdxl_lora.safetensors",
+      "yokai-watch/Slate3/Slate3_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Slate3/Slate3_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Slate3/Slate3_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Slate3/Slate3_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Slate3/Slate3_sdxl_lora.safetensors",
+      "yokai-watch/Slate4/Slate4_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Slate4/Slate4_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Slate4/Slate4_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Slate4/Slate4_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Slate4/Slate4_sdxl_lora.safetensors",
+      "yokai-watch/Slate5/Slate5_sdxl_lora-state/model.safetensors",
+      "yokai-watch/Slate5/Slate5_sdxl_lora-state/optimizer.bin",
+      "yokai-watch/Slate5/Slate5_sdxl_lora-state/random_states_0.pkl",
+      "yokai-watch/Slate5/Slate5_sdxl_lora-state/scheduler.bin",
+      "yokai-watch/Slate5/Slate5_sdxl_lora.safetensors",
+      "yokai-watch/happykid_identity/happykid_identity_sdxl-000001.safetensors",
+      "yokai-watch/happykid_identity/happykid_identity_sdxl.safetensors",
+      "yokai-watch/komajiro_s_identity/komajiro_s_identity_sdxl-000002.safetensors",
+      "yokai-watch/komajiro_s_identity/komajiro_s_identity_sdxl.safetensors",
+      "yokai-watch/thiefman_identity/thiefman_identity_sdxl-000001.safetensors",
+      "yokai-watch/thiefman_identity/thiefman_identity_sdxl.safetensors",
+      "yokai_watch/komajiro_s/latest.safetensors",
+      "yokai_watch/komajiro_s/pytorch_lora_weights.safetensors",
+      "yw53_phase2_unified/yw53_unified_phase2-000001.safetensors",
+      "yw53_phase2_unified/yw53_unified_phase2-000002.safetensors",
+      "yw53_phase2_unified/yw53_unified_phase2.safetensors"
+     ]
+    ],
+    "strength_model": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": -100.0,
+      "max": 100.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "lora_name",
+    "strength_model"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "name": "LoraLoaderModelOnly",
+  "display_name": "Load LoRA",
+  "description": "This LoRAs loader is used to modify the diffusion model, altering the way in which latents are denoised such as applying styles. Multiple LoRA nodes can be linked together.",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "output_tooltips": [
+   "The modified diffusion model.",
+   "The modified CLIP model."
+  ],
+  "search_aliases": [
+   "lora",
+   "load lora",
+   "apply lora",
+   "lora loader",
+   "lora model"
+  ],
+  "essentials_category": "Image Generation"
+ },
+ "MiniMaxH3MotionContextSaveLatent": {
+  "input": {
+   "required": {
+    "latent": [
+     "LATENT",
+     {
+      "tooltip": "The sampler's output latent (the same one you wire into the decode nodes)."
+     }
+    ],
+    "filename_prefix": [
+     "STRING",
+     {
+      "default": "h3_context/clip",
+      "tooltip": "Saved under the ComfyUI output folder. The default keeps all chain latents in one folder so the Load node can always pick the newest."
+     }
+    ],
+    "clip_index": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 9999,
+      "tooltip": "Which clip of the chain THIS is. Saves to that clip's fixed slot, so a re-roll overwrites its own reject instead of stacking new files. Generating clip 2: set 2 here and 1 on the Load node. 0 = old behaviour, a new numbered file every run (numbers count runs, not clips)."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "latent",
+    "filename_prefix",
+    "clip_index"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "latent_path"
+  ],
+  "name": "MiniMaxH3MotionContextSaveLatent",
+  "display_name": "H3 Motion Context Save Latent",
+  "description": "Save the sampler's AV latent so the next run's Motion Context node can pin audio from it via the matching Load node.",
+  "python_module": "custom_nodes.ComfyUI-H3-Motion-Context",
+  "category": "conditioning/minimax",
+  "output_node": true,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "MiniMaxH3ReferenceToVideo": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "audio_vae": [
+     "VAE",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1344,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 768,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "length": [
+     "INT",
+     {
+      "tooltip": "Frame count at 24 fps, (124 = ~5s, trained range is ~124-362)",
+      "default": 124,
+      "min": 5,
+      "max": 3600,
+      "step": 17
+     }
+    ],
+    "ref_image_size": [
+     "COMBO",
+     {
+      "tooltip": "Reference image sizing. 'match' scales each ref (down only, keeping aspect) to the generation's pixel area; 'max' uses the reference pipeline's 2048px short edge for best identity fidelity. Reference tokens ride through every sampling step, so 'max' can be several times slower.",
+      "default": "match",
+      "multiselect": false,
+      "options": [
+       "match",
+       "max"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "ref_images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_image": [
+          "IMAGE",
+          {
+           "tooltip": "Reference image (downscaled to 2048 short edge if larger, never upscaled)"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_image_",
+       "min": 0,
+       "max": 9
+      }
+     }
+    ],
+    "ref_videos": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_video": [
+          "IMAGE",
+          {
+           "tooltip": "Reference video frames at 24 fps (2-15s)"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_video_",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ],
+    "ref_video_audios": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_video_audio": [
+          "AUDIO",
+          {
+           "tooltip": "Soundtrack of the same-numbered reference video"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_video_audio_",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ],
+    "ref_audios": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_audio": [
+          "AUDIO",
+          {
+           "tooltip": "Standalone reference audio"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_audio_",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip",
+    "vae",
+    "audio_vae",
+    "prompt",
+    "width",
+    "height",
+    "length",
+    "ref_image_size"
+   ],
+   "optional": [
+    "ref_images",
+    "ref_videos",
+    "ref_video_audios",
+    "ref_audios"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3ReferenceToVideo",
+  "display_name": "MiniMax H3 Reference to Video",
+  "description": "<Picture i> / <Video k> / <Audio j> reference conditioning for MiniMax H3. Use the same tags when prompting.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/conditioning/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PrimitiveBoolean": {
+  "input": {
+   "required": {
+    "value": [
+     "BOOLEAN",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "value"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "BOOLEAN"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "BOOLEAN"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PrimitiveBoolean",
+  "display_name": "Boolean",
+  "description": "",
+  "python_module": "comfy_extras.nodes_primitive",
+  "category": "utilities/primitive",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PrimitiveFloat": {
+  "input": {
+   "required": {
+    "value": [
+     "FLOAT",
+     {
+      "min": -9223372036854775807,
+      "max": 9223372036854775807,
+      "step": 0.1
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "value"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FLOAT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "FLOAT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PrimitiveFloat",
+  "display_name": "Float",
+  "description": "",
+  "python_module": "comfy_extras.nodes_primitive",
+  "category": "utilities/primitive",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PrimitiveInt": {
+  "input": {
+   "required": {
+    "value": [
+     "INT",
+     {
+      "min": -9223372036854775807,
+      "max": 9223372036854775807,
+      "control_after_generate": "fixed"
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "value"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "INT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "INT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PrimitiveInt",
+  "display_name": "Int",
+  "description": "",
+  "python_module": "comfy_extras.nodes_primitive",
+  "category": "utilities/primitive",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PrimitiveStringMultiline": {
+  "input": {
+   "required": {
+    "value": [
+     "STRING",
+     {
+      "multiline": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "value"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "STRING"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PrimitiveStringMultiline",
+  "display_name": "Text (Multiline)",
+  "description": "",
+  "python_module": "comfy_extras.nodes_primitive",
+  "category": "utilities/primitive",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "text",
+   "string",
+   "text multiline",
+   "string multiline",
+   "text box",
+   "prompt"
+  ],
+  "essentials_category": "Basics",
+  "has_intermediate_output": false
+ },
+ "RandomNoise": {
+  "input": {
+   "required": {
+    "noise_seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 18446744073709551615,
+      "control_after_generate": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "noise_seed"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "NOISE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "NOISE"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "RandomNoise",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "category": "model/sampling/noise",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ResolutionSelector": {
+  "input": {
+   "required": {
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "tooltip": "The aspect ratio for the output dimensions.",
+      "default": "1:1 (Square)",
+      "multiselect": false,
+      "options": [
+       "1:1 (Square)",
+       "2:3 (Portrait Photo)",
+       "3:2 (Photo)",
+       "3:4 (Portrait Standard)",
+       "4:3 (Standard)",
+       "9:16 (Portrait Widescreen)",
+       "16:9 (Widescreen)",
+       "21:9 (Ultrawide)"
+      ]
+     }
+    ],
+    "megapixels": [
+     "FLOAT",
+     {
+      "tooltip": "Target total megapixels. 1.0 MP \u2248 1024x1024 for square.",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 16.0,
+      "step": 0.1
+     }
+    ],
+    "multiple": [
+     "INT",
+     {
+      "tooltip": "Nearest multiple of the result to set the selected resolution to.",
+      "advanced": true,
+      "default": 8,
+      "min": 8,
+      "max": 128,
+      "step": 4
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "aspect_ratio",
+    "megapixels",
+    "multiple"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "INT",
+   "INT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "width",
+   "height"
+  ],
+  "output_tooltips": [
+   "Calculated width in pixels multiplied by the selected multiple.",
+   "Calculated height in pixels multiplied by the selected multiple."
+  ],
+  "output_matchtypes": null,
+  "name": "ResolutionSelector",
+  "display_name": "Resolution Selector",
+  "description": "Calculate width and height from aspect ratio and megapixel target. Useful for setting up Empty Latent Image dimensions.",
+  "python_module": "comfy_extras.nodes_resolution",
+  "category": "utilities",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SamplerCustomAdvanced": {
+  "input": {
+   "required": {
+    "noise": [
+     "NOISE",
+     {}
+    ],
+    "guider": [
+     "GUIDER",
+     {}
+    ],
+    "sampler": [
+     "SAMPLER",
+     {}
+    ],
+    "sigmas": [
+     "SIGMAS",
+     {}
+    ],
+    "latent_image": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "noise",
+    "guider",
+    "sampler",
+    "sigmas",
+    "latent_image"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "output",
+   "denoised_output"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SamplerCustomAdvanced",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "category": "model/sampling/custom",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SaveVideo": {
+  "input": {
+   "required": {
+    "video": [
+     "VIDEO",
+     {
+      "tooltip": "The video to save."
+     }
+    ],
+    "filename_prefix": [
+     "STRING",
+     {
+      "tooltip": "The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes.",
+      "default": "video/ComfyUI",
+      "multiline": false
+     }
+    ],
+    "format": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "The output container. Auto uses MP4 for Auto/H.264 and WebM for AV1. MP4, MKV, and WebM select a specific container.",
+      "options": [
+       {
+        "key": "auto",
+        "inputs": {
+         "required": {
+          "codec": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+            "options": [
+             {
+              "key": "auto",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "h264",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 23.0,
+                        "min": 0.0,
+                        "max": 51.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "av1",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 30.0,
+                        "min": 0.0,
+                        "max": 63.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "mp4",
+        "inputs": {
+         "required": {
+          "codec": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+            "options": [
+             {
+              "key": "auto",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "h264",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 23.0,
+                        "min": 0.0,
+                        "max": 51.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "av1",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 30.0,
+                        "min": 0.0,
+                        "max": 63.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "mkv",
+        "inputs": {
+         "required": {
+          "codec": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+            "options": [
+             {
+              "key": "auto",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "h264",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 23.0,
+                        "min": 0.0,
+                        "max": 51.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "av1",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 30.0,
+                        "min": 0.0,
+                        "max": 63.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "webm",
+        "inputs": {
+         "required": {
+          "codec": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+            "options": [
+             {
+              "key": "auto",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "av1",
+              "inputs": {
+               "required": {},
+               "optional": {
+                "encoding": [
+                 "COMFY_DYNAMICCOMBO_V3",
+                 {
+                  "display_name": "encoding mode",
+                  "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                  "options": [
+                   {
+                    "key": "auto",
+                    "inputs": {
+                     "required": {}
+                    }
+                   },
+                   {
+                    "key": "re-encode",
+                    "inputs": {
+                     "required": {
+                      "crf": [
+                       "FLOAT",
+                       {
+                        "tooltip": "Lower values produce higher quality and larger files.",
+                        "default": 30.0,
+                        "min": 0.0,
+                        "max": 63.0,
+                        "step": 1.0
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "codec": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+      "hidden": true,
+      "options": [
+       {
+        "key": "auto",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "h264",
+        "inputs": {
+         "required": {},
+         "optional": {
+          "encoding": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "display_name": "encoding mode",
+            "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+            "options": [
+             {
+              "key": "auto",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "re-encode",
+              "inputs": {
+               "required": {
+                "crf": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Lower values produce higher quality and larger files.",
+                  "default": 23.0,
+                  "min": 0.0,
+                  "max": 51.0,
+                  "step": 1.0
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "av1",
+        "inputs": {
+         "required": {},
+         "optional": {
+          "encoding": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "display_name": "encoding mode",
+            "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+            "options": [
+             {
+              "key": "auto",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "re-encode",
+              "inputs": {
+               "required": {
+                "crf": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Lower values produce higher quality and larger files.",
+                  "default": 30.0,
+                  "min": 0.0,
+                  "max": 63.0,
+                  "step": 1.0
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "video",
+    "filename_prefix",
+    "format"
+   ],
+   "optional": [
+    "codec"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "video"
+  ],
+  "output_tooltips": [
+   "The input video, unchanged."
+  ],
+  "output_matchtypes": null,
+  "name": "SaveVideo",
+  "display_name": "Save Video",
+  "description": "Saves the input videos to your ComfyUI output directory.",
+  "python_module": "comfy_extras.nodes_video",
+  "category": "video",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "export video"
+  ],
+  "essentials_category": "Basics",
+  "has_intermediate_output": false
+ },
+ "UNETLoader": {
+  "input": {
+   "required": {
+    "unet_name": [
+     [
+      "Wan2_2-TI2V-5B-FastWanFullAttn_bf16.safetensors",
+      "audio_vae/diffusion_pytorch_model.safetensors",
+      "flux2_dev_fp8mixed.safetensors",
+      "flux2_klein_comfyui.safetensors",
+      "latent_upsampler/diffusion_pytorch_model.safetensors",
+      "lotus-depth-d-v1-1.safetensors",
+      "ltx-2.3-22b-dev-fp8.safetensors",
+      "ltx-2.3-22b-distilled-fp8.safetensors",
+      "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "qwen_image_2512_fp8_e4m3fn.safetensors",
+      "sdxl_lightning_8step_unet.safetensors",
+      "wan2.1_t2v_1.3B_fp16.safetensors",
+      "z_image_turbo_bf16.safetensors"
+     ]
+    ],
+    "weight_dtype": [
+     [
+      "default",
+      "fp8_e4m3fn",
+      "fp8_e4m3fn_fast",
+      "fp8_e5m2"
+     ],
+     {
+      "advanced": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "unet_name",
+    "weight_dtype"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "name": "UNETLoader",
+  "display_name": "Load Diffusion Model",
+  "description": "",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "VAEDecode": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {
+      "tooltip": "The latent to be decoded."
+     }
+    ],
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "The VAE model used for decoding the latent."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples",
+    "vae"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "name": "VAEDecode",
+  "display_name": "VAE Decode",
+  "description": "Decodes latent images back into pixel space images.",
+  "python_module": "nodes",
+  "category": "model/latent",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "output_tooltips": [
+   "The decoded image."
+  ],
+  "search_aliases": [
+   "decode",
+   "decode latent",
+   "latent to image",
+   "render latent"
+  ]
+ },
+ "VAEDecodeAudio": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples",
+    "vae"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "AUDIO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "AUDIO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VAEDecodeAudio",
+  "display_name": "VAE Decode Audio",
+  "description": "",
+  "python_module": "comfy_extras.nodes_audio",
+  "category": "model/latent",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "latent to audio"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VAELoader": {
+  "input": {
+   "required": {
+    "vae_name": [
+     [
+      "Wan2.1_VAE.pth",
+      "Wan2_2_VAE_bf16.safetensors",
+      "ae.safetensors",
+      "flux2-vae.safetensors",
+      "flux2_klein_comfyui_vae.safetensors",
+      "full_encoder_small_decoder.safetensors",
+      "ltx-2.3-22b-dev_audio_vae.safetensors",
+      "ltx-2.3-22b-dev_video_vae.safetensors",
+      "ltx/ltx-2.3-22b-distilled_audio_vae.safetensors",
+      "ltx/ltx-2.3-22b-distilled_video_vae.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen_image_vae.safetensors",
+      "sdxl_vae.safetensors",
+      "sdxl_vae_fp16_fix.safetensors",
+      "vae-ft-mse-840000-ema-pruned.safetensors",
+      "video_vae.safetensors",
+      "wan_2.1_vae.safetensors",
+      "pixel_space"
+     ]
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "vae_name"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VAE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VAE"
+  ],
+  "name": "VAELoader",
+  "display_name": "Load VAE",
+  "description": "",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ }
+}

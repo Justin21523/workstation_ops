@@ -1,0 +1,32 @@
+{
+ "imggen_rc": 0,
+ "imggen_seconds": 32.3,
+ "images": [
+  "/mnt/c/ai_projects/workstation_ops/m14/m14_4/evidence/C1_cpu_img/c1_qwen-turbo_8801.png",
+  "/mnt/c/ai_projects/workstation_ops/m14/m14_4/evidence/C1_cpu_img/c1_qwen-turbo_8802.png",
+  "/mnt/c/ai_projects/workstation_ops/m14/m14_4/evidence/C1_cpu_img/c1_qwen-turbo_8803.png"
+ ],
+ "queries_total": 31,
+ "queries_during_comfy_busy": 28,
+ "modes_during_busy": [
+  "cpu_fallback"
+ ],
+ "cpu_first_query_s": 3.671,
+ "cpu_warm": {
+  "n": 30,
+  "p50": 0.122,
+  "p95": 1.127,
+  "max": 5.626,
+  "mean": 0.363
+ },
+ "cpu_during_busy_warm": {
+  "n": 27,
+  "p50": 0.122,
+  "p95": 0.159,
+  "max": 0.908,
+  "mean": 0.149
+ },
+ "cpu_worker_rss_gib": 3.74,
+ "oneshot": false,
+ "mem_available_gib": 34.5
+}

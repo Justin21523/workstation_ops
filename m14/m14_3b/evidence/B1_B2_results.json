@@ -1,0 +1,43 @@
+{
+ "B1": {
+  "ref_chars": 4115,
+  "hyp_chars": 4104,
+  "edit_distance": 18,
+  "CER": 0.0044,
+  "ref_words": 875,
+  "hyp_words": 876,
+  "WER": 0.0069,
+  "script_lines": 43,
+  "asr_chunks": 97,
+  "reference_note": "script = e2e3_script.txt dialogue lines (speaker prefix, (directions) and *actions* removed, lowercase, punctuation removed); original H3 clip QC mean_cer 0.0018 is per clip against the clip's own turn text"
+ },
+ "B2": {
+  "pyannote_labels": [
+   "SPEAKER_00",
+   "SPEAKER_01",
+   "SPEAKER_02"
+  ],
+  "mapping_majority_vote": {
+   "SPEAKER_02": "luca",
+   "SPEAKER_01": "alberto",
+   "SPEAKER_00": "marta_test"
+  },
+  "segments_evaluated": 97,
+  "segments_correct": 89,
+  "segment_accuracy": 0.9175,
+  "seconds_by_label_and_true_speaker": {
+   "SPEAKER_02": {
+    "luca": 106.0
+   },
+   "SPEAKER_01": {
+    "alberto": 129.7,
+    "luca": 2.8,
+    "marta_test": 2.2
+   },
+   "SPEAKER_00": {
+    "marta_test": 74.2
+   }
+  },
+  "note": "reported only; threshold for stop is <0.60 (not hit if accuracy >= 0.60)"
+ }
+}

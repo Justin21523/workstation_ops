@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""clip-tag: Zero-shot scene tagging via open_clip ViT-B-32 (offline, GPU-leased)."""
+
+import os
+import sys
+
+# ── GPU lease (MUST be before any torch import) ──────────────────────────────
+if os.environ.get('GPU_LEASE_ACTIVE') != '1':
+    os.environ['GPU_LEASE_ACTIVE'] = '1'
+    os.execvp('gpu-lease', ['gpu-lease', 'run', '--class', 'BATCH', '--tag', 'clip-tag', '--', sys.executable] + sys.argv)
+
+# ── Offline mode ─────────────────────────────────────────────────────────────
+os.environ['HF_HUB_OFFLINE'] = '1'
+
+import json
+import argparse
+import glob
+from pathlib import Path
+
+import torch
+import open_clip
+from PIL import Image
+
+# ── Candidate vocabulary (≥ 20 tags) ─────────────────────────────────────────
+VOCAB = [
+    "harbor", "pier", "dock", "port", "kitchen", "restaurant", "living room",
+    "bedroom", "bathroom", "office", "warehouse", "factory", "forest", "beach",
+    "mountain", "city", "street", "park", "garden", "person", "people", "man",
+    "woman", "child", "dog", "cat", "car", "building", "bridge", "road",
+    "highway", "airport", "train station", "library", "school", "hospital",
+    "church", "market", "cafe", "gym", "pool", "playground", "farm", "field",
+    "lake", "river", "ocean", "desert", "snow", "night", "day", "sunset",
+    "sunrise",
+]
+
+IMAGE_EXTS = {".png", ".jpg", ".jpeg"}
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description="clip-tag: zero-shot scene tagging")
+    p.add_argument("--input-dir", required=True, help="Directory containing images")
+    p.add_argument("--out-dir", default="/mnt/c/ai_projects/agent_work/tool_out/clip-tag",
+                   help="Output directory for tags.json")
+    p.add_argument("--model-path",
+                   default="/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors",
+                   help="Path to open_clip safetensors weights")
+    p.add_argument("--top-k", type=int, default=5, help="Number of tags per image")
+    return p.parse_args()
+
+
+def die(msg, code=1):
+    print(f"ERROR: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+def collect_images(input_dir: str):
+    """Return sorted list of image paths in input_dir."""
+    p = Path(input_dir)
+    if not p.exists():
+        die(f"Input directory does not exist: {input_dir}")
+    if not p.is_dir():
+        die(f"Input path is not a directory: {input_dir}")
+    try:
+        entries = sorted(p.iterdir())
+    except PermissionError:
+        die(f"Permission denied reading: {input_dir}")
+
+    images = []
+    for e in entries:
+        if e.is_file() and e.suffix.lower() in IMAGE_EXTS:
+            images.append(e)
+    return images
+
+
+def load_model(model_path: str):
+    """Load open_clip ViT-B-32 from local safetensors."""
+    if not os.path.isfile(model_path):
+        die(f"Model weights not found: {model_path}")
+    try:
+        model, _, preprocess = open_clip.create_model_and_transforms(
+            "ViT-B-32", pretrained=model_path
+        )
+    except Exception as exc:
+        die(f"Failed to load model from {model_path}: {exc}")
+    return model, preprocess
+
+
+def run_inference(model, preprocess, images, top_k: int):
+    """Run zero-shot classification; return dict {filename: {tags, scores}}."""
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = model.to(device)
+    model.eval()
+
+    tokenizer = open_clip.get_tokenizer("ViT-B-32")
+
+    # Encode text prompts
+    text_prompts = [f"a photo of a {t}" for t in VOCAB]
+    text_tokens = tokenizer(text_prompts).to(device)
+    with torch.no_grad():
+        text_features = model.encode_text(text_tokens)
+        text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+
+    results = {}
+    for img_path in images:
+        try:
+            img = Image.open(img_path).convert("RGB")
+        except Exception as exc:
+            print(f"WARNING: cannot open {img_path.name}: {exc}", file=sys.stderr)
+            continue
+
+        image_tensor = preprocess(img).unsqueeze(0).to(device)
+        with torch.no_grad():
+            image_features = model.encode_image(image_tensor)
+            image_features = image_features / image_features.norm(dim=-1, keepdim=True)
+
+        # Cosine similarity → softmax
+        logits = (image_features @ text_features.T).squeeze(0)
+        probs = torch.softmax(logits, dim=-1)
+
+        top_probs, top_idx = torch.topk(probs, k=min(top_k, len(VOCAB)))
+        tags = [VOCAB[i] for i in top_idx.tolist()]
+        scores = [round(float(s), 4) for s in top_probs.tolist()]
+
+        results[img_path.name] = {"tags": tags, "scores": scores}
+
+        # stdout line
+        line = ", ".join(f"{t}({s})" for t, s in zip(tags, scores))
+        print(f"{img_path.name}: {line}")
+
+    return results
+
+
+def main():
+    args = parse_args()
+
+    # Validate model path
+    if not os.path.isfile(args.model_path):
+        die(f"Model weights not found: {args.model_path}")
+
+    # Collect images
+    images = collect_images(args.input_dir)
+    if not images:
+        die(f"No images (.png/.jpg/.jpeg) found in: {args.input_dir}")
+
+    # Prepare output directory
+    out_dir = Path(args.out_dir)
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except PermissionError:
+        die(f"Cannot create output directory: {args.out_dir}")
+
+    # Load model
+    model, preprocess = load_model(args.model_path)
+
+    # Run inference
+    results = run_inference(model, preprocess, images, args.top_k)
+
+    if not results:
+        die("No images could be processed successfully.")
+
+    # Write tags.json
+    out_file = out_dir / "tags.json"
+    try:
+        with open(out_file, "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=2, ensure_ascii=False)
+    except PermissionError:
+        die(f"Cannot write to: {out_file}")
+
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

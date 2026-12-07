@@ -1,0 +1,83 @@
+{
+ "task": "H3-3a",
+ "date": "2026-12-04",
+ "h3_code_changed": false,
+ "h3_db_candidates": 137,
+ "renders": 77,
+ "render_cap": 80,
+ "compiler_version": "v3-proto-2",
+ "unit_tests": "11/11",
+ "text": {
+  "V1": {
+   "PASS": 16
+  },
+  "V1fix": {
+   "PASS": 8
+  },
+  "V2e5": {
+   "PASS": 4
+  },
+  "V2e6": {
+   "PASS": 4
+  },
+  "V3": {
+   "PASS": 8
+  },
+  "V3ctl": {
+   "PASS": 1
+  },
+  "V4": {
+   "PASS": 8
+  },
+  "V5": {
+   "PASS": 4
+  },
+  "V6": {
+   "PASS": 4
+  },
+  "V1r": {
+   "PASS": 8
+  },
+  "V2e6r": {
+   "PASS": 4
+  },
+  "V3r": {
+   "PASS": 8
+  }
+ },
+ "gates": {
+  "V1_v3_len": "pass 16/16 (r2 8/8)",
+  "V1_fixed": "pass 8/8",
+  "V2": "pass 8/8",
+  "V3_text": "pass 8/8 (r2 8/8)",
+  "V4_silent": "pass 8/8",
+  "V4_persons": "FAIL detector 4/8 (by eye 1 clear, 3 ambiguous)",
+  "V5": "pass 4/4",
+  "V6": "pass 4/4",
+  "visual": "NOT FULLY MET (r1 degraded; r2 harbor visible 11/20 vs C0 9/20, but EP7 5/8 vs 8/8)"
+ },
+ "mouth_tally": {
+  "v3_V3": {
+   "alberto:match": 14,
+   "luca:ambiguous": 3,
+   "luca:other_face": 2,
+   "luca:match": 2,
+   "alberto:ambiguous": 1,
+   "luca:undetermined": 1,
+   "alberto:other_face": 1
+  },
+  "v3_V3r": {
+   "alberto:match": 12,
+   "luca:ambiguous": 6,
+   "alberto:other_face": 2,
+   "luca:other_face": 1,
+   "alberto:ambiguous": 1,
+   "luca:undetermined": 1,
+   "alberto:undetermined": 1
+  },
+  "c0_hold8": {
+   "luca:undetermined": 1
+  }
+ },
+ "recommendation": "start H3-3b contract/wiring, do not enable by default until scene description decided and re-verified"
+}

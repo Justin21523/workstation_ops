@@ -1,0 +1,724 @@
+[
+ {
+  "qid": "B3_starving",
+  "query": "I am starving",
+  "note": "closure clip 2 turn 'About time, I am starving.' span 0.0-2.62 + clip offset 2.9167",
+  "gt": [
+   2.9167,
+   5.5367
+  ],
+  "no_rerank": [
+   {
+    "rank": 1,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_closure_audio.wav",
+    "ts": [
+     4.785,
+     5.951
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "I am starving."
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "H3_3c_closure_preview.mp4",
+    "ts": [
+     4.785,
+     5.951
+    ],
+    "speaker": "SPEAKER_00",
+    "match": true,
+    "text": "I am starving."
+   },
+   {
+    "rank": 3,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     16.562,
+     19.626
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     35.458,
+     39.603
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 5,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     25.354,
+     28.498
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My mother's cooking keeps me sharp and alive."
+   }
+  ],
+  "first_match_rank_no_rerank": 2,
+  "rerank": [
+   {
+    "rank": 1,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_closure_audio.wav",
+    "ts": [
+     4.785,
+     5.951
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "I am starving."
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "H3_3c_closure_preview.mp4",
+    "ts": [
+     4.785,
+     5.951
+    ],
+    "speaker": "SPEAKER_00",
+    "match": true,
+    "text": "I am starving."
+   },
+   {
+    "rank": 3,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     21.597,
+     22.038
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Come on,"
+   },
+   {
+    "rank": 4,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     16.562,
+     19.626
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 5,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     35.458,
+     39.603
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   }
+  ],
+  "first_match_rank_rerank": 2
+ },
+ {
+  "qid": "B3_e2e3_1",
+  "query": "Your mother's heavy stew must finally be slowing you down.",
+  "note": "E2E-3 clip 10 speaker luca",
+  "gt": [
+   35.95,
+   39.47
+  ],
+  "no_rerank": [
+   {
+    "rank": 1,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     16.562,
+     19.626
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     35.458,
+     39.603
+    ],
+    "speaker": "SPEAKER_02",
+    "match": true,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 3,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     25.354,
+     28.498
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My mother's cooking keeps me sharp and alive."
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     45.35,
+     48.334
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My mother's cooking keeps me sharp and alive."
+   },
+   {
+    "rank": 5,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_closure_audio.wav",
+    "ts": [
+     4.785,
+     5.951
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "I am starving."
+   }
+  ],
+  "first_match_rank_no_rerank": 2,
+  "rerank": [
+   {
+    "rank": 1,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     16.562,
+     19.626
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     35.458,
+     39.603
+    ],
+    "speaker": "SPEAKER_02",
+    "match": true,
+    "text": "Your mother's heavy stew must finally be slowing you down."
+   },
+   {
+    "rank": 3,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_e2e3_dialogue_0020_0105.m4a",
+    "ts": [
+     25.354,
+     28.498
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My mother's cooking keeps me sharp and alive."
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     45.35,
+     48.334
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My mother's cooking keeps me sharp and alive."
+   },
+   {
+    "rank": 5,
+    "domain": "personal_inbox",
+    "media": "audio",
+    "file": "m14_3b_sample_closure_audio.wav",
+    "ts": [
+     3.578,
+     4.262
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "About time."
+   }
+  ],
+  "first_match_rank_rerank": 2
+ },
+ {
+  "qid": "B3_e2e3_2",
+  "query": "Marta!",
+  "note": "E2E-3 clip 48 speaker luca",
+  "gt": [
+   191.83,
+   192.59
+  ],
+  "no_rerank": [
+   {
+    "rank": 1,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     192.233,
+     192.794
+    ],
+    "speaker": "SPEAKER_02",
+    "match": true,
+    "text": "Marta!"
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     103.05,
+     104.632
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Wait, where is Marta?"
+   },
+   {
+    "rank": 3,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     262.178,
+     263.119
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Lead the way, Marta."
+   },
+   {
+    "rank": 4,
+    "domain": "project_docs",
+    "media": "text",
+    "file": "h3_3c0_report.md",
+    "ts": [
+     null,
+     null
+    ],
+    "speaker": null,
+    "match": false,
+    "text": "### `marta_test` 外觀板與授權\n- 生成 8 張全身照（`flux`×4 + `qwen-turbo`×4，`768x128"
+   },
+   {
+    "rank": 5,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     90.203,
+     92.786
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "Bruno is Marta's lazy ginger cat."
+   }
+  ],
+  "first_match_rank_no_rerank": 1,
+  "rerank": [
+   {
+    "rank": 1,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     192.233,
+     192.794
+    ],
+    "speaker": "SPEAKER_02",
+    "match": true,
+    "text": "Marta!"
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     262.178,
+     263.119
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Lead the way, Marta."
+   },
+   {
+    "rank": 3,
+    "domain": "project_docs",
+    "media": "text",
+    "file": "e2e1_compiled_summary.md",
+    "ts": [
+     null,
+     null
+    ],
+    "speaker": null,
+    "match": false,
+    "text": "## 展開後逐 Clip 編譯結果 (`r5-v3.4`)\n| # | scene_id | role / ctx | speaker | "
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     103.05,
+     104.632
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Wait, where is Marta?"
+   },
+   {
+    "rank": 5,
+    "domain": "project_docs",
+    "media": "text",
+    "file": "HANDOVER_CLAUDE_PAUSE.md",
+    "ts": [
+     null,
+     null
+    ],
+    "speaker": null,
+    "match": false,
+    "text": "### H3-3c0 DB／Registry 測試資產（均標註 `test_asset` / `test_baseline`，未動 cano"
+   }
+  ],
+  "first_match_rank_rerank": 1
+ },
+ {
+  "qid": "B3_e2e3_3",
+  "query": "Thank you both for climbing up that cliff after me today,",
+  "note": "E2E-3 clip 90 speaker alberto",
+  "gt": [
+   370.96,
+   373.9
+  ],
+  "no_rerank": [
+   {
+    "rank": 1,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     371.368,
+     378.418
+    ],
+    "speaker": "SPEAKER_01",
+    "match": true,
+    "text": "Thank you both for climbing up that cliff after me today, and never wa"
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     200.605,
+     204.37
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "I know these narrow cliff ledges better than anyone in town."
+   },
+   {
+    "rank": 3,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     205.218,
+     209.302
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "If this involves those wrecked boats, I'm climbing right beside you."
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     138.695,
+     146.245
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "this is it the keeper's water-stained journal marked these cliff steps"
+   },
+   {
+    "rank": 5,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     183.361,
+     188.668
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Half the village watched you two sneaking toward the cliffs with that "
+   }
+  ],
+  "first_match_rank_no_rerank": 1,
+  "rerank": [
+   {
+    "rank": 1,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     371.368,
+     378.418
+    ],
+    "speaker": "SPEAKER_01",
+    "match": true,
+    "text": "Thank you both for climbing up that cliff after me today, and never wa"
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     200.605,
+     204.37
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "I know these narrow cliff ledges better than anyone in town."
+   },
+   {
+    "rank": 3,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     183.361,
+     188.668
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Half the village watched you two sneaking toward the cliffs with that "
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     138.695,
+     146.245
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "this is it the keeper's water-stained journal marked these cliff steps"
+   },
+   {
+    "rank": 5,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     205.218,
+     209.302
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "If this involves those wrecked boats, I'm climbing right beside you."
+   }
+  ],
+  "first_match_rank_rerank": 1
+ },
+ {
+  "qid": "B4_harbor",
+  "query": "harbor pier at dawn",
+  "note": "keyframe retrieval",
+  "gt": null,
+  "no_rerank": [
+   {
+    "rank": 1,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     70.144,
+     73.227
+    ],
+    "speaker": "SPEAKER_02",
+    "match": false,
+    "text": "Like a whole silver choir echoing across the pier."
+   },
+   {
+    "rank": 2,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     391.877,
+     394.324
+    ],
+    "speaker": "SPEAKER_00",
+    "match": false,
+    "text": "Dawn comes early for lighthouse keepers."
+   },
+   {
+    "rank": 3,
+    "domain": "h3_reference",
+    "media": "video",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     0.0,
+     5.167
+    ],
+    "speaker": null,
+    "match": true,
+    "text": ""
+   },
+   {
+    "rank": 4,
+    "domain": "project_docs",
+    "media": "text",
+    "file": "h3_3b_report.md",
+    "ts": [
+     null,
+     null
+    ],
+    "speaker": null,
+    "match": false,
+    "text": "## 待 Justin 填寫：場景欄位\n\n目前 `harbor`（cast_only）與 `harbor_empty`（empty）只填了 "
+   },
+   {
+    "rank": 5,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     311.05,
+     315.996
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My father worked that pier every single morning for 40 years."
+   }
+  ],
+  "first_match_rank_no_rerank": 3,
+  "rerank": [
+   {
+    "rank": 1,
+    "domain": "h3_reference",
+    "media": "video",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     0.0,
+     5.167
+    ],
+    "speaker": null,
+    "match": true,
+    "text": ""
+   },
+   {
+    "rank": 2,
+    "domain": "project_docs",
+    "media": "text",
+    "file": "h3_3b_report.md",
+    "ts": [
+     null,
+     null
+    ],
+    "speaker": null,
+    "match": false,
+    "text": "## 待 Justin 填寫：場景欄位\n\n目前 `harbor`（cast_only）與 `harbor_empty`（empty）只填了 "
+   },
+   {
+    "rank": 3,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     311.05,
+     315.996
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "My father worked that pier every single morning for 40 years."
+   },
+   {
+    "rank": 4,
+    "domain": "h3_reference",
+    "media": "audio",
+    "file": "E2E3_6min_preview.mp4",
+    "ts": [
+     17.291,
+     20.255
+    ],
+    "speaker": "SPEAKER_01",
+    "match": false,
+    "text": "You're the one who showed up before the sun even woke up."
+   },
+   {
+    "rank": 5,
+    "domain": "project_docs",
+    "media": "text",
+    "file": "h3_3a_report.md",
+    "ts": [
+     null,
+     null
+    ],
+    "speaker": null,
+    "match": false,
+    "text": "## 畫面\n\n**背景是否看得到港口／水面**（我用肉眼看每支第一格，`sheets/background_grid_C0_R1_R2.jp"
+   }
+  ],
+  "first_match_rank_rerank": 1
+ }
+]

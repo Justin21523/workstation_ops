@@ -1,0 +1,241 @@
+{
+  "milestone": "H3-3c-1b",
+  "status": "COMPLETED",
+  "repo_branch": "ws/patches",
+  "base_commit": "b979aef",
+  "commit": "b5c890a",
+  "patch_id": "h3_3c1b_continuity",
+  "patch_backup": "/mnt/backup6tb/h3_3c1b_continuity_h3patch_20261205_205748",
+  "alembic_revision": "j9k0l1m2n3o4",
+  "global_switch": "off",
+  "render_budget": {
+    "used": 27,
+    "cap": 40
+  },
+  "discord_audit": {
+    "before": 493,
+    "after": 493,
+    "delta": 0
+  },
+  "system_health_after": {
+    "mem_available_gib": 41.63,
+    "oom_count": 0
+  },
+  "step1_patches_and_tools": {
+    "h3_patch": "h3_3c1b_continuity (commit b5c890a)",
+    "principles_updated": "/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md",
+    "qc_tools_upgraded": [
+      {
+        "tool": "/mnt/c/ai_tools/agent/dlg_align.py",
+        "backup": "/mnt/c/ai_tools/agent/dlg_align.py.bak_h3_3c1b"
+      },
+      {
+        "tool": "/mnt/c/ai_tools/agent/h3-dialogue-qc",
+        "backup": "/mnt/c/ai_tools/agent/h3-dialogue-qc.bak_h3_3c1b"
+      },
+      {
+        "tool": "/mnt/c/ai_tools/voice_intake/vi_qc.py",
+        "backup": "/mnt/c/ai_tools/voice_intake/vi_qc.py.bak_h3_3c1b"
+      },
+      {
+        "tool": "/mnt/c/ai_tools/agent/h3-people-qc",
+        "backup": "/mnt/c/ai_tools/agent/h3-people-qc.bak_h3_3c1b"
+      },
+      {
+        "tool": "/mnt/c/ai_tools/agent/h3-join-qc",
+        "backup": "/mnt/c/ai_tools/agent/h3-join-qc.bak_h3_3c1b"
+      },
+      {
+        "tool": "/mnt/c/ai_tools/agent/h3-speaker-qc",
+        "backup": "/mnt/c/ai_tools/agent/h3-speaker-qc.bak_h3_3c1b"
+      },
+      {
+        "tool": "/mnt/c/ai_tools/agent/h3-qc-autoreroll",
+        "backup": "/mnt/c/ai_tools/agent/h3-qc-autoreroll.bak_h3_3c1b"
+      }
+    ],
+    "zero_render_checks": {
+      "p4_99401_c6_attempt0_061baf76": {
+        "text_verdict": "PASS",
+        "voice_verdict": "PASS",
+        "cer": 0.0,
+        "words_complete": true
+      },
+      "p4_99401_c6_attempt1_d94e1566": {
+        "text_verdict": "PASS",
+        "voice_verdict": "PASS",
+        "cer": 0.0,
+        "words_complete": true
+      },
+      "p7_99401_c2_bbeedc44_baseline_53104": {
+        "verdict": "PASS",
+        "largest_person_height": 0.0,
+        "baseline_clip_diff": 0.022,
+        "clip_diff": 0.0434,
+        "clip_delta_diff": 0.0214
+      },
+      "p7_99501_c2_194c7217_baseline_53104": {
+        "verdict": "PASS",
+        "largest_person_height": 0.0,
+        "baseline_clip_diff": 0.022,
+        "clip_diff": 0.0428,
+        "clip_delta_diff": 0.0208
+      },
+      "negative_cat_harbor_41004_with_baseline": {
+        "verdict": "FAIL",
+        "clip_pos_prob": 1.0,
+        "clip_diff": 0.149,
+        "clip_delta_diff": 0.127,
+        "clip_top_label": "anthropomorphic animal"
+      },
+      "negative_cat_harbor_41004_standalone": {
+        "verdict": "FAIL",
+        "clip_pos_prob": 1.0,
+        "clip_diff": 0.149
+      },
+      "p4_99401_c6_attempt2_ee1cb966_mouth": {
+        "mouth_verdict": "FAIL_WRONG_MOUTH",
+        "own": 0.028,
+        "others": 0.0275
+      },
+      "p4_99401_c3_7f5763df_join": {
+        "join_verdict": "PASS",
+        "scene_sim": 0.9959,
+        "authorized_shifts": [
+          "s1",
+          "s2"
+        ],
+        "max_shift": 0.2694
+      }
+    },
+    "dry_run_file": "/mnt/c/ai_projects/workstation_ops/h3_3c1b/evidence/dry_run_3c1b.json"
+  },
+  "step2_groups": {
+    "P4": {
+      "episodes": 2,
+      "episode_ids": [
+        "6c0d04cc-44da-433b-bef4-ae44517e93be",
+        "9796a949-9f11-44d2-9cad-f439121a9c9b"
+      ],
+      "seeds": [
+        99601,
+        99701
+      ],
+      "clips_total": 12,
+      "renders_total": 13,
+      "rerolls_total": 1,
+      "first_render": {
+        "dialogue_clips": 12,
+        "text_pass": 12,
+        "words_complete": 10,
+        "voice_ge13_pass": 12,
+        "voice_ge13_total": 12,
+        "mouth_fail": 1,
+        "mouth_human_review": 0,
+        "same_scene_join_fail": 0,
+        "same_scene_join_total": 10,
+        "cer_mean": 0.006,
+        "cer_max": 0.036
+      },
+      "after_reroll": {
+        "dialogue_clips": 12,
+        "text_pass": 12,
+        "words_complete": 10,
+        "voice_ge13_pass": 12,
+        "voice_ge13_total": 12,
+        "mouth_fail": 0,
+        "mouth_human_review": 0,
+        "same_scene_join_fail": 0,
+        "same_scene_join_total": 10,
+        "cer_mean": 0.006,
+        "cer_max": 0.036
+      },
+      "clip5_same_speaker_5_5_pass": "2/2",
+      "clip6_alright_first_render_pass": "2/2",
+      "assembly_statuses": [
+        "PASSED",
+        "PASSED"
+      ],
+      "preview_paths": [
+        "/mnt/c/ai_projects/workstation_ops/h3_3c1b/previews/P4_99601.mp4",
+        "/mnt/c/ai_projects/workstation_ops/h3_3c1b/previews/P4_99701.mp4"
+      ]
+    },
+    "P7": {
+      "episodes": 2,
+      "episode_ids": [
+        "372df259-b814-46e0-a796-bfc3abcc2777",
+        "c7d311e6-a033-4e3f-9fd0-00bf5138ef30"
+      ],
+      "seeds": [
+        99601,
+        99701
+      ],
+      "clips_total": 10,
+      "renders_total": 14,
+      "rerolls_total": 4,
+      "first_render": {
+        "dialogue_clips": 8,
+        "text_pass": 8,
+        "words_complete": 8,
+        "voice_ge13_pass": 8,
+        "voice_ge13_total": 8,
+        "mouth_fail": 3,
+        "mouth_human_review": 1,
+        "same_scene_join_fail": 1,
+        "same_scene_join_total": 4,
+        "empty_near_person_fail": 0,
+        "empty_max_lph": 0.0,
+        "cer_mean": 0.0065,
+        "cer_max": 0.026
+      },
+      "after_reroll": {
+        "dialogue_clips": 8,
+        "text_pass": 8,
+        "words_complete": 8,
+        "voice_ge13_pass": 8,
+        "voice_ge13_total": 8,
+        "mouth_fail": 0,
+        "mouth_human_review": 2,
+        "same_scene_join_fail": 1,
+        "same_scene_join_total": 4,
+        "empty_near_person_fail": 0,
+        "empty_max_lph": 0.0,
+        "cer_mean": 0.0065,
+        "cer_max": 0.026
+      },
+      "clip2_empty_kitchen_people_qc": "2/2 PASS (ddiff=0.0153, 0.0205)",
+      "clip3_to_clip4_2to3_entrance": {
+        "workflow_role": "SPEAKER_FIX",
+        "video_context": 5,
+        "audio_context": 5,
+        "per_clip_join_scene_sim": [
+          0.9977,
+          0.9792
+        ],
+        "assembled_join_scene_sim": [
+          1.0,
+          0.9989
+        ]
+      },
+      "best_of_n_restored_cases": [
+        "P7_99701 clip5: restored attempt 1 (798b32d7) via select-for-review"
+      ],
+      "assembly_statuses": [
+        "PASSED",
+        "PASSED"
+      ],
+      "preview_paths": [
+        "/mnt/c/ai_projects/workstation_ops/h3_3c1b/previews/P7_99601.mp4",
+        "/mnt/c/ai_projects/workstation_ops/h3_3c1b/previews/P7_99701.mp4"
+      ]
+    }
+  },
+  "undo_script": "/mnt/c/ai_tools/agent/h3-3c1b-undo.sh",
+  "undo_rehearse_passed": true,
+  "deliverables": {
+    "review_dir": "/home/justin/Downloads/h3_3c1b_review_20261205_220943",
+    "flat_prefix": "/home/justin/Downloads/h3_3c1b_20261205_220943_*",
+    "secret_scan_hits": 0
+  }
+}

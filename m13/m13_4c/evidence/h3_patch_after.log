@@ -1,0 +1,8 @@
+tests/test_milestone5_discord_review.py::test_stale_candidate_action_rejected
+  /home/justin/.claude/jobs/d4744d3b/tmp/h3copy/backend/src/h3_studio/production/continuous_production.py:759: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    prepared = await auto_prepare_next_candidate(episode_id, payload, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_milestone5_discord_review.py::test_discord_backend_status_endpoint
+1 failed, 63 passed, 2 warnings in 4.36s

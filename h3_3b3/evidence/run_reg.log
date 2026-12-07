@@ -1,0 +1,84 @@
+[D2] health ok, MemAvailable 38.6 GiB, OOM 0, renders 0/60
+[D2 96001] health ok, MemAvailable 38.6 GiB, OOM 0, renders 0/60
+   complete True -> True [] [] speech_in 0.54
+D2_96001_1 PASS PASS  rerolls 0
+   complete False -> True [] [] speech_in 1.954
+D2_96001_2 PASS PASS  rerolls 1
+D2_96001 assembly PASSED None
+[D2 96002] health ok, MemAvailable 38.3 GiB, OOM 0, renders 3/60
+   complete True -> True [] [] speech_in 0.62
+D2_96002_1 PASS PASS  rerolls 0
+   complete False -> False ['really'] ['really'] speech_in 0.962
+D2_96002_2 FAIL_HEAD_DROP human_review  rerolls 2
+D2_96002 assembly PASSED None
+[D2 96003] health ok, MemAvailable 37.7 GiB, OOM 0, renders 7/60
+   complete True -> True [] [] speech_in 0.6
+D2_96003_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.61
+D2_96003_2 PASS PASS  rerolls 0
+D2_96003 assembly PASSED None
+[D2 96004] health ok, MemAvailable 39.1 GiB, OOM 0, renders 9/60
+   complete True -> True [] [] speech_in 0.6
+D2_96004_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.706
+D2_96004_2 PASS PASS  rerolls 0
+D2_96004 assembly PASSED None
+[D3] health ok, MemAvailable 31.3 GiB, OOM 0, renders 11/60
+[D3 96001] health ok, MemAvailable 31.3 GiB, OOM 0, renders 11/60
+   complete True -> True [] [] speech_in 0.898
+D3_96001_1 PASS human_review  rerolls 0
+   complete True -> True [] [] speech_in 0.61
+D3_96001_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.29
+D3_96001_3 PASS PASS  rerolls 0
+D3_96001 assembly PASSED None
+[D3 96002] health ok, MemAvailable 39.2 GiB, OOM 0, renders 14/60
+   complete True -> True [] [] speech_in 0.898
+D3_96002_1 PASS human_review  rerolls 0
+   complete True -> True [] [] speech_in 0.66
+D3_96002_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.418
+D3_96002_3 PASS PASS  rerolls 0
+D3_96002 assembly PASSED None
+[D4] health ok, MemAvailable 38.4 GiB, OOM 0, renders 17/60
+[D4 96001] health ok, MemAvailable 38.4 GiB, OOM 0, renders 17/60
+   complete True -> True [] [] speech_in 0.034
+D4_96001_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.834
+D4_96001_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.226
+D4_96001_3 WARN PASS  rerolls 0
+D4_96001 assembly PASSED None
+[D4 96002] health ok, MemAvailable 38.5 GiB, OOM 0, renders 20/60
+   complete True -> True [] [] speech_in 0.002
+D4_96002_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.322
+D4_96002_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.29
+D4_96002_3 PASS PASS  rerolls 0
+D4_96002 assembly PASSED None
+[D4 96003] health ok, MemAvailable 37.7 GiB, OOM 0, renders 23/60
+   complete True -> True [] [] speech_in 0.546
+D4_96003_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.52
+D4_96003_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.674
+D4_96003_3 PASS PASS  rerolls 0
+D4_96003 assembly PASSED None
+[D4 96004] health ok, MemAvailable 30.7 GiB, OOM 0, renders 26/60
+   complete True -> True [] [] speech_in 0.322
+D4_96004_1 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.514
+D4_96004_2 PASS PASS  rerolls 0
+   complete True -> True [] [] speech_in 0.802
+D4_96004_3 PASS PASS  rerolls 0
+D4_96004 assembly PASSED None
+[D6] health ok, MemAvailable 38.7 GiB, OOM 0, renders 29/60
+   complete None -> None None None speech_in None
+D6_96001 PASS PASS WARN rerolls 2
+   complete None -> None None None speech_in None
+D6_96002 PASS PASS WARN rerolls 0
+   complete None -> None None None speech_in None
+D6_96003 PASS PASS FAIL rerolls 2
+   complete None -> None None None speech_in None
+D6_96004 PASS PASS PASS rerolls 1

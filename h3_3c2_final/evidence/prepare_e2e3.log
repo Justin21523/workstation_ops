@@ -1,0 +1,122 @@
+[LLM] switching -> cydonia ...
+ai-llm: stopping iq3s
+ai-llm: switched to cydonia in 19.2 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+active profile: cydonia (ai-llm-cydonia.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "models": [
+        {
+            "name": "qwen-local",
+            "model": "qwen-local",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+                ""
+            ],
+            "capabilities": [
+                "completion"
+            ],
+            "parameters": "",
+            "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                    ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+            }
+        }
+    ],
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "aliases": [
+                "qwen-local"
+            ],
+            "tags": [],
+            "object": "model",
+            "created": 1796532078,
+            "owned_by": "llamacpp",
+            "meta": {
+                "vocab_type": 2,
+                "n_vocab": 131072,
+                "n_ctx": 65536,
+                "n_ctx_train": 131072,
+                "n_embd": 5120,
+                "n_params": 23572403200,
+                "size": 19338055680
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 28958 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          20          27           0          15          41
+Swap:             15          11           4
+[CYDONIA ACT I] attempt 1 words=444, turns=54
+[CYDONIA ACT I] attempt 2 words=164, turns=24
+[CYDONIA ACT I] attempt 3 words=543, turns=25
+[CYDONIA ACT II] attempt 1 words=164, turns=34
+[CYDONIA ACT II] attempt 2 words=18, turns=33
+[CYDONIA ACT II] attempt 3 words=27, turns=33
+[CYDONIA ACT III] attempt 1 words=242, turns=15
+[CYDONIA ACT III] attempt 2 words=613, turns=15
+[CYDONIA ACT III] attempt 3 words=214, turns=15
+[CYDONIA] Combined 3-Act script spoken words=784, turns=73
+[LLM] switching -> iq3s ...
+ai-llm: stopping cydonia
+ai-llm: switched to iq3s in 268.3 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+active profile: iq3s (ai-llm-iq3s.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "object": "model",
+            "status": {
+                "value": "loaded"
+            },
+            "meta": {
+                "n_ctx": 262144
+            },
+            "architecture": {
+                "input_modalities": [
+                    "text",
+                    "image"
+                ],
+                "output_modalities": [
+                    "text"
+                ]
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 29831 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          24           0           4          41          37
+Swap:             15          11           4
+Traceback (most recent call last):
+  File "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/scripts/prepare_e2e3.py", line 309, in <module>
+    raise SystemExit(main())
+  File "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/scripts/prepare_e2e3.py", line 204, in main
+    assert 820 <= wc <= 1180, f"Script word count out of safe range: {wc} (turns={tc})"
+AssertionError: Script word count out of safe range: 784 (turns=73)

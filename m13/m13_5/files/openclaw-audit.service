@@ -1,0 +1,13 @@
+[Unit]
+Description=Copy OpenClaw tool calls into the audit directory (M13-5)
+RequiresMountsFor=/mnt/c/ai_projects
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/openclaw-audit
+Restart=always
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

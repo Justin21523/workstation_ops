@@ -1,0 +1,21 @@
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): unknown_gpu_pid:2274541, util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): unknown_gpu_pid:2274541
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(58s left), util_high(max 88% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(53s left), util_high(max 88% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(48s left), util_high(max 88% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(43s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(38s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(33s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(28s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(23s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(18s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(13s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(8s left)
+gpu-lease: waiting (BATCH, m14_2_T6_batch2): cooldown(3s left)
+gpu-lease: lease #3 granted (BATCH, m14_2_T6_batch2) after 79.71 s
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 32786.44it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+PASS 1 t=7.5s vram_alloc=4882MiB
+PASS 2 t=14.8s vram_alloc=4882MiB
+PASS 3 t=22.1s vram_alloc=4882MiB
+finished without preemption

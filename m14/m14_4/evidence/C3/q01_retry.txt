@@ -1,0 +1,9 @@
+這個實驗結果（C4：只改片長 5.17→3.04 秒，亂碼 87%→0%）出自 **H3-2 報告**：
+
+- 主報告：`/mnt/c/ai_projects/workstation_ops/h3_2/h3_2_report.md`
+  - 「一、結論（先講重點）」：台詞只佔約 1.6 秒、片長固定 5.17 秒，剩下 3.5 秒空檔模型自己補話；只把片長縮到 3.04 秒就從 87% 降到 0%。
+  - 「三、根因排序（附實驗證據）」第 1 點：C4 只改片長就 87%→0%（7 PASS＋1 WARN），列為主因、證據最強。
+  - 「二、對照實驗結果」有完整 8 seed 對照表（C0 基線 87%）。
+- 摘要也收錄在：`/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md` 的「H3-2（2026-12-03）」段落。
+
+補充提醒：後面的 **H3-2b 報告**（`/mnt/c/ai_projects/workstation_ops/h3_2b/h3_2b_report.md`）對這個結論做了更正——長空檔不是充分條件，較準確的說法是「長空檔＋H3 原 prompt 寫法」一起造成，縮短片長或改寫 prompt 任一都能大幅壓低亂碼率。引用時建議兩份一起看（皆為 authored 實驗報告，非 canonical）。

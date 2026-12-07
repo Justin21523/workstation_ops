@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 31289.94it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+{"ts": "17:29:40", "mode": "cpu", "pid": 2587960, "event": "loaded", "load_s": 2.97, "rss_gib": 0.98, "mem_available_gib": 36.1, "dtype": "torch.bfloat16", "oneshot": true}
+{"ts": "17:29:40", "mode": "cpu", "pid": 2587960, "event": "ready", "sock": "/run/user/1000/rag-qworker-cpu.sock", "idle_s": 300.0}
+[2026-12-07T09:29:40Z WARN  lance::dataset::scanner::plan] Deprecation warning, this behavior will change in the future. This search specified output columns but did not include `_distance`.  Currently the `_distance` column will be included.  In the future it will not.  Call `disable_scoring_autoprojection` to adopt the future behavior and avoid this warning
+{"ts": "17:29:40", "mode": "cpu", "pid": 2587960, "event": "oneshot_exit", "rss_gib": 3.65, "mem_available_gib": 36.1}

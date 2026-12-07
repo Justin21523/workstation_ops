@@ -1,0 +1,9 @@
+{
+ "n": 10,
+ "q": "知識庫裡有沒有哪支影片的畫面看起來像清晨的港口碼頭？在哪支影片、哪個時間範圍？",
+ "t_start": 1796639696.447488,
+ "t_end": 1796639755.040293,
+ "rc": 0,
+ "answer": "知識庫裡有，而且我實際看過關鍵幀確認過畫面。\n\n最符合「清晨的港口碼頭」的是：\n\n影片：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n時間範圍：00:00.0–00:05.2（scene 1 keyframe 1）\n\n比對結果（rerank 分數 0.75，遠勝其他片段）：\n- 來源路徑：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n- 時間戳：00:00.0–00:05.2\n- 關鍵幀圖片：/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg\n\n我看了那張關鍵幀：低斜的暖橙色天際光、籠罩港灣的薄霧、石砌碼頭與木跳板、平靜水面上散泊的小船、霧中隱約的大船輪廓——碼頭、船、海、霧四樣都有，時間感偏清晨，高度符合你要的意象。\n\n其他候選（同一支影片 scene 2 的各關鍵幀，例如 00:15.0–00:24.8、01:23.6–01:43.2，以及 /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4 的 00:00.0–00:05.9）rerank 分數都是負的，明顯不像，不用考慮。\n\n註明兩點：\n1. 這支是 H3 預覽測試影片（test_asset／observed），不是正式 canonical 內容。\n2. 查詢走 gpu 模式、有重排，排序可信。\n",
+ "stderr_tail": ""
+}

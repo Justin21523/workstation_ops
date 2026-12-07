@@ -1,0 +1,64 @@
+{
+  "episode_id": "c96ec5eb-997f-43e5-a4d4-7af24ec984d5",
+  "archived": true,
+  "episode_clips": [
+    {
+      "clip_index": 1,
+      "status": "ACCEPTED",
+      "canonical_candidate_id": "ab8baa06a6b042e1aada3b95d47dce3a"
+    },
+    {
+      "clip_index": 2,
+      "status": "ACCEPTED",
+      "canonical_candidate_id": "70ff56a7879a4548818efdab00e52306"
+    },
+    {
+      "clip_index": 3,
+      "status": "ACCEPTED",
+      "canonical_candidate_id": "2cf102f24643455e9748f3d9626b2121"
+    }
+  ],
+  "renders_used_this_episode": 7,
+  "renders_in_budget_note": "Clip 1 passed on attempt 0 (1 render); Clip 2 & 3 had auto_reroll enabled and consumed 2 rerolls each via external h3-qc-autoreroll; Clip 3 failed join check due to natural open-mouth speaking momentum (0.0845 > legacy 0.045 threshold) while text/voice/mouth all PASS.",
+  "clips": [
+    {
+      "clip_index": 1,
+      "candidate_id": "ab8baa06-a6b0-42e1-aada-3b95d47dce3a",
+      "speech_out": 3.9,
+      "f_cut": 107,
+      "tail_margin_s": 0.5583,
+      "rerolls": 0,
+      "qc": "PASS"
+    },
+    {
+      "clip_index": 2,
+      "candidate_id": "70ff56a7-879a-4548-818e-fdab00e52306",
+      "speech_out": 4.9,
+      "f_cut": 124,
+      "tail_margin_s": 0.2667,
+      "rerolls": 2,
+      "qc": "PASS"
+    },
+    {
+      "clip_index": 3,
+      "candidate_id": "2cf102f2-4643-455e-9748-f3d9626b2121",
+      "speech_out": 4.46,
+      "f_cut": 124,
+      "tail_margin_s": 0.7067,
+      "rerolls": 2,
+      "qc": "text/voice/mouth=PASS; join=mouth_jump(0.0845)_on_momentum"
+    }
+  ],
+  "copied_preview_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/flow_3turn_verify.mp4",
+  "ffprobe_preview": {
+    "frames": 336,
+    "v_dur_s": 14.0,
+    "a_dur_s": 14.0,
+    "av_diff_ms": 0.0,
+    "max_frame_delta_err_ms": 0.001
+  },
+  "headroom": {
+    "mem_available_gib": 36.72,
+    "oom_count": 0
+  }
+}

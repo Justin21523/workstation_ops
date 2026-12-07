@@ -1,0 +1,9 @@
+{
+ "n": 1,
+ "q": "亂碼主因是台詞後的長空檔：只改片長就從 87% 降到 0%，這個實驗結果寫在哪份報告？",
+ "t_start": 1796637583.6260264,
+ "t_end": 1796637625.992991,
+ "rc": 0,
+ "answer": "主要寫在 H3-2 的實驗報告：\n\n- 主報告：/mnt/c/ai_projects/workstation_ops/h3_2/h3_2_report.md（報告日期 2026-12-03）\n  - 「一、結論（先講重點）」：亂碼主因是台詞講完後 START 流程還有約 3.5 秒空檔（片長固定 5.17 秒、台詞只佔約 1.6 秒）。只把片長縮到 3.04 秒就從 87% 亂碼降到 0%（對應實驗代號 C4：7 PASS＋1 WARN）。\n  - 「三、根因排序（附實驗證據）」第 1 點同樣引用 C4 的 87%→0%。\n\n相關佐證檔（同一批實驗的衍生文件）：\n- /mnt/c/ai_projects/workstation_ops/h3_2/pipeline_map.md（全鏈路追查，白話版同一結論）\n- /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md 的「H3-2（2026-12-03）」小節有摘要（87%→0%、8 個 seed）\n\n查法：RAG 語意檢索（rag_search），比對分數最高的是 h3_2_report.md。\n",
+ "stderr_tail": ""
+}

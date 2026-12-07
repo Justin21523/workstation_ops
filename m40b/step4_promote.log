@@ -1,0 +1,24 @@
+01:28:02 copied /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/strata_src -> /mnt/c/ai_tools/llm/strata/strata_src
+01:28:02 strata_src_v2 symlinks -> ../strata_src/*
+01:28:02 copied /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10 -> /mnt/c/ai_tools/power/h3bench/data/p10
+01:28:02 copied /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10_episodes -> /mnt/c/ai_tools/power/h3bench/data/p10_episodes
+01:28:02 edited /mnt/c/ai_tools/power/h3bench/p12_bench.py
+01:28:03 copied /mnt/c/ai_projects/ai_workstation_migration/ws_agent_workspace -> /mnt/c/ai_tools/workstation-agent/workspace
+01:28:03 edited /mnt/c/ai_tools/workstation-agent/config/policy.json
+01:28:03 edited /home/justin/.config/systemd/user/dsh-web.service
+01:28:03 edited /home/justin/.config/systemd/user/workstation-agent.service
+01:28:03 copied /mnt/c/ai_projects/workstation_ops/bench_results -> /mnt/c/ai_tools/ai-llm/bench/results
+01:28:03 edited /mnt/c/ai_tools/ai-llm/bench/ai-llm-bench.py
+01:28:03 edited /mnt/c/ai_tools/power/ai-power-analyze.py
+01:28:03 edited /mnt/c/ai_tools/ops/acceptance/m40_h3.py
+01:28:03 copied /mnt/c/ai_projects/workstation_ops/power_sweeps -> /mnt/c/ai_tools/power/sweeps
+01:28:03 edited /mnt/c/ai_tools/power/ai-power-sweep
+01:28:03 copied /mnt/c/ai_projects/workstation_ops/proxy_logs -> /mnt/c/ai_tools/ai-llm-proxy/logs
+01:28:03 edited /home/justin/.config/systemd/user/ai-llm-proxy.service
+01:28:03 edited /mnt/c/ai_tools/ai-llm-proxy/ai_llm_proxy.py
+01:28:03 edited /mnt/c/ai_tools/ops/acceptance/m2s3c2_group.py
+01:28:03 edited /home/justin/.local/bin/rocm-env-check
+01:28:07 ai-llm-proxy: active
+01:28:07 workstation-agent: active
+01:28:07 dsh-web: active
+01:28:07 STEP4 PROMOTE DONE

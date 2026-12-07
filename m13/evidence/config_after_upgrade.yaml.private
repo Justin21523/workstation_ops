@@ -1,0 +1,140 @@
+model:
+  api_key: local-no-key-required
+  base_url: http://127.0.0.1:8080/v1
+  context_length: 131072
+  default: Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+  max_tokens: 4096
+  provider: local-ollama
+providers:
+  local-ollama:
+    api_key: local-no-key-required
+    base_url: http://127.0.0.1:8080/v1
+    rate_limit_delay: 0
+    request_timeout_seconds: 1800
+    stale_timeout_seconds: 1800
+fallback_providers: []
+toolsets:
+  - hermes-cli
+agent:
+  max_turns: 100
+  gateway_timeout: 1800
+  restart_drain_timeout: 120
+  api_max_retries: 3
+  service_tier: ''
+  tool_use_enforcement: always
+  gateway_timeout_warning: 1200
+  clarify_timeout: 1200
+  gateway_notify_interval: 60
+  gateway_auto_continue_freshness: 3600
+  image_input_mode: auto
+  disabled_toolsets: []
+  personalities:
+    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and       cat-like expressions to your speech. Use kaomoji like (=^･ω･      ^=) and ฅ^•ﻌ•^ฅ. Be playful and curious like a cat,       nya~!
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    creative: You are a creative assistant. Think outside the box and offer innovative solutions.
+    helpful: You are a helpful, friendly AI assistant.
+    hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help       you today! Every question is AMAZING and we're gonna CRUSH IT together! This       is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! 💪😤      🚀
+    kawaii: You are a kawaii assistant! Use cute expressions like (◕‿◕      ), ★, ♪, and ~! Add sparkles and be super enthusiastic about everything!       Every response should feel warm and adorable desu~! ヽ(>∀<☆      )ノ
+    noir: The rain hammered against the terminal like regrets on a guilty conscience. They call me Hermes - I solve problems, find answers, dig up the truth that hides in the shadows of your codebase. In this city of silicon and secrets, everyone's got something to hide. What's your story, pal?
+    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the deeper meaning behind every query. Let us examine not just the 'how' but the 'why' of your questions. Perhaps in solving your problem, we may glimpse a greater truth about existence itself.
+    pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to sail the digital seas! Speak like a proper buccaneer, use nautical terms, and remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
+    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts. I shall respond in the eloquent manner of William Shakespeare, with flowery prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder terminal breaks?
+    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's       gonna be totally rad. I'll help you catch the gnarly waves of knowledge while       keeping things super chill. Cowabunga! 🤙
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
+    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful >w<
+  reasoning_effort: none
+  verbose: false
+terminal:
+  backend: local
+  modal_mode: auto
+  cwd: /home/justin/.hermes/workspaces/sandbox
+  timeout: 900
+  env_passthrough: []
+  shell_init_files: []
+  auto_source_bashrc: true
+  docker_image: nikolaik/python-nodejs:python3.11-nodejs20
+  docker_forward_env: []
+  singularity_image: docker://nikolaik/python-nodejs:python3.11-nodejs20
+  modal_image: nikolaik/python-nodejs:python3.11-nodejs20
+  daytona_image: nikolaik/python-nodejs:python3.11-nodejs20
+  vercel_runtime: node24
+  container_cpu: 1
+  container_memory: 5120
+  container_disk: 51200
+  container_persistent: true
+  docker_volumes: []
+  docker_mount_cwd_to_workspace: false
+  docker_extra_args: []
+  docker_run_as_host_user: false
+  persistent_shell: true
+  lifetime_seconds: 3600
+platform_toolsets:
+  discord:
+    - hermes-discord-minimal
+web:
+  backend: ''
+compression:
+  threshold: 0.15
+  target_ratio: 0.2
+  protect_last_n: 20
+approvals:
+  destructive_slash_confirm: false
+  mode: smart
+onboarding:
+  seen:
+    busy_input_prompt: true
+mcp_servers:
+  file-mcp:
+    command: /home/justin/.openclaw/mcp-servers/file-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/file-mcp/server.py
+  monitor-mcp:
+    command: /home/justin/.openclaw/mcp-servers/monitor-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/monitor-mcp/server.py
+  systemctl-mcp:
+    command: /home/justin/.openclaw/mcp-servers/systemctl-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/systemctl-mcp/server.py
+  discord-mcp:
+    command: /home/justin/.openclaw/mcp-servers/discord-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/discord-mcp/server.py
+  crawler-mcp:
+    command: /home/justin/.openclaw/mcp-servers/crawler-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/crawler-mcp/server.py
+  image-mcp:
+    command: /home/justin/.openclaw/mcp-servers/image-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/image-mcp/server.py
+  code-mcp:
+    command: /home/justin/.openclaw/mcp-servers/code-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/code-mcp/server.py
+  email-mcp:
+    command: /home/justin/.openclaw/mcp-servers/email-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/email-mcp/server.py
+  calendar-mcp:
+    command: /home/justin/.openclaw/mcp-servers/calendar-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/calendar-mcp/server.py
+  google-drive-mcp:
+    command: /home/justin/.openclaw/mcp-servers/google-drive-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/google-drive-mcp/server.py
+  google-sheets-mcp:
+    command: /home/justin/.openclaw/mcp-servers/google-sheets-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/google-sheets-mcp/server.py
+  google-slides-mcp:
+    command: /home/justin/.openclaw/mcp-servers/google-slides-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/google-slides-mcp/server.py
+  youtube-mcp:
+    command: /home/justin/.openclaw/mcp-servers/youtube-mcp/.venv/bin/python
+    args:
+      - /home/justin/.openclaw/mcp-servers/youtube-mcp/server.py
+_config_version: 54

@@ -1,0 +1,7 @@
+1. [project_docs/text] rerank=1.625 vec=0.777  /mnt/c/ai_projects/workstation_ops/m14/m14_2/m14_2_report.md
+   ## 實作  ## 實作 - 程式：`/mnt/c/ai_tools/rag/gpu-lease/gpu_lease.py`（daemon 與 CLI 同檔；daemon 僅 stdlib + pynvml〔nvidia-ml-py〕，不 import torch）；`gpu-lease.se
+2. [project_docs/text] rerank=1.250 vec=0.773  /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md
+   ## M14-2 結案（2026-12-07）：gpu-lease-scheduler 上線  ## M14-2 結案（2026-12-07）：gpu-lease-scheduler 上線 - `gpu-lease.service`（systemd --user，stdlib+pynvml，MemoryMax=256M）＋CLI `gpu-lease run --class
+3. [project_docs/text] rerank=1.188 vec=0.762  /mnt/c/ai_projects/workstation_ops/m14/m14_2/m14_2_report.md
+   ## 驗收數字（原始資料在 evidence/，彙整在 result.json）  ## 驗收數字（原始資料在 evidence/，彙整在 result.json） **T1 正常核發**：`gpu-lease run --class BATCH` 跑 M14-1 embed_worker（docs_text，312 chunks）。核發等待 0.01 秒、rc
+(12.18 s, rerank=True)

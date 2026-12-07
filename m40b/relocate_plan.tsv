@@ -1,0 +1,29 @@
+舊路徑	新路徑	大小_bytes	引用者	處理方式
+/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k	23842431264	ai-llm-q6.service（-m）｜ai-llm-q6.service.d/tune.conf（-m）｜workstation-agent/config/llm_profiles.json｜h3 resources/llm_profiles/general.json（h3 不改，走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/language/llm/PROFILE_V/Qwen3.8-27B-int4-AutoRound	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/int4-autoround	19016949149	ai-llm-fast.service（podman -v :/model）｜RADIANCE_R9700_REFERENCE 內 symlink（改指新路徑）	mv＋留相容 symlink
+/mnt/c/ai_models/language/llm/PROFILE_V/Qwen3.8-27B-DFlash2-W4A16	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-dflash2-1.0/w4a16	1280640982	ai-llm-fast.service（podman -v :/draft）｜RADIANCE_R9700_REFERENCE 內 symlink（改指新路徑）｜h3 coding_agent.json（走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/language/llm/PROFILE_V/cache	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/int4-autoround/_runtime_cache（只建 symlink）	726932240	ai-llm-fast.service（podman -v :/cache，可寫的 vLLM 編譯快取，非模型）	執行期快取：原地保留，在新樹建 symlink
+/mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_S	/mnt/c/ai_models/llm/qwen/qwen3.8-flash-next-1.0/gsq-rco-iq3-s	83617662656	ai_tools/ai-llm/strata_iq3s.json（--native/--ple-gguf）｜strata_iq3s_max.json（同）	mv＋留相容 symlink
+/mnt/c/ai_models/language/llm/Qwen3.6-35B-A3B-GGUF	/mnt/c/ai_models/vlm/qwen/qwen3.6-35b-a3b-1.0/gguf-ud-q4-k-xl	23259739840	h3 core/config.py、integrations/runtime/service.py、production/qc_semantic_evidence.py（h3 不改，走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/language/llm/PAITON_PROD	/mnt/c/ai_models/llm/qwen/paiton-prod（只建 symlink）	22628382916	workstation-agent/config/llm_profiles.json（cache/work、draft、target）；cache/canonical 為 0555	唯讀凍結：原地保留，在新樹建 symlink
+/mnt/c/ai_models/language/sentence_transformers/bge-m3	/mnt/c/ai_models/llm/embedding/bge-m3-1.0/sentence-transformers	4587320644	M4 計畫（W4）｜language/embedding/BAAI-bge-m3 相對 symlink（鏈結仍可解析）	mv＋留相容 symlink
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/sd_xl_base_1.0.safetensors	/mnt/c/ai_models/image/sdxl/sdxl-base-1.0/single-file/sd_xl_base_1.0.safetensors	6938078334	ComfyUI checkpoints（extra_model_paths 指舊目錄，相容 symlink 使清單名稱不變）｜保護 LoRA 的 SDXL 底模	mv＋留相容 symlink
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/illustriousXL_v01.safetensors	/mnt/c/ai_models/image/sdxl/illustrious-xl-0.1/single-file/illustriousXL_v01.safetensors	6938040760	ComfyUI checkpoints｜保護 LoRA 的 SDXL 底模	mv＋留相容 symlink
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/ponyDiffusionV6XL_v6StartWithThisOne.safetensors	/mnt/c/ai_models/image/sdxl/pony-diffusion-v6-xl/single-file/ponyDiffusionV6XL_v6StartWithThisOne.safetensors	6938041050	ComfyUI checkpoints｜保護 LoRA 的 SDXL 底模	mv＋留相容 symlink
+/mnt/c/ai_models/diffusion/stable-diffusion/checkpoints/inazuma_multichar_trial1_merged.safetensors	/mnt/c/ai_models/image/sdxl/inazuma-multichar-trial1/merged/inazuma_multichar_trial1_merged.safetensors	6938043360	ComfyUI checkpoints｜自製合併模型（保護 LoRA 底模）	mv＋留相容 symlink
+/mnt/c/ai_models/diffusion/stable-diffusion/stable-diffusion-xl-base-1.0	/mnt/c/ai_models/image/sdxl/sdxl-base-1.0/diffusers	9639085604	ComfyUI diffusers（diffusion/stable-diffusion，相容 symlink 使名稱不變）	mv＋留相容 symlink
+/mnt/c/ai_models/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0	/mnt/c/ai_models/image/sdxl/sdxl-base-1.0/hf-cache（只建 symlink）	16182120888	HF hub cache（blobs/snapshots 相對 symlink）	HF cache 結構：原地保留
+/mnt/c/ai_models/video/whisper/large-v3.pt	/mnt/c/ai_models/audio/asr/whisper/whisper-large-v3/pt/large-v3.pt	3087371615	h3 QC（whisper 由 config 指定路徑；h3 不改，走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/vision/depth/depth_anything_v2_vits.pth	/mnt/c/ai_models/image/depth/depth-anything-v2-vits/pth/depth_anything_v2_vits.pth	99218434	h3 QC inference_runner（走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/vision/flow/RAFT	/mnt/c/ai_models/image/flow/raft/repo	177508149	h3 qc/inference_runner.py（程式庫＋權重，走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/vision/insightface/models/buffalo_l	/mnt/c/ai_models/image/face/insightface-buffalo-l/onnx	341268726	h3 qc/inference_runner.py、production/model_registry.py（insightface root/models/<name> 結構由相容 symlink 保持）	mv＋留相容 symlink
+/mnt/c/ai_models/audio/voice_embedding/ecapa_voxceleb_local	/mnt/c/ai_models/audio/tts/speechbrain/ecapa-voxceleb/local	88854854	h3 QC speaker embedding（走相容 symlink）	mv＋留相容 symlink
+/mnt/c/ai_models/audio/diarization	/mnt/c/ai_models/audio/asr/pyannote（只建 symlink）	166255531	h3 config/pyannote-3.1-local.yaml、core/config.py、qc/inference_runner.py；內含 HF cache 結構	HF cache 結構：原地保留
+/mnt/c/ai_models/video/lipsync/Wav2Lip	（同）	536634703	h3 QC（Wav2Lip 程式庫＋權重）	已在正確 modality：原地保留（不搬）
+/mnt/c/ai_models/video/lipsync/SyncNet	（同）	199050941	h3 QC 多處（SyncNet 程式庫＋權重）	已在正確 modality：原地保留（不搬）
+/mnt/c/ai_models/video/minimax-h3/comfyui	（同）	69320207557	ComfyUI extra_model_paths minimax_h3.base_path｜H3 工作流	已在正確 modality：原地保留（不搬）
+/mnt/c/ai_models/audio/rvc/pretrained	（同）	370692432	RVC 推論相依（W3）	已在正確 modality：原地保留（不搬）
+/mnt/c/ai_models/diffusion/lora	/mnt/c/ai_models/lora/sdxl、lora/ltx、lora/ltxv（symlink）	92895288898	ComfyUI loras｜protected.txt	保護資產：在新樹建 symlink 指向它
+/mnt/c/ai_models/diffusion/intrinsic_loras	/mnt/c/ai_models/lora/intrinsic（symlink）	884622511	ComfyUI loras｜protected.txt	保護資產：在新樹建 symlink 指向它
+/mnt/c/ai_models/audio/elio/rvc	/mnt/c/ai_models/audio/rvc/elio（symlink）	459890703	RVC 個人模型｜protected.txt	保護資產：在新樹建 symlink 指向它
+/mnt/c/ai_models/language/llm/RADIANCE_R9700_REFERENCE	（同；內部 2 個 symlink 改指新路徑）	0	W1 參考目錄	原地保留；內部 symlink 改指新路徑

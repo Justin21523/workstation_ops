@@ -1,0 +1,33 @@
+#!/usr/sbin/nft -f
+# agent-guard (Phase 1-A + M13-5): filters ONLY packets of sockets owned by user agent / group openclaw.
+# Own table inet agent_guard; does not touch any other table. "table + delete table" makes reloading idempotent
+# (reload also clears ports opened with agent-exec --local).
+table inet agent_guard
+delete table inet agent_guard
+table inet agent_guard {
+	set agent_local_ports {
+		type inet_service
+		flags timeout
+		elements = { 8080, 18789 }
+		comment "local tcp ports agent may reach on 127.0.0.1; agent-exec --local adds/removes entries per run"
+	}
+	set onlink6 {
+		type ipv6_addr
+		flags interval
+		comment "global IPv6 prefixes of this LAN, filled by agent-netguard-lan6"
+	}
+	chain output {
+		type filter hook output priority filter; policy accept;
+		meta skuid "agent" ct direction reply counter accept comment "answers to connections others opened (the openclaw gateway)"
+		meta skuid "agent" ip daddr 127.0.0.53 udp dport 53 counter accept comment "systemd-resolved stub DNS"
+		meta skuid "agent" ip daddr 127.0.0.53 tcp dport 53 counter accept comment "systemd-resolved stub DNS"
+		meta skgid @OPENCLAW_GID@ ip daddr 127.0.0.1 tcp dport { 8080, 18789 } counter accept comment "openclaw: the model and its own gateway"
+		meta skgid @OPENCLAW_GID@ oif "lo" counter drop comment "openclaw: nothing else local, even while agent-run opens a port"
+		meta skuid "agent" ip daddr 127.0.0.1 tcp dport 8080 counter accept comment "ai-llm proxy"
+		meta skuid "agent" ip daddr 127.0.0.1 tcp dport @agent_local_ports counter accept comment "per-run local services (agent-exec --local)"
+		meta skuid "agent" oif "lo" counter drop comment "no other local services"
+		meta skuid "agent" ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, 224.0.0.0/4, 255.255.255.255 } counter drop comment "no LAN / link-local / CGNAT / multicast"
+		meta skuid "agent" ip6 daddr { ::1, fc00::/7, fe80::/10, ff00::/8 } counter drop comment "no IPv6 loopback / ULA / link-local / multicast"
+		meta skuid "agent" ip6 daddr @onlink6 counter drop comment "no neighbours on this LAN by global IPv6"
+	}
+}

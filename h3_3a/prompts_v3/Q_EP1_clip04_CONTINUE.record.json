@@ -1,0 +1,45 @@
+{
+ "compiler_version": "v3-proto-2",
+ "mode": "CONTINUE",
+ "frames": 107,
+ "split_required": false,
+ "content_seconds": 2.85,
+ "clip_duration_value": 4.4583,
+ "output_frames": 85,
+ "ref_images": [
+  "s1",
+  "s2"
+ ],
+ "ref_audios": [
+  "s1",
+  "s2"
+ ],
+ "empty_scene": false,
+ "description_words": 212,
+ "log": [
+  {
+   "field": "continuity",
+   "kept_location": "harbor"
+  },
+  {
+   "field": "continuity",
+   "dropped": "Establishing two-shot, same harbor setting.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Alberto leans in, still skeptical, and questions Luca",
+   "to": "Alberto leans in, still skeptical"
+  },
+  {
+   "field": "actions",
+   "dropped": "Luca answers plainly",
+   "reason": "speech clause"
+  },
+  {
+   "field": "actions",
+   "dropped": "Alberto presses once more for a promise.",
+   "reason": "speech clause"
+  }
+ ]
+}

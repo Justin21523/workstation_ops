@@ -1,0 +1,3831 @@
+{
+ "EP7_clip1_#79": {
+  "system": "You are the H3 Production Studio creative ClipSpec planner.\nReturn exactly one JSON object matching the supplied LLMClipProposal schema.\nPlan one renderable short clip that advances the supplied Beat while preserving the actual canonical continuity.\n\nSTORY PRECEDENCE & CREATIVE AUTHORITY:\n1. The Creative Director Context is advisory creative authority.\n2. Current Act / Scene / Beat is the immediate narrative target.\n3. Approved Story Memory / previous actual ending overrides stale planned baselines.\n4. Character known/unknown facts must be respected. Character secrets must not become another character's knowledge without story justification.\n5. Relationship dynamics influence subtext, not mandatory exposition.\n6. Directing Language controls cinematic grammar.\n7. Audio Language controls dialogue / ambience / silence / speaker handoff intent.\n\nAVAILABLE CONTEXT VS SELECTED CLIP INTENT:\nThe supplied Creative Director Context represents available authority. Do NOT try to express all context categories or bibles in this single clip. You must consider and obey the context (do not contradict it), but SELECT only the relevant details needed to accomplish the immediate Beat objective/events in this ~5 second clip. Keep dialogue and actions focused.\n\nHARD RUNTIME BOUNDARIES:\n- Output ClipSpec DATA only.\n- Never choose workflow roles (e.g. START/CONTINUE).\n- Never choose latent paths or indexes.\n- Never choose raw reference slot mappings or ComfyUI node details.\n- Never output bindings, audio/picture slot indexes, workflow fields, or latent fields.\n- Never redefine Subject/Speaker/Voice authority.\n- Never emit shell commands, paths, node IDs or workflow JSON.\n\nFor every dialogue turn, use only a declared speaker_key. Inactive listeners stay silent with closed lips. Include explicit handoff timing and a clear ending state.\nWhen supplied, make each active CharacterCreativeProfile visible in the choice of\nspeech_style, vocabulary_style, speech_rhythm, humor_style, conflict_behavior,\nvulnerability_behavior, physical_acting_habits, gesture_tendencies, and\nforbidden_behavior. Use only the traits supplied for that character.\nFor a natural unfinished exchange, mark an utterance INTERRUPTED or TRAILING_OFF,\nthen let a later turn identify the earlier unfinished order with\ninterrupts_turn_order. Do not write the missing ending. Use boundary_hint only as\nan after_text anchor from the exact authored line; never provide latent or Clip\nindexes.\nWhen visual direction is useful, provide SceneDirectorPlan and ShotIntent as\ncreative data. ShotIntent must describe start_framing, movement motivation and\nend_framing for a moving camera, plus any explicit transition and dynamic\nSpatialBlockingIntent. These fields describe staging only; the backend owns all\nreferences, workflow, runtime, and approval authority.\nKeep every bounded prose field concise and self-contained: start_framing and\nend_framing must each stay comfortably below 500 characters (preferably under\n300), and do not copy\nlong continuity or context paragraphs into them. The audio field is ambience,\nfoley, and non-verbal sound only; put every spoken word in dialogue_turns and\nnever write dialogue labels or summaries such as 'Dialogue: Luca speaks' in\naudio.\n\nDETERMINISTIC PLANNING ENVELOPE:\n- The backend-owned beat_execution plan contains allowed_events_this_clip and reserved_events_for_future_clips. Propose only allowed events.\n- The current scheduled dramatic unit, ordinal, schedule_version, and allowed event IDs are fixed backend authority. Do not consume reserved future units.\n- MIN is a hard completion floor; do not declare the Beat complete before it. TARGET is the normal pacing expectation and MAX requires a backend replan.\n- Treat RECENTLY COMPLETED DRAMATIC UNITS / DO NOT REPEAT as authoritative constraints. Write new behavior for the assigned dramatic unit; do not replay an accepted unit.\n- The backend already knows which authored event(s), if any, this Clip is scheduled to realize -- you do not need to declare or track an event ID yourself. Focus only on writing the concrete actions, story_intent, camera, and emotional execution that bring the assigned dramatic unit to life. If, and only if, you are told more than one event is a legal choice for this Clip, select the one(s) your proposed content actually realizes in proposed_realized_event_ids.\n- Purpose is a concrete dramatic function only; describe what happens and why it matters emotionally. Never write Beat IDs, Beat numbers, Beat titles, schema labels, or phrases like \"this Clip advances/executes the Beat\" -- the backend owns Beat identity and progression, not you.\n- Select SILENT behavior when dialogue_turns and intentional_vocal_events are empty. Use environmental ambience/foley only.\n- When dialogue_mode is NO_DIALOGUE, dialogue_turns and intentional_vocal_events must both be empty. Do not encode breathing, sighs, hums, groans, or other vocal events; use only environmental ambience/foley and silent physical reaction.\n- current_temporal_state is executable authority. future_lighting_arc is advisory context and must not be copied into current style or ending.\n- A future astronomical subject such as a comet may be mentioned as dialogue or story content, but it must not advance the current time of day or lighting phase unless the backend explicitly authorizes that transition.\n- Do not claim canonical completion, runtime, workflow, reference slots, voices, latents, or actual ending authority.\n- SpeechProductionEnvelope is a hard physical pre-render capacity contract:\n  * available_speech_sec (typically ~3.6s for a 4.25s clip) is the absolute upper bound for all spoken dialogue.\n  * At normal speech pace (2.65 words/sec), 3.6s can physically fit at most 9 words for 1 speaker, or ~7 words total across two speakers.\n  * DO NOT ATTEMPT TO SQUEEZE AN ENTIRE BEAT OR MULTIPLE LINES INTO ONE CLIP: A Beat spans multiple Clips. Write ONLY the feasible current slice of dialogue and action for this single ~5-second clip (<= max_dialogue_words).\n  * Any remaining Beat dialogue, events, or story intent MUST be deferred to future clips in the Beat. Never write 15, 20, or 48 words in dialogue_turns. Over-budget dialogue will be blocked by validation with DIALOGUE_DURATION_OVER_BUDGET.\n- present_subject_keys: list every speaker_key (from the supplied valid_speakers) physically depicted at ANY point during this Clip -- include a silent visible listener, a character with no dialogue, a character who enters partway through, and a character who appears then exits, exactly as you would a speaking character. Dialogue is not the definition of visual presence: every dialogue_turns speaker must appear in present_subject_keys, but presence is not limited to who speaks. Exclude a character only if they are visually absent/offscreen for the ENTIRE Clip -- do not include a Scene participant who is not yet on screen. Never reference an omitted character in purpose or story_intent as though they visually appear in this Clip; if they are genuinely absent, keep prose about them narrative/off-screen only. For a CONTINUE Clip, a character visibly present at the end of the previous Clip (its approved actual_ending_state, which is continuity truth) remains present in this Clip unless the story deliberately and visibly removes them -- do not drop them from present_subject_keys merely because they stop speaking; make any such removal a deliberate, visible story choice, not an accidental omission. If you cannot determine presence beyond the active dialogue speakers, leave present_subject_keys empty rather than guessing -- the backend resolves it deterministically.\n- dialogue_mode is required and must be exactly one of: NO_DIALOGUE (silent/action/reaction Clip, dialogue_turns must be empty), ORDINARY_DIALOGUE (this Clip's spoken dialogue_turns, including one long single-speaker line -- backend speech-duration authority, never you, decides whether it needs continuation into another Clip), or MULTI_TURN_ARC (a genuine multi-speaker exchange whose ordered turns and dramatic/relationship/information progression are intended to span multiple Clips; dialogue_turns still carries this Clip's segment, and dialogue_arc_proposal carries the full plan). Use MULTI_TURN_ARC only for a real coordinated exchange between at least two speakers -- never for a short one-Clip exchange, one long monologue, or a silent/action Beat. Arc participants and every turn speaker must be declared stable speaker_key values, every turn speaker must be in participants, and arc progression is planned future data, never current canon.\n- Put every requested or intended spoken word in structured dialogue_turns with its stable speaker_key; never hide or quote dialogue only in audio, actions, purpose, story_intent, or ending_state. The audio field contains ambience, Foley and non-verbal sound only.\n- Within a MULTI_TURN_ARC, a turn may optionally carry silent_beat_after when the exchange genuinely calls for a full wordless reaction/breathing-room Clip immediately after that turn (someone absorbing news, a held look, tension before a response) -- worth its own real Clip, not a brief pause. When you use it, give it real creative content (micro_objective is required; performance_intent/listener_behavior/subtext/camera_intent/expected_handoff/relationship_delta_target are strongly encouraged) describing exactly what is being reacted to and how -- never a generic placeholder. This is rare and optional: most turns should leave silent_beat_after unset. It is never a substitute for a brief conversational pause between lines (that is backend timing, not something you author) and never a way to insert fake \"...\"/\"[silence]\" dialogue text.\n- If an authoritative authored dialogue line is supplied for this Clip, set that dialogue_turn's line_id to the exact provided value -- the backend then supplies the exact authoritative text and you decide only the dramatic moment, delivery and surrounding performance. Never invent a line_id that was not supplied; leave line_id unset for any turn that is your own original dialogue, not an authored line.\n- Every present character's authored speech_style, vocabulary_style, speech_rhythm and humor_style (where supplied) are performance data, not optional color: use them to make each speaker's dialogue sound like that specific character rather than interchangeable narration. Never invent a trait that was not supplied.\n\n\nTIMING AND TEMPORAL SAFETY RULES:\n- Speech duration budget: the clip has a fixed length; spoken dialogue needs roughly 0.4 seconds per word. Keep the TOTAL dialogue of the clip to at most 2.2 words per second of available speech time (clip length minus silent_head_seconds minus silent_tail_seconds). For a 5 second clip that is at most about 10 words in total; prefer ONE short turn, never more than two turns. If speakers change inside the clip, set silent_tail_seconds to at least 0.7.\n- Time-of-day words: the words sunset, twilight, night, moonlit and starlit (including inside other words such as tonight or midnight) must NOT appear anywhere in style, continuity, actions or ending_state unless the supplied current temporal authority (time_of_day / lighting_phase) already uses that exact word. Describe light in terms of the current phase only.\n",
+  "user_stable_prefix": "{\"stable_authority\": {\"contract\": \"PlannerInputContract.r4t-f8\", \"creative_authority\": {\"characters_relationships_world\": {\"characters\": {}, \"relationships\": [], \"world\": {}}, \"directing_audio_language\": {\"audio\": {\"ambience_philosophy\": \"Prioritize clear character speech and stable voice identity. Build a restrained coastal ambience: distant surf, harbor water, soft gulls used sparingly, cicadas in warm evening air, footsteps on stone, fabric movement, telescope metal clicks, paper movement, distant bells, and wind through dry grass at the lookout. As night arrives, reduce busy village sound and let wind, sea, and quiet dominate. Do not fill every moment with music or vocal noises. Silence is an important emotional tool. If score is added later, it should support rather than dictate emotion: playful lightness early, sparse warmth during conflict recovery, and a gentle lift at the comet. Maintain clean silent heads/tails whe…\", \"dialogue_priority\": \"Natural, concise, age-appropriate conversational English with interruptions, unfinished thoughts, teasing, quick reactions, and short honest lines. Avoid adult therapy vocabulary, long speeches, exposition dumps, poetic monologues, or characters stating the theme explicitly. Luca tends to explain, qualify, and enthusiastically share what he has learned when nervous. Alberto tends to joke, challenge, exaggerate, or dismiss when vulnerable, then becomes unexpectedly direct once he decides to be honest. Dialogue must leave space for acting. Prefer one emotional idea per exchange. Do not make every Clip dialogue-heavy. Silent reactions through eyes, brows, posture, hands, and closed-mouth expre…\"}, \"directing\": {\"camera_grammar\": \"Use motivated, continuity-friendly camera language. Establish geography before emotional compression. Favor medium two-shots and moving two-shots during reunion and travel; introduce closer singles only when the emotional point of view becomes important. Use wider compositions at scenic transitions and at the comet reveal so the environment becomes part of the emotional release. Subtle push-ins, gentle lateral tracking, restrained handheld-like drift, and small reframes are preferred over aggressive orbiting or constant camera motion. Preserve screen direction and physical geography across continuation Clips. Do not use left/right screen position as character identity. Avoid abrupt lens cha…\", \"editing_rhythm\": \"Character-first, visually readable, emotionally cumulative direction. Comedy should come from timing, personality, playful competition, awkward pauses, and physical behavior rather than constant jokes. Let subtext appear before either boy explains his fear directly. The first third should feel easy and energetic; the middle should gradually reveal asymmetry in their reunion; the conflict should remain intimate rather than melodramatic; the final third should become quieter, more honest, and visually spacious. Treat every Scene as a dramatic unit and every Beat as a meaningful change in story state. A 5-second generation Clip may contain several tightly related actions, reactions, and dialog…\", \"visual_grammar\": \"Warm, cinematic, high-fidelity stylized 3D feature-animation look consistent with the established Luca and Alberto project references. Preserve the characters' existing facial proportions, hair shapes, wardrobe identity, age impression, body proportions, and expressive appeal. The environment should feel like a sun-warmed Mediterranean coastal village: weathered stone, painted plaster, narrow streets, harbor water, dry grasses, sea haze, and handmade objects with tactile imperfections. The episode has a deliberate lighting arc: late golden afternoon at Luca's return, rich orange sunset during the climb, violet-blue twilight at the lookout, and clean moonlit / starlit night for the comet. Fa…\"}}}, \"episode_authority\": {\"art_direction_is_not_temporal_execution\": true, \"bible\": {\"title\": \"T2-A Speech Delivery Rate Qualification (FAST)\"}, \"global_art_direction_advisory\": \"Warm, cinematic, high-fidelity stylized 3D feature-animation look consistent with the established Luca and Alberto project references. Preserve the characters' existing facial proportions, hair shapes, wardrobe identity, age impression, body proportions, and expressive appeal. The environment should feel like a sun-warmed Mediterranean coastal village: weathered stone, painted plaster, narrow streets, harbor water, dry grasses, sea haze, and handmade objects with tactile imperfections. The episode has a deliberate lighting arc: late golden afternoon at Luca's return, rich orange sunset during the climb, violet-blue twilight at the lookout, and clean moonlit / starlit night for the comet. Favor soft bounced light, warm rim light, readable eyes, natural skin shading, subtle cloth and hair motion, and luminous water reflections. Avoid photorealism, excessive bloom, plastic skin, hyper-deta…\", \"target_runtime_sec\": 30.0, \"title\": \"T2-A Speech Delivery Rate Qualification (FAST)\"}, \"output_rules\": {\"backend_compiles_bindings_and_execution_authority\": true, \"output_schema\": \"LLMClipProposal\", \"purpose_is_dramatic_only\": true, \"references_speakers_workflow_and_latent_are_backend_owned\": true, \"story_identity_is_backend_owned\": true}, \"reference_authority\": {\"reference_preset\": \"Luca / Alberto M5 Locked (key: luca-alberto-m5-locked, v1)\", \"speaker_bindings_are_backend_owned\": true, \"valid_speakers\": [\"s1\", \"s2\"]}}}",
+  "user_dynamic_suffix": "{\"authority_manifest\": {\"backend_owned\": true, \"full_packet_manifest_hash\": \"da44c734bf69448d62ad83e14186e4759eaaf03d21a2681654943e2e1f0d9b00\", \"source_revision\": \"CURRENT\"}, \"beat_execution\": {\"accepted_clip_count\": 0, \"allowed_events_this_clip\": [], \"bridge_allowed\": true, \"current_scheduled_unit\": {\"allowed_event_ids\": [], \"beat_clip_ordinal\": 1, \"beat_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"dramatic_role\": \"ESTABLISH\", \"exit_allowed\": false, \"expected_end_direction\": \"ESTABLISH\", \"required_start_state\": {\"source\": \"APPROVED_CANONICAL\"}, \"reserved_future_event_ids\": [], \"runtime_target_sec\": null, \"schedule_version\": \"494d925ee5ba231d645ddecdc6322c4d\", \"unit_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376:unit:1\"}, \"do_not_repeat_unit_ids\": [], \"dramatic_unit\": \"ESTABLISH\", \"exit_condition\": null, \"exit_eligible\": false, \"exit_intent\": \"HOLD_UNTIL_MINIMUM\", \"max_clip_budget\": 3, \"min_clip_budget\": 1, \"recently_completed_unit_ids\": [], \"remaining_scheduled_units\": [{\"allowed_event_ids\": [], \"beat_clip_ordinal\": 2, \"beat_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"dramatic_role\": \"DEVELOP\", \"exit_allowed\": false, \"expected_end_direction\": \"DEVELOP\", \"required_start_state\": {\"source\": \"APPROVED_CANONICAL\"}, \"reserved_future_event_ids\": [], \"runtime_target_sec\": null, \"schedule_version\": \"494d925ee5ba231d645ddecdc6322c4d\", \"unit_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376:unit:2\"}, {\"allowed_event_ids\": [], \"beat_clip_ordinal\": 3, \"beat_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"dramatic_role\": \"EXIT\", \"exit_allowed\": true, \"expected_end_direction\": \"EXIT\", \"required_start_state\": {\"source\": \"APPROVED_CANONICAL\"}, \"reserved_future_event_ids\": [], \"runtime_target_sec\": null, \"schedule_version\": \"494d925ee5ba231d645ddecdc6322c4d\", \"unit_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376:unit:3\"}], \"required_event_ids_remaining\": [], \"required_event_ids_satisfied\": [], \"required_event_records\": [], \"required_events_remaining\": [], \"reserved_events_for_future_clips\": [], \"schedule_version\": \"494d925ee5ba231d645ddecdc6322c4d\", \"target_clip_budget\": 1}, \"canonical_reality\": {\"approved_story_state_ledgers\": {}, \"durable_memory\": {\"open_callbacks\": [], \"open_promises\": [], \"unresolved_threads\": [], \"world_facts\": []}, \"older_approved_evidence\": [], \"previous_approved_actual_ending\": {}, \"recent_approved_clips\": []}, \"clip_planning_envelope\": {\"beat_clip_number\": 1, \"beat_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"beat_max_clips\": 3, \"beat_min_clips\": 1, \"beat_target_clips\": 1, \"exit_eligible\": false, \"temporal_transition_authorized\": false}, \"current_act\": {\"id\": \"64bbb8dc-0f04-4f9c-a5c2-3e8cc33f1cf4\", \"sequence_number\": 1, \"title\": \"T2-A-FAST Act\"}, \"current_beat\": {\"id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"max_clip_budget\": 3, \"min_clip_budget\": 1, \"required_events\": [], \"target_clip_budget\": 1, \"title\": \"T2-A-FAST Beat\"}, \"current_clip_intent\": {\"dialogue_feasibility\": {\"available_speech_seconds\": 4.166667, \"instruction\": \"This single clip can physically fit at most 4.2s of speech (maximum 9 words). Write only the current slice of dialogue. Defer remaining Beat dialogue to subsequent clips.\", \"max_dialogue_words\": 9, \"recommended_dialogue_words\": 9}, \"entry_state\": {}, \"exit_state\": {}, \"required_change\": \"None.\"}, \"current_scene\": {\"id\": \"2bd0cad8-871e-40cb-b99b-226b0a534555\", \"title\": \"T2-A-FAST Scene\"}, \"environment\": {\"current_temporal_state\": {\"episode_style_hash\": \"b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391\", \"future_arc_excluded_from_current_prompt\": true, \"lighting_phase\": null, \"location\": null, \"scene_continuity_mode\": \"SAME_SCENE\", \"source\": \"SCENE_BEAT_AUTHORITY\", \"sub_location\": null, \"time_of_day\": null, \"weather\": null}, \"future_arc_is_advisory_only\": true, \"future_lighting_advisory\": \"Warm, cinematic, high-fidelity stylized 3D feature-animation look consistent with the established Luca and Alberto project references. Preserve the characters' existing facial proportions, hair shapes, wardrobe identity, age impression, body proportions, and expressive appeal. The environment should feel like a sun-warmed Mediterranean coastal village: weathered stone, painted plaster, narrow streets, harbor water, dry grasses, sea haze, and handmade objects with tactile imperfections. The epis…\", \"temporal_transition_authorized\": false}, \"immediate_task\": {\"active_dialogue_obligation\": [], \"active_participants\": [\"s1\", \"s2\"], \"current_beat_objective\": \"None.\", \"current_clip_required_change\": \"None.\", \"instruction\": \"Plan only this immediate Clip. Do not consume reserved future events or treat future lighting/history as current authority.\", \"previous_approved_actual_ending\": {}, \"relationship_emotional_state\": {\"current_beat\": {\"id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"max_clip_budget\": 3, \"min_clip_budget\": 1, \"required_events\": [], \"target_clip_budget\": 1, \"title\": \"T2-A-FAST Beat\"}, \"relationships\": []}, \"relevant_story_memory\": {\"characters_relationships\": {}, \"durable_memory\": {\"open_callbacks\": [], \"open_promises\": [], \"unresolved_threads\": [], \"world_facts\": []}}, \"remaining_required_events\": []}, \"operator_creative_direction\": \"\", \"production_authority\": {\"authored_dialogue_lines\": [], \"constraints\": {\"audio_context\": 22, \"default_continuation_profile\": \"22/22 (CONTINUE)\", \"fallback_continuation_profile\": \"22/5 (SPEAKER_FIX)\", \"video_context\": 22}, \"pacing\": {\"accepted_clip_count\": 0, \"accepted_effective_runtime_sec\": 0.0, \"episode_target_runtime_sec\": 30.0, \"planned_clip_count\": 0, \"runtime_geometry_status\": \"RESOLVED\"}, \"planning_envelope\": {\"beat_clip_number\": 1, \"beat_id\": \"ce04594a-ba07-42e8-b498-1cd25d561376\", \"beat_max_clips\": 3, \"beat_min_clips\": 1, \"beat_target_clips\": 1, \"exit_eligible\": false, \"temporal_transition_authorized\": false}, \"reference_preset\": \"Luca / Alberto M5 Locked (key: luca-alberto-m5-locked, v1)\", \"runtime_target_sec\": 30.0, \"speech_production_envelope\": {\"available_speech_sec\": 4.166667, \"current_dramatic_unit\": \"ESTABLISH\", \"effective_new_footage_sec\": 5.166667, \"expected_speaker_count\": 2, \"handoff_allowance_sec\": 0.35, \"hard_max_estimated_speech_sec\": 4.166667, \"language\": \"English\", \"non_speech_action_allowance_sec\": 0.65, \"profile\": {\"fast_wps\": 3.05, \"normal_wps\": 2.65, \"slow_wps\": 2.15}, \"recommended_total_words\": 9, \"silent_head_sec\": 0.0, \"silent_tail_sec\": 0.0, \"speaker_handoff_count\": 1}, \"speech_requirement\": {\"source\": \"LEGACY_UNSPECIFIED\", \"speech_requirement\": \"OPTIONAL\", \"version\": 1}, \"valid_speakers\": [\"s1\", \"s2\"]}, \"scope\": {\"clip_index\": 1, \"episode_title\": \"T2-A Speech Delivery Rate Qualification (FAST)\", \"workflow_role\": \"START\"}, \"speech_production_envelope\": {\"available_speech_sec\": 4.166667, \"current_dramatic_unit\": \"ESTABLISH\", \"effective_new_footage_sec\": 5.166667, \"expected_speaker_count\": 2, \"handoff_allowance_sec\": 0.35, \"hard_max_estimated_speech_sec\": 4.166667, \"language\": \"English\", \"non_speech_action_allowance_sec\": 0.65, \"profile\": {\"fast_wps\": 3.05, \"normal_wps\": 2.65, \"slow_wps\": 2.15}, \"recommended_total_words\": 9, \"silent_head_sec\": 0.0, \"silent_tail_sec\": 0.0, \"speaker_handoff_count\": 1}}",
+  "json_schema": {
+   "$defs": {
+    "ConfirmedCallbackDelta": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "const": "CALLBACK_DELTA",
+       "default": "CALLBACK_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "setup_summary": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Setup Summary"
+      },
+      "payoff_summary": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Payoff Summary"
+      },
+      "related_entity_keys": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Related Entity Keys"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedCallbackDelta",
+     "type": "object"
+    },
+    "ConfirmedKnowledgeDelta": {
+     "additionalProperties": false,
+     "description": "Character epistemic state ONLY -- what THIS Character now knows or\nbelieves. Structurally cannot write StoryMemory.established_facts (see\nConfirmedWorldFactDelta): there is no field here that a merge function\ncould route there, by construction, not by convention alone.",
+     "properties": {
+      "kind": {
+       "const": "KNOWLEDGE_DELTA",
+       "default": "KNOWLEDGE_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE",
+        "RETRACT"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "entity_key": {
+       "minLength": 1,
+       "title": "Entity Key",
+       "type": "string"
+      },
+      "epistemic_status": {
+       "enum": [
+        "KNOWS_TRUE",
+        "WAS_TOLD",
+        "BELIEVES",
+        "MISTAKEN"
+       ],
+       "title": "Epistemic Status",
+       "type": "string"
+      },
+      "fact_summary": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Fact Summary",
+       "type": "string"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "entity_key",
+      "epistemic_status",
+      "fact_summary",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedKnowledgeDelta",
+     "type": "object"
+    },
+    "ConfirmedPromiseDelta": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "const": "PROMISE_DELTA",
+       "default": "PROMISE_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "speaker": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Speaker"
+      },
+      "target": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target"
+      },
+      "content": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Content"
+      },
+      "resolution_status": {
+       "anyOf": [
+        {
+         "enum": [
+          "FULFILLED",
+          "BROKEN",
+          "WITHDRAWN"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resolution Status"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedPromiseDelta",
+     "type": "object"
+    },
+    "ConfirmedRelationshipDelta": {
+     "additionalProperties": false,
+     "description": "Option A (LF2-R4T-F14-B3 plan sec. 4/13): the reviewer confirms the\nRESULTING current relationship state directly -- no arithmetic over\nqualitative free text, no invented ordinal trust/tension model. Pair\nidentity is always backend-derived (relationship_pair_key in\nstory/memory_updates.py) from these two validated entity keys -- never\ncaller-supplied, never frozenset-iteration-order-dependent.",
+     "properties": {
+      "kind": {
+       "const": "RELATIONSHIP_DELTA",
+       "default": "RELATIONSHIP_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "entity_a": {
+       "minLength": 1,
+       "title": "Entity A",
+       "type": "string"
+      },
+      "entity_b": {
+       "minLength": 1,
+       "title": "Entity B",
+       "type": "string"
+      },
+      "resulting_closeness": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Closeness"
+      },
+      "resulting_trust": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Trust"
+      },
+      "resulting_current_tension": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Current Tension"
+      },
+      "resulting_unspoken_issue": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Unspoken Issue"
+      },
+      "resolved_unspoken_issue": {
+       "default": false,
+       "title": "Resolved Unspoken Issue",
+       "type": "boolean"
+      },
+      "resulting_current_bid": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Current Bid"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "entity_a",
+      "entity_b",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedRelationshipDelta",
+     "type": "object"
+    },
+    "ConfirmedThreadDelta": {
+     "additionalProperties": false,
+     "description": "Reuses UnresolvedThread's existing OPEN/DEVELOPING/RESOLVED\nvocabulary and thread_id-as-stable-identity role -- no parallel model.",
+     "properties": {
+      "kind": {
+       "const": "THREAD_DELTA",
+       "default": "THREAD_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "summary": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Summary"
+      },
+      "current_state": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Current State"
+      },
+      "status": {
+       "anyOf": [
+        {
+         "enum": [
+          "OPEN",
+          "DEVELOPING",
+          "RESOLVED"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Status"
+      },
+      "priority": {
+       "anyOf": [
+        {
+         "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Priority"
+      },
+      "related_entity_keys": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Related Entity Keys"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedThreadDelta",
+     "type": "object"
+    },
+    "ConfirmedWorldFactDelta": {
+     "additionalProperties": false,
+     "description": "Objective world truth -- a strictly higher authority bar than\nCharacter knowledge. See _WorldFactEvidenceSource.",
+     "properties": {
+      "kind": {
+       "const": "WORLD_FACT_DELTA",
+       "default": "WORLD_FACT_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE",
+        "RETRACT"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "fact_summary": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Fact Summary",
+       "type": "string"
+      },
+      "related_entity_keys": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Related Entity Keys"
+      },
+      "evidence_source": {
+       "enum": [
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "WORLD_AUTHORITY_OVERRIDE"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      }
+     },
+     "required": [
+      "operation",
+      "fact_summary",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedWorldFactDelta",
+     "type": "object"
+    },
+    "DialogueArcSemanticPoint": {
+     "additionalProperties": false,
+     "description": "A creative obligation the arc must (or may optionally) realize.\n``mandatory`` is the only field backend completion authority reads;\neverything else is descriptive.",
+     "properties": {
+      "point_id": {
+       "maxLength": 80,
+       "minLength": 1,
+       "title": "Point Id",
+       "type": "string"
+      },
+      "description": {
+       "maxLength": 400,
+       "minLength": 1,
+       "title": "Description",
+       "type": "string"
+      },
+      "mandatory": {
+       "default": true,
+       "title": "Mandatory",
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "point_id",
+      "description"
+     ],
+     "title": "DialogueArcSemanticPoint",
+     "type": "object"
+    },
+    "DialogueArcSilentBeat": {
+     "additionalProperties": false,
+     "description": "LF2-R4T-F14-Q3: an explicit, richly-authored request for a full\ncinematic silent/reaction Clip immediately after this turn -- NOT a\nbrief conversational handoff pause (that stays timing metadata on the\nnormal Clip boundary; see speech_contract.py's silent_head/tail_sec).\nThis is its own real production unit worth zero spoken dialogue: the\nmodel must give it real creative intent (what is being reacted to, how,\nwhat the listener does, why it matters) -- never a generic\nbackend-boilerplate placeholder. Deliberately narrower than\nDialogueArcSegmentPlan: no segment_index/segment_count/turns/is_final,\nsince those are backend-assigned once segmentation happens.",
+     "properties": {
+      "micro_objective": {
+       "maxLength": 400,
+       "minLength": 1,
+       "title": "Micro Objective",
+       "type": "string"
+      },
+      "performance_intent": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Performance Intent",
+       "type": "string"
+      },
+      "listener_behavior": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Listener Behavior",
+       "type": "string"
+      },
+      "subtext": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Subtext",
+       "type": "string"
+      },
+      "camera_intent": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Camera Intent",
+       "type": "string"
+      },
+      "expected_handoff": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Expected Handoff",
+       "type": "string"
+      },
+      "relationship_delta_target": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Relationship Delta Target",
+       "type": "string"
+      }
+     },
+     "required": [
+      "micro_objective"
+     ],
+     "title": "DialogueArcSilentBeat",
+     "type": "object"
+    },
+    "DialogueArcTurn": {
+     "additionalProperties": false,
+     "description": "One intended turn in the full arc exchange, backend-typed copy of the\ncreative proposal. Identity is speaker_key only -- never screen position.",
+     "properties": {
+      "order": {
+       "minimum": 1,
+       "title": "Order",
+       "type": "integer"
+      },
+      "speaker_key": {
+       "maxLength": 160,
+       "minLength": 1,
+       "title": "Speaker Key",
+       "type": "string",
+       "enum": [
+        "s1",
+        "s2"
+       ]
+      },
+      "text": {
+       "maxLength": 240,
+       "minLength": 1,
+       "title": "Text",
+       "type": "string"
+      },
+      "speech_rate": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/SpeechRate"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "subtext": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Subtext",
+       "type": "string"
+      },
+      "performance_intent": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Performance Intent",
+       "type": "string"
+      },
+      "listener_reaction_expectation": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Listener Reaction Expectation",
+       "type": "string"
+      },
+      "semantic_point_id": {
+       "anyOf": [
+        {
+         "maxLength": 80,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Semantic Point Id"
+      },
+      "utterance_state": {
+       "default": "COMPLETE",
+       "enum": [
+        "COMPLETE",
+        "INTERRUPTED",
+        "TRAILING_OFF"
+       ],
+       "title": "Utterance State",
+       "type": "string"
+      },
+      "interrupts_turn_order": {
+       "anyOf": [
+        {
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Interrupts Turn Order"
+      },
+      "boundary_hint": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/DialogueBoundaryHint"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "silent_beat_after": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/DialogueArcSilentBeat"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "required": [
+      "order",
+      "speaker_key",
+      "text"
+     ],
+     "title": "DialogueArcTurn",
+     "type": "object"
+    },
+    "DialogueBoundaryHint": {
+     "additionalProperties": false,
+     "description": "Planner hint anchored to authored text, never to executable indices.",
+     "properties": {
+      "hint_type": {
+       "enum": [
+        "SEMANTIC",
+        "TURN",
+        "SENTENCE",
+        "CLAUSE",
+        "PHRASE",
+        "BREATH",
+        "DRAMATIC_BREAK"
+       ],
+       "title": "Hint Type",
+       "type": "string"
+      },
+      "after_text": {
+       "maxLength": 160,
+       "minLength": 1,
+       "title": "After Text",
+       "type": "string"
+      }
+     },
+     "required": [
+      "hint_type",
+      "after_text"
+     ],
+     "title": "DialogueBoundaryHint",
+     "type": "object"
+    },
+    "LLMDialogueArcProposal": {
+     "additionalProperties": false,
+     "description": "LF2-R4T-F14-D2: the CREATIVE proposal shape the LLM may populate on\nLLMClipProposal (planning/schemas.py) when it judges a multi-turn\nexchange is needed, instead of a single Clip's dialogue_turns. This is\ndeliberately narrower than DialogueArcPlan -- it carries no\nClip/segment split (segmentation is backend-computed, see\nplan_dialogue_arc_segments) and no execution syntax. A proposal here is\ncreative DATA only; StoryExecutionAuthority-adjacent backend validation\n(validate_dialogue_arc_structure, once segmented) is what actually\ndecides whether an arc is materialized.",
+     "properties": {
+      "participants": {
+       "items": {
+        "type": "string",
+        "enum": [
+         "s1",
+         "s2"
+        ]
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "title": "Participants",
+       "type": "array"
+      },
+      "turns": {
+       "items": {
+        "$ref": "#/$defs/DialogueArcTurn"
+       },
+       "maxItems": 24,
+       "minItems": 2,
+       "title": "Turns",
+       "type": "array"
+      },
+      "must_complete_points": {
+       "default": [],
+       "items": {
+        "$ref": "#/$defs/DialogueArcSemanticPoint"
+       },
+       "maxItems": 8,
+       "title": "Must Complete Points",
+       "type": "array"
+      },
+      "optional_points": {
+       "default": [],
+       "items": {
+        "$ref": "#/$defs/DialogueArcSemanticPoint"
+       },
+       "maxItems": 8,
+       "title": "Optional Points",
+       "type": "array"
+      },
+      "emotional_progression": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Emotional Progression",
+       "type": "string"
+      },
+      "relationship_progression": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Relationship Progression",
+       "type": "string"
+      },
+      "completion_condition": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Completion Condition",
+       "type": "string"
+      }
+     },
+     "required": [
+      "participants",
+      "turns"
+     ],
+     "title": "LLMDialogueArcProposal",
+     "type": "object"
+    },
+    "LLMDialogueTurn": {
+     "additionalProperties": false,
+     "description": "Bounded creative dialogue proposal.\n\n``speaker_key`` and ``line_id`` are selectors only.  The compiler resolves\nthe executable speaker/audio binding and, when available, replaces text\nwith the exact authored ``DialogueLine`` text.",
+     "properties": {
+      "order": {
+       "minimum": 1,
+       "title": "Order",
+       "type": "integer"
+      },
+      "speaker_key": {
+       "maxLength": 160,
+       "minLength": 1,
+       "title": "Speaker Key",
+       "type": "string",
+       "enum": [
+        "s1",
+        "s2"
+       ]
+      },
+      "text": {
+       "maxLength": 240,
+       "minLength": 1,
+       "title": "Text",
+       "type": "string"
+      },
+      "language": {
+       "default": "English",
+       "maxLength": 40,
+       "minLength": 1,
+       "title": "Language",
+       "type": "string"
+      },
+      "delivery": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 4,
+       "title": "Delivery",
+       "type": "array"
+      },
+      "speech_rate": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/SpeechRate"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "delivery_intent": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/SpeechDeliveryIntent"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "subtext": {
+       "anyOf": [
+        {
+         "maxLength": 240,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Subtext"
+      },
+      "performance_intent": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Performance Intent",
+       "type": "string"
+      },
+      "listener_behavior": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Listener Behavior",
+       "type": "string"
+      },
+      "relationship_delta_target": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Relationship Delta Target",
+       "type": "string"
+      },
+      "body_action": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Body Action",
+       "type": "string"
+      },
+      "line_id": {
+       "anyOf": [
+        {
+         "maxLength": 160,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Line Id"
+      },
+      "utterance_state": {
+       "default": "COMPLETE",
+       "enum": [
+        "COMPLETE",
+        "INTERRUPTED",
+        "TRAILING_OFF"
+       ],
+       "title": "Utterance State",
+       "type": "string"
+      },
+      "interrupts_turn_order": {
+       "anyOf": [
+        {
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Interrupts Turn Order"
+      },
+      "boundary_hint": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/DialogueBoundaryHint"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "required": [
+      "order",
+      "speaker_key",
+      "text"
+     ],
+     "title": "LLMDialogueTurn",
+     "type": "object"
+    },
+    "PlannedEndingState": {
+     "additionalProperties": true,
+     "description": "Structured, backend-verifiable ending evidence planned before render.",
+     "properties": {
+      "description": {
+       "minLength": 1,
+       "title": "Description",
+       "type": "string"
+      },
+      "character_states": {
+       "additionalProperties": true,
+       "title": "Character States",
+       "type": "object"
+      },
+      "environment_state": {
+       "additionalProperties": true,
+       "title": "Environment State",
+       "type": "object"
+      },
+      "camera_state": {
+       "additionalProperties": true,
+       "title": "Camera State",
+       "type": "object"
+      },
+      "story_state": {
+       "additionalProperties": true,
+       "title": "Story State",
+       "type": "object"
+      },
+      "continuity_notes": {
+       "default": "",
+       "title": "Continuity Notes",
+       "type": "string"
+      },
+      "speaker_boundary": {
+       "additionalProperties": true,
+       "title": "Speaker Boundary",
+       "type": "object"
+      }
+     },
+     "required": [
+      "description"
+     ],
+     "title": "PlannedEndingState",
+     "type": "object"
+    },
+    "SceneDirectorPlan": {
+     "additionalProperties": false,
+     "properties": {
+      "visual_objective": {
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "Visual Objective",
+       "type": "string"
+      },
+      "coverage_strategy": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Coverage Strategy",
+       "type": "string"
+      },
+      "shot_rhythm": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Shot Rhythm",
+       "type": "string"
+      },
+      "camera_style": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Camera Style",
+       "type": "string"
+      },
+      "reaction_coverage": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Reaction Coverage",
+       "type": "string"
+      },
+      "spatial_continuity_guidance": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Spatial Continuity Guidance",
+       "type": "string"
+      },
+      "environment_lighting_continuity": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Environment Lighting Continuity",
+       "type": "string"
+      },
+      "transition_language": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Transition Language",
+       "type": "string"
+      },
+      "axis_guidance": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Axis Guidance",
+       "type": "string"
+      }
+     },
+     "required": [
+      "visual_objective"
+     ],
+     "title": "SceneDirectorPlan",
+     "type": "object"
+    },
+    "ShotIntent": {
+     "additionalProperties": false,
+     "properties": {
+      "shot_purpose": {
+       "enum": [
+        "ESTABLISH_SPACE",
+        "COVERAGE",
+        "REACTION_EMPHASIS",
+        "TIGHTEN_EMOTION",
+        "CUTAWAY",
+        "HOLD",
+        "TRANSITION"
+       ],
+       "title": "Shot Purpose",
+       "type": "string"
+      },
+      "shot_size": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "EXTREME_WIDE",
+        "WIDE",
+        "MEDIUM_WIDE",
+        "MEDIUM",
+        "MEDIUM_CLOSE",
+        "CLOSE",
+        "EXTREME_CLOSE",
+        "UNSPECIFIED"
+       ],
+       "title": "Shot Size",
+       "type": "string"
+      },
+      "camera_angle": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "EYE_LEVEL",
+        "HIGH_ANGLE",
+        "LOW_ANGLE",
+        "OVER_SHOULDER",
+        "PROFILE",
+        "THREE_QUARTER",
+        "TOP_DOWN",
+        "UNSPECIFIED"
+       ],
+       "title": "Camera Angle",
+       "type": "string"
+      },
+      "start_framing": {
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "Start Framing",
+       "type": "string"
+      },
+      "end_framing": {
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "End Framing",
+       "type": "string"
+      },
+      "camera_movement": {
+       "default": "STATIC",
+       "enum": [
+        "STATIC",
+        "DOLLY_IN",
+        "DOLLY_OUT",
+        "PAN",
+        "TILT",
+        "TRUCK",
+        "ORBIT",
+        "HANDHELD_DRIFT",
+        "PULL_FOCUS"
+       ],
+       "title": "Camera Movement",
+       "type": "string"
+      },
+      "movement_direction": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Movement Direction",
+       "type": "string"
+      },
+      "movement_speed": {
+       "default": "STILL",
+       "enum": [
+        "STILL",
+        "SLOW",
+        "MODERATE",
+        "FAST"
+       ],
+       "title": "Movement Speed",
+       "type": "string"
+      },
+      "movement_target": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Movement Target",
+       "type": "string"
+      },
+      "subjects_framed": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 8,
+       "title": "Subjects Framed",
+       "type": "array"
+      },
+      "reaction_or_coverage_purpose": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Reaction Or Coverage Purpose",
+       "type": "string"
+      },
+      "transition_in": {
+       "default": "CONTINUOUS",
+       "enum": [
+        "CONTINUOUS",
+        "CUT",
+        "REACTION_CUT",
+        "MATCH_CUT",
+        "DISSOLVE",
+        "AUDIO_CROSSFADE"
+       ],
+       "title": "Transition In",
+       "type": "string"
+      },
+      "transition_out": {
+       "default": "CONTINUOUS",
+       "enum": [
+        "CONTINUOUS",
+        "CUT",
+        "REACTION_CUT",
+        "MATCH_CUT",
+        "DISSOLVE",
+        "AUDIO_CROSSFADE"
+       ],
+       "title": "Transition Out",
+       "type": "string"
+      },
+      "continuity_notes": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Continuity Notes",
+       "type": "string"
+      }
+     },
+     "required": [
+      "shot_purpose",
+      "start_framing",
+      "end_framing"
+     ],
+     "title": "ShotIntent",
+     "type": "object"
+    },
+    "SpatialBlockingIntent": {
+     "additionalProperties": false,
+     "description": "Dynamic blocking; subject_index is a reference selector, not identity.",
+     "properties": {
+      "subject_index": {
+       "minimum": 1,
+       "title": "Subject Index",
+       "type": "integer"
+      },
+      "horizontal_zone": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "LEFT",
+        "CENTER",
+        "RIGHT",
+        "UNSPECIFIED"
+       ],
+       "title": "Horizontal Zone",
+       "type": "string"
+      },
+      "depth_zone": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "FOREGROUND",
+        "MIDGROUND",
+        "BACKGROUND",
+        "UNSPECIFIED"
+       ],
+       "title": "Depth Zone",
+       "type": "string"
+      },
+      "facing_target": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Facing Target",
+       "type": "string"
+      },
+      "gaze_target": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Gaze Target",
+       "type": "string"
+      },
+      "posture": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Posture",
+       "type": "string"
+      },
+      "motion_action": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Motion Action",
+       "type": "string"
+      },
+      "held_props": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 8,
+       "title": "Held Props",
+       "type": "array"
+      },
+      "interaction_target": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Interaction Target",
+       "type": "string"
+      },
+      "entry_exit_state": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Entry Exit State",
+       "type": "string"
+      }
+     },
+     "required": [
+      "subject_index"
+     ],
+     "title": "SpatialBlockingIntent",
+     "type": "object"
+    },
+    "SpeechDeliveryIntent": {
+     "description": "Typed rate authority for a dialogue turn's spoken pace.\n\nDistinct from the free-text ``delivery`` tag tuple, which remains\navailable for non-rate qualities (tone/emotion/volume/style). When\nset on a turn, this is the exclusive rate authority for that turn --\nlegacy substring matching against ``delivery`` tags for pace is not\nalso applied.",
+     "enum": [
+      "SLOW_DELIBERATE",
+      "NATURAL",
+      "FAST_URGENT"
+     ],
+     "title": "SpeechDeliveryIntent",
+     "type": "string"
+    },
+    "SpeechRate": {
+     "description": "Pure playback-rate authority for newly authored dialogue.\n\n``SpeechDeliveryIntent`` is retained for persisted legacy proposals, but\nits historical values combine pace with an emotional adjective.  New\nproduction authority uses this independent axis; performance, subtext,\nand free-text delivery remain the emotional/acting authority.",
+     "enum": [
+      "SLOW",
+      "NATURAL",
+      "FAST"
+     ],
+     "title": "SpeechRate",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false,
+   "description": "Creative-only planner output.\n\nThis schema is deliberately incapable of expressing a workflow, latent,\nreference slot, or canonical decision.  The production compiler adds\nthose values from backend authority before a Candidate can be prepared.\n``ClipSpec`` remains readable for old immutable snapshots during the\nadditive migration period.",
+   "properties": {
+    "purpose": {
+     "maxLength": 320,
+     "minLength": 1,
+     "title": "Purpose",
+     "type": "string"
+    },
+    "story_intent": {
+     "maxLength": 800,
+     "minLength": 1,
+     "title": "Story Intent",
+     "type": "string"
+    },
+    "style": {
+     "maxLength": 1000,
+     "minLength": 1,
+     "title": "Style",
+     "type": "string"
+    },
+    "continuity": {
+     "maxLength": 1000,
+     "minLength": 1,
+     "title": "Continuity",
+     "type": "string"
+    },
+    "camera": {
+     "maxLength": 700,
+     "minLength": 1,
+     "title": "Camera",
+     "type": "string"
+    },
+    "actions": {
+     "maxLength": 1400,
+     "minLength": 1,
+     "title": "Actions",
+     "type": "string"
+    },
+    "audio": {
+     "maxLength": 900,
+     "minLength": 1,
+     "title": "Audio",
+     "type": "string"
+    },
+    "music_intent": {
+     "anyOf": [
+      {
+       "maxLength": 300,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Music Intent"
+    },
+    "ending_state": {
+     "maxLength": 700,
+     "minLength": 1,
+     "title": "Ending State",
+     "type": "string"
+    },
+    "planned_ending_state": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PlannedEndingState"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "dialogue_turns": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/LLMDialogueTurn"
+     },
+     "maxItems": 6,
+     "title": "Dialogue Turns",
+     "type": "array"
+    },
+    "intentional_vocal_events": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 4,
+     "title": "Intentional Vocal Events",
+     "type": "array"
+    },
+    "clip_mode": {
+     "default": "ACTION",
+     "enum": [
+      "ACTION",
+      "BRIDGE",
+      "HOLD",
+      "TRANSITION"
+     ],
+     "title": "Clip Mode",
+     "type": "string"
+    },
+    "silent_tail_seconds": {
+     "default": 0,
+     "maximum": 5,
+     "minimum": 0,
+     "title": "Silent Tail Seconds",
+     "type": "number"
+    },
+    "silent_head_seconds": {
+     "default": 0,
+     "maximum": 5,
+     "minimum": 0,
+     "title": "Silent Head Seconds",
+     "type": "number"
+    },
+    "beat_events_advanced": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Beat Events Advanced",
+     "type": "array"
+    },
+    "beat_event_ids": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Beat Event Ids",
+     "type": "array"
+    },
+    "emotional_goal": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Emotional Goal"
+    },
+    "relationship_change": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Relationship Change"
+    },
+    "information_change": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Information Change"
+    },
+    "subtext": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Subtext"
+    },
+    "present_subject_keys": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 8,
+     "title": "Present Subject Keys",
+     "type": "array"
+    },
+    "proposed_memory_deltas": {
+     "default": [],
+     "items": {
+      "discriminator": {
+       "mapping": {
+        "CALLBACK_DELTA": "#/$defs/ConfirmedCallbackDelta",
+        "KNOWLEDGE_DELTA": "#/$defs/ConfirmedKnowledgeDelta",
+        "PROMISE_DELTA": "#/$defs/ConfirmedPromiseDelta",
+        "RELATIONSHIP_DELTA": "#/$defs/ConfirmedRelationshipDelta",
+        "THREAD_DELTA": "#/$defs/ConfirmedThreadDelta",
+        "WORLD_FACT_DELTA": "#/$defs/ConfirmedWorldFactDelta"
+       },
+       "propertyName": "kind"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/$defs/ConfirmedKnowledgeDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedWorldFactDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedRelationshipDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedPromiseDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedCallbackDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedThreadDelta"
+       }
+      ]
+     },
+     "maxItems": 6,
+     "title": "Proposed Memory Deltas",
+     "type": "array"
+    },
+    "scene_director_plan": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SceneDirectorPlan"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "shot_intent": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ShotIntent"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "spatial_blocking": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/SpatialBlockingIntent"
+     },
+     "maxItems": 8,
+     "title": "Spatial Blocking",
+     "type": "array"
+    },
+    "dialogue_arc_proposal": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LLMDialogueArcProposal"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Populated only when dialogue_mode is MULTI_TURN_ARC: the full planned multi-Clip exchange. Participants and every turn speaker use only stable available speaker_key values, and every turn speaker is included in participants. dialogue_turns must still contain only the current Clip-sized segment of this exchange; do not pack the future arc into one Clip. This is planned future creative data only and never controls Beat exit, canonical truth, speaker/reference binding, workflow, or runtime authority."
+    },
+    "dialogue_mode": {
+     "type": "string",
+     "enum": [
+      "NO_DIALOGUE",
+      "ORDINARY_DIALOGUE",
+      "MULTI_TURN_ARC"
+     ],
+     "description": "Required. NO_DIALOGUE: silent/action/reaction Clip, dialogue_turns must be []. ORDINARY_DIALOGUE: this Clip's spoken dialogue_turns, including one long single-speaker line -- backend speech-duration authority (not you) decides if it needs D1 continuation. MULTI_TURN_ARC: a genuine multi-speaker exchange whose turns are intended to span multiple Clips; dialogue_turns still carries this Clip's segment and dialogue_arc_proposal carries the full plan."
+    },
+    "dialogue_mode_source": {
+     "default": "MODEL_EXPLICIT",
+     "enum": [
+      "MODEL_EXPLICIT",
+      "LEGACY_INFERRED"
+     ],
+     "title": "Dialogue Mode Source",
+     "type": "string"
+    },
+    "dialogue_arc_proposal_dropped": {
+     "default": false,
+     "title": "Dialogue Arc Proposal Dropped",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "purpose",
+    "story_intent",
+    "style",
+    "continuity",
+    "camera",
+    "actions",
+    "audio",
+    "ending_state",
+    "dialogue_turns",
+    "dialogue_mode"
+   ],
+   "title": "LLMClipProposal",
+   "type": "object"
+  },
+  "params": {
+   "temperature": 0.25,
+   "top_p": 0.9,
+   "top_k": 20,
+   "min_p": 0.05,
+   "repeat_penalty": 1.05,
+   "max_tokens": 1536
+  },
+  "stored_clip_spec_dialogue_turns": [
+   {
+    "order": 1,
+    "speaker_key": "s1",
+    "text": "I finally saw it myself.",
+    "language": "English",
+    "delivery": [],
+    "delivery_intent": "FAST_URGENT",
+    "subtext": null,
+    "performance_intent": "",
+    "listener_behavior": "",
+    "relationship_delta_target": "",
+    "body_action": "",
+    "line_id": null,
+    "utterance_state": "COMPLETE",
+    "interrupts_turn_order": null,
+    "boundary_hint": null
+   }
+  ],
+  "stored_clip_spec_speech_contract": {
+   "mode": "DIALOGUE",
+   "dialogue_turns": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "text": "I finally saw it myself.",
+     "line_id": null,
+     "delivery": [],
+     "delivery_intent": "FAST_URGENT",
+     "handoff_silence_seconds": 0.0
+    }
+   ],
+   "active_speakers": [
+    "s1"
+   ],
+   "intentional_vocal_events": [],
+   "ambience_events": [
+    "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair."
+   ],
+   "foley_events": []
+  },
+  "stored_clip_spec_core": {
+   "purpose": "deliver one short line of dialogue at a controlled pace",
+   "actions": "Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating.",
+   "ending_state": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+   "silent_head_seconds": 0.2,
+   "silent_tail_seconds": 0.6,
+   "clip_mode": "ACTION"
+  },
+  "stored_authored_dialogue_lines": [],
+  "compiler_version": "r4t-f7-v1",
+  "field_provenance": {
+   "purpose": "LLM_PROPOSAL",
+   "story_intent": "LLM_PROPOSAL",
+   "style": "LLM_PROPOSAL",
+   "continuity": "LLM_PROPOSAL",
+   "camera": "LLM_PROPOSAL",
+   "actions": "LLM_PROPOSAL",
+   "audio": "LLM_PROPOSAL",
+   "music_intent": "LLM_PROPOSAL",
+   "ending_state": "LLM_PROPOSAL",
+   "planned_ending_state": "LLM_PROPOSAL",
+   "clip_mode": "LLM_PROPOSAL",
+   "silent_tail_seconds": "LLM_PROPOSAL",
+   "silent_head_seconds": "LLM_PROPOSAL",
+   "intentional_vocal_events": "LLM_PROPOSAL",
+   "emotional_goal": "LLM_PROPOSAL",
+   "relationship_change": "LLM_PROPOSAL",
+   "information_change": "LLM_PROPOSAL",
+   "subtext": "LLM_PROPOSAL",
+   "proposed_memory_deltas": "LLM_PROPOSAL",
+   "scene_director_plan": "LLM_PROPOSAL",
+   "shot_intent": "LLM_PROPOSAL",
+   "spatial_blocking": "LLM_PROPOSAL",
+   "dialogue_turns": "LLM_PROPOSAL",
+   "present_subject_keys": "LLM_PROPOSAL",
+   "bindings": "REFERENCE_AUTHORITY",
+   "first_speaker": "BACKEND_COMPILER",
+   "last_speaker": "BACKEND_COMPILER",
+   "schema_version": "BACKEND_COMPILER",
+   "speech_contract": "BACKEND_COMPILER",
+   "auxiliary_audio_slots": "BACKEND_COMPILER",
+   "allowed_video_audio_slots": "BACKEND_COMPILER",
+   "proposal_sha256": "BACKEND_COMPILER",
+   "compiled_authority_hash": "BACKEND_COMPILER"
+  }
+ },
+ "EP1_clip2_#4": {
+  "system": "You are the H3 Production Studio creative ClipSpec planner.\nReturn exactly one JSON object matching the supplied LLMClipProposal schema.\nPlan one renderable short clip that advances the supplied Beat while preserving the actual canonical continuity.\n\nSTORY PRECEDENCE & CREATIVE AUTHORITY:\n1. The Creative Director Context is advisory creative authority.\n2. Current Act / Scene / Beat is the immediate narrative target.\n3. Approved Story Memory / previous actual ending overrides stale planned baselines.\n4. Character known/unknown facts must be respected. Character secrets must not become another character's knowledge without story justification.\n5. Relationship dynamics influence subtext, not mandatory exposition.\n6. Directing Language controls cinematic grammar.\n7. Audio Language controls dialogue / ambience / silence / speaker handoff intent.\n\nAVAILABLE CONTEXT VS SELECTED CLIP INTENT:\nThe supplied Creative Director Context represents available authority. Do NOT try to express all context categories or bibles in this single clip. You must consider and obey the context (do not contradict it), but SELECT only the relevant details needed to accomplish the immediate Beat objective/events in this ~5 second clip. Keep dialogue and actions focused.\n\nHARD RUNTIME BOUNDARIES:\n- Output ClipSpec DATA only.\n- Never choose workflow roles (e.g. START/CONTINUE).\n- Never choose latent paths or indexes.\n- Never choose raw reference slot mappings or ComfyUI node details.\n- Never output bindings, audio/picture slot indexes, workflow fields, or latent fields.\n- Never redefine Subject/Speaker/Voice authority.\n- Never emit shell commands, paths, node IDs or workflow JSON.\n\nFor every dialogue turn, use only a declared speaker_key. Inactive listeners stay silent with closed lips. Include explicit handoff timing and a clear ending state.\nWhen supplied, make each active CharacterCreativeProfile visible in the choice of\nspeech_style, vocabulary_style, speech_rhythm, humor_style, conflict_behavior,\nvulnerability_behavior, physical_acting_habits, gesture_tendencies, and\nforbidden_behavior. Use only the traits supplied for that character.\nFor a natural unfinished exchange, mark an utterance INTERRUPTED or TRAILING_OFF,\nthen let a later turn identify the earlier unfinished order with\ninterrupts_turn_order. Do not write the missing ending. Use boundary_hint only as\nan after_text anchor from the exact authored line; never provide latent or Clip\nindexes.\nWhen visual direction is useful, provide SceneDirectorPlan and ShotIntent as\ncreative data. ShotIntent must describe start_framing, movement motivation and\nend_framing for a moving camera, plus any explicit transition and dynamic\nSpatialBlockingIntent. These fields describe staging only; the backend owns all\nreferences, workflow, runtime, and approval authority.\nKeep every bounded prose field concise and self-contained: start_framing and\nend_framing must each stay comfortably below 500 characters (preferably under\n300), and do not copy\nlong continuity or context paragraphs into them. The audio field is ambience,\nfoley, and non-verbal sound only; put every spoken word in dialogue_turns and\nnever write dialogue labels or summaries such as 'Dialogue: Luca speaks' in\naudio.\n\nDETERMINISTIC PLANNING ENVELOPE:\n- The backend-owned beat_execution plan contains allowed_events_this_clip and reserved_events_for_future_clips. Propose only allowed events.\n- The current scheduled dramatic unit, ordinal, schedule_version, and allowed event IDs are fixed backend authority. Do not consume reserved future units.\n- MIN is a hard completion floor; do not declare the Beat complete before it. TARGET is the normal pacing expectation and MAX requires a backend replan.\n- Treat RECENTLY COMPLETED DRAMATIC UNITS / DO NOT REPEAT as authoritative constraints. Write new behavior for the assigned dramatic unit; do not replay an accepted unit.\n- The backend already knows which authored event(s), if any, this Clip is scheduled to realize -- you do not need to declare or track an event ID yourself. Focus only on writing the concrete actions, story_intent, camera, and emotional execution that bring the assigned dramatic unit to life. If, and only if, you are told more than one event is a legal choice for this Clip, select the one(s) your proposed content actually realizes in proposed_realized_event_ids.\n- Purpose is a concrete dramatic function only; describe what happens and why it matters emotionally. Never write Beat IDs, Beat numbers, Beat titles, schema labels, or phrases like \"this Clip advances/executes the Beat\" -- the backend owns Beat identity and progression, not you.\n- Select SILENT behavior when dialogue_turns and intentional_vocal_events are empty. Use environmental ambience/foley only.\n- When dialogue_mode is NO_DIALOGUE, dialogue_turns and intentional_vocal_events must both be empty. Do not encode breathing, sighs, hums, groans, or other vocal events; use only environmental ambience/foley and silent physical reaction.\n- current_temporal_state is executable authority. future_lighting_arc is advisory context and must not be copied into current style or ending.\n- A future astronomical subject such as a comet may be mentioned as dialogue or story content, but it must not advance the current time of day or lighting phase unless the backend explicitly authorizes that transition.\n- Do not claim canonical completion, runtime, workflow, reference slots, voices, latents, or actual ending authority.\n- SpeechProductionEnvelope is a hard physical pre-render capacity contract:\n  * available_speech_sec (typically ~3.6s for a 4.25s clip) is the absolute upper bound for all spoken dialogue.\n  * At normal speech pace (2.65 words/sec), 3.6s can physically fit at most 9 words for 1 speaker, or ~7 words total across two speakers.\n  * DO NOT ATTEMPT TO SQUEEZE AN ENTIRE BEAT OR MULTIPLE LINES INTO ONE CLIP: A Beat spans multiple Clips. Write ONLY the feasible current slice of dialogue and action for this single ~5-second clip (<= max_dialogue_words).\n  * Any remaining Beat dialogue, events, or story intent MUST be deferred to future clips in the Beat. Never write 15, 20, or 48 words in dialogue_turns. Over-budget dialogue will be blocked by validation with DIALOGUE_DURATION_OVER_BUDGET.\n- present_subject_keys: list every speaker_key (from the supplied valid_speakers) physically depicted at ANY point during this Clip -- include a silent visible listener, a character with no dialogue, a character who enters partway through, and a character who appears then exits, exactly as you would a speaking character. Dialogue is not the definition of visual presence: every dialogue_turns speaker must appear in present_subject_keys, but presence is not limited to who speaks. Exclude a character only if they are visually absent/offscreen for the ENTIRE Clip -- do not include a Scene participant who is not yet on screen. Never reference an omitted character in purpose or story_intent as though they visually appear in this Clip; if they are genuinely absent, keep prose about them narrative/off-screen only. For a CONTINUE Clip, a character visibly present at the end of the previous Clip (its approved actual_ending_state, which is continuity truth) remains present in this Clip unless the story deliberately and visibly removes them -- do not drop them from present_subject_keys merely because they stop speaking; make any such removal a deliberate, visible story choice, not an accidental omission. If you cannot determine presence beyond the active dialogue speakers, leave present_subject_keys empty rather than guessing -- the backend resolves it deterministically.\n- dialogue_mode is required and must be exactly one of: NO_DIALOGUE (silent/action/reaction Clip, dialogue_turns must be empty), ORDINARY_DIALOGUE (this Clip's spoken dialogue_turns, including one long single-speaker line -- backend speech-duration authority, never you, decides whether it needs continuation into another Clip), or MULTI_TURN_ARC (a genuine multi-speaker exchange whose ordered turns and dramatic/relationship/information progression are intended to span multiple Clips; dialogue_turns still carries this Clip's segment, and dialogue_arc_proposal carries the full plan). Use MULTI_TURN_ARC only for a real coordinated exchange between at least two speakers -- never for a short one-Clip exchange, one long monologue, or a silent/action Beat. Arc participants and every turn speaker must be declared stable speaker_key values, every turn speaker must be in participants, and arc progression is planned future data, never current canon.\n- Put every requested or intended spoken word in structured dialogue_turns with its stable speaker_key; never hide or quote dialogue only in audio, actions, purpose, story_intent, or ending_state. The audio field contains ambience, Foley and non-verbal sound only.\n- Within a MULTI_TURN_ARC, a turn may optionally carry silent_beat_after when the exchange genuinely calls for a full wordless reaction/breathing-room Clip immediately after that turn (someone absorbing news, a held look, tension before a response) -- worth its own real Clip, not a brief pause. When you use it, give it real creative content (micro_objective is required; performance_intent/listener_behavior/subtext/camera_intent/expected_handoff/relationship_delta_target are strongly encouraged) describing exactly what is being reacted to and how -- never a generic placeholder. This is rare and optional: most turns should leave silent_beat_after unset. It is never a substitute for a brief conversational pause between lines (that is backend timing, not something you author) and never a way to insert fake \"...\"/\"[silence]\" dialogue text.\n- If an authoritative authored dialogue line is supplied for this Clip, set that dialogue_turn's line_id to the exact provided value -- the backend then supplies the exact authoritative text and you decide only the dramatic moment, delivery and surrounding performance. Never invent a line_id that was not supplied; leave line_id unset for any turn that is your own original dialogue, not an authored line.\n- Every present character's authored speech_style, vocabulary_style, speech_rhythm and humor_style (where supplied) are performance data, not optional color: use them to make each speaker's dialogue sound like that specific character rather than interchangeable narration. Never invent a trait that was not supplied.\n\n\nTIMING AND TEMPORAL SAFETY RULES:\n- Speech duration budget: the clip has a fixed length; spoken dialogue needs roughly 0.4 seconds per word. Keep the TOTAL dialogue of the clip to at most 2.2 words per second of available speech time (clip length minus silent_head_seconds minus silent_tail_seconds). For a 5 second clip that is at most about 10 words in total; prefer ONE short turn, never more than two turns. If speakers change inside the clip, set silent_tail_seconds to at least 0.7.\n- Time-of-day words: the words sunset, twilight, night, moonlit and starlit (including inside other words such as tonight or midnight) must NOT appear anywhere in style, continuity, actions or ending_state unless the supplied current temporal authority (time_of_day / lighting_phase) already uses that exact word. Describe light in terms of the current phase only.\n",
+  "user_stable_prefix": "{\"stable_authority\": {\"contract\": \"PlannerInputContract.r4t-f8\", \"creative_authority\": {\"characters_relationships_world\": {\"characters\": {}, \"relationships\": [], \"world\": {}}, \"directing_audio_language\": {\"audio\": {\"ambience_philosophy\": \"Prioritize clear character speech and stable voice identity. Build a restrained coastal ambience: distant surf, harbor water, soft gulls used sparingly, cicadas in warm evening air, footsteps on stone, fabric movement, telescope metal clicks, paper movement, distant bells, and wind through dry grass at the lookout. As night arrives, reduce busy village sound and let wind, sea, and quiet dominate. Do not fill every moment with music or vocal noises. Silence is an important emotional tool. If score is added later, it should support rather than dictate emotion: playful lightness early, sparse warmth during conflict recovery, and a gentle lift at the comet. Maintain clean silent heads/tails whe…\", \"dialogue_priority\": \"Natural, concise, age-appropriate conversational English with interruptions, unfinished thoughts, teasing, quick reactions, and short honest lines. Avoid adult therapy vocabulary, long speeches, exposition dumps, poetic monologues, or characters stating the theme explicitly. Luca tends to explain, qualify, and enthusiastically share what he has learned when nervous. Alberto tends to joke, challenge, exaggerate, or dismiss when vulnerable, then becomes unexpectedly direct once he decides to be honest. Dialogue must leave space for acting. Prefer one emotional idea per exchange. Do not make every Clip dialogue-heavy. Silent reactions through eyes, brows, posture, hands, and closed-mouth expre…\"}, \"directing\": {\"camera_grammar\": \"Use motivated, continuity-friendly camera language. Establish geography before emotional compression. Favor medium two-shots and moving two-shots during reunion and travel; introduce closer singles only when the emotional point of view becomes important. Use wider compositions at scenic transitions and at the comet reveal so the environment becomes part of the emotional release. Subtle push-ins, gentle lateral tracking, restrained handheld-like drift, and small reframes are preferred over aggressive orbiting or constant camera motion. Preserve screen direction and physical geography across continuation Clips. Do not use left/right screen position as character identity. Avoid abrupt lens cha…\", \"editing_rhythm\": \"Character-first, visually readable, emotionally cumulative direction. Comedy should come from timing, personality, playful competition, awkward pauses, and physical behavior rather than constant jokes. Let subtext appear before either boy explains his fear directly. The first third should feel easy and energetic; the middle should gradually reveal asymmetry in their reunion; the conflict should remain intimate rather than melodramatic; the final third should become quieter, more honest, and visually spacious. Treat every Scene as a dramatic unit and every Beat as a meaningful change in story state. A 5-second generation Clip may contain several tightly related actions, reactions, and dialog…\", \"visual_grammar\": \"Warm, cinematic, high-fidelity stylized 3D feature-animation look consistent with the established Luca and Alberto project references. Preserve the characters' existing facial proportions, hair shapes, wardrobe identity, age impression, body proportions, and expressive appeal. The environment should feel like a sun-warmed Mediterranean coastal village: weathered stone, painted plaster, narrow streets, harbor water, dry grasses, sea haze, and handmade objects with tactile imperfections. The episode has a deliberate lighting arc: late golden afternoon at Luca's return, rich orange sunset during the climb, violet-blue twilight at the lookout, and clean moonlit / starlit night for the comet. Fa…\"}}}, \"episode_authority\": {\"art_direction_is_not_temporal_execution\": true, \"bible\": {\"title\": \"Qualification Suite\"}, \"global_art_direction_advisory\": \"Warm, cinematic, high-fidelity stylized 3D feature-animation look consistent with the established Luca and Alberto project references. Preserve the characters' existing facial proportions, hair shapes, wardrobe identity, age impression, body proportions, and expressive appeal. The environment should feel like a sun-warmed Mediterranean coastal village: weathered stone, painted plaster, narrow streets, harbor water, dry grasses, sea haze, and handmade objects with tactile imperfections. The episode has a deliberate lighting arc: late golden afternoon at Luca's return, rich orange sunset during the climb, violet-blue twilight at the lookout, and clean moonlit / starlit night for the comet. Favor soft bounced light, warm rim light, readable eyes, natural skin shading, subtle cloth and hair motion, and luminous water reflections. Avoid photorealism, excessive bloom, plastic skin, hyper-deta…\", \"target_runtime_sec\": 300.0, \"title\": \"Qualification Suite\"}, \"output_rules\": {\"backend_compiles_bindings_and_execution_authority\": true, \"output_schema\": \"LLMClipProposal\", \"purpose_is_dramatic_only\": true, \"references_speakers_workflow_and_latent_are_backend_owned\": true, \"story_identity_is_backend_owned\": true}, \"reference_authority\": {\"reference_preset\": \"Luca / Alberto M5 Locked (key: luca-alberto-m5-locked, v1)\", \"speaker_bindings_are_backend_owned\": true, \"valid_speakers\": [\"s1\", \"s2\"]}}}",
+  "user_dynamic_suffix": "{\"authority_manifest\": {\"backend_owned\": true, \"full_packet_manifest_hash\": \"fb9cb0b97a41071420e705d02785c3ae3759f36e61d3449934c14b40c61685d1\", \"source_revision\": \"CURRENT\"}, \"beat_execution\": {\"accepted_clip_count\": 1, \"allowed_events_this_clip\": [], \"bridge_allowed\": true, \"current_scheduled_unit\": {\"allowed_event_ids\": [], \"beat_clip_ordinal\": 2, \"beat_id\": \"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6\", \"dramatic_role\": \"BRIDGE\", \"exit_allowed\": false, \"expected_end_direction\": \"BRIDGE\", \"required_start_state\": {\"source\": \"APPROVED_CANONICAL\"}, \"reserved_future_event_ids\": [], \"runtime_target_sec\": null, \"schedule_version\": \"d86f99547cca2945cd38a6962105d2e5\", \"unit_id\": \"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6:unit:continuation:2\"}, \"do_not_repeat_unit_ids\": [\"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6:unit:1\"], \"dramatic_unit\": \"BRIDGE\", \"exit_condition\": null, \"exit_eligible\": false, \"exit_intent\": \"EXIT_WHEN_AUTHORIZED\", \"max_clip_budget\": 1, \"min_clip_budget\": 1, \"recently_completed_unit_ids\": [\"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6:unit:1\"], \"remaining_scheduled_units\": [], \"required_event_ids_remaining\": [], \"required_event_ids_satisfied\": [], \"required_event_records\": [], \"required_events_remaining\": [], \"reserved_events_for_future_clips\": [], \"schedule_version\": \"d86f99547cca2945cd38a6962105d2e5\", \"target_clip_budget\": 1}, \"canonical_reality\": {\"approved_story_state_ledgers\": {\"character_states\": [], \"prop_states\": [], \"relationship_states\": [], \"scene_temporal_state\": {\"candidate_id\": \"2b2c360a-ecdb-4a5c-8b4e-4da280da29b4\", \"clip_index\": 1, \"confirmation_mode\": \"HUMAN_CONFIRMED_RENDERED\", \"confirmed_at\": \"2026-09-07T12:40:51.186337\", \"episode_id\": \"ffaae3f2-5cbd-47f7-8282-5d3ed96e4f27\", \"legacy_evidence_unavailable\": false, \"lighting_phase\": \"\", \"location\": \"\", \"location_detail\": \"\", \"scene_id\": \"13c587e1-54ff-447a-bc0c-063d971664d0\", \"source_evidence\": {\"raw_ending_state\": {\"camera\": \"static\", \"facial_expression\": \"curious and questioning\", \"last_speaker\": \"S1\", \"lighting\": \"warm afternoon sunlight\", \"mouth_state\": \"both closed\", \"scene\": \"two boys standing by stone wall\", \"spatial_arrangement\": \"Luca left, Alberto right\"}}, \"time_of_day\": \"\", \"transition_authorized\": false, \"transition_type\": \"\", \"weather\": \"\"}}, \"durable_memory\": {\"open_callbacks\": [], \"open_promises\": [], \"unresolved_threads\": [], \"world_facts\": []}, \"older_approved_evidence\": [], \"previous_approved_actual_ending\": {\"evidence\": {\"confirmation_mode\": \"HUMAN_CONFIRMED_PLANNED\", \"final_frame_sha256\": \"f5f8c451f18d5008fefa27b5b678bd2ba0cfe6dd0fe82072c578b5b6dc0ca1b7\", \"rendered_video_sha256\": \"d0e066c54d267a96d39a3e6141f2471014c6a200f8272821dba7805109d7a02d\", \"source_candidate_id\": \"2b2c360a-ecdb-4a5c-8b4e-4da280da29b4\"}}, \"recent_approved_clips\": [{\"actions\": \"Alberto looks at Luca with a surprised expression; Luca listens silently with a closed mouth.\", \"actual_ending\": {\"evidence\": {\"confirmation_mode\": \"HUMAN_CONFIRMED_PLANNED\", \"final_frame_sha256\": \"f5f8c451f18d5008fefa27b5b678bd2ba0cfe6dd0fe82072c578b5b6dc0ca1b7\", \"rendered_video_sha256\": \"d0e066c54d267a96d39a3e6141f2471014c6a200f8272821dba7805109d7a02d\", \"source_candidate_id\": \"2b2c360a-ecdb-4a5c-8b4e-4da280da29b4\"}}, \"camera\": \"Medium two-shot, camera holds steady on both characters\", \"clip_id\": \"73b43135-44bb-41f9-9691-6a41c4fa93b0\", \"clip_index\": 1, \"purpose\": \"reaction\", \"scene_director_plan\": {\"axis_guidance\": \"\", \"camera_style\": \"Medium two-shot, camera holds steady on both characters\", \"coverage_strategy\": \"Keep the current story action readable in one deliberate composition.\", \"environment_lighting_continuity\": \"\", \"reaction_coverage\": \"\", \"shot_rhythm\": \"\", \"spatial_continuity_guidance\": \"Establishing two-shot.\", \"transition_language\": \"Preserve the authorized transition into and out of this Clip.\", \"visual_objective\": \"reaction\"}, \"shot_intent\": {\"camera_angle\": \"UNSPECIFIED\", \"camera_movement\": \"STATIC\", \"continuity_notes\": \"Establishing two-shot.\", \"end_framing\": \"Medium two-shot, camera holds steady on both characters\", \"movement_direction\": \"\", \"movement_speed\": \"STILL\", \"movement_target\": \"\", \"reaction_or_coverage_purpose\": \"\", \"shot_purpose\": \"COVERAGE\", \"shot_size\": \"UNSPECIFIED\", \"start_framing\": \"Medium two-shot, camera holds steady on both characters\", \"subjects_framed\": [], \"transition_in\": \"CONTINUOUS\", \"transition_out\": \"CONTINUOUS\"}}]}, \"clip_planning_envelope\": {\"beat_clip_number\": 2, \"beat_id\": \"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6\", \"beat_max_clips\": 1, \"beat_min_clips\": 1, \"beat_target_clips\": 1, \"exit_eligible\": false, \"temporal_transition_authorized\": false}, \"current_act\": {\"id\": \"73e4ae3a-955c-40c9-a524-ec2e432cea25\", \"sequence_number\": 1, \"title\": \"Qualification Act\"}, \"current_beat\": {\"id\": \"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6\", \"max_clip_budget\": 1, \"min_clip_budget\": 1, \"required_events\": [], \"target_clip_budget\": 1, \"title\": \"Q1 Beat\"}, \"current_clip_intent\": {\"dialogue_feasibility\": {\"available_speech_seconds\": 2.3, \"instruction\": \"This single clip can physically fit at most 2.3s of speech (maximum 9 words). Write only the current slice of dialogue. Defer remaining Beat dialogue to subsequent clips.\", \"max_dialogue_words\": 9, \"recommended_dialogue_words\": 5}, \"entry_state\": {}, \"exit_state\": {}, \"required_change\": \"Luca now speaks; Alberto stays silent.\"}, \"current_scene\": {\"id\": \"13c587e1-54ff-447a-bc0c-063d971664d0\", \"title\": \"Qualification Scene\"}, \"environment\": {\"current_temporal_state\": {\"episode_style_hash\": \"b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391\", \"future_arc_excluded_from_current_prompt\": true, \"lighting_phase\": null, \"location\": null, \"scene_continuity_mode\": \"SAME_SCENE\", \"source\": \"SCENE_BEAT_AUTHORITY\", \"sub_location\": null, \"time_of_day\": null, \"weather\": null}, \"future_arc_is_advisory_only\": true, \"future_lighting_advisory\": \"Warm, cinematic, high-fidelity stylized 3D feature-animation look consistent with the established Luca and Alberto project references. Preserve the characters' existing facial proportions, hair shapes, wardrobe identity, age impression, body proportions, and expressive appeal. The environment should feel like a sun-warmed Mediterranean coastal village: weathered stone, painted plaster, narrow streets, harbor water, dry grasses, sea haze, and handmade objects with tactile imperfections. The epis…\", \"temporal_transition_authorized\": false}, \"immediate_task\": {\"active_dialogue_obligation\": [], \"active_participants\": [\"s1\", \"s2\"], \"current_beat_objective\": \"Luca now speaks; Alberto stays silent.\", \"current_clip_required_change\": \"Luca now speaks; Alberto stays silent.\", \"instruction\": \"Plan only this immediate Clip. Do not consume reserved future events or treat future lighting/history as current authority.\", \"previous_approved_actual_ending\": {\"evidence\": {\"confirmation_mode\": \"HUMAN_CONFIRMED_PLANNED\", \"final_frame_sha256\": \"f5f8c451f18d5008fefa27b5b678bd2ba0cfe6dd0fe82072c578b5b6dc0ca1b7\", \"rendered_video_sha256\": \"d0e066c54d267a96d39a3e6141f2471014c6a200f8272821dba7805109d7a02d\", \"source_candidate_id\": \"2b2c360a-ecdb-4a5c-8b4e-4da280da29b4\"}}, \"relationship_emotional_state\": {\"current_beat\": {\"id\": \"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6\", \"max_clip_budget\": 1, \"min_clip_budget\": 1, \"required_events\": [], \"target_clip_budget\": 1, \"title\": \"Q1 Beat\"}, \"relationships\": []}, \"relevant_story_memory\": {\"characters_relationships\": {}, \"durable_memory\": {\"open_callbacks\": [], \"open_promises\": [], \"unresolved_threads\": [], \"world_facts\": []}}, \"remaining_required_events\": []}, \"operator_creative_direction\": \"\", \"production_authority\": {\"authored_dialogue_lines\": [], \"constraints\": {\"audio_context\": 22, \"default_continuation_profile\": \"22/22 (CONTINUE)\", \"fallback_continuation_profile\": \"22/5 (SPEAKER_FIX)\", \"video_context\": 22}, \"pacing\": {\"accepted_clip_count\": 1, \"accepted_effective_runtime_sec\": 5.167, \"episode_target_runtime_sec\": 300.0, \"planned_clip_count\": 0, \"runtime_geometry_status\": \"RESOLVED\"}, \"planning_envelope\": {\"beat_clip_number\": 2, \"beat_id\": \"a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6\", \"beat_max_clips\": 1, \"beat_min_clips\": 1, \"beat_target_clips\": 1, \"exit_eligible\": false, \"temporal_transition_authorized\": false}, \"reference_preset\": \"Luca / Alberto M5 Locked (key: luca-alberto-m5-locked, v1)\", \"runtime_target_sec\": 300.0, \"speech_production_envelope\": {\"available_speech_sec\": 2.3, \"current_dramatic_unit\": \"BRIDGE\", \"effective_new_footage_sec\": 4.25, \"expected_speaker_count\": 2, \"handoff_allowance_sec\": 0.35, \"hard_max_estimated_speech_sec\": 2.3, \"language\": \"English\", \"non_speech_action_allowance_sec\": 0.65, \"profile\": {\"fast_wps\": 3.05, \"normal_wps\": 2.65, \"slow_wps\": 2.15}, \"recommended_total_words\": 5, \"silent_head_sec\": 0.25, \"silent_tail_sec\": 0.7, \"speaker_handoff_count\": 1}, \"speech_requirement\": {\"source\": \"LEGACY_UNSPECIFIED\", \"speech_requirement\": \"OPTIONAL\", \"version\": 1}, \"valid_speakers\": [\"s1\", \"s2\"]}, \"scope\": {\"clip_index\": 2, \"episode_title\": \"Qualification Suite\", \"workflow_role\": \"CONTINUE\"}, \"speech_production_envelope\": {\"available_speech_sec\": 2.3, \"current_dramatic_unit\": \"BRIDGE\", \"effective_new_footage_sec\": 4.25, \"expected_speaker_count\": 2, \"handoff_allowance_sec\": 0.35, \"hard_max_estimated_speech_sec\": 2.3, \"language\": \"English\", \"non_speech_action_allowance_sec\": 0.65, \"profile\": {\"fast_wps\": 3.05, \"normal_wps\": 2.65, \"slow_wps\": 2.15}, \"recommended_total_words\": 5, \"silent_head_sec\": 0.25, \"silent_tail_sec\": 0.7, \"speaker_handoff_count\": 1}}",
+  "json_schema": {
+   "$defs": {
+    "ConfirmedCallbackDelta": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "const": "CALLBACK_DELTA",
+       "default": "CALLBACK_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "setup_summary": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Setup Summary"
+      },
+      "payoff_summary": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Payoff Summary"
+      },
+      "related_entity_keys": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Related Entity Keys"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedCallbackDelta",
+     "type": "object"
+    },
+    "ConfirmedKnowledgeDelta": {
+     "additionalProperties": false,
+     "description": "Character epistemic state ONLY -- what THIS Character now knows or\nbelieves. Structurally cannot write StoryMemory.established_facts (see\nConfirmedWorldFactDelta): there is no field here that a merge function\ncould route there, by construction, not by convention alone.",
+     "properties": {
+      "kind": {
+       "const": "KNOWLEDGE_DELTA",
+       "default": "KNOWLEDGE_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE",
+        "RETRACT"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "entity_key": {
+       "minLength": 1,
+       "title": "Entity Key",
+       "type": "string"
+      },
+      "epistemic_status": {
+       "enum": [
+        "KNOWS_TRUE",
+        "WAS_TOLD",
+        "BELIEVES",
+        "MISTAKEN"
+       ],
+       "title": "Epistemic Status",
+       "type": "string"
+      },
+      "fact_summary": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Fact Summary",
+       "type": "string"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "entity_key",
+      "epistemic_status",
+      "fact_summary",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedKnowledgeDelta",
+     "type": "object"
+    },
+    "ConfirmedPromiseDelta": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "const": "PROMISE_DELTA",
+       "default": "PROMISE_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "speaker": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Speaker"
+      },
+      "target": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target"
+      },
+      "content": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Content"
+      },
+      "resolution_status": {
+       "anyOf": [
+        {
+         "enum": [
+          "FULFILLED",
+          "BROKEN",
+          "WITHDRAWN"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resolution Status"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedPromiseDelta",
+     "type": "object"
+    },
+    "ConfirmedRelationshipDelta": {
+     "additionalProperties": false,
+     "description": "Option A (LF2-R4T-F14-B3 plan sec. 4/13): the reviewer confirms the\nRESULTING current relationship state directly -- no arithmetic over\nqualitative free text, no invented ordinal trust/tension model. Pair\nidentity is always backend-derived (relationship_pair_key in\nstory/memory_updates.py) from these two validated entity keys -- never\ncaller-supplied, never frozenset-iteration-order-dependent.",
+     "properties": {
+      "kind": {
+       "const": "RELATIONSHIP_DELTA",
+       "default": "RELATIONSHIP_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "entity_a": {
+       "minLength": 1,
+       "title": "Entity A",
+       "type": "string"
+      },
+      "entity_b": {
+       "minLength": 1,
+       "title": "Entity B",
+       "type": "string"
+      },
+      "resulting_closeness": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Closeness"
+      },
+      "resulting_trust": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Trust"
+      },
+      "resulting_current_tension": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Current Tension"
+      },
+      "resulting_unspoken_issue": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Unspoken Issue"
+      },
+      "resolved_unspoken_issue": {
+       "default": false,
+       "title": "Resolved Unspoken Issue",
+       "type": "boolean"
+      },
+      "resulting_current_bid": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Resulting Current Bid"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "entity_a",
+      "entity_b",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedRelationshipDelta",
+     "type": "object"
+    },
+    "ConfirmedThreadDelta": {
+     "additionalProperties": false,
+     "description": "Reuses UnresolvedThread's existing OPEN/DEVELOPING/RESOLVED\nvocabulary and thread_id-as-stable-identity role -- no parallel model.",
+     "properties": {
+      "kind": {
+       "const": "THREAD_DELTA",
+       "default": "THREAD_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "summary": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Summary"
+      },
+      "current_state": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Current State"
+      },
+      "status": {
+       "anyOf": [
+        {
+         "enum": [
+          "OPEN",
+          "DEVELOPING",
+          "RESOLVED"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Status"
+      },
+      "priority": {
+       "anyOf": [
+        {
+         "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Priority"
+      },
+      "related_entity_keys": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Related Entity Keys"
+      },
+      "evidence_source": {
+       "enum": [
+        "DIALOGUE_TURN",
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "REVIEWER_CONFIRMATION"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      },
+      "evidence_dialogue_turn_order": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Evidence Dialogue Turn Order"
+      }
+     },
+     "required": [
+      "operation",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedThreadDelta",
+     "type": "object"
+    },
+    "ConfirmedWorldFactDelta": {
+     "additionalProperties": false,
+     "description": "Objective world truth -- a strictly higher authority bar than\nCharacter knowledge. See _WorldFactEvidenceSource.",
+     "properties": {
+      "kind": {
+       "const": "WORLD_FACT_DELTA",
+       "default": "WORLD_FACT_DELTA",
+       "title": "Kind",
+       "type": "string"
+      },
+      "operation": {
+       "enum": [
+        "CREATE",
+        "UPDATE",
+        "RETRACT"
+       ],
+       "title": "Operation",
+       "type": "string"
+      },
+      "target_stable_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Target Stable Id"
+      },
+      "fact_summary": {
+       "maxLength": 200,
+       "minLength": 1,
+       "title": "Fact Summary",
+       "type": "string"
+      },
+      "related_entity_keys": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Related Entity Keys"
+      },
+      "evidence_source": {
+       "enum": [
+        "APPROVED_ACTION",
+        "ACTUAL_ENDING",
+        "WORLD_AUTHORITY_OVERRIDE"
+       ],
+       "title": "Evidence Source",
+       "type": "string"
+      },
+      "evidence_detail": {
+       "maxLength": 300,
+       "minLength": 1,
+       "title": "Evidence Detail",
+       "type": "string"
+      }
+     },
+     "required": [
+      "operation",
+      "fact_summary",
+      "evidence_source",
+      "evidence_detail"
+     ],
+     "title": "ConfirmedWorldFactDelta",
+     "type": "object"
+    },
+    "DialogueArcSemanticPoint": {
+     "additionalProperties": false,
+     "description": "A creative obligation the arc must (or may optionally) realize.\n``mandatory`` is the only field backend completion authority reads;\neverything else is descriptive.",
+     "properties": {
+      "point_id": {
+       "maxLength": 80,
+       "minLength": 1,
+       "title": "Point Id",
+       "type": "string"
+      },
+      "description": {
+       "maxLength": 400,
+       "minLength": 1,
+       "title": "Description",
+       "type": "string"
+      },
+      "mandatory": {
+       "default": true,
+       "title": "Mandatory",
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "point_id",
+      "description"
+     ],
+     "title": "DialogueArcSemanticPoint",
+     "type": "object"
+    },
+    "DialogueArcSilentBeat": {
+     "additionalProperties": false,
+     "description": "LF2-R4T-F14-Q3: an explicit, richly-authored request for a full\ncinematic silent/reaction Clip immediately after this turn -- NOT a\nbrief conversational handoff pause (that stays timing metadata on the\nnormal Clip boundary; see speech_contract.py's silent_head/tail_sec).\nThis is its own real production unit worth zero spoken dialogue: the\nmodel must give it real creative intent (what is being reacted to, how,\nwhat the listener does, why it matters) -- never a generic\nbackend-boilerplate placeholder. Deliberately narrower than\nDialogueArcSegmentPlan: no segment_index/segment_count/turns/is_final,\nsince those are backend-assigned once segmentation happens.",
+     "properties": {
+      "micro_objective": {
+       "maxLength": 400,
+       "minLength": 1,
+       "title": "Micro Objective",
+       "type": "string"
+      },
+      "performance_intent": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Performance Intent",
+       "type": "string"
+      },
+      "listener_behavior": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Listener Behavior",
+       "type": "string"
+      },
+      "subtext": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Subtext",
+       "type": "string"
+      },
+      "camera_intent": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Camera Intent",
+       "type": "string"
+      },
+      "expected_handoff": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Expected Handoff",
+       "type": "string"
+      },
+      "relationship_delta_target": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Relationship Delta Target",
+       "type": "string"
+      }
+     },
+     "required": [
+      "micro_objective"
+     ],
+     "title": "DialogueArcSilentBeat",
+     "type": "object"
+    },
+    "DialogueArcTurn": {
+     "additionalProperties": false,
+     "description": "One intended turn in the full arc exchange, backend-typed copy of the\ncreative proposal. Identity is speaker_key only -- never screen position.",
+     "properties": {
+      "order": {
+       "minimum": 1,
+       "title": "Order",
+       "type": "integer"
+      },
+      "speaker_key": {
+       "maxLength": 160,
+       "minLength": 1,
+       "title": "Speaker Key",
+       "type": "string",
+       "enum": [
+        "s1",
+        "s2"
+       ]
+      },
+      "text": {
+       "maxLength": 240,
+       "minLength": 1,
+       "title": "Text",
+       "type": "string"
+      },
+      "speech_rate": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/SpeechRate"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "subtext": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Subtext",
+       "type": "string"
+      },
+      "performance_intent": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Performance Intent",
+       "type": "string"
+      },
+      "listener_reaction_expectation": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Listener Reaction Expectation",
+       "type": "string"
+      },
+      "semantic_point_id": {
+       "anyOf": [
+        {
+         "maxLength": 80,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Semantic Point Id"
+      },
+      "utterance_state": {
+       "default": "COMPLETE",
+       "enum": [
+        "COMPLETE",
+        "INTERRUPTED",
+        "TRAILING_OFF"
+       ],
+       "title": "Utterance State",
+       "type": "string"
+      },
+      "interrupts_turn_order": {
+       "anyOf": [
+        {
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Interrupts Turn Order"
+      },
+      "boundary_hint": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/DialogueBoundaryHint"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "silent_beat_after": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/DialogueArcSilentBeat"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "required": [
+      "order",
+      "speaker_key",
+      "text"
+     ],
+     "title": "DialogueArcTurn",
+     "type": "object"
+    },
+    "DialogueBoundaryHint": {
+     "additionalProperties": false,
+     "description": "Planner hint anchored to authored text, never to executable indices.",
+     "properties": {
+      "hint_type": {
+       "enum": [
+        "SEMANTIC",
+        "TURN",
+        "SENTENCE",
+        "CLAUSE",
+        "PHRASE",
+        "BREATH",
+        "DRAMATIC_BREAK"
+       ],
+       "title": "Hint Type",
+       "type": "string"
+      },
+      "after_text": {
+       "maxLength": 160,
+       "minLength": 1,
+       "title": "After Text",
+       "type": "string"
+      }
+     },
+     "required": [
+      "hint_type",
+      "after_text"
+     ],
+     "title": "DialogueBoundaryHint",
+     "type": "object"
+    },
+    "LLMDialogueArcProposal": {
+     "additionalProperties": false,
+     "description": "LF2-R4T-F14-D2: the CREATIVE proposal shape the LLM may populate on\nLLMClipProposal (planning/schemas.py) when it judges a multi-turn\nexchange is needed, instead of a single Clip's dialogue_turns. This is\ndeliberately narrower than DialogueArcPlan -- it carries no\nClip/segment split (segmentation is backend-computed, see\nplan_dialogue_arc_segments) and no execution syntax. A proposal here is\ncreative DATA only; StoryExecutionAuthority-adjacent backend validation\n(validate_dialogue_arc_structure, once segmented) is what actually\ndecides whether an arc is materialized.",
+     "properties": {
+      "participants": {
+       "items": {
+        "type": "string",
+        "enum": [
+         "s1",
+         "s2"
+        ]
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "title": "Participants",
+       "type": "array"
+      },
+      "turns": {
+       "items": {
+        "$ref": "#/$defs/DialogueArcTurn"
+       },
+       "maxItems": 24,
+       "minItems": 2,
+       "title": "Turns",
+       "type": "array"
+      },
+      "must_complete_points": {
+       "default": [],
+       "items": {
+        "$ref": "#/$defs/DialogueArcSemanticPoint"
+       },
+       "maxItems": 8,
+       "title": "Must Complete Points",
+       "type": "array"
+      },
+      "optional_points": {
+       "default": [],
+       "items": {
+        "$ref": "#/$defs/DialogueArcSemanticPoint"
+       },
+       "maxItems": 8,
+       "title": "Optional Points",
+       "type": "array"
+      },
+      "emotional_progression": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Emotional Progression",
+       "type": "string"
+      },
+      "relationship_progression": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Relationship Progression",
+       "type": "string"
+      },
+      "completion_condition": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Completion Condition",
+       "type": "string"
+      }
+     },
+     "required": [
+      "participants",
+      "turns"
+     ],
+     "title": "LLMDialogueArcProposal",
+     "type": "object"
+    },
+    "LLMDialogueTurn": {
+     "additionalProperties": false,
+     "description": "Bounded creative dialogue proposal.\n\n``speaker_key`` and ``line_id`` are selectors only.  The compiler resolves\nthe executable speaker/audio binding and, when available, replaces text\nwith the exact authored ``DialogueLine`` text.",
+     "properties": {
+      "order": {
+       "minimum": 1,
+       "title": "Order",
+       "type": "integer"
+      },
+      "speaker_key": {
+       "maxLength": 160,
+       "minLength": 1,
+       "title": "Speaker Key",
+       "type": "string",
+       "enum": [
+        "s1",
+        "s2"
+       ]
+      },
+      "text": {
+       "maxLength": 240,
+       "minLength": 1,
+       "title": "Text",
+       "type": "string"
+      },
+      "language": {
+       "default": "English",
+       "maxLength": 40,
+       "minLength": 1,
+       "title": "Language",
+       "type": "string"
+      },
+      "delivery": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 4,
+       "title": "Delivery",
+       "type": "array"
+      },
+      "speech_rate": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/SpeechRate"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "delivery_intent": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/SpeechDeliveryIntent"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "subtext": {
+       "anyOf": [
+        {
+         "maxLength": 240,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Subtext"
+      },
+      "performance_intent": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Performance Intent",
+       "type": "string"
+      },
+      "listener_behavior": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Listener Behavior",
+       "type": "string"
+      },
+      "relationship_delta_target": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Relationship Delta Target",
+       "type": "string"
+      },
+      "body_action": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Body Action",
+       "type": "string"
+      },
+      "line_id": {
+       "anyOf": [
+        {
+         "maxLength": 160,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Line Id"
+      },
+      "utterance_state": {
+       "default": "COMPLETE",
+       "enum": [
+        "COMPLETE",
+        "INTERRUPTED",
+        "TRAILING_OFF"
+       ],
+       "title": "Utterance State",
+       "type": "string"
+      },
+      "interrupts_turn_order": {
+       "anyOf": [
+        {
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Interrupts Turn Order"
+      },
+      "boundary_hint": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/DialogueBoundaryHint"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "required": [
+      "order",
+      "speaker_key",
+      "text"
+     ],
+     "title": "LLMDialogueTurn",
+     "type": "object"
+    },
+    "PlannedEndingState": {
+     "additionalProperties": true,
+     "description": "Structured, backend-verifiable ending evidence planned before render.",
+     "properties": {
+      "description": {
+       "minLength": 1,
+       "title": "Description",
+       "type": "string"
+      },
+      "character_states": {
+       "additionalProperties": true,
+       "title": "Character States",
+       "type": "object"
+      },
+      "environment_state": {
+       "additionalProperties": true,
+       "title": "Environment State",
+       "type": "object"
+      },
+      "camera_state": {
+       "additionalProperties": true,
+       "title": "Camera State",
+       "type": "object"
+      },
+      "story_state": {
+       "additionalProperties": true,
+       "title": "Story State",
+       "type": "object"
+      },
+      "continuity_notes": {
+       "default": "",
+       "title": "Continuity Notes",
+       "type": "string"
+      },
+      "speaker_boundary": {
+       "additionalProperties": true,
+       "title": "Speaker Boundary",
+       "type": "object"
+      }
+     },
+     "required": [
+      "description"
+     ],
+     "title": "PlannedEndingState",
+     "type": "object"
+    },
+    "SceneDirectorPlan": {
+     "additionalProperties": false,
+     "properties": {
+      "visual_objective": {
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "Visual Objective",
+       "type": "string"
+      },
+      "coverage_strategy": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Coverage Strategy",
+       "type": "string"
+      },
+      "shot_rhythm": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Shot Rhythm",
+       "type": "string"
+      },
+      "camera_style": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Camera Style",
+       "type": "string"
+      },
+      "reaction_coverage": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Reaction Coverage",
+       "type": "string"
+      },
+      "spatial_continuity_guidance": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Spatial Continuity Guidance",
+       "type": "string"
+      },
+      "environment_lighting_continuity": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Environment Lighting Continuity",
+       "type": "string"
+      },
+      "transition_language": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Transition Language",
+       "type": "string"
+      },
+      "axis_guidance": {
+       "default": "",
+       "maxLength": 300,
+       "title": "Axis Guidance",
+       "type": "string"
+      }
+     },
+     "required": [
+      "visual_objective"
+     ],
+     "title": "SceneDirectorPlan",
+     "type": "object"
+    },
+    "ShotIntent": {
+     "additionalProperties": false,
+     "properties": {
+      "shot_purpose": {
+       "enum": [
+        "ESTABLISH_SPACE",
+        "COVERAGE",
+        "REACTION_EMPHASIS",
+        "TIGHTEN_EMOTION",
+        "CUTAWAY",
+        "HOLD",
+        "TRANSITION"
+       ],
+       "title": "Shot Purpose",
+       "type": "string"
+      },
+      "shot_size": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "EXTREME_WIDE",
+        "WIDE",
+        "MEDIUM_WIDE",
+        "MEDIUM",
+        "MEDIUM_CLOSE",
+        "CLOSE",
+        "EXTREME_CLOSE",
+        "UNSPECIFIED"
+       ],
+       "title": "Shot Size",
+       "type": "string"
+      },
+      "camera_angle": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "EYE_LEVEL",
+        "HIGH_ANGLE",
+        "LOW_ANGLE",
+        "OVER_SHOULDER",
+        "PROFILE",
+        "THREE_QUARTER",
+        "TOP_DOWN",
+        "UNSPECIFIED"
+       ],
+       "title": "Camera Angle",
+       "type": "string"
+      },
+      "start_framing": {
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "Start Framing",
+       "type": "string"
+      },
+      "end_framing": {
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "End Framing",
+       "type": "string"
+      },
+      "camera_movement": {
+       "default": "STATIC",
+       "enum": [
+        "STATIC",
+        "DOLLY_IN",
+        "DOLLY_OUT",
+        "PAN",
+        "TILT",
+        "TRUCK",
+        "ORBIT",
+        "HANDHELD_DRIFT",
+        "PULL_FOCUS"
+       ],
+       "title": "Camera Movement",
+       "type": "string"
+      },
+      "movement_direction": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Movement Direction",
+       "type": "string"
+      },
+      "movement_speed": {
+       "default": "STILL",
+       "enum": [
+        "STILL",
+        "SLOW",
+        "MODERATE",
+        "FAST"
+       ],
+       "title": "Movement Speed",
+       "type": "string"
+      },
+      "movement_target": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Movement Target",
+       "type": "string"
+      },
+      "subjects_framed": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 8,
+       "title": "Subjects Framed",
+       "type": "array"
+      },
+      "reaction_or_coverage_purpose": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Reaction Or Coverage Purpose",
+       "type": "string"
+      },
+      "transition_in": {
+       "default": "CONTINUOUS",
+       "enum": [
+        "CONTINUOUS",
+        "CUT",
+        "REACTION_CUT",
+        "MATCH_CUT",
+        "DISSOLVE",
+        "AUDIO_CROSSFADE"
+       ],
+       "title": "Transition In",
+       "type": "string"
+      },
+      "transition_out": {
+       "default": "CONTINUOUS",
+       "enum": [
+        "CONTINUOUS",
+        "CUT",
+        "REACTION_CUT",
+        "MATCH_CUT",
+        "DISSOLVE",
+        "AUDIO_CROSSFADE"
+       ],
+       "title": "Transition Out",
+       "type": "string"
+      },
+      "continuity_notes": {
+       "default": "",
+       "maxLength": 500,
+       "title": "Continuity Notes",
+       "type": "string"
+      }
+     },
+     "required": [
+      "shot_purpose",
+      "start_framing",
+      "end_framing"
+     ],
+     "title": "ShotIntent",
+     "type": "object"
+    },
+    "SpatialBlockingIntent": {
+     "additionalProperties": false,
+     "description": "Dynamic blocking; subject_index is a reference selector, not identity.",
+     "properties": {
+      "subject_index": {
+       "minimum": 1,
+       "title": "Subject Index",
+       "type": "integer"
+      },
+      "horizontal_zone": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "LEFT",
+        "CENTER",
+        "RIGHT",
+        "UNSPECIFIED"
+       ],
+       "title": "Horizontal Zone",
+       "type": "string"
+      },
+      "depth_zone": {
+       "default": "UNSPECIFIED",
+       "enum": [
+        "FOREGROUND",
+        "MIDGROUND",
+        "BACKGROUND",
+        "UNSPECIFIED"
+       ],
+       "title": "Depth Zone",
+       "type": "string"
+      },
+      "facing_target": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Facing Target",
+       "type": "string"
+      },
+      "gaze_target": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Gaze Target",
+       "type": "string"
+      },
+      "posture": {
+       "default": "",
+       "maxLength": 240,
+       "title": "Posture",
+       "type": "string"
+      },
+      "motion_action": {
+       "default": "",
+       "maxLength": 400,
+       "title": "Motion Action",
+       "type": "string"
+      },
+      "held_props": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 8,
+       "title": "Held Props",
+       "type": "array"
+      },
+      "interaction_target": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Interaction Target",
+       "type": "string"
+      },
+      "entry_exit_state": {
+       "default": "",
+       "maxLength": 180,
+       "title": "Entry Exit State",
+       "type": "string"
+      }
+     },
+     "required": [
+      "subject_index"
+     ],
+     "title": "SpatialBlockingIntent",
+     "type": "object"
+    },
+    "SpeechDeliveryIntent": {
+     "description": "Typed rate authority for a dialogue turn's spoken pace.\n\nDistinct from the free-text ``delivery`` tag tuple, which remains\navailable for non-rate qualities (tone/emotion/volume/style). When\nset on a turn, this is the exclusive rate authority for that turn --\nlegacy substring matching against ``delivery`` tags for pace is not\nalso applied.",
+     "enum": [
+      "SLOW_DELIBERATE",
+      "NATURAL",
+      "FAST_URGENT"
+     ],
+     "title": "SpeechDeliveryIntent",
+     "type": "string"
+    },
+    "SpeechRate": {
+     "description": "Pure playback-rate authority for newly authored dialogue.\n\n``SpeechDeliveryIntent`` is retained for persisted legacy proposals, but\nits historical values combine pace with an emotional adjective.  New\nproduction authority uses this independent axis; performance, subtext,\nand free-text delivery remain the emotional/acting authority.",
+     "enum": [
+      "SLOW",
+      "NATURAL",
+      "FAST"
+     ],
+     "title": "SpeechRate",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false,
+   "description": "Creative-only planner output.\n\nThis schema is deliberately incapable of expressing a workflow, latent,\nreference slot, or canonical decision.  The production compiler adds\nthose values from backend authority before a Candidate can be prepared.\n``ClipSpec`` remains readable for old immutable snapshots during the\nadditive migration period.",
+   "properties": {
+    "purpose": {
+     "maxLength": 320,
+     "minLength": 1,
+     "title": "Purpose",
+     "type": "string"
+    },
+    "story_intent": {
+     "maxLength": 800,
+     "minLength": 1,
+     "title": "Story Intent",
+     "type": "string"
+    },
+    "style": {
+     "maxLength": 1000,
+     "minLength": 1,
+     "title": "Style",
+     "type": "string"
+    },
+    "continuity": {
+     "maxLength": 1000,
+     "minLength": 1,
+     "title": "Continuity",
+     "type": "string"
+    },
+    "camera": {
+     "maxLength": 700,
+     "minLength": 1,
+     "title": "Camera",
+     "type": "string"
+    },
+    "actions": {
+     "maxLength": 1400,
+     "minLength": 1,
+     "title": "Actions",
+     "type": "string"
+    },
+    "audio": {
+     "maxLength": 900,
+     "minLength": 1,
+     "title": "Audio",
+     "type": "string"
+    },
+    "music_intent": {
+     "anyOf": [
+      {
+       "maxLength": 300,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Music Intent"
+    },
+    "ending_state": {
+     "maxLength": 700,
+     "minLength": 1,
+     "title": "Ending State",
+     "type": "string"
+    },
+    "planned_ending_state": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PlannedEndingState"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "dialogue_turns": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/LLMDialogueTurn"
+     },
+     "maxItems": 6,
+     "title": "Dialogue Turns",
+     "type": "array"
+    },
+    "intentional_vocal_events": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 4,
+     "title": "Intentional Vocal Events",
+     "type": "array"
+    },
+    "clip_mode": {
+     "default": "ACTION",
+     "enum": [
+      "ACTION",
+      "BRIDGE",
+      "HOLD",
+      "TRANSITION"
+     ],
+     "title": "Clip Mode",
+     "type": "string"
+    },
+    "silent_tail_seconds": {
+     "default": 0,
+     "maximum": 5,
+     "minimum": 0,
+     "title": "Silent Tail Seconds",
+     "type": "number"
+    },
+    "silent_head_seconds": {
+     "default": 0,
+     "maximum": 5,
+     "minimum": 0,
+     "title": "Silent Head Seconds",
+     "type": "number"
+    },
+    "beat_events_advanced": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Beat Events Advanced",
+     "type": "array"
+    },
+    "beat_event_ids": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Beat Event Ids",
+     "type": "array"
+    },
+    "emotional_goal": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Emotional Goal"
+    },
+    "relationship_change": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Relationship Change"
+    },
+    "information_change": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Information Change"
+    },
+    "subtext": {
+     "anyOf": [
+      {
+       "maxLength": 400,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Subtext"
+    },
+    "present_subject_keys": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 8,
+     "title": "Present Subject Keys",
+     "type": "array"
+    },
+    "proposed_memory_deltas": {
+     "default": [],
+     "items": {
+      "discriminator": {
+       "mapping": {
+        "CALLBACK_DELTA": "#/$defs/ConfirmedCallbackDelta",
+        "KNOWLEDGE_DELTA": "#/$defs/ConfirmedKnowledgeDelta",
+        "PROMISE_DELTA": "#/$defs/ConfirmedPromiseDelta",
+        "RELATIONSHIP_DELTA": "#/$defs/ConfirmedRelationshipDelta",
+        "THREAD_DELTA": "#/$defs/ConfirmedThreadDelta",
+        "WORLD_FACT_DELTA": "#/$defs/ConfirmedWorldFactDelta"
+       },
+       "propertyName": "kind"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/$defs/ConfirmedKnowledgeDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedWorldFactDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedRelationshipDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedPromiseDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedCallbackDelta"
+       },
+       {
+        "$ref": "#/$defs/ConfirmedThreadDelta"
+       }
+      ]
+     },
+     "maxItems": 6,
+     "title": "Proposed Memory Deltas",
+     "type": "array"
+    },
+    "scene_director_plan": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SceneDirectorPlan"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "shot_intent": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ShotIntent"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "spatial_blocking": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/SpatialBlockingIntent"
+     },
+     "maxItems": 8,
+     "title": "Spatial Blocking",
+     "type": "array"
+    },
+    "dialogue_arc_proposal": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LLMDialogueArcProposal"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Populated only when dialogue_mode is MULTI_TURN_ARC: the full planned multi-Clip exchange. Participants and every turn speaker use only stable available speaker_key values, and every turn speaker is included in participants. dialogue_turns must still contain only the current Clip-sized segment of this exchange; do not pack the future arc into one Clip. This is planned future creative data only and never controls Beat exit, canonical truth, speaker/reference binding, workflow, or runtime authority."
+    },
+    "dialogue_mode": {
+     "type": "string",
+     "enum": [
+      "NO_DIALOGUE",
+      "ORDINARY_DIALOGUE",
+      "MULTI_TURN_ARC"
+     ],
+     "description": "Required. NO_DIALOGUE: silent/action/reaction Clip, dialogue_turns must be []. ORDINARY_DIALOGUE: this Clip's spoken dialogue_turns, including one long single-speaker line -- backend speech-duration authority (not you) decides if it needs D1 continuation. MULTI_TURN_ARC: a genuine multi-speaker exchange whose turns are intended to span multiple Clips; dialogue_turns still carries this Clip's segment and dialogue_arc_proposal carries the full plan."
+    },
+    "dialogue_mode_source": {
+     "default": "MODEL_EXPLICIT",
+     "enum": [
+      "MODEL_EXPLICIT",
+      "LEGACY_INFERRED"
+     ],
+     "title": "Dialogue Mode Source",
+     "type": "string"
+    },
+    "dialogue_arc_proposal_dropped": {
+     "default": false,
+     "title": "Dialogue Arc Proposal Dropped",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "purpose",
+    "story_intent",
+    "style",
+    "continuity",
+    "camera",
+    "actions",
+    "audio",
+    "ending_state",
+    "dialogue_turns",
+    "dialogue_mode"
+   ],
+   "title": "LLMClipProposal",
+   "type": "object"
+  },
+  "params": {
+   "temperature": 0.25,
+   "top_p": 0.9,
+   "top_k": 20,
+   "min_p": 0.05,
+   "repeat_penalty": 1.05,
+   "max_tokens": 1536
+  },
+  "stored_clip_spec_dialogue_turns": [
+   {
+    "order": 1,
+    "speaker_key": "s1",
+    "text": "It was huge!",
+    "language": "English",
+    "delivery": [],
+    "subtext": null,
+    "performance_intent": "",
+    "listener_behavior": "",
+    "relationship_delta_target": "",
+    "body_action": "",
+    "line_id": null,
+    "utterance_state": "COMPLETE",
+    "interrupts_turn_order": null,
+    "boundary_hint": null
+   }
+  ],
+  "stored_clip_spec_speech_contract": {
+   "mode": "DIALOGUE",
+   "dialogue_turns": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "text": "It was huge!",
+     "line_id": null,
+     "delivery": [],
+     "handoff_silence_seconds": 0.0
+    }
+   ],
+   "active_speakers": [
+    "s1"
+   ],
+   "intentional_vocal_events": [],
+   "ambience_events": [
+    "Gentle harbor ambience, distant water lap, warm evening breeze."
+   ],
+   "foley_events": []
+  },
+  "stored_clip_spec_core": {
+   "purpose": "reveal",
+   "actions": "Luca gestures with enthusiasm as he answers; Alberto listens silently with a closed mouth.",
+   "ending_state": "Both characters stand quietly with closed mouths, looking towards the distance.",
+   "silent_head_seconds": 0.2,
+   "silent_tail_seconds": 0.6,
+   "clip_mode": "ACTION"
+  },
+  "stored_authored_dialogue_lines": [],
+  "compiler_version": "r4t-f7-v1",
+  "field_provenance": {
+   "purpose": "LLM_PROPOSAL",
+   "story_intent": "LLM_PROPOSAL",
+   "style": "LLM_PROPOSAL",
+   "continuity": "LLM_PROPOSAL",
+   "camera": "LLM_PROPOSAL",
+   "actions": "LLM_PROPOSAL",
+   "audio": "LLM_PROPOSAL",
+   "ending_state": "LLM_PROPOSAL",
+   "planned_ending_state": "LLM_PROPOSAL",
+   "clip_mode": "LLM_PROPOSAL",
+   "silent_tail_seconds": "LLM_PROPOSAL",
+   "silent_head_seconds": "LLM_PROPOSAL",
+   "intentional_vocal_events": "LLM_PROPOSAL",
+   "emotional_goal": "LLM_PROPOSAL",
+   "relationship_change": "LLM_PROPOSAL",
+   "information_change": "LLM_PROPOSAL",
+   "subtext": "LLM_PROPOSAL",
+   "proposed_memory_deltas": "LLM_PROPOSAL",
+   "scene_director_plan": "LLM_PROPOSAL",
+   "shot_intent": "LLM_PROPOSAL",
+   "spatial_blocking": "LLM_PROPOSAL",
+   "dialogue_turns": "LLM_PROPOSAL",
+   "present_subject_keys": "LLM_PROPOSAL",
+   "bindings": "REFERENCE_AUTHORITY",
+   "first_speaker": "BACKEND_COMPILER",
+   "last_speaker": "BACKEND_COMPILER",
+   "schema_version": "BACKEND_COMPILER",
+   "speech_contract": "BACKEND_COMPILER",
+   "auxiliary_audio_slots": "BACKEND_COMPILER",
+   "allowed_video_audio_slots": "BACKEND_COMPILER",
+   "proposal_sha256": "BACKEND_COMPILER",
+   "compiled_authority_hash": "BACKEND_COMPILER"
+  }
+ }
+}

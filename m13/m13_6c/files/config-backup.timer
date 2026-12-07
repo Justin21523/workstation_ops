@@ -1,0 +1,9 @@
+[Unit]
+Description=config-backup every Sunday 03:37
+[Timer]
+OnCalendar=Sun *-*-* 03:37:00
+Persistent=true
+RandomizedDelaySec=0
+Unit=config-backup.service
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,39 @@
+{
+ "verdict": "FAIL",
+ "round": 1,
+ "ts": "2026-12-07 20:04:14",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   665,
+   66575295,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   777,
+   74277458,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 1,
+   "stdout": "[MISSING] /home/justin/Downloads  m14_1_20261207_011351_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_2_final_20261207_131423_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_3_20261207_135229_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_3b_20261207_140847_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_3b_20261207_143111_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_4_20261207_175007_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_5_20261207_185530_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_5_20261207_192437_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_5_20261207_192448_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m14_closure_20261207_192437_  SHA256SUMS 不存在\n[MISSING] /home/justin/Downloads  m40b2_20261122_103808_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_1_20261207_011351_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_2_final_20261207_131423_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_3_20261207_135229_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_3b_20261207_140847_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_3b_20261207_143111_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_4_20261207_174349_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_4_20261207_174358_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_4_20261207_175007_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_5_20261207_185530_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_5_20261207_192437_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_5_20261207_192448_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m14_closure_20261207_192437_  SHA256SUMS 不存在\n[MISSING] /mnt/backup6tb/downloads_mirror  m40b2_20261122_103808_  SHA256SUMS 不存在\nSUMMARY: 24 組，0 通過，24 缺SHA256SUMS，0 校驗失敗\n",
+   "stderr": "",
+   "seconds": 0.025,
+   "peak_rss_kb": 19336,
+   "memavail_before_kb": 43148636,
+   "memavail_after_kb": 43141916,
+   "sample": 1,
+   "cmd": "--path /work/tool_factory/rehearsal-audit4/snap/home/justin/Downloads --path /work/tool_factory/rehearsal-audit4/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "FAIL",
+   "problems": [
+    "輸出不該出現「m14_2_final_20261207_131423_」",
+    "輸出不該出現「m14_3_20261207_135229_」",
+    "輸出不該出現「m14_closure_20261207_192437_」"
+   ]
+  }
+ ],
+ "seconds": 0.1
+}

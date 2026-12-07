@@ -1,0 +1,24 @@
+2026-12-01 17:32:40,061 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-12-01 17:34:57,700 INFO gateway.run: Invalidated run generation for agent:main:discord:dm:1503735519656411136 → 1 (session_reset)
+2026-12-01 17:34:57,741 INFO gateway.platforms.base: [Discord] Sending response (242 chars) to 1503735519656411136
+2026-12-01 17:35:10,108 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (29 chars)
+2026-12-01 17:35:10,874 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=29 reply_to_id=None
+2026-12-01 17:35:21,667 WARNING hermes_plugins.discord_guard: discord-guard auto tool=terminal
+2026-12-01 17:35:29,703 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=18.8s api_calls=2 response=770 chars
+2026-12-01 17:35:29,753 INFO gateway.platforms.base: [Discord] Sending response (770 chars) to 1503735519656411136
+2026-12-01 17:35:41,641 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (19 chars)
+2026-12-01 17:35:42,310 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=19 reply_to_id=None
+2026-12-01 17:35:53,777 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=11.5s api_calls=1 response=206 chars
+2026-12-01 17:35:53,815 INFO gateway.platforms.base: [Discord] Sending response (206 chars) to 1503735519656411136
+2026-12-01 17:36:03,797 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (28 chars)
+2026-12-01 17:36:04,517 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=28 reply_to_id=None
+2026-12-01 17:36:06,724 WARNING hermes_plugins.discord_guard: discord-guard auto tool=memory
+2026-12-01 17:36:08,322 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=3.8s api_calls=2 response=64 chars
+2026-12-01 17:36:08,368 INFO gateway.platforms.base: [Discord] Sending response (64 chars) to 1503735519656411136
+2026-12-01 17:36:24,149 INFO gateway.run: Invalidated run generation for agent:main:discord:dm:1503735519656411136 → 5 (session_reset)
+2026-12-01 17:36:24,191 INFO gateway.platforms.base: [Discord] Sending response (280 chars) to 1503735519656411136
+2026-12-01 17:36:31,234 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (16 chars)
+2026-12-01 17:36:31,947 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=16 reply_to_id=None
+2026-12-01 17:36:32,669 WARNING hermes_plugins.discord_guard: discord-guard auto tool=skill_view
+2026-12-01 17:36:41,914 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=10.0s api_calls=2 response=720 chars
+2026-12-01 17:36:41,957 INFO gateway.platforms.base: [Discord] Sending response (720 chars) to 1503735519656411136

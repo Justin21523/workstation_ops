@@ -1,0 +1,2101 @@
+[
+ {
+  "source": "hermes",
+  "application_id": "1503731349914390639",
+  "name": "Hermes Qwen3.6 ROCm",
+  "global_status": 200,
+  "global": [
+   {
+    "id": "1577303747221258350",
+    "application_id": "1503731349914390639",
+    "version": "1577303747221258351",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "new",
+    "description": "Start a new conversation",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303767957774441",
+    "application_id": "1503731349914390639",
+    "version": "1577303767957774442",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reset",
+    "description": "Reset your Hermes session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303789973672020",
+    "application_id": "1503731349914390639",
+    "version": "1577303789973672021",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "model",
+    "description": "Show or change the model",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Model name (e.g. anthropic/claude-sonnet-4). Leave empty to see current."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303810668498974",
+    "application_id": "1503731349914390639",
+    "version": "1577303810668498975",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reasoning",
+    "description": "Show/change reasoning effort, or toggle showing it",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "effort",
+      "description": "Pick a level, reset the override, or show/hide reasoning. Leave empty to see current.",
+      "choices": [
+       {
+        "name": "none — disable reasoning",
+        "value": "none"
+       },
+       {
+        "name": "minimal",
+        "value": "minimal"
+       },
+       {
+        "name": "low",
+        "value": "low"
+       },
+       {
+        "name": "medium",
+        "value": "medium"
+       },
+       {
+        "name": "high",
+        "value": "high"
+       },
+       {
+        "name": "xhigh",
+        "value": "xhigh"
+       },
+       {
+        "name": "max",
+        "value": "max"
+       },
+       {
+        "name": "ultra — maximum reasoning",
+        "value": "ultra"
+       },
+       {
+        "name": "reset — clear this session's override",
+        "value": "reset"
+       },
+       {
+        "name": "show — reveal reasoning in replies",
+        "value": "show"
+       },
+       {
+        "name": "hide — hide reasoning from replies",
+        "value": "hide"
+       }
+      ]
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303831610392576",
+    "application_id": "1503731349914390639",
+    "version": "1577303831610392577",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "personality",
+    "description": "Set a personality",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Personality name. Leave empty to list available."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303889160441856",
+    "application_id": "1503731349914390639",
+    "version": "1577303889160441857",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "retry",
+    "description": "Retry your last message",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303910509453403",
+    "application_id": "1503731349914390639",
+    "version": "1577303910509453404",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "undo",
+    "description": "Remove the last exchange",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303931082768556",
+    "application_id": "1503731349914390639",
+    "version": "1577303931082768557",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "status",
+    "description": "Show Hermes session status",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303952188248074",
+    "application_id": "1503731349914390639",
+    "version": "1577303952188248075",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "sethome",
+    "description": "Set this chat as the home channel",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303972937596929",
+    "application_id": "1503731349914390639",
+    "version": "1577303972937596930",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "stop",
+    "description": "Stop the running Hermes agent",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577303994844319885",
+    "application_id": "1503731349914390639",
+    "version": "1577303994844319886",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "steer",
+    "description": "Inject a message after the next tool call (no interrupt)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "prompt",
+      "description": "Text to inject into the agent's next tool result",
+      "required": true
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304015727890574",
+    "application_id": "1503731349914390639",
+    "version": "1577304015727890575",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "plan",
+    "description": "Write a markdown implementation plan (no execution)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "task",
+      "description": "What to plan. Leave empty to infer from the conversation."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304036476977276",
+    "application_id": "1503731349914390639",
+    "version": "1577304036476977277",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "compress",
+    "description": "Compress conversation context",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304057142575248",
+    "application_id": "1503731349914390639",
+    "version": "1577304057142575249",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "title",
+    "description": "Set or show the session title",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Session title. Leave empty to show current."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304078009110649",
+    "application_id": "1503731349914390639",
+    "version": "1577304078009110650",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "resume",
+    "description": "Resume a previously-named session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Session name to resume. Leave empty to list sessions."
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304099680952490",
+    "application_id": "1503731349914390639",
+    "version": "1577304099680952491",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "usage",
+    "description": "Show token usage for this session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304120753266738",
+    "application_id": "1503731349914390639",
+    "version": "1577304120753266739",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "help",
+    "description": "Show available commands",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304142064648232",
+    "application_id": "1503731349914390639",
+    "version": "1577304142064648233",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "insights",
+    "description": "Show usage insights and analytics",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 4,
+      "name": "days",
+      "description": "Number of days to analyze (default: 7)"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304162574671872",
+    "application_id": "1503731349914390639",
+    "version": "1577304162574671873",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reload-mcp",
+    "description": "Reload MCP servers from config",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304183260971138",
+    "application_id": "1503731349914390639",
+    "version": "1577304183260971139",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "reload-skills",
+    "description": "Re-scan ~/.hermes/skills/ for new or removed skills",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304203951611994",
+    "application_id": "1503731349914390639",
+    "version": "1577304203951611995",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "voice",
+    "description": "Toggle voice reply mode",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "mode",
+      "description": "Voice mode: join, channel, leave, on, tts, off, or status",
+      "choices": [
+       {
+        "name": "join — join your voice channel",
+        "value": "join"
+       },
+       {
+        "name": "channel — join your voice channel (alias)",
+        "value": "channel"
+       },
+       {
+        "name": "leave — leave voice channel",
+        "value": "leave"
+       },
+       {
+        "name": "on — voice reply to voice messages",
+        "value": "on"
+       },
+       {
+        "name": "tts — voice reply to all messages",
+        "value": "tts"
+       },
+       {
+        "name": "off — text only",
+        "value": "off"
+       },
+       {
+        "name": "status — show current mode",
+        "value": "status"
+       }
+      ]
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304224763609090",
+    "application_id": "1503731349914390639",
+    "version": "1577304224763609091",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "update",
+    "description": "Update Hermes Agent to the latest version",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304247043891315",
+    "application_id": "1503731349914390639",
+    "version": "1577304247043891316",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "restart",
+    "description": "Gracefully restart the Hermes gateway",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304267973206178",
+    "application_id": "1503731349914390639",
+    "version": "1577304267973206179",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "approve",
+    "description": "Approve a pending dangerous command",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Optional: 'all', 'session', 'always', 'all session', 'all always'"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304289678983279",
+    "application_id": "1503731349914390639",
+    "version": "1577304289678983280",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "deny",
+    "description": "Deny a pending dangerous command",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Optional: 'all' to deny all pending commands"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304310797176873",
+    "application_id": "1503731349914390639",
+    "version": "1577304310797176874",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "thread",
+    "description": "Create a new thread and start a Hermes session in it",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Thread name",
+      "required": true
+     },
+     {
+      "type": 3,
+      "name": "message",
+      "description": "Optional first message to send to Hermes in the thread"
+     },
+     {
+      "type": 4,
+      "name": "auto_archive_duration",
+      "description": "Auto-archive in minutes (60, 1440, 4320, 10080)"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304331923886234",
+    "application_id": "1503731349914390639",
+    "version": "1577304331923886235",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "queue",
+    "description": "Queue a prompt for the next turn (doesn't interrupt)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "prompt",
+      "description": "The prompt to queue",
+      "required": true
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304352991879330",
+    "application_id": "1503731349914390639",
+    "version": "1577304352991879331",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "bg",
+    "description": "Run a prompt in a separate background session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "prompt",
+      "description": "The prompt to run in the background",
+      "required": true
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304373711736883",
+    "application_id": "1503731349914390639",
+    "version": "1577304373711736884",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "btw",
+    "description": "Ask a side question about the current conversation",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "The side question to answer without interrupting",
+      "required": true
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304394624409664",
+    "application_id": "1503731349914390639",
+    "version": "1577304394624409665",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "start",
+    "description": "Acknowledge platform start pings without a reply",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304417076777063",
+    "application_id": "1503731349914390639",
+    "version": "1577304417076777064",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "topic",
+    "description": "Enable or inspect Telegram DM topic sessions",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [off|help|session-id]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304437511295033",
+    "application_id": "1503731349914390639",
+    "version": "1577304437511295034",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "save",
+    "description": "Export the current conversation (bare /save shows usage)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: <json|md|html> [filename] [redact]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304458684010496",
+    "application_id": "1503731349914390639",
+    "version": "1577304458684010497",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "branch",
+    "description": "Branch the current session (new thread on Discord/Telegram/Slack/Matrix; --here stays here)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [--here] [name]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304479781363844",
+    "application_id": "1503731349914390639",
+    "version": "1577304479781363845",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "rollback",
+    "description": "List or restore filesystem checkpoints (restores keep your hand-edits; --all overrides)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [number] [--all]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304502200180868",
+    "application_id": "1503731349914390639",
+    "version": "1577304502200180869",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "discard",
+    "description": "Drop a turn lost when Hermes restarted so this chat's queue runs again",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304522789748867",
+    "application_id": "1503731349914390639",
+    "version": "1577304522789748868",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "pause",
+    "description": "Pause new work globally (emergency stop); '/pause off' resumes",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [reason | off]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304544143089791",
+    "application_id": "1503731349914390639",
+    "version": "1577304544143089792",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "agents",
+    "description": "Show active agents and running tasks",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304566121103382",
+    "application_id": "1503731349914390639",
+    "version": "1577304566121103383",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "goal",
+    "description": "Set a standing goal Hermes works on across turns until achieved",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [text | -- <text> | draft <text> | show | gate add <cmd> | pause | resume | clear | statu"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304587604336760",
+    "application_id": "1503731349914390639",
+    "version": "1577304587604336761",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "heartbeat",
+    "description": "Set a recurring prompt that re-enters this session when idle",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [every <interval> <prompt> | status | pause | resume | clear]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304608877973657",
+    "application_id": "1503731349914390639",
+    "version": "1577304608877973658",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "refine",
+    "description": "Review this conversation now and save lessons to memory/skills",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [focus instructions]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304631426551859",
+    "application_id": "1503731349914390639",
+    "version": "1577304631426551860",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "review",
+    "description": "Spawn an independent subagent to review the work just discussed (PR, code, docs)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [review instructions]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304652675027064",
+    "application_id": "1503731349914390639",
+    "version": "1577304652675027065",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "loop",
+    "description": "Re-run a prompt on a recurring interval in this session",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [interval] <prompt> [--times N] [--until <condition>] | status | pause | resume | stop"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304673306677380",
+    "application_id": "1503731349914390639",
+    "version": "1577304673306677381",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "moa",
+    "description": "Run one prompt through the default Mixture of Agents preset, then restore your model",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: <prompt>"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304694307422308",
+    "application_id": "1503731349914390639",
+    "version": "1577304694307422309",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "subgoal",
+    "description": "Add or manage extra criteria on the active goal",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [text | remove N | clear]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304717271236638",
+    "application_id": "1503731349914390639",
+    "version": "1577304717271236639",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "egress",
+    "description": "Show Docker egress proxy status",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [status]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304742504439970",
+    "application_id": "1503731349914390639",
+    "version": "1577304742504439971",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "context",
+    "description": "Show detailed context window view with usage gauge, category breakdown, compression stats, and throu",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [all]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304762867781665",
+    "application_id": "1503731349914390639",
+    "version": "1577304762867781666",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "whoami",
+    "description": "Show your slash command access (admin / user)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304785349116088",
+    "application_id": "1503731349914390639",
+    "version": "1577304785349116089",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "profile",
+    "description": "Show active profile name and home directory",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304806761046070",
+    "application_id": "1503731349914390639",
+    "version": "1577304806761046071",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "sessions",
+    "description": "Browse and resume previous sessions",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304828252524638",
+    "application_id": "1503731349914390639",
+    "version": "1577304828252524639",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "codex-runtime",
+    "description": "Toggle codex app-server runtime for OpenAI/Codex models",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [auto|codex_app_server]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304849064796160",
+    "application_id": "1503731349914390639",
+    "version": "1577304849064796161",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "diff",
+    "description": "Show git changes in the working directory",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [staged|all|session] [--stat] [path...]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304870430445598",
+    "application_id": "1503731349914390639",
+    "version": "1577304870430445599",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "footer",
+    "description": "Toggle gateway runtime-metadata footer on final replies",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [on|off|status]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304892719243345",
+    "application_id": "1503731349914390639",
+    "version": "1577304892719243346",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "yolo",
+    "description": "Toggle YOLO mode (skip all dangerous command approvals)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304913774649364",
+    "application_id": "1503731349914390639",
+    "version": "1577304913774649365",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "approvals",
+    "description": "Show or set the persistent dangerous-command approval mode",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [manual|smart|off]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304935689752738",
+    "application_id": "1503731349914390639",
+    "version": "1577304935689752739",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "fast",
+    "description": "Fast mode — OpenAI Priority Processing / Anthropic Fast Mode (normal/fast/auto/cold/ultrafast)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [normal|fast|auto|cold|ultrafast|status] [--global]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304956392837150",
+    "application_id": "1503731349914390639",
+    "version": "1577304956392837151",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "busy",
+    "description": "Control how messages behave while Hermes is working",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [queue|steer|interrupt|status]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304977355964538",
+    "application_id": "1503731349914390639",
+    "version": "1577304977355964539",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "autoprune",
+    "description": "Turn automatic pruning of old sessions on or off",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [on|off|later|status]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577304998512164887",
+    "application_id": "1503731349914390639",
+    "version": "1577304998512164888",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "memory",
+    "description": "Review pending memory writes / toggle the approval gate",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [pending|approve|reject|approval] [id|on|off]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305019210924193",
+    "application_id": "1503731349914390639",
+    "version": "1577305019210924194",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "bundles",
+    "description": "List skill bundles (aliases /<name> for multiple skills)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305039905759354",
+    "application_id": "1503731349914390639",
+    "version": "1577305039905759355",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "learn",
+    "description": "Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: <what to learn from>"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305061329997965",
+    "application_id": "1503731349914390639",
+    "version": "1577305061329997966",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "init",
+    "description": "Generate or update AGENTS.md project instructions from a repo scan",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [notes]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305083643961386",
+    "application_id": "1503731349914390639",
+    "version": "1577305083643961387",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "suggestions",
+    "description": "Review suggested automations (accept/dismiss)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [accept|dismiss N | catalog]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305105005551696",
+    "application_id": "1503731349914390639",
+    "version": "1577305105005551697",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "blueprint",
+    "description": "Set up an automation from a blueprint template",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [name] [slot=value ...]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305125578604545",
+    "application_id": "1503731349914390639",
+    "version": "1577305125578604546",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "curator",
+    "description": "Background skill maintenance (status, run, pin, archive, list-archived)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [subcommand]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305146705055755",
+    "application_id": "1503731349914390639",
+    "version": "1577305146705055756",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "kanban",
+    "description": "Multi-profile collaboration board (tasks, links, comments)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [subcommand]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305167655739497",
+    "application_id": "1503731349914390639",
+    "version": "1577305167655739498",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "commands",
+    "description": "Browse all commands and skills (paginated)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [page]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305188975386755",
+    "application_id": "1503731349914390639",
+    "version": "1577305188975386756",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "login",
+    "description": "Sign in with a Nous account (keeps your connectors)",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305210097893446",
+    "application_id": "1503731349914390639",
+    "version": "1577305210097893447",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "topup",
+    "description": "Show your Nous balance and manage billing on the portal",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305231635648512",
+    "application_id": "1503731349914390639",
+    "version": "1577305231635648513",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "platform",
+    "description": "Pause, resume, or list a failing gateway platform",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: <pause|resume|list> [name]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305257526960138",
+    "application_id": "1503731349914390639",
+    "version": "1577305257526960139",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "version",
+    "description": "Show Hermes Agent version",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305285507416214",
+    "application_id": "1503731349914390639",
+    "version": "1577305285507416215",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "debug",
+    "description": "Debug report (versions, config keys, error counts; no log text): shows the privacy notice; /debug up",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: [upload|nous upload|local]"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305310480040099",
+    "application_id": "1503731349914390639",
+    "version": "1577305310480040100",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "ws",
+    "description": "工作站即時狀態（不經過 LLM）",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305334626914385",
+    "application_id": "1503731349914390639",
+    "version": "1577305334626914386",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "h3",
+    "description": "H3 渲染、佇列與最近 episode（不經過 LLM）",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305355875127418",
+    "application_id": "1503731349914390639",
+    "version": "1577305355875127419",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "jobs",
+    "description": "背景工作清單（不經過 LLM）",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305377085718548",
+    "application_id": "1503731349914390639",
+    "version": "1577305377085718549",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "cancel",
+    "description": "取消背景工作（不經過 LLM）",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: <job_id>"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305398073892864",
+    "application_id": "1503731349914390639",
+    "version": "1577305398073892865",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "llm",
+    "description": "切換本機 LLM profile（也可打 /model）",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Arguments: <profile>"
+     }
+    ],
+    "nsfw": false
+   },
+   {
+    "id": "1577305418936483920",
+    "application_id": "1503731349914390639",
+    "version": "1577305418936483921",
+    "default_member_permissions": null,
+    "type": 1,
+    "name": "skill",
+    "description": "Run a Hermes skill",
+    "dm_permission": true,
+    "contexts": [
+     0,
+     1,
+     2
+    ],
+    "integration_types": [
+     0,
+     1
+    ],
+    "options": [
+     {
+      "type": 3,
+      "name": "name",
+      "description": "Which skill to run",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "args",
+      "description": "Optional arguments for the skill"
+     }
+    ],
+    "nsfw": false
+   }
+  ],
+  "guild_commands": [
+   {
+    "guild_id": "1419056518388519054",
+    "guild": "NeoJustin215's server",
+    "status": 200,
+    "commands": [
+     {
+      "id": "1577289158559531111",
+      "application_id": "1503731349914390639",
+      "version": "1577289158559531117",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-review",
+      "description": "Show H3 Production Studio review instructions",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531112",
+      "application_id": "1503731349914390639",
+      "version": "1577289158559531118",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-status",
+      "description": "Show H3 Production Studio runtime status",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531113",
+      "application_id": "1503731349914390639",
+      "version": "1577289158559531119",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-runtime",
+      "description": "Show H3 Studio GPU runtime status",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531114",
+      "application_id": "1503731349914390639",
+      "version": "1577289158790086829",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-recovery",
+      "description": "Show interrupted and uncertain render jobs",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531115",
+      "application_id": "1503731349914390639",
+      "version": "1577289158790086830",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-queue",
+      "description": "Show and control the render queue",
+      "guild_id": "1419056518388519054",
+      "nsfw": false
+     },
+     {
+      "id": "1577289158559531116",
+      "application_id": "1503731349914390639",
+      "version": "1577289158790086831",
+      "default_member_permissions": null,
+      "type": 1,
+      "name": "h3-audit",
+      "description": "Show notification action audit history",
+      "guild_id": "1419056518388519054",
+      "options": [
+       {
+        "type": 3,
+        "name": "notification_id",
+        "description": "Notification UUID",
+        "required": true
+       }
+      ],
+      "nsfw": false
+     }
+    ]
+   },
+   {
+    "guild_id": "1453222006723051634",
+    "guild": "Dream catchers",
+    "status": 200,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "source": "channels.discord",
+  "application_id": "1501249926238048296",
+  "name": "OpenClaw Qwen3.6 ROCm",
+  "global_status": 200,
+  "global": [],
+  "guild_commands": [
+   {
+    "guild_id": "1419056518388519054",
+    "guild": "NeoJustin215's server",
+    "status": 200,
+    "commands": []
+   },
+   {
+    "guild_id": "1453222006723051634",
+    "guild": "Dream catchers",
+    "status": 200,
+    "commands": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "n": 8,
+ "q": "E2E-3 預覽片裡，有人取笑對方媽媽的燉菜把他拖慢了，這句話是在第幾秒？",
+ "t_start": 1796639654.1159735,
+ "t_end": 1796639671.7499647,
+ "rc": 0,
+ "answer": "找到了，在 E2E3 預覽片的 35.5 秒處。\n\n原文台詞：「Your mother's heavy stew must finally be slowing you down.」（你媽媽那鍋厚重的燉菜，想必終於把你拖慢了。）\n\n- 時間戳：35.46–39.60 秒（約 00:35.5–00:39.6）\n- 說話者標籤：luca（依內容推測是 Luca 在取笑對方）\n- 來源：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n- 注意：這是測試／觀察資料（test_asset），不是正式 canonical 內容\n\n順帶一提，對方（標籤 alberto）在 45.35–48.33 秒回了一句「My mother's cooking keeps me sharp and alive.」（我媽媽的料理讓我保持敏銳、充滿活力），同一支影片、同一來源。\n\n另外這次查詢 GPU 被搶佔、改走 CPU（mode=cpu_fallback，沒有重排），排序可能較粗，但第一筆分數 0.74 明顯領先，應可放心採用。\n",
+ "stderr_tail": ""
+}

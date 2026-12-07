@@ -1,0 +1,16 @@
+/home/justin/.local/bin/ai-inbox:113: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:113: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+STOP: worker rc=1 (failure)
+/home/justin/.local/bin/ai-inbox:142: DeprecatedWarning: create_fts_index is deprecated as of 0.25.0. Use create_index() with config=FTS() instead.
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+== plan == {"new": 3, "resume": 0, "changed": 1, "unchanged": 78, "duplicate": 2, "skipped": 0, "stale": 0} {"new": {"project_docs/text": 1, "h3_reference/video": 2}, "resume": {}, "changed": {"project_docs/text": 1}, "duplicate": {"project_docs/text": 2}}
+  new       project_docs   text  /mnt/c/ai_projects/workstation_ops/m14/m14_3b/m14_3b_report.md
+  new       h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4
+  new       h3_reference   video /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4
+  changed   project_docs   text  /mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  lease job: stages=['asr', 'asr_register', 'embed_job', 'embed'] rc=1 indexed=55 97.9s
+RESULT {"batch_id": "ib_20261207_142045", "stale_removed": 0, "moved": 0, "files_registered": 4, "lease_requests": 1, "lease": {"rc": 1, "seconds": 97.9, "indexed": 55}, "indexed_chunks": 55, "seconds": 101.0, "rc": 1}

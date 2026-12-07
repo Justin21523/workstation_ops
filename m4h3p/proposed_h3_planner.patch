@@ -1,0 +1,19 @@
+diff --git a/backend/src/h3_studio/planning/system_prompts.py b/backend/src/h3_studio/planning/system_prompts.py
+index a813c86..b2250ba 100644
+--- a/backend/src/h3_studio/planning/system_prompts.py
++++ b/backend/src/h3_studio/planning/system_prompts.py
+@@ -85,6 +85,14 @@ DETERMINISTIC PLANNING ENVELOPE:
+ - Every present character's authored speech_style, vocabulary_style, speech_rhythm and humor_style (where supplied) are performance data, not optional color: use them to make each speaker's dialogue sound like that specific character rather than interchangeable narration. Never invent a trait that was not supplied.
+ """
+ 
++# M4H3P: measured quality-gate failures on the local planner (dialogue over its duration budget, forbidden time-of-day words).
++CLIP_SPEC_SYSTEM_PROMPT += """
++
++TIMING AND TEMPORAL SAFETY RULES:
++- Speech duration budget: the clip has a fixed length; spoken dialogue needs roughly 0.4 seconds per word. Keep the TOTAL dialogue of the clip to at most 2.2 words per second of available speech time (clip length minus silent_head_seconds minus silent_tail_seconds). For a 5 second clip that is at most about 10 words in total; prefer ONE short turn, never more than two turns. If speakers change inside the clip, set silent_tail_seconds to at least 0.7.
++- Time-of-day words: the words sunset, twilight, night, moonlit and starlit (including inside other words such as tonight or midnight) must NOT appear anywhere in style, continuity, actions or ending_state unless the supplied current temporal authority (time_of_day / lighting_phase) already uses that exact word. Describe light in terms of the current phase only.
++"""
++
+ 
+ # LF2-R4T-F14-Q2P: Stage A of the two-stage dialogue planner. Deliberately
+ # small -- classification only, no camera/actions/dialogue-line prose. The

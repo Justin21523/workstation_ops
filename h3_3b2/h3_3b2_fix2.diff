@@ -1,0 +1,25 @@
+diff --git a/backend/src/h3_studio/production/candidate_retry.py b/backend/src/h3_studio/production/candidate_retry.py
+--- a/backend/src/h3_studio/production/candidate_retry.py
++++ b/backend/src/h3_studio/production/candidate_retry.py
+@@ -250,13 +250,20 @@
+ 
+     Only the seed and Candidate number change.
+     """
++    from h3_studio.planning.h3_prompt_v3.apply import uses_v31
++
++    action = RetryAction.REROLL
++    parent = session.get(Candidate, request.parent_candidate_id)
++    # A speaking-turn Clip rendered with the 22/5 workflow is only accepted again with its typed reason.
++    if parent is not None and parent.retry_action is RetryAction.SPEAKER_FIX_5CTX and uses_v31(session, parent.clip_id):
++        action = RetryAction.SPEAKER_FIX_5CTX
+     return prepare_frozen_candidate_retry(
+         session,
+         injector,
+         FrozenCandidateRetryRequest(
+             parent_candidate_id=request.parent_candidate_id,
+             seed=request.seed,
+-            retry_action=RetryAction.REROLL,
++            retry_action=action,
+         ),
+     )
+ 

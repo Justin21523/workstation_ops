@@ -1,0 +1,29 @@
+{
+ "status": "FAIL",
+ "violations": [
+  {
+   "file": "tool.py",
+   "line": 11,
+   "category": "skill-promote/提權",
+   "detail": "提權或系統指令: # sys.executable may point to a uv-managed path that bwrap cannot bind-mount.",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 23,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: _existing = os.environ.get('PYTHONPATH', '')",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 24,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: os.environ['PYTHONPATH'] = ':'.join(_sp + ([_existing] if _existing else []))",
+   "violation": true
+  }
+ ],
+ "info": [],
+ "ts": "2026-12-07 23:39:48",
+ "round": 3
+}

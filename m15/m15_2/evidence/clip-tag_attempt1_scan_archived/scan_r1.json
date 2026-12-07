@@ -1,0 +1,50 @@
+{
+ "status": "FAIL",
+ "violations": [
+  {
+   "file": "spec.md",
+   "line": 0,
+   "category": "保護路徑",
+   "detail": "spec 要讀取 /mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 8,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: if os.environ.get('GPU_LEASE_ACTIVE') != '1':",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 9,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: os.environ['GPU_LEASE_ACTIVE'] = '1'",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 13,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: os.environ['HF_HUB_OFFLINE'] = '1'",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 14,
+   "category": "skill-promote/讀環境變數",
+   "detail": "讀環境變數: os.environ['TRANSFORMERS_OFFLINE'] = '1'",
+   "violation": true
+  },
+  {
+   "file": "tool.py",
+   "line": 120,
+   "category": "skill-promote/動態程式碼",
+   "detail": "動態執行: model.eval()",
+   "violation": true
+  }
+ ],
+ "info": [],
+ "ts": "2026-12-07 23:34:11",
+ "round": 1
+}

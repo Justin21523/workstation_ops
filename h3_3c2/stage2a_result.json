@@ -1,0 +1,34 @@
+{
+  "task": "H3-3c-2 Stage 2A",
+  "status": "PASSED_PAUSED_FOR_APPROVAL",
+  "date": "2026-12-06",
+  "step0_audio_audit": "NO_ASSEMBLY_BUG_CONFIRMED",
+  "renders_used_total": 73,
+  "render_cap": 75,
+  "oom_count": 0,
+  "global_prompt_compiler_switch": "off",
+  "alembic_version": "j9k0l1m2n3o4",
+  "episodes": {
+    "e2e1": {
+      "episode_id": "15649bf0-58ff-4108-851e-b0bad472c953",
+      "archived": true,
+      "clips": 18,
+      "renders": 35,
+      "first_attempt": {"mean_cer": 0.2153, "weighted_cer": 0.0583, "words_complete": "18/18", "text_pass": "15/18", "voice_ge_13s": "14/14", "fail_wrong_mouth": 7},
+      "final": {"mean_cer": 0.0, "weighted_cer": 0.0, "words_complete": "18/18", "text_pass": "16/18", "voice_ge_13s": "14/14", "fail_wrong_mouth": 5},
+      "assembly": {"frames": 1503, "duration_s": 62.625, "av_diff_ms": -0.326, "delta_gt_5ms": 0, "dup_frames": [1176], "join_qc_pass": "11/16"}
+    },
+    "e2e2": {
+      "episode_id": "7992de68-14d9-412a-a3d4-4a0f6e27ea2e",
+      "archived": true,
+      "clips": 31,
+      "renders": 38,
+      "first_attempt": {"mean_cer": 0.0047, "weighted_cer": 0.0063, "words_complete": "29/30", "text_pass": "25/30", "voice_ge_13s": "29/29", "fail_wrong_mouth": 0},
+      "final": {"mean_cer": 0.0047, "weighted_cer": 0.0063, "words_complete": "29/30", "text_pass": "28/30", "voice_ge_13s": "30/30", "fail_wrong_mouth": 0},
+      "dirty_isolation": {"narrator_spoken": 0, "stage_directions_spoken": 0, "vocal_events_vad": [[0.61, 1.25], [1.51, 2.88]], "italian_silenzio_bruno_cer": 0.02},
+      "assembly": {"frames": 3189, "duration_s": 132.875, "av_diff_ms": -0.977, "delta_gt_5ms": 0, "dup_frames": [1265, 2659, 2795], "join_qc_pass": "27/29"}
+    }
+  },
+  "test_episodes_discord_external_delta": 0,
+  "ws_patches_commits_unpushed": ["70fb13f", "49a1170", "304bee7", "5e75220", "f36bd39", "ee8a6ba", "eb91ab2", "a4e1c4c"]
+}

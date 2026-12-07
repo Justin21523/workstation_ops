@@ -1,0 +1,180 @@
+{
+  "stage": "H3-3c-2_stage2b_e2e3_6min_acceptance",
+  "date": "2026-12-06",
+  "episode_id": "918ee7f0-e1e1-4220-b38b-e6faa4bc2c15",
+  "episode_archived": true,
+  "archive_response_status": null,
+  "ws_patches_commits_stage2b": [
+    "1f11298",
+    "33630c5",
+    "d75088a"
+  ],
+  "ws_patches_head": "d75088a",
+  "global_prompt_compiler": "off",
+  "ai_llm_profile_active": "active",
+  "hermes_gateway": "active",
+  "h3_test_flag_active": false,
+  "discord_before": 531,
+  "discord_after": 531,
+  "discord_delta": 0,
+  "oom_count": 0,
+  "renders_used": 141,
+  "render_cap": 160,
+  "total_clips": 95,
+  "empty_clips": 2,
+  "spoken_clips": 93,
+  "total_rerolls": 46,
+  "ffprobe_audit": {
+    "frames": 9463,
+    "v_dur_s": 394.2913,
+    "a_dur_s": 394.291,
+    "av_diff_ms": 0.341,
+    "max_frame_delta_err_ms": 0.326,
+    "delta_gt_5ms_count": 0,
+    "blackdetect_events": [
+      "[blackdetect @ 0x70e97c004440] black_start:5.166667 black_end:5.375 black_duration:0.208333",
+      "[blackdetect @ 0x70e97c004440] black_start:132.333008 black_end:132.541341 black_duration:0.208333",
+      "[blackdetect @ 0x70e97c004440] black_start:137.666341 black_end:137.874674 black_duration:0.208333",
+      "[blackdetect @ 0x70e97c004440] black_start:269.541341 black_end:269.749674 black_duration:0.208333"
+    ]
+  },
+  "assembly_passed": true,
+  "assembly_critical_failures": [],
+  "cer_mean": 0.0018,
+  "cer_max": 0.061,
+  "cer_lte_010": "93/93",
+  "words_complete": "91/93",
+  "text_verdicts": {
+    "PASS": 90,
+    "FAIL_EXTRA_SPEECH": 1,
+    "FAIL_HEAD_DROP": 1,
+    "FAIL_TAIL_DROP": 1
+  },
+  "voice_verdicts": {
+    "PASS": 81,
+    "human_review": 12
+  },
+  "voice_by_speaker": {
+    "luca": {
+      "PASS": 33,
+      "human_review": 9
+    },
+    "alberto": {
+      "PASS": 37,
+      "human_review": 2
+    },
+    "marta_test": {
+      "human_review": 2,
+      "PASS": 19
+    }
+  },
+  "mouth_verdicts": {
+    "human_review": 28,
+    "PASS": 62,
+    "FAIL_WRONG_MOUTH": 3
+  },
+  "empty_people_verdicts": [
+    {
+      "clip_index": 1,
+      "verdict": "WARN",
+      "largest_person_height": 0.042
+    },
+    {
+      "clip_index": 33,
+      "verdict": "PASS",
+      "largest_person_height": 0.0
+    }
+  ],
+  "join_qc_single": {
+    "PASS": 76,
+    "FAIL_JOIN": 14
+  },
+  "join_qc_preview": {
+    "total": 90,
+    "verdicts": {
+      "PASS": 74,
+      "FAIL_JOIN": 16
+    }
+  },
+  "camera_grammar": {
+    "shot_sizes": {
+      "wide": 15,
+      "medium": 17,
+      "medium_wide": 23,
+      "medium_close_up": 13,
+      "over_the_shoulder": 11,
+      "close_up": 16
+    },
+    "camera_angles": {
+      "eye_level": 69,
+      "low_angle": 14,
+      "over_the_shoulder": 12
+    },
+    "camera_movements": {
+      "static": 25,
+      "push_in": 12,
+      "pull_out": 15,
+      "tracking": 3,
+      "tilt_up": 14,
+      "orbit_left": 12,
+      "pan_right": 7,
+      "pan_left": 2,
+      "gentle_handheld": 5
+    },
+    "cross_scene_transitions": [
+      {
+        "from_clip": 1,
+        "to_clip": 2,
+        "style": "fade_black",
+        "fade_out_at_sec": 5.1667,
+        "prev_tail_linger_sec": null,
+        "pause_frames": 4,
+        "next_entry_buffer_sec": 0.8,
+        "next_speech_in": 1.506
+      },
+      {
+        "from_clip": 32,
+        "to_clip": 33,
+        "style": "fade_black",
+        "fade_out_at_sec": 132.3333,
+        "prev_tail_linger_sec": 0.527,
+        "pause_frames": 4,
+        "next_entry_buffer_sec": null,
+        "next_speech_in": null
+      },
+      {
+        "from_clip": 33,
+        "to_clip": 34,
+        "style": "fade_black",
+        "fade_out_at_sec": 137.6667,
+        "prev_tail_linger_sec": null,
+        "pause_frames": 4,
+        "next_entry_buffer_sec": 0.8,
+        "next_speech_in": 2.274
+      },
+      {
+        "from_clip": 66,
+        "to_clip": 67,
+        "style": "fade_black",
+        "fade_out_at_sec": 269.5417,
+        "prev_tail_linger_sec": 0.55,
+        "pause_frames": 4,
+        "next_entry_buffer_sec": 0.8,
+        "next_speech_in": 1.058
+      }
+    ]
+  },
+  "noncommercial_components": [
+    {
+      "component": "Qwen-Image-2.1 (via img-gen --engine qwen-turbo)",
+      "usage": "Empty establishing plate image generation for harbor_stone_pier_dawn and lighthouse_cliffside_steps_afternoon",
+      "license": "Qwen-Image-2.1 non-commercial component (research/acceptance test only)"
+    }
+  ],
+  "artifacts": {
+    "preview_mp4": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4",
+    "storyboard_png": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/e2e3_storyboard_sheet.png",
+    "script_txt": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/e2e3_script.txt",
+    "empty_plates_json": "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/evidence/empty_plates.json"
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "patch_sha256": "b6286f9476c5930c8185726635e9f78bc2fe90ba683ed6eebb3e1029a7a8ae6d",
+ "before": {
+  "backend/src/h3_studio/planning/target_timeline.py": "7d159c818fff67a44cb61b8169191855b2c7a3aaf499f83bbf7207f0c674fc6f",
+  "backend/src/h3_studio/production/speech_delivery.py": "f5ba5c1699dc612336659ec791440a13cc91e2b7fdcfbca4a3600a0b41dedf94",
+  "backend/tests/test_t2_a_speech_delivery_intent.py": "e73f34535a7c9d1cf22da9be466443aaba76c8fb895c62c9a46b9a83529da457",
+  "backend/tests/test_lf2_r4t_f14g_semantic_coverage.py": "66a0a7bcec7f50d50fd559810a898a1d627a24111ba790807c766216b8de0fa4"
+ },
+ "after": {
+  "backend/src/h3_studio/planning/target_timeline.py": "2cd60d650c5c519b367067d393f8e744db6947f9aeab8a107107b8a60bf77475",
+  "backend/src/h3_studio/production/speech_delivery.py": "88fd55f57d7cbf16333ffdad29ae94ed2190f94ad93f3590f1cc6e908e616d6e",
+  "backend/tests/test_t2_a_speech_delivery_intent.py": "860c9a2053bc5775959684af64130f3aed1b713c35fcd2097cfddec3a9474a69",
+  "backend/tests/test_lf2_r4t_f14g_semantic_coverage.py": "6fee38fa7bcf56107ef7e841e46e8e6c66ba5362ca1e625f06790ca69aad8508"
+ },
+ "new_files": [
+  "backend/tests/test_h3_1_prompt.py",
+  "backend/tests/fixtures/h3_1_prompt_clips.json"
+ ],
+ "test": "backend/tests/test_h3_1_prompt.py"
+}

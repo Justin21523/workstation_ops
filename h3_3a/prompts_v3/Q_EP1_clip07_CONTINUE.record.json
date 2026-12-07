@@ -1,0 +1,39 @@
+{
+ "compiler_version": "v3-proto-2",
+ "mode": "CONTINUE",
+ "frames": 90,
+ "split_required": false,
+ "content_seconds": 2.55,
+ "clip_duration_value": 3.75,
+ "output_frames": 68,
+ "ref_images": [
+  "s1",
+  "s2"
+ ],
+ "ref_audios": [
+  "s1"
+ ],
+ "empty_scene": false,
+ "description_words": 132,
+ "log": [
+  {
+   "field": "continuity",
+   "kept_location": "harbor"
+  },
+  {
+   "field": "continuity",
+   "dropped": "Establishing two-shot, same harbor setting.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "actions",
+   "rewritten": "Luca gestures toward the water while speaking",
+   "to": "Luca gestures toward the water"
+  },
+  {
+   "field": "actions",
+   "dropped": "Alberto listens closely, saying nothing.",
+   "reason": "speech clause"
+  }
+ ]
+}

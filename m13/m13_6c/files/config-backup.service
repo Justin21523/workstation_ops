@@ -1,0 +1,8 @@
+[Unit]
+Description=config-backup: weekly rsync of configuration to /mnt/backup6tb/config_backups
+[Service]
+Type=oneshot
+ExecStart=/mnt/c/ai_tools/agent/config-backup
+TimeoutStartSec=1800
+Nice=15
+IOSchedulingClass=idle

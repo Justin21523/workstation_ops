@@ -1,0 +1,14 @@
+H3-3c-2 Phase 1c: 根治續拍 5 幀潛變量/MP4 座標錯位 + turns.py 防 1-2 字孤立切分
+
+1. backend/src/h3_studio/production/latent_trim.py:
+   - 新增 read_latent_video_frames / probe_mp4_frames / compute_trim_cut_coords / resolve_candidate_source_context_frames。
+   - target_mp4_frame = ceil((speech_out + 0.25) * 24)；F_cut_latent 為涵蓋 target_mp4_frame + source_context_frames 之最小合法 17g+5；F_cut_mp4 = F_cut_latent - source_context_frames。
+   - 以 latent_frames - mp4_frames 交叉驗證實際前文幀數，並於 Candidate.output_metadata_json["trim_metadata"] 與 trimmed .safetensors __metadata__ 明確記錄 trim_cut_frames / source_context_frames / trim_cut_mp4_frames。
+2. backend/src/h3_studio/production/candidate_generation.py & api/routes/prompt_v3.py:
+   - 傳遞 source_context_frames 與 trim_cut_mp4_frames 至 continuity_contract.trim_continuation 與 put_speech_window 回應。
+3. backend/src/h3_studio/production/episode_assembly.py:
+   - _apply_trim_aware_joins 改鎖定 trim_cut_mp4_frames / 24.0（並向下相容舊資料自動以 trim_cut_frames - (latent_frames - raw_mp4_frames) 換算）。
+4. backend/src/h3_studio/planning/h3_prompt_v3/turns.py:
+   - 新增 _choose_balanced_split 與 _rebalance_orphan_pieces，防止過長句子被切出 1-2 詞孤立殘片（保留劇本原獨立短句）。
+5. backend/tests/test_h3_3b5_a1.py & test_h3_3c2_latent_offset_fix.py:
+   - 更新 0.25s + ceil 對應預期並新增 ctx=0/5/22、MP4 終點鎖定與防孤立詞單元測試。

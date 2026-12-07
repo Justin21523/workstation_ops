@@ -1,0 +1,48 @@
+{
+ "label": "next",
+ "unit": "ai-comfyui-next.service",
+ "ref": "/mnt/c/ai_projects/workstation_ops/m40b/before.png",
+ "ref_sha256": "6fb3812b35b59cc0a6205c47fb3aebc8d25978be668fbc7e8b80a775de0a2e0e",
+ "runs": [
+  {
+   "run": 0,
+   "kind": "cold",
+   "status": "success",
+   "exec_s": 9.82,
+   "wall_s": 10.91,
+   "file": "/mnt/c/ai_tools/comfyui/output/m4a1_sdxl_next_0_00001_.png",
+   "sha256": "fe5f8a95a30fc69c38a01e0e462d1b491ecfe590faf1e5de5944f7e30db6a539",
+   "sha_equal_ref": false,
+   "ssim_vs_ref": 0.5984458103193175,
+   "vram_peak_mib_during_run": 8160
+  },
+  {
+   "run": 1,
+   "kind": "warm",
+   "status": "success",
+   "exec_s": 0.1,
+   "wall_s": 1.06,
+   "file": "/mnt/c/ai_tools/comfyui/output/m4a1_sdxl_next_1_00001_.png",
+   "sha256": "42491b1d2f52d723f8365d8ccf5b3b15c9eba0f360ffa44efecac1be17c8e80a",
+   "sha_equal_ref": false,
+   "ssim_vs_ref": 0.5984458103193175,
+   "vram_peak_mib_during_run": 7682
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "status": "success",
+   "exec_s": 0.1,
+   "wall_s": 0.94,
+   "file": "/mnt/c/ai_tools/comfyui/output/m4a1_sdxl_next_2_00001_.png",
+   "sha256": "1212d71aa925e7bcd152015012e0552ad8e50bccdade1dc89b7e3d1a7694c525",
+   "sha_equal_ref": false,
+   "ssim_vs_ref": 0.5984458103193175,
+   "vram_peak_mib_during_run": 7682
+  }
+ ],
+ "vram_base_mib": 848,
+ "vram_peak_mib": 8160,
+ "ram_cgroup_peak_gib": 8.12,
+ "memavail_min_gib": 38.73
+}

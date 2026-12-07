@@ -1,0 +1,4 @@
+#!/bin/sh
+# NetworkManager dispatcher: on any link change refresh the guard's on-link IPv6 prefix set
+case "$2" in up|dhcp6-change|connectivity-change|dhcp4-change) /usr/bin/systemctl start --no-block agent-netguard-lan6.service ;; esac
+exit 0

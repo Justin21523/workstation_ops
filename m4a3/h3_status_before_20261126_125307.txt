@@ -1,0 +1,145 @@
+ M backend/scripts/qualify_q1_runner.py
+ M backend/src/h3_studio/api/routes/application_settings.py
+ M backend/src/h3_studio/api/routes/runtime.py
+ M backend/src/h3_studio/core/config.py
+ M backend/src/h3_studio/integrations/llm/llama_cpp.py
+ M backend/src/h3_studio/integrations/runtime/resource_manager.py
+ M backend/src/h3_studio/integrations/runtime/resource_snapshot.py
+ M backend/src/h3_studio/integrations/runtime/service.py
+ M backend/src/h3_studio/planning/candidate_adapter.py
+ M backend/src/h3_studio/planning/h3_prompt_semantic_coverage.py
+ M backend/src/h3_studio/planning/service.py
+ M backend/src/h3_studio/production/contract.py
+ M backend/src/h3_studio/production/dialogue_arc.py
+ M backend/src/h3_studio/production/speech_contract.py
+ M backend/src/h3_studio/workflows/manifest.py
+ M backend/tests/conftest.py
+ M backend/tests/test_workflow_loader.py
+?? CLAUDE.md
+?? backend/scripts/p12_13_director_compile.py
+?? backend/scripts/p12_13_director_materialize.py
+?? backend/scripts/p12_14_2_export_wire_schema.py
+?? backend/scripts/p12_14_pilot_build_payload.py
+?? backend/scripts/p12_14_pilot_inspect.py
+?? backend/scripts/t2_v3_p11_corrected_real_qwen_render.py
+?? backend/scripts/t2_v3_p11_submit_existing.py
+?? backend/scripts/t2_v3_p1_real_h3_render.py
+?? backend/scripts/t2_v3_p1_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p2_clean_freeze_committed_head.py
+?? backend/scripts/t2_v3_p2_freeze_revision.py
+?? backend/scripts/t2_v3_p2_real_h3_render.py
+?? backend/scripts/t2_v3_p2_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p2_s1_91002_reconcile_and_91102_render.py
+?? backend/scripts/t2_v3_p2_s1_promote_canonical_91202.py
+?? backend/scripts/t2_v3_p2_s1_real_h3_render.py
+?? backend/scripts/t2_v3_p2_s1_recomposed_freeze_and_91202_dryrun.py
+?? backend/scripts/t2_v3_p2_s1_repaired_91202_render.py
+?? backend/scripts/t2_v3_p2_s1_requalification_freeze_and_dryrun.py
+?? backend/scripts/t2_v3_p3_real_h3_render.py
+?? backend/scripts/t2_v3_p3_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p4_clean_freeze_committed_head.py
+?? backend/scripts/t2_v3_p4_live_qwen_recheck.py
+?? backend/scripts/t2_v3_p4_pred_real_h3_render.py
+?? backend/scripts/t2_v3_p4_target_real_freeze_and_dryrun.py
+?? backend/scripts/t2_v3_p4_target_real_h3_render.py
+?? backend/scripts/t2_v3_p4_target_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p5_real_h3_render.py
+?? backend/scripts/t2_v3_p5_recompose.py
+?? backend/scripts/t2_v3_p5_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p6_real_h3_render.py
+?? backend/scripts/t2_v3_p6_recompose.py
+?? backend/scripts/t2_v3_p6_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p7_real_h3_render.py
+?? backend/scripts/t2_v3_p7_recompose.py
+?? backend/scripts/t2_v3_p7_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p8_b_lifecycle.py
+?? backend/scripts/t2_v3_p8_b_real_h3_render.py
+?? backend/scripts/t2_v3_p8_c_lifecycle.py
+?? backend/scripts/t2_v3_p8_c_real_h3_render.py
+?? backend/scripts/t2_v3_p8_c_reserve_seeds_render.py
+?? backend/scripts/t2_v3_p8_real_h3_render.py
+?? backend/scripts/t2_v3_p8_recompose.py
+?? backend/scripts/t2_v3_p9_freeze_manifest.py
+?? backend/scripts/t2_v3_p9_predecessor_real_qwen_render.py
+?? backend/scripts/t2_v3_p9_submit_existing.py
+?? backend/scripts/t2_v3_p9_target_qc.py
+?? backend/scripts/t2_v3_p9_target_real_qwen_render.py
+?? backend/src/h3_studio/integrations/llm/profile_manifest.py
+?? backend/src/h3_studio/integrations/runtime/gpu_topology.py
+?? backend/src/h3_studio/planning/creative_dialogue_director.py
+?? backend/src/h3_studio/planning/creative_prefetch.py
+?? backend/src/h3_studio/production/adaptive_speech_timing.py
+?? backend/src/h3_studio/production/dialogue_reconciliation.py
+?? backend/src/h3_studio/production/speech_pace_calibration.py
+?? backend/src/h3_studio/resources/llm_profiles/
+?? backend/src/h3_studio/resources/workflow_manifests/h3_p10_continue_22_22.json
+?? backend/src/h3_studio/resources/workflow_manifests/h3_p10_speaker_switch_22_5.json
+?? backend/src/h3_studio/resources/workflow_manifests/h3_p10_start.json
+?? backend/src/h3_studio/resources/workflow_sets/h3_p10_longform_production.json
+?? backend/tests/fixtures/
+?? backend/tests/test_batch_b2_r2b_director_coverage_parity.py
+?? backend/tests/test_dual_gpu_profile_status_and_discovery.py
+?? backend/tests/test_dual_gpu_runtime_ownership.py
+?? backend/tests/test_llm_reasoning_mode.py
+?? backend/tests/test_p11_1_studio_e2e_fake_comfyui.py
+?? backend/tests/test_p11_coding_agent_bench_fixtures.py
+?? backend/tests/test_p11_creative_prefetch_contract.py
+?? backend/tests/test_p11_llm_profile_contract.py
+?? backend/tests/test_p11_p10_workflow_integration.py
+?? backend/tests/test_p12_13_adaptive_allocation.py
+?? backend/tests/test_p12_13_director_http.py
+?? backend/tests/test_p12_13_director_pipeline.py
+?? backend/tests/test_p12_13_speech_feasibility.py
+?? backend/tests/test_p12_14_2_wire_schema.py
+?? backend/tests/test_p12_14_director_opt_in.py
+?? backend/tests/test_p12_14_pilot_tools.py
+?? backend/tests/test_p12_14_speech_gate.py
+?? backend/tests/test_p12_1_runner_safety.py
+?? backend/tests/test_p12_1_tools_via_ai_env.py
+?? backend/tests/test_p12_2_runner_evidence.py
+?? backend/tests/test_p12_9_director_plan_maps_to_prefetch_draft.py
+?? backend/tests/test_p12_bench_runner.py
+?? deploy/candidates-p12-10b/
+?? deploy/kde/
+?? deploy/r9700-fan-profile.sh
+?? deploy/r9700-sensor-watchdog.service
+?? deploy/start_comfyui_loopback.sh
+?? deploy/test-r9700-fan-profile.sh
+?? docs/2026-10-13-012931-local-command-caveatthe-command-below-was-run-d.txt
+?? docs/2026-10-13-035910-this-session-is-being-continued-from-a-previous-c.txt
+?? "docs/ChatGPT-H3-\345\234\260\344\270\200\345\200\213h3\351\225\267\345\275\261\347\211\207\346\211\213\345\213\225prompt\347\264\200\351\214\204.md"
+?? docs/GPU_R9700_THERMAL_PROFILE.md
+?? docs/P11_1_OWNER_RUNBOOK_C0.md
+?? docs/P11_1_STATE_AND_BASELINE.md
+?? docs/P11_OWNER_RUNBOOK_C0.md
+?? docs/P11_OWNER_RUNBOOK_CYDONIA_SMOKE.md
+?? docs/P12_10B_FINGERPRINT_AND_HYBRID_FAN.md
+?? docs/P12_10C_OWNER_GATE.md
+?? docs/P12_10D_VULKAN_FIX.md
+?? docs/P12_10_BATCH1.md
+?? docs/P12_11_REPORT.md
+?? docs/P12_12_HOTFIX_REPORT.md
+?? docs/P12_12_REPORT.md
+?? docs/P12_1_COEXIST_BUDGET.md
+?? docs/P12_1_COEXIST_OWNER_RUNBOOK.md
+?? docs/P12_1_FLASHNEXT_RESIDENCY.md
+?? docs/P12_1_H3_QUALITY_CHECKLIST.md
+?? docs/P12_1_H3_STAGE_LIFECYCLE.md
+?? docs/P12_1_OWNER_RUNBOOK_A1.md
+?? docs/P12_2_A1_ANALYSIS.md
+?? docs/P12_2_COEXIST_FIRST_RUN_RUNBOOK.md
+?? docs/P12_2_FLASHNEXT_ARM_AB_RUNBOOK.md
+?? docs/P12_3_COEXIST_POLICY_APPROVAL_RUNBOOK.md
+?? docs/P12_3_P8_SUSTAIN_GAP.patch
+?? docs/P12_3_POWER_POLICY_REVIEW.md
+?? docs/P12_4_R9700_SENSOR_DIAGNOSIS_AND_RECOVERY.md
+?? docs/P12_5_SMU_ROOT_CAUSE_AND_WATCHDOG.md
+?? docs/P12_6B_FAN_AB_VERIFY.md
+?? docs/P12_6_RUNBOOK.md
+?? docs/P12_7_STATUS_AND_NEXT.md
+?? docs/P12_8_C2_EVIDENCE_AND_NEXT.md
+?? docs/P12_9_MODE_B_FINAL_AND_Q6_H3_RUN.md
+?? docs/P12_REPORT.md
+?? docs/p12_13/
+?? docs/p12_14/
+?? docs/p12_15/

@@ -1,0 +1,63 @@
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/apply.py
+@@ -218,6 +218,20 @@
+     return _active_revision(session, clip.id) is not None or episode_compiler(session, clip.episode_id) == "v3"
+ 
+ 
++def link_planned(session: Session, clip_id: uuid.UUID) -> bool:
++    """Switch-on only: a hand-planned Clip directly after the Episode's last canonical Clip gets the explicit link that
++    the resume point requires (the automatic planner writes it when it creates a Clip; the planned-Clip API does not)."""
++    clip = session.get(Clip, clip_id)
++    if clip is None or clip.status is not ClipStatus.PLANNED or clip.previous_canonical_clip_id or not uses_v31(session, clip_id):
++        return False
++    last_id = clip.episode.last_canonical_clip_id
++    last = session.get(Clip, last_id) if last_id else None
++    if last is None or last.clip_index != clip.clip_index - 1:
++        return False
++    clip.previous_canonical_clip_id = last.id
++    return True
++
++
+ def promote_planned(session: Session, clip_id: uuid.UUID) -> None:
+     """Switch-on only: a hand-planned Clip may enter PROMPT_READY (a legal state-machine step) once its prompt compiled."""
+     clip = session.get(Clip, clip_id)
+diff --git a/backend/src/h3_studio/api/routes/planning.py b/backend/src/h3_studio/api/routes/planning.py
+--- a/backend/src/h3_studio/api/routes/planning.py
++++ b/backend/src/h3_studio/api/routes/planning.py
+@@ -46,7 +46,7 @@
+ from h3_studio.integrations.llm.protocol import LLMCapabilities, LLMHealth
+ from h3_studio.integrations.runtime.controller import RuntimeMode
+ from h3_studio.planning.candidate_adapter import build_candidate_generation_request
+-from h3_studio.planning.h3_prompt_v3.apply import maybe_apply_v31, promote_planned, uses_v31
++from h3_studio.planning.h3_prompt_v3.apply import link_planned, maybe_apply_v31, promote_planned, uses_v31
+ from h3_studio.planning.h3_prompt_v3.budget import compiler_owns_timing
+ from h3_studio.planning.h3_prompt_v3.compiler import V31Error
+ from h3_studio.planning.critic import ClipCritique
+@@ -2881,6 +2881,9 @@
+             clip = session.get(Clip, payload.clip_id)
+             if clip is None:
+                 raise CandidateGenerationError("clip does not exist")
++            if link_planned(session, clip.id):
++                session.commit()
++                clip = session.get(Clip, payload.clip_id)
+             from h3_studio.api.routes.pipeline import clip_preflight
+ 
+             preflight_res = await clip_preflight(clip.id, request)
+diff --git a/backend/tests/test_h3_prompt_v31.py b/backend/tests/test_h3_prompt_v31.py
+--- a/backend/tests/test_h3_prompt_v31.py
++++ b/backend/tests/test_h3_prompt_v31.py
+@@ -157,3 +157,13 @@
+ 
+     request = type("R", (), {"clip_id": "x"})()
+     assert apply.maybe_apply_v31(Session(), request) is request
++
++
++def test_link_planned_is_inert_when_switch_is_off(monkeypatch):
++    from h3_studio.domain.enums import ClipStatus
++    from h3_studio.planning.h3_prompt_v3 import apply
++
++    clip = type("C", (), {"status": ClipStatus.PLANNED, "previous_canonical_clip_id": None})()
++    monkeypatch.setattr(apply, "uses_v31", lambda session, clip_id: False)
++    session = type("S", (), {"get": lambda self, model, key: clip})()
++    assert apply.link_planned(session, "x") is False and clip.previous_canonical_clip_id is None

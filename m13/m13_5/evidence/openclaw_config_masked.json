@@ -1,0 +1,164 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18789,
+    "auth": {
+      "mode": "token"
+    }
+  },
+  "models": {
+    "providers": {
+      "local": {
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "api": "openai-completions",
+        "apiKey": "local-no-key",
+        "models": [
+          {
+            "id": "qwen-local",
+            "name": "qwen-local",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "reasoning": true
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "local/qwen-local"
+      },
+      "workspace": "/work/openclaw/workspace",
+      "sandbox": {
+        "mode": "off"
+      },
+      "skipBootstrap": true
+    }
+  },
+  "tools": {
+    "exec": {
+      "host": "gateway",
+      "security": "full",
+      "ask": "off"
+    },
+    "elevated": {
+      "enabled": false
+    }
+  },
+  "commands": {
+    "native": true,
+    "nativeSkills": "auto",
+    "ownerAllowFrom": [
+      "discord:...3499"
+    ]
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": {
+        "source": "env",
+        "provider": "default",
+        "id": "DISCORD_BOT_TOKEN"
+      },
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "...3499"
+      ],
+      "groupPolicy": "allowlist",
+      "replyToMode": "off",
+      "guilds": {
+        "*": {
+          "users": [
+            "...3499"
+          ],
+          "requireMention": true,
+          "channels": {
+            "*": {
+              "enabled": true,
+              "requireMention": true,
+              "autoThread": false,
+              "systemPrompt": "This is a server channel: start every reply with the tag [[reply_to_current]] so it is attached to the asker's message. Answer in Traditional Chinese (Taiwan) unless asked otherwise."
+            }
+          }
+        }
+      }
+    }
+  },
+  "skills": {
+    "load": {
+      "extraDirs": [
+        "/skills_trusted",
+        "/work/staging_skills"
+      ]
+    },
+    "limits": {
+      "maxSkillsPromptChars": 12000
+    },
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "browser": {
+    "enabled": false
+  },
+  "mcp": {
+    "servers": {
+      "pw": {
+        "command": "/mnt/c/ai_tools/agent/playwright/node/bin/node",
+        "args": [
+          "/mnt/c/ai_tools/agent/playwright/node_modules/@playwright/mcp/cli.js",
+          "--browser",
+          "chromium",
+          "--headless",
+          "--isolated",
+          "--no-sandbox",
+          "--config",
+          "/work/openclaw/pw-config.json",
+          "--output-dir",
+          "/work/openclaw/web"
+        ],
+        "env": {
+          "PLAYWRIGHT_BROWSERS_PATH": "/mnt/c/ai_tools/agent/playwright/browsers"
+        }
+      }
+    }
+  },
+  "discovery": {
+    "mdns": {
+      "mode": "off"
+    }
+  },
+  "logging": {
+    "file": "/work/openclaw/logs/openclaw.log"
+  },
+  "update": {
+    "checkOnStart": false
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "plugins": {
+    "entries": {
+      "discord": {
+        "enabled": true
+      },
+      "m13-delivery": {
+        "enabled": true,
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      }
+    },
+    "load": {
+      "paths": [
+        "/work/openclaw/plugins/m13-delivery"
+      ]
+    }
+  }
+}

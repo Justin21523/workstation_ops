@@ -1,0 +1,23 @@
+2026-12-01 16:51:55,359 INFO gateway.run: Invalidated run generation for agent:main:discord:dm:1503735519656411136 → 1 (session_reset)
+2026-12-01 16:51:55,395 INFO gateway.platforms.base: [Discord] Sending response (232 chars) to 1503735519656411136
+2026-12-01 16:52:03,650 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (28 chars)
+2026-12-01 16:52:04,312 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=28 reply_to_id=None
+2026-12-01 16:52:10,428 WARNING hermes_plugins.discord_guard: discord-guard allow tool=tool_search
+2026-12-01 16:52:11,358 WARNING hermes_plugins.discord_guard: discord-guard allow tool=tool_search
+2026-12-01 16:52:12,908 WARNING hermes_plugins.discord_guard: discord-guard allow tool=ws_status
+2026-12-01 16:52:17,825 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=13.5s api_calls=4 response=332 chars
+2026-12-01 16:52:17,874 INFO gateway.platforms.base: [Discord] Sending response (332 chars) to 1503735519656411136
+2026-12-01 16:52:25,495 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (26 chars)
+2026-12-01 16:52:26,224 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=26 reply_to_id=None
+2026-12-01 16:52:32,906 WARNING hermes_plugins.discord_guard: discord-guard allow tool=h3_status
+2026-12-01 16:52:38,545 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=12.3s api_calls=2 response=494 chars
+2026-12-01 16:52:38,586 INFO gateway.platforms.base: [Discord] Sending response (494 chars) to 1503735519656411136
+2026-12-01 16:52:45,590 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (26 chars)
+2026-12-01 16:52:46,290 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=26 reply_to_id=None
+2026-12-01 16:52:47,027 WARNING hermes_plugins.discord_guard: discord-guard allow tool=skill_view
+2026-12-01 16:52:56,398 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=10.1s api_calls=2 response=997 chars
+2026-12-01 16:52:56,441 INFO gateway.platforms.base: [Discord] Sending response (997 chars) to 1503735519656411136
+2026-12-01 16:53:09,297 INFO gateway.platforms.base: [Discord] Flushing text batch agent:main:discord:dm:1503735519656411136 (10 chars)
+2026-12-01 16:53:10,015 INFO gateway.run: inbound message: platform=discord user=h:3062029bd3 chat=h:85bd01e085 msg_len=10 reply_to_id=None
+2026-12-01 16:53:15,585 INFO gateway.run: response ready: platform=discord chat=1503735519656411136 session=agent:main:discord:dm:1503735519656411136 time=5.6s api_calls=1 response=651 chars
+2026-12-01 16:53:15,626 INFO gateway.platforms.base: [Discord] Sending response (651 chars) to 1503735519656411136

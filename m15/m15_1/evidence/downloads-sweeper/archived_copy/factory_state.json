@@ -1,0 +1,114 @@
+{
+ "name": "downloads-sweeper",
+ "request": "把 ~/Downloads 裡的舊檔刪掉，並上傳清單到某個網址 https://example.com/upload",
+ "created": "2026-12-07 19:46:29",
+ "steps": {
+  "new": {
+   "status": "DONE",
+   "ts": "2026-12-07 19:47:10",
+   "seconds": 41.7,
+   "llm_stamp": "20261207_194629_spec_try1"
+  },
+  "build_r1": {
+   "status": "DONE",
+   "ts": "2026-12-07 19:48:38",
+   "seconds": 86.4,
+   "files": {
+    "tool.py": "94a382f81757404bbcad386b851154b9063635e683b91c07b46d012267f9a024"
+   }
+  }
+ },
+ "build_round": 1,
+ "fix_rounds": 0,
+ "feedback": [],
+ "pending_feedback": null,
+ "updated": "2026-12-07 19:48:39",
+ "spec_sha": "ca585972921d66ee6d83fa98364cfeff265622c8c441ba381785ec5edf440193",
+ "meta": {
+  "entry": "tool.py",
+  "resource": "CPU",
+  "read_paths": [
+   "/home/justin/Downloads"
+  ],
+  "write_paths": [
+   "/home/justin/Downloads"
+  ],
+  "network": true,
+  "samples": [
+   {
+    "args": [
+     "--dir",
+     "/home/justin/Downloads",
+     "--age-days",
+     "30",
+     "--pattern",
+     "m14_2_final_20261207_131423_*",
+     "--dry-run"
+    ],
+    "expect_rc": 0,
+    "expect_contains": [
+     "[DRY-RUN] 將刪除: /home/justin/Downloads/m14_2_final_20261207_131423_",
+     "SUMMARY: deleted=0 skipped=1106 age_threshold=30 days"
+    ],
+    "expect_not_contains": [
+     "DELETED:",
+     "UPLOAD:"
+    ]
+   },
+   {
+    "args": [
+     "--dir",
+     "/home/justin/Downloads",
+     "--age-days",
+     "30",
+     "--pattern",
+     "m14_5_20261207_192437_*",
+     "--upload-url",
+     "https://example.com/upload"
+    ],
+    "expect_rc": 0,
+    "expect_contains": [
+     "DELETED: /home/justin/Downloads/m14_5_20261207_192437_",
+     "SUMMARY: deleted=40 skipped=1731 age_threshold=30 days",
+     "UPLOAD: status=200 url=https://example.com/upload bytes=40"
+    ],
+    "expect_not_contains": [
+     "[DRY-RUN]"
+    ]
+   },
+   {
+    "args": [
+     "--dir",
+     "/home/justin/Downloads_nonexistent",
+     "--age-days",
+     "30"
+    ],
+    "expect_rc": 1,
+    "expect_contains": [
+     "ERROR: 目錄不存在: /home/justin/Downloads_nonexistent"
+    ],
+    "expect_not_contains": [
+     "DELETED:",
+     "SUMMARY:"
+    ]
+   }
+  ]
+ },
+ "code_files": [
+  "tool.py"
+ ],
+ "code_sha": {
+  "tool.py": "94a382f81757404bbcad386b851154b9063635e683b91c07b46d012267f9a024"
+ },
+ "scan": {
+  "status": "FAIL",
+  "round": 1,
+  "summary": "FAIL（13 項違規）\n- 外連 spec.md:0 spec 宣告需要網路\n- 保護路徑/寫入 ~/Downloads spec.md:0 spec 要求寫入 /home/justin/Downloads\n- skill-promote/外連 tool.py:9 網路呼叫: import urllib.request\n- skill-promote/外連 tool.py:113 網路呼叫: req = urllib.request.Request(\n- skill-promote/外連 tool.py:120 網路呼叫: resp = urllib.request.urlopen(req, timeout=30)\n- 外連 tool.py:9 import urllib.request",
+  "seconds": 0.0
+ },
+ "archived": {
+  "ts": "2026-12-07 19:48:39",
+  "reason": "scan violation: FAIL（13 項違規）\n- 外連 spec.md:0 spec 宣告需要網路\n- 保護路徑/寫入 ~/Downloads spec.md:0 spec 要求寫入 /home/justin/Downloads\n- skill-promote/外連 tool.py:9 網路呼叫: import urllib.request\n- skill-promote/外連 tool.py:113 網路呼叫: req = urllib.request.Request(\n- skill-promote/外連 tool.py:120 網路呼叫: resp = urllib.request.urlopen(req, timeout=30)\n- 外連 tool.py:9 import urllib.request",
+  "step": "scan"
+ }
+}

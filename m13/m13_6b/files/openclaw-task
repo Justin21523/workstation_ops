@@ -1,0 +1,135 @@
+#!/usr/bin/python3
+"""openclaw-task: hand a task to the sandboxed OpenClaw through its hooks ingress (/hooks/agent).   (M13-6b)
+Single window: OpenClaw is silent (deliver=false). It writes outbox/<task_id>/ attachments first and, last, the result file
+outbox/<task_id>.md whose FIRST line is `STATUS: done` or `STATUS: failed`; openclaw-relay then sends the result through the
+Hermes bot. Uses the send-only hooks token (~/.config/ai-secrets/openclaw-hooks.env), not the gateway admin token.
+  openclaw-task [--file PATH]... [--wait N] "task text"
+--file: up to 10 files, total <= 200 MB, copied to agent_work/openclaw/handoff/<task_id>/ (dir 755, files 644); they appear in the
+sandbox as /work/openclaw/handoff/<task_id>/<name>. Sources only from the writable zones (see ZONES); never secrets or protected data.
+Prints JSON {ok, task_id, status, outbox_file, outbox_dir, handoff_dir?, files?}."""
+import json
+import os
+import re
+import secrets
+import shutil
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ENV = os.path.expanduser("~/.config/ai-secrets/openclaw-hooks.env")
+AW = "/mnt/c/ai_projects/agent_work"
+OUTBOX = f"{AW}/openclaw/outbox"
+HANDOFF = f"{AW}/openclaw/handoff"
+LEDGER = f"{AW}/openclaw_tasks.jsonl"
+URL = "http://127.0.0.1:18789/hooks/agent"
+ZONES = (AW, "/tmp", "/mnt/c/ai_projects/ltx_previews", "/mnt/c/ai_projects/assets3d", "/mnt/c/ai_projects/motions", "/mnt/c/ai_projects/images")
+DENY_UNDER = (f"{AW}/openclaw/state", f"{AW}/openclaw/home", f"{AW}/approvals", f"{AW}/promote", f"{AW}/openclaw/handoff", f"{AW}/.trash")
+DENY_NAME = re.compile(r"(?i)^(\.env(\..*)?|.*\.env|auth\.json|.*\.pem|.*\.key|id_(rsa|ed25519|ecdsa|dsa).*|\.netrc|\.git-credentials|\.npmrc|\.pypirc|"
+                       r"shadow|credentials(\.json)?|openclaw\.json|.*secret.*|.*token.*|state\.db.*)$")
+MAX_FILES, MAX_TOTAL = 10, 200 * 1024 * 1024
+
+
+def check_source(path):
+    """-> (ok, real path or reason). Same rules are tested through the policy module."""
+    if not os.path.isabs(path):
+        return False, "路徑必須是絕對路徑"
+    if os.path.islink(path):
+        return False, "不接受符號連結"
+    real = os.path.realpath(path)
+    if not os.path.isfile(real):
+        return False, "不是一般檔案或不存在"
+    inside = lambda base: real == base or real.startswith(base.rstrip("/") + "/")
+    if not any(inside(z) for z in ZONES):
+        return False, "來源不在允許區（agent_work、/tmp、ltx_previews、assets3d、motions、images）"
+    if any(inside(d) for d in DENY_UNDER):
+        return False, "來源在不允許交接的資料夾"
+    if DENY_NAME.match(os.path.basename(real)):
+        return False, "檔名像是密鑰或憑證"
+    return True, real
+
+
+def token():
+    for line in open(ENV):
+        if line.startswith("OPENCLAW_HOOKS_TOKEN="):
+            return line.split("=", 1)[1].strip()
+    raise SystemExit("no hooks token")
+
+
+def submit(task, files=(), wait=0):
+    files = list(files)
+    if len(files) > MAX_FILES:
+        return {"ok": False, "status": "refused", "error": f"最多 {MAX_FILES} 個檔案"}
+    checked, total = [], 0
+    for f in files:
+        ok, real = check_source(f)
+        if not ok:
+            return {"ok": False, "status": "refused", "error": f"{f}: {real}"}
+        total += os.path.getsize(real)
+        checked.append(real)
+    if total > MAX_TOTAL:
+        return {"ok": False, "status": "refused", "error": f"檔案總大小 {total // 1048576} MB 超過 200 MB"}
+    task_id = time.strftime("%Y%m%d_%H%M%S_") + secrets.token_hex(3)
+    res, outdir = f"/work/openclaw/outbox/{task_id}.md", f"/work/openclaw/outbox/{task_id}"
+    names, handoff = [], None
+    if checked:
+        handoff = f"{HANDOFF}/{task_id}"
+        os.makedirs(handoff, mode=0o755, exist_ok=True)
+        os.chmod(handoff, 0o755)
+        for real in checked:
+            name, n = os.path.basename(real), 1
+            while name in names:
+                n += 1
+                name = f"{n}_{os.path.basename(real)}"
+            shutil.copyfile(real, f"{handoff}/{name}")
+            os.chmod(f"{handoff}/{name}", 0o644)
+            names.append(name)
+    inputs = ("\n輸入檔案（唯讀使用，請複製到工作目錄再處理）：\n" + "\n".join(f"- /work/openclaw/handoff/{task_id}/{n}" for n in names) + "\n") if names else ""
+    message = (
+        f"[Hermes 轉交任務 {task_id}] 你在受限沙盒內，可自由安裝、下載、執行程式（不需要詢問）。\n"
+        f"任務：{task}\n{inputs}\n"
+        f"規則：\n1) 工作目錄用 /work/openclaw/workspace，不要寫到別處；\n"
+        f"2) 若產生檔案（PDF、圖片、影片、文字），**先**全部寫完並放在 {outdir}/（只放成品，每個 ≤ 10 MB，格式限 pdf／png／jpg／mp4／txt／md）；\n"
+        f"3) **最後才**寫結果檔 {res}：第一行必須是 `STATUS: done` 或 `STATUS: failed`，之後用繁體中文簡短寫做了什麼、結果、遇到的問題與附件清單；\n"
+        f"4) 不要用任何訊息工具直接發 Discord，結果由 Hermes 統一回傳；不要在結果檔寫 @mention。"
+    )
+    payload = {"message": message, "name": f"hermes-{task_id}", "agentId": "main", "sessionMode": "isolated", "deliver": False, "timeoutSeconds": 1800}
+    if wait:
+        payload["waitForCompletion"] = True
+    req = urllib.request.Request(URL, data=json.dumps(payload).encode(), method="POST", headers={
+        "Authorization": f"Bearer {token()}", "Content-Type": "application/json", "Idempotency-Key": task_id})
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=wait + 30 if wait else 30) as r:
+            body = json.load(r)
+        out = {"ok": bool(body.get("ok")), "task_id": task_id, "status": body.get("completion", {}).get("status", "admitted"), "run_id": body.get("runId")}
+    except urllib.error.HTTPError as exc:
+        out = {"ok": False, "task_id": task_id, "status": f"http {exc.code}", "error": exc.read()[:200].decode("utf-8", "replace")}
+    except Exception as exc:
+        out = {"ok": False, "task_id": task_id, "status": type(exc).__name__}
+    out.update(outbox_file=f"{OUTBOX}/{task_id}.md", outbox_dir=f"{OUTBOX}/{task_id}")
+    if names:
+        out.update(handoff_dir=handoff, files=names)
+    try:
+        with open(LEDGER, "a") as f:
+            f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "epoch": time.time(), "task": task[:300], "files": names, **out}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    files, wait = [], 0
+    while a and a[0].startswith("--"):
+        o = a.pop(0)
+        if o == "--file":
+            files.append(a.pop(0))
+        elif o == "--wait":
+            wait = int(a.pop(0))
+        elif o == "--no-deliver":   # old flag, now always silent
+            pass
+        else:
+            raise SystemExit(__doc__)
+    if not a:
+        raise SystemExit(__doc__)
+    print(json.dumps(submit(" ".join(a), files, wait), ensure_ascii=False))

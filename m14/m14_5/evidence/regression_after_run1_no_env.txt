@@ -1,0 +1,1997 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+.................................................FF......F.FF........... [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+...........................................................F......FF.... [ 50%]
+........................................................................ [ 53%]
+...............................................FF....................... [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+..........................................................F............. [ 65%]
+....................EEEEEEEEEEE.................F.........EEEEE.EE...... [ 67%]
+....F.............................................................EEEEEE [ 70%]
+EEEEEEEEEEEEEEEEEEEEEEE.FEEEEEEEFEEEEEEEssssssssssssssssssssssssssss.... [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+..................................s..........s.......................... [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+==================================== ERRORS ====================================
+__ ERROR collecting tests/test_p12_9_director_plan_maps_to_prefetch_draft.py ___
+ImportError while importing test module '/tmp/claude-1000/s/171840022526/scratchpad/wt/backend/tests/test_p12_9_director_plan_maps_to_prefetch_draft.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_p12_9_director_plan_maps_to_prefetch_draft.py:9: in <module>
+    import director_plan_validate as V  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'director_plan_validate'
+_ ERROR at setup of test_unvalidated_p10_set_is_refused_in_production_selection _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_unvalidated_p10_set_is_re0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_a_new_scene_clip2_selects_start_and_inherits_no_latent _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_a_new_scene_clip2_selects0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_b_same_scene_continue_loads_approved_canonical_parent _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_b_same_scene_continue_loa0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+____ ERROR at setup of test_c_speaker_fix_5ctx_path_injects_audio5_video22 _____
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_c_speaker_fix_5ctx_path_i0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_d_unapproved_parent_blocks_before_any_fake_prompt[candidate_rejected] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_d_unapproved_parent_block0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_d_unapproved_parent_blocks_before_any_fake_prompt[clip_not_accepted] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_d_unapproved_parent_block1')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_d_unapproved_parent_blocks_before_any_fake_prompt[no_canonical] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_d_unapproved_parent_block2')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_new_scene_id-extra0-START] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_prepared_prompt_matches_a0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_same_scene_id-extra1-CONTINUE] _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_prepared_prompt_matches_a1')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_slots_follow_reference_authority_and_outputs_avoid_canonical _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_slots_follow_reference_au0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+__ ERROR at setup of test_template_sha_mismatch_blocks_before_any_fake_prompt __
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_template_sha_mismatch_blo0')
+
+    @pytest.fixture()
+    def p10_template_root(tmp_path: Path) -> Path:
+        missing = [n for n in P10_FILES if not (P10_WORKFLOWS / n).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates missing: {missing}"
+E       AssertionError: BLOCKED: P10 production templates missing: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_1_studio_e2e_fake_comfyui.py:53: AssertionError
+_ ERROR at setup of test_all_p10_manifests_validate_against_production_templates _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_all_p10_manifests_validat0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_____ ERROR at setup of test_template_sha_pin_rejects_a_modified_template ______
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_template_sha_pin_rejects_0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_ ERROR at setup of test_new_scene_start_at_clip_gt_1_selects_start_and_builds_prompt _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_new_scene_start_at_clip_g0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+____ ERROR at setup of test_normal_continue_loads_approved_canonical_parent ____
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_normal_continue_loads_app0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_______ ERROR at setup of test_speaker_fix_retry_selects_audio_context_5 _______
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_speaker_fix_retry_selects0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_________ ERROR at setup of test_injector_rejects_non_n_minus_1_parent _________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_injector_rejects_non_n_mi0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+_ ERROR at setup of test_slot_numbers_come_from_reference_authority_not_position _
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_slot_numbers_come_from_re0')
+
+    @pytest.fixture()
+    def p10_root(tmp_path: Path) -> Path:
+        missing = [name for name in P10_FILES if not (P10_WORKFLOWS / name).is_file()]
+>       assert not missing, f"BLOCKED: P10 production templates not found in {P10_WORKFLOWS}: {missing}"
+E       AssertionError: BLOCKED: P10 production templates not found in /mnt/c/ai_projects/ai_workstation_migration/phase_qwen38_agent_macro1_2026-10-08/results/stage_f9_eight_hour_campaign_20261011_012000/results_f9_douda_audit_20261011/flash_next/p10/workflows: ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+E       assert not ['H3_LONGFORM_REF2VA_START_PRODUCTION.json', 'H3_LONGFORM_REF2VA_CONTINUE_PRODUCTION.json', 'H3_LONGFORM_REF2VA_SPEAKER_SWITCH_PRODUCTION.json']
+
+tests/test_p11_p10_workflow_integration.py:54: AssertionError
+______ ERROR at setup of test_attended_policy_values_and_hard_constraint _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ ERROR at setup of test_golden_baseline_would_be_stopped_by_attended_policy __
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw0] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw1] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw2] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw3] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw4] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____________ ERROR at setup of test_guard_immediate_conditions[kw5] ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_guard_sustained_psi_needs_the_full_window _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______________ ERROR at setup of test_guard_sustained_swapin_rate ______________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_guard_never_kills_only_interrupts ___________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[True-True-True-success-GUARD_STOPPED] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[True-False-True-success-RECOVERY_REQUIRED] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[False-None-False-success-SENSOR_FAILURE] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_classification[False-None-True-error-COMFY_ERROR] _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____ ERROR at setup of test_run_classification[False-None-True-success-OK] _____
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ ERROR at setup of test_guard_fired_run_is_never_valid_for_speed_in_source ___
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_confirm_interrupt_requires_idle_queue_and_stopped_job _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_confirm_interrupt_reports_unconfirmed_when_queue_never_converges _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__________ ERROR at setup of test_warm_without_seed_offset_is_refused __________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_cold_with_seed_offset_is_refused ____________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______ ERROR at setup of test_gpu_is_bound_by_bus_id_and_identity_checked ______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_sensor_errors_make_the_run_unsafe ___________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_sampling_gap_or_too_few_samples_is_unsafe _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_sampler_thread_records_exceptions_instead_of_hiding_them _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________________ ERROR at setup of test_stop_plan_never_kills _________________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___________ ERROR at setup of test_stop_plan_refuses_when_queue_busy ___________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_generated_launchers_have_no_pgrep_or_kill _______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+______ ERROR at setup of test_summary_contains_swapin_nvme_peak_and_mlock ______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_safety", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_1_runner_safety.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a8b2314f0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_____ ERROR at setup of test_cold_requires_a_process_that_has_run_nothing ______
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_first_job_of_a_fresh_process_can_never_be_called_warm _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+___ ERROR at setup of test_warm_needs_a_prior_successful_job_in_this_process ___
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______________ ERROR at setup of test_unknown_label_is_rejected _______________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_run_refuses_a_warm_label_on_a_fresh_process_before_submitting _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_diff_vs_golden_ignores_prefix_but_reports_a_seed_change _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_plan_output_is_labelled_as_plan_stage_and_names_the_planned_seed _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+____ ERROR at setup of test_reclassify_writes_notes_and_never_edits_summary ____
+
+    @pytest.fixture(scope="module")
+    def bench():
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench_evidence", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_2_runner_evidence.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a9ca38470>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__ ERROR at setup of test_each_variant_changes_exactly_one_thing_vs_baseline ___
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a96bf83e0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_baseline_flags_equal_the_golden_running_process_flags _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a96bf83e0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______________ ERROR at setup of test_flag_mismatch_is_detected _______________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a96bf83e0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_contradictory_combinations_are_documented_not_tested __
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a96bf83e0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+________ ERROR at setup of test_summarize_rows_peaks_and_throttle_time _________
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a96bf83e0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_warm_run_with_cached_sampler_is_flagged_invalid_for_speed _
+
+    @pytest.fixture(scope="module")
+    def bench():
+        # pynvml/psutil are only needed by the live Sampler; stub pynvml so import works anywhere.
+        sys.modules.setdefault("pynvml", types.ModuleType("pynvml"))
+        spec = importlib.util.spec_from_file_location("p12_bench", ROOT / "p12_bench.py")
+        mod = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(mod)
+
+tests/test_p12_bench_runner.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7b3a96bf83e0>
+path = '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+=================================== FAILURES ===================================
+___ test_segment2_candidate_persists_via_real_http_with_real_reference_media ___
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_segment2_candidate_persis0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a951d8e00>
+
+    def test_segment2_candidate_persists_via_real_http_with_real_reference_media(
+        tmp_path: Path, monkeypatch,
+    ) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+        _materialize_two_segment_plan(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id, clip1_id=clip1_id,
+        )
+    
+        import h3_studio.api.routes.planning as planning_module
+    
+        call_count = {"n": 0}
+    
+        class _CallCountingFakeProvider:
+            def __init__(self, *_args: object, **_kwargs: object) -> None:
+                call_count["n"] += 1
+                raise AssertionError("no full LLM planning call is expected for a known continuation segment")
+    
+        monkeypatch.setattr(planning_module, "LlamaCppProvider", _CallCountingFakeProvider)
+    
+        # Out of scope: standing up a real ComfyUI server. This bypasses only
+        # the offline node-graph validation convenience call, never Reference
+        # staging or any continuation-wiring logic.
+        async def _no_object_info(_request):
+            return None
+    
+        monkeypatch.setattr(planning_module, "_comfyui_object_info", _no_object_info)
+    
+        # Out of scope: real rendering (sec.17 -- no ComfyUI, no video
+        # generation). approve-and-continue's auto-next chain persists segment
+        # 2's Candidate FIRST (prepare_candidate_generation, the actual thing
+        # this test proves) and only submits to ComfyUI afterward -- stub the
+        # submission network call so this test never depends on (or attempts)
+        # a real render, without touching any part of Candidate persistence,
+        # Reference staging, or continuation wiring.
+        from h3_studio.integrations.comfyui.client import ComfyUIClient
+        from h3_studio.integrations.comfyui.types import PromptSubmission
+    
+        async def _fake_submit(self, workflow, *, client_id=None, extra_data=None):
+            return PromptSubmission(prompt_id=f"fake-{uuid.uuid4().hex[:8]}", queue_number=1)
+    
+        monkeypatch.setattr(ComfyUIClient, "submit", _fake_submit)
+    
+        with TestClient(application) as client:
+            result = _approve(client, cand1_id)
+    
+        assert call_count["n"] == 0
+        # "SUBMITTED" -- segment 2's Candidate was persisted and the (stubbed,
+        # sec.17) submission step ran; no real render was attempted.
+>       assert result.get("auto_next_status") == "SUBMITTED", result
+E       AssertionError: {'candidate_id': '0ee792a4-b7a5-4a1b-b591-1218bbe720af', 'clip_id': 'ca1b3f4a-62cd-45af-b5f3-aa964ed903cf', 'candidate_status': 'APPROVED', 'clip_status': 'ACCEPTED', ...}
+E       assert 'FAILED: 422:...zen_instance,' == 'SUBMITTED'
+E         
+E         - SUBMITTED
+E         + FAILED: 422: {'stage': 'CANDIDATE_PERSISTENCE', 'error_code': 'CANDIDATE_PERSIST_FAILED', 'message': "Candidate database persistence failed: 1 validation error for AutomaticClipPlanResponse\nstory_packet\n  Instance is frozen [type=frozen_instance,
+
+tests/test_lf2_r4t_f14d1r_http_continuation_persistence.py:146: AssertionError
+______________ test_rejected_middle_segment_reroll_and_completion ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_rejected_middle_segment_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a966cf9e0>
+
+    def test_rejected_middle_segment_reroll_and_completion(tmp_path: Path, monkeypatch) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+        _materialize_three_segment_plan(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id, clip1_id=clip1_id,
+        )
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            # 1. Approve segment 1 -> segment 2's Candidate A is prepared.
+            result1 = _approve(client, cand1_id)
+>           assert result1.get("auto_next_status") == "SUBMITTED", result1
+E           AssertionError: {'candidate_id': '7a90f34d-f256-4969-8856-afefc6c2ed52', 'clip_id': 'e10838f6-4a64-4ceb-a7dd-b59d92644823', 'candidate_status': 'APPROVED', 'clip_status': 'ACCEPTED', ...}
+E           assert 'FAILED: 422:...zen_instance,' == 'SUBMITTED'
+E             
+E             - SUBMITTED
+E             + FAILED: 422: {'stage': 'CANDIDATE_PERSISTENCE', 'error_code': 'CANDIDATE_PERSIST_FAILED', 'message': "Candidate database persistence failed: 1 validation error for AutomaticClipPlanResponse\nstory_packet\n  Instance is frozen [type=frozen_instance,
+
+tests/test_lf2_r4t_f14d1r_rejected_middle_segment.py:216: AssertionError
+__________________ test_two_speaker_three_clip_arc_end_to_end __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_two_speaker_three_clip_ar0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a96796360>
+
+    def test_two_speaker_three_clip_arc_end_to_end(tmp_path: Path, monkeypatch) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        turns = (
+            DialogueArcTurn(order=1, speaker_key="s1", text="Why did you not tell me?", semantic_point_id="p1"),
+            DialogueArcTurn(order=2, speaker_key="s2", text="I was afraid you would blame yourself.", semantic_point_id="p2"),
+            DialogueArcTurn(order=3, speaker_key="s2", text="I should have told you sooner."),
+        )
+        points = (
+            DialogueArcSemanticPoint(point_id="p1", description="Luca confronts Alberto", mandatory=True),
+            DialogueArcSemanticPoint(point_id="p2", description="Alberto explains", mandatory=True),
+        )
+        plan_id, arc = _materialize_arc(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id,
+            clip1_id=clip1_id, turns=turns, points=points,
+        )
+        assert arc.segment_count == 3, "fixture expects a 3-Clip arc"
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            result1 = _approve(client, cand1_id)
+>           assert result1.get("auto_next_status") == "SUBMITTED", result1
+E           AssertionError: {'candidate_id': '54b6abb1-6f46-45d2-8835-e291323bd79c', 'clip_id': '5e150c43-90ef-43ff-bfc2-746a25a2c4ad', 'candidate_status': 'APPROVED', 'clip_status': 'ACCEPTED', ...}
+E           assert 'FAILED: 422:...zen_instance,' == 'SUBMITTED'
+E             
+E             - SUBMITTED
+E             + FAILED: 422: {'stage': 'CANDIDATE_PERSISTENCE', 'error_code': 'CANDIDATE_PERSIST_FAILED', 'message': "Candidate database persistence failed: 1 validation error for AutomaticClipPlanResponse\nstory_packet\n  Instance is frozen [type=frozen_instance,
+
+tests/test_lf2_r4t_f14d2_arc_production.py:110: AssertionError
+_____ test_a_to_b_to_a_durable_materialization_with_segment_scoped_ending ______
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_a_to_b_to_a_durable_mater0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a8aaabc20>
+
+    def test_a_to_b_to_a_durable_materialization_with_segment_scoped_ending(tmp_path: Path, monkeypatch) -> None:
+        """LF2-R4T-F15-G producer->persistence->consumer proof for the exact
+        V4 A_TO_B_TO_A shape, through the real HTTP approve/materialize chain
+        (not just structural Arc validation): full Arc persists distinct from
+        the current segment; segment_count > 0; each materialized Clip's
+        expected_first_speaker/expected_last_speaker come from THAT segment's
+        own turn (never copied from the previous Clip -- P0-A-3); segment 2
+        materializes with zero LLM calls (never Qwen-rewritten); full Arc
+        speaker order survives as A, B, A end to end."""
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        turns = (
+            DialogueArcTurn(order=1, speaker_key="s1", text="Why did you not tell me?"),
+            DialogueArcTurn(order=2, speaker_key="s2", text="I was afraid you would blame yourself."),
+            DialogueArcTurn(order=3, speaker_key="s1", text="I understand that now."),
+        )
+        plan_id, arc = _materialize_arc(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id,
+            clip1_id=clip1_id, turns=turns,
+        )
+        assert arc.segment_count > 0
+        assert [t.speaker_key for t in turns] == ["s1", "s2", "s1"], "fixture must be genuine A-B-A"
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            result1 = _approve(client, cand1_id)
+>           assert result1.get("auto_next_status") == "SUBMITTED", result1
+E           AssertionError: {'candidate_id': '6850cf45-e80a-4c04-880a-dfa6c8024de7', 'clip_id': 'a0238f12-55e8-43f5-965f-b76f2841829a', 'candidate_status': 'APPROVED', 'clip_status': 'ACCEPTED', ...}
+E           assert 'FAILED: 422:...zen_instance,' == 'SUBMITTED'
+E             
+E             - SUBMITTED
+E             + FAILED: 422: {'stage': 'CANDIDATE_PERSISTENCE', 'error_code': 'CANDIDATE_PERSIST_FAILED', 'message': "Candidate database persistence failed: 1 validation error for AutomaticClipPlanResponse\nstory_packet\n  Instance is frozen [type=frozen_instance,
+
+tests/test_lf2_r4t_f14d2_arc_production.py:243: AssertionError
+_______________________ test_rejected_middle_arc_segment _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_rejected_middle_arc_segme0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a95e946e0>
+
+    def test_rejected_middle_arc_segment(tmp_path: Path, monkeypatch) -> None:
+        """The D1R rejected-middle-segment safety case, repeated inside a real
+        multi-turn arc: reject, reroll, approve, advance exactly once, complete."""
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        turns = (
+            DialogueArcTurn(order=1, speaker_key="s1", text="Why did you not tell me?", semantic_point_id="p1"),
+            DialogueArcTurn(order=2, speaker_key="s2", text="I was afraid you would blame yourself.", semantic_point_id="p2"),
+            DialogueArcTurn(order=3, speaker_key="s2", text="I should have told you sooner."),
+        )
+        points = (
+            DialogueArcSemanticPoint(point_id="p1", description="confront", mandatory=True),
+            DialogueArcSemanticPoint(point_id="p2", description="explain", mandatory=True),
+        )
+        plan_id, arc = _materialize_arc(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id,
+            clip1_id=clip1_id, turns=turns, points=points,
+        )
+        assert arc.segment_count == 3
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            _approve(client, cand1_id)
+    
+            with application.state.session_factory() as session:
+                segments = session.scalars(
+                    select(DialogueContinuationSegmentRecord)
+                    .where(DialogueContinuationSegmentRecord.plan_id == plan_id)
+                    .order_by(DialogueContinuationSegmentRecord.segment_index)
+                ).all()
+                seg2_clip_id = segments[1].clip_id
+                cand_a = session.scalar(select(Candidate).where(Candidate.clip_id == seg2_clip_id))
+>               cand_a_id = cand_a.id
+                            ^^^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'id'
+
+tests/test_lf2_r4t_f14d2_arc_production.py:329: AttributeError
+_______ test_reject_reroll_approve_sequence_matches_fresh_recomputation ________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_reject_reroll_approve_seq0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a8a67efc0>
+
+    def test_reject_reroll_approve_sequence_matches_fresh_recomputation(tmp_path: Path, monkeypatch) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        turns = (
+            DialogueArcTurn(order=1, speaker_key="s1", text="Where were you last night?"),
+            DialogueArcTurn(order=2, speaker_key="s2", text="I was at the harbor, thinking."),
+        )
+        plan_id, _arc = _materialize_arc(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id,
+            clip1_id=clip1_id, turns=turns,
+        )
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            allocation_before_approval = _allocate(application, episode_id)
+    
+            _approve(client, cand1_id)
+    
+            with application.state.session_factory() as session:
+                segments = session.scalars(
+                    select(DialogueContinuationSegmentRecord)
+                    .where(DialogueContinuationSegmentRecord.plan_id == plan_id)
+                    .order_by(DialogueContinuationSegmentRecord.segment_index)
+                ).all()
+                seg2_clip_id = segments[1].clip_id
+                cand_a = session.scalar(select(Candidate).where(Candidate.clip_id == seg2_clip_id))
+>               cand_a_id = cand_a.id
+                            ^^^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'id'
+
+tests/test_lf2_r4t_f14q3_runtime_rebalance_recomputed.py:77: AttributeError
+________ test_silent_segment_end_to_end_no_dialogue_and_runtime_counted ________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_silent_segment_end_to_end0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a8a5fa510>
+
+    def test_silent_segment_end_to_end_no_dialogue_and_runtime_counted(tmp_path: Path, monkeypatch) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        plan_id, arc = _materialize_arc(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id,
+            clip1_id=clip1_id, turns=_turns_with_silent_middle(),
+        )
+        assert arc.segment_count == 3, "spoken, silent, spoken"
+        assert arc.segments[1].is_silent is True
+        assert arc.segments[1].turns == ()
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            _approve(client, cand1_id)
+    
+            with application.state.session_factory() as session:
+                plan = session.get(DialogueContinuationPlanRecord, plan_id)
+                assert plan.status == "ACTIVE"
+                assert plan.current_segment_index == 2
+                segments = session.scalars(
+                    select(DialogueContinuationSegmentRecord)
+                    .where(DialogueContinuationSegmentRecord.plan_id == plan_id)
+                    .order_by(DialogueContinuationSegmentRecord.segment_index)
+                ).all()
+                silent_segment = segments[1]
+                assert silent_segment.dialogue_text == ""
+                seg2_clip_id = silent_segment.clip_id
+                cand2 = session.scalar(select(Candidate).where(Candidate.clip_id == seg2_clip_id))
+>               assert cand2 is not None
+E               assert None is not None
+
+tests/test_lf2_r4t_f14q3_silent_arc_beats.py:112: AssertionError
+_____________ test_silent_segment_reject_reroll_approval_lifecycle _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_silent_segment_reject_rer0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a8a424e00>
+
+    def test_silent_segment_reject_reroll_approval_lifecycle(tmp_path: Path, monkeypatch) -> None:
+        """Mirrors D1R's rejected-middle invariant exactly, but for a silent
+        segment: reject never advances the plan, never leaks as a source;
+        reroll stays on the same segment/obligation with no dialogue invented;
+        approval advances and becomes the real lineage source."""
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        plan_id, arc = _materialize_arc(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id,
+            clip1_id=clip1_id, turns=_turns_with_silent_middle(),
+        )
+        assert arc.segments[1].is_silent is True
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        with TestClient(application) as client:
+            _approve(client, cand1_id)
+    
+            with application.state.session_factory() as session:
+                segments = session.scalars(
+                    select(DialogueContinuationSegmentRecord)
+                    .where(DialogueContinuationSegmentRecord.plan_id == plan_id)
+                    .order_by(DialogueContinuationSegmentRecord.segment_index)
+                ).all()
+                seg2_clip_id = segments[1].clip_id
+                cand_a = session.scalar(select(Candidate).where(Candidate.clip_id == seg2_clip_id))
+>               cand_a_id = cand_a.id
+                            ^^^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'id'
+
+tests/test_lf2_r4t_f14q3_silent_arc_beats.py:186: AttributeError
+________ test_transient_phase_b_failure_retries_once_with_no_duplicate _________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_transient_phase_b_failure0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a898fa6c0>
+
+    def test_transient_phase_b_failure_retries_once_with_no_duplicate(
+        tmp_path: Path, monkeypatch
+    ) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+        # A pre-materialized continuation plan means Phase B resolves a KNOWN
+        # next segment -- no real LLM planning call needed, matching
+        # _no_llm_no_render's own precondition (its LlamaCppProvider fake
+        # raises if a full planning call is ever attempted).
+        _materialize_three_segment_plan(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id, clip1_id=clip1_id,
+        )
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        submit_calls = {"n": 0}
+    
+        async def _flaky_submit(self, workflow, *, client_id=None, extra_data=None):
+            submit_calls["n"] += 1
+            if submit_calls["n"] == 1:
+                raise _CodedError("COMFYUI_CONNECTION_REFUSED")
+            from h3_studio.integrations.comfyui.types import PromptSubmission
+    
+            return PromptSubmission(prompt_id=f"fake-{uuid.uuid4().hex[:8]}", queue_number=1)
+    
+        # Sanity: the fake error code really does classify as transient --
+        # otherwise this test would silently prove nothing.
+        assert classify_retry_disposition("COMFYUI_CONNECTION_REFUSED") == (
+            RetryDisposition.IMMEDIATE_TRANSIENT_RETRY
+        )
+    
+        # Override _no_llm_no_render's own (always-succeeding) submit fake with
+        # the flaky one for this test.
+        monkeypatch.setattr(ComfyUIClient, "submit", _flaky_submit)
+    
+        with TestClient(application) as client:
+            result = _approve(client, cand1_id)
+    
+>       assert submit_calls["n"] == 2, "exactly one immediate retry of the narrow submit path"
+E       AssertionError: exactly one immediate retry of the narrow submit path
+E       assert 0 == 2
+
+tests/test_lf2_r4t_f15g2_2_bounded_retry.py:86: AssertionError
+_______ test_deterministic_phase_b_failure_is_never_immediately_retried ________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_deterministic_phase_b_fai0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a897caf60>
+
+    def test_deterministic_phase_b_failure_is_never_immediately_retried(
+        tmp_path: Path, monkeypatch
+    ) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+        _materialize_three_segment_plan(
+            application, project_id=project_id, episode_id=episode_id, beat_id=beat_id, clip1_id=clip1_id,
+        )
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+    
+        submit_calls = {"n": 0}
+    
+        async def _always_fails(self, workflow, *, client_id=None, extra_data=None):
+            submit_calls["n"] += 1
+            raise _CodedError("DIALOGUE_DURATION_OVER_BUDGET")
+    
+        assert classify_retry_disposition("DIALOGUE_DURATION_OVER_BUDGET") == (
+            RetryDisposition.NON_RETRYABLE_SOFTWARE_OR_CONTRACT_FAILURE
+        )
+    
+        monkeypatch.setattr(ComfyUIClient, "submit", _always_fails)
+    
+        with TestClient(application) as client:
+            result = _approve(client, cand1_id)
+    
+>       assert submit_calls["n"] == 1, "a deterministic failure must never be immediately retried"
+E       AssertionError: a deterministic failure must never be immediately retried
+E       assert 0 == 1
+
+tests/test_lf2_r4t_f15g2_2_bounded_retry.py:133: AssertionError
+_____________________ test_discord_backend_status_endpoint _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_discord_backend_status_en0')
+
+    def test_discord_backend_status_endpoint(tmp_path: Path) -> None:
+        """GET /api/v1/backends/discord/status returns complete non-sensitive operational telemetry."""
+        app = _make_app(tmp_path)
+        client = TestClient(app)
+    
+        resp = client.get("/api/v1/backends/discord/status")
+        assert resp.status_code == 200
+        data = resp.json()
+    
+>       assert data["configured"] is True
+E       assert False is True
+
+tests/test_milestone5_discord_review.py:777: AssertionError
+______________ test_cydonia_asset_size_matches_disk_when_present _______________
+
+    def test_cydonia_asset_size_matches_disk_when_present() -> None:
+        m = LLMProfileRegistry.load_builtin().get(LLMRole.CREATIVE_WRITER)
+        path = Path(m.model.path)
+>       assert path.is_file(), f"BLOCKED: {path} not found"
+E       AssertionError: BLOCKED: /mnt/c/ai_models/language/llm/Cydonia-24B-v4.3-GGUF/TheDrummer_Cydonia-24B-v4.3-Q6_K_L.gguf not found
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/mnt/c/ai_models/language/llm/Cydonia-24B-v4.3-GGUF/TheDrummer_Cydonia-24B-v4.3-Q6_K_L.gguf').is_file
+
+tests/test_p11_llm_profile_contract.py:40: AssertionError
+_________ test_director_plan_runs_through_real_http_compiler_boundary __________
+
+tmp_path = PosixPath('/tmp/pytest-of-justin/pytest-97/test_director_plan_runs_throug0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b3a894dbf50>
+
+    def test_director_plan_runs_through_real_http_compiler_boundary(tmp_path: Path, monkeypatch) -> None:
+        application = _make_app_with_real_reference_media(tmp_path)
+        episode_id, beat_id, project_id = _seed_episode(application)
+        _install_real_reference_media(application, project_id)
+        with application.state.session_factory() as session:  # fixture data: this beat legitimately needs 6 Clips
+            from h3_studio.db.models import Beat
+    
+            beat_row = session.get(Beat, beat_id)
+            beat_row.max_clip_budget = 8
+            beat_row.target_clip_budget = max(beat_row.target_clip_budget, 6)
+            session.commit()
+        cand1_id = uuid.uuid4()
+        clip1_id = _seed_segment1_candidate(application, cand1_id, episode_id)
+    
+        proposal = CreativeDialogueProposal.model_validate(PROPOSAL)
+        res = compile_director_proposal(proposal, continuation_id="dir-http", duration_model=AdaptiveSpeechDurationModel(VoicePaceConfig()), first_clip_kind="START")
+        assert res.ok, res.errors
+        arc = res.arc_plan
+        with application.state.session_factory() as session:
+            record = materialize_director_plan(
+                session, res, project_id=project_id, episode_id=episode_id, beat_id=beat_id, dramatic_unit_id="unit-dir",
+                accepted_clip_count=0, beat_max_clip_budget=8,
+            )
+            seg1 = session.scalar(select(DialogueContinuationSegmentRecord).where(
+                DialogueContinuationSegmentRecord.plan_id == record.id, DialogueContinuationSegmentRecord.segment_index == 1))
+            seg1.clip_id = clip1_id
+            session.commit()
+            plan_id = record.id
+    
+        call_count = {"n": 0}
+        _no_llm_no_render(monkeypatch, call_count)
+        spec_texts: dict[int, list[str]] = {}
+        with TestClient(application) as client:
+            cand_id, clip_id = cand1_id, clip1_id
+            for idx in range(1, arc.segment_count + 1):
+                if arc.segments[idx - 1].is_silent:
+                    _mark_silent_speech_qc_clean(application, cand_id)
+                result = _approve(client, cand_id)
+                assert result.get("candidate_status") == "APPROVED", result
+                if idx < arc.segment_count:
+                    assert call_count["n"] == 0, "mid-arc segments must never need an LLM call"
+>                   assert result.get("auto_next_status") == "SUBMITTED", (idx, result)
+E                   AssertionError: (1, {'candidate_id': '46dbdc12-6595-4350-8599-f6ee5692b00d', 'clip_id': '3c65f3c6-53bd-4ac1-a217-ef72ad598392', 'candidate_status': 'APPROVED', 'clip_status': 'ACCEPTED', ...})
+E                   assert 'FAILED: 422:...zen_instance,' == 'SUBMITTED'
+E                     
+E                     - SUBMITTED
+E                     + FAILED: 422: {'stage': 'CANDIDATE_PERSISTENCE', 'error_code': 'CANDIDATE_PERSIST_FAILED', 'message': "Candidate database persistence failed: 1 validation error for AutomaticClipPlanResponse\nstory_packet\n  Instance is frozen [type=frozen_instance,
+
+tests/test_p12_13_director_http.py:88: AssertionError
+_______________________ test_p12_tools_pass_under_ai_env _______________________
+
+    def test_p12_tools_pass_under_ai_env():
+        assert AI_ENV_PY.is_file(), f"BLOCKED: {AI_ENV_PY} not found"
+        r = subprocess.run([str(AI_ENV_PY), "-m", "pytest", str(TESTS), "-q", "-p", "no:cacheprovider"],
+                           capture_output=True, text=True, timeout=300)
+>       assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-1000:]
+E       AssertionError: 
+E         no tests ran in 0.00s
+E         ERROR: file or directory not found: /tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/tests
+E         
+E         
+E       assert 4 == 0
+E        +  where 4 = CompletedProcess(args=['/home/justin/miniconda3/envs/ai_env/bin/python', '-m', 'pytest', '/tmp/claude-1000/s/171840022...', stderr='ERROR: file or directory not found: /tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/tests\n\n').returncode
+
+tests/test_p12_1_tools_via_ai_env.py:19: AssertionError
+___________ test_run_source_reports_effective_seed_and_comparability ___________
+
+    def test_run_source_reports_effective_seed_and_comparability():
+>       src = (ROOT / "p12_bench.py").read_text()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_p12_2_runner_evidence.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/171840022526/scratchpad/wt/benchmarks/p12/p12_bench.py'
+
+/home/justin/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/claude-1000/s/171840022526/scratchpad/wt/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_lf2_r4t_f14b3_2_approval_wiring.py: 6 warnings
+tests/test_lf2_r4t_f14b3_3_planner_roundtrip.py: 5 warnings
+tests/test_lf2_r4t_f14b3_4_autonomous_qc.py: 12 warnings
+tests/test_lf2_r4t_f14c1_zero_live_effect.py: 4 warnings
+tests/test_lf2_r4t_f14c2_live_path_on_off.py: 1 warning
+tests/test_lf2_r4t_f14d1_dialogue_continuation_live.py: 1 warning
+tests/test_lf2_r4t_f14d1r_http_continuation_persistence.py: 1 warning
+tests/test_lf2_r4t_f14d1r_rejected_middle_segment.py: 1 warning
+tests/test_lf2_r4t_f14d2_arc_production.py: 4 warnings
+tests/test_lf2_r4t_f14q3_runtime_rebalance_recomputed.py: 1 warning
+tests/test_lf2_r4t_f14q3_silent_arc_beats.py: 2 warnings
+tests/test_lf2_r4t_f15a_recovery_integration.py: 1 warning
+tests/test_lf2_r4t_f15d_storymemory_proposal.py: 3 warnings
+tests/test_lf2_r4t_f15g2_2_bounded_retry.py: 2 warnings
+tests/test_lf2_r4t_f9_contracts.py: 2 warnings
+tests/test_m14_5_qc_gate.py: 4 warnings
+tests/test_milestone5_discord_review.py: 1 warning
+tests/test_p12_13_director_http.py: 1 warning
+tests/test_pr5b_r4_final_frame_extraction.py: 1 warning
+  /tmp/claude-1000/s/171840022526/scratchpad/wt/backend/src/h3_studio/production/continuous_production.py:759: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    prepared = await auto_prepare_next_candidate(episode_id, payload, request)
+
+tests/test_lf2_r4t_f15b_advance_preflight.py::test_feasible_episode_preflight_recorded_and_advance_proceeds
+tests/test_lf2_r4t_f15b_advance_preflight.py::test_feasible_preflight_evidence_survives_downstream_planner_failure
+tests/test_lf2_r4t_f15c_advance_reserve_integration.py::test_advance_preflight_automatically_reflects_configured_reserve
+tests/test_lf2_r4t_f15c_advance_reserve_integration.py::test_advance_preflight_default_zero_reserve_matches_pre_f15c_baseline
+  /tmp/claude-1000/s/171840022526/scratchpad/wt/backend/src/h3_studio/api/routes/pipeline.py:1478: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    prepared = await auto_prepare_next_candidate(
+
+tests/test_milestone3_review_automation.py::test_approve_candidate_requires_ending_confirmation
+tests/test_pr5b_r7_prepared_workflow_parity.py::test_explicit_unknown_profile_id_rejected
+tests/test_preflight_safety.py::test_failed_preparation_does_not_persist_candidate
+tests/test_review_ux_closure.py::test_critical_false_checklist_blocks_approval
+  /tmp/claude-1000/s/171840022526/scratchpad/wt/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py:345: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    return await dependant.call(**values)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_lf2_r4t_f14d1r_http_continuation_persistence.py::test_segment2_candidate_persists_via_real_http_with_real_reference_media
+FAILED tests/test_lf2_r4t_f14d1r_rejected_middle_segment.py::test_rejected_middle_segment_reroll_and_completion
+FAILED tests/test_lf2_r4t_f14d2_arc_production.py::test_two_speaker_three_clip_arc_end_to_end
+FAILED tests/test_lf2_r4t_f14d2_arc_production.py::test_a_to_b_to_a_durable_materialization_with_segment_scoped_ending
+FAILED tests/test_lf2_r4t_f14d2_arc_production.py::test_rejected_middle_arc_segment
+FAILED tests/test_lf2_r4t_f14q3_runtime_rebalance_recomputed.py::test_reject_reroll_approve_sequence_matches_fresh_recomputation
+FAILED tests/test_lf2_r4t_f14q3_silent_arc_beats.py::test_silent_segment_end_to_end_no_dialogue_and_runtime_counted
+FAILED tests/test_lf2_r4t_f14q3_silent_arc_beats.py::test_silent_segment_reject_reroll_approval_lifecycle
+FAILED tests/test_lf2_r4t_f15g2_2_bounded_retry.py::test_transient_phase_b_failure_retries_once_with_no_duplicate
+FAILED tests/test_lf2_r4t_f15g2_2_bounded_retry.py::test_deterministic_phase_b_failure_is_never_immediately_retried
+FAILED tests/test_milestone5_discord_review.py::test_discord_backend_status_endpoint
+FAILED tests/test_p11_llm_profile_contract.py::test_cydonia_asset_size_matches_disk_when_present
+FAILED tests/test_p12_13_director_http.py::test_director_plan_runs_through_real_http_compiler_boundary
+FAILED tests/test_p12_1_tools_via_ai_env.py::test_p12_tools_pass_under_ai_env
+FAILED tests/test_p12_2_runner_evidence.py::test_run_source_reports_effective_seed_and_comparability
+ERROR tests/test_p12_9_director_plan_maps_to_prefetch_draft.py
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_unvalidated_p10_set_is_refused_in_production_selection
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_a_new_scene_clip2_selects_start_and_inherits_no_latent
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_b_same_scene_continue_loads_approved_canonical_parent
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_c_speaker_fix_5ctx_path_injects_audio5_video22
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_d_unapproved_parent_blocks_before_any_fake_prompt[candidate_rejected]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_d_unapproved_parent_blocks_before_any_fake_prompt[clip_not_accepted]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_d_unapproved_parent_blocks_before_any_fake_prompt[no_canonical]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_new_scene_id-extra0-START]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_prepared_prompt_matches_authoritative_comfyui_schema[clip2_same_scene_id-extra1-CONTINUE]
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_slots_follow_reference_authority_and_outputs_avoid_canonical
+ERROR tests/test_p11_1_studio_e2e_fake_comfyui.py::test_template_sha_mismatch_blocks_before_any_fake_prompt
+ERROR tests/test_p11_p10_workflow_integration.py::test_all_p10_manifests_validate_against_production_templates
+ERROR tests/test_p11_p10_workflow_integration.py::test_template_sha_pin_rejects_a_modified_template
+ERROR tests/test_p11_p10_workflow_integration.py::test_new_scene_start_at_clip_gt_1_selects_start_and_builds_prompt
+ERROR tests/test_p11_p10_workflow_integration.py::test_normal_continue_loads_approved_canonical_parent
+ERROR tests/test_p11_p10_workflow_integration.py::test_speaker_fix_retry_selects_audio_context_5
+ERROR tests/test_p11_p10_workflow_integration.py::test_injector_rejects_non_n_minus_1_parent
+ERROR tests/test_p11_p10_workflow_integration.py::test_slot_numbers_come_from_reference_authority_not_position
+ERROR tests/test_p12_1_runner_safety.py::test_attended_policy_values_and_hard_constraint
+ERROR tests/test_p12_1_runner_safety.py::test_golden_baseline_would_be_stopped_by_attended_policy
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw0]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw1]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw2]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw3]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw4]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_immediate_conditions[kw5]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_sustained_psi_needs_the_full_window
+ERROR tests/test_p12_1_runner_safety.py::test_guard_sustained_swapin_rate - F...
+ERROR tests/test_p12_1_runner_safety.py::test_guard_never_kills_only_interrupts
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[True-True-True-success-GUARD_STOPPED]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[True-False-True-success-RECOVERY_REQUIRED]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[False-None-False-success-SENSOR_FAILURE]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[False-None-True-error-COMFY_ERROR]
+ERROR tests/test_p12_1_runner_safety.py::test_run_classification[False-None-True-success-OK]
+ERROR tests/test_p12_1_runner_safety.py::test_guard_fired_run_is_never_valid_for_speed_in_source
+ERROR tests/test_p12_1_runner_safety.py::test_confirm_interrupt_requires_idle_queue_and_stopped_job
+ERROR tests/test_p12_1_runner_safety.py::test_confirm_interrupt_reports_unconfirmed_when_queue_never_converges
+ERROR tests/test_p12_1_runner_safety.py::test_warm_without_seed_offset_is_refused
+ERROR tests/test_p12_1_runner_safety.py::test_cold_with_seed_offset_is_refused
+ERROR tests/test_p12_1_runner_safety.py::test_gpu_is_bound_by_bus_id_and_identity_checked
+ERROR tests/test_p12_1_runner_safety.py::test_sensor_errors_make_the_run_unsafe
+ERROR tests/test_p12_1_runner_safety.py::test_sampling_gap_or_too_few_samples_is_unsafe
+ERROR tests/test_p12_1_runner_safety.py::test_sampler_thread_records_exceptions_instead_of_hiding_them
+ERROR tests/test_p12_1_runner_safety.py::test_stop_plan_never_kills - FileNot...
+ERROR tests/test_p12_1_runner_safety.py::test_stop_plan_refuses_when_queue_busy
+ERROR tests/test_p12_1_runner_safety.py::test_generated_launchers_have_no_pgrep_or_kill
+ERROR tests/test_p12_1_runner_safety.py::test_summary_contains_swapin_nvme_peak_and_mlock
+ERROR tests/test_p12_2_runner_evidence.py::test_cold_requires_a_process_that_has_run_nothing
+ERROR tests/test_p12_2_runner_evidence.py::test_first_job_of_a_fresh_process_can_never_be_called_warm
+ERROR tests/test_p12_2_runner_evidence.py::test_warm_needs_a_prior_successful_job_in_this_process
+ERROR tests/test_p12_2_runner_evidence.py::test_unknown_label_is_rejected - F...
+ERROR tests/test_p12_2_runner_evidence.py::test_run_refuses_a_warm_label_on_a_fresh_process_before_submitting
+ERROR tests/test_p12_2_runner_evidence.py::test_diff_vs_golden_ignores_prefix_but_reports_a_seed_change
+ERROR tests/test_p12_2_runner_evidence.py::test_plan_output_is_labelled_as_plan_stage_and_names_the_planned_seed
+ERROR tests/test_p12_2_runner_evidence.py::test_reclassify_writes_notes_and_never_edits_summary
+ERROR tests/test_p12_bench_runner.py::test_each_variant_changes_exactly_one_thing_vs_baseline
+ERROR tests/test_p12_bench_runner.py::test_baseline_flags_equal_the_golden_running_process_flags
+ERROR tests/test_p12_bench_runner.py::test_flag_mismatch_is_detected - FileNo...
+ERROR tests/test_p12_bench_runner.py::test_contradictory_combinations_are_documented_not_tested
+ERROR tests/test_p12_bench_runner.py::test_summarize_rows_peaks_and_throttle_time
+ERROR tests/test_p12_bench_runner.py::test_warm_run_with_cached_sampler_is_flagged_invalid_for_speed
+15 failed, 2438 passed, 30 skipped, 62 warnings, 62 errors in 122.12s (0:02:02)

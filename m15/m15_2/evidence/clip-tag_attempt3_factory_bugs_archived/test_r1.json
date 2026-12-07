@@ -1,0 +1,71 @@
+{
+ "verdict": "FAIL",
+ "round": 1,
+ "ts": "2026-12-07 23:44:15",
+ "snapshot": [
+  [
+   "/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   2,
+   2682226,
+   0
+  ],
+  [
+   "/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors",
+   "direct-ro",
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 1,
+   "stdout": "harbor_empty_plate.png: harbor(0.0214), port(0.0212), city(0.0204), dock(0.0202), pier(0.02)\nkitchen_night_plate.png: kitchen(0.0214), night(0.0212), restaurant(0.0212), cafe(0.0207), day(0.0199)\n",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/tool_factory/clip-tag/code/tool.py\", line 173, in <module>\n    main()\n  File \"/work/tool_factory/clip-tag/code/tool.py\", line 164, in main\n    with open(out_file, \"w\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 30] Read-only file system: '/mnt/c/ai_projects/agent_work/tool_out/clip-tag/tags.json'\n",
+   "seconds": 3.787,
+   "peak_rss_kb": 1923904,
+   "memavail_before_kb": 41210908,
+   "memavail_after_kb": 40798180,
+   "vram_mib_before": 956,
+   "vram_mib_after": 956,
+   "lease": "BATCH held by factory (GPU_LEASE_ACTIVE=1)",
+   "out_files": [],
+   "text": "harbor_empty_plate.png: harbor(0.0214), port(0.0212), city(0.0204), dock(0.0202), pier(0.02)\nkitchen_night_plate.png: kitchen(0.0214), night(0.0212), restaurant(0.0212), cafe(0.0207), day(0.0199)\n",
+   "label": "pos1",
+   "cmd": "--input-dir /work/tool_factory/clip-tag/snap/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   "verdict": "FAIL",
+   "problems": [
+    "結束碼 1，預期 0"
+   ]
+  },
+  {
+   "rc": 1,
+   "stdout": "harbor_empty_plate.png: harbor(0.0214), port(0.0212), city(0.0204), dock(0.0202), pier(0.02)\nkitchen_night_plate.png: kitchen(0.0214), night(0.0212), restaurant(0.0212), cafe(0.0207), day(0.0199)\n",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/tool_factory/clip-tag/code/tool.py\", line 173, in <module>\n    main()\n  File \"/work/tool_factory/clip-tag/code/tool.py\", line 164, in main\n    with open(out_file, \"w\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 30] Read-only file system: '/mnt/c/ai_projects/agent_work/tool_out/clip-tag/tags.json'\n",
+   "seconds": 3.069,
+   "peak_rss_kb": 1923928,
+   "memavail_before_kb": 40838248,
+   "memavail_after_kb": 40847212,
+   "vram_mib_before": 956,
+   "vram_mib_after": 956,
+   "lease": "BATCH held by factory (GPU_LEASE_ACTIVE=1)",
+   "out_files": [],
+   "text": "harbor_empty_plate.png: harbor(0.0214), port(0.0212), city(0.0204), dock(0.0202), pier(0.02)\nkitchen_night_plate.png: kitchen(0.0214), night(0.0212), restaurant(0.0212), cafe(0.0207), day(0.0199)\n",
+   "label": "neg1",
+   "cmd": "--input-dir /work/tool_factory/clip-tag/snap/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/",
+   "verdict": "FAIL",
+   "problems": [
+    "結束碼 1，預期 0"
+   ]
+  }
+ ],
+ "mutants": [
+  {
+   "id": "person_image",
+   "desc": "輸入資料夾多放一張有人物的圖（tf_mutant_f991c789.png）",
+   "caught": false,
+   "why": "輸出沒有提到 tf_mutant_f991c789.png",
+   "rc": 1,
+   "output_tail": ""
+  }
+ ],
+ "seconds": 25.9
+}

@@ -1,0 +1,728 @@
+{
+ "ep7_c1": {
+  "label": "EP7c1#79(base,H3-path)",
+  "clip_spec": {
+   "purpose": "deliver one short line of dialogue at a controlled pace",
+   "story_intent": "Luca turns to Alberto and speaks one short line at the harbor rail.",
+   "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+   "continuity": "Establishing two-shot, harbor setting.",
+   "camera": "Medium two-shot, camera holds steady on both characters",
+   "actions": "Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating.",
+   "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+   "music_intent": null,
+   "ending_state": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+   "planned_ending_state": {
+    "description": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+    "character_states": {
+     "luca": {
+      "subject_index": 1,
+      "character_label": "luca",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     },
+     "alberto": {
+      "subject_index": 2,
+      "character_label": "alberto",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     }
+    },
+    "environment_state": {
+     "time_of_day": null,
+     "lighting_phase": null,
+     "location": null,
+     "sub_location": null,
+     "scene_continuity_mode": "SAME_SCENE",
+     "weather": null,
+     "source": "SCENE_BEAT_AUTHORITY",
+     "future_arc_excluded_from_current_prompt": true,
+     "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+    },
+    "camera_state": {
+     "description": "Medium two-shot, camera holds steady on both characters"
+    },
+    "story_state": {
+     "purpose": "deliver one short line of dialogue at a controlled pace",
+     "expected_ending": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+     "beat_events_proposed": [],
+     "act_id": "64bbb8dc-0f04-4f9c-a5c2-3e8cc33f1cf4",
+     "scene_id": "2bd0cad8-871e-40cb-b99b-226b0a534555",
+     "beat_id": "ce04594a-ba07-42e8-b498-1cd25d561376"
+    },
+    "continuity_notes": "Establishing two-shot, harbor setting.",
+    "speaker_boundary": {
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "active_speaker_at_boundary": null,
+     "silent_tail_seconds": 0.6,
+     "all_mouths_closed_at_boundary": true
+    }
+   },
+   "bindings": [
+    {
+     "speaker_key": "s1",
+     "subject_index": 1,
+     "character_label": "luca",
+     "subject_id": null,
+     "subject_key": null,
+     "entity_id": null,
+     "entity_key": null,
+     "speaker_id": null,
+     "picture_slot_indexes": [
+      1
+     ],
+     "audio_slot_index": 1
+    },
+    {
+     "speaker_key": "s2",
+     "subject_index": 2,
+     "character_label": "alberto",
+     "subject_id": null,
+     "subject_key": null,
+     "entity_id": null,
+     "entity_key": null,
+     "speaker_id": null,
+     "picture_slot_indexes": [
+      2
+     ],
+     "audio_slot_index": 2
+    }
+   ],
+   "present_subject_keys": [
+    "s1",
+    "s2"
+   ],
+   "dialogue_turns": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "text": "I finally saw it myself.",
+     "language": "English",
+     "delivery": [],
+     "delivery_intent": "FAST_URGENT",
+     "subtext": null,
+     "performance_intent": "",
+     "listener_behavior": "",
+     "relationship_delta_target": "",
+     "body_action": "",
+     "line_id": null,
+     "utterance_state": "COMPLETE",
+     "interrupts_turn_order": null,
+     "boundary_hint": null
+    }
+   ],
+   "intentional_vocal_events": [],
+   "speech_contract": {
+    "mode": "DIALOGUE",
+    "dialogue_turns": [
+     {
+      "order": 1,
+      "speaker_key": "s1",
+      "text": "I finally saw it myself.",
+      "line_id": null,
+      "delivery": [],
+      "delivery_intent": "FAST_URGENT",
+      "handoff_silence_seconds": 0.0
+     }
+    ],
+    "active_speakers": [
+     "s1"
+    ],
+    "intentional_vocal_events": [],
+    "ambience_events": [
+     "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair."
+    ],
+    "foley_events": []
+   },
+   "clip_mode": "ACTION",
+   "first_speaker": "s1",
+   "last_speaker": "s1",
+   "silent_tail_seconds": 0.6,
+   "silent_head_seconds": 0.2,
+   "auxiliary_audio_slots": [],
+   "allowed_video_audio_slots": [],
+   "schema_version": "r4t-f7-executable-v1",
+   "beat_events_advanced": [],
+   "emotional_goal": null,
+   "relationship_change": null,
+   "information_change": null,
+   "subtext": null,
+   "beat_event_ids": [],
+   "proposed_memory_deltas": [],
+   "scene_director_plan": {
+    "visual_objective": "deliver one short line of dialogue at a controlled pace",
+    "coverage_strategy": "Keep the current story action readable in one deliberate composition.",
+    "shot_rhythm": "",
+    "camera_style": "Medium two-shot, camera holds steady on both characters",
+    "reaction_coverage": "",
+    "spatial_continuity_guidance": "Establishing two-shot, harbor setting.",
+    "environment_lighting_continuity": "",
+    "transition_language": "Preserve the authorized transition into and out of this Clip.",
+    "axis_guidance": ""
+   },
+   "shot_intent": {
+    "shot_purpose": "COVERAGE",
+    "shot_size": "UNSPECIFIED",
+    "camera_angle": "UNSPECIFIED",
+    "start_framing": "Medium two-shot, camera holds steady on both characters",
+    "end_framing": "Medium two-shot, camera holds steady on both characters",
+    "camera_movement": "STATIC",
+    "movement_direction": "",
+    "movement_speed": "STILL",
+    "movement_target": "",
+    "subjects_framed": [],
+    "reaction_or_coverage_purpose": "",
+    "transition_in": "CONTINUOUS",
+    "transition_out": "CONTINUOUS",
+    "continuity_notes": "Establishing two-shot, harbor setting."
+   },
+   "spatial_blocking": [],
+   "scheduled_event_ids": [],
+   "progression_mode": "ADVANCE"
+  },
+  "effective_new_footage_sec": 5.166667,
+  "speaker_audio_tags": {
+   "s1": "<Audio 1>",
+   "s2": "<Audio 2>"
+  },
+  "before_text": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[reference generation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, harbor setting.\n\ndetailed_description:\nDramatic objective: deliver one short line of dialogue at a controlled pace Luca turns to Alberto and speaks one short line at the harbor rail.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: deliver one short line of dialogue at a controlled pace; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Luca finishes speaking, mouth closes; both remain quietly at the rail..  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects begin with lips naturally closed and no speech.\n0.20s-1.56s: Continued physical lead-in before speaking: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects remain silent with closed lips.\n1.56s-3.20s: (delivery: speaking this single line quickly and urgently, then stopping at once) <Subject 1> (S1) <Audio 1> says: <d>[English] I finally saw it myself.</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n3.20s-5.17s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Luca finishes speaking, mouth closes; both remain quietly at the rail. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A"
+ },
+ "ep5_c1": {
+  "label": "EP5c1#2",
+  "clip_spec": {
+   "purpose": "deliver one short line of dialogue at a controlled pace",
+   "story_intent": "Luca turns to Alberto and speaks one short line at the harbor rail.",
+   "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+   "continuity": "Establishing two-shot, harbor setting.",
+   "camera": "Medium two-shot, camera holds steady on both characters",
+   "actions": "Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating.",
+   "audio": "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.",
+   "music_intent": null,
+   "ending_state": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+   "planned_ending_state": {
+    "description": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+    "character_states": {
+     "luca": {
+      "subject_index": 1,
+      "character_label": "luca",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     },
+     "alberto": {
+      "subject_index": 2,
+      "character_label": "alberto",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     }
+    },
+    "environment_state": {
+     "time_of_day": null,
+     "lighting_phase": null,
+     "location": null,
+     "sub_location": null,
+     "scene_continuity_mode": "SAME_SCENE",
+     "weather": null,
+     "source": "SCENE_BEAT_AUTHORITY",
+     "future_arc_excluded_from_current_prompt": true,
+     "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+    },
+    "camera_state": {
+     "description": "Medium two-shot, camera holds steady on both characters"
+    },
+    "story_state": {
+     "purpose": "deliver one short line of dialogue at a controlled pace",
+     "expected_ending": "Luca finishes speaking, mouth closes; both remain quietly at the rail.",
+     "beat_events_proposed": [],
+     "act_id": "363fcec0-7d36-40bd-aeee-8f899253a51d",
+     "scene_id": "ff8a99d6-df1d-48d6-b602-3f7defa2c060",
+     "beat_id": "55ffc5e4-c2aa-443f-9c1f-4e0e3cf934d1"
+    },
+    "continuity_notes": "Establishing two-shot, harbor setting.",
+    "speaker_boundary": {
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "active_speaker_at_boundary": null,
+     "silent_tail_seconds": 0.6,
+     "all_mouths_closed_at_boundary": true
+    }
+   },
+   "bindings": [
+    {
+     "speaker_key": "s1",
+     "subject_index": 1,
+     "character_label": "luca",
+     "subject_id": null,
+     "subject_key": null,
+     "entity_id": null,
+     "entity_key": null,
+     "speaker_id": null,
+     "picture_slot_indexes": [
+      1
+     ],
+     "audio_slot_index": 1
+    },
+    {
+     "speaker_key": "s2",
+     "subject_index": 2,
+     "character_label": "alberto",
+     "subject_id": null,
+     "subject_key": null,
+     "entity_id": null,
+     "entity_key": null,
+     "speaker_id": null,
+     "picture_slot_indexes": [
+      2
+     ],
+     "audio_slot_index": 2
+    }
+   ],
+   "present_subject_keys": [
+    "s1",
+    "s2"
+   ],
+   "dialogue_turns": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "text": "I finally saw it myself.",
+     "language": "English",
+     "delivery": [],
+     "delivery_intent": "SLOW_DELIBERATE",
+     "subtext": null,
+     "performance_intent": "",
+     "listener_behavior": "",
+     "relationship_delta_target": "",
+     "body_action": "",
+     "line_id": null,
+     "utterance_state": "COMPLETE",
+     "interrupts_turn_order": null,
+     "boundary_hint": null
+    }
+   ],
+   "intentional_vocal_events": [],
+   "speech_contract": {
+    "mode": "DIALOGUE",
+    "dialogue_turns": [
+     {
+      "order": 1,
+      "speaker_key": "s1",
+      "text": "I finally saw it myself.",
+      "line_id": null,
+      "delivery": [],
+      "delivery_intent": "SLOW_DELIBERATE",
+      "handoff_silence_seconds": 0.0
+     }
+    ],
+    "active_speakers": [
+     "s1"
+    ],
+    "intentional_vocal_events": [],
+    "ambience_events": [
+     "Gentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair."
+    ],
+    "foley_events": []
+   },
+   "clip_mode": "ACTION",
+   "first_speaker": "s1",
+   "last_speaker": "s1",
+   "silent_tail_seconds": 0.6,
+   "silent_head_seconds": 0.2,
+   "auxiliary_audio_slots": [],
+   "allowed_video_audio_slots": [],
+   "schema_version": "r4t-f7-executable-v1",
+   "beat_events_advanced": [],
+   "emotional_goal": null,
+   "relationship_change": null,
+   "information_change": null,
+   "subtext": null,
+   "beat_event_ids": [],
+   "proposed_memory_deltas": [],
+   "scene_director_plan": {
+    "visual_objective": "deliver one short line of dialogue at a controlled pace",
+    "coverage_strategy": "Keep the current story action readable in one deliberate composition.",
+    "shot_rhythm": "",
+    "camera_style": "Medium two-shot, camera holds steady on both characters",
+    "reaction_coverage": "",
+    "spatial_continuity_guidance": "Establishing two-shot, harbor setting.",
+    "environment_lighting_continuity": "",
+    "transition_language": "Preserve the authorized transition into and out of this Clip.",
+    "axis_guidance": ""
+   },
+   "shot_intent": {
+    "shot_purpose": "COVERAGE",
+    "shot_size": "UNSPECIFIED",
+    "camera_angle": "UNSPECIFIED",
+    "start_framing": "Medium two-shot, camera holds steady on both characters",
+    "end_framing": "Medium two-shot, camera holds steady on both characters",
+    "camera_movement": "STATIC",
+    "movement_direction": "",
+    "movement_speed": "STILL",
+    "movement_target": "",
+    "subjects_framed": [],
+    "reaction_or_coverage_purpose": "",
+    "transition_in": "CONTINUOUS",
+    "transition_out": "CONTINUOUS",
+    "continuity_notes": "Establishing two-shot, harbor setting."
+   },
+   "spatial_blocking": [],
+   "scheduled_event_ids": [],
+   "progression_mode": "ADVANCE"
+  },
+  "effective_new_footage_sec": 5.166667,
+  "speaker_audio_tags": {
+   "s1": "<Audio 1>",
+   "s2": "<Audio 2>"
+  },
+  "before_text": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[reference generation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, harbor setting.\n\ndetailed_description:\nDramatic objective: deliver one short line of dialogue at a controlled pace Luca turns to Alberto and speaks one short line at the harbor rail.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca turns his head slightly toward Alberto and speaks; Alberto listens attentively, mouth closed, without articulating. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: deliver one short line of dialogue at a controlled pace; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Luca finishes speaking, mouth closes; both remain quietly at the rail..  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects begin with lips naturally closed and no speech.\n0.20s-1.22s: Continued physical lead-in before speaking: Luca turns his head slightly toward Alberto and gesturing silently; Alberto listens attentively, mouth closed, without articulating. All visible subjects remain silent with closed lips.\n1.22s-3.55s: (delivery: speaking slowly and deliberately) <Subject 1> (S1) <Audio 1> says: <d>[English] I finally saw it myself.</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n3.55s-5.17s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Luca finishes speaking, mouth closes; both remain quietly at the rail. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A"
+ },
+ "ep1_c2": {
+  "label": "EP1c2#4",
+  "clip_spec": {
+   "purpose": "reveal",
+   "story_intent": "Luca answers Alberto's question with an enthusiastic exclamation; Alberto listens in silence.",
+   "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look.",
+   "continuity": "Establishing two-shot, same harbor setting.",
+   "camera": "Medium two-shot, camera holds steady on both characters",
+   "actions": "Luca gestures with enthusiasm as he answers; Alberto listens silently with a closed mouth.",
+   "audio": "Gentle harbor ambience, distant water lap, warm evening breeze.",
+   "ending_state": "Both characters stand quietly with closed mouths, looking towards the distance.",
+   "planned_ending_state": {
+    "description": "Both characters stand quietly with closed mouths, looking towards the distance.",
+    "character_states": {
+     "luca": {
+      "subject_index": 1,
+      "character_label": "luca",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     },
+     "alberto": {
+      "subject_index": 2,
+      "character_label": "alberto",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     }
+    },
+    "environment_state": {
+     "time_of_day": null,
+     "lighting_phase": null,
+     "location": null,
+     "sub_location": null,
+     "scene_continuity_mode": "SAME_SCENE",
+     "weather": null,
+     "source": "SCENE_BEAT_AUTHORITY",
+     "future_arc_excluded_from_current_prompt": true,
+     "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+    },
+    "camera_state": {
+     "description": "Medium two-shot, camera holds steady on both characters"
+    },
+    "story_state": {
+     "purpose": "reveal",
+     "expected_ending": "Both characters stand quietly with closed mouths, looking towards the distance.",
+     "beat_events_proposed": [],
+     "act_id": "73e4ae3a-955c-40c9-a524-ec2e432cea25",
+     "scene_id": "13c587e1-54ff-447a-bc0c-063d971664d0",
+     "beat_id": "a5b79f27-8a15-45ea-a7a0-3f6b1744d0b6"
+    },
+    "continuity_notes": "Establishing two-shot, same harbor setting.",
+    "speaker_boundary": {
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "active_speaker_at_boundary": null,
+     "silent_tail_seconds": 0.6,
+     "all_mouths_closed_at_boundary": true
+    }
+   },
+   "bindings": [
+    {
+     "speaker_key": "s1",
+     "subject_index": 1,
+     "character_label": "luca",
+     "subject_id": null,
+     "subject_key": null,
+     "entity_id": null,
+     "entity_key": null,
+     "speaker_id": null,
+     "picture_slot_indexes": [
+      1
+     ],
+     "audio_slot_index": 1
+    },
+    {
+     "speaker_key": "s2",
+     "subject_index": 2,
+     "character_label": "alberto",
+     "subject_id": null,
+     "subject_key": null,
+     "entity_id": null,
+     "entity_key": null,
+     "speaker_id": null,
+     "picture_slot_indexes": [
+      2
+     ],
+     "audio_slot_index": 2
+    }
+   ],
+   "present_subject_keys": [
+    "s1",
+    "s2"
+   ],
+   "dialogue_turns": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "text": "It was huge!",
+     "language": "English",
+     "delivery": [],
+     "subtext": null,
+     "performance_intent": "",
+     "listener_behavior": "",
+     "relationship_delta_target": "",
+     "body_action": "",
+     "line_id": null,
+     "utterance_state": "COMPLETE",
+     "interrupts_turn_order": null,
+     "boundary_hint": null
+    }
+   ],
+   "intentional_vocal_events": [],
+   "speech_contract": {
+    "mode": "DIALOGUE",
+    "dialogue_turns": [
+     {
+      "order": 1,
+      "speaker_key": "s1",
+      "text": "It was huge!",
+      "line_id": null,
+      "delivery": [],
+      "handoff_silence_seconds": 0.0
+     }
+    ],
+    "active_speakers": [
+     "s1"
+    ],
+    "intentional_vocal_events": [],
+    "ambience_events": [
+     "Gentle harbor ambience, distant water lap, warm evening breeze."
+    ],
+    "foley_events": []
+   },
+   "clip_mode": "ACTION",
+   "first_speaker": "s1",
+   "last_speaker": "s1",
+   "silent_tail_seconds": 0.6,
+   "silent_head_seconds": 0.2,
+   "auxiliary_audio_slots": [],
+   "allowed_video_audio_slots": [],
+   "schema_version": "r4t-f7-executable-v1",
+   "beat_events_advanced": [],
+   "emotional_goal": null,
+   "relationship_change": null,
+   "information_change": null,
+   "subtext": null,
+   "beat_event_ids": [],
+   "proposed_memory_deltas": [],
+   "scene_director_plan": {
+    "visual_objective": "reveal",
+    "coverage_strategy": "Keep the current story action readable in one deliberate composition.",
+    "shot_rhythm": "",
+    "camera_style": "Medium two-shot, camera holds steady on both characters",
+    "reaction_coverage": "",
+    "spatial_continuity_guidance": "Establishing two-shot, same harbor setting.",
+    "environment_lighting_continuity": "",
+    "transition_language": "Preserve the authorized transition into and out of this Clip.",
+    "axis_guidance": ""
+   },
+   "shot_intent": {
+    "shot_purpose": "COVERAGE",
+    "shot_size": "UNSPECIFIED",
+    "camera_angle": "UNSPECIFIED",
+    "start_framing": "Medium two-shot, camera holds steady on both characters",
+    "end_framing": "Medium two-shot, camera holds steady on both characters",
+    "camera_movement": "STATIC",
+    "movement_direction": "",
+    "movement_speed": "STILL",
+    "movement_target": "",
+    "subjects_framed": [],
+    "reaction_or_coverage_purpose": "",
+    "transition_in": "CONTINUOUS",
+    "transition_out": "CONTINUOUS",
+    "continuity_notes": "Establishing two-shot, same harbor setting."
+   },
+   "spatial_blocking": [],
+   "scheduled_event_ids": [],
+   "progression_mode": "ADVANCE"
+  },
+  "effective_new_footage_sec": 5.166667,
+  "speaker_audio_tags": {
+   "s1": "<Audio 1>",
+   "s2": "<Audio 2>"
+  },
+  "before_text": "subject_definitions:\n<Subject 1> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n<Subject 2> is alberto from <Picture 2>.\n\nsummary:\n[reference generation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 1> without copying the original signal.\nAdditional authored continuity: Establishing two-shot, same harbor setting.\n\ndetailed_description:\nDramatic objective: reveal Luca answers Alberto's question with an enthusiastic exclamation; Alberto listens in silence.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] Luca gestures with enthusiasm as he answers; Alberto listens silently with a closed mouth. Shot purpose: coverage. Begin in Medium two-shot, camera holds steady on both characters. The camera holds a static shot, ending in Medium two-shot, camera holds steady on both characters. Keep this shot continuous through both boundaries. Director guidance: reveal; Keep the current story action readable in one deliberate composition.; Medium two-shot, camera holds steady on both characters; Establishing two-shot, same harbor setting.; Preserve the authorized transition into and out of this Clip.. Preserve the authorized continuity and end state: Both characters stand quietly with closed mouths, looking towards the distance..  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.20s: Establishing physical beat: Luca gestures with enthusiasm as he answers; Alberto listens silently with a closed mouth. All visible subjects begin with lips naturally closed and no speech.\n0.20s-1.40s: <Subject 1> (S1) <Audio 1> says: <d>[English] It was huge!</d>. Only <Subject 1> articulates speech; <Subject 2> (alberto) remain silent with lips fully closed.\n1.40s-5.17s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Both characters stand quietly with closed mouths, looking towards the distance. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nGentle harbor ambience, distant water lap, warm evening breeze.\n\nnon_diegetic_music:\nN/A"
+ },
+ "ep1_c10": {
+  "label": "EP1c10#1",
+  "clip_spec": {
+   "purpose": "Execute the event 'Alberto reacts warmly at first' by showing Alberto's genuine, affectionate response to Luca's school stories, establishing the baseline warmth before the asymmetry deepens.",
+   "story_intent": "Luca is mid-sentence, excitedly sharing a detail about his new life. Alberto listens with open, warm interest, nodding and smiling to show he values what Luca is saying. This establishes that Alberto *wants* to be part of Luca's world; the tension comes from the fact that he is an outsider to these specific details, not from a lack of care.",
+   "style": "Warm, cinematic, high-fidelity stylized 3D feature-animation look. Late golden hour lighting with soft bounced light and warm rim light on faces. Location: Upper village street overlooking the harbor. Maintain established geography (Luca left, Alberto right).",
+   "continuity": "Continues directly from the previous clip where Luca is speaking and Alberto is listening with a warm, thoughtful smile. Both are walking side-by-side. Lighting remains late golden hour.",
+   "camera": "Medium two-shot. The camera gently tracks laterally with the boys as they walk, keeping both faces clearly visible. A subtle push-in emphasizes Alberto's warm reaction to Luca's story. The framing maintains their relative positions (Luca on the left, Alberto on the right).",
+   "actions": "Luca continues speaking, gesturing slightly with his free hand holding the notebook. He looks at Alberto, seeking connection. Alberto listens intently, his expression softening into a genuine, warm smile. He nods slowly, his eyes crinkling with affection, showing he is fully engaged and happy to hear Luca's stories. His posture is open and relaxed. As Luca finishes his thought, Alberto’s smile lingers, radiating appreciation.",
+   "audio": "Luca speaks excitedly about a school detail (e.g., '...and then we learned how to map the constellations properly!'). Ambient village sounds (distant gulls, faint harbor noise) and footsteps on stone. No music.",
+   "ending_state": "Luca and Alberto continue walking side-by-side. Luca is looking at Alberto, still buzzing with excitement. Alberto is looking at Luca, his smile warm but thoughtful, fully engaged in the moment. Both mouths are closed at the final frame. The camera holds a medium two-shot as they move slightly out of frame or the clip ends on their shared walk.",
+   "planned_ending_state": {
+    "description": "Luca and Alberto continue walking side-by-side. Luca is looking at Alberto, still buzzing with excitement. Alberto is looking at Luca, his smile warm but thoughtful, fully engaged in the moment. Both mouths are closed at the final frame. The camera holds a medium two-shot as they move slightly out of frame or the clip ends on their shared walk.",
+    "character_states": {
+     "s2": {
+      "subject_index": 1,
+      "character_label": "alberto",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "silent at the clip boundary",
+      "mouth_state": "closed at the clip boundary"
+     },
+     "s1": {
+      "subject_index": 2,
+      "character_label": "luca",
+      "motion_state": "as described by the validated ClipSpec",
+      "speech_state": "speaking at the clip boundary",
+      "mouth_state": "open/articulating at the clip boundary"
+     }
+    },
+    "environment_state": {
+     "time_of_day": "late golden hour",
+     "lighting_phase": "late golden hour",
+     "location": "Portorosso train approach / upper village street overlooking the harbor",
+     "sub_location": null,
+     "scene_continuity_mode": "SAME_SCENE",
+     "weather": null,
+     "source": "SCENE_BEAT_AUTHORITY",
+     "future_arc_excluded_from_current_prompt": true,
+     "episode_style_hash": "b4fcc66314e690b40ffe6c41ca37956485f7408c8837224856da6f2d9b6ec391"
+    },
+    "camera_state": {
+     "description": "Medium two-shot. The camera gently tracks laterally with the boys as they walk, keeping both faces clearly visible. A subtle push-in emphasizes Alberto's warm reaction to Luca's story. The framing maintains their relative positions (Luca on the left, Alberto on the right)."
+    },
+    "story_state": {
+     "purpose": "Execute the event 'Alberto reacts warmly at first' by showing Alberto's genuine, affectionate response to Luca's school stories, establishing the baseline warmth before the asymmetry deepens.",
+     "expected_ending": "Luca and Alberto continue walking side-by-side. Luca is looking at Alberto, still buzzing with excitement. Alberto is looking at Luca, his smile warm but thoughtful, fully engaged in the moment. Both mouths are closed at the final frame. The camera holds a medium two-shot as they move slightly out of frame or the clip ends on their shared walk.",
+     "beat_events_proposed": [
+      "Alberto reacts warmly at first"
+     ],
+     "act_id": "c31024a8-162d-44ec-820b-46845499ab82",
+     "scene_id": "a40e1e8d-0e22-4a93-a030-1420da06d811",
+     "beat_id": "fb4d61d0-7f89-4bd9-8a2c-455c7d7aa349"
+    },
+    "continuity_notes": "Continues directly from the previous clip where Luca is speaking and Alberto is listening with a warm, thoughtful smile. Both are walking side-by-side. Lighting remains late golden hour.",
+    "speaker_boundary": {
+     "first_speaker": "s1",
+     "last_speaker": "s1",
+     "active_speaker_at_boundary": "s1",
+     "silent_tail_seconds": 0.0,
+     "all_mouths_closed_at_boundary": false
+    }
+   },
+   "bindings": [
+    {
+     "speaker_key": "s2",
+     "subject_index": 1,
+     "character_label": "alberto",
+     "subject_id": "9adf417f-5a22-4438-a059-5dc470a9dae2",
+     "subject_key": "alberto",
+     "entity_id": "d8573dd1-4b08-44d9-afb4-d97be44957f5",
+     "entity_key": "alberto",
+     "speaker_id": "19fd811e-8c6d-4baf-b986-5a070802f093",
+     "picture_slot_indexes": [
+      2
+     ],
+     "audio_slot_index": 2
+    },
+    {
+     "speaker_key": "s1",
+     "subject_index": 2,
+     "character_label": "luca",
+     "subject_id": "2464ced7-4203-42d6-be02-97d410369099",
+     "subject_key": "luca",
+     "entity_id": "d1ef4f73-5375-4e6f-977d-f4158e6d3892",
+     "entity_key": "luca",
+     "speaker_id": "d9013a9d-ee15-4b3b-974a-f22d25b1e129",
+     "picture_slot_indexes": [
+      1
+     ],
+     "audio_slot_index": 1
+    }
+   ],
+   "present_subject_keys": [
+    "s1",
+    "s2"
+   ],
+   "dialogue_turns": [
+    {
+     "order": 1,
+     "speaker_key": "s1",
+     "text": "...and then we mapped the constellations properly!",
+     "language": "English",
+     "delivery": [],
+     "subtext": "I want you to see this new part of me.",
+     "line_id": "line_01"
+    }
+   ],
+   "intentional_vocal_events": [],
+   "speech_contract": {
+    "mode": "DIALOGUE",
+    "dialogue_turns": [
+     {
+      "order": 1,
+      "speaker_key": "s1",
+      "text": "...and then we mapped the constellations properly!",
+      "line_id": "line_01",
+      "delivery": [],
+      "handoff_silence_seconds": 0.0
+     }
+    ],
+    "active_speakers": [
+     "s1"
+    ],
+    "intentional_vocal_events": [],
+    "ambience_events": [
+     "Luca speaks excitedly about a school detail (e.g., '...and then we learned how to map the constellations properly!'). Ambient village sounds (distant gulls, faint harbor noise) and footsteps on stone. No music."
+    ],
+    "foley_events": []
+   },
+   "clip_mode": "ACTION",
+   "first_speaker": "s1",
+   "last_speaker": "s1",
+   "silent_tail_seconds": 0.0,
+   "silent_head_seconds": 0.0,
+   "auxiliary_audio_slots": [],
+   "allowed_video_audio_slots": [],
+   "schema_version": "r4t-f7-executable-v1",
+   "beat_events_advanced": [
+    "Alberto reacts warmly at first"
+   ],
+   "emotional_goal": null,
+   "relationship_change": null,
+   "information_change": null,
+   "subtext": null,
+   "beat_event_ids": [
+    "event-2"
+   ],
+   "scheduled_event_ids": [
+    "event-2"
+   ],
+   "progression_mode": "ADVANCE"
+  },
+  "effective_new_footage_sec": 5.166667,
+  "speaker_audio_tags": {
+   "s2": "<Audio 2>",
+   "s1": "<Audio 1>"
+  },
+  "before_text": "subject_definitions:\n<Subject 1> is alberto from <Picture 2>.\n<Subject 2> is luca from <Picture 1>. <Audio 1> is the voice-timbre reference for <Subject 2> (S1).\n\nsummary:\n[reference generation] Execute the current visual and spoken moment.\n\nretention_analysis:\n<Subject 1>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Subject 2>: fully_preserved - preserve the locked identity and physical mouth of the subject.\n<Audio 1>: reference - guides the voice timbre and delivery of <Subject 2> without copying the original signal.\nAdditional authored continuity: Continues directly from the previous clip where Luca is speaking and Alberto is listening with a warm, thoughtful smile. Both are walking side-by-side. Lighting remains late golden hour.\n\ndetailed_description:\nDramatic objective: Execute the event 'Alberto reacts warmly at first' by showing Alberto's genuine, affectionate response to Luca's school stories, establishing the baseline warmth before the asymmetry deepens. Luca is mid-sentence, excitedly sharing a detail about his new life. Alberto listens with open, warm interest, nodding and smiling to show he values what Luca is saying. This establishes that Alberto *wants* to be part of Luca's world; the tension comes from the fact that he is an outsider to these specific details, not from a lack of care.\nWarm, cinematic, high-fidelity stylized 3D feature-animation look. Late golden hour lighting with soft bounced light and warm rim light on faces. Location: Upper village street overlooking the harbor. Maintain established geography (Luca left, Alberto right).\n[Shot 1] Luca , gesturing slightly with his free hand holding the notebook. He looks at Alberto, seeking connection. Alberto listens intently, his expression softening into a genuine, warm smile. He nods slowly, his eyes crinkling with affection, showing he is fully engaged and happy to hear Luca's stories. His posture is open and relaxed. As Luca finishes his thought, Alberto’s smile lingers, radiating appreciation. Medium two-shot. The camera gently tracks laterally with the boys as they walk, keeping both faces clearly visible. A subtle push-in emphasizes Alberto's warm reaction to Luca's story. The framing maintains their relative positions (Luca on the left, Alberto on the right). Preserve the authorized continuity and end state: Luca and Alberto continue walking side-by-side. Luca is looking at Alberto, still buzzing with excitement. Alberto is looking at Luca, his smile warm but thoughtful, fully engaged in the moment. Both mouths are closed at the final frame. The camera holds a medium two-shot as they move slightly out of frame or the clip ends on their shared walk..  During each spoken turn, only the active Subject named immediately before that turn's <d> line articulates speech; every other present Subject keeps their lips fully closed and does not form speech syllables, though they may react physically.\nExecution timeline:\n0.00s-0.35s: Establishing physical beat: Luca continues speaking, gesturing slightly with his free hand holding the notebook. He looks at Alberto, seeking connection. Alberto listens intently, his expression softening into a genuine, warm smile. He nods slowly, his eyes crinkling with affection, showing he is fully engaged and happy to hear Luca's stories. His posture is open and relaxed. As Luca finishes his thought, Alberto’s smile lingers, radiating appreciation. All visible subjects begin with lips naturally closed and no speech.\n0.35s-3.15s: (subtext: I want you to see this new part of me.) <Subject 2> (S1) <Audio 1> says: <d>[English] ...and then we mapped the constellations properly!</d>. Only <Subject 2> articulates speech; <Subject 1> (alberto) remain silent with lips fully closed.\n3.15s-5.17s: Speaker finishes the line; mouth closes completely. All present subjects remain silent with closed lips; hold the ending physical state: Luca and Alberto continue walking side-by-side. Luca is looking at Alberto, still buzzing with excitement. Alberto is looking at Luca, his smile warm but thoughtful, fully engaged in the moment. Both mouths are closed at the final frame. The camera holds a medium two-shot as they move slightly out of frame or the clip ends on their shared walk. NO additional intelligible dialogue occurs.\n\noverall_soundscape:\nLuca speaks excitedly about a school detail (e.g., '...and then we learned how to map the constellations properly!'). Ambient village sounds (distant gulls, faint harbor noise) and footsteps on stone. No music.\n\nnon_diegetic_music:\nN/A"
+ }
+}

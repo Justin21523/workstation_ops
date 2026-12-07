@@ -1,0 +1,69 @@
+#!/usr/bin/python3
+"""ws-report-data: facts for the 08:47 morning report (no LLM, read-only). Prints one JSON document.
+Sources: ws-watch snapshot/history, agent_work/jobs, agent_audit/brain_*.jsonl, df, /proc/meminfo, ws-watch state.
+The Hermes job also calls ws_status and h3_status itself; this adds what those tools do not cover."""
+import collections
+import datetime
+import glob
+import json
+import os
+import shutil
+import sys
+import time
+
+W = "/mnt/c/ai_projects/agent_work"
+A = "/mnt/c/ai_projects/agent_audit"
+now = datetime.datetime.now()
+y = (now - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+def load(path, default):
+    try:
+        return json.load(open(path))
+    except (OSError, ValueError):
+        return default
+
+
+snap = load(f"{W}/watch/snapshot.json", {})
+state = load(f"{W}/watch/state.json", {})
+jobs = []
+for p in sorted(glob.glob(f"{W}/jobs/*/result.json")):
+    r = load(p, {})
+    if str(r.get("finished", "")).startswith(y):
+        jobs.append({"job": r.get("job_id"), "returncode": r.get("returncode"), "finished": r.get("finished")})
+audit = collections.Counter()
+for ymd in (y.replace("-", ""),):
+    for line in open(f"{A}/brain_{ymd}.jsonl") if os.path.exists(f"{A}/brain_{ymd}.jsonl") else []:
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        audit[f"{d.get('tier')}/{d.get('decision')}"] += 1
+hist = []
+try:
+    hist = [json.loads(l) for l in open(f"{W}/watch/history.jsonl").read().splitlines()[-600:]]
+except (OSError, ValueError):
+    pass
+cut = (now - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M")
+day = [h for h in hist if h["ts"] >= cut] or hist
+trend = None
+if day:
+    trend = {"swap_gib_first": day[0]["swap"], "swap_gib_last": day[-1]["swap"], "swap_gib_max": max(h["swap"] for h in day),
+             "mem_available_gib_min": min(h["mem"] for h in day), "samples": len(day), "window_from": day[0]["ts"]}
+disks = {m: round(100 * shutil.disk_usage(m).used / (shutil.disk_usage(m).used + shutil.disk_usage(m).free), 1) for m in ("/", "/mnt/c", "/mnt/backup6tb")}
+pending = []
+if snap.get("bad_items"):
+    pending.append("ws-watch 目前未恢復的項目：" + ", ".join(snap["bad_items"]))
+if snap.get("h3_errors"):
+    pending.append(f"H3 有 {len(snap['h3_errors'])} 個 ERROR episode／clip：" + "；".join(snap["h3_errors"].values()))
+if snap.get("agent_job_failures"):
+    pending.append("失敗的背景工作：" + "；".join(snap["agent_job_failures"].values()))
+approvals = glob.glob(f"{W}/approvals/*")
+out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%S"), "report_for_date": y, "watch_snapshot": snap,
+       "agent_jobs_yesterday": {"count": len(jobs), "failed": [j for j in jobs if j["returncode"] != 0], "items": jobs},
+       "audit_yesterday": {"counts": dict(audit), "auto": sum(v for k, v in audit.items() if k.startswith("auto")),
+                           "button_approved": audit.get("w2/button_approved", 0), "button_denied": audit.get("w2/button_denied", 0),
+                           "no_approval_channel": audit.get("w2/no_approval_channel", 0), "hard_deny": audit.get("deny/hard_deny", 0)},
+       "disks_pct": disks, "swap_mem_trend_24h": trend, "pending_for_owner": pending, "approval_card_files": len(approvals)}
+json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
+print()

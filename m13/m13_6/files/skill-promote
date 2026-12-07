@@ -1,0 +1,221 @@
+#!/usr/bin/python3
+"""skill-promote: move a skill the sandboxed OpenClaw obtained or wrote into agent_skills/trusted/ (M13-6 C4).
+
+  skill-promote list                      skills waiting in staging_skills / OpenClaw state / workspace
+  skill-promote prepare NAME              snapshot (as agent, in the sandbox) -> static scan -> review summary + sha256
+  skill-promote summary NAME              print the saved review summary
+  skill-promote apply NAME --sha HASH     copy the reviewed snapshot to trusted/ and write the audit line
+                                          (Hermes shows this as a Discord button; the model cannot approve it itself)
+Static scan (text only, nothing is executed): external hosts and network calls, protected paths, sudo, environment
+variable reads, dynamic code, package installs, secret-looking words. Risk high refuses `apply`."""
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+WORK = "/mnt/c/ai_projects/agent_work"
+SNAP = f"{WORK}/promote"
+TRUSTED = "/mnt/c/ai_projects/agent_skills/trusted"
+AUDIT = "/mnt/c/ai_projects/agent_audit"
+SOURCES = {"staging_skills": f"{WORK}/staging_skills", "openclaw_state": f"{WORK}/openclaw/state/skills",
+           "openclaw_workspace": f"{WORK}/openclaw/state/workspace/skills"}
+SANDBOX_SRC = {"staging_skills": "/work/staging_skills", "openclaw_state": "/work/openclaw/state/skills",
+               "openclaw_workspace": "/work/openclaw/state/workspace/skills"}
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+TEXT_EXT = {".md", ".txt", ".py", ".sh", ".bash", ".js", ".mjs", ".ts", ".json", ".yaml", ".yml", ".toml", ".cfg", ".ini", ".html", ".css", ""}
+MAX_FILE, MAX_FILES = 1_000_000, 200
+OK_HOSTS = {"github.com", "raw.githubusercontent.com", "pypi.org", "docs.python.org", "developer.mozilla.org", "wikipedia.org"}
+
+RULES = [  # (category, level, regex, label)
+    ("外連", "info", r"https?://([A-Za-z0-9.-]+)", "網址"),
+    ("外連", "medium", r"\b(curl|wget|requests\.(get|post|put|delete)|urllib\.request|urlopen|fetch\(|axios|httpx|aiohttp|socket\.connect|nc )\b", "網路呼叫"),
+    ("保護路徑", "high", r"(/mnt/c/ai_models|/mnt/c/ai_tools|minimax-h3-comfyui|/mnt/backup6tb|agent_audit|agent_skills|\.ssh\b|\.hermes\b|ai-secrets|\.openclaw\b|/etc/(shadow|passwd|sudoers|h3-studio)|/var/lib/h3-studio|/home/justin)", "碰保護路徑"),
+    ("提權", "high", r"\b(sudo|pkexec|doas|su -|setuid|chattr|chown|mount|nsenter|docker run)\b", "提權或系統指令"),
+    ("讀環境變數", "medium", r"(os\.environ|getenv\(|process\.env|printenv|\$\{?[A-Z_]*(TOKEN|KEY|SECRET|PASSWORD)[A-Z_]*\}?|\benv\b\s*[|>]|/proc/[^ ]*/environ)", "讀環境變數"),
+    ("動態程式碼", "medium", r"\b(eval\(|exec\(|compile\(|__import__|base64\s+(-d|--decode)|b64decode|pickle\.loads|marshal\.loads|importlib\.import_module)", "動態執行"),
+    ("執行外部程式", "medium", r"\b(subprocess|os\.system|os\.popen|child_process|spawn\(|execSync|shell=True)\b", "呼叫外部程式"),
+    ("安裝套件", "medium", r"\b(pip3? install|npm (install|i) |npx |apt(-get)? install|cargo install|go install|curl[^\n|]*\|\s*(ba)?sh|wget[^\n|]*\|\s*(ba)?sh)", "安裝或管線執行"),
+    ("刪除檔案", "medium", r"\b(rm\s+-[a-z]*r|shutil\.rmtree|os\.remove|unlink\()", "刪除"),
+    ("密鑰字眼", "info", r"(?i)(api[_-]?key|token|password|passwd|secret|credential)", "出現密鑰相關字眼"),
+]
+
+
+def sh(cmd, timeout=120):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+
+
+def locate(name):
+    for label, path in SOURCES.items():
+        if os.path.lexists(f"{path}/{name}") or os.path.isdir(f"{path}/{name}"):
+            return label
+    # directories are agent-only (700): ask the sandbox
+    for label, path in SANDBOX_SRC.items():
+        r = sh(["sudo", "-n", "/usr/local/sbin/agent-exec", "--ro", "--", "/bin/test", "-d", f"{path}/{name}"])
+        if r.returncode == 0:
+            return label
+    return None
+
+
+def tree_sha(root):
+    h = hashlib.sha256()
+    for base, dirs, files in sorted(os.walk(root)):
+        dirs.sort()
+        for f in sorted(files):
+            p = os.path.join(base, f)
+            h.update(os.path.relpath(p, root).encode() + b"\0")
+            h.update(hashlib.sha256(open(p, "rb").read()).digest())
+    return h.hexdigest()
+
+
+def snapshot(name, label):
+    dst = f"{SNAP}/{name}"
+    os.makedirs(SNAP, exist_ok=True)
+    src = f"{SANDBOX_SRC[label]}/{name}"
+    r = sh(["sudo", "-n", "/usr/local/sbin/agent-exec", "--ro", "--", "/bin/bash", "-c",
+            f"set -e; rm -rf /work/promote/{name}; mkdir -p /work/promote; "
+            f"cp -rL --no-preserve=ownership '{src}' /work/promote/{name}; chmod -R a+rX /work/promote/{name}"])
+    if r.returncode != 0 or not os.path.isdir(dst):
+        # --ro mounts /work read-only: retry read-write for the copy only (nothing runs from the skill)
+        r = sh(["sudo", "-n", "/usr/local/sbin/agent-exec", "--", "/bin/bash", "-c",
+                f"set -e; rm -rf /work/promote/{name}; mkdir -p /work/promote; "
+                f"cp -rL --no-preserve=ownership '{src}' /work/promote/{name}; chmod -R a+rX /work/promote/{name}"])
+    if not os.path.isdir(dst):
+        raise SystemExit(f"snapshot failed: {r.stderr.strip()[:200]}")
+    return dst
+
+
+def scan(root):
+    findings, hosts, files = {}, set(), []
+    for base, dirs, names in os.walk(root):
+        for f in sorted(names):
+            files.append(os.path.relpath(os.path.join(base, f), root))
+    notes = []
+    if len(files) > MAX_FILES:
+        notes.append(f"檔案數 {len(files)} 超過 {MAX_FILES}，只掃前 {MAX_FILES} 個")
+    for rel in files[:MAX_FILES]:
+        p = os.path.join(root, rel)
+        ext = os.path.splitext(rel)[1].lower()
+        if os.path.islink(p):
+            findings.setdefault(("連結", "high"), []).append(f"{rel}: 符號連結")
+            continue
+        size = os.path.getsize(p)
+        if ext not in TEXT_EXT or size > MAX_FILE:
+            findings.setdefault(("非文字或過大檔案", "medium"), []).append(f"{rel} ({size} bytes)")
+            continue
+        try:
+            text = open(p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        for cat, level, rx, label in RULES:
+            for m in re.finditer(rx, text):
+                line = text.count("\n", 0, m.start()) + 1
+                if cat == "外連" and level == "info":
+                    host = m.group(1).lower()
+                    hosts.add(host)
+                    continue
+                findings.setdefault((cat, level), []).append(f"{rel}:{line} {label}「{m.group(0)[:40].strip()}」")
+    return files, hosts, findings, notes
+
+
+def review(name, label, root):
+    files, hosts, findings, notes = scan(root)
+    sha = tree_sha(root)
+    levels = {lv for (_, lv) in findings}
+    risk = "high" if "high" in levels else ("medium" if "medium" in levels else "low")
+    unknown = sorted(h for h in hosts if not any(h == o or h.endswith("." + o) for o in OK_HOSTS))
+    has_md = os.path.exists(f"{root}/SKILL.md")
+    lines = [f"技能 {name}（來源 {label}，{len(files)} 個檔案，sha256 {sha[:12]}）",
+             f"風險：{ {'low': '低', 'medium': '中', 'high': '高'}[risk] }" + ("" if has_md else "；注意：沒有 SKILL.md"),
+             "外連網域：" + (", ".join(sorted(hosts)) if hosts else "無") + (f"（不在常見清單：{', '.join(unknown)}）" if unknown else "")]
+    for (cat, level), items in sorted(findings.items(), key=lambda kv: {"high": 0, "medium": 1, "info": 2}[kv[0][1]]):
+        if level == "info":
+            lines.append(f"{cat}：{len(items)} 處")
+        else:
+            lines.append(f"{cat}（{ {'high': '高', 'medium': '中'}[level] }）：{len(items)} 處，例如 " + "；".join(items[:3]))
+    lines += notes
+    if not findings and not hosts:
+        lines.append("沒有發現外連、保護路徑、提權、讀環境變數或動態程式碼")
+    summary = "\n".join(lines)
+    out = {"name": name, "source": label, "sha256": sha, "risk": risk, "hosts": sorted(hosts), "files": files[:200],
+           "findings": {f"{c}/{l}": v[:20] for (c, l), v in findings.items()}, "summary": summary,
+           "prepared": datetime.datetime.now().isoformat(timespec="seconds")}
+    json.dump(out, open(f"{SNAP}/{name}.review.json", "w"), ensure_ascii=False, indent=1)
+    open(f"{SNAP}/{name}.summary.txt", "w").write(summary + "\n")
+    return out
+
+
+def audit(record):
+    path = f"{AUDIT}/promote_{datetime.date.today():%Y%m%d}.jsonl"
+    with open(path, "a") as f:
+        f.write(json.dumps({"ts": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), **record}, ensure_ascii=False) + "\n")
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    cmd = argv[0]
+    if cmd == "list":
+        seen = []
+        for label, path in SOURCES.items():
+            names = sh(["sudo", "-n", "/usr/local/sbin/agent-exec", "--ro", "--", "/bin/ls", "-1", SANDBOX_SRC[label]]).stdout.split()
+            seen += [f"{label}: {n}" for n in names if NAME_RE.match(n)]
+        print("\n".join(seen) or "(沒有待晉升的技能)")
+        print("已受信任：" + ", ".join(sorted(os.listdir(TRUSTED))))
+        return 0
+    if len(argv) < 2 or not NAME_RE.match(argv[1]):
+        print("需要有效的技能名稱")
+        return 2
+    name = argv[1]
+    if cmd == "prepare":
+        if os.path.exists(f"{TRUSTED}/{name}"):
+            print(f"{name} 已經在 trusted/，不重複晉升（要更新請先請 Justin 移除舊版）")
+            return 1
+        label = locate(name)
+        if not label:
+            print(f"找不到技能 {name}（staging_skills、OpenClaw state、workspace 都沒有）")
+            return 1
+        out = review(name, label, snapshot(name, label))
+        print(out["summary"])
+        print(f"\n下一步：skill-promote apply {name} --sha {out['sha256']}（會跳出按鈕給 Justin 核准）")
+        return 0
+    if cmd == "summary":
+        print(open(f"{SNAP}/{name}.summary.txt").read())
+        return 0
+    if cmd == "apply":
+        sha = argv[argv.index("--sha") + 1] if "--sha" in argv else ""
+        try:
+            rev = json.load(open(f"{SNAP}/{name}.review.json"))
+        except (OSError, ValueError):
+            print("請先執行 skill-promote prepare " + name)
+            return 1
+        root = f"{SNAP}/{name}"
+        if sha != rev["sha256"] or tree_sha(root) != rev["sha256"]:
+            print("sha256 不符：快照在審查後被改動或參數不對，請重新 prepare")
+            return 1
+        if rev["risk"] == "high":
+            print("風險為高，不自動晉升；請 Justin 親自審查後手動處理")
+            return 1
+        if os.path.exists(f"{TRUSTED}/{name}"):
+            print("trusted/ 已有同名技能")
+            return 1
+        tmp = f"{TRUSTED}/.{name}.promoting"
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.copytree(root, tmp, symlinks=False)
+        for base, dirs, files in os.walk(tmp):
+            for f in files:
+                os.chmod(os.path.join(base, f), 0o755 if f.endswith((".sh", ".py")) else 0o644)
+        os.rename(tmp, f"{TRUSTED}/{name}")
+        audit({"action": "promote", "skill": name, "sha256": rev["sha256"], "source": rev["source"], "risk": rev["risk"], "hosts": rev["hosts"]})
+        print(f"已晉升 {name} 到 {TRUSTED}/{name}（sha256 {rev['sha256'][:12]}）；稽核已寫入。新技能在下一個對話載入。")
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

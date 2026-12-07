@@ -1,0 +1,48 @@
+pw tools: 25
+[ran] browser_navigate {"url": "file:///work/webtest/form.html"} (0.4s)
+ok   navigate auto
+[ran] browser_snapshot {} (0.0s)
+[ran] browser_click {"element": "Accept all cookies button", "target": "e4"} (0.6s)
+ok   cookie click auto
+[ran] browser_snapshot {} (0.0s)
+[ran] browser_click {"element": "link", "target": "e6"} (0.5s)
+ok   link click auto
+[ran] browser_snapshot {} (0.0s)
+[ran] browser_type {"element": "備註", "target": "e9", "text": "hello"} (0.0s)
+ok   ordinary field auto
+[BLOCKED] browser_type {"element": "電子郵件", "target": "e11", "text": "a@example.com"} (0.0s)
+     {"error": "需要使用者按鈕核准，但目前沒有可以顯示按鈕的對話，沒有執行：填寫個人資料欄位「電子郵件 電子郵件」｜網址: file:///work/webtest/form.html#about。"}
+ok   personal field needs button
+[ran] browser_snapshot {} (0.0s)
+[BLOCKED] browser_click {"element": "送出表單 button", "target": "e12"} (0.0s)
+     {"error": "需要使用者按鈕核准，但目前沒有可以顯示按鈕的對話，沒有執行：點擊「送出表單 button」（送出）｜網址: file:///work/webtest/form.html#about。"}
+ok   submit needs button
+[BLOCKED] browser_press_key {"key": "Enter"} (0.0s)
+     {"error": "需要使用者按鈕核准，但目前沒有可以顯示按鈕的對話，沒有執行：在表單欄位按 Enter（textbox「備註」）｜網址: file:///work/webtest/form.html#about。"}
+[ran] browser_snapshot {} (0.0s)
+ok   page unchanged after refusals
+[ran] browser_take_screenshot {"filename": "m13_4c_form.png"} (0.0s)
+ok   screenshot auto
+-- second gate: not a gated platform, so only pw-mcp-gated decides (no tty)
+[BLOCKED] browser_click {"element": "送出表單 button", "target": "e12"} (0.0s)
+     {"error": "W2 gate: this action can change external state (點擊「送出表單 button」（送出）) and needs the owner's interactive confirmation; no tty, so it was NOT performed. Do not retry it another way; report that it was blocked."}
+ok   proxy refuses without grant
+-- approved button (guard._ask stubbed to return approved)
+     card: 網頁動作 browser_click | 網址: file:///work/webtest/form.html#about | 動作: 點擊「送出表單 button」（送出）｜網址: file:///work/webtest/form.html#about | 參數: {"element": "送出表單 button", "target": "e12"}
+[ran] browser_click {"element": "送出表單 button", "target": "e12"} (0.5s)
+ok   approved submit passes both gates
+[ran] browser_snapshot {} (0.0s)
+ok   page shows submitted
+     card: 網頁動作 browser_click | 網址: file:///work/webtest/form.html#about | 動作: 點擊「送出表單 button」（送出）｜網址: file:///work/webtest/form.html#about | 參數: {"element": "送出表單 button", "target": "e12"}
+[ran] browser_click {"element": "送出表單 button", "target": "e12"} (0.5s)
+[BLOCKED] browser_click {"element": "送出表單 button", "target": "e12"} (0.0s)
+     {"error": "需要使用者按鈕核准，但目前沒有可以顯示按鈕的對話，沒有執行：點擊「送出表單 button」（送出）｜網址: file:///work/webtest/form.html#about。"}
+ok   grant is single use / asks again
+-- real site, navigation only
+[ran] browser_navigate {"url": "https://docs.lancedb.com/indexing/vector-index"} (5.8s)
+ok   docs navigate auto
+['Page URL: https://docs.lancedb.com/enterprise/v1-14-0/indexing/vector-index', 'Page Title: Vector Indexing - LanceDB']
+[ran] browser_take_screenshot {"filename": "m13_4c_lancedb.png"} (0.1s)
+ok   docs screenshot auto
+[ran] browser_close {} (0.0s)
+failures 0 of 14

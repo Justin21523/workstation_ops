@@ -1,0 +1,51 @@
+{
+ "name": "z_agentjob",
+ "argv": [
+  "/home/justin/.local/bin/hermes",
+  "-z",
+  "用終端工具執行 `agent-job --name zprobe -- motion3d --list`，只回覆指令輸出原文。",
+  "-t",
+  "terminal",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/m13_4/runs/z_agentjob.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/m13_4/runs/cwd",
+ "started": "2026-12-01 17:14:00",
+ "returncode": 0,
+ "elapsed_s": 10.36,
+ "peak_tree_rss_kib": 95600,
+ "peak_procs": [
+  {
+   "pid": 3972041,
+   "rss_kib": 95600,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 45162104,
+  "min_during": 44854592,
+  "after": 45046964
+ },
+ "listening_ports_by_hermes_tree": [],
+ "daemon": {
+  "rss_kib_before": 281396,
+  "peak_tree_rss_kib": 386948,
+  "rss_kib_after": 387196,
+  "peak_procs": [
+   {
+    "pid": 3971676,
+    "rss_kib": 384864,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+   },
+   {
+    "pid": 3972349,
+    "rss_kib": 2084,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3971676"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:51409      0.0.0.0:*    users:((\"hermes\",pid=3971676,fd=21)) "
+  ]
+ },
+ "survivors_in_group": ""
+}

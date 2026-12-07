@@ -1,0 +1,749 @@
+#!/usr/bin/env python3
+"""ai-models — content-addressed single source for /mnt/c/ai_models (M4 step 4-0, 2026-11-21).
+
+Layout
+  /mnt/c/ai_models/_store/sha256/<2>/<2>/<sha256>   one inode per content (hardlinks)
+  /mnt/c/ai_models/_manifest/manifest.jsonl          one record per sha256
+  /mnt/c/ai_models/_manifest/scan_cache.json         path -> size, mtime_ns, inode, sha256 (incremental scan)
+  /mnt/c/ai_models/_manifest/protected.txt           protected path prefixes (never hardlinked / replaced / chmod)
+  /mnt/c/ai_models/_manifest/dedup_log.tsv           every dedup replacement (rollback source)
+
+Subcommands: scan | dedup [--min-size 1M] [--apply] | ingest <tmpdir> --to <dir> --src <repo@rev> --license <lic>
+             | verify | rollback <dedup_log.tsv> [--path X]
+Never touches HF_HOME or any service config.
+"""
+import argparse, collections, fcntl, fnmatch, hashlib, json, os, shutil, subprocess, sys, time
+from concurrent.futures import ProcessPoolExecutor
+
+ROOT = os.environ.get("AI_MODELS_ROOT", "/mnt/c/ai_models")  # override only for self-test
+STORE = f"{ROOT}/_store/sha256"
+MAN = f"{ROOT}/_manifest"
+MANIFEST = f"{MAN}/manifest.jsonl"
+CACHE = f"{MAN}/scan_cache.json"
+PROTECTED = f"{MAN}/protected.txt"
+DEDUP_LOG = f"{MAN}/dedup_log.tsv"
+EXCLUDE_GLOBS = ["/mnt/c/ai_projects/*/benchmarks/p12/*"]
+JOBS = 8
+CHUNK = 8 << 20
+
+
+def low_priority():
+    try:
+        os.nice(10)
+    except OSError:
+        pass
+    subprocess.run(["ionice", "-c3", "-p", str(os.getpid())], check=False)
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        while True:
+            b = f.read(CHUNK)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
+def _hash_job(p):
+    try:
+        return p, sha256_file(p), None
+    except Exception as e:  # noqa: BLE001
+        return p, None, repr(e)
+
+
+def store_path(sha):
+    return f"{STORE}/{sha[:2]}/{sha[2:4]}/{sha}"
+
+
+def parse_size(s):
+    s = s.strip().upper()
+    mult = {"K": 1 << 10, "M": 1 << 20, "G": 1 << 30}
+    return int(float(s[:-1]) * mult[s[-1]]) if s[-1] in mult else int(s)
+
+
+def load_protected():
+    if not os.path.exists(PROTECTED):
+        return []
+    return [l.strip().rstrip("/") for l in open(PROTECTED) if l.strip() and not l.startswith("#")]
+
+
+def is_protected(p, prot):
+    return any(p == q or p.startswith(q + "/") for q in prot)
+
+
+def is_excluded(p):
+    cands = {p, os.path.realpath(os.path.dirname(p)) + "/" + os.path.basename(p)}
+    return any(fnmatch.fnmatch(c, g) for c in cands for g in EXCLUDE_GLOBS)
+
+
+def load_cache():
+    return json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+
+
+def save_json_atomic(obj, path):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f)
+    os.replace(tmp, path)
+
+
+def load_manifest():
+    out = {}
+    if os.path.exists(MANIFEST):
+        for l in open(MANIFEST):
+            if l.strip():
+                r = json.loads(l)
+                out[r["sha256"]] = r
+    return out
+
+
+class Lock:
+    def __enter__(self):
+        os.makedirs(MAN, exist_ok=True)
+        self.f = open(f"{MAN}/.lock", "w")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *a):
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
+def list_files():
+    # _CONTRACT.md is an editable metadata doc: keep it out of the store (an in-place edit would corrupt a shared inode)
+    cmd = ["find", ROOT, "(", "-path", f"{ROOT}/_store", "-o", "-path", MAN, "-o", "-path", f"{ROOT}/_CONTRACT.md", ")",
+           "-prune", "-o", "-type", "f", "-print0"]
+    out = subprocess.run(cmd, capture_output=True, check=False).stdout
+    return [x.decode("utf-8", "surrogateescape") for x in out.split(b"\0") if x]
+
+
+def write_manifest(cache, prot):
+    old = load_manifest()
+    by = collections.defaultdict(list)
+    for p, e in cache.items():
+        by[e["sha256"]].append(p)
+    tmp = MANIFEST + ".tmp"
+    n = 0
+    with open(tmp, "w") as f:
+        for sha in sorted(by):
+            paths = sorted(by[sha])
+            sp = store_path(sha)
+            st = os.stat(sp) if os.path.exists(sp) else None
+            o = old.get(sha, {})
+            rec = {
+                "sha256": sha,
+                "size": cache[paths[0]]["size"],
+                "paths": paths,
+                "inode": st.st_ino if st else cache[paths[0]]["inode"],
+                "nlink": st.st_nlink if st else os.lstat(paths[0]).st_nlink,
+                "protected": any(is_protected(p, prot) for p in paths),
+                "legacy": not bool(o.get("src")),
+                "src": o.get("src", ""),
+                "license": o.get("license", ""),
+                "in_store": bool(st),
+                "path_inodes": {p: cache[p]["inode"] for p in paths},
+            }
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            n += 1
+        # retired content (no live path any more): keep a manifest record pointing at the 6TB copy / repo
+        ret = collections.defaultdict(list)
+        for r in (json.loads(l) for l in open(RETIRED) if l.strip()) if os.path.exists(RETIRED) else []:
+            if r["sha256"] not in by:
+                ret[r["sha256"]].append(r)
+        for sha in sorted(ret):
+            rs_ = ret[sha]
+            f.write(json.dumps({"sha256": sha, "size": rs_[0]["size"], "paths": [], "retired": True,
+                                "retired_paths": sorted({r["path"] for r in rs_}),
+                                "backup": sorted({r["backup"] for r in rs_ if r.get("backup")}),
+                                "src": next((f"{r['repo']}@{r['revision']}" for r in rs_ if r.get("repo")), ""),
+                                "protected": False, "legacy": True, "license": ""}, ensure_ascii=False) + "\n")
+    os.replace(tmp, MANIFEST)
+    return n
+
+
+def link_into_store(p, sha):
+    sp = store_path(sha)
+    if os.path.exists(sp):
+        return False
+    os.makedirs(os.path.dirname(sp), exist_ok=True)
+    os.link(p, sp)
+    return True
+
+
+# ---------------------------------------------------------------- scan
+def cmd_scan(a):
+    low_priority()
+    with Lock():
+        prot = load_protected()
+        old = load_cache()
+        files = list_files()
+        cache, todo, errors = {}, [], []
+        for p in files:
+            try:
+                st = os.lstat(p)
+            except OSError as e:
+                errors.append((p, repr(e)))
+                continue
+            e = old.get(p)
+            if e and e["size"] == st.st_size and e["mtime_ns"] == st.st_mtime_ns:
+                cache[p] = dict(e, inode=st.st_ino)
+            else:
+                todo.append((p, st))
+        t0 = time.time()
+        tot = sum(st.st_size for _, st in todo)
+        print(f"scan: {len(files)} files, reuse {len(cache)}, hash {len(todo)} ({tot / 2**30:.2f} GiB) with {JOBS} workers", flush=True)
+        stmap = dict(todo)
+        done_b = 0
+        last = time.time()
+        with ProcessPoolExecutor(JOBS, initializer=low_priority) as ex:
+            for p, sha, err in ex.map(_hash_job, [p for p, _ in todo], chunksize=4):
+                st = stmap[p]
+                done_b += st.st_size
+                if err:
+                    errors.append((p, err))
+                    continue
+                st2 = os.lstat(p)
+                if st2.st_size != st.st_size or st2.st_mtime_ns != st.st_mtime_ns:
+                    errors.append((p, "changed during hash"))
+                    continue
+                cache[p] = {"size": st.st_size, "mtime_ns": st.st_mtime_ns, "inode": st.st_ino, "sha256": sha}
+                if time.time() - last > 30:
+                    last = time.time()
+                    print(f"  {done_b / 2**30:.1f}/{tot / 2**30:.1f} GiB {time.time() - t0:.0f}s", flush=True)
+        linked = skipped_prot = 0
+        for p, e in sorted(cache.items()):
+            if is_protected(p, prot):
+                skipped_prot += 1
+                continue
+            try:
+                if link_into_store(p, e["sha256"]):
+                    linked += 1
+            except OSError as ex_:
+                errors.append((p, "store link: " + repr(ex_)))
+        save_json_atomic(cache, CACHE)
+        n = write_manifest(cache, prot)
+        store_n = sum(len(fs) for _, _, fs in os.walk(STORE)) if os.path.isdir(STORE) else 0
+        print(f"scan done: files={len(cache)} bytes={sum(e['size'] for e in cache.values())} "
+              f"manifest_records={n} store_entries={store_n} new_store_links={linked} protected_skipped={skipped_prot} "
+              f"errors={len(errors)} hash_s={time.time() - t0:.0f}")
+        for p, err in errors[:50]:
+            print(f"  ERROR {p}: {err}")
+        return 1 if errors else 0
+
+
+# ---------------------------------------------------------------- dedup
+def dedup_plan(min_size):
+    """-> [(sha, size, store_path, ro_src, [paths to replace])].
+    ro_src: a non-protected path in a read-only directory (e.g. frozen PAITON_PROD cache, 0555). Such a path cannot be
+    replaced (no chmod), so the store entry is re-pointed to ITS inode and the writable copies are linked to it."""
+    prot = load_protected()
+    cache = load_cache()
+    by = collections.defaultdict(list)
+    for p, e in cache.items():
+        if e["size"] >= min_size:
+            by[e["sha256"]].append(p)
+    plan = []
+    for sha, paths in by.items():
+        if len(paths) < 2:
+            continue
+        sp = store_path(sha)
+        if not os.path.exists(sp):
+            continue
+        sino = os.stat(sp).st_ino
+        cand = [p for p in sorted(paths) if not is_protected(p, prot) and not is_excluded(p)]
+        ro = [p for p in cand if not os.access(os.path.dirname(p), os.W_OK)]
+        ro_inos = {os.lstat(p).st_ino for p in ro}
+        ro_src = None
+        if len(ro_inos) == 1 and sino not in ro_inos:
+            ro_src = ro[0]
+            sino = os.lstat(ro_src).st_ino
+        rep = [p for p in cand if p not in ro and os.lstat(p).st_ino != sino]
+        if rep or ro_src:
+            plan.append((sha, cache[paths[0]]["size"], sp, ro_src, rep))
+    plan.sort(key=lambda x: -x[1] * len(x[4]))
+    return plan
+
+
+def cmd_dedup(a):
+    min_size = parse_size(a.min_size)
+    plan = dedup_plan(min_size)
+    # bytes really freed = files whose inode disappears (all its paths replaced)
+    save = sum(sz * len({os.lstat(p).st_ino for p in rep}) for _, sz, _, _, rep in plan)
+    print(f"dedup {'APPLY' if a.apply else 'DRY-RUN'}: groups={len(plan)} files={sum(len(r) for *_, r in plan)} "
+          f"reclaimable={save / 2**30:.2f} GiB (min-size {a.min_size}) store_repoint_to_readonly={sum(1 for x in plan if x[3])}")
+    for sha, sz, sp, ro_src, rep in plan[:20]:
+        print(f"  {sz * len(rep) / 2**30:8.2f} GiB  {sz / 2**30:7.2f} GiB x{len(rep)}  {rep[0] if rep else '-'}" + (f"  (+{len(rep) - 1})" if len(rep) > 1 else "") + (f"  [store->ro {ro_src}]" if ro_src else ""))
+    if not a.apply:
+        return 0
+    low_priority()
+    new_log = not os.path.exists(DEDUP_LOG)
+    done = fail = 0
+    with Lock(), open(DEDUP_LOG, "a") as log:
+        if new_log:
+            log.write("path\told_inode\tsha256\tsize\ttime\n")
+        for sha, sz, sp, ro_src, rep in plan:
+            if ro_src:
+                if sha256_file(ro_src) != sha:
+                    print(f"  RO SOURCE MISMATCH {ro_src} - skip group")
+                    fail += 1
+                    continue
+                os.link(ro_src, sp + ".m40tmp")
+                os.replace(sp + ".m40tmp", sp)
+                print(f"  store re-pointed to read-only inode: {ro_src}")
+            elif sha256_file(sp) != sha:
+                print(f"  STORE MISMATCH {sp} - skip group")
+                fail += 1
+                continue
+            for p in rep:
+                st = os.lstat(p)
+                if sha256_file(p) != sha:
+                    print(f"  SHA CHANGED {p} - skip")
+                    fail += 1
+                    continue
+                tmp = p + ".m40tmp"
+                try:
+                    os.link(sp, tmp)
+                    os.replace(tmp, p)
+                except OSError as e:
+                    print(f"  FAILED {p}: {e!r}")
+                    if os.path.lexists(tmp):
+                        os.remove(tmp)
+                    fail += 1
+                    continue
+                log.write(f"{p}\t{st.st_ino}\t{sha}\t{sz}\t{time.strftime('%Y-%m-%dT%H:%M:%S')}\n")
+                log.flush()
+                done += 1
+    print(f"dedup applied: replaced={done} failed={fail}")
+    return 1 if fail else 0
+
+
+# ---------------------------------------------------------------- ingest
+def cmd_ingest(a):
+    low_priority()
+    src_dir = os.path.abspath(a.tmpdir)
+    to = os.path.abspath(a.to)
+    if not to.startswith(ROOT + "/") or to.startswith(f"{ROOT}/_store") or to.startswith(MAN):
+        sys.exit(f"--to must be a category path under {ROOT}")
+    prot = load_protected()
+    if is_protected(to, prot):
+        sys.exit("--to is a protected path")
+    with Lock():
+        cache = load_cache()
+        man = load_manifest()
+        n = 0
+        for dp, _, fs in os.walk(src_dir):
+            for fn in sorted(fs):
+                p = os.path.join(dp, fn)
+                if os.path.islink(p):
+                    continue
+                dst = os.path.join(to, os.path.relpath(p, src_dir))
+                sha = sha256_file(p)
+                sp = store_path(sha)
+                if os.path.exists(dst) and sha256_file(dst) != sha:
+                    sys.exit(f"refuse: {dst} exists with different content")
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                if os.path.exists(sp):
+                    os.remove(p)
+                else:
+                    os.makedirs(os.path.dirname(sp), exist_ok=True)
+                    shutil.move(p, sp)
+                if not os.path.exists(dst):
+                    os.link(sp, dst)
+                elif os.stat(dst).st_ino != os.stat(sp).st_ino:
+                    os.link(sp, dst + ".m40tmp")
+                    os.replace(dst + ".m40tmp", dst)
+                st = os.lstat(dst)
+                cache[dst] = {"size": st.st_size, "mtime_ns": st.st_mtime_ns, "inode": st.st_ino, "sha256": sha}
+                rec = man.get(sha, {})
+                rec.update(sha256=sha, src=a.src, license=a.license)
+                man[sha] = rec
+                n += 1
+                print(f"  ingested {dst} {sha[:12]}")
+        # keep src/license for write_manifest
+        tmp = MANIFEST + ".tmp"
+        with open(tmp, "w") as f:
+            for r in man.values():
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        os.replace(tmp, MANIFEST)
+        save_json_atomic(cache, CACHE)
+        write_manifest(cache, prot)
+        print(f"ingest done: {n} files")
+
+
+# ---------------------------------------------------------------- verify
+def cmd_verify(a):
+    man = load_manifest()
+    prot = load_protected()
+    min_size = parse_size(a.min_size)
+    below = 0  # files < dedup threshold that are not (yet) the store inode: by design, informational
+    bad = []
+    nl = collections.Counter()
+    files = 0
+    for sha, r in man.items():
+        sp = store_path(sha)
+        sst = os.stat(sp) if os.path.exists(sp) else None
+        if sst:
+            nl[sst.st_nlink] += 1
+        for p in r["paths"]:
+            files += 1
+            if not os.path.lexists(p) or os.path.islink(p):
+                bad.append((p, "missing"))
+                continue
+            st = os.lstat(p)
+            if st.st_size != r["size"]:
+                bad.append((p, "size"))
+            elif is_protected(p, prot):
+                continue
+            elif not sst:
+                bad.append((p, "no store entry"))
+            elif st.st_ino != sst.st_ino:
+                if st.st_size < min_size:
+                    below += 1
+                else:
+                    bad.append((p, f"inode {st.st_ino} != store {sst.st_ino}"))
+    disk = set(list_files())
+    mpaths = {p for r in man.values() for p in r["paths"]}
+    for p in sorted(disk - mpaths):
+        bad.append((p, "on disk, not in manifest"))
+    print(f"verify: records={len(man)} paths={files} problems={len(bad)} "
+          f"(inode check for files >= {a.min_size}; {below} smaller files not linked to store = below dedup threshold, informational)")
+    print("store nlink distribution: " + ", ".join(f"nlink={k}:{v}" for k, v in sorted(nl.items())))
+    for p, why in bad[:50]:
+        print(f"  BAD {why}: {p}")
+    # NOTE jdupes 1.31: "-X size-:1M" means ONLY files SMALLER than 1M; ">= 1M" is "-X size+=:1M".
+    # A group is a "protected exception" (Owner-approved 2026-11-21) when, after dropping protected paths, all
+    # remaining paths share one inode: the duplicate only exists because protected files may not be hardlinked.
+    unexplained = None
+    for flt in ("size+=:1M", "size-:1M"):
+        j = subprocess.run(["jdupes", "-r", "-X", flt, ROOT], capture_output=True, text=True)
+        gs = [g.splitlines() for g in j.stdout.strip().split("\n\n") if g.strip() and "No duplicates found" not in g]
+        exc = [g for g in gs if any(is_protected(p, prot) for p in g)
+               and len({os.lstat(p).st_ino for p in g if not is_protected(p, prot)}) <= 1]
+        unx = [g for g in gs if g not in exc]
+        tag = "files >= 1M (acceptance)" if flt == "size+=:1M" else "files < 1M (literal 'size-:1M', informational)"
+        print(f"jdupes -r -X {flt} {ROOT}: groups={len(gs)} protected_exception={len(exc)} unexplained={len(unx)} rc={j.returncode}  [{tag}]")
+        if flt == "size+=:1M":
+            for g in exc:
+                print("  exception: " + " | ".join(g))
+        for g in unx[:20]:
+            print("  group: " + " | ".join(g))
+        if unexplained is None:
+            unexplained = unx
+    return 1 if bad or unexplained else 0
+
+
+# ---------------------------------------------------------------- rollback
+def cmd_rollback(a):
+    rows = [l.rstrip("\n").split("\t") for l in open(a.log)][1:]
+    if a.path:
+        rows = [r for r in rows if r[0] == a.path or r[0].startswith(a.path.rstrip("/") + "/")]
+    done = 0
+    with Lock():
+        for p, old_ino, sha, size, _ in rows:
+            sp = store_path(sha)
+            st = os.lstat(p)
+            if os.path.exists(sp) and st.st_ino != os.stat(sp).st_ino:
+                print(f"  already independent: {p}")
+                continue
+            tmp = p + ".m40rb"
+            subprocess.run(["cp", "--preserve=mode,timestamps", sp, tmp], check=True)
+            if sha256_file(tmp) != sha:
+                os.remove(tmp)
+                sys.exit(f"rollback copy sha mismatch {p}")
+            os.replace(tmp, p)
+            done += 1
+            print(f"  restored independent inode: {p}")
+    print(f"rollback done: {done} files (run 'ai-models scan' to refresh the manifest)")
+
+
+# ---------------------------------------------------------------- retire / restore  (M40B, 2026-11-21)
+RETIRED = f"{MAN}/retired.jsonl"
+
+
+def load_retired():
+    out = []
+    if os.path.exists(RETIRED):
+        for l in open(RETIRED):
+            if l.strip():
+                out.append(json.loads(l))
+    return out
+
+
+def cmd_retire(a):
+    """Delete the given path(s) (file or directory) after verifying the 6TB copy.
+    Only the listed paths are removed; the _store entry is removed only when no other live path has that sha256.
+    --backup-root B : the copy must exist at B/<full path> and its sha256 must equal the manifest sha256.
+    --record-only   : no copy (public re-downloadable model): needs --repo/--revision, recorded in retired.jsonl."""
+    low_priority()
+    prot = load_protected()
+    with Lock():
+        cache = load_cache()
+        targets = [os.path.abspath(t) for t in a.paths]
+        files = []
+        for t in targets:
+            if not t.startswith(ROOT + "/") or t.startswith(f"{ROOT}/_store") or t.startswith(MAN):
+                sys.exit(f"refuse: {t} is not a model path under {ROOT}")
+            if is_protected(t, prot) or any(q.startswith(t + "/") for q in prot):
+                sys.exit(f"refuse: {t} is (or contains) a protected path")
+            files += [p for p in cache if p == t or p.startswith(t + "/")]
+        files = sorted(set(files))
+        if not a.record_only and not a.backup_root:
+            sys.exit("need --backup-root or --record-only")
+        if a.record_only and not (a.repo and a.revision):
+            sys.exit("--record-only needs --repo and --revision")
+        done = fail = freed = 0
+        with open(RETIRED, "a") as rl:
+            for p in files:
+                e = cache[p]
+                try:
+                    st = os.lstat(p)
+                except FileNotFoundError:
+                    cache.pop(p, None)
+                    continue
+                if st.st_size != e["size"] or st.st_mtime_ns != e["mtime_ns"]:
+                    print(f"  CHANGED since scan, skip: {p}")
+                    fail += 1
+                    continue
+                bpath = None
+                if not a.record_only:
+                    bpath = a.backup_root.rstrip("/") + p
+                    if not os.path.isfile(bpath) or os.path.getsize(bpath) != e["size"] or sha256_file(bpath) != e["sha256"]:
+                        print(f"  BACKUP MISSING/MISMATCH, skip: {p}")
+                        fail += 1
+                        continue
+                try:
+                    os.remove(p)
+                except OSError as ex:
+                    print(f"  CANNOT DELETE ({ex!r}), skip: {p}")
+                    fail += 1
+                    continue
+                cache.pop(p)
+                done += 1
+                rl.write(json.dumps({"sha256": e["sha256"], "size": e["size"], "path": p, "backup": bpath,
+                                     "repo": a.repo or "", "revision": a.revision or "",
+                                     "time": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
+        # store entries whose sha has no live path any more
+        live_shas = {x["sha256"] for x in cache.values()}
+        gone = {json.loads(l)["sha256"]: json.loads(l)["size"] for l in open(RETIRED) if l.strip()}
+        for sha, size in gone.items():
+            sp = store_path(sha)
+            if sha not in live_shas and os.path.exists(sp):
+                os.remove(sp)
+                freed += size
+        # leftover symlinks / empty dirs inside fully retired directory targets (rsync -a copied them to the backup)
+        for t in targets:
+            if os.path.isdir(t) and not os.path.islink(t):
+                left = subprocess.run(["find", t, "-type", "f"], capture_output=True, text=True).stdout.strip()
+                if not left:
+                    shutil.rmtree(t)
+        save_json_atomic(cache, CACHE)
+        write_manifest(cache, prot)
+    print(f"retire: removed_paths={done} failed={fail} store_entries_freed_bytes={freed} ({freed / 2**30:.2f} GiB)")
+    return 1 if fail else 0
+
+
+def cmd_restore(a):
+    """Restore a retired sha256 (or every retired record of a path / path prefix) from its 6TB copy into _store and
+    re-create the hardlink(s) at the original path(s)."""
+    recs = load_retired()
+    key = a.key
+    sel = [r for r in recs if r["sha256"] == key or r["path"] == os.path.abspath(key) or r["path"].startswith(os.path.abspath(key).rstrip("/") + "/")]
+    if not sel:
+        sys.exit("no retired record matches")
+    with Lock():
+        cache = load_cache()
+        n = 0
+        for r in sel:
+            sp = store_path(r["sha256"])
+            if not os.path.exists(sp):
+                if not r.get("backup"):
+                    print(f"  record-only: re-download {r['repo']}@{r['revision']} for {r['path']} (sha {r['sha256']})")
+                    continue
+                os.makedirs(os.path.dirname(sp), exist_ok=True)
+                tmp = sp + ".m40rs"
+                subprocess.run(["cp", "--preserve=mode,timestamps", r["backup"], tmp], check=True)
+                if sha256_file(tmp) != r["sha256"]:
+                    os.remove(tmp)
+                    sys.exit(f"restore sha mismatch {r['backup']}")
+                os.replace(tmp, sp)
+            if not os.path.lexists(r["path"]):
+                os.makedirs(os.path.dirname(r["path"]), exist_ok=True)
+                os.link(sp, r["path"])
+            st = os.lstat(r["path"])
+            cache[r["path"]] = {"size": st.st_size, "mtime_ns": st.st_mtime_ns, "inode": st.st_ino, "sha256": r["sha256"]}
+            n += 1
+            print(f"  restored {r['path']}")
+        save_json_atomic(cache, CACHE)
+        write_manifest(cache, load_protected())
+    print(f"restore done: {n} paths")
+
+
+# ---------------------------------------------------------------- relocate / orphans  (M40B step 3, 2026-11-22)
+RELOCATE_LOG = f"{MAN}/relocate_log.tsv"
+
+
+def _rekey(cache, src, dst):
+    n = 0
+    for p in [p for p in cache if p == src or p.startswith(src + "/")]:
+        cache[dst + p[len(src):]] = cache.pop(p)
+        n += 1
+    return n
+
+
+def cmd_relocate(a):
+    """relocate OLD NEW : rename OLD -> NEW (same filesystem: inodes, hardlinks to _store and mtimes unchanged),
+    leave an absolute compatibility symlink at OLD, rewrite scan_cache/manifest paths, append to relocate_log.tsv.
+    relocate --undo LOG [--batch B] : reverse the rows of LOG (newest first)."""
+    if a.undo:
+        return _relocate_undo(a.undo, a.batch)
+    if not (a.old and a.new):
+        sys.exit("usage: ai-models relocate OLD NEW [--batch B]  |  ai-models relocate --undo LOG [--batch B]")
+    old, new = os.path.abspath(a.old).rstrip("/"), os.path.abspath(a.new).rstrip("/")
+    prot = load_protected()
+    for t in (old, new):
+        if not t.startswith(ROOT + "/") or t.startswith(f"{ROOT}/_store") or t.startswith(MAN):
+            sys.exit(f"refuse: {t} is not a model path under {ROOT}")
+    if is_protected(old, prot) or any(q.startswith(old + "/") for q in prot):
+        sys.exit(f"refuse: {old} is (or contains) a protected path")
+    if os.path.islink(old) or not os.path.exists(old):
+        sys.exit(f"refuse: {old} does not exist or is already a symlink")
+    if os.path.lexists(new):
+        sys.exit(f"refuse: {new} already exists")
+    if new.startswith(old + "/"):
+        sys.exit("refuse: NEW is inside OLD")
+    if not os.access(os.path.dirname(old), os.W_OK):
+        sys.exit(f"refuse: parent of {old} is read-only (frozen)")
+    if os.path.isdir(old) and subprocess.run(["find", old, "-type", "d", "!", "-perm", "-u+w"], capture_output=True, text=True).stdout.strip():
+        sys.exit(f"refuse: {old} contains read-only (frozen) directories")
+    batch = a.batch or time.strftime("%Y%m%d_%H%M%S")
+    with Lock():
+        cache = load_cache()
+        os.makedirs(os.path.dirname(new), exist_ok=True)
+        os.rename(old, new)
+        try:
+            os.symlink(new, old)
+        except OSError:
+            os.rename(new, old)
+            raise
+        n = _rekey(cache, old, new)
+        save_json_atomic(cache, CACHE)
+        write_manifest(cache, prot)
+        hdr = not os.path.exists(RELOCATE_LOG)
+        with open(RELOCATE_LOG, "a") as f:
+            if hdr:
+                f.write("batch\ttime\told\tnew\tfiles\n")
+            f.write(f"{batch}\t{time.strftime('%Y-%m-%dT%H:%M:%S')}\t{old}\t{new}\t{n}\n")
+    print(f"relocate: {old} -> {new} files={n} batch={batch} (compat symlink left at old path)")
+    return 0
+
+
+def _relocate_undo(log, batch):
+    rows = [l.rstrip("\n").split("\t") for l in open(log)][1:]
+    rows = [r for r in rows if len(r) >= 4 and (not batch or r[0] == batch)]
+    done = skip = 0
+    with Lock():
+        cache = load_cache()
+        for b, _, old, new, *_ in reversed(rows):
+            if not (os.path.islink(old) and os.readlink(old) == new and os.path.exists(new) and not os.path.islink(new)):
+                print(f"  skip (not in relocated state): {old}")
+                skip += 1
+                continue
+            os.remove(old)
+            os.rename(new, old)
+            _rekey(cache, new, old)
+            d = os.path.dirname(new)  # drop now-empty parents that relocate created
+            while d.startswith(ROOT + "/") and d != ROOT and not os.listdir(d):
+                os.rmdir(d)
+                d = os.path.dirname(d)
+            done += 1
+            print(f"  undone: {new} -> {old}")
+        save_json_atomic(cache, CACHE)
+        write_manifest(cache, load_protected())
+    print(f"relocate undo: {done} undone, {skip} skipped")
+    return 1 if skip else 0
+
+
+def cmd_orphans(a):
+    """List _store entries with nlink == 1 whose sha256 has no live path. With --backup-root B --retire: copy each to
+    B/_store_orphans/<sha>, verify sha256, delete the store entry, record it in retired.jsonl (path '(store orphan)')."""
+    low_priority()
+    with Lock():
+        cache = load_cache()
+        live = {e["sha256"] for e in cache.values()}
+        orph = []
+        for d, _, fs in os.walk(STORE):
+            for f in fs:
+                sp = os.path.join(d, f)
+                st = os.lstat(sp)
+                if st.st_nlink == 1 and f not in live:
+                    orph.append((f, st.st_size, sp))
+        tot = sum(s for _, s, _ in orph)
+        print(f"orphans: {len(orph)} entries, {tot} bytes ({tot / 2**30:.2f} GiB)")
+        if not a.retire:
+            for sha, s, sp in orph[:20]:
+                print(f"  {s}\t{sp}")
+            return 0
+        if not a.backup_root:
+            sys.exit("--retire needs --backup-root")
+        bd = a.backup_root.rstrip("/") + "/_store_orphans"
+        os.makedirs(bd, exist_ok=True)
+        done = fail = 0
+        with open(RETIRED, "a") as rl:
+            for sha, s, sp in orph:
+                bp = f"{bd}/{sha}"
+                subprocess.run(["cp", "--preserve=mode,timestamps", sp, bp], check=True)
+                if sha256_file(bp) != sha:
+                    print(f"  COPY MISMATCH, kept: {sp}")
+                    fail += 1
+                    continue
+                os.remove(sp)
+                done += 1
+                rl.write(json.dumps({"sha256": sha, "size": s, "path": "(store orphan)", "backup": bp, "repo": "", "revision": "",
+                                     "time": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
+        write_manifest(cache, load_protected())
+    print(f"orphans retired: {done} (failed {fail})")
+    return 1 if fail else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="ai-models")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("scan")
+    d = sub.add_parser("dedup")
+    d.add_argument("--min-size", default="1M")
+    d.add_argument("--apply", action="store_true")
+    i = sub.add_parser("ingest")
+    i.add_argument("tmpdir")
+    i.add_argument("--to", required=True)
+    i.add_argument("--src", required=True)
+    i.add_argument("--license", required=True)
+    v = sub.add_parser("verify")
+    v.add_argument("--min-size", default="1M", help="inode==store is required for files >= this size (dedup threshold)")
+    r = sub.add_parser("rollback")
+    r.add_argument("log")
+    r.add_argument("--path")
+    rt = sub.add_parser("retire")
+    rt.add_argument("paths", nargs="+")
+    rt.add_argument("--backup-root")
+    rt.add_argument("--record-only", action="store_true")
+    rt.add_argument("--repo")
+    rt.add_argument("--revision")
+    rs = sub.add_parser("restore")
+    rs.add_argument("key", help="sha256, original path, or path prefix")
+    rl_ = sub.add_parser("relocate")
+    rl_.add_argument("old", nargs="?")
+    rl_.add_argument("new", nargs="?")
+    rl_.add_argument("--undo", metavar="LOG")
+    rl_.add_argument("--batch")
+    o = sub.add_parser("orphans")
+    o.add_argument("--retire", action="store_true")
+    o.add_argument("--backup-root")
+    a = ap.parse_args()
+    sys.exit({"scan": cmd_scan, "dedup": cmd_dedup, "ingest": cmd_ingest, "verify": cmd_verify, "rollback": cmd_rollback,
+              "retire": cmd_retire, "restore": cmd_restore, "relocate": cmd_relocate, "orphans": cmd_orphans}[a.cmd](a) or 0)
+
+
+if __name__ == "__main__":
+    main()

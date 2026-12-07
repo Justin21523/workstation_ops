@@ -1,0 +1,9 @@
+# gpu-lease thresholds (all optional; defaults are in gpu_lease.py).  Edit, then: systemctl --user restart gpu-lease.service
+#GPU_LEASE_UTIL_MAX=10
+#GPU_LEASE_UTIL_WINDOW_S=15
+#GPU_LEASE_FREE_VRAM_GIB=12
+#GPU_LEASE_MEM_AVAIL_GIB=20
+#GPU_LEASE_COOLDOWN_S=60
+#GPU_LEASE_TERM_GRACE_S=8
+#GPU_LEASE_VRAM_TOL_MIB=256
+#GPU_LEASE_PREEMPT_FAIL_S=30

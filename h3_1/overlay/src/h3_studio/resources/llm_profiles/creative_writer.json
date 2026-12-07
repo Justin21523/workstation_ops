@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "role": "CREATIVE_WRITER",
+  "profile_key": "cydonia_24b_v43_q6_k_l",
+  "status": "ASSET_VERIFIED",
+  "model": {
+    "path": "/mnt/c/ai_models/language/llm/Cydonia-24B-v4.3-GGUF/TheDrummer_Cydonia-24B-v4.3-Q6_K_L.gguf",
+    "size_bytes": 19670998432,
+    "sha256": "15097bbdec831210a17a1a40b7d5ddbc1e387d3bceb178e112f8dd93c101794e",
+    "source_repo": "bartowski/TheDrummer_Cydonia-24B-v4.3-GGUF",
+    "source_revision": "49d2274b89f91c5e4ea21ff342113e1a6235eaf0"
+  },
+  "runtime_family": "llama.cpp-vulkan",
+  "prompt_format": {
+    "gguf_architecture": "llama",
+    "tokenizer_pre": "tekken",
+    "chat_template_source": "GGUF_EMBEDDED",
+    "eos_token": "</s>",
+    "stop_strings": []
+  },
+  "context": {
+    "declared_model_context": 131072,
+    "validated_contexts": [],
+    "planned_contexts": [8192, 16384],
+    "experimental_contexts": [32768]
+  },
+  "structured_output": {"json_schema_grammar": "UNTESTED", "draft_only_when_unreliable": true},
+  "generation_defaults": {"reasoning_mode": "off"},
+  "allowed_outputs": ["creative_draft"],
+  "notes": "Metadata read from the GGUF header (arch=llama, pre=tekken, embedded Mistral [SYSTEM_PROMPT]/[INST] template). Runtime compatibility and context are NOT validated on GPU; first smoke needs owner authorization."
+}

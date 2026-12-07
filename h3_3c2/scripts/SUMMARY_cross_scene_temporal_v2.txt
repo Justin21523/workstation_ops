@@ -1,0 +1,6 @@
+H3-3c-2 Stage 2A bugfix v2: 同場景接續 (SAME_SCENE_CONTINUATION) 不得清除前一鏡結尾證據
+
+1. backend/src/h3_studio/planning/h3_prompt_v3/apply.py:
+   - is_new_scene_cut 僅於 clip_index > 1 且 scene_transition_authority == NEW_SCENE_REESTABLISH 時清空 previous_actual_ending_state；同場景續拍即使 PromptScene 時段異於集預設，仍完整保留前鏡 evidence 與 canonical provenance。
+2. backend/tests/test_h3_3c2_cross_scene_temporal.py:
+   - 增補 SAME_SCENE_CONTINUATION 保留 previous_actual_ending_state.evidence 斷言。

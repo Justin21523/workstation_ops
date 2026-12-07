@@ -1,0 +1,127 @@
+#!/usr/bin/python3
+"""ws-scout: read-only version scouting (GitHub / PyPI GET only). Prints one JSON document.
+Each entry: name, local, latest, published, url, status (newer|same|unknown|not_installed), source.
+The weekly Hermes job turns this into 建議升級 / 值得試 / 先觀察; numbers come only from here."""
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+
+HOME = "/home/justin"
+
+
+import os
+import time
+CACHE = "/mnt/c/ai_projects/agent_work/watch/scout_cache.json"
+TTL = 6 * 3600          # GitHub allows 60 unauthenticated calls per hour: reuse answers, and fall back to the last good one
+STALE = []
+
+
+def get(url):
+    try:
+        cache = json.load(open(CACHE))
+    except (OSError, ValueError):
+        cache = {}
+    hit = cache.get(url)
+    if hit and time.time() - hit["t"] < TTL:
+        return hit["d"]
+    req = urllib.request.Request(url, headers={"User-Agent": "ws-scout", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.load(r)
+    except Exception:
+        if hit:
+            STALE.append(url)
+            return hit["d"]
+        raise
+    cache[url] = {"t": time.time(), "d": data}
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    json.dump(cache, open(CACHE + ".tmp", "w")); os.replace(CACHE + ".tmp", CACHE)
+    return data
+
+
+def sh(cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL).stdout.strip()
+    except Exception:
+        return ""
+
+
+def gh(repo):
+    try:
+        d = get(f"https://api.github.com/repos/{repo}/releases/latest")
+        return d["tag_name"], d["published_at"][:10], d["html_url"], "release"
+    except Exception:
+        pass
+    try:
+        tags = get(f"https://api.github.com/repos/{repo}/tags?per_page=1")
+        if tags:
+            return tags[0]["name"], None, f"https://github.com/{repo}/tags", "tag"
+    except Exception:
+        pass
+    try:
+        c = get(f"https://api.github.com/repos/{repo}/commits?per_page=1")[0]
+        return c["sha"][:7], c["commit"]["committer"]["date"][:10], c["html_url"], "commit"
+    except Exception as exc:
+        return None, None, f"https://github.com/{repo}", f"error:{type(exc).__name__}"
+
+
+def pypi(name):
+    try:
+        d = get(f"https://pypi.org/pypi/{name}/json")
+        v = d["info"]["version"]
+        up = (d["releases"].get(v) or [{}])[0].get("upload_time", "")[:10]
+        return v, up, f"https://pypi.org/project/{name}/", "pypi"
+    except Exception as exc:
+        return None, None, f"https://pypi.org/project/{name}/", f"error:{type(exc).__name__}"
+
+
+def venv_version(pkg):
+    for py in sh(["bash", "-c", "ls /mnt/c/ai_tools/*/venv/bin/python /mnt/c/ai_tools/*/.venv/bin/python 2>/dev/null"]).split():
+        v = sh([py, "-c", f"import importlib.metadata as m;print(m.version('{pkg}'))"])
+        if v and "Error" not in v:
+            return v
+    return None
+
+
+def norm(v):
+    return re.sub(r"^[vb]", "", v or "")
+
+
+local = {
+    "Hermes Agent": re.sub(r"^.*? v?([\d.]+).*$", r"\1", sh([f"{HOME}/.local/bin/hermes", "--version"]).split("\n")[0]) or None,
+    "OpenClaw": (re.search(r"OpenClaw (\S+)", sh(["/mnt/c/ai_tools/agent/openclaw/node/bin/node", "/mnt/c/ai_tools/agent/openclaw/app/node_modules/openclaw/openclaw.mjs", "--version"])) or [None, None])[1],
+    "ComfyUI": sh(["git", "-C", "/mnt/c/ai_tools/comfyui-next", "describe", "--tags", "--always"]) or None,
+    "llama.cpp": "b9235",
+    "LanceDB": venv_version("lancedb"),
+    "vLLM": venv_version("vllm"),
+}
+sources = [
+    ("Hermes Agent", "gh", "NousResearch/hermes-agent"), ("OpenClaw", "gh", "openclaw/openclaw"),
+    ("ComfyUI", "gh", "comfyanonymous/ComfyUI"), ("LTX-Video", "gh", "Lightricks/LTX-Video"),
+    ("TRELLIS", "gh", "microsoft/TRELLIS"), ("Qwen3", "gh", "QwenLM/Qwen3"), ("Qwen-Image", "gh", "QwenLM/Qwen-Image"),
+    ("LanceDB", "pypi", "lancedb"), ("llama.cpp", "gh", "ggml-org/llama.cpp"), ("vLLM", "pypi", "vllm"),
+]
+out = []
+for name, kind, ref in sources:
+    latest, published, url, src = (gh if kind == "gh" else pypi)(ref)
+    loc = local.get(name)
+    if name not in local:
+        status = "unknown"
+    elif loc is None:
+        status = "not_installed"
+    elif latest is None:
+        status = "unknown"
+    else:
+        a, b = norm(loc).split("-")[0], norm(latest).split("-")[0]
+        ta, tb = [tuple(int(x) for x in re.findall(r"\d+", v)) for v in (a, b)]
+        if a == b:
+            status = "same"
+        elif not ta or not tb or re.match(r"^b\d+$", loc) or len(ta) != len(tb):
+            status = "unknown"   # different version schemes: do not guess
+        else:
+            status = "newer" if tb > ta else "ahead_of_release"
+    out.append({"name": name, "local": loc, "latest": latest, "published": published, "url": url, "status": status, "source": f"{kind}:{ref} ({src})"})
+json.dump({"cached_fallback_used": STALE, "generated": sh(["date", "+%Y-%m-%dT%H:%M:%S%z"]), "items": out}, sys.stdout, ensure_ascii=False, indent=1)
+print()

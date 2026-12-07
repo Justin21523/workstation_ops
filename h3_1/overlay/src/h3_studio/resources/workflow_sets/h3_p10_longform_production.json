@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "key": "h3_p10_longform_production",
+  "display_name": "H3 P10 Long-form Production (candidate)",
+  "description": "P10 production templates (fixed-seed, voice-lock header). Not production validated; selectable only after owner C0 evidence.",
+  "validation_state": "UNVALIDATED",
+  "roles": {
+    "START": "h3_p10_start",
+    "CONTINUE": "h3_p10_continue_22_22",
+    "SPEAKER_FIX": "h3_p10_speaker_switch_22_5"
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "n": 5,
+ "q": "ws-watch 的告警門檻有哪些：MemAvailable、swap、磁碟用量與 GPU 溫度？",
+ "t_start": 1796638078.283687,
+ "t_end": 1796638102.720497,
+ "rc": 0,
+ "answer": "ws-watch 的門檻寫死在 /mnt/c/ai_tools/agent/ws-watch 的常數（第 37–38 行），照工具輸出原文：\n\n```\nMEM_MIN_GIB, SWAP_MAX_GIB, DISK_MAX_PCT = 12, 12, 90\nGPU_LIMITS = {\"r9700\": {\"edge\": 85, \"hotspot\": 100}, \"rtx5080\": {\"edge\": 85, \"hotspot\": None}}\n```\n\n四項門檻：\n\n1. MemAvailable（記憶體）：低於 12 GiB 告警（bad 條件是 m < 12）。\n2. Swap：已用超過 12 GiB 告警（s > 12）。MemAvailable 夠多時系統會自動回收一次（ws-swap-recycle，一天最多一次）。\n3. 磁碟用量：使用率超過 90% 告警，監控三個掛載點：/、/mnt/c、/mnt/backup6tb（讀不到該掛載也算 bad）。\n4. GPU 溫度（比較方式是 >= 門檻）：\n   - R9700：edge（一般溫度）85°C、hotspot 100°C\n   - RTX 5080：edge 85°C、hotspot 沒設門檻（None，不告警）\n\n補充：溫度和磁碟是單次觸發就告警；服務掛掉（service）和失敗 unit（failed）要連續 2 次檢查都異常才告警（CONFIRM = {\"service\": 2, \"failed\": 2}），避免重啟被誤判成斷線。ws-watch 由 systemd --user timer 每 5 分鐘跑一次，只在狀態轉壞或恢復時發 Discord DM。\n",
+ "stderr_tail": ""
+}

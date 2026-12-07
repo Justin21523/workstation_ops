@@ -1,0 +1,3 @@
+[bench] q6 L warmup: ttft=42.19s decode=41.7 tok/s pt=31504 cached=0 ct=512 finish=length accept=0.7904040404040404
+[bench] q6 L 1: ttft=42.90s decode=42.6 tok/s pt=31508 cached=0 ct=512 finish=length accept=0.8238341968911918
+{"profile": "q6", "label": "m40b_q6", "summary": {"S": {"accept_rate": 0.8715469613259669, "ttft_s": 0.5178110880078748, "decode_tok_s": 48.152589904941074, "prompt_tokens": 151, "memavail_min_gib": 41.778255462646484, "vram_max_mib": 31234.87109375, "n": 1, "error": ""}, "L": {"accept_rate": 0.8238341968911918, "ttft_s": 42.90099947998533, "decode_tok_s": 42.62610710078198, "prompt_tokens": 31508, "memavail_min_gib": 36.6684684753418, "vram_max_mib": 31234.8984375, "n": 1, "error": ""}}}

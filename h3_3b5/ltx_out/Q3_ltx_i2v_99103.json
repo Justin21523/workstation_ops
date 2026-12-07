@@ -1,0 +1,42 @@
+{
+ "tool": "ltx-preview",
+ "created": "2026-12-05T14:24:47",
+ "mode": "i2v",
+ "prompt": "Continuing smoothly from the initial sunlit stylized 3D animated Italian harbor frame: the camera holds steady on a wide view of the peaceful empty cobblestone quay, pastel buildings, and turquoise cove. Gentle ripples shimmer across the clear harbor water and small moored wooden boats bob subtly in the calm breeze under warm golden afternoon sunlight. Quiet harbor water laps against the stone wall with soft coastal air and faint distant gull ambience.",
+ "seed": 99103,
+ "size": "1024x576",
+ "width": 1024,
+ "height": 576,
+ "sec": 5,
+ "fps": 24,
+ "frames_requested": 121,
+ "source": {
+  "clip": null,
+  "image": "/mnt/c/ai_projects/workstation_ops/h3_3b5/scene_ref/plate_h3_3b5_qwen-turbo_53005.png"
+ },
+ "memavail_before_gib": 39.97,
+ "workflow": "/mnt/c/ai_tools/ops/acceptance/workflows/ltx25_i2v_av.json",
+ "first_frame_prep": {
+  "mode": "cover-crop",
+  "crop_pct": 1.54,
+  "would_crop_pct": null,
+  "log": "in 1344x768 -> out 1024x576 mode=cover-crop crop=1.54%"
+ },
+ "first_frame_input": "/mnt/c/ai_tools/comfyui/input/ltxprev_9e068d5d_1024x576.png",
+ "wall_s": 40.6,
+ "vram_peak_mib_5080": 15520,
+ "memavail_min_gib": 38.32,
+ "swap_delta_gib": 0.0,
+ "aborted_low_mem": false,
+ "prompt_id": "87f8b1cd-aa5f-46d3-b7b1-ae04e4a3d751",
+ "exec_s": 38.4,
+ "status": "success",
+ "file": "/mnt/c/ai_projects/workstation_ops/h3_3b5/ltx_out/Q3_ltx_i2v_99103.mp4",
+ "has_audio": true,
+ "video_dur_s": 5.041667,
+ "audio_dur_s": 5.01,
+ "frames": 121,
+ "black_frames": 0,
+ "integrated_lufs": -52.7,
+ "true_peak_dbtp": -40.0
+}

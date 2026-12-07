@@ -1,0 +1,1234 @@
+{
+ "total": 28,
+ "matrix": {
+  "PASS -> PASS": 26,
+  "human_review -> FAIL_WRONG_MOUTH": 1,
+  "human_review -> human_review": 1
+ },
+ "rows": [
+  {
+   "case": "D1_99201",
+   "clip_index": 1,
+   "candidate_id": "d103077d-8552-4e70-ae25-4df94ae7d510",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      2.82
+     ],
+     "frames": 68,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02868,
+       "frames": 68,
+       "x": 233,
+       "similarity": {
+        "s1": 0.782,
+        "s2": 0.91
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00194,
+       "frames": 68,
+       "x": 470,
+       "similarity": {
+        "s1": 0.848,
+        "s2": 0.831
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02868,
+     "others": 0.00194
+    }
+   ]
+  },
+  {
+   "case": "D1_99201",
+   "clip_index": 2,
+   "candidate_id": "9ffa0b7a-ce54-4c84-88b6-80600f0afb31",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.9
+     ],
+     "frames": 46,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.02096,
+       "frames": 46,
+       "x": 478,
+       "similarity": {
+        "s1": 0.838,
+        "s2": 0.822
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00144,
+       "frames": 46,
+       "x": 231,
+       "similarity": {
+        "s1": 0.781,
+        "s2": 0.907
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02096,
+     "others": 0.00144
+    }
+   ]
+  },
+  {
+   "case": "D1_99201",
+   "clip_index": 3,
+   "candidate_id": "e2a3d88d-622e-447e-9397-3e6717b86aff",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.9
+     ],
+     "frames": 46,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.0253,
+       "frames": 46,
+       "x": 234,
+       "similarity": {
+        "s1": 0.79,
+        "s2": 0.905
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00124,
+       "frames": 46,
+       "x": 463,
+       "similarity": {
+        "s1": 0.834,
+        "s2": 0.818
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0253,
+     "others": 0.00124
+    }
+   ]
+  },
+  {
+   "case": "D1_99201",
+   "clip_index": 4,
+   "candidate_id": "f97ef1bd-718d-48ec-9c6d-6e39a6b301b5",
+   "old_verdict": "human_review",
+   "new_verdict": "FAIL_WRONG_MOUTH",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.54
+     ],
+     "frames": 85,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.0263,
+       "frames": 85,
+       "x": 233,
+       "similarity": {
+        "s1": 0.772,
+        "s2": 0.897
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00852,
+       "frames": 85,
+       "x": 465,
+       "similarity": {
+        "s1": 0.833,
+        "s2": 0.807
+       }
+      }
+     ],
+     "verdict": "FAIL_WRONG_MOUTH",
+     "reason": "another character moves noticeably more",
+     "own": 0.00852,
+     "others": 0.0263
+    }
+   ]
+  },
+  {
+   "case": "D1_99202",
+   "clip_index": 1,
+   "candidate_id": "afff8626-3582-4502-8657-9be9db744a6a",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      3.18
+     ],
+     "frames": 77,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02543,
+       "frames": 77,
+       "x": 208,
+       "similarity": {
+        "s1": 0.781,
+        "s2": 0.893
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00538,
+       "frames": 77,
+       "x": 543,
+       "similarity": {
+        "s1": 0.879,
+        "s2": 0.811
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02543,
+     "others": 0.00538
+    }
+   ]
+  },
+  {
+   "case": "D1_99202",
+   "clip_index": 2,
+   "candidate_id": "429cdd6f-edf1-4de6-b2e5-93ab9f355e88",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.76
+     ],
+     "frames": 43,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00131,
+       "frames": 43,
+       "x": 205,
+       "similarity": {
+        "s1": 0.788,
+        "s2": 0.897
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03256,
+       "frames": 43,
+       "x": 532,
+       "similarity": {
+        "s1": 0.869,
+        "s2": 0.783
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03256,
+     "others": 0.00131
+    }
+   ]
+  },
+  {
+   "case": "D1_99202",
+   "clip_index": 3,
+   "candidate_id": "4d1ee8c7-d1b6-42a3-9349-9dff622c494c",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.74
+     ],
+     "frames": 42,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02364,
+       "frames": 42,
+       "x": 201,
+       "similarity": {
+        "s1": 0.791,
+        "s2": 0.892
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.01571,
+       "frames": 42,
+       "x": 531,
+       "similarity": {
+        "s1": 0.866,
+        "s2": 0.806
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02364,
+     "others": 0.01571
+    }
+   ]
+  },
+  {
+   "case": "D1_99202",
+   "clip_index": 4,
+   "candidate_id": "653b89c3-5d39-4d94-87b4-83dda0d3e9dc",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.72
+     ],
+     "frames": 42,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00147,
+       "frames": 42,
+       "x": 199,
+       "similarity": {
+        "s1": 0.801,
+        "s2": 0.902
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03027,
+       "frames": 42,
+       "x": 525,
+       "similarity": {
+        "s1": 0.875,
+        "s2": 0.787
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03027,
+     "others": 0.00147
+    }
+   ]
+  },
+  {
+   "case": "D3_99201",
+   "clip_index": 1,
+   "candidate_id": "04d26bb6-e054-4708-a97d-42148539af71",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.68,
+      1.74
+     ],
+     "frames": 26,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.04059,
+       "frames": 26,
+       "x": 215,
+       "similarity": {
+        "s1": 0.8,
+        "s2": 0.91
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00151,
+       "frames": 26,
+       "x": 506,
+       "similarity": {
+        "s1": 0.857,
+        "s2": 0.805
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.04059,
+     "others": 0.00151
+    }
+   ]
+  },
+  {
+   "case": "D3_99201",
+   "clip_index": 2,
+   "candidate_id": "a26f4fd8-da77-4606-a1b6-0f80be52eb4f",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.14
+     ],
+     "frames": 76,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00187,
+       "frames": 76,
+       "x": 214,
+       "similarity": {
+        "s1": 0.804,
+        "s2": 0.911
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03407,
+       "frames": 76,
+       "x": 501,
+       "similarity": {
+        "s1": 0.85,
+        "s2": 0.779
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03407,
+     "others": 0.00187
+    }
+   ]
+  },
+  {
+   "case": "D3_99201",
+   "clip_index": 3,
+   "candidate_id": "abad1cf3-22fb-4a57-a77a-b7ed8bb62394",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      2.34
+     ],
+     "frames": 57,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02849,
+       "frames": 57,
+       "x": 210,
+       "similarity": {
+        "s1": 0.808,
+        "s2": 0.918
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00218,
+       "frames": 57,
+       "x": 510,
+       "similarity": {
+        "s1": 0.851,
+        "s2": 0.773
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02849,
+     "others": 0.00218
+    }
+   ]
+  },
+  {
+   "case": "D3_99202",
+   "clip_index": 1,
+   "candidate_id": "8bd8960b-f778-488e-9536-f7a3ab05edac",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.68,
+      1.7
+     ],
+     "frames": 25,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02745,
+       "frames": 25,
+       "x": 232,
+       "similarity": {
+        "s1": 0.758,
+        "s2": 0.894
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00226,
+       "frames": 25,
+       "x": 520,
+       "similarity": {
+        "s1": 0.843,
+        "s2": 0.789
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02745,
+     "others": 0.00226
+    }
+   ]
+  },
+  {
+   "case": "D3_99202",
+   "clip_index": 2,
+   "candidate_id": "8f9c0553-b666-4e71-89d7-5c8923180030",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      2.86
+     ],
+     "frames": 69,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00184,
+       "frames": 69,
+       "x": 228,
+       "similarity": {
+        "s1": 0.782,
+        "s2": 0.895
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.0387,
+       "frames": 69,
+       "x": 517,
+       "similarity": {
+        "s1": 0.838,
+        "s2": 0.76
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.0387,
+     "others": 0.00184
+    }
+   ]
+  },
+  {
+   "case": "D3_99202",
+   "clip_index": 3,
+   "candidate_id": "702a04cd-39a0-4753-99cc-5d178c4ee951",
+   "old_verdict": "human_review",
+   "new_verdict": "human_review",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      1.98
+     ],
+     "frames": 48,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.02554,
+       "frames": 48,
+       "x": 235,
+       "similarity": {
+        "s1": 0.77,
+        "s2": 0.892
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02032,
+       "frames": 48,
+       "x": 517,
+       "similarity": {
+        "s1": 0.84,
+        "s2": 0.773
+       }
+      }
+     ],
+     "verdict": "human_review",
+     "reason": "the expected mouth moves, but not clearly the most",
+     "own": 0.02554,
+     "others": 0.02032
+    }
+   ]
+  },
+  {
+   "case": "D4_99201",
+   "clip_index": 1,
+   "candidate_id": "a675c4a4-9837-4d0b-b57e-44d1809245ea",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.54
+     ],
+     "frames": 133,
+     "faces": [
+      {
+       "character": "s1",
+       "activity": 0.038,
+       "frames": 133,
+       "x": 261,
+       "similarity": {
+        "s1": 0.875,
+        "s2": 0.812
+       }
+      },
+      {
+       "character": "s2",
+       "activity": 0.00107,
+       "frames": 133,
+       "x": 482,
+       "similarity": {
+        "s1": 0.768,
+        "s2": 0.886
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.038,
+     "others": 0.00107
+    }
+   ]
+  },
+  {
+   "case": "D4_99201",
+   "clip_index": 2,
+   "candidate_id": "81c3f633-4703-40f9-a6ca-3c460ac66d3f",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.78
+     ],
+     "frames": 91,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00068,
+       "frames": 91,
+       "x": 490,
+       "similarity": {
+        "s1": 0.764,
+        "s2": 0.88
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02981,
+       "frames": 91,
+       "x": 262,
+       "similarity": {
+        "s1": 0.863,
+        "s2": 0.793
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02981,
+     "others": 0.00068
+    }
+   ]
+  },
+  {
+   "case": "D4_99201",
+   "clip_index": 3,
+   "candidate_id": "e8e93deb-dc61-4271-9f92-efe649535a22",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.7
+     ],
+     "frames": 89,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00138,
+       "frames": 89,
+       "x": 491,
+       "similarity": {
+        "s1": 0.77,
+        "s2": 0.878
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03076,
+       "frames": 89,
+       "x": 262,
+       "similarity": {
+        "s1": 0.854,
+        "s2": 0.792
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03076,
+     "others": 0.00138
+    }
+   ]
+  },
+  {
+   "case": "D4_99202",
+   "clip_index": 1,
+   "candidate_id": "05de53db-af6c-4d9a-8476-cf39977e6e02",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      5.52
+     ],
+     "frames": 133,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00109,
+       "frames": 133,
+       "x": 523,
+       "similarity": {
+        "s1": 0.803,
+        "s2": 0.906
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02583,
+       "frames": 133,
+       "x": 270,
+       "similarity": {
+        "s1": 0.86,
+        "s2": 0.788
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02583,
+     "others": 0.00109
+    }
+   ]
+  },
+  {
+   "case": "D4_99202",
+   "clip_index": 2,
+   "candidate_id": "e72e4739-7f87-4b8d-b3ac-6067bba76c0b",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      4.2
+     ],
+     "frames": 101,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00152,
+       "frames": 101,
+       "x": 528,
+       "similarity": {
+        "s1": 0.802,
+        "s2": 0.901
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02618,
+       "frames": 101,
+       "x": 271,
+       "similarity": {
+        "s1": 0.863,
+        "s2": 0.796
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02618,
+     "others": 0.00152
+    }
+   ]
+  },
+  {
+   "case": "D4_99202",
+   "clip_index": 3,
+   "candidate_id": "bc7743c2-ef5b-4641-9ee8-f2ad3aed6ef4",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      3.9
+     ],
+     "frames": 94,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00106,
+       "frames": 94,
+       "x": 530,
+       "similarity": {
+        "s1": 0.807,
+        "s2": 0.903
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.02615,
+       "frames": 94,
+       "x": 275,
+       "similarity": {
+        "s1": 0.864,
+        "s2": 0.782
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.02615,
+     "others": 0.00106
+    }
+   ]
+  },
+  {
+   "case": "D8_wow_99201",
+   "clip_index": 1,
+   "candidate_id": "2ea6ab01-0bde-4df4-9d86-6ae0893bd656",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      4.86
+     ],
+     "frames": 117,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.04065,
+       "frames": 117,
+       "x": 265,
+       "similarity": {
+        "s1": 0.764,
+        "s2": 0.889
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00215,
+       "frames": 117,
+       "x": 458,
+       "similarity": {
+        "s1": 0.808,
+        "s2": 0.822
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.04065,
+     "others": 0.00215
+    }
+   ]
+  },
+  {
+   "case": "D8_wow_99201",
+   "clip_index": 2,
+   "candidate_id": "e39d6c11-7218-4bc2-afcc-e3e13c0c645d",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      1.6
+     ],
+     "frames": 39,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00476,
+       "frames": 39,
+       "x": 269,
+       "similarity": {
+        "s1": 0.775,
+        "s2": 0.887
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03163,
+       "frames": 39,
+       "x": 466,
+       "similarity": {
+        "s1": 0.834,
+        "s2": 0.83
+       }
+      },
+      {
+       "character": "unknown2",
+       "activity": 0.00703,
+       "frames": 22,
+       "x": 277,
+       "similarity": {
+        "s1": 0.743,
+        "s2": 0.794
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03163,
+     "others": 0.00703
+    }
+   ]
+  },
+  {
+   "case": "D8_yes_99201",
+   "clip_index": 1,
+   "candidate_id": "72b766b7-1670-475d-9459-81dacacecf75",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      4.86
+     ],
+     "frames": 117,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.04216,
+       "frames": 117,
+       "x": 265,
+       "similarity": {
+        "s1": 0.763,
+        "s2": 0.889
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00234,
+       "frames": 117,
+       "x": 457,
+       "similarity": {
+        "s1": 0.81,
+        "s2": 0.826
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.04216,
+     "others": 0.00234
+    }
+   ]
+  },
+  {
+   "case": "D8_yes_99201",
+   "clip_index": 2,
+   "candidate_id": "8e0ad8e0-d8c6-44e5-8e16-4502d8093a94",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.44
+     ],
+     "frames": 17,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.0142,
+       "frames": 17,
+       "x": 269,
+       "similarity": {
+        "s1": 0.779,
+        "s2": 0.892
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03078,
+       "frames": 17,
+       "x": 453,
+       "similarity": {
+        "s1": 0.826,
+        "s2": 0.822
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03078,
+     "others": 0.0142
+    }
+   ]
+  },
+  {
+   "case": "D8_wait_99201",
+   "clip_index": 1,
+   "candidate_id": "6d6780e5-b6e9-4c70-b1d7-b945eaa1d611",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      4.86
+     ],
+     "frames": 117,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.04216,
+       "frames": 117,
+       "x": 265,
+       "similarity": {
+        "s1": 0.763,
+        "s2": 0.889
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00234,
+       "frames": 117,
+       "x": 457,
+       "similarity": {
+        "s1": 0.81,
+        "s2": 0.826
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.04216,
+     "others": 0.00234
+    }
+   ]
+  },
+  {
+   "case": "D8_wait_99201",
+   "clip_index": 2,
+   "candidate_id": "0cc814fe-be17-4038-adac-eac6a4828928",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.68
+     ],
+     "frames": 17,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.00773,
+       "frames": 17,
+       "x": 270,
+       "similarity": {
+        "s1": 0.782,
+        "s2": 0.893
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.03864,
+       "frames": 17,
+       "x": 465,
+       "similarity": {
+        "s1": 0.839,
+        "s2": 0.823
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.03864,
+     "others": 0.00773
+    }
+   ]
+  },
+  {
+   "case": "D8_no_99201",
+   "clip_index": 1,
+   "candidate_id": "9c42688a-849a-45f2-8690-fd878c87f729",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s2",
+     "span": [
+      0.0,
+      4.86
+     ],
+     "frames": 117,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.04146,
+       "frames": 117,
+       "x": 265,
+       "similarity": {
+        "s1": 0.768,
+        "s2": 0.892
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.00224,
+       "frames": 117,
+       "x": 457,
+       "similarity": {
+        "s1": 0.81,
+        "s2": 0.824
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.04146,
+     "others": 0.00224
+    }
+   ]
+  },
+  {
+   "case": "D8_no_99201",
+   "clip_index": 2,
+   "candidate_id": "6ab5a73b-3c4b-4f0e-9f51-77c2ab1ea0a6",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "turns": [
+    {
+     "expected": "s1",
+     "span": [
+      0.0,
+      0.44
+     ],
+     "frames": 17,
+     "faces": [
+      {
+       "character": "s2",
+       "activity": 0.01864,
+       "frames": 17,
+       "x": 269,
+       "similarity": {
+        "s1": 0.78,
+        "s2": 0.888
+       }
+      },
+      {
+       "character": "s1",
+       "activity": 0.04686,
+       "frames": 17,
+       "x": 457,
+       "similarity": {
+        "s1": 0.831,
+        "s2": 0.826
+       }
+      },
+      {
+       "character": "unknown2",
+       "activity": 0.00232,
+       "frames": 7,
+       "x": 278,
+       "similarity": {
+        "s1": 0.726,
+        "s2": 0.775
+       }
+      }
+     ],
+     "verdict": "PASS",
+     "reason": null,
+     "own": 0.04686,
+     "others": 0.01864
+    }
+   ]
+  }
+ ]
+}

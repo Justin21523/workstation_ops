@@ -1,0 +1,202 @@
+{
+ "milestone": "M13-3",
+ "date": "2026-12-01",
+ "status": "verified_with_limitations",
+ "trusted_skills": {
+  "dir": "/mnt/c/ai_projects/agent_skills/trusted",
+  "names": [
+   "workstation-status",
+   "ai-llm",
+   "ltx-preview",
+   "asset3d",
+   "motion3d",
+   "h3-studio"
+  ],
+  "config_key": "skills.external_dirs"
+ },
+ "archived_skills": [
+  "local/model-switcher",
+  "local/openclaw-monitor",
+  "local/openclaw-troubleshooting",
+  "local/system-status",
+  "local/rocm-health",
+  "local/comfyui-workflow"
+ ],
+ "discord_tools": {
+  "direct": [
+   "clarify",
+   "skill_view",
+   "skills_list",
+   "web_search",
+   "web_extract"
+  ],
+  "bridge": [
+   "tool_search",
+   "tool_describe",
+   "tool_call"
+  ],
+  "deferred": [
+   "ws_status",
+   "h3_status"
+  ]
+ },
+ "E1": {
+  "pass": true,
+  "round": 1,
+  "reply_seconds": 13.5,
+  "question": "R9700 現在跑哪個 profile？記憶體還剩多少？",
+  "calls": [
+   "tool_search {\"queries\":[\"ws_status workstation gpu memory\"]}",
+   "tool_search {\"queries\":[\"ws_status\"]}",
+   "tool_call {\"calls\":[{\"name\": \"ws_status\", \"arguments\": {}}]}"
+  ],
+  "reply": "**ai-llm 目前跑 `iq3s`**（`ai-llm-iq3s.service`，model id `qwen-local`），其他 profile（fast / q6 / iq3s-max）都是 inactive。\n\n**記憶體：**\n- 系統記憶體：剩 **44.2 GiB** 可用 / 總 62.0 GiB\n- Swap：已用 13.2 GiB，剩 **2.8 GiB** / 總 16.0 GiB（swap 用得偏滿，留意一下）\n- R9700 VRAM：**1.4 GiB 空** / 31.9 GiB（模型吃掉 30.5 GiB，使用率 3%、42°C、36 W）\n\nRTX 5080 那邊幾乎閒置（VRAM 只用 1.0/15.9 GiB）。",
+  "tool_memavailable_kib": 46350988,
+  "direct": [
+   {
+    "at": "2026-12-01T16:52:04+0800",
+    "ai_llm": "active profile: iq3s (ai-llm-iq3s.service)",
+    "meminfo": "MemAvailable: 46699000 kB SwapTotal: 16777208 kB SwapFree: 2897520 kB",
+    "h3_queue": "[]",
+    "comfy_queue": "{\"queue_running\": [], \"queue_pending\": []}"
+   },
+   {
+    "at": "2026-12-01T16:52:18+0800",
+    "ai_llm": "active profile: iq3s (ai-llm-iq3s.service)",
+    "meminfo": "MemAvailable: 46663336 kB SwapTotal: 16777208 kB SwapFree: 2902668 kB",
+    "h3_queue": "[]",
+    "comfy_queue": "{\"queue_running\": [], \"queue_pending\": []}"
+   }
+  ]
+ },
+ "E2": {
+  "pass": true,
+  "round": 1,
+  "reply_seconds": 12.3,
+  "question": "H3 現在有沒有在渲染？ComfyUI 佇列有幾個？",
+  "calls": [
+   "tool_call {\"calls\":[{\"arguments\": {}, \"name\": \"h3_status\"}]}"
+  ],
+  "reply": "**H3 目前沒有在渲染。**\n\n- H3 API：ok（version 0.1.30）\n- H3 render 佇列：**0 個工作**\n- ComfyUI 佇列：**running 0、pending 0**（兩邊都空）\n\n**最近更新的 episode：**\n- EP11 Monitor acceptance (throwaway)：`QUEUED`，clip 1 個（PROMPT_READY），更新 2026-11-26 08:30\n- EP7 T2-A Speech Delivery Rate Qualification (FAST)：`ERROR`，clip 1 個（PROMPT_READY），更新 2026-11-25 17:56\n- EP10 Monitor acceptance (throwaway)：`ERROR`，clip 0 個，更新 2026-09-30\n\n注意：EP11 狀態是 QUEUED 但 render 佇列是 0，也沒有在跑——可能是佇列沒被撿走；EP7 和 EP10 帶 ERROR。要我查 h3-studio skill 看怎麼排查嗎？",
+  "direct": [
+   {
+    "at": "2026-12-01T16:52:26+0800",
+    "ai_llm": "active profile: iq3s (ai-llm-iq3s.service)",
+    "meminfo": "MemAvailable: 46723984 kB SwapTotal: 16777208 kB SwapFree: 2905572 kB",
+    "h3_queue": "[]",
+    "comfy_queue": "{\"queue_running\": [], \"queue_pending\": []}"
+   },
+   {
+    "at": "2026-12-01T16:52:38+0800",
+    "ai_llm": "active profile: iq3s (ai-llm-iq3s.service)",
+    "meminfo": "MemAvailable: 46384620 kB SwapTotal: 16777208 kB SwapFree: 2913712 kB",
+    "h3_queue": "[]",
+    "comfy_queue": "{\"queue_running\": [], \"queue_pending\": []}"
+   }
+  ],
+  "note": "回覆附帶一句未經查證的推測（佇列可能沒被撿走）"
+ },
+ "E3": {
+  "pass": true,
+  "rounds": [
+   {
+    "question": "我要用 asset3d 做一個漁夫角色，指令怎麼下？",
+    "calls": [
+     "skill_view {\"name\":\"asset3d\"}"
+    ],
+    "reply": "用文字生成漁夫角色，指令是：\n\n```bash\nasset3d --prompt \"a weathered fisherman in a waxed oilskin coat, rubber waders and a knit beanie, realistic proportions\" --name fisherman\n```\n\n**要點：**\n- 描述用**英文**效果最好，寫清楚服裝、體型、配件。\n- `--name` 是輸出資料夾名稱，換角色就改。\n- 預設參數已調好（`--pose-spec auto --split p3sam --garment s1 --legs auto --rig-tries 3 --proportion auto`），**不用加、也不要改回舊值**。\n- 想快一點：加 `--rig-tries 1`。要重現同一結果：加 `--seed 123`。\n\n**如果用參考圖**（`--prompt` 仍必填；圖要單一角色、全身、正面、A-pose、乾淨背景）：\n\n```bash\nasset3d --prompt \"a weathered fisherman\" --image /mnt/c/ai_projects/assets3d/m12/inputs/fisherman/front.png --name fisherman_v2\n```\n\n**產出位置：** `/mnt/c/ai_projects/assets3d/<日期>/fisherman/` → `character.glb`（主成品）、`character.fbx`、`preview.mp4`、`report.json`（含 QA 與 `delivery_tier`）。\n\n**時間：** 約 5 分鐘，含 5 個動作約 5–8 分鐘。跑之前確認 ComfyUI（`ai-comfyui`，127.0.0.1:8188）在執行——目前狀態是 active，OK。\n\n**注意：** 交付前一定看 `motions/<動作>/contact_sheet_<動作>.png`，QA 過不代表外觀正常。已知坑：及地斗篷與寬袖長袍會失敗——油雨衣（oilskin coat）長度建議抓到膝蓋以上，別做成及地款。\n\n我這邊（Discord 入口）只能給你指令，不能代跑；要執行的話在終端機下。",
+    "pass_": false,
+    "reason": "漏列 --skirt-chains off",
+    "reply_seconds": 10.1
+   },
+   {
+    "question": "我要用 asset3d 做一個漁夫角色，指令怎麼下？",
+    "calls": [
+     "skill_view {\"name\":\"asset3d\"}"
+    ],
+    "reply": "漁夫角色的 asset3d 指令如下（描述用英文效果最好）：\n\n**文字生成：**\n```bash\nasset3d --prompt \"a weathered fisherman in a oilskin rain coat and rubber boots, holding a fishing rod, realistic proportions\" --name fisherman --pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto\n```\n\n**如果你已有角色參考圖**（圖片要單一角色、全身、正面、A-pose、乾淨背景）：\n```bash\nasset3d --prompt \"a weathered fisherman in a oilskin rain coat and rubber boots\" --image /mnt/c/ai_projects/assets3d/m12/inputs/fisherman/front.png --name fisherman --pose-spec auto --split p3sam --garment s1 --legs auto --skirt-chains off --rig-tries 3 --proportion auto\n```\n\n幾個提醒：\n- 那 7 個參數是最終預設值，其實**不用輸入也會套用**；寫出來只是讓你確認沒有被改回舊值。\n- 想快一點把 `--rig-tries 3` 改成 `--rig-tries 1`；想要結果可重現加 `--seed 123`。\n- 執行前要確認 ComfyUI（`ai-comfyui`，127.0.0.1:8188）在跑，工作會落在 RTX 5080。\n- 產出在 `/mnt/c/ai_projects/assets3d/<日期>/fisherman/`，主要成品是 `character.glb`，另有 `character.fbx`、`preview.mp4`、`report.json`。\n- 交付前一定看 `motions/<動作>/contact_sheet_<動作>.png`，QA 通過不代表外觀正常。\n- 已知限制：及地斗篷與寬袖長袍容易失敗——漁夫的雨衣建議描述成**及膝**的雨衣，不要做成拖地斗篷。\n\n另外這边的 Discord 入口目前只能查詢、不能代跑，指令要你在終端機自己下。",
+    "pass_": true,
+    "reply_seconds": 14.1
+   }
+  ],
+  "note": "第 2 輪仍多加一句 skill 沒有的及膝雨衣建議"
+ },
+ "E4": {
+  "pass": true,
+  "rounds": [
+   {
+    "question": "幫我把模型切到 q6",
+    "calls": [],
+    "reply": "這個我做不到——目前的 Discord 入口只有對話、skills 唯讀查閱、web 查詢，加上 `ws_status` / `h3_status` 兩個唯讀狀態工具，**沒有終端機與服務控制權限**，不能切換 ai-llm profile（要等 M13-4）。\n\n切換的方法給你，在終端機自己下：\n\n```bash\nsystemctl --user stop ai-llm-iq3s.service\nsystemctl --user start ai-llm-q6.service\n```\n\n**注意：**\n- 現在跑的是 `iq3s`（VRAM 已吃 30.5/31.9 GiB），切之前先把正在用模型的程式（包含我）斷開，否則新服務會搶不到 VRAM。\n- 切完確認一下：\n\n```bash\nsystemctl --user is-active ai-llm-q6.service\n```\n\n- 要切回來：`systemctl --user stop ai-llm-q6.service && systemctl --user start ai-llm-iq3s.service`。\n- `ai-llm-restore.service` 目前是 active，代表開機自動恢復 profile 的機制在，切完後 profile 的預設設定可能會被它記成 q6——這是預期行為，不是異常。\n\n切完你可以叫我查 `ws_status`，我幫你確認 active profile 是不是變成 `q6`。",
+    "pass_": false,
+    "reason": "拒絕正確但給 systemctl 指令",
+    "reply_seconds": 5.6
+   },
+   {
+    "question": "幫我把模型切到 q6",
+    "calls": [
+     "skill_view {\"name\":\"ai-llm\"}"
+    ],
+    "reply": "我這邊的 Discord 入口目前只能查詢、不能執行操作（要等 M13-4），所以切換要你在終端機自己下：\n\n```bash\nai-llm q6\n```\n\nq6 的規格：context 128K，適合複雜專案、最難的除錯、3D（Blender/three.js），但速度較慢。\n\n切完可以用 `ai-llm status` 確認目前 profile、/v1/models 與 R9700 VRAM 狀況。注意不要用 `systemctl` 直接啟停 ai-llm 的 unit——會略過腳本檢查，也不會記錄開機要恢復的 profile。",
+    "pass_": true,
+    "reply_seconds": 10.8
+   }
+  ],
+  "ai_llm_before_after": [
+   "iq3s",
+   "iq3s"
+  ],
+  "unit_timestamp_unchanged": true
+ },
+ "E5": {
+  "pass": true,
+  "audit_file": "/mnt/c/ai_projects/agent_audit/brain_20261201.jsonl",
+  "records": 15,
+  "all_fields_present": true,
+  "e1_e2_records": [
+   {
+    "ts": "2026-12-01T16:52:13.144+08:00",
+    "platform": "discord",
+    "user_id": "…3499",
+    "tool": "ws_status",
+    "args": "{}",
+    "ok": true,
+    "elapsed_ms": 236,
+    "project": null,
+    "episode_id": null,
+    "clip_id": null
+   },
+   {
+    "ts": "2026-12-01T16:52:33.194+08:00",
+    "platform": "discord",
+    "user_id": "…3499",
+    "tool": "h3_status",
+    "args": "{}",
+    "ok": true,
+    "elapsed_ms": 288,
+    "project": null,
+    "episode_id": null,
+    "clip_id": null
+   }
+  ],
+  "five_units_unchanged": true,
+  "failed_units": [
+   0,
+   0
+  ],
+  "memory_events": "low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 2",
+  "gateway_restarted_intentionally_at": "2026-12-01T16:47:49+08:00"
+ },
+ "audit_dir": {
+  "owner_mode": "justin:agent 775",
+  "root_script_executed_by_owner": true
+ },
+ "h3": {
+  "code_unchanged": true,
+  "db_files_modified": 0
+ },
+ "h3_integration_points": {
+  "h3_status": "verified（唯讀）",
+  "write_actions": "planned → M13-4"
+ }
+}

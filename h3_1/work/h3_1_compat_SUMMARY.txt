@@ -1,0 +1,5 @@
+h3_1_compat（H3-1）：H3 相容性檢查改為檢查實際運行中的 ComfyUI（/mnt/c/ai_tools/comfyui-next，官方 v0.47.1）的
+comfy_extras/nodes_minimax_h3.py，期望 SHA256 改為該檔真實雜湊 32da0ea6…6492（與 git tag v0.47.1 的 blob 逐位元相同）。
+舊目錄 /mnt/c/ai_tools/comfyui 的檔案保留不動（不再被檢查）。改動檔案：integrations/comfyui/h3_compatibility.py、core/config.py
+（comfyui_installation_root 預設值；可用環境變數 H3_STUDIO_COMFYUI_INSTALLATION_ROOT 覆寫）、tests/test_pr5a_operational_readiness.py。
+還原：h3-apply-patch h3_1_compat --undo（還原後檢查會回到舊目錄與舊雜湊，需舊目錄那份檔案仍在）。

@@ -1,0 +1,44 @@
+{
+ "real_qc_verdict": "PASS",
+ "wrong_expected_verdict": "FAIL_HEAD_DROP",
+ "api_plain": {
+  "status": 409,
+  "body": "HTTP 409 POST /review/candidates/2641d276-7db9-46bc-91f8-43c47d09f648/approve: {\"detail\":{\"code\":\"QC_GATE_BLOCKED\",\"message\":\"QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准\",\"fails\":[\"2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP\"]}}"
+ },
+ "paths": [
+  {
+   "source": "discord",
+   "force": false,
+   "result": "BLOCKED",
+   "code": "QC_GATE_BLOCKED",
+   "message": "QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准"
+  },
+  {
+   "source": "discord",
+   "force": true,
+   "result": "BLOCKED",
+   "code": "QC_GATE_BLOCKED",
+   "message": "QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准"
+  },
+  {
+   "source": "AUTOPILOT",
+   "force": false,
+   "result": "BLOCKED",
+   "code": "QC_GATE_BLOCKED",
+   "message": "QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准"
+  }
+ ],
+ "blank_force": [
+  {
+   "force_reason": "''",
+   "status": 400,
+   "body": "HTTP 400 POST /review/candidates/2641d276-7db9-46bc-91f8-43c47d09f648/approve: {\"detail\":{\"code\":\"FORCE_REASON_REQUIRED\",\"message\":\"force=true 需要非空白的 force_reason\",\"fails\":[]}}"
+  },
+  {
+   "force_reason": "'   \\t '",
+   "status": 400,
+   "body": "HTTP 400 POST /review/candidates/2641d276-7db9-46bc-91f8-43c47d09f648/approve: {\"detail\":{\"code\":\"FORCE_REASON_REQUIRED\",\"message\":\"force=true 需要非空白的 force_reason\",\"fails\":[]}}"
+  }
+ ],
+ "status_after_blocked_attempts": "REVIEW_PENDING"
+}

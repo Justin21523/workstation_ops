@@ -1,0 +1,550 @@
+diff --git a/backend/src/h3_studio/api/routes/notifications.py b/backend/src/h3_studio/api/routes/notifications.py
+index 7b0ab4b..49e3b7b 100644
+--- a/backend/src/h3_studio/api/routes/notifications.py
++++ b/backend/src/h3_studio/api/routes/notifications.py
+@@ -240,6 +240,7 @@ async def execute_channel_action(
+         from h3_studio.production.candidate_approval import CandidateApprovalError
+         from h3_studio.production.candidate_review import CandidateReviewError
+         from h3_studio.production.review_command_service import (
++            QcGateError,
+             ReviewCommandError,
+             execute_review_command,
+         )
+@@ -347,6 +348,8 @@ async def execute_channel_action(
+                     source=payload.source,
+                     execute_phase_b=payload.execute_phase_b,
+                 )
++            except QcGateError as exc:   # M14-5: plain-text detail so the Discord reply reads "QC 未通過：…"
++                raise HTTPException(status_code=409, detail=str(exc)) from exc
+             except (ReviewCommandError, CandidateApprovalError, CandidateReviewError) as exc:
+                 raise HTTPException(status_code=422, detail=str(exc)) from exc
+ 
+diff --git a/backend/src/h3_studio/api/routes/review_actions.py b/backend/src/h3_studio/api/routes/review_actions.py
+index 699247a..3a9929f 100644
+--- a/backend/src/h3_studio/api/routes/review_actions.py
++++ b/backend/src/h3_studio/api/routes/review_actions.py
+@@ -82,6 +82,9 @@ class CandidateApproveRequest(BaseModel):
+     # reaction, a camera-only transition, ...) approves exactly as before.
+     confirmed_memory_deltas: tuple[ConfirmedMemoryDeltaInput, ...] = ()
+     confirmed_memory_proposal_ids: tuple[str, ...] = ()
++    # M14-5 QC hard gate: force=true needs a non-blank force_reason (audited); only API/Desktop sources may force.
++    force: bool = False
++    force_reason: str | None = None
+ 
+     @field_validator("actual_ending_state")
+     @classmethod
+@@ -279,6 +282,14 @@ def _raise_review_http_error(
+ ) -> NoReturn:
+     detail = str(exc)
+ 
++    from h3_studio.production.review_command_service import QcGateError
++
++    if isinstance(exc, QcGateError):
++        raise HTTPException(
++            status_code=(status.HTTP_400_BAD_REQUEST if exc.code == "FORCE_REASON_REQUIRED" else status.HTTP_409_CONFLICT),
++            detail={"code": exc.code, "message": detail, "fails": exc.fails},
++        ) from exc
++
+     if detail == "candidate does not exist":
+         raise HTTPException(
+             status_code=status.HTTP_404_NOT_FOUND,
+@@ -376,6 +387,8 @@ async def approve_review_candidate(
+             idempotency_key=f"review:approve:{candidate_id}",
+             source="LEGACY_API",
+             execute_phase_b=False,
++            qc_force=payload.force,
++            qc_force_reason=payload.force_reason,
+         )
+     except (ReviewCommandError, CandidateApprovalError) as exc:
+         _raise_review_http_error(exc)
+@@ -528,6 +541,8 @@ async def approve_and_prepare_next_candidate(
+                 review_notes=payload.review_notes,
+                 confirmed_memory_deltas=payload.confirmed_memory_deltas,
+                 confirmed_memory_proposal_ids=payload.confirmed_memory_proposal_ids,
++                force=payload.force,
++                force_reason=payload.force_reason,
+             ),
+         request,
+     )
+@@ -683,6 +698,8 @@ async def approve_and_continue(
+             review_evidence=evidence,
+             idempotency_key=f"review:approve:{candidate_id}",
+             source="DESKTOP",
++            qc_force=payload.force,
++            qc_force_reason=payload.force_reason,
+         )
+     except (ReviewCommandError, CandidateApprovalError) as exc:
+         _raise_review_http_error(exc)
+diff --git a/backend/src/h3_studio/notification_bots.py b/backend/src/h3_studio/notification_bots.py
+index ba46a0b..93f0050 100644
+--- a/backend/src/h3_studio/notification_bots.py
++++ b/backend/src/h3_studio/notification_bots.py
+@@ -107,6 +107,9 @@ async def _action(
+         code = detail.get("error_code") or detail.get("code") or "ACTION_FAILED"
+         _discord_runtime["last_action_result"] = f"REJECTED: {code}"
+         return f"Action rejected: {code}. Open Studio for details."
++    if str(detail).startswith("QC 未通過"):   # M14-5 QC gate: show the reason as-is
++        _discord_runtime["last_action_result"] = "REJECTED: QC_GATE_BLOCKED"
++        return str(detail)[:400]
+     _discord_runtime["last_action_result"] = f"REJECTED: {str(detail)[:60]}"
+     return f"Action rejected: {str(detail)[:240]}"
+ 
+diff --git a/backend/src/h3_studio/production/autopilot.py b/backend/src/h3_studio/production/autopilot.py
+index ddb71da..bb23810 100644
+--- a/backend/src/h3_studio/production/autopilot.py
++++ b/backend/src/h3_studio/production/autopilot.py
+@@ -432,6 +432,21 @@ async def process_candidate(request: Any, candidate_id: uuid.UUID) -> dict[str,
+             stop_quality_run(session, run, reason="AUTOPILOT_REJECTION_LIMIT")
+             session.commit()
+             return {"status": "PAUSED", "reason": "AUTOPILOT_REJECTION_LIMIT"}
++        if decision.action == "APPROVE":
++            # M14-5 QC hard gate: Autopilot never approves a candidate whose external QC has a FAIL.  It stops (episode autopilot paused,
++            # candidate stays REVIEW_PENDING for a human) and takes no automatic action.
++            from h3_studio.qc_gate import evaluate_candidate_qc
++
++            qc = evaluate_candidate_qc(candidate.id)
++            if qc["state"] == "FAIL":
++                settings = dict(episode.settings_json or {})
++                auto = dict(settings.get("autopilot") or {})
++                auto.update({"paused": True, "pause_reason": "QC_GATE_BLOCKED"})
++                settings["autopilot"] = auto
++                episode.settings_json = settings
++                stop_quality_run(session, run, reason="QC_GATE_BLOCKED")
++                session.commit()
++                return {"status": "PAUSED", "reason": "QC_GATE_BLOCKED", "fails": qc["fails"]}
+         key = _claim_review_command(
+             session, candidate, action=decision.action.lower(), decision=decision
+         )
+diff --git a/backend/src/h3_studio/production/review_command_service.py b/backend/src/h3_studio/production/review_command_service.py
+index 22c7f00..b942cbe 100644
+--- a/backend/src/h3_studio/production/review_command_service.py
++++ b/backend/src/h3_studio/production/review_command_service.py
+@@ -115,6 +115,90 @@ class ReviewCommandError(ValueError):
+     pass
+ 
+ 
++class QcGateError(ReviewCommandError):
++    """M14-5: approval refused by the external-QC hard gate (code QC_GATE_BLOCKED, or FORCE_REASON_REQUIRED)."""
++
++    def __init__(self, code: str, message: str, fails: Any = ()) -> None:
++        super().__init__(message)
++        self.code = code
++        self.fails = list(fails)
++
++
++# Only these sources may use force + force_reason; Discord buttons, Autopilot and anything else are always blocked on a QC FAIL.
++QC_FORCE_SOURCES = frozenset({"API", "LEGACY_API", "DESKTOP"})
++
++
++def _qc_gate_precheck(request: Any, candidate_id: uuid.UUID, source: str, force: bool, force_reason: str | None) -> dict[str, Any] | None:
++    from h3_studio.qc_gate import evaluate_candidate_qc
++
++    src = str(source or "").upper()
++    may_force = force and src in QC_FORCE_SOURCES
++    reason = (force_reason or "").strip()
++    with request.app.state.session_factory() as session:
++        candidate = session.get(Candidate, candidate_id)
++        if candidate is None or candidate.status.value == "APPROVED":
++            return None   # unknown candidate / idempotent retry: the normal path reports it
++    if may_force and not reason:
++        raise QcGateError("FORCE_REASON_REQUIRED", "force=true 需要非空白的 force_reason")
++    qc = evaluate_candidate_qc(candidate_id)
++    record: dict[str, Any] = {"state": qc["state"], "fails": qc["fails"], "files": qc["files"], "forced": False, "source": src}
++    if qc["unreadable"]:
++        record["unreadable"] = qc["unreadable"]
++        record["qc_unreadable"] = True
++    if qc["state"] == "FAIL":
++        if not may_force:
++            why = "; ".join(qc["fails"][:3]) + ("…" if len(qc["fails"]) > 3 else "")
++            raise QcGateError("QC_GATE_BLOCKED", f"QC 未通過：{why}，請重抽或到網頁 force 核准", qc["fails"])
++        record.update(forced=True, force_reason=reason)
++    elif qc["state"] == "MISSING":
++        record["qc_missing"] = True
++    return record
++
++
++def _qc_gate_persist(request: Any, candidate_id: uuid.UUID, record: dict[str, Any]) -> None:
++    """Candidate metadata (+ operator audit when forced).  Best effort: the approval itself is already committed."""
++    from h3_studio.audit_log import record_operator_audit
++
++    try:
++        with request.app.state.session_factory() as session:
++            candidate = session.get(Candidate, candidate_id)
++            if candidate is None:
++                return
++            meta = dict(candidate.output_metadata_json or {})
++            meta["qc_gate"] = record
++            candidate.output_metadata_json = meta
++            if record.get("forced"):
++                record_operator_audit(
++                    session, action="candidate.approve.qc_force", source=record.get("source") or "API", actor_id=None,
++                    resource_type="candidate", resource_id=str(candidate_id), outcome="FORCED",
++                    detail={"force_reason": record.get("force_reason"), "fails": record.get("fails")},
++                )
++            session.commit()
++    except Exception:  # noqa: BLE001
++        import logging
++
++        logging.getLogger(__name__).exception("qc_gate persist failed for %s", candidate_id)
++
++
++async def execute_review_command(
++    request: Any,
++    candidate_id: uuid.UUID,
++    *,
++    action: str,
++    qc_force: bool = False,
++    qc_force_reason: str | None = None,
++    **kwargs: Any,
++) -> dict[str, Any]:
++    """Shared review boundary (API, Desktop, Discord buttons, Autopilot): the M14-5 QC gate runs here for every approve."""
++    record = None
++    if action == "approve":
++        record = _qc_gate_precheck(request, candidate_id, kwargs.get("source", "API"), qc_force, qc_force_reason)
++    result = await _execute_review_command_inner(request, candidate_id, action=action, **kwargs)
++    if record is not None:
++        _qc_gate_persist(request, candidate_id, record)
++    return result
++
++
+ def _sha256_file(path: Any) -> str:
+     digest = hashlib.sha256()
+     with path.open("rb") as handle:
+@@ -138,7 +222,7 @@ def _logical_review_evidence_snapshot(evidence: ReviewEvidence | None) -> dict[s
+     return snapshot
+ 
+ 
+-async def execute_review_command(
++async def _execute_review_command_inner(
+     request: Any,
+     candidate_id: uuid.UUID,
+     *,
+diff --git a/backend/src/h3_studio/qc_gate.py b/backend/src/h3_studio/qc_gate.py
+new file mode 100644
+index 0000000..581915d
+--- /dev/null
++++ b/backend/src/h3_studio/qc_gate.py
+@@ -0,0 +1,98 @@
++"""M14-5 QC hard gate (shared by every approve path via review_command_service.execute_review_command).
++
++Reads the candidate's external QC records (agent_work/h3_qc/<candidate_id32>[.voice|.mouth|.join].json, written by the h3-*-qc tools).
++A record is a JSON object, or a JSON list of objects (h3-dialogue-qc --json prints a list).  Never raises.
++
++  FAIL    any verdict anywhere starts with FAIL                              -> approval blocked (API may force with a reason)
++  PASS    at least one fully readable record with verdicts, and no FAIL     -> allowed
++  MISSING nothing usable (no file / only unreadable / no verdict inside)    -> allowed, candidate marked qc_missing (+ qc_unreadable if
++          any file was unreadable).  Unreadable or malformed content NEVER counts as PASS.
++"""
++from __future__ import annotations
++
++import json
++import os
++import uuid
++from pathlib import Path
++from typing import Any
++
++QC_DIR_DEFAULT = "/mnt/c/ai_projects/agent_work/h3_qc"
++_SUFFIXES = ("", ".voice", ".mouth", ".join")
++_VERDICT_KEYS = ("verdict", "text_verdict", "voice_verdict", "mouth_verdict", "join_verdict")
++
++
++def qc_dir() -> Path:
++    return Path(os.environ.get("H3_QC_DIR") or QC_DIR_DEFAULT)
++
++
++def _fails_in(record: Any) -> tuple[list[str], int]:
++    """-> (fail descriptions, number of verdicts seen) for one JSON object."""
++    fails: list[str] = []
++    seen = 0
++    if not isinstance(record, dict):
++        return fails, seen
++    for key in _VERDICT_KEYS:
++        value = record.get(key)
++        if isinstance(value, str) and value:
++            seen += 1
++            if value.upper().startswith("FAIL"):
++                fails.append(f"{key}={value}")
++    for turn in record.get("turns") or []:
++        if isinstance(turn, dict):
++            value = turn.get("verdict")
++            if isinstance(value, str) and value:
++                seen += 1
++                if value.upper().startswith("FAIL"):
++                    fails.append(f"turn.verdict={value}")
++    return fails, seen
++
++
++def evaluate_candidate_qc(candidate_id: uuid.UUID | str) -> dict[str, Any]:
++    """-> {"state": PASS|FAIL|MISSING, "fails": [...], "files": [usable files], "unreadable": [...]}"""
++    result: dict[str, Any] = {"state": "MISSING", "fails": [], "files": [], "unreadable": []}
++    try:
++        cid = uuid.UUID(str(candidate_id)).hex
++        base = qc_dir()
++        for suffix in _SUFFIXES:
++            path = base / f"{cid}{suffix}.json"
++            try:
++                if not path.is_file():
++                    continue
++                with path.open(encoding="utf-8") as handle:
++                    data = json.load(handle)
++            except (OSError, ValueError) as exc:
++                result["unreadable"].append(f"{path.name}: {type(exc).__name__}")
++                continue
++            if isinstance(data, dict):
++                items = [data]
++            elif isinstance(data, list):
++                items = data
++            else:
++                result["unreadable"].append(f"{path.name}: unsupported_json_{type(data).__name__}")
++                continue
++            file_fails: list[str] = []
++            seen = 0
++            bad_items = 0
++            for item in items:
++                if not isinstance(item, dict):
++                    bad_items += 1
++                    continue
++                f, n = _fails_in(item)
++                file_fails += f
++                seen += n
++            result["fails"] += [f"{path.name}:{x}" for x in file_fails]
++            if bad_items:
++                result["unreadable"].append(f"{path.name}: {bad_items}_non_object_items")
++            if file_fails:
++                result["files"].append(path.name)        # a FAIL is evidence even if parts of the file are odd
++            elif seen and not bad_items:
++                result["files"].append(path.name)        # fully readable, has verdicts, no FAIL
++            elif not bad_items:
++                result["unreadable"].append(f"{path.name}: no_verdict")
++        if result["fails"]:
++            result["state"] = "FAIL"
++        elif result["files"]:
++            result["state"] = "PASS"
++    except Exception as exc:  # noqa: BLE001 - the gate must never turn an approval into a 500
++        result["unreadable"].append(f"gate_error: {type(exc).__name__}")
++    return result
+diff --git a/backend/tests/test_m14_5_qc_gate.py b/backend/tests/test_m14_5_qc_gate.py
+new file mode 100644
+index 0000000..6df97c8
+--- /dev/null
++++ b/backend/tests/test_m14_5_qc_gate.py
+@@ -0,0 +1,219 @@
++"""M14-5 QC hard gate on the approval API (real routes, disposable SQLite).  QC json dir is redirected with H3_QC_DIR."""
++from __future__ import annotations
++
++import json
++import uuid
++from pathlib import Path
++
++import pytest
++from fastapi.testclient import TestClient
++from sqlalchemy import select
++
++from h3_studio.db.models import Candidate, OperatorAudit
++from h3_studio.qc_gate import evaluate_candidate_qc
++from tests.test_lf2_r4t_f14b3_2_approval_wiring import _approve_body, _make_app, _seed_candidate
++
++ROUTES = ("approve", "approve-and-continue")
++
++
++@pytest.fixture()
++def qc_dir(tmp_path, monkeypatch) -> Path:
++    d = tmp_path / "h3_qc"
++    d.mkdir()
++    monkeypatch.setenv("H3_QC_DIR", str(d))
++    return d
++
++
++def _write(qc_dir: Path, cid: uuid.UUID, suffix: str, data) -> None:
++    (qc_dir / f"{cid.hex}{suffix}.json").write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
++
++
++def _post(application, cid, route, **extra):
++    with TestClient(application) as client:
++        return client.post(f"/api/v1/review/candidates/{cid}/{route}", json=_approve_body(**extra))
++
++
++def _meta(application, cid):
++    with application.state.session_factory() as session:
++        c = session.get(Candidate, cid)
++        return c.status.value, (c.output_metadata_json or {}).get("qc_gate")
++
++
++@pytest.mark.parametrize("route", ROUTES)
++def test_pass_allowed(tmp_path, qc_dir, route):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, "", {"verdict": "PASS"}); _write(qc_dir, cid, ".mouth", {"mouth_verdict": "PASS", "turns": [{"verdict": "PASS"}]})
++    r = _post(app, cid, route)
++    assert r.status_code == 200, r.text
++    status, gate = _meta(app, cid)
++    assert status == "APPROVED" and gate["state"] == "PASS" and not gate["forced"]
++
++
++@pytest.mark.parametrize("route", ROUTES)
++def test_fail_blocked_409(tmp_path, qc_dir, route):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".mouth", {"mouth_verdict": "FAIL_WRONG_MOUTH", "turns": [{"verdict": "FAIL_WRONG_MOUTH"}]})
++    r = _post(app, cid, route)
++    assert r.status_code == 409 and r.json()["detail"]["code"] == "QC_GATE_BLOCKED", r.text
++    assert _meta(app, cid)[0] != "APPROVED"
++
++
++@pytest.mark.parametrize("route", ROUTES)
++def test_force_with_reason_allowed_and_audited(tmp_path, qc_dir, route):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".join", {"join_verdict": "FAIL_JOIN"})
++    r = _post(app, cid, route, force=True, force_reason="  owner reviewed the clip by eye  ")
++    assert r.status_code == 200, r.text
++    status, gate = _meta(app, cid)
++    assert status == "APPROVED" and gate["forced"] and gate["force_reason"] == "owner reviewed the clip by eye"
++    with app.state.session_factory() as session:
++        rows = session.scalars(select(OperatorAudit).where(OperatorAudit.resource_id == str(cid))).all()
++    assert [x.action for x in rows] == ["candidate.approve.qc_force"] and rows[0].detail_json["force_reason"]
++
++
++@pytest.mark.parametrize("reason", [None, "", "   \n\t"])
++def test_force_blank_reason_refused(tmp_path, qc_dir, reason):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".join", {"join_verdict": "FAIL_JOIN"})
++    extra = {"force": True} | ({} if reason is None else {"force_reason": reason})
++    r = _post(app, cid, "approve-and-continue", **extra)
++    assert r.status_code in (400, 409), r.text
++    assert _meta(app, cid)[0] != "APPROVED"
++
++
++def test_force_blank_reason_refused_even_when_qc_passes(tmp_path, qc_dir):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, "", {"verdict": "PASS"})
++    assert _post(app, cid, "approve", force=True, force_reason=" ").status_code == 400
++
++
++@pytest.mark.parametrize("route", ROUTES)
++def test_missing_qc_allowed_and_marked(tmp_path, qc_dir, route):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    r = _post(app, cid, route)
++    assert r.status_code == 200, r.text
++    status, gate = _meta(app, cid)
++    assert status == "APPROVED" and gate["state"] == "MISSING" and gate["qc_missing"] is True
++
++
++def test_corrupt_qc_json_does_not_500(tmp_path, qc_dir):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".mouth", "{not json"); _write(qc_dir, cid, ".join", "[1,2]")
++    r = _post(app, cid, "approve-and-continue")
++    assert r.status_code == 200, r.text
++    _, gate = _meta(app, cid)
++    assert gate["state"] == "MISSING" and len(gate["unreadable"]) == 2
++
++
++# ---- M14-5 fix round: list-format records, unreadable never counts as PASS ------------------------------------------------------------
++@pytest.mark.parametrize("route", ROUTES)
++def test_list_with_fail_blocked_409(tmp_path, qc_dir, route):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, "", [{"verdict": "PASS"}, {"verdict": "FAIL_TAIL_DROP"}])      # h3-dialogue-qc --json prints a list
++    r = _post(app, cid, route)
++    assert r.status_code == 409 and r.json()["detail"]["code"] == "QC_GATE_BLOCKED", r.text
++    assert _meta(app, cid)[0] != "APPROVED"
++
++
++@pytest.mark.parametrize("route", ROUTES)
++def test_list_all_pass_allowed(tmp_path, qc_dir, route):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, "", [{"verdict": "PASS"}, {"verdict": "PASS", "cer": 0.0}])
++    r = _post(app, cid, route)
++    assert r.status_code == 200, r.text
++    assert _meta(app, cid)[1]["state"] == "PASS"
++
++
++@pytest.mark.parametrize("content", ['"just a string"', "42", "null", "{broken", "[1, 2]", "[]", "{}"])
++def test_unreadable_or_verdictless_is_never_pass(tmp_path, qc_dir, content):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".mouth", content)
++    qc = evaluate_candidate_qc(cid)
++    assert qc["state"] == "MISSING" and qc["unreadable"]
++    r = _post(app, cid, "approve-and-continue")
++    assert r.status_code == 200, r.text                       # MISSING is allowed ...
++    gate = _meta(app, cid)[1]
++    assert gate["state"] == "MISSING" and gate["qc_missing"] and gate["qc_unreadable"]   # ... but marked
++
++
++def test_unreadable_next_to_a_real_pass_stays_pass_and_marked(tmp_path, qc_dir):
++    cid = uuid.uuid4()
++    _write(qc_dir, cid, "", {"verdict": "PASS"}); _write(qc_dir, cid, ".join", "{broken")
++    qc = evaluate_candidate_qc(cid)
++    assert qc["state"] == "PASS" and qc["unreadable"]
++
++
++def test_fail_plus_unreadable_is_fail(tmp_path, qc_dir):
++    cid = uuid.uuid4()
++    _write(qc_dir, cid, ".mouth", {"mouth_verdict": "FAIL_WRONG_MOUTH"}); _write(qc_dir, cid, ".join", "[")
++    assert evaluate_candidate_qc(cid)["state"] == "FAIL"
++
++
++# ---- shared gate: Discord button / Autopilot sources ---------------------------------------------------------------------------------------
++import asyncio
++from types import SimpleNamespace
++
++from h3_studio.production.review_command_service import QcGateError, execute_review_command
++from h3_studio.production.review_evidence import ReviewEvidence
++
++_BLOCK_PREFIX, _BLOCK_SUFFIX = "QC 未通過：", "，請重抽或到網頁 force 核准"
++
++
++@pytest.mark.parametrize("source", ["discord", "DISCORD", "AUTOPILOT", "SOMETHING_ELSE"])
++def test_non_api_sources_blocked_even_with_force(tmp_path, qc_dir, source):
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".mouth", {"mouth_verdict": "FAIL_WRONG_MOUTH", "turns": [{"verdict": "FAIL_WRONG_MOUTH"}]})
++    ev = ReviewEvidence(candidate_id=str(cid), ending_confirmation="MATCHES_PLANNED")
++    for kw in ({}, {"qc_force": True, "qc_force_reason": "trying to sneak through"}):
++        with pytest.raises(QcGateError) as err:
++            asyncio.run(execute_review_command(SimpleNamespace(app=app), cid, action="approve", review_evidence=ev, source=source, **kw))
++        assert err.value.code == "QC_GATE_BLOCKED"
++        assert str(err.value).startswith(_BLOCK_PREFIX) and str(err.value).endswith(_BLOCK_SUFFIX) and "FAIL_WRONG_MOUTH" in str(err.value)
++    assert _meta(app, cid)[0] != "APPROVED"
++
++
++def test_discord_button_endpoint_blocked_with_correct_reply(tmp_path, qc_dir, monkeypatch):
++    from h3_studio.notification_bots import _action
++    from h3_studio.notification_channels import compact_action_token
++    from tests.test_milestone5_discord_review import _enqueue_candidate_review_event, _make_app as _m5_app, _seed_candidate as _m5_seed
++
++    app = _m5_app(tmp_path); client = TestClient(app)
++    data = _m5_seed(app, clip_index=1, candidate_number=1)
++    _write(qc_dir, data["candidate_id"], ".mouth", {"mouth_verdict": "FAIL_WRONG_MOUTH"})
++    event_id = _enqueue_candidate_review_event(app, data["candidate_id"])
++    token = compact_action_token(app.state.settings.notification_action_secret, notification_id=str(event_id), action="approve")
++    r = client.post(f"/api/v1/notifications/actions/{token}", json={"action": "approve", "source": "DISCORD", "execute_phase_b": False,
++                                                                 "force": True, "force_reason": "button cannot force"})
++    assert r.status_code == 409, r.text
++    detail = r.json()["detail"]
++    assert detail.startswith(_BLOCK_PREFIX) and detail.endswith(_BLOCK_SUFFIX), detail
++    assert _meta(app, data["candidate_id"])[0] != "APPROVED"
++
++    class _Resp:
++        is_success = False
++        text = r.text
++        def json(self): return r.json()
++    class _Client:
++        async def __aenter__(self): return self
++        async def __aexit__(self, *a): return False
++        async def post(self, *a, **k): return _Resp()
++    monkeypatch.setattr("h3_studio.notification_bots.httpx.AsyncClient", lambda *a, **k: _Client())
++    reply = asyncio.run(_action(app.state.settings, token, "approve", source="DISCORD", actor_id="u1"))
++    assert reply.startswith(_BLOCK_PREFIX) and reply.endswith(_BLOCK_SUFFIX), reply      # exactly what the button user sees
++
++
++def test_autopilot_stops_on_qc_fail_and_takes_no_action(tmp_path, qc_dir, monkeypatch):
++    from h3_studio.production import autopilot
++
++    app = _make_app(tmp_path); cid = uuid.uuid4(); _seed_candidate(app, cid)
++    _write(qc_dir, cid, ".join", {"join_verdict": "FAIL_JOIN"})
++    monkeypatch.setattr(autopilot, "decide_candidate", lambda *a, **k: SimpleNamespace(action="APPROVE", wait_reason=None, codes=(), reason="ok", retry_action=None))
++    result = asyncio.run(autopilot.process_candidate(SimpleNamespace(app=app), cid))
++    assert result["status"] == "PAUSED" and result["reason"] == "QC_GATE_BLOCKED", result
++    with app.state.session_factory() as session:
++        assert session.get(Candidate, cid).status.value == "REVIEW_PENDING"
++
++
++def test_evaluate_never_raises(qc_dir):
++    assert evaluate_candidate_qc("not-a-uuid")["state"] == "MISSING"
++    assert evaluate_candidate_qc(uuid.uuid4())["state"] == "MISSING"

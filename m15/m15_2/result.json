@@ -1,0 +1,36 @@
+{
+ "milestone": "M15-2",
+ "date": "2026-12-08",
+ "step1_backup_cleanup": "PASS",
+ "m14_1_rebuild": "m14_1_rebuild_20261207_224646_ (29 files)",
+ "m40b2_rebuild": "m40b2_rebuild_20261207_224646_ (4 files)",
+ "known_incomplete": [
+  "m14_4_20261207_174349_"
+ ],
+ "factory_changes": [
+  "positive/negative samples + factory mutants",
+  "GPU sandbox (--gpu, outer BATCH lease)",
+  "rw-dir tool_out sandbox",
+  "scan: GPU lease/CPU-uses-GPU/undeclared paths"
+ ],
+ "lazy_v1_tool_verdict": "FAIL (mutants 0/2)",
+ "backup_audit_v3": {
+  "kind": "modified by local model",
+  "build_round": 5,
+  "mutants_caught": "2/2",
+  "live_run": "SUMMARY OK=14 OK_MIRROR_ONLY=1 KNOWN=1 FAIL=0"
+ },
+ "clip_tag": {
+  "build_rounds": 1,
+  "mutants_caught": "1/1",
+  "live_rc": 0,
+  "peak_vram_mib": 1012,
+  "preempt": {
+   "clip_tag_rc": 75,
+   "img_gen_rc": 0
+  }
+ },
+ "authorship": "tool.py identical to local model raw response (both tools)",
+ "stop_conditions_triggered": false,
+ "w2_button_repressed": false
+}

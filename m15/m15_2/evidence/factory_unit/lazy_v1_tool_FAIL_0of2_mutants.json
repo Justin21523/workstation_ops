@@ -1,0 +1,72 @@
+{
+ "verdict": "FAIL",
+ "round": 1,
+ "ts": "2026-12-07 22:53:05",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   800,
+   72151770,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   912,
+   79853933,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 0,
+   "stdout": "=== SUMMARY ===\nSource: /home/justin/Downloads\n  Total files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Total files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\nGroups:\n  agent_tool_backup-audit_20261207_222721_ source=17, mirror=17\n  agent_tool_backup-audit_20261207_223840_ source=26, mirror=26\n  m14_1_rebuild_20261207_224646_ source=29, mirror=29\n  m14_2_final_20261207_131423_ source=112, mirror=112\n  m14_3_20261207_135229_ source=61, mirror=61\n  m14_3b_20261207_140847_ source=48, mirror=48\n  m14_3b_20261207_143111_ source=111, mirror=111\n  m14_4_20261207_174349_ source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m15_1_20261207_224028_ source=103, mirror=103\n  m40b2_rebuild_20261207_224646_ source=4, mirror=4\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n",
+   "stderr": "",
+   "seconds": 0.028,
+   "peak_rss_kb": 14940,
+   "memavail_before_kb": 42213560,
+   "memavail_after_kb": 42206168,
+   "lease": null,
+   "out_files": [],
+   "text": "=== SUMMARY ===\nSource: /home/justin/Downloads\n  Total files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Total files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\nGroups:\n  agent_tool_backup-audit_20261207_222721_ source=17, mirror=17\n  agent_tool_backup-audit_20261207_223840_ source=26, mirror=26\n  m14_1_rebuild_20261207_224646_ source=29, mirror=29\n  m14_2_final_20261207_131423_ source=112, mirror=112\n  m14_3_20261207_135229_ source=61, mirror=61\n  m14_3b_20261207_140847_ source=48, mirror=48\n  m14_3b_20261207_143111_ source=111, mirror=111\n  m14_4_20261207_174349_ source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m15_1_20261207_224028_ source=103, mirror=103\n  m40b2_rebuild_20261207_224646_ source=4, mirror=4\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n",
+   "label": "pos1",
+   "cmd": "--source /work/tool_factory/unit-audit/snap/home/justin/Downloads --mirror /work/tool_factory/unit-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  },
+  {
+   "rc": 0,
+   "stdout": "=== SUMMARY ===\nSource: /home/justin/Downloads\n  Total files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Total files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\nGroups:\n  agent_tool_backup-audit_20261207_222721_ source=17, mirror=17\n  agent_tool_backup-audit_20261207_223840_ source=26, mirror=26\n  m14_1_rebuild_20261207_224646_ source=29, mirror=29\n  m14_2_final_20261207_131423_ source=112, mirror=112\n  m14_3_20261207_135229_ source=61, mirror=61\n  m14_3b_20261207_140847_ source=48, mirror=48\n  m14_3b_20261207_143111_ source=111, mirror=111\n  m14_4_20261207_174349_ source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m15_1_20261207_224028_ source=103, mirror=103\n  m40b2_rebuild_20261207_224646_ source=4, mirror=4\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n",
+   "stderr": "",
+   "seconds": 0.028,
+   "peak_rss_kb": 15000,
+   "memavail_before_kb": 42211520,
+   "memavail_after_kb": 42203908,
+   "lease": null,
+   "out_files": [],
+   "text": "=== SUMMARY ===\nSource: /home/justin/Downloads\n  Total files: 800\n  Conforming: 800\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Total files: 912\n  Conforming: 912\n  Non-conforming: 0\n  Groups: 15\nGroups:\n  agent_tool_backup-audit_20261207_222721_ source=17, mirror=17\n  agent_tool_backup-audit_20261207_223840_ source=26, mirror=26\n  m14_1_rebuild_20261207_224646_ source=29, mirror=29\n  m14_2_final_20261207_131423_ source=112, mirror=112\n  m14_3_20261207_135229_ source=61, mirror=61\n  m14_3b_20261207_140847_ source=48, mirror=48\n  m14_3b_20261207_143111_ source=111, mirror=111\n  m14_4_20261207_174349_ source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m15_1_20261207_224028_ source=103, mirror=103\n  m40b2_rebuild_20261207_224646_ source=4, mirror=4\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n",
+   "label": "neg1",
+   "cmd": "--source /work/tool_factory/unit-audit/snap/home/justin/Downloads --mirror /work/tool_factory/unit-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  }
+ ],
+ "mutants": [
+  {
+   "id": "tamper",
+   "desc": "竄改 agent_tool_backup-audit_20261207_222721_SKILL.md 的內容（SHA256SUMS 仍是舊值）",
+   "caught": false,
+   "why": "輸出沒有出現與 agent_tool_backup-audit_20261207_222721_ 相關的失敗標記",
+   "rc": 0,
+   "output_tail": "source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m15_1_20261207_224028_ source=103, mirror=103\n  m40b2_rebuild_20261207_224646_ source=4, mirror=4\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n"
+  },
+  {
+   "id": "delete",
+   "desc": "刪除 agent_tool_backup-audit_20261207_222721_SKILL.md（SHA256SUMS 仍列著它）",
+   "caught": false,
+   "why": "輸出沒有出現與 agent_tool_backup-audit_20261207_222721_ 相關的失敗標記",
+   "rc": 0,
+   "output_tail": "source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m15_1_20261207_224028_ source=103, mirror=103\n  m40b2_rebuild_20261207_224646_ source=4, mirror=4\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n"
+  }
+ ],
+ "seconds": 0.4
+}

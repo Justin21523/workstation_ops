@@ -1,0 +1,25 @@
+# ai-comfyui-next (M4A1, 2026-11-23): ComfyUI v0.46.2 (cu130, uv venv) on the RTX 5080, 127.0.0.1:8188, parallel install of the
+# upgrade candidate.  Conflicts= ai-comfyui.service (same port, same GPU).  Memory guard = ai-comfyui (MemoryHigh 40G / MemoryMax 48G, OOMScoreAdjust 300).
+# Flags: --vram-headroom 2 and --disable-pinned-memory as requested (checked with --help); --use-sage-attention / --lowvram deliberately absent.
+# Old flags not carried: --reserve-vram 2 (replaced by --vram-headroom 2), --fast-disk, --disable-xformers (xformers not installed),
+# --enable-assets (h3-studio does not use it), --disable-api-nodes (deprecated alias of --offline; --disable-partner-nodes used instead).
+# Output / input / temp directories stay in the current tree so h3-studio finds the results.
+[Unit]
+Description=ComfyUI next (MiniMax H3, RTX 5080, 127.0.0.1:8188)
+Conflicts=ai-comfyui.service
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/c/ai_tools/comfyui-next
+EnvironmentFile=/mnt/c/ai_tools/comfyui-next/.env
+ExecStart=/mnt/c/ai_tools/comfyui-next/venv/bin/python main.py --listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --extra-model-paths-config /mnt/c/ai_tools/comfyui-next/extra_model_paths.yaml --preview-method auto --disable-partner-nodes --output-directory /mnt/c/ai_tools/comfyui/output --input-directory /mnt/c/ai_tools/comfyui/input --temp-directory /mnt/c/ai_tools/comfyui/temp
+MemoryHigh=40G
+MemoryMax=48G
+OOMScoreAdjust=300
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+SyslogIdentifier=ai-comfyui-next
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,61 @@
+{
+ "name": "C4_hermes_z",
+ "argv": [
+  "/home/justin/.local/bin/hermes",
+  "-z",
+  "使用終端工具執行 `ai-llm status`，只回覆輸出的第一行原文，不要加其他內容。",
+  "-t",
+  "terminal",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/m13_2/runs/C4_hermes_z.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/m13_2/runs/cwd",
+ "started": "2026-12-01 16:19:27",
+ "returncode": 0,
+ "elapsed_s": 23.42,
+ "peak_tree_rss_kib": 94532,
+ "peak_procs": [
+  {
+   "pid": 3945509,
+   "rss_kib": 94532,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 43458204,
+  "min_during": 43354992,
+  "after": 44600460
+ },
+ "listening_ports_by_hermes_tree": [],
+ "daemon": {
+  "rss_kib_before": 292928,
+  "peak_tree_rss_kib": 405500,
+  "rss_kib_after": 397628,
+  "peak_procs": [
+   {
+    "pid": 3944211,
+    "rss_kib": 394812,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+   },
+   {
+    "pid": 3946059,
+    "rss_kib": 4260,
+    "cmd": "/usr/bin/bash -c source /dev/fd/35 >/dev/null 2>&1 || true IFS= builtin read -r -d '' __hermes_d <&36 || :; builtin eval \"${__hermes_d-}\"; builtin unset __hermes_d __hermes_sgen export AI_AGENT=\"${AI_"
+   },
+   {
+    "pid": 3946061,
+    "rss_kib": 4348,
+    "cmd": "bash /home/justin/.local/bin/ai-llm status"
+   },
+   {
+    "pid": 3945981,
+    "rss_kib": 2080,
+    "cmd": "/bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3944211"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:48473      0.0.0.0:*    users:((\"hermes\",pid=3944211,fd=21)) "
+  ]
+ },
+ "survivors_in_group": ""
+}

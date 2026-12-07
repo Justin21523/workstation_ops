@@ -1,0 +1,13 @@
+/home/justin/.local/bin/ai-inbox:92: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:92: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+/home/justin/.local/bin/ai-inbox:124: DeprecatedWarning: create_fts_index is deprecated as of 0.25.0. Use create_index() with config=FTS() instead.
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+== plan == {"new": 0, "resume": 0, "changed": 0, "unchanged": 78, "duplicate": 3, "skipped": 0} {"new": {}, "resume": {}, "changed": {}, "duplicate": {"personal_inbox/image": 1, "project_docs/text": 2}}
+  duplicate personal_inbox image /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_kitchen_plates_COPY.jpg (dup of /mnt/c/ai_projects/library/image/2026-12/m14_3_sample_kitchen_plates.jpg)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  job 0: text chunks=53 rc=0 indexed=53 66.7s
+  job 1: text chunks=28 rc=0 indexed=28 19.7s
+RESULT {"batch_id": "ib_20261207_134746", "moved": 0, "jobs": [{"job": 0, "kind": "text", "chunks": 53, "rc": 0, "seconds": 66.7, "indexed": 53}, {"job": 1, "kind": "text", "chunks": 28, "rc": 0, "seconds": 19.7, "indexed": 28}], "files_registered": 0, "indexed_chunks": 81, "seconds": 86.6, "rc": 0}

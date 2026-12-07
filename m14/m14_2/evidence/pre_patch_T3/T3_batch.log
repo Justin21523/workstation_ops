@@ -1,0 +1,23 @@
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 53% >= 10%), vram_free(7.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(59s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(58s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%), vram_free(2.3<=12GiB)
+gpu-lease: waiting (BATCH, m14_2_T3): comfy_queue(running=1,pending=0), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(55s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(50s left), util_high(max 100% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(45s left), util_high(max 63% >= 10%)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(40s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(35s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(30s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(25s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(20s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(15s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(10s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(5s left)
+gpu-lease: waiting (BATCH, m14_2_T3): cooldown(0s left)
+gpu-lease: lease #4 granted (BATCH, m14_2_T3) after 121.25 s
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 35223.05it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+{"n": 312, "kind": "doc", "device": "NVIDIA GeForce RTX 5080", "load_s": 2.92, "encode_s": 7.46, "torch_max_allocated_mib": 4882.2, "torch_max_reserved_mib": 4986.0, "dtype": "bfloat16", "norms_min_max": [0.9977797865867615, 1.002284049987793], "dim": 2048}

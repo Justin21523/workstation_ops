@@ -1,0 +1,21 @@
+init: {'name': 'rag-mcp', 'version': '1.0.0'}
+== rag_get {"chunk_id":"0123456789abcdef0123"}  isError=True  0.426s
+{"error": "chunk_not_found", "message": "索引裡沒有 chunk_id=0123456789abcdef0123（可能已被移除或打錯）"}
+== rag_get {"chunk_id":"../../etc/passwd"}  isError=True  0.000s
+{"error": "invalid_chunk_id", "message": "chunk_id 必須是 20 位小寫十六進位字串（由 rag_search／rag_keyword 的結果取得）"}
+== rag_get {"chunk_id":"' OR 1=1 --"}  isError=True  0.000s
+{"error": "invalid_chunk_id", "message": "chunk_id 必須是 20 位小寫十六進位字串（由 rag_search／rag_keyword 的結果取得）"}
+== rag_keyword {"text":"zzqqxxnonexistentstring"}  isError=False  0.021s
+  mode fts rerank None None None
+    36.843 text README.md None None None authored 1f244f63a4c575fa8bc9
+    36.7913 text DOCKERHUB.md None None None authored ed55aa31efc3fcb31e0c
+    36.6554 text h3_1_report.md None None None authored f5a5c7ea3f6015d70e05
+    35.077 text h3_1_report.md None None None authored 15124d901e909f870ffc
+    35.0374 text README.md None None None authored a657dc44a139b1d79668
+    35.0274 text h3_0_report.md None None None authored ec1e72e1216f43f30c66
+    34.0722 text README.md None None None authored 6c371c50a159c531e6a3
+    33.5831 text h3_0_report.md None None None authored cc7f9ea579c34367f800
+    32.788 text README.md None None None authored 68ddecb1b6d68c2cc306
+    32.5467 text TP3_PADDING_PLAN.md None None None authored fe6ac33cc5786ec31a2b
+== rag_status {}  isError=False  0.168s
+{"rows": 1034, "by_domain_media": {"project_docs/text": 868, "personal_inbox/pdf": 3, "personal_inbox/text": 15, "personal_inbox/image": 4, "h3_reference/audio": 101, "h3_reference/video": 43}, "sources": 90, "last_chunk_created_at": "2026-12-07T17:19:01+08:00", "files_by_domain_status": {"h3_reference/indexed": 2, "personal_inbox/indexed": 8, "project_docs/indexed": 80}, "last_ingest_batch": {"ba

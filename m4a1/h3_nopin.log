@@ -1,0 +1,9 @@
+=== 2026-11-23 21:36:37 start
+Running as unit: ai-comfyui-nopin.service; invocation ID: 248c5645a26b4694a48e4180420f329a
+21:36:53 m4a1_h3_nopin solo1: prev #50 (REJECTED) -> #51 prompt=617829eb-68e0-4967-b5aa-24c9b966670b
+21:38:53 m4a1_h3_nopin solo1: clip #51 success 117.65 s, rejected -> REJECTED
+21:38:53 m4a1_h3_nopin solo2: prev #51 (REJECTED) -> #52 prompt=5e611099-bd00-445c-bef3-426b5c0906ef
+21:40:52 m4a1_h3_nopin solo2: clip #52 success 117.29 s, rejected -> REJECTED
+21:41:02 m4a1_h3_nopin: render={'solo_exec_s': [117.65, 117.29], 'solo_mean_s': 117.47, 'all_success': True, 'limit_s': 97.97} window={"memavail_min_gib": 21.49, "vram5080_peak_mib": 13761, "vram5080_base_mib": 857, "psi_full10_max": 3.11, "model": {"current_max_gib": 22.75, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "ai-comfyui": {"current_max_gib": 21.45, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}, "h3-studio": {"current_max_gib": 0.22, "high_delta_total": 0, "oom_delta_total": 0, "oom_kill_delta_total": 0}}
+old restored
+=== 2026-11-23 21:41:15 done

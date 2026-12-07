@@ -1,0 +1,35 @@
+#!/bin/bash
+# ws-swap-recycle (M13-6, root-owned, the only swap action sudoers allows): move swapped pages back into RAM.
+# Same checks as M13-4b D4: MemAvailable > 30 GiB, ComfyUI not rendering, room for the swap content plus 8 GiB margin.
+# After swapoff/swapon it restarts systemd-zram-setup@zram0 so zram0 (priority 100) is never lost.
+#   ws-swap-recycle            do it     ws-swap-recycle --dry-run   only report what it would do
+set -u -o pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+[ "$(id -u)" = 0 ] || { echo "needs root (sudo -n /usr/local/sbin/ws-swap-recycle)"; exit 1; }
+exec 9>/run/ws-swap-recycle.lock; flock -n 9 || { echo "skip: another recycle is running"; exit 0; }
+say() { echo "$*"; logger -t ws-swap-recycle -- "$*"; }
+meminfo() { awk -v k="$1:" '$1 == k {print $2}' /proc/meminfo; }
+swaps_ok() { swapon --show=NAME,PRIO --noheadings | awk '$1 == "/dev/zram0" && $2 == 100 {z=1} $1 == "/swap.img" {s=1} END {exit !(z && s)}'; }
+restore_swaps() {
+    swapon -a 2>/dev/null
+    systemctl restart systemd-zram-setup@zram0.service 2>/dev/null
+    systemctl start dev-zram0.swap 2>/dev/null; sleep 2
+    swapon --show=NAME --noheadings | grep -qx /dev/zram0 || swapon -p 100 /dev/zram0
+}
+avail=$(meminfo MemAvailable); used=$(( $(meminfo SwapTotal) - $(meminfo SwapFree) ))
+say "MemAvailable $((avail / 1048576)) GiB, swap used $((used / 1048576)) GiB"
+[ "$used" -gt 1048576 ] || { say "skip: swap use under 1 GiB"; exit 0; }
+[ "$avail" -gt 31457280 ] || { say "skip: MemAvailable <= 30 GiB"; exit 0; }
+[ "$avail" -gt $((used + 8388608)) ] || { say "skip: not enough room for the swap content plus 8 GiB margin"; exit 0; }
+queue=$(curl -s -m 5 http://127.0.0.1:8188/queue | tr -d ' ')
+case "$queue" in *'"queue_running":[]'*|"") ;; *) say "skip: ComfyUI is rendering"; exit 0 ;; esac
+if [ $DRY = 1 ]; then say "dry-run: all checks pass, would run swapoff -a; swapon -a; restart systemd-zram-setup@zram0"; exit 0; fi
+trap 'restore_swaps' EXIT INT TERM
+say "swapoff -a"
+swapoff -a || { say "swapoff failed, restoring"; exit 1; }
+swapon -a
+restore_swaps
+trap - EXIT INT TERM
+if swaps_ok; then say "done: swap used now $(( ($(meminfo SwapTotal) - $(meminfo SwapFree)) / 1048576 )) GiB; zram0 (prio 100) and /swap.img active"
+else say "FAIL: swap layout wrong"; restore_swaps; exit 1; fi

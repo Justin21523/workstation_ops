@@ -1,0 +1,565 @@
+{
+ "renders": 77,
+ "text": {
+  "V1": {
+   "PASS": 16
+  },
+  "V1fix": {
+   "PASS": 8
+  },
+  "V2e5": {
+   "PASS": 4
+  },
+  "V2e6": {
+   "PASS": 4
+  },
+  "V3": {
+   "PASS": 8
+  },
+  "V3ctl": {
+   "PASS": 1
+  },
+  "V4": {
+   "PASS": 8
+  },
+  "V5": {
+   "PASS": 4
+  },
+  "V6": {
+   "PASS": 4
+  },
+  "V1r": {
+   "PASS": 8
+  },
+  "V2e6r": {
+   "PASS": 4
+  },
+  "V3r": {
+   "PASS": 8
+  }
+ },
+ "visual": {
+  "c0_S1": {
+   "n": 8,
+   "videos_with_person_detected": 5,
+   "median_person_height": 0.03,
+   "vlm_warm_evening": 8,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 0
+  },
+  "c0_S3": {
+   "n": 8,
+   "videos_with_person_detected": 8,
+   "median_person_height": 0.95,
+   "vlm_warm_evening": 2,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 5
+  },
+  "c0_ep6": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.95,
+   "vlm_warm_evening": 1,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 2
+  },
+  "c0_hold8": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.95,
+   "vlm_warm_evening": 0,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 3
+  },
+  "v3_V1": {
+   "n": 16,
+   "videos_with_person_detected": 16,
+   "median_person_height": 0.94,
+   "vlm_warm_evening": 1,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 16
+  },
+  "v3_V1fix": {
+   "n": 8,
+   "videos_with_person_detected": 8,
+   "median_person_height": 0.93,
+   "vlm_warm_evening": 0,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 8
+  },
+  "v3_V1r": {
+   "n": 8,
+   "videos_with_person_detected": 8,
+   "median_person_height": 0.92,
+   "vlm_warm_evening": 0,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 8
+  },
+  "v3_V2e5": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.95,
+   "vlm_warm_evening": 0,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 4
+  },
+  "v3_V2e6": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.96,
+   "vlm_warm_evening": 0,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 4
+  },
+  "v3_V2e6r": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.94,
+   "vlm_warm_evening": 4,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 4
+  },
+  "v3_V3": {
+   "n": 8,
+   "videos_with_person_detected": 8,
+   "median_person_height": 0.97,
+   "vlm_warm_evening": 3,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 8
+  },
+  "v3_V3r": {
+   "n": 8,
+   "videos_with_person_detected": 8,
+   "median_person_height": 0.94,
+   "vlm_warm_evening": 6,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 8
+  },
+  "v3_V4": {
+   "n": 8,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.02,
+   "vlm_warm_evening": 8,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 0
+  },
+  "v3_V5": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.97,
+   "vlm_warm_evening": 0,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 4
+  },
+  "v3_V6": {
+   "n": 4,
+   "videos_with_person_detected": 4,
+   "median_person_height": 0.91,
+   "vlm_warm_evening": 4,
+   "vlm_extra_people": 0,
+   "vlm_A_left_B_right": 0
+  }
+ },
+ "mouth": {
+  "v3_V3_s1": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3_s2": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3_s3": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "right",
+    "result": "other_face"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3_s4": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "left",
+    "result": "match"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3_s5": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "left",
+    "result": "match"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   }
+  ],
+  "v3_V3_s6": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "undetermined",
+    "result": "undetermined"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "left",
+    "result": "other_face"
+   }
+  ],
+  "v3_V3_s7": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "right",
+    "result": "other_face"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3_s8": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3r_s1": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3r_s2": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "left",
+    "result": "other_face"
+   }
+  ],
+  "v3_V3r_s3": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "right",
+    "result": "other_face"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3r_s4": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "v3_V3r_s5": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   }
+  ],
+  "v3_V3r_s6": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "undetermined",
+    "result": "undetermined"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "left",
+    "result": "other_face"
+   }
+  ],
+  "v3_V3r_s7": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "undetermined",
+    "result": "undetermined"
+   }
+  ],
+  "v3_V3r_s8": [
+   {
+    "text": "Really?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   },
+   {
+    "text": "Yeah.",
+    "speaker": "luca",
+    "expected_side": "left",
+    "moving_side": "ambiguous",
+    "result": "ambiguous"
+   },
+   {
+    "text": "Promise?",
+    "speaker": "alberto",
+    "expected_side": "right",
+    "moving_side": "right",
+    "result": "match"
+   }
+  ],
+  "c0_hold8_4": [
+   {
+    "text": "I finally saw it myself.",
+    "speaker": "luca",
+    "expected_side": "right",
+    "moving_side": "undetermined",
+    "result": "undetermined"
+   }
+  ]
+ },
+ "mouth_tally": {
+  "v3_V3": {
+   "alberto:match": 14,
+   "luca:ambiguous": 3,
+   "luca:other_face": 2,
+   "luca:match": 2,
+   "alberto:ambiguous": 1,
+   "luca:undetermined": 1,
+   "alberto:other_face": 1
+  },
+  "v3_V3r": {
+   "alberto:match": 12,
+   "luca:ambiguous": 6,
+   "alberto:other_face": 2,
+   "luca:other_face": 1,
+   "alberto:ambiguous": 1,
+   "luca:undetermined": 1,
+   "alberto:undetermined": 1
+  },
+  "c0_hold8": {
+   "luca:undetermined": 1
+  }
+ }
+}

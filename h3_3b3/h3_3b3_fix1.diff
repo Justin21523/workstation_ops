@@ -1,0 +1,46 @@
+diff --git a/backend/tests/test_h3_prompt_v33.py b/backend/tests/test_h3_prompt_v33.py
+--- a/backend/tests/test_h3_prompt_v33.py
++++ b/backend/tests/test_h3_prompt_v33.py
+@@ -60,3 +60,13 @@
+     after = assembly._mean_volume_db(out, start_sec=2.5, duration_sec=0.5)
+     assert abs(before - after) < 1.5
+     assert abs(float(assembly._probe(out)["format"]["duration"]) - 4.0) < 0.15
++
++
++def test_lead_never_takes_room_from_the_words():
++    from h3_studio.planning.h3_prompt_v3.turns import expand_spec
++    from tests.test_h3_prompt_v31 import CAST
++
++    line = words(18)
++    assert len(expand_spec(spec(("s1", line)), CAST)) == 1
++    out = compile_v31(spec(("s1", line)), modern(mode="CONTINUE"))
++    assert not out["split_required"]
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py b/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/compiler.py
+@@ -93,9 +93,10 @@
+         return {"frames": legal_frames(planned_frames), "content_seconds": None, "over_length": False}
+     seconds = (HEAD + sum(word_count(t["text"]) * SEC_PER_WORD for t in turns) + BREATH * max(len(turns) - 1, 0) + TAIL
+                + EVENT_SEC * events + (lead if context else 0.0))
++    extra = lead if context else 0.0   # the lead lengthens the Clip; it never takes room away from the words
+     content = legal_frames(seconds * FPS)
+-    clamped = min(max(content, MIN_FRAMES), MAX_FRAMES)
+-    return {"frames": legal_frames(clamped + context), "content_seconds": round(seconds, 3), "over_length": content > MAX_FRAMES}
++    clamped = min(max(content, MIN_FRAMES), legal_frames(MAX_FRAMES + extra * FPS) if extra else MAX_FRAMES)
++    return {"frames": legal_frames(clamped + context), "content_seconds": round(seconds, 3), "over_length": legal_frames((seconds - extra) * FPS) > MAX_FRAMES}
+ 
+ 
+ def _sentences(text: str) -> list[str]:
+diff --git a/backend/src/h3_studio/planning/h3_prompt_v3/turns.py b/backend/src/h3_studio/planning/h3_prompt_v3/turns.py
+--- a/backend/src/h3_studio/planning/h3_prompt_v3/turns.py
++++ b/backend/src/h3_studio/planning/h3_prompt_v3/turns.py
+@@ -14,8 +14,7 @@
+ 
+ 
+ def _fits(turns: list[dict], events: int) -> bool:
+-    # any piece may end up behind a context head, so the lead is always reserved
+-    return not plan_frames(turns, "CONTINUE", 124, 22, events, CONTEXT_LEAD)["over_length"]
++    return not plan_frames(turns, "START", 124, 22, events)["over_length"]
+ 
+ 
+ def _pieces(text: str, pattern: str) -> list[str]:

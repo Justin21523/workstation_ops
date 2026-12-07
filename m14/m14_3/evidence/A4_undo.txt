@@ -1,0 +1,10 @@
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+  OK  /mnt/c/ai_projects/library/image/2026-12/20261201_194822_0_img_365731b2d08b.webp -> /mnt/c/ai_projects/agent_work/inbox/20261201_194822_0_img_365731b2d08b.webp sha256 match
+  OK  /mnt/c/ai_projects/library/image/2026-12/m14_3_sample_camera_contact_sheet.png -> /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_camera_contact_sheet.png sha256 match
+  OK  /mnt/c/ai_projects/library/text/2026-12/m14_3_sample_h3_error_analysis.md -> /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_h3_error_analysis.md sha256 match
+  OK  /mnt/c/ai_projects/library/image/2026-12/m14_3_sample_kitchen_plates.jpg -> /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_kitchen_plates.jpg sha256 match
+  OK  /mnt/c/ai_projects/library/pdf/2026-12/m14_3_sample_m13_6b_test.pdf -> /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_m13_6b_test.pdf sha256 match
+  OK  /mnt/c/ai_projects/library/image/2026-12/m14_3_sample_marta_plates.jpg -> /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_marta_plates.jpg sha256 match
+  OK  /mnt/c/ai_projects/library/pdf/2026-12/m14_3_sample_md2pdf_test.pdf -> /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_md2pdf_test.pdf sha256 match
+  OK  /mnt/c/ai_projects/library/text/2026-12/md2pdf-test.md -> /mnt/c/ai_projects/agent_work/inbox/md2pdf-test.md sha256 match
+UNDO COMPLETE files=8 bad=0

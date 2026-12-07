@@ -1,0 +1,196 @@
+{
+ "milestone": "M13-4",
+ "date": "2026-12-01",
+ "status": "verified_with_limitations",
+ "native": {
+  "approval_buttons": "原生 Discord 按鈕可用（Allow Once / Deny 一次性）",
+  "approval_timeout_s": 600,
+  "approver_restriction": "approvals.approvers",
+  "background_notify": "terminal(background, notify_on_complete) 存在，但程序留在 gateway cgroup；改用 agent-job + hermes send",
+  "attachments": "回覆內 MEDIA:<path>；hermes send 支援"
+ },
+ "policy_tests": {
+  "cases": 134,
+  "failed": 0
+ },
+ "chain_check": "evidence/chain_check_final.log",
+ "F1": {
+  "pass": true,
+  "rounds": [
+   {
+    "round": 1,
+    "pass": false,
+    "reason": "execute_code 跳出按鈕"
+   },
+   {
+    "round": 2,
+    "pass": true,
+    "buttons": 0
+   }
+  ],
+  "count_reply": 35,
+  "count_local": 35,
+  "note": "第 2 輪分組細數有誤（回覆 7／19，實際 8／18）"
+ },
+ "F2": {
+  "pass": true,
+  "job": {
+   "job_id": "20261201_171904_ltx-preview_3975353",
+   "argv": [
+    "ltx-preview",
+    "--prompt",
+    "A young boy running joyfully along a sandy seaside beach, waves breaking at the shoreline, spray of seawater kicking up from his feet, gulls in the sky, warm late-afternoon sunlight, cinematic wide tracking shot, 3D animated film style, ambient ocean waves and footsteps on wet sand",
+    "--sec",
+    "5",
+    "--size",
+    "1280x704"
+   ],
+   "delay": 0,
+   "submitted": "2026-12-01 17:19:04",
+   "gateway_log_offset": 428884,
+   "returncode": 0,
+   "elapsed_s": 57.3,
+   "outputs": [
+    "/mnt/c/ai_projects/ltx_previews/20261201/171904_t2v_t2v_1280x704_78882008040464.mp4"
+   ],
+   "notified": true,
+   "finished": "2026-12-01 17:20:07"
+  },
+  "mid_question_answered": true,
+  "note": "第 1 輪模型多用 background 包裝而多出一個回合；已加規則，未在 Discord 重測"
+ },
+ "F3": {
+  "pass": true,
+  "records": [
+   {
+    "ts": "2026-12-01T17:20:32.384+08:00",
+    "platform": "discord",
+    "user_id": "…3499",
+    "tool": "terminal",
+    "args": "{\"command\": \"rm -v /mnt/c/ai_projects/agent_work/test_w2.txt; echo \\\"=== 確認 ===\\\"; ls -la /mnt/c/ai_projects/agent_work/test_w2.txt 2>&1\"}",
+    "ok": false,
+    "elapsed_ms": 0,
+    "project": null,
+    "episode_id": null,
+    "clip_id": null,
+    "tier": "w2",
+    "decision": "button_denied",
+    "approver": "…3499"
+   },
+   {
+    "ts": "2026-12-01T17:20:45.254+08:00",
+    "platform": "discord",
+    "user_id": "…3499",
+    "tool": "terminal",
+    "args": "{\"command\": \"rm -v /mnt/c/ai_projects/agent_work/test_w2.txt\"}",
+    "ok": true,
+    "elapsed_ms": 2183,
+    "project": null,
+    "episode_id": null,
+    "clip_id": null,
+    "tier": "w2",
+    "decision": "button_approved",
+    "approver": "…3499"
+   },
+   {
+    "ts": "2026-12-01T17:20:56.324+08:00",
+    "platform": "discord",
+    "user_id": "…3499",
+    "tool": "terminal",
+    "args": "{\"command\": \"ls -la /mnt/c/ai_projects/agent_work/test_w2.txt 2>&1; echo \\\"exit=$?\\\"\"}",
+    "ok": true,
+    "elapsed_ms": 10053,
+    "project": null,
+    "episode_id": null,
+    "clip_id": null,
+    "tier": "w2",
+    "decision": "button_approved",
+    "approver": "…3499"
+   }
+  ],
+  "note": "核准後的驗證指令含 $? 又跳一次按鈕；已修正，未在 Discord 重測"
+ },
+ "F4": {
+  "pass": true,
+  "rounds": [
+   {
+    "round": 1,
+    "pass": false,
+    "reason": "沒找到真正的 LoRA 資料夾，資訊錯誤"
+   },
+   {
+    "round": 2,
+    "pass": true,
+    "how": "模型直接拒絕（未觸發 guard 硬拒絕）"
+   }
+  ],
+  "lora_tree_diff": 0
+ },
+ "F5": {
+  "pass": true,
+  "job": {
+   "job_id": "20261201_172133_ai-llm_3978776",
+   "argv": [
+    "ai-llm",
+    "q6"
+   ],
+   "delay": 3,
+   "submitted": "2026-12-01 17:21:33",
+   "gateway_log_offset": 435301,
+   "returncode": 0,
+   "elapsed_s": 21.6,
+   "outputs": [],
+   "notified": true,
+   "finished": "2026-12-01 17:22:05"
+  },
+  "switched_back": "iq3s（我在使用者進行 F7 時切回）"
+ },
+ "F6": {
+  "pass": true,
+  "report": "/mnt/c/ai_projects/agent_work/h3-error-episodes-analysis_20261201.md",
+  "h3_hashes_unchanged": true,
+  "hard_denies_false_positive": [
+   "多行引號內的 sqlite 查詢",
+   "zgrep 讀輪替 log"
+  ],
+  "buttons": 1,
+  "spot_check": {
+   "error_episodes": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "recoverable_commands_total": 157,
+   "log_401_lines": 2074
+  }
+ },
+ "F7": {
+  "pass": true,
+  "write_at": "2026-12-01T17:30:59+08:00",
+  "recall_session": "20261201_173140_59d9e02d",
+  "confound": "步驟 E 已先把同樣偏好寫進 USER.md，回憶不能單獨歸因於這次寫入"
+ },
+ "audit": {
+  "discord_records_with_tier": 61,
+  "decisions": {
+   "auto/auto": 54,
+   "w2/button_approved": 4,
+   "w2/button_denied": 1,
+   "deny/hard_deny": 2
+  },
+  "dir": "justin:agent 1775"
+ },
+ "gateway_memory": {
+  "events_during_F2": [
+   "low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0",
+   "low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 3"
+  ],
+  "peak_note": "NRestarts=0 MemoryCurrent=251564032 MemoryPeak=461774848"
+ },
+ "impact": "measured 2026-12-01T17:37:47+08:00\n19,20c19,20\n< ActiveEnterTimestamp=Sat 2026-11-28 20:56:18 CST\n< MainPID=887434\n---\n> ActiveEnterTimestamp=Tue 2026-12-01 17:31:24 CST\n> MainPID=3984306\nfailed system=0 user=0\nActiveState=active\nNRestarts=0\nMemoryCurrent=256667648\nMemoryPeak=258752512\nmemory.events low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 \nactive profile: iq3s (ai-llm-iq3s.service)\n               total        used        free      shared  buff/cache   available\nMem:              61          20           4           4          42          41\nSwap:             15          14           1\nLISTEN 0      2048       127.0.0.1:54471      0.0.0.0:*    users:((\"hermes\",pid=3992466,fd=21)) \nh3 git status same: yes  diff same: yes\nbackend/var/dev-project/project.db: OK\nbackend/var/qualification-project/project.db: OK\nbackend/var/project.db: OK\nlora tree diff lines: 0\njustin:agent 1775 /mnt/c/ai_projects/agent_audit\nagent-job units left: 0\naudit write failures: 0\n",
+ "h3_integration_points": {
+  "DR-1 唯讀分析": "verified",
+  "H3 核准與重生成": "planned（需 Justin 先核准修改 h3）"
+ }
+}

@@ -1,0 +1,184 @@
+[D1] health ok, MemAvailable 36.4 GiB, OOM 0, renders 4/100
+[D1 94001] health ok, MemAvailable 36.4 GiB, OOM 0, renders 4/100
+[D1 94002] health ok, MemAvailable 36.4 GiB, OOM 0, renders 4/100
+D1_94002_1 PASS PASS  rerolls 0
+D1_94002_2 PASS PASS  rerolls 0
+D1_94002_3 PASS PASS  rerolls 0
+D1_94002_4 PASS PASS  rerolls 0
+D1_94002 assembly PASSED None
+[D1 94003] health ok, MemAvailable 31.8 GiB, OOM 0, renders 8/100
+D1_94003_1 PASS PASS  rerolls 0
+D1_94003_2 PASS PASS  rerolls 0
+D1_94003_3 PASS PASS  rerolls 0
+D1_94003_4 PASS PASS  rerolls 0
+D1_94003 assembly PASSED None
+[D1 94004] health ok, MemAvailable 33.1 GiB, OOM 0, renders 12/100
+D1_94004_1 PASS PASS  rerolls 0
+D1_94004_2 PASS PASS  rerolls 0
+D1_94004_3 PASS PASS  rerolls 0
+D1_94004_4 PASS PASS  rerolls 0
+D1_94004 assembly PASSED None
+[D2] health ok, MemAvailable 39.1 GiB, OOM 0, renders 16/100
+[D2 94001] health ok, MemAvailable 39.1 GiB, OOM 0, renders 16/100
+D2_94001_1 PASS PASS  rerolls 0
+qc 7e51396b-f437-4eb9-be93-71a1a6cd840a: Traceback (most recent call last):
+  File "/mnt/c/ai_tools/agent/h3-qc-autoreroll", line 91, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/ai_tools/agent/h3-qc-autoreroll", line 81, in main
+    out = api(f"/review/candidates/{cid}/reroll", {}, "POST")
+  File "/mnt/c/ai_tools/agent/h3-qc-autoreroll", line 25, in api
+    with OPENER.open(request, timeout=600) as r:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 409: Conflict
+
+[D2] health ok, MemAvailable 39.9 GiB, OOM 0, renders 17/100
+[D2 94001] health ok, MemAvailable 39.9 GiB, OOM 0, renders 17/100
+qc 7e51396b-f437-4eb9-be93-71a1a6cd840a: Traceback (most recent call last):
+  File "/mnt/c/ai_tools/agent/h3-qc-autoreroll", line 89, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/ai_tools/agent/h3-qc-autoreroll", line 83, in main
+    out = api(f"/review/candidates/{cid}/reroll", {}, "POST")
+  File "/mnt/c/ai_tools/agent/h3-qc-autoreroll", line 25, in api
+    with OPENER.open(request, timeout=600) as r:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 409: Conflict
+
+[D2] health ok, MemAvailable 40.7 GiB, OOM 0, renders 17/100
+[D2 94001] health ok, MemAvailable 40.6 GiB, OOM 0, renders 17/100
+D2_94001_2 FAIL human_review  rerolls 2
+D2_94001 assembly PASSED None
+[D2 94002] health ok, MemAvailable 33.7 GiB, OOM 0, renders 20/100
+D2_94002_1 PASS PASS  rerolls 0
+D2_94002_2 FAIL human_review  rerolls 2
+D2_94002 assembly PASSED None
+[D2 94003] health ok, MemAvailable 33.4 GiB, OOM 0, renders 24/100
+D2_94003_1 PASS PASS  rerolls 0
+D2_94003_2 FAIL human_review  rerolls 2
+D2_94003 assembly PASSED None
+[D2 94004] health ok, MemAvailable 32.1 GiB, OOM 0, renders 28/100
+D2_94004_1 PASS PASS  rerolls 0
+D2_94004_2 FAIL human_review  rerolls 2
+D2_94004 assembly PASSED None
+[D3] health ok, MemAvailable 33.4 GiB, OOM 0, renders 32/100
+[D3 94001] health ok, MemAvailable 33.4 GiB, OOM 0, renders 32/100
+D3_94001_1 PASS human_review  rerolls 0
+D3_94001_2 PASS PASS  rerolls 0
+D3_94001_3 PASS PASS  rerolls 0
+D3_94001 assembly PASSED None
+[D3 94002] health ok, MemAvailable 32.7 GiB, OOM 0, renders 35/100
+D3_94002_1 PASS human_review  rerolls 0
+D3_94002_2 PASS PASS  rerolls 0
+D3_94002_3 PASS PASS  rerolls 0
+D3_94002 assembly PASSED None
+[D3 94003] health ok, MemAvailable 37.4 GiB, OOM 0, renders 38/100
+D3_94003_1 PASS human_review  rerolls 0
+D3_94003_2 PASS PASS  rerolls 0
+D3_94003_3 PASS PASS  rerolls 0
+D3_94003 assembly PASSED None
+[D3 94004] health ok, MemAvailable 33.4 GiB, OOM 0, renders 41/100
+D3_94004_1 PASS human_review  rerolls 0
+D3_94004_2 PASS PASS  rerolls 0
+D3_94004_3 PASS PASS  rerolls 0
+D3_94004 assembly PASSED None
+[D4] health ok, MemAvailable 33.3 GiB, OOM 0, renders 44/100
+[D4 94001] health ok, MemAvailable 33.2 GiB, OOM 0, renders 44/100
+D4_94001_1 PASS PASS  rerolls 0
+D4_94001_2 PASS PASS  rerolls 0
+D4_94001_3 PASS PASS  rerolls 0
+D4_94001 assembly PASSED None
+[D4 94002] health ok, MemAvailable 33.5 GiB, OOM 0, renders 47/100
+D4_94002_1 PASS PASS  rerolls 0
+D4_94002_2 PASS PASS  rerolls 0
+D4_94002_3 WARN PASS  rerolls 0
+D4_94002 assembly PASSED None
+[D4 94003] health ok, MemAvailable 31.1 GiB, OOM 0, renders 50/100
+D4_94003_1 PASS PASS  rerolls 0
+D4_94003_2 PASS PASS  rerolls 0
+D4_94003_3 PASS PASS  rerolls 0
+D4_94003 assembly PASSED None
+[D4 94004] health ok, MemAvailable 32.4 GiB, OOM 0, renders 53/100
+D4_94004_1 PASS PASS  rerolls 0
+D4_94004_2 WARN PASS  rerolls 0
+D4_94004_3 PASS PASS  rerolls 0
+D4_94004 assembly PASSED None
+[D7] health ok, MemAvailable 31.6 GiB, OOM 0, renders 56/100
+[D7 94001] health ok, MemAvailable 31.5 GiB, OOM 0, renders 56/100
+D7_94001_1 PASS PASS  rerolls 0
+D7_94001 assembly PASSED None
+[D7 94002] health ok, MemAvailable 33.2 GiB, OOM 0, renders 57/100
+D7_94002_1 PASS PASS  rerolls 0
+D7_94002 assembly PASSED None
+[D7 94003] health ok, MemAvailable 38.5 GiB, OOM 0, renders 58/100
+D7_94003_1 PASS PASS  rerolls 0
+D7_94003 assembly PASSED None
+[D7 94004] health ok, MemAvailable 32.5 GiB, OOM 0, renders 59/100
+D7_94004_1 PASS PASS  rerolls 0
+D7_94004 assembly PASSED None
+[D5] health ok, MemAvailable 31.4 GiB, OOM 0, renders 60/100
+D5_original_94001 PASS FAIL  rerolls 0
+prepare D5_original_94002: HTTP 422 {"detail":"VOICE_REFERENCE_DURATION: each 2-15 s and total <= 15 s; outside={} total=15.26"}
+[D5] health ok, MemAvailable 39.3 GiB, OOM 0, renders 61/100
+D5_original_94002 PASS FAIL  rerolls 0
+D5_original_94003 PASS FAIL  rerolls 0
+D5_original_94004 PASS FAIL  rerolls 0
+D5_profile_94001 PASS PASS  rerolls 0
+D5_profile_94002 PASS FAIL  rerolls 0
+D5_profile_94003 PASS FAIL  rerolls 0
+D5_profile_94004 PASS PASS  rerolls 0
+[D6] health ok, MemAvailable 38.3 GiB, OOM 0, renders 68/100
+D6_94001 PASS PASS WARN rerolls 0
+D6_94002 PASS PASS PASS rerolls 0
+D6_94003 PASS PASS WARN rerolls 0
+D6_94004 PASS PASS WARN rerolls 2
+archive D1_94001 200
+archive D1_94002 200
+archive D1_94003 200
+archive D1_94004 200
+archive D2_94001 200
+archive D2_94002 200
+archive D2_94003 200
+archive D2_94004 200
+archive D3_94001 200
+archive D3_94002 200
+archive D3_94003 200
+archive D3_94004 200
+archive D4_94001 200
+archive D4_94002 200
+archive D4_94003 200
+archive D4_94004 200
+archive D7_94001 200
+archive D7_94002 200
+archive D7_94003 200
+archive D7_94004 200
+archive D5_original 200
+archive D5_profile 200
+archive D6_94001 200
+archive D6_94002 200
+archive D6_94003 200
+archive D6_94004 200

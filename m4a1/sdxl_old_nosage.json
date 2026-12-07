@@ -1,0 +1,38 @@
+{
+ "label": "old_nosage",
+ "unit": "ai-comfyui-nosage.service",
+ "ref": "/mnt/c/ai_projects/workstation_ops/m40b/before.png",
+ "ref_sha256": "6fb3812b35b59cc0a6205c47fb3aebc8d25978be668fbc7e8b80a775de0a2e0e",
+ "runs": [
+  {
+   "run": 0,
+   "kind": "cold",
+   "status": "success",
+   "exec_s": 8.0,
+   "wall_s": 8.4,
+   "file": "/mnt/c/ai_tools/comfyui/output/m4a1_sdxl_old_nosage_0_00001_.png",
+   "sha256": "a6cae24c450a3656585aa5ed4db8cd8cf01bc0687c138caf2a27c77e4fd74f18",
+   "sha_equal_ref": false,
+   "pixels_equal_ref": true,
+   "ssim_vs_ref": null,
+   "vram_peak_mib_during_run": 10176
+  },
+  {
+   "run": 1,
+   "kind": "warm",
+   "status": "success",
+   "exec_s": 0.12,
+   "wall_s": 0.55,
+   "file": "/mnt/c/ai_tools/comfyui/output/m4a1_sdxl_old_nosage_1_00001_.png",
+   "sha256": "99777bc9b1f57e46a3f7f4a5595e1b4cb85598b0a33b124a272b5daf0cafbc3e",
+   "sha_equal_ref": false,
+   "pixels_equal_ref": true,
+   "ssim_vs_ref": null,
+   "vram_peak_mib_during_run": 7648
+  }
+ ],
+ "vram_base_mib": 848,
+ "vram_peak_mib": 10176,
+ "ram_cgroup_peak_gib": 3.75,
+ "memavail_min_gib": 38.48
+}

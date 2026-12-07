@@ -1,0 +1,189 @@
+{
+  "milestone": "H3-3c0",
+  "status": "PASSED",
+  "base_commit": "a7929eb2c7e5bbe9f5955586a671745140367752",
+  "repo_branch": "ws/patches",
+  "commit": "7d2f21a",
+  "patch_name": "h3_3c0_test_guard",
+  "alembic_revision": "j9k0l1m2n3o4",
+  "global_switch": "off",
+  "h3_video_renders_consumed": 0,
+  "step1a_speaker_qc": {
+    "tool": "/mnt/c/ai_tools/agent/h3-speaker-qc",
+    "backup": "/mnt/c/ai_tools/agent/h3-speaker-qc.bak_h3_3c0",
+    "rule_added": "others >= own * 1.5 and others >= 0.015 -> FAIL_WRONG_MOUTH",
+    "rerun_dataset": "/mnt/c/ai_projects/workstation_ops/h3_3b5/evidence/state_c.json",
+    "clips_evaluated": 28,
+    "confusion_matrix": {
+      "PASS -> PASS": 26,
+      "human_review -> FAIL_WRONG_MOUTH": 1,
+      "human_review -> human_review": 1
+    },
+    "target_caught": {
+      "case": "D1_99201",
+      "clip_index": 4,
+      "candidate_id": "f97ef1bd-718d-48ec-9c6d-6e39a6b301b5",
+      "own": 0.00852,
+      "others": 0.0263,
+      "old_verdict": "human_review",
+      "new_verdict": "FAIL_WRONG_MOUTH"
+    },
+    "remaining_human_review": {
+      "case": "D3_99202",
+      "clip_index": 3,
+      "candidate_id": "702a04cd-39a0-4753-99cc-5d178c4ee951",
+      "own": 0.02554,
+      "others": 0.02032,
+      "old_verdict": "human_review",
+      "new_verdict": "human_review"
+    },
+    "false_kills_on_pass": 0,
+    "evidence_file": "/mnt/c/ai_projects/workstation_ops/h3_3c0/evidence/speaker_qc_rerun_28.json"
+  },
+  "step1b_discord_test_guard": {
+    "audit_2026_12_05": {
+      "all_time_discord_posted": 422,
+      "date_2026_12_05_posted_total": 189,
+      "by_event_type": {
+        "QC_COMPLETE": 54,
+        "QC_QUEUED": 53,
+        "REVIEW_PENDING": 53,
+        "ASSEMBLY_COMPLETE": 14,
+        "ASSEMBLY_FAILED": 12,
+        "OPERATIONAL_TEST": 3
+      },
+      "root_causes": [
+        "is_test_run only checked clip_ids when non-empty; episode-level assembly notifications had clip_id=None and assembly.py omitted episode_id",
+        "h3_test_flag.arm overwritten across clips/episodes and cleared or expired across process boundaries/reboot replay, leaving queued events unmarked"
+      ]
+    },
+    "patch": {
+      "dir": "/mnt/c/ai_tools/agent/h3-patches/h3_3c0_test_guard",
+      "backup": "/mnt/backup6tb/h3_3c0_test_guard_h3patch_20261205_165301",
+      "commit": "7d2f21a",
+      "files": [
+        "backend/src/h3_studio/api/routes/assembly.py",
+        "backend/src/h3_studio/notification_channels.py",
+        "backend/src/h3_studio/notifications.py",
+        "backend/tests/test_h3_3c0_test_guard.py"
+      ]
+    },
+    "flag_helper": {
+      "path": "/mnt/c/ai_tools/ops/acceptance/h3_test_flag.py",
+      "backup": "/mnt/c/ai_tools/ops/acceptance/h3_test_flag.py.bak_h3_3c0",
+      "cumulative_episode_and_clip_ids": true
+    },
+    "live_verification": {
+      "temp_episode_id": "7bd52eb0-baa4-498d-a2c2-2b93c33571b7",
+      "action": "POST /api/v1/review/episodes/{eid}/assembly/preview -> 201 FAILED (ASSEMBLY_FAILED)",
+      "target_json_test_run": true,
+      "discord_posted_before": 422,
+      "discord_posted_after": 422,
+      "delta": 0,
+      "episode_archived": true
+    }
+  },
+  "step2_scene_baseline": {
+    "people_qc_path": "/mnt/c/ai_tools/agent/h3-people-qc",
+    "people_qc_backup": "/mnt/c/ai_tools/agent/h3-people-qc.bak_h3_3c0",
+    "neg_prompt_added": "an empty indoor room interior with furniture and props and nobody present",
+    "kitchen_night_candidates": 4,
+    "kitchen_night_winner": {
+      "file": "/mnt/c/ai_projects/workstation_ops/h3_3c0/plates/kitchen_night/kitchen_night_qwen-turbo_53104.png",
+      "verdict": "PASS",
+      "largest_person_height": 0.0,
+      "clip_pos_prob": 0.8998,
+      "clip_diff": 0.022,
+      "reference_id": "162fcd27-1dbb-44de-aefa-0dac2a3ff19d",
+      "checksum": "a05efd8def5b08489b3505893705f3a6325c5eeac0ccbd164519cb2b3bf0ab88"
+    },
+    "registered_scenes": {
+      "harbor_test": {
+        "empty_plate_reference_id": "352a6369-3608-43d2-91e5-381d85e79ad4"
+      },
+      "kitchen_night_test": {
+        "empty_plate_reference_id": "162fcd27-1dbb-44de-aefa-0dac2a3ff19d"
+      }
+    },
+    "kitchen_sheet_downloads": "/home/justin/Downloads/h3_3c0_kitchen_plates.jpg",
+    "scene_registry_generic_test": "/mnt/c/ai_projects/workstation_ops/h3_3c0/evidence/test_scene_registry_generic.py"
+  },
+  "step3_character_marta_test": {
+    "existing_cast_appearance_audit": {
+      "luca": "verified matching luca_img.v1.png (no edit needed)",
+      "alberto": "verified matching alberto_img.v1.png (no edit needed)"
+    },
+    "plates_generated": 8,
+    "plates_solo_frontal_pass": 8,
+    "selected_plate": {
+      "file": "/mnt/c/ai_projects/workstation_ops/h3_3c0/plates/marta/marta_flux_53202.png",
+      "faces": 1,
+      "face_h_ratio": 0.232,
+      "yaw_asym": 0.017,
+      "sim_luca": 0.444,
+      "sim_alberto": 0.411,
+      "reference_id": "ac8c916a-2556-476c-b0fb-735f4858041d",
+      "checksum": "a8ff9e6a86970ca7f5c7d3cb57e729bd294f6a07621982856c50e0b063dc4ef0",
+      "speaker_key": "s3",
+      "character_id": "marta_test",
+      "tagged_test_asset": true
+    },
+    "marta_sheet_downloads": "/home/justin/Downloads/h3_3c0_marta_plates.jpg",
+    "voice_intake": {
+      "source_audio": "/mnt/c/ai_projects/workstation_ops/h3_3c0/audio/marta_tts_warm50s.wav",
+      "source_sha256": "eb79cad422dcfe3a411a97189c4eccfe25fecdfa90fb7d3288842d414b06a99a",
+      "generation_reference_wav": "/mnt/c/ai_tools/voice_intake/data/06e7950c-0690-4853-9da3-74474b101ff0/marta_test/v001/marta_test_generation_v001.wav",
+      "generation_reference_sha256": "e5608cf4b169a582d5463542062d15e0d2d4b3ee446d616a92b65bee305c4a61",
+      "generation_reference_id": "3db76200-50b8-45e7-b68f-1a94910f7152",
+      "seconds": 8.41,
+      "grade": "A",
+      "warnings": [],
+      "snr_db": 39.8,
+      "pitch_hz": 186.0,
+      "split_half_similarity": 0.89
+    },
+    "three_speaker_roster": {
+      "file": "/mnt/c/ai_tools/voice_intake/data/06e7950c-0690-4853-9da3-74474b101ff0/roster.json",
+      "characters": ["alberto", "luca", "marta_test"],
+      "margin_threshold": 0.181,
+      "genuine_margin_p5": 0.362,
+      "impostor_margin_max": -0.33,
+      "samples_genuine": 16,
+      "samples_impostor": 32,
+      "per_character": {
+        "alberto": {"segments": 5, "genuine_margin_min": 0.33, "genuine_margin_median": 0.424, "intra_cos_median": 0.7856},
+        "luca": {"segments": 7, "genuine_margin_min": 0.424, "genuine_margin_median": 0.559, "intra_cos_median": 0.8175},
+        "marta_test": {"segments": 4, "genuine_margin_min": 0.552, "genuine_margin_median": 0.615, "intra_cos_median": 0.8484}
+      },
+      "pairwise_centroid_cosine": {
+        "luca": {"luca": 1.0, "alberto": 0.2471, "marta_test": 0.0539},
+        "alberto": {"luca": 0.2471, "alberto": 1.0, "marta_test": 0.1195},
+        "marta_test": {"luca": 0.0539, "alberto": 0.1195, "marta_test": 1.0}
+      }
+    }
+  },
+  "licenses_and_noncommercial": {
+    "marta_tts_model": {
+      "name": "Coqui TTS tts_models/en/ljspeech/tacotron2-DDC + vocoder_models/en/ljspeech/hifigan_v2",
+      "license": "Apache-2.0 (LJSpeech dataset CC0 / Public Domain)",
+      "commercial_ok": true
+    },
+    "marta_selected_plate_model": {
+      "name": "FLUX 3 Klein int8 (flux3-image-klein-int8-convrot.safetensors + qwen3vl_4b_int8_convrot.safetensors + flux2-vae.safetensors)",
+      "license": "BFL FLUX / model weights license (open-weights; qwen3vl text encoder Apache-2.0)",
+      "note": "marta_test marked strictly test_asset; no canonical or RVC asset touched"
+    },
+    "kitchen_night_plate_model": {
+      "name": "Qwen-Image-2.1 + 6-step LoRA (img-gen engine qwen-turbo)",
+      "license": "Qwen-Image non-commercial component (flagged in img-gen NONCOMMERCIAL)",
+      "commercial_ok": false
+    }
+  },
+  "noncommercial_components": [
+    "Qwen-Image-2.1 (used by img-gen qwen-turbo for kitchen_night_qwen-turbo_53104.png test_baseline plate)"
+  ],
+  "verification": {
+    "undo_script": "/mnt/c/ai_tools/agent/h3-3c0-undo.sh",
+    "undo_rehearsal": "PASSED (j9k0l1m2n3o4 integrity=ok, reverse-apply matches a7929eb cleanly, 3 .bak_h3_3c0 files present)"
+  }
+}

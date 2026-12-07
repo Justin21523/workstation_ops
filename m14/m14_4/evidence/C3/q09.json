@@ -1,0 +1,9 @@
+{
+ "n": 9,
+ "q": "e833e95 是什麼修改？",
+ "t_start": 1796636439.4335978,
+ "t_end": 1796636472.8828025,
+ "rc": 0,
+ "answer": "e833e95 是 /mnt/c/ai_projects/minimax-h3-comfyui 的 commit（全名 e833e9538bbf1cf786b1c03730ebe9ecb9a79a8b，2026-12-07 00:33 +0800，作者 justin21523）：\n\nh3-patch h3_3c0b_test_guard_fix：測試通知的最後一關\n\n做了三件事：\n\n1. 新增 backend/src/h3_studio/notification_guard.py\n   - is_test_notification()：判斷一筆通知是不是「測試」。條件是既有測試標記（is_test_run 的 process／flag file／target 標記），或是所屬 Episode 已封存（archived_at）或 settings_json.test_run。\n   - episode_for_event()：event 沒有 episode_id 時，回查 clip → episode，再不行就 candidate → clip → episode。這道 Episode 回查是關鍵：能抓到「flag file 還沒建立或已過期時入列的舊通知」，例如重啟後才送出的 backlog。\n\n2. notification_dispatcher.py：在任何網路 I/O 之前加最後一道閘。PENDING／FAILED 且判定為測試的通知，直接記成 SKIPPED（error_message = \"test_guard\"），不送 Discord／Telegram，也不進入 claim 流程。\n\n3. notifications.py：入列時若只有 clip_id，補上 clip → episode_id 的解析，讓測試標記能找到對應的 Episode。\n\n另外新增 backend/tests/test_h3_3c0b_test_guard_fix.py（136 行測試）。共 4 個檔案、+201/-1。\n\n目的：測試跑出來的通知永遠不會流到公開管道，對正式 episode 沒有影響。\n",
+ "stderr_tail": ""
+}

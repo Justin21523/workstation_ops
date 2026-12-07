@@ -1,0 +1,9 @@
+{
+ "n": 7,
+ "q": "closure 抽測片裡 Alberto 說他餓是第幾秒？",
+ "t_start": 1796638627.6161695,
+ "t_end": 1796638678.5877879,
+ "rc": 0,
+ "answer": "約第 4.1～5.3 秒（整句「About time, I am starving.」從約 4.1 秒講到 5.2 秒，「I am starving」落在約 4.8～5.3 秒）。\n\n依據（都是實測數字，非心算）：\n\n1. 成片：/mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4（片長 5.9167s，ffprobe 實測）。這支由 Clip1 + Clip2 組片（closure_report.md 第 25 行：142 幀 5.9167s）。\n2. Clip1（Luca 的台詞「Look! The boats are finally back!」）片長 3.5417s（ffprobe 實測 /mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_50b088e32eec4fcf8f01b84c69549966/clip_001/candidate_001_00001_.mp4）。\n3. Clip2（Alberto 的台詞）在 closure_live_summary.json 記錄 speech_in=0.546 / speech_out=2.62（該 clip 本地時間）。換算到成片：3.5417 + 0.546 ≈ 4.09s 起、3.5417 + 2.62 ≈ 6.16s（clip 邊界）。\n4. RAG 已入庫的逐字稿（closure_ingest）直接量到成片時間戳：「About time.」3.58–4.26s、「I am starving.」4.79–5.95s，speaker 標 alberto／SPEAKER_00。\n\n兩組數字互相吻合：餓（starving）大約在成片第 4.8～5.9 秒被講出來。\n\n注意：這支是 H3-3c closure 的測試／觀察素材（test_asset，非正式 canonical 內容），且 closure 報告（2026-12-07）記錄嘴型為 human_review／PASS、聲紋 PASS。\n",
+ "stderr_tail": ""
+}

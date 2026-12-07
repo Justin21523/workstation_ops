@@ -1,0 +1,44 @@
+19:08:45 [discord-check after start] msgid_count=672 baseline=672
+19:08:45 [CREATED] episode 9fe29745-dd01-404f-ab93-67bbd90451b9 settings={'automation_mode': 'MANUAL', 'test_run': True}  flag={'until_epoch': 1796656125.9323397, 'clip_ids': [], 'episode_ids': ['9fe29745-dd01-404f-ab93-67bbd90451b9'], 'note': 'm14_5_qc_gate_live', 'armed_at': '2026-12-07T19:08:45'}
+19:08:45 [discord-check after episode_created] msgid_count=672 baseline=672
+19:18:05 [INGESTED] clips=2 issues=[] roles=[(1, 'START'), (2, 'SPEAKER_FIX')]
+19:18:05 [discord-check after ingested] msgid_count=672 baseline=672
+19:18:17 [discord-check after stage2 clip1 start] msgid_count=672 baseline=672
+19:18:17 renders used so far: 0
+19:18:17 clip1 candidate 2641d276-7db9-46bc-91f8-43c47d09f648 prepared role=START ctx=None
+19:18:17 [discord-check after prepared] msgid_count=672 baseline=672
+19:18:17 submitted (render started)
+19:19:29 render finished status=REVIEW_PENDING
+19:19:29 [discord-check after render finished] msgid_count=672 baseline=672
+19:19:52 [discord-check after stage3 start] msgid_count=672 baseline=672
+19:19:57 real QC verdict=PASS cer=0.0
+19:20:02 wrong --expected verdict=FAIL_HEAD_DROP cer=0.841
+19:20:02 [discord-check after qc] msgid_count=672 baseline=672
+19:20:02 [1] API approve -> 409 HTTP 409 POST /review/candidates/2641d276-7db9-46bc-91f8-43c47d09f648/approve: {"detail":{"code":"QC_GATE_BLOCKED","message":"QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網
+19:20:02 [2] direct execute_review_command discord []: {"source": "discord", "force": false, "result": "BLOCKED", "code": "QC_GATE_BLOCKED", "message": "QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准"}
+19:20:03 [2] direct execute_review_command discord ['force']: {"source": "discord", "force": true, "result": "BLOCKED", "code": "QC_GATE_BLOCKED", "message": "QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准"}
+19:20:03 [2] direct execute_review_command AUTOPILOT []: {"source": "AUTOPILOT", "force": false, "result": "BLOCKED", "code": "QC_GATE_BLOCKED", "message": "QC 未通過：2641d2767db946bc91f843c47d09f648.json:verdict=FAIL_HEAD_DROP，請重抽或到網頁 force 核准"}
+19:20:03 [3] force with reason '' -> 400
+19:20:03 [3] force with reason '   \t ' -> 400
+19:20:03 candidate status after blocked attempts: REVIEW_PENDING
+19:20:03 [discord-check after stage3 done] msgid_count=672 baseline=672
+19:20:10 [discord-check after stage4 start] msgid_count=672 baseline=672
+19:20:10 [4] force+reason approve -> OK status=None
+19:20:16 candidate status=APPROVED qc_gate.forced=True audit_rows=1
+19:20:16 [discord-check after stage4 done] msgid_count=672 baseline=672
+19:20:18 [discord-check after stage2 clip2 start] msgid_count=672 baseline=672
+19:20:18 renders used so far: 1
+19:20:18 clip2 candidate 97c3747b-e549-486d-8d45-22c9fd411d22 prepared role=SPEAKER_FIX ctx=5
+19:20:18 [discord-check after prepared] msgid_count=672 baseline=672
+19:20:18 submitted (render started)
+19:21:29 render finished status=REVIEW_PENDING
+19:21:29 [discord-check after render finished] msgid_count=672 baseline=672
+19:21:36 [discord-check after stage5 start] msgid_count=672 baseline=672
+19:21:44 clip2 real QC verdict=PASS cer=0.0
+19:21:44 [5] PASS approve OK status=APPROVED qc_gate={'state': 'PASS', 'fails': [], 'files': ['97c3747be549486d8d4522c9fd411d22.json'], 'forced': False, 'source': 'LEGACY_API'} audit_rows=0
+19:21:44 [discord-check after stage5 done] msgid_count=672 baseline=672
+19:21:51 [discord-check after final start] msgid_count=672 baseline=672
+19:21:51 episode archived
+19:22:36 [discord-check after after archive +45s] msgid_count=672 baseline=672
+19:22:36 h3_test_flag.clear() done; flag file exists=False
+19:23:06 [discord-check after after clear +30s] msgid_count=672 baseline=672

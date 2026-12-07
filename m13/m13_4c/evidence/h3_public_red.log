@@ -1,0 +1,5 @@
+E            +    where 64 = <built-in method get of dict object at 0x787dea159300>('flags')
+E            +      where <built-in method get of dict object at 0x787dea159300> = {'flags': 64}.get
+E            +        where {'flags': 64} = <built-in method get of dict object at 0x787dea1d60c0>('data', {})
+E            +          where <built-in method get of dict object at 0x787dea1d60c0> = {'type': 5, 'data': {'flags': 64}}.get
+1 failed in 0.12s

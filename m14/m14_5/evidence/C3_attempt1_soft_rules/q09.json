@@ -1,0 +1,9 @@
+{
+ "n": 9,
+ "q": "e833e95 是什麼修改？",
+ "t_start": 1796638186.203071,
+ "t_end": 1796638209.4758809,
+ "rc": 0,
+ "answer": "e833e95 在 /mnt/c/ai_projects/minimax-h3-comfyui，是 H3-3c0b 的「測試通知最後一關」修補：\n\ncommit e833e9538bbf1cf786b1c03730ebe9ecb9a79a8b\nAuthor: justin21523, Date: Mon Dec 7 00:33:14 2026 +0800\n\"h3-patch h3_3c0b_test_guard_fix: 測試通知最後一關。dispatcher 送出前若屬測試（標記／flag／所屬 episode 已封存或 test_run）一律 SKIPPED(test_guard)；入列時 clip 回查 episode。對正式 episode 無影響。\"\n\n改動 4 個檔案，+201/-1：\n\n1. backend/src/h3_studio/notification_guard.py（新檔，48 行）\n   - is_test_notification()：只要符合任一條件就算測試通知 — notification_channels.is_test_run 的 process／flag file／target 標記、target_json.test_run，或所屬 Episode 已封存（archived_at）或 settings_json.test_run。\n   - episode_for_event()：event → episode，找不到就 clip → episode，再找不到就 candidate → clip → episode。這層 Episode 回查是關鍵：可以抓到「flag file 還沒建立或已過期時入列的舊事件」，也就是重開機後积压的通知。\n\n2. backend/src/h3_studio/notification_dispatcher.py（+11 行）\n   - 在任何網路 I/O（Discord／Telegram／mobile 送出）之前加最後一道關卡：status 是 PENDING 或 FAILED 且判定為測試通知，就改成 SKIPPED、error_message = \"test_guard\"，各通道記 SKIPPED，target_json 補 test_run: True，然後 continue，不送出。\n\n3. backend/src/h3_studio/notifications.py（+5 行）\n   - enqueue_notification 入列時，若只有 clip_id 沒有 episode_id，就 session.get(Clip, ...) 回查 episode_id，讓測試標記（存在 Episode 上）能被看到。\n\n4. backend/tests/test_h3_3c0b_test_guard_fix.py（新檔，136 行）測試。\n\n目的：測試跑的通知永遠不會流到公開通道（尤其重開機後補送的积压），正式 episode 的通知路徑不變。\n",
+ "stderr_tail": ""
+}

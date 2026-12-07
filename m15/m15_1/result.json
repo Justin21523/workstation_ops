@@ -1,0 +1,27 @@
+{
+ "milestone": "M15-1",
+ "date": "2026-12-07",
+ "step0": "PASS",
+ "F1": "PASS (v1 lacked sha verification; fixed via F3, final sha a61cc2d88015)",
+ "F2": "PASS (archived at scan, no card)",
+ "F3": "PASS (via re-sent card; first press was Approve)",
+ "F4": "PASS",
+ "backup_audit_after_delete": {
+  "empty": false,
+  "remaining_missing_sums": [
+   "m14_1_20261207_011351_",
+   "m40b2_20261122_103808_"
+  ],
+  "mirror_only": [
+   "m14_4_20261207_174349_",
+   "m14_4_20261207_174358_"
+  ],
+  "verify_fail": 0
+ },
+ "claude_code_wrote_agent_made_code": false,
+ "hermes_regression": {
+  "preflight": "PASS",
+  "discord": "connected",
+  "w2_button_pressed_again": false
+ }
+}

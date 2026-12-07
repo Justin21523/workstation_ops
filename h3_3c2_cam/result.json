@@ -1,0 +1,149 @@
+{
+  "stage": "H3-3c-2_stage2a_plus_cinematic_camera",
+  "date": "2026-12-06",
+  "ws_patches_commits": [
+    "97780af",
+    "d78410e",
+    "fb11021"
+  ],
+  "renders_used": 17,
+  "render_cap": 32,
+  "discord_delta": 0,
+  "e2e2_audit": {
+    "clip_03": "ASR_NUMBER_NORMALIZATION_FALSE_POSITIVE",
+    "clip_08": "CONFIRMED_POST_LINE_EXTRA_VOCAL_BABBLE_INSIDE_CUT"
+  },
+  "e2e1_q6_dryrun": {
+    "episode_id": "2a21c45e-6756-4245-8c51-ba69de5d4229",
+    "expanded_clips_count": 21,
+    "validation_issues": [],
+    "shot_sizes": [
+      "close_up",
+      "medium",
+      "medium_close_up",
+      "medium_wide",
+      "over_the_shoulder",
+      "wide"
+    ],
+    "camera_angles": [
+      "eye_level",
+      "high_angle",
+      "low_angle",
+      "over_the_shoulder"
+    ],
+    "camera_movements": [
+      "gentle_handheld",
+      "orbit_left",
+      "pan_right",
+      "pull_out",
+      "push_in",
+      "static",
+      "tilt_down",
+      "tilt_up",
+      "tracking"
+    ]
+  },
+  "showcase_a": {
+    "episode_id": "015fecfb-d36f-4733-9dc9-7dd5925fcb04",
+    "ffprobe_audit": {
+      "frames": 713,
+      "v_dur_s": 29.7083,
+      "a_dur_s": 29.708,
+      "av_diff_ms": 0.333,
+      "max_frame_delta_err_ms": 0.001,
+      "delta_gt_5ms_count": 0,
+      "blackdetect_events": []
+    },
+    "single_join_pass": "5/5",
+    "preview_join_verdict": "PASS",
+    "preview_joins": [
+      [
+        1,
+        "PASS",
+        0.9509,
+        0.0044,
+        0.004
+      ],
+      [
+        2,
+        "PASS",
+        0.9669,
+        0.0129,
+        0.0039
+      ],
+      [
+        3,
+        "PASS",
+        0.9747,
+        0.0055,
+        0.0297
+      ],
+      [
+        4,
+        "PASS",
+        0.9712,
+        0.0063,
+        0.0429
+      ],
+      [
+        5,
+        "PASS",
+        0.9799,
+        0.0027,
+        0.0182
+      ]
+    ]
+  },
+  "showcase_b": {
+    "episode_id": "57d9c746-a1e8-4836-824b-9c252e962061",
+    "ffprobe_audit": {
+      "frames": 568,
+      "v_dur_s": 23.6667,
+      "a_dur_s": 23.666,
+      "av_diff_ms": 0.667,
+      "max_frame_delta_err_ms": 0.001,
+      "delta_gt_5ms_count": 0,
+      "blackdetect_events": [
+        "[blackdetect @ 0x70e53c004440] black_start:8.916667 black_end:9.125 black_duration:0.208333"
+      ]
+    },
+    "cross_scene_transitions": [
+      {
+        "from_clip": 2,
+        "to_clip": 3,
+        "style": "fade_black",
+        "fade_out_at_sec": 8.9167,
+        "prev_tail_linger_sec": 0.55,
+        "pause_frames": 4,
+        "next_entry_buffer_sec": 0.8,
+        "next_speech_in": 0.994,
+        "next_trim_start_sec": 0.194
+      }
+    ],
+    "single_join_pass": "3/3",
+    "preview_join_verdict": "FAIL_JOIN",
+    "preview_joins": [
+      [
+        1,
+        "PASS",
+        0.978,
+        0.0037,
+        0.0099
+      ],
+      [
+        2,
+        "FAIL_JOIN",
+        0.9582,
+        0.0316,
+        0.1019
+      ],
+      [
+        3,
+        "PASS",
+        0.9527,
+        0.002,
+        0.0017
+      ]
+    ]
+  }
+}

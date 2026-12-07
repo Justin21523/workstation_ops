@@ -1,0 +1,426 @@
+[
+ {
+  "candidate_id": "0fdfe86f05d14e46ac5cbd5ac45dacba",
+  "video_attached": true,
+  "video_bytes": 857566,
+  "payload": {
+   "embeds": [
+    {
+     "title": "Episode 7 · Clip 1 · Candidate 78",
+     "description": "preview",
+     "color": 7702527,
+     "footer": {
+      "text": "H3 Studio event preview-0fdfe86f05d14e46ac5cbd5ac45dacba"
+     },
+     "fields": [
+      {
+       "name": "Status",
+       "value": "REJECTED",
+       "inline": true
+      },
+      {
+       "name": "Canonical",
+       "value": "NO",
+       "inline": true
+      },
+      {
+       "name": "Speaker",
+       "value": "s1 → s1",
+       "inline": true
+      },
+      {
+       "name": "PromptMaster",
+       "value": "pm-v2",
+       "inline": true
+      },
+      {
+       "name": "Speaker mapping",
+       "value": "luca, alberto",
+       "inline": true
+      },
+      {
+       "name": "Observed speaker",
+       "value": "Not evaluated",
+       "inline": true
+      },
+      {
+       "name": "Seed",
+       "value": "4174500121166516325",
+       "inline": true
+      },
+      {
+       "name": "Prompt hash",
+       "value": "c6f4550bcbe5b21c",
+       "inline": true
+      },
+      {
+       "name": "Workflow",
+       "value": "START · h3_start_voicelock",
+       "inline": true
+      },
+      {
+       "name": "Latent chain",
+       "value": "START · prev=None · video=N/A · audio=N/A",
+       "inline": false
+      },
+      {
+       "name": "References",
+       "value": "AUDIO 1 → luca, PICTURE 1 → luca, PICTURE 2 → alberto",
+       "inline": false
+      },
+      {
+       "name": "Media",
+       "value": "736x416 · 24.0 fps · 5.17 s · h264/aac · 32000 Hz",
+       "inline": false
+      },
+      {
+       "name": "QC",
+       "value": "critical failures: 0 · warnings: 1 · auto QC: FAIL (BLOCKING)",
+       "inline": false
+      },
+      {
+       "name": "Expected Ending (Target)",
+       "value": "—（未設定）",
+       "inline": false
+      },
+      {
+       "name": "Actual Ending (Rendered Truth)",
+       "value": "Status: DRAFT (unconfirmed)\nAwaiting operator confirmation",
+       "inline": false
+      },
+      {
+       "name": "Memory Proposals",
+       "value": "None (0 deltas)",
+       "inline": true
+      },
+      {
+       "name": "Eligible Actions",
+       "value": "Reroll, Rewrite",
+       "inline": true
+      }
+     ]
+    }
+   ],
+   "components": [
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 4,
+       "label": "✗ Rejected",
+       "custom_id": "h3:noop_rejected:<token>",
+       "disabled": true
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Reroll",
+       "custom_id": "h3:reroll:<token>"
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Rewrite",
+       "custom_id": "h3:rewrite:<token>"
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Acknowledge",
+       "custom_id": "h3:ack:<token>"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "candidate_id": "cfbcdc5269fe4d0fa46bcdcf5f37ca23",
+  "video_attached": true,
+  "video_bytes": 525355,
+  "payload": {
+   "embeds": [
+    {
+     "title": "Episode 5 · Clip 1 · Candidate 2",
+     "description": "preview",
+     "color": 7702527,
+     "footer": {
+      "text": "H3 Studio event preview-cfbcdc5269fe4d0fa46bcdcf5f37ca23"
+     },
+     "fields": [
+      {
+       "name": "Status",
+       "value": "REVIEW_PENDING",
+       "inline": true
+      },
+      {
+       "name": "Canonical",
+       "value": "NO",
+       "inline": true
+      },
+      {
+       "name": "Speaker",
+       "value": "s1 → s1",
+       "inline": true
+      },
+      {
+       "name": "PromptMaster",
+       "value": "pm-v2",
+       "inline": true
+      },
+      {
+       "name": "Speaker mapping",
+       "value": "luca, alberto",
+       "inline": true
+      },
+      {
+       "name": "Observed speaker",
+       "value": "Not evaluated",
+       "inline": true
+      },
+      {
+       "name": "Seed",
+       "value": "80102",
+       "inline": true
+      },
+      {
+       "name": "Prompt hash",
+       "value": "5bb15e77898d036e",
+       "inline": true
+      },
+      {
+       "name": "Workflow",
+       "value": "START · h3_start_voicelock",
+       "inline": true
+      },
+      {
+       "name": "Latent chain",
+       "value": "START · prev=None · video=N/A · audio=N/A",
+       "inline": false
+      },
+      {
+       "name": "References",
+       "value": "AUDIO 1 → luca, PICTURE 1 → luca, PICTURE 2 → alberto",
+       "inline": false
+      },
+      {
+       "name": "Media",
+       "value": "736x416 · 24.0 fps · 5.17 s · h264/aac · 32000 Hz",
+       "inline": false
+      },
+      {
+       "name": "QC",
+       "value": "critical failures: 0 · warnings: 1 · auto QC: UNAVAILABLE (NOT_EVALUATED)",
+       "inline": false
+      },
+      {
+       "name": "Expected Ending (Target)",
+       "value": "—（未設定）",
+       "inline": false
+      },
+      {
+       "name": "Actual Ending (Rendered Truth)",
+       "value": "Status: DRAFT (unconfirmed)\nAwaiting operator confirmation",
+       "inline": false
+      },
+      {
+       "name": "Memory Proposals",
+       "value": "None (0 deltas)",
+       "inline": true
+      },
+      {
+       "name": "Eligible Actions",
+       "value": "Approve, Reroll, Rewrite",
+       "inline": true
+      }
+     ]
+    }
+   ],
+   "components": [
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 3,
+       "label": "Approve & Continue",
+       "custom_id": "h3:approve:<token>",
+       "disabled": false
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Reroll",
+       "custom_id": "h3:reroll:<token>",
+       "disabled": false
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Rewrite",
+       "custom_id": "h3:rewrite:<token>",
+       "disabled": false
+      },
+      {
+       "type": 2,
+       "style": 4,
+       "label": "Reject",
+       "custom_id": "h3:reject_menu:<token>"
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Acknowledge",
+       "custom_id": "h3:ack:<token>"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "candidate_id": "1febfadadca14cf9934fbaf49c70118b",
+  "video_attached": true,
+  "video_bytes": 211041,
+  "payload": {
+   "embeds": [
+    {
+     "title": "Episode 2 · Clip 2 · Candidate 1",
+     "description": "preview",
+     "color": 7702527,
+     "footer": {
+      "text": "H3 Studio event preview-1febfadadca14cf9934fbaf49c70118b"
+     },
+     "fields": [
+      {
+       "name": "Status",
+       "value": "REVIEW_PENDING",
+       "inline": true
+      },
+      {
+       "name": "Canonical",
+       "value": "NO",
+       "inline": true
+      },
+      {
+       "name": "Speaker",
+       "value": "? → ?",
+       "inline": true
+      },
+      {
+       "name": "PromptMaster",
+       "value": "pm-v2",
+       "inline": true
+      },
+      {
+       "name": "Speaker mapping",
+       "value": "luca, alberto",
+       "inline": true
+      },
+      {
+       "name": "Observed speaker",
+       "value": "Not evaluated",
+       "inline": true
+      },
+      {
+       "name": "Seed",
+       "value": "60001",
+       "inline": true
+      },
+      {
+       "name": "Prompt hash",
+       "value": "17e1b936f17694c2",
+       "inline": true
+      },
+      {
+       "name": "Workflow",
+       "value": "CONTINUE · h3_continue_voicelock_22_22",
+       "inline": true
+      },
+      {
+       "name": "Latent chain",
+       "value": "CONTINUE · prev=1 · video=22 · audio=22",
+       "inline": false
+      },
+      {
+       "name": "References",
+       "value": "PICTURE 1 → luca, PICTURE 2 → alberto",
+       "inline": false
+      },
+      {
+       "name": "Media",
+       "value": "736x416 · 24.0 fps · 4.25 s · h264/aac · 32000 Hz",
+       "inline": false
+      },
+      {
+       "name": "QC",
+       "value": "critical failures: 0 · warnings: 2 · auto QC: PASS_WITH_WARNING (WARNING)",
+       "inline": false
+      },
+      {
+       "name": "Expected Ending (Target)",
+       "value": "Both remain quiet, looking out at the harbor.",
+       "inline": false
+      },
+      {
+       "name": "Actual Ending (Rendered Truth)",
+       "value": "Status: DRAFT (unconfirmed)\nAwaiting operator confirmation",
+       "inline": false
+      },
+      {
+       "name": "Memory Proposals",
+       "value": "None (0 deltas)",
+       "inline": true
+      },
+      {
+       "name": "Eligible Actions",
+       "value": "Approve, Reroll, Rewrite",
+       "inline": true
+      }
+     ]
+    }
+   ],
+   "components": [
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 3,
+       "label": "Approve & Continue",
+       "custom_id": "h3:approve:<token>",
+       "disabled": false
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Reroll",
+       "custom_id": "h3:reroll:<token>",
+       "disabled": false
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Rewrite",
+       "custom_id": "h3:rewrite:<token>",
+       "disabled": false
+      },
+      {
+       "type": 2,
+       "style": 4,
+       "label": "Reject",
+       "custom_id": "h3:reject_menu:<token>"
+      },
+      {
+       "type": 2,
+       "style": 2,
+       "label": "Acknowledge",
+       "custom_id": "h3:ack:<token>"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

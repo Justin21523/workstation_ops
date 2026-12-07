@@ -1,0 +1,750 @@
+{
+  "episodes": {
+    "P4_99601": {
+      "episode_id": "6c0d04cc44da433bbef4ae44517e93be",
+      "preview_path": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99601_syncfix.mp4",
+      "total_frames_v": 673,
+      "v_duration_s": 28.0413,
+      "a_duration_s": 28.041,
+      "av_diff_ms": 0.341,
+      "exact_dup_frame_indices": [],
+      "clips_with_tail_margin_lt_020s": [
+        5
+      ],
+      "clips": [
+        {
+          "clip_index": 1,
+          "raw_video_frames": 124,
+          "raw_duration_s": 5.1667,
+          "speech_in_s": 0.866,
+          "speech_out_s": 4.62,
+          "trim_cut_frames_F_cut": 124,
+          "F_cut_sec": 5.1667,
+          "fcut_tail_margin_s": 0.5467,
+          "snapped_frames": [
+            17,
+            124
+          ],
+          "exact_assembled_frames": 107,
+          "assembled_start_frame": 0,
+          "assembled_end_frame": 107,
+          "assembled_trim": {
+            "start_sec": 0.716,
+            "end_sec": 5.166667,
+            "removed_head_sec": 0.716,
+            "removed_tail_sec": 2.1e-05
+          },
+          "assembled_tail_margin_s": 0.5467,
+          "raw_full_tail_margin_s": 0.5467,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 2,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 1.026,
+          "speech_out_s": 3.76,
+          "trim_cut_frames_F_cut": 107,
+          "F_cut_sec": 4.4583,
+          "fcut_tail_margin_s": 0.6983,
+          "snapped_frames": [
+            0,
+            107
+          ],
+          "exact_assembled_frames": 107,
+          "assembled_start_frame": 107,
+          "assembled_end_frame": 214,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.458333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.208334
+          },
+          "assembled_tail_margin_s": 0.6983,
+          "raw_full_tail_margin_s": 1.9067,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "1bbf2113-8dfd-466b-b655-afcad78e466c",
+            "trim_cut_frames": 124,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000001.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000001.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 3,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.578,
+          "speech_out_s": 4.06,
+          "trim_cut_frames_F_cut": 107,
+          "F_cut_sec": 4.4583,
+          "fcut_tail_margin_s": 0.3983,
+          "snapped_frames": [
+            0,
+            107
+          ],
+          "exact_assembled_frames": 107,
+          "assembled_start_frame": 214,
+          "assembled_end_frame": 321,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.458333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.208334
+          },
+          "assembled_tail_margin_s": 0.3983,
+          "raw_full_tail_margin_s": 1.6067,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "5bab338b-bd12-4d2d-9749-0708339d0348",
+            "trim_cut_frames": 107,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_6c0d04cc44da433bbef4ae44517e93be/cand_5bab338bbd124d2d97490708339d0348_trim_f107.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000002.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 4,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 1.57,
+          "speech_out_s": 5.38,
+          "trim_cut_frames_F_cut": 141,
+          "F_cut_sec": 5.875,
+          "fcut_tail_margin_s": 0.495,
+          "snapped_frames": [
+            0,
+            136
+          ],
+          "exact_assembled_frames": 136,
+          "assembled_start_frame": 321,
+          "assembled_end_frame": 457,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 5.666667,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.0
+          },
+          "assembled_tail_margin_s": 0.2867,
+          "raw_full_tail_margin_s": 0.2867,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "163b6dcd-282e-4a6a-827a-dbb2e13b1aa5",
+            "trim_cut_frames": 107,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_6c0d04cc44da433bbef4ae44517e93be/cand_163b6dcd282e4a6a827adbb2e13b1aa5_trim_f107.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000003.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 5,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.322,
+          "speech_out_s": 3.7,
+          "trim_cut_frames_F_cut": 90,
+          "F_cut_sec": 3.75,
+          "fcut_tail_margin_s": 0.05,
+          "snapped_frames": [
+            0,
+            90
+          ],
+          "exact_assembled_frames": 90,
+          "assembled_start_frame": 457,
+          "assembled_end_frame": 547,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.75,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.916667
+          },
+          "assembled_tail_margin_s": 0.05,
+          "raw_full_tail_margin_s": 1.9667,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "d1d83177-3159-44b9-9258-4ad8ada154e2",
+            "trim_cut_frames": 141,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000004.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000004.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 6,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.866,
+          "speech_out_s": 4.9,
+          "trim_cut_frames_F_cut": 124,
+          "F_cut_sec": 5.1667,
+          "fcut_tail_margin_s": 0.2667,
+          "snapped_frames": [
+            0,
+            126
+          ],
+          "exact_assembled_frames": 126,
+          "assembled_start_frame": 547,
+          "assembled_end_frame": 673,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 5.25,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.417
+          },
+          "assembled_tail_margin_s": 0.35,
+          "raw_full_tail_margin_s": 0.7667,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "a6cfdc3d-ed26-4684-9830-344435530b24",
+            "trim_cut_frames": 90,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_6c0d04cc44da433bbef4ae44517e93be/cand_a6cfdc3ded2646849830344435530b24_trim_f90.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_6c0d04cc44da433bbef4ae44517e93be/clip_000005.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        }
+      ]
+    },
+    "P4_99701": {
+      "episode_id": "9796a9499f1144d29cadf439121a9c9b",
+      "preview_path": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P4_99701_syncfix.mp4",
+      "total_frames_v": 663,
+      "v_duration_s": 27.625,
+      "a_duration_s": 27.625,
+      "av_diff_ms": 0.0,
+      "exact_dup_frame_indices": [],
+      "clips_with_tail_margin_lt_020s": [],
+      "clips": [
+        {
+          "clip_index": 1,
+          "raw_video_frames": 124,
+          "raw_duration_s": 5.1667,
+          "speech_in_s": 0.898,
+          "speech_out_s": 4.58,
+          "trim_cut_frames_F_cut": 124,
+          "F_cut_sec": 5.1667,
+          "fcut_tail_margin_s": 0.5867,
+          "snapped_frames": [
+            17,
+            124
+          ],
+          "exact_assembled_frames": 107,
+          "assembled_start_frame": 0,
+          "assembled_end_frame": 107,
+          "assembled_trim": {
+            "start_sec": 0.748,
+            "end_sec": 5.166667,
+            "removed_head_sec": 0.748,
+            "removed_tail_sec": 2.1e-05
+          },
+          "assembled_tail_margin_s": 0.5867,
+          "raw_full_tail_margin_s": 0.5867,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 2,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.386,
+          "speech_out_s": 3.1,
+          "trim_cut_frames_F_cut": 90,
+          "F_cut_sec": 3.75,
+          "fcut_tail_margin_s": 0.65,
+          "snapped_frames": [
+            0,
+            90
+          ],
+          "exact_assembled_frames": 90,
+          "assembled_start_frame": 107,
+          "assembled_end_frame": 197,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.75,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.916667
+          },
+          "assembled_tail_margin_s": 0.65,
+          "raw_full_tail_margin_s": 2.5667,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "ac8d058e-753a-4388-acc9-adc277d85f88",
+            "trim_cut_frames": 124,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000001.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000001.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 3,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.546,
+          "speech_out_s": 4.1,
+          "trim_cut_frames_F_cut": 107,
+          "F_cut_sec": 4.4583,
+          "fcut_tail_margin_s": 0.3583,
+          "snapped_frames": [
+            0,
+            107
+          ],
+          "exact_assembled_frames": 107,
+          "assembled_start_frame": 197,
+          "assembled_end_frame": 304,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.458333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.208334
+          },
+          "assembled_tail_margin_s": 0.3583,
+          "raw_full_tail_margin_s": 1.5667,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "88d7f068-50df-4994-9d84-98473e382e78",
+            "trim_cut_frames": 90,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_9796a9499f1144d29cadf439121a9c9b/cand_88d7f06850df49949d8498473e382e78_trim_f90.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000002.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 4,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 2.018,
+          "speech_out_s": 5.4,
+          "trim_cut_frames_F_cut": 141,
+          "F_cut_sec": 5.875,
+          "fcut_tail_margin_s": 0.475,
+          "snapped_frames": [
+            0,
+            136
+          ],
+          "exact_assembled_frames": 136,
+          "assembled_start_frame": 304,
+          "assembled_end_frame": 440,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 5.666667,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.0
+          },
+          "assembled_tail_margin_s": 0.2667,
+          "raw_full_tail_margin_s": 0.2667,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "778a14f8-c9c2-41d9-8b87-493fe6d38ac4",
+            "trim_cut_frames": 107,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_9796a9499f1144d29cadf439121a9c9b/cand_778a14f8c9c241d98b87493fe6d38ac4_trim_f107.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000003.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 5,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.354,
+          "speech_out_s": 3.54,
+          "trim_cut_frames_F_cut": 90,
+          "F_cut_sec": 3.75,
+          "fcut_tail_margin_s": 0.21,
+          "snapped_frames": [
+            0,
+            90
+          ],
+          "exact_assembled_frames": 90,
+          "assembled_start_frame": 440,
+          "assembled_end_frame": 530,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.75,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.916667
+          },
+          "assembled_tail_margin_s": 0.21,
+          "raw_full_tail_margin_s": 2.1267,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "683af1d5-7da7-4abf-b176-5cef90d601a3",
+            "trim_cut_frames": 141,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000004.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000004.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 6,
+          "raw_video_frames": 136,
+          "raw_duration_s": 5.6667,
+          "speech_in_s": 0.866,
+          "speech_out_s": 5.18,
+          "trim_cut_frames_F_cut": 141,
+          "F_cut_sec": 5.875,
+          "fcut_tail_margin_s": 0.695,
+          "snapped_frames": [
+            0,
+            133
+          ],
+          "exact_assembled_frames": 133,
+          "assembled_start_frame": 530,
+          "assembled_end_frame": 663,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 5.53,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.137
+          },
+          "assembled_tail_margin_s": 0.3617,
+          "raw_full_tail_margin_s": 0.4867,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "99b52fda-05b9-4b5c-b1f5-4c3952f60b1a",
+            "trim_cut_frames": 90,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_9796a9499f1144d29cadf439121a9c9b/cand_99b52fda05b94b5cb1f54c3952f60b1a_trim_f90.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_9796a9499f1144d29cadf439121a9c9b/clip_000005.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        }
+      ]
+    },
+    "P7_99601": {
+      "episode_id": "372df259b81446e0a796bfc3abcc2777",
+      "preview_path": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P7_99601_syncfix.mp4",
+      "total_frames_v": 463,
+      "v_duration_s": 19.2913,
+      "a_duration_s": 19.291,
+      "av_diff_ms": 0.341,
+      "exact_dup_frame_indices": [
+        189,
+        190,
+        191,
+        192,
+        193
+      ],
+      "clips_with_tail_margin_lt_020s": [
+        1
+      ],
+      "clips": [
+        {
+          "clip_index": 1,
+          "raw_video_frames": 107,
+          "raw_duration_s": 4.4583,
+          "speech_in_s": 0.62,
+          "speech_out_s": 3.0,
+          "trim_cut_frames_F_cut": 73,
+          "F_cut_sec": 3.0417,
+          "fcut_tail_margin_s": 0.0417,
+          "snapped_frames": [
+            11,
+            81
+          ],
+          "exact_assembled_frames": 70,
+          "assembled_start_frame": 0,
+          "assembled_end_frame": 70,
+          "assembled_trim": {
+            "start_sec": 0.47,
+            "end_sec": 3.35,
+            "removed_head_sec": 0.47,
+            "removed_tail_sec": 1.108
+          },
+          "assembled_tail_margin_s": 0.375,
+          "raw_full_tail_margin_s": 1.4583,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 2,
+          "raw_video_frames": 124,
+          "raw_duration_s": 5.1667,
+          "speech_in_s": null,
+          "speech_out_s": null,
+          "trim_cut_frames_F_cut": null,
+          "F_cut_sec": null,
+          "fcut_tail_margin_s": null,
+          "snapped_frames": [
+            0,
+            124
+          ],
+          "exact_assembled_frames": 124,
+          "assembled_start_frame": 70,
+          "assembled_end_frame": 194,
+          "assembled_trim": null,
+          "assembled_tail_margin_s": null,
+          "raw_full_tail_margin_s": null,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": [
+            189,
+            190,
+            191,
+            192,
+            193
+          ]
+        },
+        {
+          "clip_index": 3,
+          "raw_video_frames": 90,
+          "raw_duration_s": 3.75,
+          "speech_in_s": 0.386,
+          "speech_out_s": 3.3,
+          "trim_cut_frames_F_cut": 90,
+          "F_cut_sec": 3.75,
+          "fcut_tail_margin_s": 0.45,
+          "snapped_frames": [
+            5,
+            90
+          ],
+          "exact_assembled_frames": 85,
+          "assembled_start_frame": 194,
+          "assembled_end_frame": 279,
+          "assembled_trim": {
+            "start_sec": 0.236,
+            "end_sec": 3.75,
+            "removed_head_sec": 0.236,
+            "removed_tail_sec": 0.0
+          },
+          "assembled_tail_margin_s": 0.45,
+          "raw_full_tail_margin_s": 0.45,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 4,
+          "raw_video_frames": 119,
+          "raw_duration_s": 4.9583,
+          "speech_in_s": 0.994,
+          "speech_out_s": 3.9,
+          "trim_cut_frames_F_cut": 107,
+          "F_cut_sec": 4.4583,
+          "fcut_tail_margin_s": 0.5583,
+          "snapped_frames": [
+            0,
+            107
+          ],
+          "exact_assembled_frames": 107,
+          "assembled_start_frame": 279,
+          "assembled_end_frame": 386,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 4.458333,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 0.500011
+          },
+          "assembled_tail_margin_s": 0.5583,
+          "raw_full_tail_margin_s": 1.0583,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "ebd0aeca-a1a5-4cb4-8ed7-5065fa6b2d58",
+            "trim_cut_frames": 90,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_372df259b81446e0a796bfc3abcc2777/clip_000003.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_372df259b81446e0a796bfc3abcc2777/clip_000003.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 5,
+          "raw_video_frames": 119,
+          "raw_duration_s": 4.9583,
+          "speech_in_s": 0.0,
+          "speech_out_s": 2.84,
+          "trim_cut_frames_F_cut": 73,
+          "F_cut_sec": 3.0417,
+          "fcut_tail_margin_s": 0.2017,
+          "snapped_frames": [
+            0,
+            77
+          ],
+          "exact_assembled_frames": 77,
+          "assembled_start_frame": 386,
+          "assembled_end_frame": 463,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.19,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.768
+          },
+          "assembled_tail_margin_s": 0.3683,
+          "raw_full_tail_margin_s": 2.1183,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "5bb16096-1cd9-48f7-b203-042ee8446304",
+            "trim_cut_frames": 107,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_372df259b81446e0a796bfc3abcc2777/cand_5bb160961cd948f7b203042ee8446304_trim_f107.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_372df259b81446e0a796bfc3abcc2777/clip_000004.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        }
+      ]
+    },
+    "P7_99701": {
+      "episode_id": "c7d311e6a0334e3f9fd000bf5138ef30",
+      "preview_path": "/mnt/c/ai_projects/workstation_ops/h3_3c2/previews_syncfix/P7_99701_syncfix.mp4",
+      "total_frames_v": 449,
+      "v_duration_s": 18.7083,
+      "a_duration_s": 18.708,
+      "av_diff_ms": 0.333,
+      "exact_dup_frame_indices": [
+        198,
+        199,
+        200,
+        201
+      ],
+      "clips_with_tail_margin_lt_020s": [
+        1,
+        4,
+        5
+      ],
+      "clips": [
+        {
+          "clip_index": 1,
+          "raw_video_frames": 107,
+          "raw_duration_s": 4.4583,
+          "speech_in_s": 0.034,
+          "speech_out_s": 2.9,
+          "trim_cut_frames_F_cut": 73,
+          "F_cut_sec": 3.0417,
+          "fcut_tail_margin_s": 0.1417,
+          "snapped_frames": [
+            0,
+            78
+          ],
+          "exact_assembled_frames": 78,
+          "assembled_start_frame": 0,
+          "assembled_end_frame": 78,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.25,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.208
+          },
+          "assembled_tail_margin_s": 0.35,
+          "raw_full_tail_margin_s": 1.5583,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 2,
+          "raw_video_frames": 124,
+          "raw_duration_s": 5.1667,
+          "speech_in_s": null,
+          "speech_out_s": null,
+          "trim_cut_frames_F_cut": null,
+          "F_cut_sec": null,
+          "fcut_tail_margin_s": null,
+          "snapped_frames": [
+            0,
+            124
+          ],
+          "exact_assembled_frames": 124,
+          "assembled_start_frame": 78,
+          "assembled_end_frame": 202,
+          "assembled_trim": null,
+          "assembled_tail_margin_s": null,
+          "raw_full_tail_margin_s": null,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": [
+            198,
+            199,
+            200,
+            201
+          ]
+        },
+        {
+          "clip_index": 3,
+          "raw_video_frames": 90,
+          "raw_duration_s": 3.75,
+          "speech_in_s": 0.61,
+          "speech_out_s": 3.3,
+          "trim_cut_frames_F_cut": 90,
+          "F_cut_sec": 3.75,
+          "fcut_tail_margin_s": 0.45,
+          "snapped_frames": [
+            11,
+            90
+          ],
+          "exact_assembled_frames": 79,
+          "assembled_start_frame": 202,
+          "assembled_end_frame": 281,
+          "assembled_trim": {
+            "start_sec": 0.46,
+            "end_sec": 3.75,
+            "removed_head_sec": 0.46,
+            "removed_tail_sec": 0.0
+          },
+          "assembled_tail_margin_s": 0.45,
+          "raw_full_tail_margin_s": 0.45,
+          "trim_continuation_used_for_next": null,
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 4,
+          "raw_video_frames": 119,
+          "raw_duration_s": 4.9583,
+          "speech_in_s": 0.866,
+          "speech_out_s": 3.66,
+          "trim_cut_frames_F_cut": 90,
+          "F_cut_sec": 3.75,
+          "fcut_tail_margin_s": 0.09,
+          "snapped_frames": [
+            0,
+            90
+          ],
+          "exact_assembled_frames": 90,
+          "assembled_start_frame": 281,
+          "assembled_end_frame": 371,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.75,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.208344
+          },
+          "assembled_tail_margin_s": 0.09,
+          "raw_full_tail_margin_s": 1.2983,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "d458c373-36c0-421b-bf75-d4b473514a2a",
+            "trim_cut_frames": 90,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_c7d311e6a0334e3f9fd000bf5138ef30/clip_000003.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_c7d311e6a0334e3f9fd000bf5138ef30/clip_000003.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        },
+        {
+          "clip_index": 5,
+          "raw_video_frames": 119,
+          "raw_duration_s": 4.9583,
+          "speech_in_s": 0.0,
+          "speech_out_s": 2.9,
+          "trim_cut_frames_F_cut": 73,
+          "F_cut_sec": 3.0417,
+          "fcut_tail_margin_s": 0.1417,
+          "snapped_frames": [
+            0,
+            78
+          ],
+          "exact_assembled_frames": 78,
+          "assembled_start_frame": 371,
+          "assembled_end_frame": 449,
+          "assembled_trim": {
+            "start_sec": 0.0,
+            "end_sec": 3.25,
+            "removed_head_sec": 0.0,
+            "removed_tail_sec": 1.708
+          },
+          "assembled_tail_margin_s": 0.35,
+          "raw_full_tail_margin_s": 2.0583,
+          "trim_continuation_used_for_next": {
+            "active": true,
+            "source_candidate_id": "419c9eef-b682-4706-a33d-e1c6240c2dbe",
+            "trim_cut_frames": 90,
+            "trim_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/trims/ep_c7d311e6a0334e3f9fd000bf5138ef30/cand_419c9eefb6824706a33de1c6240c2dbe_trim_f90.safetensors",
+            "canonical_latent_path": "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/latents/canonical/ep_c7d311e6a0334e3f9fd000bf5138ef30/clip_000004.safetensors"
+          },
+          "exact_dup_frames_in_clip": []
+        }
+      ]
+    }
+  }
+}

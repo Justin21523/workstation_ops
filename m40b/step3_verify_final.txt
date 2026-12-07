@@ -1,0 +1,4 @@
+verify: records=30569 paths=24498 problems=0 (inode check for files >= 1M; 10105 smaller files not linked to store = below dedup threshold, informational)
+store nlink distribution: nlink=1:2999, nlink=2:2873, nlink=3:10, nlink=4:11
+jdupes -r -X size+=:1M /mnt/c/ai_models: groups=5 protected_exception=5 unexplained=0 rc=0  [files >= 1M (acceptance)]
+jdupes -r -X size-:1M /mnt/c/ai_models: groups=4237 protected_exception=1047 unexplained=3190 rc=0  [files < 1M (literal 'size-:1M', informational)]

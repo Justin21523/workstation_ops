@@ -1,0 +1,103 @@
+#!/usr/bin/python3
+"""openclaw-safe-update (M13-6d): upgrade OpenClaw the way hermes-safe-update upgrades Hermes: snapshot -> install side by side ->
+validate -> switch -> verify -> automatic switch-back.  Runs as justin; everything that needs root is in root_m13_6d.sh.
+
+  openclaw-safe-update stage [--version V]   snapshot (version, config, state copy) and install V (default: latest) into
+                                             agent_work/openclaw_upgrade/<ts>/{app,node} as user agent (no root files, no symlinks:
+                                             openclaw-sandbox refuses symlinked app/node dirs; same filesystem so the switch is a rename)
+  openclaw-safe-update status                show the prepared stage and the live version
+  openclaw-safe-update verify                after the root script switched: end-to-end hooks task + relay check (one DM from Hermes)
+Next step after `stage`:  sudo bash /mnt/c/ai_projects/workstation_ops/m13/m13_6d/root_m13_6d.sh openclaw
+  (validate in the sandbox against the NEW dir -> switch by rename -> restart -> check -> switch back on any failure;  `... openclaw-undo` to go back later)
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+APP = "/mnt/c/ai_tools/agent/openclaw"
+AW = "/mnt/c/ai_projects/agent_work"
+UP = f"{AW}/openclaw_upgrade"        # visible inside agent-exec as /work/openclaw_upgrade and bound by openclaw-sandbox via OCS_APP
+NODE = f"{APP}/node/bin"
+EV = "/mnt/c/ai_projects/workstation_ops/m13/m13_6d/evidence"
+
+
+def agent(cmd, tmo=900, net=False):
+    argv = ["sudo", "-n", "/usr/local/sbin/agent-exec"] + (["--net"] if net else []) + ["--timeout", str(tmo), "--", "/bin/bash", "-c", cmd]
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=tmo + 60)
+    return r.returncode, (r.stdout + r.stderr)
+
+
+def live_version():
+    try:
+        return json.load(open(f"{APP}/app/node_modules/openclaw/package.json"))["version"]
+    except (OSError, ValueError):
+        return "?"
+
+
+def latest():
+    code, out = agent(f"export PATH={NODE}:/usr/bin:/bin HOME=/tmp; npm view openclaw dist-tags.latest", 120, True)
+    return out.strip().splitlines()[-1] if code == 0 and out.strip() else None
+
+
+def stage(version):
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    version = version or latest()
+    if not version:
+        print("cannot read the latest version"); return 1
+    cur = live_version()
+    print(f"live {cur} -> target {version} (stage {ts})")
+    s = f"/work/openclaw_upgrade/{ts}"
+    code, out = agent(f"""set -e; umask 027; mkdir -p {s}/app {s}/snapshot; cp /work/openclaw/state/openclaw.json {s}/snapshot/openclaw.json
+cp -r --no-preserve=all /work/openclaw/state {s}/snapshot/state_copy 2>/dev/null || true
+mkdir -p {s}/node; (cd {APP}/node && tar cf - .) | (cd {s}/node && tar xf - --no-same-owner --no-acls --no-xattrs)
+cd {s}/app; cp {APP}/app/package.json .
+export PATH={NODE}:/usr/bin:/bin HOME=/tmp npm_config_cache=/tmp/npmcache
+npm install openclaw@{version} --no-audit --no-fund 2>&1 | tail -3
+node -e "console.log('installed', require('./node_modules/openclaw/package.json').version)"
+chmod -R go-w {s}/app {s}/node || true""", 1200, True)
+    print(out[-800:])
+    if code != 0 or f"installed {version}" not in out:
+        print("stage FAILED; nothing was changed"); return 1
+    json.dump({"ts": ts, "from": cur, "to": version, "stage": f"{UP}/{ts}"}, open(f"{UP}/prepared.json.tmp", "w"))
+    os.replace(f"{UP}/prepared.json.tmp", f"{UP}/prepared.json")
+    print(f"stage ready: {UP}/{ts}\nnext: sudo bash /mnt/c/ai_projects/workstation_ops/m13/m13_6d/root_m13_6d.sh openclaw")
+    return 0
+
+
+def verify():
+    sys.path.insert(0, "/mnt/c/ai_tools/agent")
+    r = subprocess.run(["/home/justin/.local/bin/openclaw-task", "--wait", "240", "M13-6d 升級驗證：請在沙盒內執行 `node --version` 與 `python3 -c 'print(6*7)'`，把兩個輸出寫成結果檔。"], capture_output=True, text=True, timeout=300)
+    print(r.stdout[-800:], r.stderr[-300:])
+    try:
+        task = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        print("hooks task: no JSON"); return 1
+    tid = task.get("task_id"); out = f"{AW}/openclaw/outbox/{tid}.md"
+    ok_hooks = bool(task.get("ok"))
+    done = False
+    for _ in range(60):
+        if os.path.exists(out):
+            done = open(out, errors="replace").readline().strip().startswith("STATUS:"); break
+        time.sleep(5)
+    subprocess.run(["/home/justin/.local/bin/openclaw-relay"], capture_output=True, timeout=240)
+    st = json.load(open(f"{AW}/watch/relay_state.json")).get(tid, {})
+    res = {"version": live_version(), "task_id": tid, "hooks_ok": ok_hooks, "result_file": done, "relayed_by_hermes": bool(st.get("result_sent"))}
+    print(json.dumps(res, ensure_ascii=False))
+    return 0 if all([ok_hooks, done, res["relayed_by_hermes"]]) else 1
+
+
+def main():
+    a = sys.argv[1:]
+    if a[:1] == ["stage"]:
+        return stage(a[a.index("--version") + 1] if "--version" in a else None)
+    if a[:1] == ["status"]:
+        print("live", live_version()); print(open(f"{UP}/prepared.json").read() if os.path.exists(f"{UP}/prepared.json") else "no stage"); return 0
+    if a[:1] == ["verify"]:
+        return verify()
+    print(__doc__); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

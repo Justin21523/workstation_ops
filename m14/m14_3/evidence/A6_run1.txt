@@ -1,0 +1,19 @@
+/home/justin/.local/bin/ai-inbox:92: DeprecationWarning: table_names() is deprecated, iterate list_tables() for all names or use table_exists([name]) to check existence
+  if TABLE in db.table_names():
+STOP: worker rc=75 (preempted by higher-priority GPU work; rerun scan --apply to resume from checkpoints)
+/home/justin/.local/bin/ai-inbox:124: DeprecatedWarning: create_fts_index is deprecated as of 0.25.0. Use create_index() with config=FTS() instead.
+  t.create_fts_index("caption_or_text", use_tantivy=False, replace=True, base_tokenizer="ngram", ngram_min_length=2, ngram_max_length=3, lower_case=True)
+== plan == {"new": 8, "resume": 0, "changed": 0, "unchanged": 78, "duplicate": 3, "skipped": 0} {"new": {"personal_inbox/text": 8}, "resume": {}, "changed": {}, "duplicate": {"personal_inbox/image": 1, "project_docs/text": 2}}
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_1.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_1.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_2.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_2.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_3.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_3.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_4.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_4.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_5.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_5.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_6.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_6.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_7.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_7.md
+  new       personal_inbox text  /mnt/c/ai_projects/agent_work/inbox/m14_3_a6_sample_8.md -> /mnt/c/ai_projects/library/text/2026-12/m14_3_a6_sample_8.md
+  duplicate personal_inbox image /mnt/c/ai_projects/agent_work/inbox/m14_3_sample_kitchen_plates_COPY.jpg (dup of /mnt/c/ai_projects/library/image/2026-12/m14_3_sample_kitchen_plates.jpg)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F7.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_4/evidence/MEMORY_before_F.md)
+  duplicate project_docs   text  /mnt/c/ai_projects/workstation_ops/m13/m13_6c_report.md (dup of /mnt/c/ai_projects/workstation_ops/m13/m13_6c/evidence/m13_6c_report.md)
+  job 0: text chunks=60 rc=75 indexed=33 4.9s
+RESULT {"batch_id": "ib_20261207_134732", "moved": 8, "jobs": [{"job": 0, "kind": "text", "chunks": 60, "rc": 75, "seconds": 4.9, "indexed": 33}], "files_registered": 8, "indexed_chunks": 33, "seconds": 5.1, "rc": 75}

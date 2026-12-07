@@ -1,0 +1,114 @@
+[CYDONIA] Reusing existing script (words=925, turns=45)
+[LLM] switching -> q6 ...
+ai-llm: stopping iq3s
+ai-llm: switched to q6 in 16.8 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+active profile: q6 (ai-llm-q6.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "models": [
+        {
+            "name": "qwen-local",
+            "model": "qwen-local",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+                ""
+            ],
+            "capabilities": [
+                "completion"
+            ],
+            "parameters": "",
+            "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                    ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+            }
+        }
+    ],
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "aliases": [
+                "qwen-local"
+            ],
+            "tags": [],
+            "object": "model",
+            "created": 1796533414,
+            "owned_by": "llamacpp",
+            "meta": {
+                "vocab_type": 2,
+                "n_vocab": 248320,
+                "n_ctx": 131072,
+                "n_ctx_train": 262144,
+                "n_embd": 5120,
+                "n_params": 27320697856,
+                "size": 21972680704
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 31231 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          18          36           0           8          43
+Swap:             15          11           4
+[Q6 DRYRUN STATS] {"expanded_clips_count": 101, "planned_clips_count": 48, "max_frames": 141, "estimated_runtime_sec": 488.46, "shot_size_count": 5, "shot_sizes": {"medium": 48, "medium_close_up": 46, "over_the_shoulder": 5, "medium_wide": 1, "close_up": 1}, "camera_angle_count": 3, "camera_angles": {"eye_level": 54, "over_the_shoulder": 46, "low_angle": 1}, "camera_movement_count": 5, "camera_movements": {"push_in": 48, "orbit_left": 46, "pan_right": 5, "pull_out": 1, "gentle_handheld": 1}, "empty_clip_indices": [1, 39], "cross_scene_entries": [{"clip_index": 1, "scene_id": "harbor_stone_pier_dawn", "transition_style": "fade_black"}, {"clip_index": 39, "scene_id": "lighthouse_cliffside_steps_afternoon", "transition_style": "fade_black"}, {"clip_index": 73, "scene_id": "marta_farmhouse_kitchen_night", "transition_style": "fade_black"}], "validation_issues": []}
+[LLM] switching -> iq3s ...
+ai-llm: stopping q6
+ai-llm: switched to iq3s in 269.1 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+active profile: iq3s (ai-llm-iq3s.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "object": "model",
+            "status": {
+                "value": "loaded"
+            },
+            "meta": {
+                "n_ctx": 262144
+            },
+            "architecture": {
+                "input_modalities": [
+                    "text",
+                    "image"
+                ],
+                "output_modalities": [
+                    "text"
+                ]
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 29829 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          22           0           4          43          39
+Swap:             15          11           4
+Traceback (most recent call last):
+  File "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/scripts/prepare_e2e3.py", line 309, in <module>
+    raise SystemExit(main())
+  File "/mnt/c/ai_projects/workstation_ops/h3_3c2_final/scripts/prepare_e2e3.py", line 241, in main
+    assert dry_stats["shot_size_count"] >= 5 and dry_stats["camera_movement_count"] >= 6, f"Low variety: {dry_stats}"
+AssertionError: Low variety: {'expanded_clips_count': 101, 'planned_clips_count': 48, 'max_frames': 141, 'estimated_runtime_sec': 488.46, 'shot_size_count': 5, 'shot_sizes': {'medium': 48, 'medium_close_up': 46, 'over_the_shoulder': 5, 'medium_wide': 1, 'close_up': 1}, 'camera_angle_count': 3, 'camera_angles': {'eye_level': 54, 'over_the_shoulder': 46, 'low_angle': 1}, 'camera_movement_count': 5, 'camera_movements': {'push_in': 48, 'orbit_left': 46, 'pan_right': 5, 'pull_out': 1, 'gentle_handheld': 1}, 'empty_clip_indices': [1, 39], 'cross_scene_entries': [{'clip_index': 1, 'scene_id': 'harbor_stone_pier_dawn', 'transition_style': 'fade_black'}, {'clip_index': 39, 'scene_id': 'lighthouse_cliffside_steps_afternoon', 'transition_style': 'fade_black'}, {'clip_index': 73, 'scene_id': 'marta_farmhouse_kitchen_night', 'transition_style': 'fade_black'}], 'validation_issues': []}

@@ -1,0 +1,48 @@
+{
+ "verdict": "PASS",
+ "round": 1,
+ "ts": "2026-12-07 20:23:10",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   665,
+   66575295,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   777,
+   74277458,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 1,
+   "stdout": "=== rehearsal-audit5 ===\nScanned: /home/justin/Downloads\n\n--- PROBLEMS ---\n[MISSING_SHA256SUMS] m14_1_20261207_011351_  (dir: /home/justin/Downloads, files: 2)\n[MISSING_SHA256SUMS] m14_5_20261207_192437_  (dir: /home/justin/Downloads, files: 40)\n[MISSING_SHA256SUMS] m40b2_20261122_103808_  (dir: /home/justin/Downloads, files: 2)\n\n--- SUMMARY ---\nTotal groups scanned: 11\nGroups OK: 8\nGroups MISSING_SHA256SUMS: 3\nGroups CHECKSUM_FAIL: 0\n",
+   "stderr": "",
+   "seconds": 0.058,
+   "peak_rss_kb": 20368,
+   "memavail_before_kb": 41802508,
+   "memavail_after_kb": 41801040,
+   "sample": 1,
+   "cmd": "--dir /work/tool_factory/rehearsal-audit5/snap/home/justin/Downloads",
+   "verdict": "PASS",
+   "problems": []
+  },
+  {
+   "rc": 1,
+   "stdout": "=== rehearsal-audit5 ===\nScanned: /mnt/backup6tb/downloads_mirror\n\n--- PROBLEMS ---\n[MISSING_SHA256SUMS] m14_1_20261207_011351_  (dir: /mnt/backup6tb/downloads_mirror, files: 2)\n[MISSING_SHA256SUMS] m14_4_20261207_174349_  (dir: /mnt/backup6tb/downloads_mirror, files: 29)\n[MISSING_SHA256SUMS] m14_5_20261207_192437_  (dir: /mnt/backup6tb/downloads_mirror, files: 40)\n[MISSING_SHA256SUMS] m40b2_20261122_103808_  (dir: /mnt/backup6tb/downloads_mirror, files: 2)\n\n--- SUMMARY ---\nTotal groups scanned: 13\nGroups OK: 9\nGroups MISSING_SHA256SUMS: 4\nGroups CHECKSUM_FAIL: 0\n",
+   "stderr": "",
+   "seconds": 0.064,
+   "peak_rss_kb": 20108,
+   "memavail_before_kb": 41781712,
+   "memavail_after_kb": 41781520,
+   "sample": 2,
+   "cmd": "--dir /work/tool_factory/rehearsal-audit5/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  }
+ ],
+ "seconds": 0.3
+}

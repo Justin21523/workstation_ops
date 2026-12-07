@@ -1,0 +1,9 @@
+{
+ "n": 6,
+ "q": "ComfyUI v0.47.1 回歸測試的冷啟動與暖機秒數是多少？",
+ "t_start": 1796639511.3505535,
+ "t_end": 1796639526.9852228,
+ "rc": 0,
+ "answer": "ComfyUI v0.47.1 回歸測的是 H3 clip 的啟動秒數，知識庫裡有兩輪數字（都在 2026-12-02）：\n\n第一輪 — M13-6d 報告（2026-12-02）\n- 冷啟動 100.24 秒（超過 97.97 秒上限）\n- 暖機 91.39 秒（通過）\n- 報告原文：「H3 clip：冷啟動 100.24 s（超過 97.97 s 上限），暖機 91.39 s（通過）。**冷啟動超標，以暖機判定通過，待 Justin 確認是否接受。**」\n- 來源：/mnt/c/ai_projects/workstation_ops/m13/m13_6d_report.md（## C. ComfyUI v0.47.1 回歸）\n\n第二輪（最終結案採用值）— M13-6e 報告（2026-12-02）\n- 冷啟動 100.08 秒\n- 暖機中位數 90.94 秒，4 次皆成功、oom 0\n- 來源：/mnt/c/ai_projects/workstation_ops/m13/m13_6e_report.md（## H3 對接點）\n\n配套的判定標準（M13 結案，/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md，文件日期 2026-12-06）：暖機中位數 ≤ 97.97 秒、冷啟動 ≤ 115 秒。按這個標準，兩輪的冷啟動都在 115 秒內，暖機也都通過。\n\n註：這些文件的 truth_scope 是 authored（作者撰寫，非 canonical）。\n",
+ "stderr_tail": ""
+}

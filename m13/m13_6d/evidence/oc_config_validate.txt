@@ -1,0 +1,5 @@
+Config needs correction: /work/openclaw/state/openclaw.json
+  - <root>: read failed at /work/openclaw/state/openclaw.json: GatewayLockNamespaceError: cannot verify Gateway ownership from this process at /work/openclaw/state/tmp/openclaw-1002/state.3276f2ecb84da136.lock. holder 2 at justin-Computer/pid-ns 4026533924, last renewed 12 s ago. Run this command inside the Gateway container or with a shared PID namespace.
+
+Resolve the read error shown above, then retry.
+Run openclaw config schema to inspect supported settings and values, then rerun openclaw config validate.

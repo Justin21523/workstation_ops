@@ -1,0 +1,47 @@
+gpu-lease: lease #30 granted (BATCH, ai_inbox_ib_20261207_141956) after 0.07 s
+{"event": "stage_start", "name": "asr"}
+2026-12-07 14:20:02 - whisperx.asr - INFO - No language specified, language will be detected for each audio file (increases inference time)
+2026-12-07 14:20:02 - whisperx.vads.silero - INFO - Performing voice activity detection using Silero...
+Using cache found in /mnt/c/ai_cache/torch/hub/snakers4_silero-vad_master
+/mnt/c/ai_tools/rag/venv_whisperx/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"event": "loaded", "s": 5.7}
+2026-12-07 14:20:02 - whisperx.asr - WARNING - Audio is shorter than 30s, language detection may be inaccurate
+2026-12-07 14:20:08 - whisperx.asr - INFO - Detected language: en (0.93) in first 30s of audio
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 12390.34it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: /mnt/c/ai_models/audio/align/wav2vec2-base-960h
+Key                        | Status  | 
+---------------------------+---------+-
+wav2vec2.masked_spec_embed | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/mnt/c/ai_tools/rag/venv_whisperx/lib/python3.12/site-packages/pyannote/audio/utils/reproducibility.py:72: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
+It can be re-enabled by calling
+   >>> import torch
+   >>> torch.backends.cuda.matmul.allow_tf32 = True
+   >>> torch.backends.cudnn.allow_tf32 = True
+See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
+
+  warnings.warn(
+/mnt/c/ai_tools/rag/venv_whisperx/lib/python3.12/site-packages/pyannote/audio/models/blocks/pooling.py:102: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1913.)
+  std = sequences.std(dim=-1, correction=1)
+{"event": "asr_done", "path": "/mnt/c/ai_projects/library/audio/2026-12/m14_3b_sample_closure_audio.wav", "chunks": 4, "speakers": ["SPEAKER_00"], "s": 11.1, "audio_s": 5.9}
+2026-12-07 14:20:14 - whisperx.asr - INFO - Detected language: en (0.98) in first 30s of audio
+{"event": "asr_done", "path": "/mnt/c/ai_projects/library/audio/2026-12/m14_3b_sample_e2e3_dialogue_0020_0105.m4a", "chunks": 14, "speakers": ["SPEAKER_00", "SPEAKER_01"], "s": 5.5, "audio_s": 45.0}
+{"event": "finished", "total_s": 22.3}
+{"event": "stage_end", "name": "asr", "rc": 0, "s": 23.3}
+{"event": "stage_start", "name": "asr_register"}
+{"asr_files_registered": 2}
+{"event": "stage_end", "name": "asr_register", "rc": 0, "s": 0.0}
+{"event": "stage_start", "name": "embed_job"}
+{"units": 2, "chunks": 18}
+{"event": "stage_end", "name": "embed_job", "rc": 0, "s": 0.0}
+{"event": "stage_start", "name": "embed"}
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 30468.75it/s]
+Default prompt name is set to 'default'. This prompt applies unless overridden by `prompt`, `prompt_name`, or a method-specific prompt, including an empty prompt.
+{"event": "loaded", "load_s": 3.21}
+{"event": "checkpoint", "unit": "f0b4b9190212824495b6", "path": "/mnt/c/ai_projects/library/audio/2026-12/m14_3b_sample_closure_audio.wav", "n": 4, "s": 0.22}
+{"event": "checkpoint", "unit": "7d2a150e010494bd6d54", "path": "/mnt/c/ai_projects/library/audio/2026-12/m14_3b_sample_e2e3_dialogue_0020_0105.m4a", "n": 14, "s": 0.04}
+{"event": "finished", "units": 2, "total_s": 3.47, "torch_max_alloc_mib": 4107.5, "torch_max_reserved_mib": 4124.0}
+{"event": "stage_end", "name": "embed", "rc": 0, "s": 4.2}

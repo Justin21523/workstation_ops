@@ -1,0 +1,22 @@
+[21:20:27] == rehearsal on live version 2026.12.1, ts 20261202_212027
+[21:20:27] building same-version candidate (tar copy, no symlinks)
+[21:20:31] stopping gateway
+[21:20:31] snapshot ok: version 2026.12.1, state.tar 83770 KB, openclaw.json saved -> /mnt/c/ai_projects/agent_work/openclaw_upgrade/20261202_212027/snapshot
+[21:20:31] switched: previous tree -> /mnt/c/ai_tools/agent/openclaw/app.prev_20261202_212027
+[21:21:47] check listening: PASS - listening on 127.0.0.1:18789, [::1]:18789
+[21:21:47] check plugin: PASS - m13-delivery loaded
+[21:21:47] check version: PASS - version line: 'OpenClaw 2026.12.1 (6a27c35)' (want 2026.12.1)
+[21:21:47] check hooks: FAIL - hooks task ok=True id=20261202_212052_9108fd [INJECTED FAILURE]
+[21:21:47] check isolation: PASS - isolation: PASS 33/33, FAIL 0, finished=True
+[21:21:47] a check failed -> automatic restore (program dir + state)
+[21:21:48] program dir restored; failed tree kept as /mnt/c/ai_tools/agent/openclaw/app.failed_20261202_212027
+[21:21:48] state restored from /mnt/c/ai_projects/agent_work/openclaw_upgrade/20261202_212027/snapshot/state.tar (ACL replay ok); failed state kept as /mnt/c/ai_projects/agent_work/openclaw/state.failed_20261202_212027
+[21:21:54] after restore: listening on 127.0.0.1:18789, [::1]:18789
+[21:22:49] check listening: PASS - listening on 127.0.0.1:18789, [::1]:18789
+[21:22:49] check plugin: PASS - m13-delivery loaded
+[21:22:49] check version: PASS - version line: 'OpenClaw 2026.12.1 (6a27c35)' (want 2026.12.1)
+[21:22:49] check hooks: PASS - hooks task ok=True id=20261202_212209_204d90
+[21:22:49] check isolation: PASS - isolation: PASS 33/33, FAIL 0, finished=True
+[21:22:49] rehearsal PASSED: state restored=True, post-restore checks all ok=True
+[21:22:49] removed /mnt/c/ai_tools/agent/openclaw/app.failed_20261202_212027
+[21:22:49] removed /mnt/c/ai_projects/agent_work/openclaw/state.failed_20261202_212027

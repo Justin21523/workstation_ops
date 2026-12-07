@@ -1,0 +1,9 @@
+{
+ "n": 10,
+ "q": "知識庫裡有沒有哪支影片的畫面看起來像清晨的港口碼頭？在哪支影片、哪個時間範圍？",
+ "t_start": 1796638209.4761002,
+ "t_end": 1796638265.7597234,
+ "rc": 0,
+ "answer": "有，而且很吻合。\n\n知識庫語意搜尋（media=video）排第一的關鍵幀，我實際看過圖片確認：畫面就是薄霧中的石砌碼頭，前景有木划艇、纜繩、木桶，中景有單桅帆船與停泊的大船，海面平靜如鏡，天空是粉紫柔光、低角度漫射、沒有硬陰影，整體時間感是清晨。\n\n- 影片：/mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4\n- 時間範圍：0:00.0–0:05.2（scene 1 keyframe 1）\n- 關鍵幀圖片：/mnt/c/ai_projects/rag_store/keyframes/4f960d5ed17251eee14c4b6fc78f50ad0967c5ee27f13847bd097100285508c7/kf_0001.jpg\n- 比對分數：rerank 0.75、向量 0.614（明顯高於其他關鍵幀，其餘都在負分）\n\n兩點要註明：\n1. 這是測試／觀察資料（test_asset=true、truth_scope=observed），是 H3 的預覽影片，不是正式 canonical 內容。\n2. 同一支影片 scene 2（約 0:15–1:43 的多個關鍵幀）分数都是負的，畫面不像清晨港口；另一支 /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4 的開頭（0:00.0–0:05.9）也沒有通過視覺確認，所以只有 E2E3 開頭那段符合。\n",
+ "stderr_tail": ""
+}

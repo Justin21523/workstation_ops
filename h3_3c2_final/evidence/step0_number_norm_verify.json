@@ -1,0 +1,34 @@
+{
+  "unit_cases_passed": 15,
+  "e2e2_clip3_retest": {
+    "video": "/mnt/c/ai_tools/comfyui/output/h3_studio/candidates/ep_7992de6814d9412aa3d44a0f6e27ea2e/clip_003/candidate_001_00001_.mp4",
+    "script": "For the last time, yes! The shipment arrives in twenty minutes.",
+    "asr": "For the last time, yes, the shipment arrives in 20 minutes.",
+    "cer": 0.0,
+    "extra_chars": 0,
+    "verdict": "PASS",
+    "head_missing": [],
+    "tail_missing": [],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.5
+  },
+  "stage2a_sweep_checked": 48,
+  "improved": [
+    {
+      "ep": "7992de68",
+      "clip": 3,
+      "old_cer": 0.12,
+      "new_cer": 0.0,
+      "old_tv": "FAIL_TAIL_DROP",
+      "new_complete": true
+    },
+    {
+      "ep": "7992de68",
+      "clip": 9,
+      "old_cer": 0.02,
+      "new_cer": 0.017,
+      "old_tv": "PASS",
+      "new_complete": true
+    }
+  ]
+}

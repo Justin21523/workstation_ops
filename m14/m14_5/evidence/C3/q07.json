@@ -1,0 +1,9 @@
+{
+ "n": 7,
+ "q": "closure 抽測片裡 Alberto 說他餓是第幾秒？",
+ "t_start": 1796639526.9853647,
+ "t_end": 1796639654.115709,
+ "rc": 0,
+ "answer": "答案：約第 4.2～5.6 秒。\n\n實測依據（不是心算）：\n1. 先查 RAG：closure 抽測片 /mnt/c/ai_projects/workstation_ops/h3_3c_closure/previews/H3_3c_closure_preview.mp4 的已索引逐字稿有「I am starving.」落在 4.79–5.95s（speaker 標籤是 SPEAKER_00，未綁角色）。\n2. 對照 QC 紀錄 /mnt/c/ai_projects/workstation_ops/h3_3c_closure/evidence/closure_closure_live_result.json：Clip 2（SPEAKER_FIX）台詞是 alberto 的「About time, I am starving.」，聲紋 closest=alberto（similarity 0.587，margin 0.462，PASS）。\n3. 為精確定位，我對成片跑 whisper small（--word_timestamps）逐字時間：\n   - \"about\" 2.68–3.70s、\"time\" 3.70–4.16s\n   - \"I\" 4.16s、\"am\" 4.78s、\"starving\" 5.02–5.64s\n\n所以 Alberto 說「About time, I am starving.」整句從約 2.7 秒開始，「我餓了」（I am starving）落在約 4.2～5.6 秒。\n\n備註：這支是 test_asset／observed（H3-3c closure 抽測片，報告日期 2026-12-07），不是正式 canonical 內容；whisper 逐字時間與 RAG 索引（4.79s 起）差約 0.6 秒，屬模型差異，句意位置一致。\n",
+ "stderr_tail": ""
+}

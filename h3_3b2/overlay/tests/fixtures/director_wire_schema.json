@@ -1,0 +1,190 @@
+{
+ "additionalProperties": false,
+ "properties": {
+  "beat_completion_conditions": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "completion_condition": {
+   "type": "string"
+  },
+  "emotional_progression": {
+   "type": "string"
+  },
+  "estimated_clips_needed": {
+   "type": "integer"
+  },
+  "must_complete_points": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "description": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "mandatory": {
+      "type": "boolean"
+     },
+     "point_id": {
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "point_id",
+     "description"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "optional_points": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "description": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "mandatory": {
+      "type": "boolean"
+     },
+     "point_id": {
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "point_id",
+     "description"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "participants": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "relationship_progression": {
+   "type": "string"
+  },
+  "speculative_future": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "turns": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "allow_cross_clip": {
+      "type": "boolean"
+     },
+     "delivery": {
+      "enum": [
+       "NORMAL",
+       "FAST",
+       "SLOW",
+       "EXCITED",
+       "HESITANT",
+       "WHISPERED",
+       "URGENT",
+       "SOBBING"
+      ],
+      "type": "string"
+     },
+     "emotion": {
+      "type": "string"
+     },
+     "intent": {
+      "type": "string"
+     },
+     "nonverbal_sec": {
+      "type": "number"
+     },
+     "pause_after_sec": {
+      "type": "number"
+     },
+     "preferred_split_phrases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "semantic_point_id": {
+      "type": "string"
+     },
+     "silent_beat_after": {
+      "additionalProperties": false,
+      "properties": {
+       "camera_intent": {
+        "type": "string"
+       },
+       "expected_handoff": {
+        "type": "string"
+       },
+       "listener_behavior": {
+        "type": "string"
+       },
+       "micro_objective": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "performance_intent": {
+        "type": "string"
+       },
+       "relationship_delta_target": {
+        "type": "string"
+       },
+       "subtext": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "micro_objective"
+      ],
+      "type": "object"
+     },
+     "speaker_key": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "speculative": {
+      "type": "boolean"
+     },
+     "text": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "utterance_state": {
+      "enum": [
+       "COMPLETE",
+       "INTERRUPTED",
+       "TRAILING_OFF"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "speaker_key",
+     "text"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  }
+ },
+ "required": [
+  "participants",
+  "turns"
+ ],
+ "type": "object"
+}

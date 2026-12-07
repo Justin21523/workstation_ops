@@ -1,0 +1,32 @@
+Headroom: {'mem_available_gib': 39.83, 'oom_count': 0} Budget: 45 / 100
+Traceback (most recent call last):
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 93, in api
+    with OPENER.open(req, timeout=timeout) as r:
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 525, in open
+    response = meth(req, response)
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 618, in <module>
+    main()
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 613, in main
+    res = run_c(args.empty_scene)
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 572, in run_c
+    r = render_clip("c", ckey, seg["clip_id"], idx, seg["spec"], seed + idx - 1, auto_reroll=True)
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 282, in render_clip
+    prep = api("POST", "/planning/prepare-candidate", {
+  File "/mnt/c/ai_projects/workstation_ops/h3_3b5/scripts/run_bench.py", line 98, in api
+    raise RuntimeError(f"HTTP {exc.code} {method} {path}: {err_body}") from exc
+RuntimeError: HTTP 500 POST /planning/prepare-candidate: Internal Server Error
+Headroom: {'mem_available_gib': 40.3, 'oom_count': 0} Budget: 80 / 100
+C regression complete. cases= 14 budget used= 84

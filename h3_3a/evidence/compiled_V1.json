@@ -1,0 +1,360 @@
+{
+ "compiled": {
+  "compiler_version": "v3-proto-1",
+  "prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] A medium two-shot frames <Subject 1> and <Subject 2>. <Subject 1> stands on the left side of the frame, and <Subject 2> stands on the right side of the frame. The camera holds a static shot. <Subject 1> turns his head slightly toward <Subject 2>. <Subject 2> listens attentively, mouth closed. <Subject 1> (S1) turns toward <Subject 2> and says quickly and urgently in the voice timbre of <Audio 1>, <d>[English] I finally saw it myself.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Both remain quietly at the rail. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A",
+  "mode": "START",
+  "frames": 73,
+  "split_required": false,
+  "content_seconds": 2.55,
+  "clip_duration_value": 3.0417,
+  "output_frames": 73,
+  "ref_images": [
+   "s1",
+   "s2"
+  ],
+  "ref_audios": [
+   "s1"
+  ],
+  "empty_scene": false,
+  "description_words": 134,
+  "log": [
+   {
+    "field": "continuity",
+    "dropped": "Establishing two-shot, harbor setting.",
+    "reason": "planning prose"
+   },
+   {
+    "field": "actions",
+    "rewritten": "Luca turns his head slightly toward Alberto and speaks",
+    "to": "Luca turns his head slightly toward Alberto"
+   },
+   {
+    "field": "actions",
+    "rewritten": "Alberto listens attentively, mouth closed, without articulating.",
+    "to": "Alberto listens attentively, mouth closed."
+   },
+   {
+    "field": "ending_state",
+    "dropped": "Luca finishes speaking, mouth closes",
+    "reason": "speech clause"
+   }
+  ]
+ },
+ "api_prompt": {
+  "119": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+   }
+  },
+  "120": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+   }
+  },
+  "121": {
+   "class_type": "VAEDecodeAudio",
+   "inputs": {
+    "samples": [
+     "125",
+     0
+    ],
+    "vae": [
+     "120",
+     0
+    ]
+   }
+  },
+  "122": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "125",
+     0
+    ],
+    "vae": [
+     "119",
+     0
+    ]
+   }
+  },
+  "123": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "res_multistep"
+   }
+  },
+  "124": {
+   "class_type": "BasicScheduler",
+   "inputs": {
+    "model": [
+     "127",
+     0
+    ],
+    "scheduler": "simple",
+    "steps": [
+     "142",
+     0
+    ],
+    "denoise": 1
+   }
+  },
+  "125": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "129",
+     0
+    ],
+    "guider": [
+     "126",
+     0
+    ],
+    "sampler": [
+     "123",
+     0
+    ],
+    "sigmas": [
+     "124",
+     0
+    ],
+    "latent_image": [
+     "136",
+     1
+    ]
+   }
+  },
+  "126": {
+   "class_type": "BasicGuider",
+   "inputs": {
+    "model": [
+     "141",
+     0
+    ],
+    "conditioning": [
+     "136",
+     0
+    ]
+   }
+  },
+  "127": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "128": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "type": "minimax",
+    "device": "default"
+   }
+  },
+  "129": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": 6735884027234974125
+   }
+  },
+  "130": {
+   "class_type": "CreateVideo",
+   "inputs": {
+    "images": [
+     "122",
+     0
+    ],
+    "audio": [
+     "121",
+     0
+    ],
+    "fps": 24,
+    "bit_depth": 8,
+    "color_space": "sRGB"
+   }
+  },
+  "141": {
+   "class_type": "ComfySwitchNode",
+   "inputs": {
+    "on_false": [
+     "127",
+     0
+    ],
+    "on_true": [
+     "145",
+     0
+    ],
+    "switch": [
+     "146",
+     0
+    ]
+   }
+  },
+  "142": {
+   "class_type": "ComfySwitchNode",
+   "inputs": {
+    "on_false": [
+     "143",
+     0
+    ],
+    "on_true": [
+     "144",
+     0
+    ],
+    "switch": [
+     "146",
+     0
+    ]
+   }
+  },
+  "143": {
+   "class_type": "PrimitiveInt",
+   "inputs": {
+    "value": 20
+   }
+  },
+  "144": {
+   "class_type": "PrimitiveInt",
+   "inputs": {
+    "value": 4
+   }
+  },
+  "145": {
+   "class_type": "LoraLoaderModelOnly",
+   "inputs": {
+    "model": [
+     "127",
+     0
+    ],
+    "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    "strength_model": 1
+   }
+  },
+  "146": {
+   "class_type": "PrimitiveBoolean",
+   "inputs": {
+    "value": false
+   }
+  },
+  "131": {
+   "class_type": "ComfyMathExpression",
+   "inputs": {
+    "values.a": [
+     "132",
+     0
+    ],
+    "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+   }
+  },
+  "115": {
+   "class_type": "ResolutionSelector",
+   "inputs": {
+    "aspect_ratio": "16:9 (Widescreen)",
+    "megapixels": 0.3,
+    "multiple": 32
+   }
+  },
+  "132": {
+   "class_type": "PrimitiveFloat",
+   "inputs": {
+    "value": 3.0417
+   }
+  },
+  "136": {
+   "class_type": "MiniMaxH3ReferenceToVideo",
+   "inputs": {
+    "clip": [
+     "128",
+     0
+    ],
+    "vae": [
+     "119",
+     0
+    ],
+    "audio_vae": [
+     "120",
+     0
+    ],
+    "prompt": [
+     "138",
+     0
+    ],
+    "width": [
+     "115",
+     0
+    ],
+    "height": [
+     "115",
+     1
+    ],
+    "length": [
+     "131",
+     1
+    ],
+    "ref_image_size": "match",
+    "ref_images.ref_image_0": [
+     "9000",
+     0
+    ],
+    "ref_images.ref_image_1": [
+     "9001",
+     0
+    ],
+    "ref_audios.ref_audio_0": [
+     "9010",
+     0
+    ]
+   }
+  },
+  "138": {
+   "class_type": "PrimitiveStringMultiline",
+   "inputs": {
+    "value": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nWarm, cinematic, high-fidelity stylized 3D feature-animation look.\n[Shot 1] A medium two-shot frames <Subject 1> and <Subject 2>. <Subject 1> stands on the left side of the frame, and <Subject 2> stands on the right side of the frame. The camera holds a static shot. <Subject 1> turns his head slightly toward <Subject 2>. <Subject 2> listens attentively, mouth closed. <Subject 1> (S1) turns toward <Subject 2> and says quickly and urgently in the voice timbre of <Audio 1>, <d>[English] I finally saw it myself.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Both remain quietly at the rail. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nGentle harbor water laps against the stone quay. A light sea breeze rustles clothing and hair.\n\nnon_diegetic_music:\nN/A"
+   }
+  },
+  "167": {
+   "class_type": "MiniMaxH3MotionContextSaveLatent",
+   "inputs": {
+    "latent": [
+     "125",
+     0
+    ],
+    "filename_prefix": "h3_studio/latents/ep_af7a4820ba3b4657ad9f4d2f79145d0a/clip_001/candidate_079",
+    "clip_index": 1
+   }
+  },
+  "92": {
+   "class_type": "SaveVideo",
+   "inputs": {
+    "video": [
+     "130",
+     0
+    ],
+    "filename_prefix": "h3_studio/candidates/ep_af7a4820ba3b4657ad9f4d2f79145d0a/clip_001/candidate_079",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  },
+  "9000": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "h3_studio_774a1e21-de96-4bbb-82d5-2a19f870223e_v1_8745c39c325bec5e_luca_img.v1.png"
+   }
+  },
+  "9001": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "h3_studio_03801912-b96b-4aee-90db-b726de350a34_v1_bdc20259d5fee53c_alberto_img.v1.png"
+   }
+  },
+  "9010": {
+   "class_type": "LoadAudio",
+   "inputs": {
+    "audio": "h3_studio_e2a1fd8d-3870-48b8-9c25-5767413aa77e_v1_04ff20c6c4fc1a5a_luca_aud.v1.mp4"
+   }
+  }
+ }
+}

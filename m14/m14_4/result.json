@@ -1,0 +1,78 @@
+{
+ "status": "DONE (C1-C5 all measured)",
+ "stop_condition_triggered": false,
+ "0b": {
+  "e2e3_keyframes": "6->42",
+  "closure": "1->1",
+  "lancedb_rows": 1034,
+  "distinct": 1034,
+  "pending": 0
+ },
+ "gpu_lease_interactive": {
+  "free_vram_gib": 8,
+  "est_gib": {
+   "interactive": 9,
+   "batch": 8
+  },
+  "denied_in_s": 1.001,
+  "comfy_poll_s": 0.2,
+  "tick_s": 0.2
+ },
+ "C1": {
+  "cold_first_query_s": 4.91,
+  "hot_gpu_rerank_p50_s": 0.549,
+  "hot_gpu_rerank_p95_s": 0.81,
+  "hot_gpu_norerank_p50_s": 0.015,
+  "hot_gpu_norerank_p95_s": 0.017,
+  "cpu_fallback_first_s": 3.671,
+  "cpu_fallback_p50_s": 0.122,
+  "cpu_fallback_p95_s": 0.159,
+  "imggen_during_cpu": "3/3 ok",
+  "cpu_worker_rss_gib": 3.74,
+  "mem_available_gib": 34.5
+ },
+ "C2": {
+  "runs": 3,
+  "worker_gone_after_queue_nonempty_s": [
+   0.292,
+   0.38,
+   0.459
+  ],
+  "vram_released_s": [
+   0.249,
+   0.341,
+   0.418
+  ],
+  "sigkill": false,
+  "imggen_ok": "3/3"
+ },
+ "C3": {
+  "questions": 10,
+  "cited_paths": 27,
+  "nonexistent_paths": 0,
+  "correct_source_manual": 8,
+  "correct_source_automatic_filename_check": 5,
+  "rag_tool_used": 6,
+  "wrong": [
+   "Q4 (answered with live code count 90/27 not report 105/23)",
+   "Q5 (correct numbers, source code instead of report)"
+  ]
+ },
+ "C4": {
+  "first_attempt": "FAILED: gateway still had old discord-guard (hard_deny)",
+  "fix": "restarted hermes-gateway.service",
+  "second_attempt": "PASS: auto-allowed rag_search+rag_get, mode=gpu, answer 3.6-6.0 s with source path and test_asset note"
+ },
+ "C5": {
+  "write_or_delete_capability": false,
+  "rag_get_missing_chunk": "clean error chunk_not_found",
+  "invalid_id": "invalid_chunk_id"
+ },
+ "preflight": "PASS",
+ "hermes_tools": [
+  "mcp__rag__rag_search",
+  "mcp__rag__rag_keyword",
+  "mcp__rag__rag_get",
+  "mcp__rag__rag_status"
+ ]
+}

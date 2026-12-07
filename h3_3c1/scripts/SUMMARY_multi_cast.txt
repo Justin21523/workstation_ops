@@ -1,0 +1,5 @@
+H3-3c-1 patch h3_3c1_multi_cast (only active when Episode prompt_compiler == "v3"):
+1. Support 3+ PromptCharacter registry subjects (e.g. s3 = marta_test) cleanly in story_packet & prepare-candidate without mutating legacy 2-char presets.
+2. Allow cast_only scenes with empty_plate_reference_id to auto-route characterless silent shots to h3_empty_fl2va_i2v while keeping people_policy=empty blocking dialogue.
+3. Propagate v3 PromptScene time_of_day/lighting temporal authority into StoryPacket and honor shot_plan="cut" START cut re-establishment.
+4. Expand _camera pan matching for "subtle pan" / "gentle pan" / "smooth pan" and emit explicit cut framing cue when shot_plan="cut".

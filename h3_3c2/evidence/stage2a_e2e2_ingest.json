@@ -1,0 +1,2958 @@
+{
+  "episode_id": "7992de68-14d9-412a-a3d4-4a0f6e27ea2e",
+  "episode_title": "H3-3c-2 Stage2A E2E2 Dirty Stress",
+  "summary": "",
+  "dry_run": false,
+  "registered_scenes": [
+    {
+      "scene_id": "abandoned_warehouse_dusk",
+      "status": "draft",
+      "location": "Abandoned warehouse district.",
+      "time_of_day": "late evening",
+      "lighting": "Rust-colored light filtering through broken windows.",
+      "landmarks": "",
+      "ambience": "Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.",
+      "people_policy": "cast_only",
+      "default_blocking": {
+        "s1": "left",
+        "s2": "right"
+      },
+      "source_note": "draft: auto-extracted from script (episode 7992de68-14d9-412a-a3d4-4a0f6e27ea2e)"
+    },
+    {
+      "scene_id": "martas_kitchen_night",
+      "status": "draft",
+      "location": "Marta's kitchen.",
+      "time_of_day": "night",
+      "lighting": "Warm and cluttered interior lighting.",
+      "landmarks": "",
+      "ambience": "Radio playing softly, front door slamming, knife clattering onto cutting board.",
+      "people_policy": "cast_only",
+      "default_blocking": {
+        "s1": "left",
+        "s3": "right"
+      },
+      "source_note": "draft: auto-extracted from script (episode 7992de68-14d9-412a-a3d4-4a0f6e27ea2e)"
+    }
+  ],
+  "extracted_scenes_count": 2,
+  "planned_clips_count": 4,
+  "expanded_clips_count": 31,
+  "clips": [
+    {
+      "clip_index": 1,
+      "clip_id": "99ecfe1f-994e-455c-9e86-b00850c51bda",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "NEW_SCENE_REESTABLISH",
+      "workflow_role": "START",
+      "context_frames": 0,
+      "reason": "duration_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Are you absolutely sure about this?",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca whispers nervously and looks over his shoulder. Alberto stands confidently.",
+      "narration_filtered": [
+        "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay."
+      ],
+      "estimated_frames": 73,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. Looks over his shoulder. <Subject 2> stands confidently. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Are you absolutely sure about this?</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": null,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "START",
+        "frames": 73,
+        "content_seconds": 2.8,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": [
+          {
+            "field": "actions",
+            "rewritten": "Luca whispers nervously and looks over his shoulder.",
+            "to": "looks over his shoulder."
+          }
+        ]
+      }
+    },
+    {
+      "clip_index": 2,
+      "clip_id": "b8fa3b0b-8844-4ba1-8dd0-4acb854ab667",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Because I'm not feeling good about this at all.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay."
+      ],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Because I'm not feeling good about this at all.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 3.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 3,
+      "clip_id": "935e4a78-e1d0-4c8b-af45-bbd61cd9cf03",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "For the last time, yes! The shipment arrives in twenty minutes.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay."
+      ],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] For the last time, yes! The shipment arrives in twenty minutes.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.35,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 4,
+      "clip_id": "c67768a9-1b6d-408a-8639-475413cfa05d",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "You worry too much, my friend.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay."
+      ],
+      "estimated_frames": 107,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] You worry too much, my friend.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 107,
+        "content_seconds": 3.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 5,
+      "clip_id": "c56d1ee0-0a56-4949-8b0d-0d8578a12432",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "I worry because last time you were \"sure\" we ended up",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay."
+      ],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] I worry because last time you were \"sure\" we ended up.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.35,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 6,
+      "clip_id": "7e82b934-fe8c-4c74-883a-7ab08b19ce51",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "in Bruno's basement for three days!",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay."
+      ],
+      "estimated_frames": 107,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] in Bruno's basement for three days!</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 107,
+        "content_seconds": 3.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 7,
+      "clip_id": "2b096052-a5d6-43b4-8850-ccc29cdc8fd6",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "That was different.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [
+        "s2 laughs",
+        "s2 sighs"
+      ],
+      "actions": "Alberto laughs, then sighs. He steps closer to Luca, dropping his voice to a serious tone. He continues his monologue with intensity.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. He steps closer to <Subject 2>. He continues his monologue with intensity. <Subject 1> (S1), the boy in the brown cap and yellow tank top, lets out a short, warm, wordless laugh in the voice timbre of <Audio 1>. <Subject 2> watches with lips gently closed and a warm reaction in the eyes. <Subject 1> (S1), the boy in the brown cap and yellow tank top, breathes out a soft, long sigh in the voice timbre of <Audio 1>. <Subject 2> watches with lips gently closed and a warm reaction in the eyes. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] That was different.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [
+          {
+            "speaker_key": "s2",
+            "kind": "laugh",
+            "after": false,
+            "text": "s2 laughs",
+            "phrase": "lets out a short, warm, wordless laugh"
+          },
+          {
+            "speaker_key": "s2",
+            "kind": "sigh",
+            "after": false,
+            "text": "s2 sighs",
+            "phrase": "breathes out a soft, long sigh"
+          }
+        ],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.35,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": [
+          {
+            "field": "actions",
+            "dropped": "Alberto laughs, then sighs.",
+            "reason": "speech clause"
+          },
+          {
+            "field": "actions",
+            "rewritten": "He steps closer to Luca, dropping his voice to a serious tone.",
+            "to": "He steps closer to Luca"
+          }
+        ]
+      }
+    },
+    {
+      "clip_index": 8,
+      "clip_id": "01b7d046-fe93-45fe-97a0-de8c692ca6a9",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "That was personal business.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        },
+        {
+          "order": 2,
+          "speaker_key": "s2",
+          "text": "This is just business.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] That was personal business.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] This is just business.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.0,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 9,
+      "clip_id": "a1991a03-bf29-494a-bcc8-18f587a3d6b7",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "There is no \"just business\" with Bruno! Silenzio, Bruno! Remember?",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] There is no \"just business\" with Bruno! Silenzio, Bruno! Remember?</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 10,
+      "clip_id": "dc4ab4d9-0f6f-46e5-b039-093045b98de7",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "That's what he said before—",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] That's what he said before—</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 90,
+        "content_seconds": 2.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 11,
+      "clip_id": "6abff3e8-6628-4995-b301-b2b3c7a2af2b",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "I remember! Look, either you're with me or you're not.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] I remember! Look, either you're with me or you're not.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 12,
+      "clip_id": "28faabcf-5ab2-4a0c-aea3-9e2a28c107f8",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "I can't do this alone.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        },
+        {
+          "order": 2,
+          "speaker_key": "s2",
+          "text": "You know, Luca,",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] I can't do this alone.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] You know, Luca,</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.0,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 13,
+      "clip_id": "78bc4dc1-5d9c-4d85-b3c0-bfc7adb624b1",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "sometimes I wonder if you really understand what we're fighting for here.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 141,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] sometimes I wonder if you really understand what we're fighting for here.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 141,
+        "content_seconds": 4.6,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 14,
+      "clip_id": "54456b4a-17c1-46a5-822e-394ae328455a",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "This isn't just about money. This is about dignity. About respect.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] This isn't just about money. This is about dignity. About respect.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.35,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 15,
+      "clip_id": "c383781a-31bb-41e4-881f-8d2e6b894dd1",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "About looking my daughter in the eye and telling her",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] About looking my daughter in the eye and telling her.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 16,
+      "clip_id": "e4120c65-bd0f-44e7-a9ef-d3f20edb3a33",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "that her father is a man who provides, who stands up,",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] that her father is a man who provides, who stands up,</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.35,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 17,
+      "clip_id": "5010e289-f03a-4411-8f57-09f3917cf85b",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "who doesn't just roll over and die like everyone expects him to.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 141,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] who doesn't just roll over and die like everyone expects him to.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 141,
+        "content_seconds": 4.6,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 18,
+      "clip_id": "f90a95e2-473c-43f0-b0c3-e03573812ebd",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "We came to this country with nothing. Absolutely nothing. My hands were empty.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 141,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] We came to this country with nothing. Absolutely nothing. My hands were empty.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 141,
+        "content_seconds": 4.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 19,
+      "clip_id": "9cfc0bc0-7232-4043-a6f7-5b6331dff580",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "My pockets were empty.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] My pockets were empty.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 90,
+        "content_seconds": 2.6,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 20,
+      "clip_id": "ad653ab0-0f95-4296-951a-1c3f454e8d37",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "But I had something they couldn't take from me— this fire inside,",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 141,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] But I had something they couldn't take from me— this fire inside,</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 141,
+        "content_seconds": 4.6,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 21,
+      "clip_id": "23f02917-e023-4d5a-bba5-627f61944136",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "this refusal to be nothing, to be invisible. And now?",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] this refusal to be nothing, to be invisible. And now?</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 4.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 22,
+      "clip_id": "6e54fb13-52fe-4d76-a817-c2b365233506",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "Now they want to take even that.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 107,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] Now they want to take even that.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 107,
+        "content_seconds": 3.35,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 23,
+      "clip_id": "a361e282-c597-4e39-8e5d-a57041a7d53e",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "They want to reduce me to another statistic, another face in the crowd.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 141,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] They want to reduce me to another statistic, another face in the crowd.</d> <Subject 1> maintains natural speaking momentum toward <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends with <Subject 1> maintaining natural speaking momentum toward the listener.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": true,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 141,
+        "content_seconds": 4.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 24,
+      "clip_id": "bb0e146a-9aa9-4405-9f02-3be358fe6139",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "duration_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "But I won't let them. I can't let them.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] But I won't let them. I can't let them.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": 3.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 25,
+      "clip_id": "a56e488a-b544-43ef-9b03-51bf0a5b88f3",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "turn_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Alberto... I hear you. I do. But Bruno—",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 107,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Alberto... I hear you. I do. But Bruno—</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 107,
+        "content_seconds": 3.6,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 26,
+      "clip_id": "4851d1b3-6e72-4fb0-939f-d443432b48ce",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "turn_split",
+      "speaker_key": "s2",
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s2",
+          "text": "Forget Bruno! We handle this tonight, we don't have to worry about Bruno anymore.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Alberto holds natural engagement with the others in the scene.",
+      "narration_filtered": [],
+      "estimated_frames": 141,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy in the brown cap and yellow tank top, says in the voice timbre of <Audio 1>, <d>[English] Forget Bruno! We handle this tonight, we don't have to worry about Bruno anymore.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 141,
+        "content_seconds": 5.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s2": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 27,
+      "clip_id": "2e9261dd-e226-4909-a82d-a1dcc99409d3",
+      "scene_id": "abandoned_warehouse_dusk",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "single",
+      "speaker_key": null,
+      "present_subject_keys": [
+        "s1",
+        "s2"
+      ],
+      "dialogue_turns": [],
+      "intentional_vocal_events": [],
+      "actions": "Headlights sweep across the walls.",
+      "narration_filtered": [
+        "Before Luca can respond, the sound of tires on gravel echoes through the warehouse. Headlights sweep across the walls."
+      ],
+      "estimated_frames": 124,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Alberto, a boy with curly light-brown hair under a brown cap, green eyes, tanned skin and a yellow tank top, whose appearance comes from <Picture 2>.\n\nsummary:\n[reference generation] The target video is one continuous shot of <Subject 1> and <Subject 2>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Abandoned warehouse district, late evening. Rust-colored light filtering through broken windows.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. Headlights sweep across the walls. <Subject 1> and <Subject 2> keep their lips gently closed and expresses everything through eyes, posture and movement. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Air smells of metal and decay, tires on gravel echoing, headlights sweeping walls.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 124,
+        "content_seconds": null,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "abandoned_warehouse_dusk",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": null
+          },
+          {
+            "character_id": "alberto",
+            "speaker_key": "s2",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s2": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 28,
+      "clip_id": "cf2d500b-362e-4765-acef-54f1d73cfb3c",
+      "scene_id": "martas_kitchen_night",
+      "transition_mode": "NEW_SCENE_REESTABLISH",
+      "workflow_role": "START",
+      "context_frames": 0,
+      "reason": "turn_split",
+      "speaker_key": "s3",
+      "present_subject_keys": [
+        "s1",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s3",
+          "text": "You're late. And you look terrible. What happened?",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Marta chops vegetables. The front door slams. Luca enters looking disheveled. Marta looks up from her cutting board. Marta turns off the radio. Marta's knife clatters onto the cutting board. The color drains from her face as she stares at Luca, waiting.",
+      "narration_filtered": [
+        "Marta's kitchen, warm and cluttered. The radio plays softly. She's chopping vegetables when the front door slams."
+      ],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Marta's kitchen, night. Warm and cluttered interior lighting.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> chops vegetables. The front door slams. <Subject 2> enters looking disheveled. <Subject 1> looks up from her cutting board. <Subject 1> turns off the radio. <Subject 1>'s knife clatters onto the cutting board. The color drains from her face as she stares at <Subject 2>, waiting. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] You're late. And you look terrible. What happened?</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Radio playing softly, front door slamming, knife clattering onto cutting board.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": null,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "START",
+        "frames": 90,
+        "content_seconds": 3.3,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "martas_kitchen_night",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "marta_test",
+            "speaker_key": "s3",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s3": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 29,
+      "clip_id": "97f265af-878e-486f-9ca7-e3ca64a5d11a",
+      "scene_id": "martas_kitchen_night",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "turn_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "Marta... we need to talk.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "Marta's kitchen, warm and cluttered. The radio plays softly. She's chopping vegetables when the front door slams."
+      ],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Marta's kitchen, night. Warm and cluttered interior lighting.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] Marta... we need to talk.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Radio playing softly, front door slamming, knife clattering onto cutting board.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 90,
+        "content_seconds": 2.85,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "martas_kitchen_night",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "marta_test",
+            "speaker_key": "s3",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s3": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 30,
+      "clip_id": "b7b39b8a-72ac-4707-a7fc-b64b4d432b54",
+      "scene_id": "martas_kitchen_night",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "turn_split",
+      "speaker_key": "s3",
+      "present_subject_keys": [
+        "s1",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s3",
+          "text": "Where's Alberto?",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Marta holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "Marta's kitchen, warm and cluttered. The radio plays softly. She's chopping vegetables when the front door slams."
+      ],
+      "estimated_frames": 90,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 1>.\n<Subject 2> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Marta's kitchen, night. Warm and cluttered interior lighting.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the woman with silver-gray hair in a bun and round glasses in a dark green apron, says in the voice timbre of <Audio 1>, <d>[English] Where's Alberto?</d> <Subject 1> closes her lips and keeps her eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Radio playing softly, front door slamming, knife clattering onto cutting board.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 90,
+        "content_seconds": 2.1,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "martas_kitchen_night",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "marta_test",
+            "speaker_key": "s3",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s3": "unstated",
+          "s1": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    },
+    {
+      "clip_index": 31,
+      "clip_id": "628a1854-679a-4143-b809-8c3837b19a05",
+      "scene_id": "martas_kitchen_night",
+      "transition_mode": "SAME_SCENE_CONTINUATION",
+      "workflow_role": "SPEAKER_FIX",
+      "context_frames": 5,
+      "reason": "turn_split",
+      "speaker_key": "s1",
+      "present_subject_keys": [
+        "s1",
+        "s3"
+      ],
+      "dialogue_turns": [
+        {
+          "order": 1,
+          "speaker_key": "s1",
+          "text": "That's... that's what I need to tell you.",
+          "language": "English",
+          "delivery": [],
+          "speech_rate": null,
+          "delivery_intent": null,
+          "subtext": null,
+          "performance_intent": "",
+          "listener_behavior": "",
+          "relationship_delta_target": "",
+          "body_action": "",
+          "line_id": null,
+          "utterance_state": "COMPLETE",
+          "interrupts_turn_order": null,
+          "boundary_hint": null
+        }
+      ],
+      "intentional_vocal_events": [],
+      "actions": "Luca holds natural engagement with the others in the scene.",
+      "narration_filtered": [
+        "Marta's kitchen, warm and cluttered. The radio plays softly. She's chopping vegetables when the front door slams."
+      ],
+      "estimated_frames": 107,
+      "compiled_prompt": "subject_definitions:\n<Subject 1> is Luca, a boy with curly dark-brown hair, large brown eyes and a pale blue plaid button-up shirt, whose appearance comes from <Picture 1>.\n<Subject 2> is Marta, a warm, sturdy woman in her late fifties with silver-gray hair in a bun and round glasses, wearing a dark green apron over a white blouse, whose appearance comes from <Picture 2>.\n<Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n\nsummary:\n[reference generation + audio reference] The target video is one continuous shot of <Subject 1> and <Subject 2>. It uses <Audio 1> as voice-timbre reference for the spoken English dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 1> are retained.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the identity, face, hair and clothing from <Picture 2> are retained.\n<Audio 1>: reference - its voice timbre guides the new dialogue of <Subject 1>, using the timbre alone with newly written words.\n\ndetailed_description:\nThe visual style is: stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors. Warm hand-crafted animated coastal film aesthetic. The setting is Marta's kitchen, night. Warm and cluttered interior lighting.\n[Shot 1] A medium shot frames <Subject 1> and <Subject 2>. Only <Subject 1> and <Subject 2> occupy the scene. Preserve character positioning and lighting. The camera holds a static shot. <Subject 1> holds natural engagement with the others in the scene. <Subject 1> (S1), the boy with curly dark-brown hair in the pale blue plaid shirt, says in the voice timbre of <Audio 1>, <d>[English] That's... that's what I need to tell you.</d> <Subject 1> closes his lips and keeps his eyes on <Subject 2>. <Subject 2> listens with lips gently closed and a small attentive reaction in the eyes and brows. Characters hold their closing pose calmly. The shot ends on <Subject 1> and <Subject 2> at rest with mouths closed.\n\noverall_soundscape:\nSubtle natural ambience. Radio playing softly, front door slamming, knife clattering onto cutting board.\n\nnon_diegetic_music:\nN/A",
+      "v31_summary": {
+        "compiler_version": "r5-v3.4",
+        "context_lead_sec": 0.508,
+        "visual_style": "stylized 3D animated feature film look, soft global illumination, appealing rounded shapes, rich warm colors",
+        "turn_split": false,
+        "continuation_next_same_speaker": false,
+        "vocal_events": [],
+        "mode": "CONTINUE",
+        "frames": 107,
+        "content_seconds": 3.6,
+        "split_required": false,
+        "split_reasons": [],
+        "shot_plan": "single",
+        "shot_count": 1,
+        "cuts": [],
+        "voice_qc_required": false,
+        "empty_scene": false,
+        "empty_plate": false,
+        "environment": null,
+        "cut_to": null,
+        "scene_id": "martas_kitchen_night",
+        "numbering": "speaking",
+        "bindings": [
+          {
+            "character_id": "luca",
+            "speaker_key": "s1",
+            "subject": 1,
+            "sx": 1,
+            "audio": 1,
+            "picture_slot": 1,
+            "ref_image_input": "ref_images.ref_image_0",
+            "ref_audio_input": "ref_audios.ref_audio_0"
+          },
+          {
+            "character_id": "marta_test",
+            "speaker_key": "s3",
+            "subject": 2,
+            "sx": null,
+            "audio": null,
+            "picture_slot": 2,
+            "ref_image_input": "ref_images.ref_image_1",
+            "ref_audio_input": null
+          }
+        ],
+        "blocking": {},
+        "blocking_source": {
+          "s1": "unstated",
+          "s3": "unstated"
+        },
+        "end_blocking": {},
+        "log": []
+      }
+    }
+  ],
+  "dirty_sanitizer_audit": {
+    "parentheticals_or_cues_routed": 0,
+    "routed_cues_sample": [],
+    "vocal_events_routed": [
+      "s2 laughs",
+      "s2 sighs"
+    ],
+    "narrator_lines_filtered": [
+      "The abandoned warehouse district, late evening. Rust-colored light filters through broken windows. The air smells of metal and decay.",
+      "Before Luca can respond, the sound of tires on gravel echoes through the warehouse. Headlights sweep across the walls.",
+      "Marta's kitchen, warm and cluttered. The radio plays softly. She's chopping vegetables when the front door slams."
+    ],
+    "dialogue_turns_cleaned": 14
+  },
+  "validation": {
+    "schema_valid": true,
+    "compiler_valid": true,
+    "flat_keys_valid": true,
+    "issues": []
+  }
+}

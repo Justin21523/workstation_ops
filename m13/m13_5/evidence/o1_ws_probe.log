@@ -1,0 +1,4 @@
+no token: ok=False {"code": "NOT_PAIRED", "message": "device identity required", "details": {"code": "DEVICE_IDENTITY_REQUIRED"}}
+wrong token: ok=False {"code": "INVALID_REQUEST", "message": "unauthorized: gateway token mismatch (use this gateway's gateway.auth.token or pair the device)", "details": {"code": "AUTH_TOKEN_MISMATCH", "authReason": "toke
+both refused: True
+POST /tools/invoke without token: HTTP 401

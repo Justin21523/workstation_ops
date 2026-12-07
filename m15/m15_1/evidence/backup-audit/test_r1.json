@@ -1,0 +1,48 @@
+{
+ "verdict": "PASS",
+ "round": 1,
+ "ts": "2026-12-07 22:27:14",
+ "snapshot": [
+  [
+   "/home/justin/Downloads",
+   665,
+   66575295,
+   1106
+  ],
+  [
+   "/mnt/backup6tb/downloads_mirror",
+   777,
+   74277458,
+   0
+  ]
+ ],
+ "results": [
+  {
+   "rc": 0,
+   "stdout": "=== SUMMARY ===\nSource: /home/justin/Downloads\n  Total files: 665\n  Conforming: 665\n  Non-conforming: 0\n  Groups: 11\nMirror: /mnt/backup6tb/downloads_mirror\n  Total files: 777\n  Conforming: 777\n  Non-conforming: 0\n  Groups: 13\nGroups:\n  m14_1_20261207_011351_ source=2, mirror=2\n  m14_2_final_20261207_131423_ source=112, mirror=112\n  m14_3_20261207_135229_ source=61, mirror=61\n  m14_3b_20261207_140847_ source=48, mirror=48\n  m14_3b_20261207_143111_ source=111, mirror=111\n  m14_4_20261207_174349_ source=0, mirror=29\n  m14_4_20261207_174358_ source=0, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192437_ source=40, mirror=40\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m40b2_20261122_103808_ source=2, mirror=2\n\n=== DISCREPANCIES ===\n  m14_4_20261207_174349_: only in mirror (29 files)\n  m14_4_20261207_174358_: only in mirror (83 files)\n\n=== SHA256SUMS MISSING ===\n  m14_1_20261207_011351_ MISSING\n  m14_5_20261207_192437_ MISSING\n  m40b2_20261122_103808_ MISSING\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n",
+   "stderr": "",
+   "seconds": 0.028,
+   "peak_rss_kb": 15100,
+   "memavail_before_kb": 42246380,
+   "memavail_after_kb": 42244040,
+   "sample": 1,
+   "cmd": "--source /work/tool_factory/backup-audit/snap/home/justin/Downloads --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  },
+  {
+   "rc": 0,
+   "stdout": "=== SUMMARY ===\nSource: /mnt/backup6tb/downloads_mirror\n  Total files: 777\n  Conforming: 777\n  Non-conforming: 0\n  Groups: 13\nMirror: /mnt/backup6tb/downloads_mirror\n  Total files: 777\n  Conforming: 777\n  Non-conforming: 0\n  Groups: 13\nGroups:\n  m14_1_20261207_011351_ source=2, mirror=2\n  m14_2_final_20261207_131423_ source=112, mirror=112\n  m14_3_20261207_135229_ source=61, mirror=61\n  m14_3b_20261207_140847_ source=48, mirror=48\n  m14_3b_20261207_143111_ source=111, mirror=111\n  m14_4_20261207_174349_ source=29, mirror=29\n  m14_4_20261207_174358_ source=83, mirror=83\n  m14_4_20261207_175007_ source=83, mirror=83\n  m14_5_20261207_185530_ source=84, mirror=84\n  m14_5_20261207_192437_ source=40, mirror=40\n  m14_5_20261207_192448_ source=112, mirror=112\n  m14_closure_20261207_192437_ source=10, mirror=10\n  m40b2_20261122_103808_ source=2, mirror=2\n\n=== SHA256SUMS MISSING ===\n  m14_1_20261207_011351_ MISSING\n  m14_4_20261207_174349_ MISSING\n  m14_5_20261207_192437_ MISSING\n  m40b2_20261122_103808_ MISSING\n\n=== NON-CONFORMING ===\n  Source: 0 files do not match naming pattern\n  Mirror: 0 files do not match naming pattern\n",
+   "stderr": "",
+   "seconds": 0.027,
+   "peak_rss_kb": 15400,
+   "memavail_before_kb": 42237740,
+   "memavail_after_kb": 42239036,
+   "sample": 2,
+   "cmd": "--source /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror --mirror /work/tool_factory/backup-audit/snap/mnt/backup6tb/downloads_mirror",
+   "verdict": "PASS",
+   "problems": []
+  }
+ ],
+ "seconds": 0.2
+}

@@ -1,0 +1,110 @@
+2026-12-01T15:42:26+08:00
+== ai-llm status
+active profile: iq3s (ai-llm-iq3s.service)
+model id(s): qwen-local
+/v1/models:
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen-local",
+            "object": "model",
+            "status": {
+                "value": "loaded"
+            },
+            "meta": {
+                "n_ctx": 262144
+            },
+            "architecture": {
+                "input_modalities": [
+                    "text",
+                    "image"
+                ],
+                "output_modalities": [
+                    "text"
+                ]
+            }
+        }
+    ]
+}
+R9700 VRAM (0000:05:00.0):
+  TOTAL_VRAM: 32624 MB
+  USED_VRAM: 31174 MB
+compat shim: off (direct mode)
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              61          19           0           4          47          42
+Swap:             15          10           5
+== /v1/models
+{"object": "list", "data": [{"id": "qwen-local", "object": "model", "status": {"value": "loaded"}, "meta": {"n_ctx": 262144}, "architecture": {"input_modalities": ["text", "image"], "output_modalities": ["text"]}}]}
+== free
+               total        used        free      shared  buff/cache   available
+Mem:              61          19           0           4          47          42
+Swap:             15          10           5
+MemAvailable:   44670676 kB
+SwapFree:        5780564 kB
+== ss -ltnp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                               
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*                                         
+LISTEN 0      5          127.0.0.1:18779      0.0.0.0:*    users:(("python3",pid=3504,fd=17))   
+LISTEN 0      2048       127.0.0.1:45097      0.0.0.0:*    users:(("hermes",pid=3926204,fd=5))  
+LISTEN 0      512        127.0.0.1:45611      0.0.0.0:*    users:(("2.1.333",pid=3907769,fd=29))
+LISTEN 0      512        127.0.0.1:43731      0.0.0.0:*    users:(("2.1.333",pid=3907761,fd=39))
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*                                         
+LISTEN 0      512        127.0.0.1:40387      0.0.0.0:*    users:(("claude",pid=10681,fd=36))   
+LISTEN 0      128        127.0.0.1:8188       0.0.0.0:*    users:(("python",pid=2276640,fd=42)) 
+LISTEN 0      128        127.0.0.1:8090       0.0.0.0:*    users:(("python",pid=3496,fd=6))     
+LISTEN 0      256        127.0.0.1:8080       0.0.0.0:*    users:(("python",pid=887434,fd=22))  
+LISTEN 0      2048       127.0.0.1:8000       0.0.0.0:*    users:(("uvicorn",pid=4428,fd=21))   
+LISTEN 0      511        127.0.0.1:6463       0.0.0.0:*    users:(("Discord",pid=3913812,fd=90))
+LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*                                         
+LISTEN 0      151        127.0.0.1:3306       0.0.0.0:*                                         
+LISTEN 0      511        127.0.0.1:3080       0.0.0.0:*    users:(("MainThread",pid=3498,fd=24))
+LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*                                         
+LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*                                         
+LISTEN 0      511            [::1]:6379          [::]:*                                         
+LISTEN 0      4096           [::1]:631           [::]:*                                         
+== system units
+r9700-production-profile is-active=active
+LoadState=loaded
+ActiveEnterTimestamp=Fri 2026-11-27 18:43:40 CST
+MainPID=0
+NRestarts=0
+h3-studio is-active=active
+LoadState=loaded
+ActiveEnterTimestamp=Fri 2026-11-27 18:43:44 CST
+MainPID=4428
+NRestarts=0
+qwen-local-llm is-active=inactive
+LoadState=not-found
+ActiveEnterTimestamp=
+MainPID=0
+NRestarts=0
+== user units
+ai-llm-iq3s is-active=active
+ActiveEnterTimestamp=Sat 2026-11-28 20:56:18 CST
+MainPID=887434
+NRestarts=0
+ai-comfyui is-active=active
+ActiveEnterTimestamp=Mon 2026-11-30 07:20:52 CST
+MainPID=2276640
+NRestarts=1
+gpu-monitor-guard.timer is-active=active
+ActiveEnterTimestamp=Fri 2026-11-27 18:43:38 CST
+== hermes/openclaw units
+openclaw-inbound-media-sync.path                                             disabled  enabled
+hermes-webui.service                                                         disabled  enabled
+openclaw-gateway.service                                                     disabled  enabled
+openclaw-gpu-idle-watchdog.service                                           disabled  enabled
+openclaw-inbound-media-sync.service                                          static    -
+openclaw-model-control-ui.service                                            disabled  enabled
+openclaw-sdxl.service                                                        masked    enabled
+openclaw-stall-watchdog.service                                              static    -
+openclaw-stall-watchdog.timer                                                disabled  enabled
+== failed system/user
+== hermes processes
+3926204 494964 二 12月  1 15:40:12 2026 /home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -m hermes_cli.main --profile default gateway run --quiet --idle-exit
+3927351 18852 二 12月  1 15:40:27 2026 /usr/bin/python3 /mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit --client hermes-local --screenshot-images
+3927352 14028 二 12月  1 15:40:27 2026 /usr/bin/python3 /mnt/c/ai_tools/agent/playwright/pw-mcp-gated --client hermes-local
+3927354  2100 二 12月  1 15:40:27 2026 /bin/sh /home/justin/.hermes/hermes-agent/hermes_cli/process_supervisor.sh 3926204
+3929955  4436 二 12月  1 15:42:19 2026 /bin/bash -c source /home/justin/.claude/shell-snapshots/snapshot-bash-1796109373058-gmcex8.sh 2>/dev/null || true && \builtin shopt -u extglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'M=/mnt/c/ai_projects/workstation_ops/m13; R=$M/runs /usr/bin/python3 $M/run_hermes.py T3_hermes_local $R $R/cwd /home/justin/.local/bin/hermes-local -z "只回覆兩個字：正常" -t terminal --usage-file $R/T3_hermes_local.usage.json >/dev/null /usr/bin/python3 -I -c "import json;d=json.load(open('"'"'$R/T3_hermes_local.run.json'"'"'));print({k:d[k] for k in ('"'"'returncode'"'"','"'"'elapsed_s'"'"','"'"'peak_tree_rss_kib'"'"','"'"'mem_available_kib'"'"')});print('"'"'daemon'"'"',d['"'"'daemon'"'"']['"'"'peak_tree_rss_kib'"'"'],d['"'"'daemon'"'"']['"'"'listening_ports'"'"'])" cat $R/T3_hermes_local.stdout.txt; cat $R/T3_hermes_local.stderr.txt; grep -E '"'"'"(model|provider|completed|api_calls|failed)"'"'"' $R/T3_hermes_local.usage.json bash $M/measure.sh > $M/evidence/T3_after_daemon_running.txt 2>&1 || true echo "== MCP in gateway log"; grep -iE '"'"'mcp'"'"' ~/.hermes/logs/agent.log | awk -v d="2026-12-01 15:3" '"'"'$0>d'"'"' | grep -iE "registered|connected|fail|kwin|web|openclaw|disabled" | cut -c1-260 | head -20 echo "== forbidden activity since start"; grep -hE '"'"'^2026-12-01 (1[5-9]|2)'"'"' ~/.hermes/logs/agent.log ~/.hermes/logs/gateway.log 2>/dev/null | grep -iE '"'"'discord\.|connecting to discord|openclaw|cron job .*(start|running)|Running job|kanban.*(spawn|dispatch)|curator'"'"' | cut -c1-240 | head echo "== jobs"; /usr/bin/python3 -I -c " import json,os;d=json.load(open(os.path.expanduser('"'"'~/.hermes/cron/jobs.json'"'"')));j=d['"'"'jobs'"'"'] if isinstance(d,dict) else d print('"'"'enabled'"'"',sum(x.get('"'"'enabled'"'"',True) for x in j),'"'"'ran_today'"'"',[x['"'"'name'"'"'] for x in j if str(x.get('"'"'last_run_at'"'"','"'"''"'"')).startswith('"'"'2026-12-01'"'"')])" echo "== openclaw diff lines"; find ~/.openclaw -xdev -printf '"'"'%y %m %s %T@ %P\n'"'"' | sort -k5 | diff $M/evidence/openclaw_tree_before.txt - | head echo "== daemon"; ps -eo pid,rss,lstart,cmd | grep -E '"'"'[g]ateway run'"'"' | cut -c1-200; grep -E '"'"'^(MemAvailable)'"'"' /proc/meminfo; date' < /dev/null && pwd -P >| /tmp/claude-81bf-cwd

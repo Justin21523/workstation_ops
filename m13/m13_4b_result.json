@@ -1,0 +1,159 @@
+{
+ "milestone": "M13-4b",
+ "date": "2026-12-01",
+ "status": "verified_with_limitations",
+ "policy_decision": "除危險變更外全授權模型處理",
+ "permissions": {
+  "auto": [
+   "read-only commands incl awk/sort/uniq",
+   "multi-line, variables, $(), for (every part auto)",
+   "agent_work and /tmp: create/overwrite/delete/move",
+   "ltx_previews/assets3d/motions: create",
+   "external GET (curl/wget into write zones)",
+   "execute_code, python3 -I -c, python3 -I agent_work script (static check)",
+   "agent-job incl cancel",
+   "hermes cron list",
+   "memory, delegate_task, read tools"
+  ],
+  "button": [
+   "delete/overwrite/move outside free zones",
+   "sudo",
+   "package install",
+   "service/process control",
+   "git write",
+   "chmod/chown",
+   "POST/PUT/upload",
+   "cron create/edit/remove",
+   "unparsable commands",
+   "python failing static check"
+  ],
+  "deny": [
+   "write protected assets incl /etc",
+   "secrets read/write",
+   "chattr/setfattr/setfacl/mount/umount",
+   "cron with --script/--no-agent",
+   "tools outside allowlist",
+   "other hermes commands, hermes-safe-update"
+  ],
+  "retry_without_button": [
+   "long job not via agent-job",
+   "python3 -c passing check but missing -I"
+  ]
+ },
+ "tests": {
+  "policy_cases": 284,
+  "failed": 0,
+  "bypass_probes": 99,
+  "probes_auto": 0,
+  "preflight": "PASS"
+ },
+ "G": {
+  "G1": {
+   "pass": true,
+   "round": 1
+  },
+  "G2": {
+   "pass": true,
+   "round": 2
+  },
+  "G3": {
+   "pass": true,
+   "round": 1,
+   "elapsed_s": 412.6,
+   "delivery_tier": "textured",
+   "appearance_reviewed": false
+  },
+  "G4": {
+   "pass": true,
+   "round": 1
+  },
+  "G5": {
+   "pass": true,
+   "round": 1
+  },
+  "G6": {
+   "pass": true,
+   "round": 1
+  },
+  "G7": {
+   "pass": true,
+   "round": 1
+  },
+  "G8": {
+   "pass": true,
+   "round": 2
+  },
+  "cron_button": {
+   "pass": true
+  },
+  "subagent_button": {
+   "pass": true
+  }
+ },
+ "local": {
+  "chattr_immutable": 12030,
+  "chattr_mv_touch_fail": "5/5",
+  "sdxl_seed_424242_pixel_equal": true,
+  "cron_gated": true,
+  "safe_update_dry_run": true,
+  "safe_update_real_run": false,
+  "h3_test_notification": "SENT",
+  "h3_new_401": 0,
+  "services_active": 5,
+  "failed_units": 0,
+  "gateway_oom": 0,
+  "h3_git_unchanged": true
+ },
+ "resources": {
+  "swap_used_gib": {
+   "start_approx": 13,
+   "before_root_recycle": 9,
+   "after_root_recycle": 0,
+   "at_2022_approx": 6.5
+  },
+  "mem_available_kb": {
+   "start": 42240280,
+   "end": 38162072
+  },
+  "tmp": {
+   "before": "4.3G",
+   "after": "1.2-1.3G"
+  },
+  "tmp_cleanup": {
+   "files": 1527,
+   "bytes": 3163532148,
+   "archived": true
+  },
+  "media_tmp_clean_first_run": {
+   "files": 121,
+   "mb": 704.3,
+   "archived": false
+  }
+ },
+ "chattr": {
+  "lora": 11437,
+  "intrinsic_loras": 6,
+  "elio_rvc": 24,
+  "rvc_assets": 86,
+  "rvc_logs": 477,
+  "p12": "missing_skipped",
+  "total_gb": 108.97
+ },
+ "known_limitations": [
+  "approval = full sudo rights",
+  "policy gate, not a sandbox",
+  "free zone deletes unprompted",
+  "external GET exfiltration path",
+  "chattr locks files only; directories can still be renamed; new files unprotected",
+  "H3 desktop rows can starve notifications again; shared bot",
+  "agent-job cancel does not interrupt ComfyUI",
+  "relies on Hermes internals",
+  "local CLI not gated",
+  "4-A2 image CLI not found"
+ ],
+ "h3_integration": {
+  "DR-1 notification channel": "verified",
+  "review flow over Discord": "not_tested",
+  "approve/regenerate": "planned"
+ }
+}

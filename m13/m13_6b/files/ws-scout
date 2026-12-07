@@ -1,0 +1,203 @@
+#!/usr/bin/python3
+"""ws-scout (M13-6b): read-only version scouting. Prints one JSON document.
+Sources: GitHub Atom feeds first (releases.atom, tags.atom, commits atom: no API quota); the GitHub API only as a fallback
+(uses GITHUB_TOKEN from ~/.config/ai-secrets/github.env when present, works without); PyPI JSON for vLLM / LanceDB.
+Each item: name, local, local_note, latest, published, url, status, note, source.
+status: same | newer (upstream is newer) | ahead (local newer than the last release) | behind_commits | unknown | not_installed
+Version rules: strip a leading v; llama.cpp compares b<number>; OpenClaw date versions and semantic versions compare as number
+tuples; commit-tracked projects compare the local commit date with the latest upstream commit date."""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+
+HOME = "/home/justin"
+CACHE = "/mnt/c/ai_projects/agent_work/watch/scout_cache.json"
+TTL = 6 * 3600
+STALE = []
+NS = {"a": "http://www.w3.org/2005/Atom"}
+
+
+def token():
+    try:
+        for line in open(f"{HOME}/.config/ai-secrets/github.env"):
+            if line.startswith("GITHUB_TOKEN="):
+                return line.split("=", 1)[1].strip().strip("\"'")
+    except OSError:
+        pass
+    return None
+
+
+def fetch(url, kind):
+    """cached GET; returns text. On failure falls back to the last good answer (STALE)."""
+    try:
+        cache = json.load(open(CACHE))
+    except (OSError, ValueError):
+        cache = {}
+    hit = cache.get(url)
+    if hit and time.time() - hit["t"] < TTL:
+        return hit["d"]
+    headers = {"User-Agent": "ws-scout", "Accept": "application/json" if kind == "json" else "application/atom+xml"}
+    if kind == "api" and token():
+        headers["Authorization"] = f"Bearer {token()}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=25) as r:
+            data = r.read().decode("utf-8", "replace")
+    except Exception:
+        if hit:
+            STALE.append(url)
+            return hit["d"]
+        raise
+    cache[url] = {"t": time.time(), "d": data}
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    json.dump(cache, open(CACHE + ".tmp", "w"))
+    os.replace(CACHE + ".tmp", CACHE)
+    return data
+
+
+def atom(url):
+    root = ET.fromstring(fetch(url, "atom"))
+    out = []
+    for e in root.findall("a:entry", NS):
+        link = e.find("a:link", NS)
+        out.append({"title": (e.findtext("a:title", "", NS) or "").strip(), "updated": (e.findtext("a:updated", "", NS) or "")[:10],
+                    "href": link.get("href") if link is not None else ""})
+    return out
+
+
+def github_latest(repo, mode, tag_re=None):
+    """mode: release | tag | commit -> (version, date, url, source)"""
+    try:
+        if mode == "commit":
+            e = atom(f"https://github.com/{repo}/commits/HEAD.atom")[0]
+            return e["href"].rstrip("/").split("/")[-1][:7], e["updated"], e["href"], "atom:commits"
+        feeds = [("releases.atom", "atom:releases")] if mode == "release" else []
+        feeds.append(("tags.atom", "atom:tags"))
+        for feed, label in feeds:
+            entries = atom(f"https://github.com/{repo}/{feed}")
+            if tag_re:
+                entries = [e for e in entries if re.search(tag_re, e["href"].split("/tag/")[-1])]
+            if entries:
+                if tag_re:   # newest by number, not by feed order
+                    entries.sort(key=lambda e: int(re.search(r"\d+", e["href"].split("/tag/")[-1]).group(0)), reverse=True)
+                e = entries[0]
+                return e["href"].split("/tag/")[-1] or e["title"], e["updated"], e["href"] or f"https://github.com/{repo}", label
+    except Exception:
+        pass
+    try:   # API fallback
+        d = fetch(f"https://api.github.com/repos/{repo}/releases/latest", "api")
+        d = d if isinstance(d, dict) else json.loads(d)
+        return d["tag_name"], d["published_at"][:10], d["html_url"], "api:releases"
+    except Exception as exc:
+        return None, None, f"https://github.com/{repo}", f"error:{type(exc).__name__}"
+
+
+def pypi(name):
+    try:
+        d = fetch(f"https://pypi.org/pypi/{name}/json", "json")
+        d = d if isinstance(d, dict) else json.loads(d)   # older cache entries stored parsed JSON
+        v = d["info"]["version"]
+        return v, ((d.get("urls") or [{}])[0].get("upload_time", "") or "")[:10], f"https://pypi.org/project/{name}/", "pypi"
+    except Exception as exc:
+        return None, None, f"https://pypi.org/project/{name}/", f"error:{type(exc).__name__}"
+
+
+def sh(cmd, timeout=30):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL).stdout.strip()
+    except Exception:
+        return ""
+
+
+def pkg_version(pkg):
+    """Is the package really installed anywhere we run Python? (pyenv + every venv under ai_tools)"""
+    pys = [f"{HOME}/.pyenv/shims/python"] + sh(["bash", "-c", "ls /mnt/c/ai_tools/*/venv*/bin/python /mnt/c/ai_tools/*/.venv/bin/python /mnt/c/ai_tools/llm/*/venv*/bin/python 2>/dev/null"]).split()
+    for py in pys:
+        v = sh([py, "-c", f"import importlib.metadata as m;print(m.version('{pkg}'))"])
+        if v and "Error" not in v and "\n" not in v:
+            return v
+    return None
+
+
+def git_commit(path):
+    out = sh(["git", "-C", path, "log", "-1", "--format=%h %cs"])
+    return tuple(out.split()) if out and not out.startswith("fatal") else None
+
+
+def nums(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v or ""))
+
+
+def compare(kind, local, latest):
+    """-> (status, note)"""
+    if latest is None:
+        return "unknown", "抓不到上游版本"
+    if kind == "b":      # llama.cpp
+        a, b = nums(local), nums(latest)
+        return ("same" if a == b else "newer" if b > a else "ahead"), f"b 編號 {local} vs {latest}"
+    la, lb = nums(re.sub(r"^v", "", local)), nums(re.sub(r"^v", "", latest))
+    if not la or not lb:
+        return "unknown", "版本格式無法解析"
+    if la == lb:
+        return "same", ""
+    return ("newer", "上游較新") if lb > la else ("ahead", "本機比上游最新 release 還新（release 頁面可能落後）")
+
+
+def item(name, local, local_note, latest, published, url, source, kind="semver", force_unknown=None):
+    if local is None:
+        status, note = "not_installed", local_note or "本機未安裝"
+    elif force_unknown:
+        status, note = "unknown", force_unknown
+    else:
+        status, note = compare(kind, local, latest)
+    return {"name": name, "local": local, "local_note": local_note, "latest": latest, "published": published, "url": url,
+            "status": status, "note": note, "source": source}
+
+
+def commit_item(name, repo, local_commit, local_note):
+    latest, date, url, src = github_latest(repo, "commit")
+    if not local_commit:
+        return item(name, None, local_note, latest, date, url, f"{repo} ({src})")
+    h, d = local_commit
+    behind = None
+    if date:
+        t = lambda s: time.mktime(time.strptime(s, "%Y-%m-%d"))
+        behind = int((t(date) - t(d)) / 86400)
+    status = "same" if latest and h[:7] == latest[:7] else ("behind_commits" if behind and behind > 0 else "same")
+    return {"name": name, "local": f"{h} ({d})", "local_note": local_note, "latest": f"{latest} ({date})" if latest else None, "published": date, "url": url,
+            "status": status, "note": f"本機 commit 日期比上游最新晚 {behind} 天更新" if behind else "", "source": f"{repo} ({src})"}
+
+
+out = []
+hv = re.search(r"v?(\d+(?:\.\d+)+)", sh([f"{HOME}/.local/bin/hermes", "--version"]).split("\n")[0])
+v, d, u, s = github_latest("NousResearch/hermes-agent", "release")
+out.append(item("Hermes Agent", hv.group(1) if hv else None, "hermes --version", v, d, u, f"NousResearch/hermes-agent ({s})"))
+try:
+    oc = json.load(open("/mnt/c/ai_tools/agent/openclaw/app/node_modules/openclaw/package.json"))["version"]
+except (OSError, ValueError):
+    oc = None
+v, d, u, s = github_latest("openclaw/openclaw", "release")
+out.append(item("OpenClaw", oc, "沙盒內 app 的 package.json（/work/openclaw/app = agent/openclaw/app）", v, d, u, f"openclaw/openclaw ({s})"))
+cv = sh(["git", "-C", "/mnt/c/ai_tools/comfyui-next", "describe", "--tags", "--abbrev=0"]) or None
+v, d, u, s = github_latest("comfyanonymous/ComfyUI", "release")
+out.append(item("ComfyUI", cv, "comfyui-next git tag", v, d, u, f"comfyanonymous/ComfyUI ({s})"))
+lv = re.search(r"version:\s*(\d+)", sh(["/mnt/c/ai_tools/llama.cpp-vulkan-b9235-newglslc-clean/bin/llama-server", "--version"]) + sh(["bash", "-c", "/mnt/c/ai_tools/llama.cpp-vulkan-b9235-newglslc-clean/bin/llama-server --version 2>&1"]))
+v, d, u, s = github_latest("ggml-org/llama.cpp", "tag", r"^b\d+$")
+out.append(item("llama.cpp", f"b{lv.group(1)}" if lv else None, "Vulkan build（llama-server --version）", v, d, u, f"ggml-org/llama.cpp ({s})", kind="b"))
+v, d, u, s = github_latest("vllm-project/vllm", "release")
+out.append(item("vLLM", "0.9.3-radiance", "ai-llm fast profile 的容器 stilldeadcode/vllm-radiance（第三方 fork，版本號與上游不同線）", v, d, u,
+                f"vllm-project/vllm ({s})", force_unknown="本機是 radiance fork 的 0.9.3，與上游 vllm 版本號不可直接比較"))
+ldb = pkg_version("lancedb")
+v, d, u, s = pypi("lancedb")
+out.append(item("LanceDB", ldb, "已檢查 pyenv 與 ai_tools 各 venv：" + ("有安裝" if ldb else "都沒有安裝"), v, d, u, s))
+out.append(commit_item("LTX（ComfyUI-LTXVideo 節點）", "Lightricks/ComfyUI-LTXVideo", git_commit("/mnt/c/ai_tools/comfyui/custom_nodes/ComfyUI-LTXVideo"), "ComfyUI custom_nodes 的 git commit"))
+out.append(commit_item("TRELLIS", "microsoft/TRELLIS", None, "本機沒有 TRELLIS 的 git clone（3D 流程用 ComfyUI workflow／其他生成器）"))
+out.append(commit_item("Qwen-Image", "QwenLM/Qwen-Image", None, "本機沒有原始碼 clone（只使用模型權重）"))
+out.append(commit_item("Qwen3", "QwenLM/Qwen3", None, "本機沒有原始碼 clone（只使用模型權重）"))
+json.dump({"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "cached_fallback_used": STALE,
+           "hardware_roles": "R9700 專跑 LLM（ai-llm 8080）；RTX 5080 跑 ComfyUI／H3／3D，不跑 LLM；3090 尚未到位", "items": out}, sys.stdout, ensure_ascii=False, indent=1)
+print()

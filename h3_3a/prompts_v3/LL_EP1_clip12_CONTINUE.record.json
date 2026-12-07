@@ -1,0 +1,55 @@
+{
+ "compiler_version": "v3-proto-2",
+ "mode": "CONTINUE",
+ "frames": 124,
+ "split_required": false,
+ "content_seconds": 3.55,
+ "clip_duration_value": 5.1667,
+ "output_frames": 102,
+ "ref_images": [
+  "s1",
+  "s2"
+ ],
+ "ref_audios": [
+  "s1"
+ ],
+ "empty_scene": false,
+ "description_words": 300,
+ "log": [
+  {
+   "field": "continuity",
+   "dropped": "Continues directly from clip 11.",
+   "reason": "planning prose"
+  },
+  {
+   "field": "actions",
+   "dropped": "He speaks with genuine excitement, launching into a new detail without pausing for a response.",
+   "reason": "speech clause"
+  },
+  {
+   "field": "actions",
+   "dropped": "He does not interrupt or challenge",
+   "reason": "negation"
+  },
+  {
+   "field": "actions",
+   "dropped": "he simply absorbs the words while remaining outside the excitement.",
+   "reason": "speech clause"
+  },
+  {
+   "field": "ending_state",
+   "rewritten": "Luca continues walking and talking, unaware of the shift.",
+   "to": "Luca continues walking"
+  },
+  {
+   "field": "audio",
+   "dropped": "Luca speaks clearly and quickly.",
+   "reason": "speech clause"
+  },
+  {
+   "field": "audio",
+   "dropped": "Alberto remains silent with closed lips, offering only a soft exhale or breath sound as he nods.",
+   "reason": "planning prose"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "n": 5,
+ "q": "ws-watch 的告警門檻有哪些：MemAvailable、swap、磁碟用量與 GPU 溫度？",
+ "t_start": 1796639481.8512897,
+ "t_end": 1796639511.3504045,
+ "rc": 0,
+ "answer": "ws-watch 的告警門檻（原始碼 `/mnt/c/ai_tools/agent/ws-watch` 第 37–38 行的常數，逐字照抄）：\n\n```\nMEM_MIN_GIB, SWAP_MAX_GIB, DISK_MAX_PCT = 12, 12, 90\nGPU_LIMITS = {\"r9700\": {\"edge\": 85, \"hotspot\": 100}, \"rtx5080\": {\"edge\": 85, \"hotspot\": None}}\n```\n\n整理：\n\n- MemAvailable：低於 12 GiB 告警（`m < 12`）\n- Swap 已用量：超過 12 GiB 告警（`s > 12`）。另外 swap > 12 GiB 時 ws-watch 每天最多呼叫一次 `ws-swap-recycle` 自動回收並通知（回收條件本身是 MemAvailable > 30 GiB、ComfyUI 沒在渲染）\n- 磁碟用量：超過 90% 告警，監控三個掛載點：`/`、`/mnt/c`、`/mnt/backup6tb`（讀不到掛載也算異常）\n- GPU 溫度：\n  - R9700：edge ≥ 85°C、hotspot ≥ 100°C\n  - RTX 5080：edge ≥ 85°C、hotspot 不設門檻（None）\n  - 讀不到 GPU 資料也會告警\n\n補充：服務掛掉（service）與背景工作失敗（failed）這類項目要連續 2 輪異常才告警，避免重啟誤報；告警只在「變壞」與「恢復」時私訊，timer 每 5 分鐘跑一次。\n\n查法說明：先依規則用 RAG 關鍵字查 `ws-watch`（有結果，但只提到 swap 12 GiB），其餘門檻是直接讀原始碼常數與 `evaluate()` 確認的。\n",
+ "stderr_tail": ""
+}

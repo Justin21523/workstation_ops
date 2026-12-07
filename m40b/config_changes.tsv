@@ -1,0 +1,22 @@
+設定檔	要改的內容	舊值	新值	原因
+/home/justin/.config/systemd/user/ai-llm-q6.service	-m	/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K.gguf	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/Qwen3.8-27B-UD-Q6_K.gguf	模型搬遷
+/home/justin/.config/systemd/user/ai-llm-q6.service.d/tune.conf	-m	（同上）	（同上）	模型搬遷
+/home/justin/.config/systemd/user/ai-llm-fast.service	podman -v :/model	/mnt/c/ai_models/language/llm/PROFILE_V/Qwen3.8-27B-int4-AutoRound	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/int4-autoround	模型搬遷
+/home/justin/.config/systemd/user/ai-llm-fast.service	podman -v :/draft	/mnt/c/ai_models/language/llm/PROFILE_V/Qwen3.8-27B-DFlash2-W4A16	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-dflash2-1.0/w4a16	模型搬遷
+/home/justin/.config/systemd/user/ai-llm-fast.service	podman -v 3 個 vLLM patch	/mnt/c/ai_projects/ai_workstation_migration/phase_v0_.../patches/...	/mnt/c/ai_tools/llm/vllm-radiance-patches/...	提升到 ai_tools
+/home/justin/.config/systemd/user/ai-llm-fast.service	podman -v :/cache	/mnt/c/ai_models/language/llm/PROFILE_V/cache	不改	執行期快取原地保留
+/home/justin/.config/systemd/user/ai-llm-iq3s.service	WorkingDirectory	.../benchmarks/p12/p12_16o/strata_src_v2	/mnt/c/ai_tools/llm/strata/strata_src_v2	提升到 ai_tools
+/home/justin/.config/systemd/user/ai-llm-iq3s-max.service	WorkingDirectory	（同上）	（同上）	提升到 ai_tools
+/home/justin/.config/systemd/user/ai-llm-iq3s(.max).service	ExecStart venv_strata python／LD_LIBRARY_PATH	ai_workstation_migration/.../venv_strata	不改	venv 不搬
+/mnt/c/ai_tools/ai-llm/strata_iq3s.json	--native、--ple-gguf	/mnt/c/ai_models/language/llm/Qwen3.8-Flash-Next/GSQ-RCO/IQ3_S/...	/mnt/c/ai_models/llm/qwen/qwen3.8-flash-next-1.0/gsq-rco-iq3-s/...	模型搬遷
+/mnt/c/ai_tools/ai-llm/strata_iq3s.json	--expert-profile	ai_workstation_migration/.../strata_src/data/expert-profile.bin	/mnt/c/ai_tools/llm/strata/data/expert-profile.bin	提升到 ai_tools
+/mnt/c/ai_tools/ai-llm/strata_iq3s.json	cwd	.../benchmarks/p12/p12_16o/strata_src_v2	/mnt/c/ai_tools/llm/strata/strata_src_v2	提升到 ai_tools
+/mnt/c/ai_tools/ai-llm/strata_iq3s_max.json	--native、--ple-gguf、--expert-profile、cwd	（同 strata_iq3s.json）	（同上）	模型搬遷＋提升
+/mnt/c/ai_tools/ai-llm/ai-llm	不改	—	—	腳本內沒有模型或紀錄目錄路徑（grep 0 筆）
+/home/justin/.config/systemd/user/r9700-sensor-watchdog.service	ExecStart 腳本路徑	.../benchmarks/p12/r9700_watchdog.py	/mnt/c/ai_tools/ops/r9700-watchdog/r9700_watchdog.py	提升到 ai_tools
+/home/justin/.config/systemd/user/adaptive-resource-guardian.service	ExecStart 腳本路徑	ai_workstation_migration/results/.../adaptive_resource_guardian.py	/mnt/c/ai_tools/ops/guardian/adaptive_resource_guardian.py	提升到 ai_tools
+/mnt/c/ai_tools/power/ai-power-sweep	P12 常數（h3_clip 模式 cwd）	.../benchmarks/p12	/mnt/c/ai_tools/power/h3bench	提升到 ai_tools
+/mnt/c/ai_tools/workstation-agent/config/llm_profiles.json	Q6 gguf 路徑	/mnt/c/ai_models/language/llm/Qwen3.8-27B-GGUF/...	/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/...	模型搬遷（PAITON_PROD 路徑不變）
+/mnt/c/ai_models/language/llm/RADIANCE_R9700_REFERENCE/（2 個 symlink）	symlink 目標	PROFILE_V/...	llm/qwen/... 新路徑	模型搬遷
+/mnt/c/ai_tools/comfyui/extra_model_paths.yaml	不改	—	—	相容 symlink 讓清單名稱不變
+h3-studio 設定與 DB	不改	—	—	規則：走相容 symlink

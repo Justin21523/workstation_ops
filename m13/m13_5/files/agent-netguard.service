@@ -1,0 +1,14 @@
+[Unit]
+Description=nftables guard for user agent (Phase 1-A + M13-5, table inet agent_guard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/agent-guard.nft
+ExecStartPost=-/usr/local/libexec/agent-netguard-lan6
+ExecStop=/usr/sbin/nft delete table inet agent_guard
+
+[Install]
+WantedBy=multi-user.target

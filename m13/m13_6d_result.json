@@ -1,0 +1,70 @@
+{
+ "task": "M13-6d",
+ "date": "2026-12-02",
+ "versions": {
+  "hermes": {
+   "before": "0.23.5",
+   "after": "0.23.6",
+   "rollback_triggered": "once (timeout), then success"
+  },
+  "openclaw": {
+   "before": "2026.11.13",
+   "after": "2026.12.1",
+   "rollback_triggered": "auto-revert fired on false-negative check; old build refused state schema 41; resolved by forward switch"
+  },
+  "comfyui": {
+   "before": "v0.46.2",
+   "after": "v0.47.1",
+   "rollback_triggered": false,
+   "local_h3_overlay_needed": false
+  }
+ },
+ "regression": {
+  "sdxl": "6/6 bit-identical",
+  "h3_clip_s": {
+   "cold": 100.24,
+   "warm": 91.39,
+   "limit": 97.97
+  },
+  "ltx": {
+   "1280x704_s": 49.0,
+   "1024x576_s": 32.7,
+   "black_frames": 0
+  },
+  "img_gen_s": {
+   "flux": 7.5,
+   "qwen": 13.5,
+   "qwen_turbo": 5.6,
+   "transparent": 4.2
+  },
+  "asset3d_score": {
+   "before": 251.96,
+   "after": 252.1
+  },
+  "mem_available_min_gib": 32.95,
+  "vram_peak_mib": 15408,
+  "oom": 0
+ },
+ "chattr": {
+  "unlocked_before": 2999,
+  "location": "RVC/logs, RVC/assets",
+  "newly_locked": 1426,
+  "unlocked_by_design": "npy, logs, tensorboard, assets metadata"
+ },
+ "h3_cleanup": {
+  "episodes": "EP8-EP11",
+  "action": "archived (DELETE returned 409)",
+  "db_backup": "/mnt/backup6tb/m13_6d_h3db/project_20261202_160934.db",
+  "integrity": "ok"
+ },
+ "h3_integration": {
+  "warm_render_s": 91.39,
+  "cold_render_s": 100.24,
+  "official_nodes_file_ok": true
+ },
+ "pending": [
+  "U1/U2 phone check",
+  "O2 live 33/33 re-run",
+  "stale openclaw_upgrade dirs cleanup"
+ ]
+}

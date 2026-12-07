@@ -1,0 +1,132 @@
+#!/usr/bin/python3
+"""openclaw-audit (root service): copy OpenClaw's tool calls into agent_audit/openclaw_YYYYMMDD.jsonl.
+
+The transcripts live in the sandbox's own database, so they are read with the privileges of user agent only;
+the audit file is created and written by root, so nothing in the sandbox can change what was recorded.
+  openclaw-audit            run forever
+  openclaw-audit --once     one pass
+  openclaw-audit --skip     mark everything that exists now as already copied"""
+import datetime
+import glob
+import json
+import os
+import pwd
+import re
+import sqlite3
+import sys
+import time
+
+AGENTS = "/mnt/c/ai_projects/agent_work/openclaw/state/agents"
+AUDIT = "/mnt/c/ai_projects/agent_audit"
+STATE = "/var/lib/openclaw-audit/offsets.json"
+AGENT = pwd.getpwnam("agent")
+SECRET = re.compile(r"(?i)((?:token|api_?key|secret|password|authorization|cookie)[\"']?\s*[:=]\s*(?:bearer\s+)?[\"']?)[^\s\"',}&]+"
+                    r"|[MNO][A-Za-z0-9_-]{23,}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{16,}|hf_[A-Za-z0-9]{20,}")
+
+
+def clean(value, limit):
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
+    return SECRET.sub(lambda m: (m.group(1) or "") + "***", text)[:limit]
+
+
+def record(session, event):
+    message = event.get("message") or {}
+    stamp = event.get("timestamp") or datetime.datetime.now(datetime.timezone.utc).isoformat()
+    base = {"ts": stamp, "platform": "openclaw", "session": session, "event_id": event.get("id")}
+    if message.get("role") == "assistant":
+        for part in message.get("content") or []:
+            if isinstance(part, dict) and part.get("type") == "toolCall":
+                yield {**base, "kind": "call", "call_id": part.get("id"), "tool": part.get("name"),
+                       "args": clean(part.get("arguments"), 600), "tier": "sandbox", "decision": "auto"}
+    elif message.get("role") == "toolResult":
+        details = message.get("details") or {}
+        text = " ".join(p.get("text", "") for p in message.get("content") or [] if isinstance(p, dict))
+        yield {**base, "kind": "result", "call_id": message.get("toolCallId"), "tool": message.get("toolName"),
+               "ok": not message.get("isError"), "exit_code": details.get("exitCode"), "output": clean(text, 300)}
+
+
+def read_new(offsets):
+    """Runs with the agent user's privileges. -> (records, new offsets)"""
+    found, new = [], dict(offsets)
+    for path in sorted(glob.glob(f"{AGENTS}/*/agent/openclaw-agent.sqlite")):
+        try:
+            db = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5)
+            top = db.execute("select coalesce(max(rowid),0) from transcript_events").fetchone()[0]
+            last = new.get(path, 0)
+            if top < last:      # database replaced
+                last = 0
+            rows = db.execute("select rowid, session_id, event_json, event_zstd from transcript_events "
+                              "where rowid > ? order by rowid limit 1000", (last,)).fetchall()
+            db.close()
+        except sqlite3.Error as exc:
+            print(f"cannot read {path}: {exc}", flush=True)
+            continue
+        for rowid, session, text, packed in rows:
+            try:
+                if text is None and packed is not None:
+                    from compression import zstd
+                    text = zstd.decompress(packed).decode()
+                found += list(record(session, json.loads(text)))
+            except Exception as exc:
+                found.append({"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(), "platform": "openclaw",
+                              "session": session, "kind": "unreadable", "rowid": rowid, "error": type(exc).__name__})
+            last = rowid
+        new[path] = last
+    return found, new
+
+
+def append(records):
+    """Runs as root."""
+    now = datetime.datetime.now()
+    path = f"{AUDIT}/openclaw_{now:%Y%m%d}.jsonl"
+    flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW
+    if os.path.lexists(path) and (os.path.islink(path) or os.lstat(path).st_uid != 0):
+        os.rename(path, f"{path}.untrusted.{int(time.time())}")   # someone else created it: set it aside
+    fd = os.open(path, flags, 0o644)
+    try:
+        os.fchmod(fd, 0o644)
+        os.write(fd, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records).encode())
+    finally:
+        os.close(fd)
+
+
+def pass_once(offsets, write=True):
+    os.setegid(AGENT.pw_gid)
+    os.seteuid(AGENT.pw_uid)
+    try:
+        records, new = read_new(offsets)
+    finally:
+        os.seteuid(0)
+        os.setegid(0)
+    if records and write:
+        append(records)
+    if new != offsets:
+        os.makedirs(os.path.dirname(STATE), mode=0o700, exist_ok=True)
+        with open(STATE + ".tmp", "w") as f:
+            json.dump(new, f)
+        os.replace(STATE + ".tmp", STATE)
+    return new
+
+
+def main():
+    os.setgroups([])
+    try:
+        with open(STATE) as f:
+            offsets = json.load(f)
+    except (OSError, ValueError):
+        offsets = {}
+    if sys.argv[1:] == ["--skip"]:
+        while True:
+            new = pass_once(offsets, write=False)
+            if new == offsets:
+                return
+            offsets = new
+    while True:
+        offsets = pass_once(offsets)
+        if sys.argv[1:] == ["--once"]:
+            return
+        time.sleep(2)
+
+
+if __name__ == "__main__":
+    main()

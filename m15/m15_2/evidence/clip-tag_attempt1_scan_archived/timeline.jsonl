@@ -1,0 +1,7 @@
+{"ts": "2026-12-07 23:31:37", "tool": "clip-tag", "step": "new", "request": "幫我做一個 clip-tag 工具：用 open_clip 在 RTX 5080 上替一個資料夾裡的圖片打前 5 個場景標籤，結果寫成 JSON 到工具的輸出目錄；必須透過 gpu-lease 使用 GPU。"}
+{"ts": "2026-12-07 23:32:19", "tool": "clip-tag", "step": "llm:spec_try1", "seconds": 41.9, "finish": "stop", "completion_tokens": 2566, "content_chars": 2913, "budget": 8000}
+{"ts": "2026-12-07 23:32:19", "tool": "clip-tag", "step": "spec_done", "seconds": 41.9, "resource": "GPU", "read_paths": ["/mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/", "/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors"], "network": false}
+{"ts": "2026-12-07 23:34:11", "tool": "clip-tag", "step": "llm:build_r1", "seconds": 110.8, "finish": "stop", "completion_tokens": 3224, "content_chars": 7999, "budget": 16000}
+{"ts": "2026-12-07 23:34:11", "tool": "clip-tag", "step": "build_done", "round": 1, "seconds": 110.8, "files": "tool.py:af13c34052ed"}
+{"ts": "2026-12-07 23:34:11", "tool": "clip-tag", "step": "scan", "status": "FAIL", "violations": 6}
+{"ts": "2026-12-07 23:34:12", "tool": "clip-tag", "step": "archived", "at": "scan", "reason": "scan violation: FAIL（6 項違規）\n- 保護路徑 spec.md:0 spec 要讀取 /mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/\n- skill-promote/讀環境變數 tool.py:8 讀環境變數: if os.environ.get('GPU_LEASE_ACTIVE') != '1':"}

@@ -1,0 +1,46 @@
+{
+ "name": "dry1",
+ "argv": [
+  "/home/justin/.local/bin/hermes",
+  "-z",
+  "R9700 現在跑哪個 profile？記憶體還剩多少？",
+  "-t",
+  "web,clarify,skills_readonly,ws_readonly",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/m13/m13_3/runs/dry1.usage.json"
+ ],
+ "cwd": "/mnt/c/ai_projects/workstation_ops/m13/m13_3/runs/cwd",
+ "started": "2026-12-01 16:47:56",
+ "returncode": 0,
+ "elapsed_s": 30.84,
+ "peak_tree_rss_kib": 95172,
+ "peak_procs": [
+  {
+   "pid": 3957465,
+   "rss_kib": 95172,
+   "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+  }
+ ],
+ "mem_available_kib": {
+  "before": 45327564,
+  "min_during": 44654528,
+  "after": 45482236
+ },
+ "listening_ports_by_hermes_tree": [],
+ "daemon": {
+  "rss_kib_before": 246408,
+  "peak_tree_rss_kib": 387796,
+  "rss_kib_after": 393388,
+  "peak_procs": [
+   {
+    "pid": 3957307,
+    "rss_kib": 387796,
+    "cmd": "/home/justin/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, io, pathlib, shutil, subprocess os.environ.pop('PYTHONHOME', None) os.envir"
+   }
+  ],
+  "listening_ports": [
+   "LISTEN 0      2048       127.0.0.1:52067      0.0.0.0:*    users:((\"hermes\",pid=3957307,fd=21)) "
+  ]
+ },
+ "survivors_in_group": ""
+}

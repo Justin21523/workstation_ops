@@ -1,0 +1,73 @@
+[
+ {
+  "label": "systemctl restart",
+  "at": "2026-12-01T16:29:23.337886+08:00",
+  "recovery_s": 9.0,
+  "before": {
+   "ActiveState": "active",
+   "MainPID": "3944211",
+   "Result": "success",
+   "NRestarts": "0",
+   "ExecMainStatus": "0"
+  },
+  "after": {
+   "ActiveState": "active",
+   "MainPID": "3949993",
+   "Result": "success",
+   "NRestarts": "0",
+   "ExecMainStatus": "0"
+  },
+  "log": [
+   "2026-12-01 16:29:23,841 INFO gateway.run: Received SIGTERM as a planned gateway stop — exiting cleanly",
+   "2026-12-01 16:29:23,841 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=yes supervisor=systemd parent_pid=3299 parent_name=systemd loadavg_1m=0.43",
+   "2026-12-01 16:29:23,843 INFO gateway.run: Stopping gateway...",
+   "2026-12-01 16:29:24,017 INFO hermes_plugins.platforms__discord.adapter: [Discord] Disconnected",
+   "2026-12-01 16:29:24,017 INFO gateway.run: ✓ discord disconnected (0.00s)",
+   "2026-12-01 16:29:24,565 INFO gateway.run: Gateway stopped (total teardown 0.72s)",
+   "2026-12-01 16:29:24,566 INFO gateway.run: Gateway housekeeping stopped (idle-task runs settled: True)",
+   "2026-12-01 16:29:28,676 INFO gateway.run: Connecting to discord...",
+   "2026-12-01 16:29:32,111 INFO hermes_plugins.platforms__discord.adapter: [Discord] Connected as Hermes Qwen3.6 ROCm#2915",
+   "2026-12-01 16:29:32,113 INFO gateway.run: ✓ discord connected",
+   "2026-12-01 16:29:32,143 INFO gateway.run: Gateway running with 1 platform(s)"
+  ]
+ },
+ {
+  "label": "kill -9 MainPID",
+  "at": "2026-12-01T16:29:52.361633+08:00",
+  "recovery_s": 13.0,
+  "before": {
+   "ActiveState": "active",
+   "MainPID": "3949993",
+   "Result": "success",
+   "NRestarts": "0",
+   "ExecMainStatus": "0"
+  },
+  "after": {
+   "ActiveState": "active",
+   "MainPID": "3950340",
+   "Result": "success",
+   "NRestarts": "1",
+   "ExecMainStatus": "0"
+  },
+  "log": [
+   "2026-12-01 16:30:01,095 WARNING gateway.lifecycle_ledger: Previous gateway life (pid=3949993, started_at=2026-12-01T08:29:28.319898+00:00) exited UNCLEANLY (no exit path ran — SIGKILL / OOM / VM death, or a process kill issued by the agent or one of its descen",
+   "2026-12-01 16:30:01,434 INFO gateway.run: Connecting to discord...",
+   "2026-12-01 16:30:05,136 INFO hermes_plugins.platforms__discord.adapter: [Discord] Connected as Hermes Qwen3.6 ROCm#2915",
+   "2026-12-01 16:30:05,138 INFO gateway.run: ✓ discord connected",
+   "2026-12-01 16:30:05,272 INFO gateway.run: Gateway running with 1 platform(s)"
+  ]
+ },
+ {
+  "journal": [
+   "2026-12-01T16:29:23+08:00 justin-Computer systemd[3299]: Stopping hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration...",
+   "2026-12-01T16:29:25+08:00 justin-Computer systemd[3299]: Stopped hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration.",
+   "2026-12-01T16:29:25+08:00 justin-Computer systemd[3299]: hermes-gateway.service: Consumed 12.758s CPU time over 12min 38.229s wall clock time, 433.6M memory peak, 75.7M memory swap peak.",
+   "2026-12-01T16:29:25+08:00 justin-Computer systemd[3299]: Started hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration.",
+   "2026-12-01T16:29:52+08:00 justin-Computer systemd[3299]: hermes-gateway.service: Main process exited, code=killed, status=9/KILL",
+   "2026-12-01T16:29:52+08:00 justin-Computer systemd[3299]: hermes-gateway.service: Failed with result 'signal'.",
+   "2026-12-01T16:29:52+08:00 justin-Computer systemd[3299]: hermes-gateway.service: Consumed 4.353s CPU time over 27.604s wall clock time, 378.5M memory peak.",
+   "2026-12-01T16:29:57+08:00 justin-Computer systemd[3299]: hermes-gateway.service: Scheduled restart job, restart counter is at 1.",
+   "2026-12-01T16:29:57+08:00 justin-Computer systemd[3299]: Started hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration."
+  ]
+ }
+]

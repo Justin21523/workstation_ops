@@ -1,0 +1,790 @@
+{
+ "task": "H3-3b2 (continued)",
+ "date": "2026-12-04",
+ "status": "COMPLETE_GATES_NOT_ALL_MET",
+ "renders": 75,
+ "render_cap": 100,
+ "oom": 0,
+ "gates": {
+  "D1_D4_voice_ge_95pct": "PASS",
+  "all_text_pass": "FAIL",
+  "previews_no_obvious_break": "PARTIAL",
+  "D6_no_near_person": "PASS_AFTER_REROLL",
+  "D7_laugh_present_not_spoken": "UNDETERMINED_NEEDS_LISTENING",
+  "switch_off_unchanged": "PASS"
+ },
+ "D1_D4_voice": {
+  "before": {
+   "total": 40,
+   "ok": 40,
+   "PASS": 40,
+   "short": 8
+  },
+  "after": {
+   "total": 40,
+   "ok": 40,
+   "PASS": 40,
+   "short": 8
+  },
+  "margin_min_median": [
+   0.313,
+   0.509
+  ],
+  "threshold": 0.186
+ },
+ "groups": {
+  "D1": {
+   "clips": 16,
+   "renders": 16,
+   "rerolls": 0,
+   "text_before": {
+    "PASS": 16
+   },
+   "text_after": {
+    "PASS": 16
+   },
+   "voice_lines_before": {
+    "total": 16,
+    "ok": 16,
+    "PASS": 16
+   },
+   "voice_lines_after": {
+    "total": 16,
+    "ok": 16,
+    "PASS": 16
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": []
+  },
+  "D2": {
+   "clips": 8,
+   "renders": 17,
+   "rerolls": 9,
+   "text_before": {
+    "PASS": 4,
+    "FAIL": 4
+   },
+   "text_after": {
+    "PASS": 4,
+    "FAIL": 4
+   },
+   "voice_lines_before": {
+    "total": 4,
+    "ok": 4,
+    "PASS": 4,
+    "short": 4
+   },
+   "voice_lines_after": {
+    "total": 4,
+    "ok": 4,
+    "PASS": 4,
+    "short": 4
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": [
+    {
+     "label": "D2_94001_2",
+     "text": "FAIL",
+     "voice": "human_review",
+     "asr": "Wow",
+     "lines": [
+      [
+       "s1",
+       "Really? Wow."
+      ]
+     ],
+     "turns": [
+      [
+       "luca",
+       "human_review",
+       0.043,
+       0.94
+      ]
+     ]
+    },
+    {
+     "label": "D2_94002_2",
+     "text": "FAIL",
+     "voice": "human_review",
+     "asr": "Wow.",
+     "lines": [
+      [
+       "s1",
+       "Really? Wow."
+      ]
+     ],
+     "turns": [
+      [
+       "luca",
+       "human_review",
+       -0.027,
+       0.82
+      ]
+     ]
+    },
+    {
+     "label": "D2_94003_2",
+     "text": "FAIL",
+     "voice": "human_review",
+     "asr": "Wow",
+     "lines": [
+      [
+       "s1",
+       "Really? Wow."
+      ]
+     ],
+     "turns": [
+      [
+       "luca",
+       "human_review",
+       0.081,
+       0.58
+      ]
+     ]
+    },
+    {
+     "label": "D2_94004_2",
+     "text": "FAIL",
+     "voice": "human_review",
+     "asr": "Wow",
+     "lines": [
+      [
+       "s1",
+       "Really? Wow."
+      ]
+     ],
+     "turns": [
+      [
+       "luca",
+       "human_review",
+       0.18,
+       0.54
+      ]
+     ]
+    }
+   ]
+  },
+  "D3": {
+   "clips": 12,
+   "renders": 12,
+   "rerolls": 0,
+   "text_before": {
+    "PASS": 12
+   },
+   "text_after": {
+    "PASS": 12
+   },
+   "voice_lines_before": {
+    "short": 4,
+    "total": 8,
+    "ok": 8,
+    "PASS": 8
+   },
+   "voice_lines_after": {
+    "short": 4,
+    "total": 8,
+    "ok": 8,
+    "PASS": 8
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": []
+  },
+  "D4": {
+   "clips": 12,
+   "renders": 12,
+   "rerolls": 0,
+   "text_before": {
+    "PASS": 10,
+    "WARN": 2
+   },
+   "text_after": {
+    "PASS": 10,
+    "WARN": 2
+   },
+   "voice_lines_before": {
+    "total": 12,
+    "ok": 12,
+    "PASS": 12
+   },
+   "voice_lines_after": {
+    "total": 12,
+    "ok": 12,
+    "PASS": 12
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": [
+    {
+     "label": "D4_94002_3",
+     "text": "WARN",
+     "voice": "PASS",
+     "asr": "for a moment and turned around. I think it likes this harbor.",
+     "lines": [
+      [
+       "s1",
+       "It floated for a moment and turned around. I think it likes this harbor."
+      ]
+     ],
+     "turns": [
+      [
+       "luca",
+       "PASS",
+       0.486,
+       3.8
+      ]
+     ]
+    },
+    {
+     "label": "D4_94004_2",
+     "text": "WARN",
+     "voice": "PASS",
+     "asr": "with a wet cloth then I pushed it gently into the water",
+     "lines": [
+      [
+       "s1",
+       "I cleaned it with a wet cloth. Then I pushed it gently into the water."
+      ]
+     ],
+     "turns": [
+      [
+       "luca",
+       "PASS",
+       0.546,
+       3.52
+      ]
+     ]
+    }
+   ]
+  },
+  "D7": {
+   "clips": 4,
+   "renders": 4,
+   "rerolls": 0,
+   "text_before": {
+    "PASS": 4
+   },
+   "text_after": {
+    "PASS": 4
+   },
+   "voice_lines_before": {
+    "total": 4,
+    "ok": 4,
+    "PASS": 4
+   },
+   "voice_lines_after": {
+    "total": 4,
+    "ok": 4,
+    "PASS": 4
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": []
+  },
+  "D5 original": {
+   "clips": 4,
+   "renders": 4,
+   "rerolls": 0,
+   "text_before": {
+    "PASS": 4
+   },
+   "text_after": {
+    "PASS": 4
+   },
+   "voice_lines_before": {
+    "total": 8,
+    "ok": 4,
+    "FAIL_WRONG_VOICE": 4,
+    "PASS": 4
+   },
+   "voice_lines_after": {
+    "total": 8,
+    "ok": 4,
+    "FAIL_WRONG_VOICE": 4,
+    "PASS": 4
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": [
+    {
+     "label": "D5_original_94001",
+     "text": "PASS",
+     "voice": "FAIL",
+     "asr": "I saved this spot just for us. You really waited here all afternoon?",
+     "lines": [
+      [
+       "s2",
+       "I saved this spot just for us."
+      ],
+      [
+       "s1",
+       "You really waited here all afternoon?"
+      ]
+     ],
+     "turns": [
+      [
+       "alberto",
+       "FAIL_WRONG_VOICE",
+       -0.361,
+       1.86
+      ],
+      [
+       "luca",
+       "PASS",
+       0.427,
+       2.32
+      ]
+     ]
+    },
+    {
+     "label": "D5_original_94002",
+     "text": "PASS",
+     "voice": "FAIL",
+     "asr": "I saved this spot just for us. You really waited here all afternoon?",
+     "lines": [
+      [
+       "s2",
+       "I saved this spot just for us."
+      ],
+      [
+       "s1",
+       "You really waited here all afternoon?"
+      ]
+     ],
+     "turns": [
+      [
+       "alberto",
+       "FAIL_WRONG_VOICE",
+       -0.421,
+       1.94
+      ],
+      [
+       "luca",
+       "PASS",
+       0.374,
+       2.0
+      ]
+     ]
+    },
+    {
+     "label": "D5_original_94003",
+     "text": "PASS",
+     "voice": "FAIL",
+     "asr": "I saved this spot just for us. You really waited here all afternoon?",
+     "lines": [
+      [
+       "s2",
+       "I saved this spot just for us."
+      ],
+      [
+       "s1",
+       "You really waited here all afternoon?"
+      ]
+     ],
+     "turns": [
+      [
+       "alberto",
+       "FAIL_WRONG_VOICE",
+       -0.362,
+       1.9
+      ],
+      [
+       "luca",
+       "PASS",
+       0.38,
+       2.1
+      ]
+     ]
+    },
+    {
+     "label": "D5_original_94004",
+     "text": "PASS",
+     "voice": "FAIL",
+     "asr": "I saved this spot just for us. You really waited here all afternoon?",
+     "lines": [
+      [
+       "s2",
+       "I saved this spot just for us."
+      ],
+      [
+       "s1",
+       "You really waited here all afternoon?"
+      ]
+     ],
+     "turns": [
+      [
+       "alberto",
+       "FAIL_WRONG_VOICE",
+       -0.456,
+       1.86
+      ],
+      [
+       "luca",
+       "PASS",
+       0.397,
+       2.1
+      ]
+     ]
+    }
+   ]
+  },
+  "D5 profile": {
+   "clips": 4,
+   "renders": 4,
+   "rerolls": 0,
+   "text_before": {
+    "PASS": 4
+   },
+   "text_after": {
+    "PASS": 4
+   },
+   "voice_lines_before": {
+    "total": 8,
+    "ok": 6,
+    "PASS": 6,
+    "FAIL_WRONG_VOICE": 2
+   },
+   "voice_lines_after": {
+    "total": 8,
+    "ok": 6,
+    "PASS": 6,
+    "FAIL_WRONG_VOICE": 2
+   },
+   "people_before": {},
+   "people_after": {},
+   "problems": [
+    {
+     "label": "D5_profile_94002",
+     "text": "PASS",
+     "voice": "FAIL",
+     "asr": "I saved this spot just for us. You really waited here all afternoon?",
+     "lines": [
+      [
+       "s2",
+       "I saved this spot just for us."
+      ],
+      [
+       "s1",
+       "You really waited here all afternoon?"
+      ]
+     ],
+     "turns": [
+      [
+       "alberto",
+       "PASS",
+       0.344,
+       1.98
+      ],
+      [
+       "luca",
+       "FAIL_WRONG_VOICE",
+       -0.033,
+       2.46
+      ]
+     ]
+    },
+    {
+     "label": "D5_profile_94003",
+     "text": "PASS",
+     "voice": "FAIL",
+     "asr": "I saved this spot just for us. You really waited here all afternoon?",
+     "lines": [
+      [
+       "s2",
+       "I saved this spot just for us."
+      ],
+      [
+       "s1",
+       "You really waited here all afternoon?"
+      ]
+     ],
+     "turns": [
+      [
+       "alberto",
+       "PASS",
+       0.371,
+       1.96
+      ],
+      [
+       "luca",
+       "FAIL_WRONG_VOICE",
+       -0.167,
+       2.26
+      ]
+     ]
+    }
+   ]
+  },
+  "D6": {
+   "clips": 4,
+   "renders": 6,
+   "rerolls": 2,
+   "text_before": {
+    "PASS": 4
+   },
+   "text_after": {
+    "PASS": 4
+   },
+   "voice_lines_before": {},
+   "voice_lines_after": {},
+   "people_before": {
+    "WARN": 2,
+    "PASS": 1,
+    "FAIL": 1
+   },
+   "people_after": {
+    "WARN": 3,
+    "PASS": 1
+   },
+   "problems": []
+  }
+ },
+ "word_exact": {
+  "clips": {
+   "START": 20,
+   "SPEAKER_FIX": 24,
+   "CONTINUE": 8
+  },
+  "not_exact": {
+   "SPEAKER_FIX": 5,
+   "CONTINUE": 5
+  },
+  "examples": [
+   [
+    "D1_94004_4",
+    "SPEAKER_FIX",
+    "PASS",
+    [
+     "that",
+     "is",
+     "the"
+    ],
+    [
+     "hat",
+     "is",
+     "the"
+    ]
+   ],
+   [
+    "D2_94001_2",
+    "SPEAKER_FIX",
+    "FAIL",
+    [
+     "really",
+     "wow"
+    ],
+    [
+     "wow"
+    ]
+   ],
+   [
+    "D2_94002_2",
+    "SPEAKER_FIX",
+    "FAIL",
+    [
+     "really",
+     "wow"
+    ],
+    [
+     "wow"
+    ]
+   ],
+   [
+    "D2_94003_2",
+    "SPEAKER_FIX",
+    "FAIL",
+    [
+     "really",
+     "wow"
+    ],
+    [
+     "wow"
+    ]
+   ],
+   [
+    "D2_94004_2",
+    "SPEAKER_FIX",
+    "FAIL",
+    [
+     "really",
+     "wow"
+    ],
+    [
+     "wow"
+    ]
+   ],
+   [
+    "D4_94001_2",
+    "CONTINUE",
+    "PASS",
+    [
+     "i",
+     "cleaned",
+     "it"
+    ],
+    [
+     "it",
+     "with",
+     "a"
+    ]
+   ],
+   [
+    "D4_94002_2",
+    "CONTINUE",
+    "PASS",
+    [
+     "i",
+     "cleaned",
+     "it"
+    ],
+    [
+     "cleaned",
+     "it",
+     "with"
+    ]
+   ],
+   [
+    "D4_94002_3",
+    "CONTINUE",
+    "WARN",
+    [
+     "it",
+     "floated",
+     "for"
+    ],
+    [
+     "for",
+     "a",
+     "moment"
+    ]
+   ],
+   [
+    "D4_94003_2",
+    "CONTINUE",
+    "PASS",
+    [
+     "i",
+     "cleaned",
+     "it"
+    ],
+    [
+     "cleaned",
+     "it",
+     "with"
+    ]
+   ],
+   [
+    "D4_94004_2",
+    "CONTINUE",
+    "WARN",
+    [
+     "i",
+     "cleaned",
+     "it"
+    ],
+    [
+     "with",
+     "a",
+     "wet"
+    ]
+   ]
+  ]
+ },
+ "laugh": {
+  "D7_94001_1": {
+   "seconds": 4.48,
+   "line_end": 1.76,
+   "loud_after_line_s": 0.66,
+   "from": 1.86,
+   "to": 3.08,
+   "trim_end": 3.548,
+   "similarity": {
+    "luca": 0.04,
+    "alberto": -0.01
+   },
+   "pitch": 367.9,
+   "asr": ""
+  },
+  "D7_94002_1": {
+   "seconds": 4.48,
+   "line_end": 1.86,
+   "loud_after_line_s": 0.66,
+   "from": 1.96,
+   "to": 3.42,
+   "trim_end": 3.868,
+   "similarity": {
+    "luca": 0.04,
+    "alberto": -0.04
+   },
+   "pitch": 355.6,
+   "asr": ""
+  },
+  "D7_94003_1": {
+   "seconds": 4.48,
+   "line_end": 1.98,
+   "loud_after_line_s": 0.6,
+   "from": 2.08,
+   "to": 3.38,
+   "trim_end": 3.836,
+   "similarity": {
+    "luca": 0.17,
+    "alberto": 0.0
+   },
+   "pitch": 355.6,
+   "asr": ""
+  },
+  "D7_94004_1": {
+   "seconds": 4.48,
+   "line_end": 1.88,
+   "loud_after_line_s": 0.64,
+   "from": 1.98,
+   "to": 3.14,
+   "trim_end": 3.612,
+   "similarity": {
+    "luca": 0.17,
+    "alberto": 0.06
+   },
+   "pitch": 372.1,
+   "asr": "I don't know, I don't know, I don't know."
+  }
+ },
+ "model_licenses": {
+  "bs_roformer (model_bs_roformer_ep_317_sdr_12.9755.ckpt)": {
+   "license": "no explicit license found",
+   "noncommercial_or_unverified": true,
+   "used_for": "Alberto cleaned reference"
+  },
+  "htdemucs_ft": {
+   "license": "MIT code/weights; trained on research-only MUSDB18-HQ",
+   "noncommercial_or_unverified": true,
+   "used_for": "comparison only"
+  },
+  "speechbrain ECAPA voxceleb": {
+   "license": "Apache-2.0",
+   "noncommercial_or_unverified": false
+  },
+  "faster-whisper large-v3": {
+   "license": "MIT",
+   "noncommercial_or_unverified": false
+  },
+  "pyannote community-1": {
+   "license": "CC-BY-4.0",
+   "noncommercial_or_unverified": false
+  }
+ },
+ "contains_noncommercial_or_unverified_components": true,
+ "patches": [
+  "h3_3b2_v32",
+  "h3_3b2_fix1",
+  "h3_3b2_fix2",
+  "h3_3b2_fix3"
+ ],
+ "db_revision": "h7i8j9k0l1m2",
+ "db_backup": "/mnt/backup6tb/h3_3b2_predb_20261204_132918",
+ "global_switch": "off",
+ "committed": false,
+ "test_episodes_archived": 26,
+ "full_tests": "3 failed, 2290 passed, 30 skipped, 61 errors; same failset"
+}
