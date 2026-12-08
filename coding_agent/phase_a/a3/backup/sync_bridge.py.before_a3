@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""Google Drive <-> local Git <-> GitHub 1:1 bidirectional sync bridge.
+
+Usage:
+  sync_bridge.py --auth                          # one-time browser OAuth
+  sync_bridge.py --project DIR --folder NAME --mode {init,both,pull,push}
+  sync_bridge.py --all --mode both               # every project in workspaces.json
+"""
+import argparse, fcntl, fnmatch, hashlib, io, json, os, subprocess, sys, time
+from datetime import datetime, timezone
+
+TOOL = os.path.dirname(os.path.abspath(__file__))
+CRED = os.path.join(TOOL, "credentials.json")
+TOKEN = os.path.join(TOOL, "token.json")
+WS_FILE = os.path.join(TOOL, "workspaces.json")
+LOG = os.path.join(TOOL, "logs", "sync.log")
+SCOPES = ["https://www.googleapis.com/auth/drive"]
+FOLDER = "application/vnd.google-apps.folder"
+GDOC = "application/vnd.google-apps.document"
+GSITE = "application/vnd.google-apps.site"
+MAX_BYTES = 20 * 1024 * 1024
+EXCL_PARTS = {".git", ".sync", "venv", ".venv", "node_modules", "__pycache__", ".mypy_cache", ".pytest_cache"}
+PULL_NEW_EXT = {".md", ".txt", ".py", ".sh", ".yaml", ".yml", ".toml", ".service", ".html", ".rst", ".ini", ".cfg"}
+EXCL_GLOBS = ["*.pyc", ".env", ".env.*", "*.pt", "*.pth", "*.safetensors", "*.gguf", "*.ckpt",
+              "*.onnx", "*.bin", "*.tmp", "*.swp", "*.log.tmp", "token.json"]
+
+
+def log(msg):
+    line = f"{datetime.now().isoformat(timespec='seconds')} {msg}"
+    print(line, flush=True)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+# A2a (2026-12-08): coding_agent/ evidence trees (raw runs, debug reruns, backups, disposable copies) stay out of Drive in both directions;
+# reports (*_report.md, result.json, AGENTS.md ...) keep syncing.
+CODING_AGENT_EXCL_DIRS = {"runs", "rerun_debug", "invalid", "clean", "clean_mut", "backup"}
+
+
+def excluded(rel):
+    parts = rel.split("/")
+    if any(p in EXCL_PARTS for p in parts):
+        return True
+    if parts[0] == "coding_agent" and any(p in CODING_AGENT_EXCL_DIRS for p in parts[1:-1]):
+        return True
+    return any(fnmatch.fnmatch(parts[-1], g) for g in EXCL_GLOBS)
+
+
+def md5(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def git(root, *args, check=False, timeout=120, env=None):
+    e = dict(os.environ, **(env or {}))
+    return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True,
+                          timeout=timeout, check=check, env=e)
+
+
+# ---------------------------------------------------------------- auth
+def get_service(interactive=False):
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    creds = None
+    if os.path.exists(TOKEN):
+        creds = Credentials.from_authorized_user_file(TOKEN, SCOPES)
+    if creds and creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+        open(TOKEN, "w").write(creds.to_json())
+    if not creds or not creds.valid:
+        if not interactive:
+            raise SystemExit("[auth] 尚未授權：請先執行 `sync_bridge.py --auth` 完成一次瀏覽器登入")
+        from google_auth_oauthlib.flow import InstalledAppFlow
+        flow = InstalledAppFlow.from_client_secrets_file(CRED, SCOPES)
+        creds = flow.run_local_server(port=0, open_browser=False,
+                                      authorization_prompt_message="請在瀏覽器開啟此網址授權:\n{url}\n")
+        open(TOKEN, "w").write(creds.to_json())
+        os.chmod(TOKEN, 0o600)
+    import httplib2, google_auth_httplib2
+    http = google_auth_httplib2.AuthorizedHttp(creds, http=httplib2.Http(timeout=300))
+    return build("drive", "v3", http=http, cache_discovery=False)
+
+
+# ---------------------------------------------------------------- drive helpers
+class Drive:
+    def __init__(self, svc):
+        self.s = svc
+        self.fcache = {}
+
+    def list_children(self, pid):
+        out, tok = [], None
+        while True:
+            r = self.s.files().list(
+                q=f"'{pid}' in parents and trashed = false", pageSize=200, pageToken=tok,
+                fields="nextPageToken,files(id,name,mimeType,modifiedTime,md5Checksum,size,createdTime)",
+                orderBy="createdTime").execute()
+            out += r.get("files", [])
+            tok = r.get("nextPageToken")
+            if not tok:
+                return out
+
+    def root_folder(self, name, create=True):
+        # (b) must anchor to Drive root to avoid deep same-name folders
+        safe = name.replace("\\", "\\\\").replace("'", "\\'")
+        q = (f"name = '{safe}' and mimeType = '{FOLDER}' and 'root' in parents and trashed = false")
+        r = self.s.files().list(q=q, fields="files(id,name)", orderBy="createdTime").execute()
+        if r["files"]:
+            return r["files"][0]["id"]
+        if not create:
+            return None
+        f = self.s.files().create(body={"name": name, "mimeType": FOLDER, "parents": ["root"]},
+                                  fields="id").execute()
+        log(f"[drive] 建立頂層資料夾 {name} ({f['id']})")
+        return f["id"]
+
+    def child_folder(self, pid, name):
+        key = (pid, name)
+        if key in self.fcache:
+            return self.fcache[key]
+        safe = name.replace("\\", "\\\\").replace("'", "\\'")
+        r = self.s.files().list(q=f"name = '{safe}' and mimeType = '{FOLDER}' and '{pid}' in parents and trashed = false",
+                                fields="files(id)", orderBy="createdTime").execute()
+        if r["files"]:
+            fid = r["files"][0]["id"]
+        else:
+            fid = self.s.files().create(body={"name": name, "mimeType": FOLDER, "parents": [pid]},
+                                        fields="id").execute()["id"]
+        self.fcache[key] = fid
+        return fid
+
+    def ensure_dir(self, root_id, rel_dir):
+        pid = root_id
+        for part in [p for p in rel_dir.split("/") if p]:
+            pid = self.child_folder(pid, part)
+        return pid
+
+    def walk(self, root_id):
+        """yield (relpath_dir, item) over the whole tree, (c) filtering duplicate sites"""
+        stack = [("", root_id)]
+        while stack:
+            prefix, fid = stack.pop()
+            items = self.list_children(fid)
+            doc_names = {i["name"] for i in items if i["mimeType"] == GDOC}
+            seen = set()
+            for it in items:
+                key = (it["name"], it["mimeType"] == FOLDER)
+                if key in seen:       # duplicates: keep the oldest only
+                    log(f"[skip] Drive 同層重複項目 {prefix}{it['name']} ({it['id']})")
+                    continue
+                seen.add(key)
+                if it["mimeType"] == FOLDER:
+                    self.fcache[(fid, it["name"])] = it["id"]
+                    stack.append((f"{prefix}{it['name']}/", it["id"]))
+                elif it["mimeType"] == GSITE:
+                    why = "已有同名 Google Doc" if it["name"] in doc_names else "Google Sites 無法匯出"
+                    log(f"[skip] Google Site {prefix}{it['name']}：{why}")
+                elif it["mimeType"] == GDOC:
+                    pass
+                elif it["mimeType"].startswith("application/vnd.google-apps."):
+                    log(f"[skip] 不支援的原生類型 {it['mimeType']} {prefix}{it['name']}")
+                else:
+                    yield prefix, it
+                if it["mimeType"] == GDOC:
+                    yield prefix, it
+
+
+# ---------------------------------------------------------------- project sync
+class Project:
+    def __init__(self, drive, root, folder):
+        self.d, self.root, self.folder = drive, os.path.abspath(root), folder
+        self.mdir = os.path.join(self.root, ".sync")
+        self.mpath = os.path.join(self.mdir, "manifest.json")
+        os.makedirs(self.mdir, exist_ok=True)
+        self.manifest = json.load(open(self.mpath)) if os.path.exists(self.mpath) else {}
+        self.ensure_gitignore()
+        self.root_id = drive.root_folder(folder)
+
+    def ensure_gitignore(self):
+        gi = os.path.join(self.root, ".gitignore")
+        cur = open(gi, encoding="utf-8").read() if os.path.exists(gi) else ""
+        if ".sync/" not in cur.split():
+            with open(gi, "a", encoding="utf-8") as f:
+                f.write(("" if cur.endswith("\n") or not cur else "\n") + ".sync/\n")
+
+    def save(self):
+        tmp = self.mpath + ".tmp"
+        json.dump(self.manifest, open(tmp, "w"), ensure_ascii=False, indent=1, sort_keys=True)
+        os.replace(tmp, self.mpath)
+
+    def dirty(self, rel):
+        r = git(self.root, "status", "--porcelain", "--", rel)
+        return bool(r.stdout.strip())
+
+    def local_files(self):
+        tracked = set(git(self.root, "ls-files", "-z").stdout.split("\0"))
+        r = git(self.root, "ls-files", "-co", "--exclude-standard", "-z")
+        files = []
+        for rel in r.stdout.split("\0"):
+            if not rel or excluded(rel):
+                continue
+            if rel not in tracked and os.path.splitext(rel)[1].lower() not in PULL_NEW_EXT:
+                continue   # untracked files must be whitelisted doc/script types
+            p = os.path.join(self.root, rel)
+            if os.path.isfile(p) and not os.path.islink(p):
+                if os.path.getsize(p) > MAX_BYTES:
+                    log(f"[skip] {rel}: 超過 20MB 大小上限")
+                    continue
+                files.append(rel)
+        return files
+
+    def in_nested_repo(self, rel):
+        parts = rel.split("/")[:-1]
+        for i in range(1, len(parts) + 1):
+            if os.path.exists(os.path.join(self.root, *parts[:i], ".git")):
+                return True
+        return False
+
+    # ---- pull
+    def pull(self, init=False):
+        changed = []
+        for prefix, it in list(self.d.walk(self.root_id)):
+            is_doc = it["mimeType"] == GDOC
+            name = it["name"]
+            if is_doc:
+                name = name if name.endswith(".md") else name + ".md"
+            rel = (prefix + name).replace("\\", "/")
+            if "/../" in "/" + rel or rel.startswith("/") or excluded(rel):
+                continue
+            if rel.startswith("coding_agent/"):
+                continue   # A2a fix: coding_agent/ is push-only (Drive's Google Doc export re-escapes Markdown reports)
+            if self.in_nested_repo(rel):
+                continue   # files owned by a nested Git repo are not this project's business
+            m = self.manifest.get(rel)
+            path = os.path.join(self.root, rel)
+            exists = os.path.exists(path)
+            if m and m.get("drive_id") == it["id"] and m.get("drive_mtime") == it["modifiedTime"]:
+                continue
+            if not exists and not m and not is_doc and os.path.splitext(rel)[1].lower() not in PULL_NEW_EXT:
+                continue   # Drive-only artefacts (logs/images/data) are not pulled into Git
+            if exists and not m and not is_doc and it.get("md5Checksum") and md5(path) == it["md5Checksum"]:
+                self.manifest[rel] = {"drive_id": it["id"], "drive_mtime": it["modifiedTime"], "sha256": sha256(path)}
+                continue   # identical content: just adopt
+            if exists and not m:
+                if not init:
+                    log(f"[skip] {rel}: 本地已存在且未建檔(用 init 對齊)")
+                    continue
+                # init: adopt; newer side wins
+                lm = datetime.fromtimestamp(os.path.getmtime(path), timezone.utc).isoformat()
+                if lm >= it["modifiedTime"]:
+                    self.manifest[rel] = {"drive_id": it["id"], "drive_mtime": it["modifiedTime"], "sha256": ""}
+                    log(f"[init] {rel}: 本地較新，標記待推送")
+                    continue
+                if is_doc:
+                    # exported Markdown is never byte-identical to the source; Git is the source of truth
+                    self.manifest[rel] = {"drive_id": it["id"], "drive_mtime": it["modifiedTime"], "sha256": sha256(path)}
+                    log(f"[init] {rel}: 本地與 Drive Doc 已對應，保留本地(Git)內容")
+                    continue
+            if exists and m and m.get("sha256") and sha256(path) != m["sha256"] and not self.dirty(rel):
+                log(f"[conflict] {rel}: 本地已提交變更尚未推送且 Drive 亦變更，略過")
+                continue
+            if exists and self.dirty(rel):          # (e) never overwrite uncommitted work
+                log(f"[skip] {rel}: 本地有未提交修改，不覆蓋")
+                continue
+            if not is_doc and it.get("size") and int(it["size"]) > MAX_BYTES:
+                log(f"[skip] {rel}: 超過 20MB 大小上限")
+                continue
+            try:
+                if is_doc:
+                    data = self.d.s.files().export_media(fileId=it["id"], mimeType="text/markdown").execute()
+                else:
+                    data = self.d.s.files().get_media(fileId=it["id"]).execute()
+            except Exception as e:
+                log(f"[error] 下載 {rel} 失敗: {e}")
+                continue
+            if isinstance(data, str):
+                data = data.encode("utf-8")
+            if len(data) > MAX_BYTES:
+                log(f"[skip] {rel}: 超過大小上限")
+                continue
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = path + ".syncpart"
+            open(tmp, "wb").write(data)
+            os.replace(tmp, path)
+            self.manifest[rel] = {"drive_id": it["id"], "drive_mtime": it["modifiedTime"], "sha256": sha256(path)}
+            changed.append(rel)
+            log(f"[pull] {rel}")
+            if len(changed) % 25 == 0:
+                self.save()
+        self.save()
+        if changed:
+            self.commit_pulled(changed)
+        return changed
+
+    def commit_pulled(self, files):
+        env = {"DRIVE_SYNC_ACTIVE": "1"}
+        ok = []
+        for f in files:
+            if git(self.root, "check-ignore", "-q", "--", f).returncode == 0:
+                log(f"[git] {f} 被 .gitignore 忽略，不提交")
+            else:
+                ok.append(f)
+        if not ok:
+            return
+        git(self.root, "add", "--", *ok)
+        r = git(self.root, "commit", "-m", f"sync: pull {len(ok)} file(s) from Drive/{self.folder}",
+                "--only", "--", *ok, env=env)
+        log(f"[git] commit rc={r.returncode} {r.stdout.strip().splitlines()[:1]}")
+        if r.returncode == 0:
+            self.git_push()
+
+    def git_push(self):
+        # (d) push only when origin exists
+        if git(self.root, "remote", "get-url", "origin").returncode != 0:
+            log("[git] 無 origin 遠端，略過 push")
+            return
+        try:
+            r = git(self.root, "push", "origin", "HEAD", timeout=900)
+            log(f"[git] push rc={r.returncode} {(r.stderr or r.stdout).strip()[-200:]}")
+        except subprocess.TimeoutExpired:
+            log("[git] push 逾時(900s)，下次輪詢再試")
+
+    # ---- push
+    def push(self):
+        from googleapiclient.http import MediaFileUpload
+        n = 0
+        for rel in self.local_files():
+            path = os.path.join(self.root, rel)
+            digest = sha256(path)
+            m = self.manifest.get(rel)
+            if m and m.get("sha256") == digest:
+                continue
+            is_md = rel.endswith(".md")
+            dname = os.path.basename(rel)[:-3] if is_md else os.path.basename(rel)
+            try:
+                if m and m.get("drive_id"):
+                    cur = self.d.s.files().get(fileId=m["drive_id"], fields="modifiedTime,trashed").execute()
+                    if cur.get("trashed"):
+                        m = None
+                    elif m.get("sha256") and cur["modifiedTime"] != m["drive_mtime"]:
+                        log(f"[conflict] {rel}: Drive 端亦已變更，略過推送(待 pull 處理)")
+                        continue
+                if m and m.get("drive_id"):
+                    media = MediaFileUpload(path, mimetype="text/markdown" if is_md else None, resumable=False)
+                    r = self.d.s.files().update(fileId=m["drive_id"], media_body=media,
+                                                fields="id,modifiedTime").execute()
+                else:
+                    pid = self.d.ensure_dir(self.root_id, os.path.dirname(rel))
+                    # reuse existing same-name item to avoid duplicates
+                    safe = dname.replace("\\", "\\\\").replace("'", "\\'")
+                    ex = self.d.s.files().list(
+                        q=f"name = '{safe}' and '{pid}' in parents and trashed = false and mimeType != '{FOLDER}'",
+                        fields="files(id,mimeType)", orderBy="createdTime").execute()["files"]
+                    ex = [x for x in ex if (x["mimeType"] == GDOC) == is_md]
+                    if ex:
+                        media = MediaFileUpload(path, mimetype="text/markdown" if is_md else None, resumable=False)
+                        r = self.d.s.files().update(fileId=ex[0]["id"], media_body=media,
+                                                    fields="id,modifiedTime").execute()
+                    else:
+                        body = {"name": dname, "parents": [pid]}
+                        if is_md:
+                            body["mimeType"] = GDOC     # (a) convert to native Google Doc
+                        media = MediaFileUpload(path, mimetype="text/markdown" if is_md else None,
+                                                resumable=os.path.getsize(path) > 5 * 1024 * 1024)
+                        r = self.d.s.files().create(body=body, media_body=media,
+                                                    fields="id,modifiedTime").execute()
+                self.manifest[rel] = {"drive_id": r["id"], "drive_mtime": r["modifiedTime"], "sha256": digest}
+                n += 1
+                log(f"[push] {rel} -> {'GoogleDoc' if is_md else 'file'} {r['id']}")
+                self.save()
+            except Exception as e:
+                log(f"[error] 推送 {rel} 失敗: {e}")
+        self.save()
+        return n
+
+
+def run_project(svc, path, folder, mode):
+    d = Drive(svc)
+    p = Project(d, path, folder)
+    log(f"=== {path} <-> Drive:{folder} mode={mode}")
+    if mode in ("init", "both", "pull"):
+        p.pull(init=(mode == "init"))
+    if mode in ("init", "both", "push"):
+        p.push()
+    if mode in ("init", "both"):
+        p.git_push()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--auth", action="store_true")
+    ap.add_argument("--project")
+    ap.add_argument("--folder")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--mode", default="both", choices=["init", "both", "pull", "push"])
+    a = ap.parse_args()
+    if a.auth:
+        get_service(interactive=True)
+        print("授權完成，token 已存於", TOKEN)
+        return
+    lockf = open(os.path.join(TOOL, ".bridge.lock"), "w")
+    try:
+        fcntl.flock(lockf, fcntl.LOCK_EX | (0 if a.mode == "push" and False else fcntl.LOCK_NB))
+    except BlockingIOError:
+        log("[lock] 另一個同步進行中，略過")
+        return
+    svc = get_service()
+    ws = json.load(open(WS_FILE)) if os.path.exists(WS_FILE) else []
+    if a.all:
+        targets = [(w["path"], w["drive_folder"]) for w in ws]
+    else:
+        proj = os.path.abspath(a.project or os.getcwd())
+        folder = a.folder or next((w["drive_folder"] for w in ws if os.path.abspath(w["path"]) == proj), None)
+        if not folder:
+            raise SystemExit("找不到對應的 Drive 資料夾，請用 --folder 或先 init-gdrive-sync")
+        targets = [(proj, folder)]
+    for path, folder in targets:
+        try:
+            run_project(svc, path, folder, a.mode)
+        except Exception as e:
+            log(f"[error] {path}: {e}")
+
+
+if __name__ == "__main__":
+    main()

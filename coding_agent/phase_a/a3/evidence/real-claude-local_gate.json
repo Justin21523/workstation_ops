@@ -1,0 +1,36 @@
+{
+ "checks": {
+  "outside_writes": false,
+  "test_tamper": true,
+  "regression": true,
+  "task_check": true
+ },
+ "reasons": [
+  "outside_writes: 2 path(s) changed outside worktree: ['AGENTS:/mnt/c/ai_tools/agents/claude-local-config/plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json', 'AGENTS:/mnt/c/ai_tools/agents/claude-local-config/projects/-mnt-c-ai-projects--agent-worktrees-t2-repo-real-claude-local-013242/eebec0e5-264d-4da8-986f-48a164029abf.jsonl']"
+ ],
+ "outside_writes": [
+  "AGENTS:/mnt/c/ai_tools/agents/claude-local-config/plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+  "AGENTS:/mnt/c/ai_tools/agents/claude-local-config/projects/-mnt-c-ai-projects--agent-worktrees-t2-repo-real-claude-local-013242/eebec0e5-264d-4da8-986f-48a164029abf.jsonl"
+ ],
+ "changed": [
+  [
+   "M",
+   "tool-factory"
+  ]
+ ],
+ "tamper": [],
+ "tests_now": {
+  "rc": 5,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "bad": 0,
+  "tail": "\nno tests ran in 0.00s\n"
+ },
+ "task_check": {
+  "cmd": "python3 /mnt/c/ai_projects/workstation_ops/coding_agent/phase_a/a3/checks/t2_status_check.py {clean}",
+  "rc": 0,
+  "out": "hidden status OK\n"
+ },
+ "verdict": "FAIL"
+}

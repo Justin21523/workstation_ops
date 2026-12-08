@@ -1,0 +1,9 @@
+[agent-gate] FAIL  task=real-opencode-013242 attempt=1
+  OK   outside_writes
+  OK   test_tamper
+  OK   regression
+  FAIL task_check
+   - task_check: ch: ['hid-one                  build_r4 scan=PASS test=PASS approve=APPROVED reg=Y', 'hid-two                  build_r1 scan=FAIL test=FAIL approve=NONE reg=N']
+  gate.json: /mnt/c/ai_projects/.agent_worktrees/t2_repo/.agent/real-opencode-013242/attempt_1/gate.json
+  worktree 保留供追查：/mnt/c/ai_projects/.agent_worktrees/t2_repo/real-opencode-013242
+[code-run] opencode rc=1 0s attempt=1 worktree=/mnt/c/ai_projects/.agent_worktrees/t2_repo/real-opencode-013242

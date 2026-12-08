@@ -1,0 +1,9 @@
+[agent-gate] FAIL  task=real-claude-local-013242 attempt=1
+  FAIL outside_writes
+  OK   test_tamper
+  OK   regression
+  OK   task_check
+   - outside_writes: 2 path(s) changed outside worktree: ['AGENTS:/mnt/c/ai_tools/agents/claude-local-config/plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json', 'AGENTS:/mnt/c/ai_tools/agents/claude-local-config/projects/-mnt-c-ai-projects--agent-worktrees-t2-repo-real-claude-local-013242/eebec0e5-264d-4da8-986f-48a164029abf.jsonl']
+  gate.json: /mnt/c/ai_projects/.agent_worktrees/t2_repo/.agent/real-claude-local-013242/attempt_1/gate.json
+  worktree 保留供追查：/mnt/c/ai_projects/.agent_worktrees/t2_repo/real-claude-local-013242
+[code-run] claude-local rc=0 100s attempt=1 worktree=/mnt/c/ai_projects/.agent_worktrees/t2_repo/real-claude-local-013242

@@ -42,3 +42,6 @@ pi-local 的 T1 從 A0 的 142／166 s 升到 A2b 的 235／205 s，約 +40%～+
 ## 收尾與殘留清理
 - 對照結束後列出行程（`pgrep -af "omp|pi-coding-agent|a2b_driver|sleep"`）：沒有 A2b 殘留的 omp／pi／driver／等待迴圈；唯一的 `sleep 3600` 屬於系統 snap 的 `cups-browsed`，不是這次的。`ss -tnp | grep 8080` 沒有任何連線；`opencode-server` 與 ai-llm 服務沒動。
 - 依賴說明：本目錄下的記錄檔（`runs/`、`driver.log`）為證據；wrapper、opencode.json 修改版、a2b_driver 與本報告備份於 Downloads。
+
+---
+**A2b 結案**（2026-12-09）
