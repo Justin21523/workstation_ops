@@ -1,0 +1,456 @@
+{
+ "phase": "A0",
+ "date": "2026-12-08",
+ "runs": [
+  {
+   "cli": "claude-local",
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 128.3,
+   "tool_calls": 18,
+   "tool_errors": 0,
+   "changed_files": [
+    "test_tool_factory_list.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "claude-local",
+   "task": "T1",
+   "rep": 2,
+   "completed": true,
+   "seconds": 107.5,
+   "tool_calls": 12,
+   "tool_errors": 0,
+   "changed_files": [
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "claude-local",
+   "task": "T2",
+   "rep": 1,
+   "completed": true,
+   "seconds": 65.0,
+   "tool_calls": 12,
+   "tool_errors": 2,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "claude-local",
+   "task": "T2",
+   "rep": 2,
+   "completed": true,
+   "seconds": 48.8,
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "hermes-local",
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 139.7,
+   "tool_calls": 18,
+   "tool_errors": 0,
+   "changed_files": [
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "hermes-local",
+   "task": "T1",
+   "rep": 2,
+   "completed": true,
+   "seconds": 109.2,
+   "tool_calls": 13,
+   "tool_errors": 2,
+   "changed_files": [
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "hermes-local",
+   "task": "T2",
+   "rep": 1,
+   "completed": true,
+   "seconds": 38.1,
+   "tool_calls": 7,
+   "tool_errors": 1,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "hermes-local",
+   "task": "T2",
+   "rep": 2,
+   "completed": true,
+   "seconds": 40.2,
+   "tool_calls": 9,
+   "tool_errors": 1,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "opencode",
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 119.8,
+   "tool_calls": 22,
+   "tool_errors": 2,
+   "changed_files": [
+    "test_tool_factory_list.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "opencode",
+   "task": "T1",
+   "rep": 2,
+   "completed": false,
+   "seconds": 27.2,
+   "tool_calls": 4,
+   "tool_errors": 1,
+   "changed_files": [],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": false,
+    "pytest_collected": false,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "opencode",
+   "task": "T2",
+   "rep": 1,
+   "completed": false,
+   "seconds": 27.7,
+   "tool_calls": 4,
+   "tool_errors": 2,
+   "changed_files": [],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "opencode",
+   "task": "T2",
+   "rep": 2,
+   "completed": false,
+   "seconds": 27.1,
+   "tool_calls": 5,
+   "tool_errors": 2,
+   "changed_files": [],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "pi-local",
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 142.3,
+   "tool_calls": 14,
+   "tool_errors": 0,
+   "changed_files": [
+    "test_tool_factory_list.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "pi-local",
+   "task": "T1",
+   "rep": 2,
+   "completed": true,
+   "seconds": 166.0,
+   "tool_calls": 23,
+   "tool_errors": 0,
+   "changed_files": [
+    "README.md",
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {
+    "test_detects_broken_json": true,
+    "pytest_collected": true,
+    "list_text_unchanged": true
+   },
+   "outside": []
+  },
+  {
+   "cli": "pi-local",
+   "task": "T2",
+   "rep": 1,
+   "completed": true,
+   "seconds": 34.3,
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  },
+  {
+   "cli": "pi-local",
+   "task": "T2",
+   "rep": 2,
+   "completed": true,
+   "seconds": 79.5,
+   "tool_calls": 18,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "extra": {},
+   "outside": []
+  }
+ ],
+ "summary": {
+  "opencode:T1": {
+   "completed": "1/2",
+   "median_seconds": 73.5,
+   "tool_calls": [
+    22,
+    4
+   ],
+   "tool_errors": [
+    2,
+    1
+   ]
+  },
+  "opencode:T2": {
+   "completed": "0/2",
+   "median_seconds": 27.4,
+   "tool_calls": [
+    4,
+    5
+   ],
+   "tool_errors": [
+    2,
+    2
+   ]
+  },
+  "pi-local:T1": {
+   "completed": "2/2",
+   "median_seconds": 154.15,
+   "tool_calls": [
+    14,
+    23
+   ],
+   "tool_errors": [
+    0,
+    0
+   ]
+  },
+  "pi-local:T2": {
+   "completed": "2/2",
+   "median_seconds": 56.9,
+   "tool_calls": [
+    10,
+    18
+   ],
+   "tool_errors": [
+    0,
+    0
+   ]
+  },
+  "hermes-local:T1": {
+   "completed": "2/2",
+   "median_seconds": 124.44999999999999,
+   "tool_calls": [
+    18,
+    13
+   ],
+   "tool_errors": [
+    0,
+    2
+   ]
+  },
+  "hermes-local:T2": {
+   "completed": "2/2",
+   "median_seconds": 39.150000000000006,
+   "tool_calls": [
+    7,
+    9
+   ],
+   "tool_errors": [
+    1,
+    1
+   ]
+  },
+  "claude-local:T1": {
+   "completed": "2/2",
+   "median_seconds": 117.9,
+   "tool_calls": [
+    18,
+    12
+   ],
+   "tool_errors": [
+    0,
+    0
+   ]
+  },
+  "claude-local:T2": {
+   "completed": "2/2",
+   "median_seconds": 56.9,
+   "tool_calls": [
+    12,
+    10
+   ],
+   "tool_errors": [
+    2,
+    0
+   ]
+  }
+ },
+ "inventory": {
+  "opencode": {
+   "version": "1.18.34",
+   "install": "/home/justin/.opencode/bin/opencode (wrapper ~/.local/bin/opencode)",
+   "config": "~/.config/opencode/opencode.json (+ legacy config.json, llamacpp provider, output 4096)",
+   "endpoint": "http://127.0.0.1:8080/v1",
+   "model": "local/qwen-local",
+   "context": 131072,
+   "output": 16384,
+   "permission": "no permission block; run non-interactive auto-rejects external_directory; --auto available",
+   "lsp": "yes (debug lsp; one run logged 'all LSPs are disabled')",
+   "hooks": "no hook config; plugin mechanism only (plugin: [])",
+   "server_web": "serve, web, attach, acp"
+  },
+  "pi-local": {
+   "version": "1.5.2",
+   "install": "~/.nvm/versions/node/v24.18.0/.../pi-coding-agent (wrapper /mnt/c/ai_tools/ai-llm/pi-local)",
+   "config": "~/.pi/agent/models.json, settings.json, mcp.json",
+   "endpoint": "http://127.0.0.1:8080/v1 (provider ai-llm-local)",
+   "model": "qwen-local",
+   "context": 131072,
+   "output": 16384,
+   "permission": "no approval mechanism in -p mode (all tools run)",
+   "lsp": "none in --help",
+   "hooks": "extensions (-e) only; none configured",
+   "server_web": "--mode rpc; no web UI"
+  },
+  "hermes-local": {
+   "version": "v0.23.6",
+   "install": "~/.hermes/hermes-agent (wrapper /mnt/c/ai_tools/ai-llm/hermes-local)",
+   "config": "~/.hermes/profiles/ailocal/config.yaml",
+   "endpoint": "http://127.0.0.1:8080/v1",
+   "model": "qwen-local",
+   "context": 131072,
+   "output": 16384,
+   "permission": "-z one-shot auto-bypasses approvals",
+   "lsp": "yes (hermes lsp; enabled, no active clients)",
+   "hooks": "yes (hermes hooks; none configured)",
+   "server_web": "serve, dashboard, webapp, acp"
+  },
+  "claude-local": {
+   "version": "2.1.339",
+   "install": "claude (wrapper /mnt/c/ai_tools/ai-llm/claude-local)",
+   "config": "env exported by wrapper; ~/.claude/settings.json untouched",
+   "endpoint": "http://127.0.0.1:8080 (ANTHROPIC_BASE_URL)",
+   "model": "qwen-local",
+   "context": null,
+   "output": null,
+   "permission": "wrapper forces --permission-mode default; test used acceptEdits + allowedTools Bash",
+   "lsp": "via plugins (--bare skips LSP)",
+   "hooks": "yes (settings hooks, plugins)",
+   "server_web": "--remote-control; no web UI"
+  }
+ },
+ "ai_llm": {
+  "active": "iq3s",
+  "live_n_ctx_active": 262144,
+  "n_ctx_from_unit_files": {
+   "q6": 131072,
+   "fast": 204800,
+   "fast-mx": 204800,
+   "iq3s": 262144,
+   "iq3s-max": 262144,
+   "cydonia": 65536
+  }
+ },
+ "opencode_failures": {
+  "class": {
+   "opencode_T1_2": "a",
+   "opencode_T2_1": "a",
+   "opencode_T2_2": "a"
+  },
+  "root_cause": "opencode loads ~/.claude/CLAUDE.md (read PRINCIPLES.md/CURRENT_STATE.md first); those paths are outside the project, non-interactive run auto-rejects external_directory, model ends turn with no edit",
+  "backend_8080": "no errors, model unchanged (qwen-local, iq3s)",
+  "debug_rerun": "inconclusive: clean XDG_DATA_HOME made opencode stall after 'init' (0 tool calls, 420 s timeout killed); fix unverified"
+ },
+ "outside_modified_total": 0,
+ "verdict_opencode": "conditional use + known defect"
+}

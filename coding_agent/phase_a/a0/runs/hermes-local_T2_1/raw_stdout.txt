@@ -1,0 +1,9 @@
+修好了，輸出現在與 fixtures 的 factory_state.json 一致。
+
+原因：`cmd_status` 的列表模式（tool-factory:1094）有一處複製貼上錯誤——`test=` 欄位讀的是 `s.get('scan', {}).get('status', '-')`，把 scan 的狀態印了兩次。所以 beta-tool（fixture 中 test=FAIL）被顯示成 test=PASS，gamma-tool（test 尚未執行，狀態為 "-"）被顯示成 test=FAIL。
+
+修正：將該欄位改為 `s.get('test', {}).get('status', '-')`。全檔 grep 確認只有這一處這種錯誤。
+
+驗證（離線跑 fixtures）：
+- 修正前：beta test=PASS、gamma test=FAIL
+- 修正後：beta test=FAIL、gamma test=-，與各 fixture 的 state 檔完全對上；alpha 與單工具 `status NAME` 模式不受影響。

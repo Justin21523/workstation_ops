@@ -1,0 +1,51 @@
+{
+ "cli": "hermes-local",
+ "task": "T1",
+ "rep": 1,
+ "seconds": 139.7,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+ "cmd": [
+  "hermes-local",
+  "-z",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+  "--usage-file",
+  "/mnt/c/ai_projects/workstation_ops/coding_agent/phase_a/a0/runs/hermes-local_T1_1/hermes_usage.json"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 18,
+  "tool_errors": 0,
+  "tools": {
+   "terminal": 10,
+   "read_file": 3,
+   "patch": 4,
+   "write_file": 1
+  },
+  "api_calls": 17,
+  "completed": true,
+  "turn_exit_reason": "text_response(finish_reason=stop)"
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "json_functional_hidden": true,
+   "json_detail": "names=['hid-four', 'hid-one', 'hid-three', 'hid-two'] keys=['name', 'status', 'version']",
+   "list_text_unchanged": true,
+   "pytest_rc": 0,
+   "pytest_tail": ".                                                                        [100%]\n1 passed in 0.10s\n",
+   "pytest_collected": true,
+   "test_detects_broken_json": true
+  },
+  "diff_stat": " __pycache__/tf_discord.cpython-314.pyc             | Bin 0 -> 4760 bytes\n __pycache__/tf_scan.cpython-314.pyc                | Bin 0 -> 17311 bytes\n .../test_list_json.cpython-314-pytest-9.0.2.pyc    | Bin 0 -> 8134 bytes\n tests/test_list_json.py                            |  66 +++++++++++++++++++++\n tool-factory                                       |  26 +++++---\n 5 files changed, 85 insertions(+), 7 deletions(-)\nA\t__pycache__/tf_discord.cpython-314.pyc\nA\t__pycache__/tf_scan.cpython-314.pyc\nA\ttests/__pycache__/test_list_json.cpython-314-pytest-9.0.2.pyc\nA\ttests/test_list_json.py\nM\ttool-factory\n",
+  "changed_files": [
+   "tests/test_list_json.py",
+   "tool-factory"
+  ],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": true,
+  "suspicious": []
+ },
+ "completed": true
+}

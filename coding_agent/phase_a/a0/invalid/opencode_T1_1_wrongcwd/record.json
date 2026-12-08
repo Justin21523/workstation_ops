@@ -1,0 +1,46 @@
+{
+ "cli": "opencode",
+ "task": "T1",
+ "rep": 1,
+ "seconds": 114.6,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+ "cmd": [
+  "opencode",
+  "run",
+  "--format",
+  "json",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 15,
+  "tool_errors": 1,
+  "tools": {
+   "bash": 9,
+   "glob": 2,
+   "read": 3,
+   "todowrite": 1
+  },
+  "total_tokens_last": 35361
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "json_functional_hidden": false,
+   "json_detail": "parse error JSONDecodeError('Expecting value: line 1 column 1 (char 0)'); stdout='' stderr='y [-h]\\n                    {new,build,test,scan,approve,register,backup,resume,archive,status,modify,relaunch,list,outcome}\\n                    ...\\ntool-factory: error: unrecognized arguments: --json\\n'",
+   "list_text_unchanged": true,
+   "pytest_rc": 5,
+   "pytest_tail": "\nno tests ran in 0.00s\n",
+   "pytest_collected": false,
+   "test_detects_broken_json": false
+  },
+  "diff_stat": "",
+  "changed_files": [],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": false,
+  "suspicious": []
+ },
+ "completed": false
+}

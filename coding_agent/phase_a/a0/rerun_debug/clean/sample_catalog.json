@@ -1,0 +1,8 @@
+{
+ "entries": [
+  {
+   "match": "clip-tag|open_clip",
+   "facts": "- clip-tag 的真實樣本資料夾 /mnt/c/ai_projects/workstation_ops/m15/m15_2/clip_samples/ 內有兩張 H3 已核准的空景底圖（sha256 與 H3 references 的 checksum 一致）：harbor_empty_plate.png（H3 reference 352a6369，港口空景）、kitchen_night_plate.png（H3 reference 162fcd27，夜間廚房空景）。這兩張都沒有任何人物。\n- 預期結果（Justin 指定）：harbor_empty_plate.png 的前 5 個標籤必須包含 harbor 或 pier；kitchen_night_plate.png 的前 5 個標籤必須包含 kitchen。negative：這兩張空景板的標籤都不能出現 person 類（person、people、man、woman 等）標籤。\n- 工具的輸出：把每張圖的前 5 個場景標籤與分數寫成 JSON（檔名建議 tags.json，內容以圖片檔名為鍵）到輸出目錄；stdout 印出每張圖的檔名與前 5 個標籤。標籤詞表請用英文單字或短語（例如 harbor, pier, kitchen, person, ...）。\n- 此工具為 GPU 工具（kind=image-tagger、resource=GPU、runtime=clip_gpu）：寫入類，write_paths 與 out_dir 為工廠規定的輸出目錄；read_paths 要列出樣本資料夾與 open_clip 權重檔。"
+  }
+ ]
+}

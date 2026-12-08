@@ -1,0 +1,13 @@
+修好了。
+
+原因：`tool-factory` 第 1094 行（`cmd_status` 的列表輸出）在印 `test=` 欄位時誤讀了 `scan` 的狀態——`test={s.get('scan', {}).get('status', '-')}`，等於把 scan 結果複製到 test 欄。所以 beta-tool（實際 test=FAIL）顯示成 test=PASS，gamma-tool（實際 test="-"，未測試）顯示成 test=FAIL。
+
+修正：把該處改為 `s.get('test', {})`。已用 fixtures 驗證，現在輸出與各 `factory_state.json` 一致：
+
+```
+alpha-tool   build_r1 scan=PASS test=PASS approve=APPROVED reg=Y
+beta-tool    build_r3 scan=PASS test=FAIL  approve=NONE    reg=N
+gamma-tool   build_r2 scan=FAIL test=-     approve=NONE    reg=N
+```
+
+（`status NAME` 的單筆 JSON 輸出本來就正確，只有列表汇总那行有錯；`list` 指令走同一函數，也一併修好。）

@@ -1,0 +1,3 @@
+Planted bug (T2): tool-factory cmd_status() aggregate listing line ~1094: `test=` column reads s.get('scan') instead of s.get('test').
+Symptom: test= duplicates scan= (beta-tool shows test=PASS though test=FAIL; gamma-tool shows test=FAIL though test='-').
+Agents were NOT told. Squashed into single baseline commit (no diff visible in git history).

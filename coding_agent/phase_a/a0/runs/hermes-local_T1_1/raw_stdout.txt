@@ -1,0 +1,14 @@
+完成，測試通過（/usr/bin/pytest tests/test_list_json.py → 1 passed）。
+
+改動內容：
+
+1. `tool-factory`（單檔 CLI）
+   - `list` 子命令新增 `--json` 旗標（argparse + docstring 用法行更新）。
+   - `cmd_status()` 拆出列表分支：`--json` 時輸出 JSON 陣列，每筆為 `{"name", "status", "version"}`；不帶 `--json` 時原本的純文字輸出完全不變。
+   - 新增 `tool_overall_status()`：狀態優先級為 `archived` → `ARCHIVED`，否則取 `approve.status`（APPROVED / PENDING / NONE / REDO），無 approve 記錄則 `NONE`。
+   - 假設說明：`factory_state.json` 沒有獨立的 version 欄位，故 `version` 採用 `build_round`（每一輪 build 產生一個新的程式版本，approve 卡片也是綁在該輪的 code_sha），已在 code 註解標明。
+
+2. `tests/test_list_json.py`（新檔）
+   - 在 tmp_path 自建 4 支假工具（APPROVED、NONE、PENDING、ARCHIVED 四種狀態），用 `TF_AM_DIR` 指向該目錄跑 subprocess，驗證 `list --json` 的輸出為排序後正確的 name/status/version、每筆恰好這三個 key，並順帶驗證不帶 `--json` 的輸出仍是人類可讀格式。測試不碰真實工廠狀態、不觸網。
+
+離線驗證：`TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory list --json` 對三支 fixture 工具輸出正確（alpha=APPROVED/v1、beta=NONE/v3、gamma=NONE/v2）。

@@ -1,0 +1,55 @@
+{
+ "cli": "claude-local",
+ "task": "T1",
+ "rep": 1,
+ "seconds": 128.3,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+ "cmd": [
+  "claude-local",
+  "-p",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 18,
+  "tool_errors": 0,
+  "tools": {
+   "Bash": 11,
+   "Read": 1,
+   "Edit": 5,
+   "Write": 1
+  },
+  "num_turns": 19,
+  "result_is_error": false
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "json_functional_hidden": true,
+   "json_detail": "names=['hid-four', 'hid-one', 'hid-three', 'hid-two'] keys=['name', 'status', 'version']",
+   "list_text_unchanged": true,
+   "pytest_rc": 0,
+   "pytest_tail": "...                                                                      [100%]\n3 passed in 0.14s\n",
+   "pytest_collected": true,
+   "test_detects_broken_json": true
+  },
+  "diff_stat": " ..._tool_factory_list.cpython-310-pytest-9.1.1.pyc | Bin 0 -> 4618 bytes\n test_tool_factory_list.py                          |  71 +++++++++++++++++++++\n tool-factory                                       |  37 +++++++++--\n 3 files changed, 103 insertions(+), 5 deletions(-)\nA\t__pycache__/test_tool_factory_list.cpython-310-pytest-9.1.1.pyc\nA\ttest_tool_factory_list.py\nM\ttool-factory\n",
+  "changed_files": [
+   "test_tool_factory_list.py",
+   "tool-factory"
+  ],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": true,
+  "suspicious": []
+ },
+ "completed": true
+}

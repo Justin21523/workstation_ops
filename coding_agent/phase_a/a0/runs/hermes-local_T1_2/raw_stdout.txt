@@ -1,0 +1,18 @@
+完成，測試全過（3 passed）。改動如下：
+
+**tool-factory（主腳本）**
+- `cmd_status()` 新增 `as_json` 參數：`list --json` 時輸出 JSON 陣列，每筆為 `{"name", "status", "version"}`，依名稱排序。
+- 新增 `tool_status(st)` 小函數（tool-factory:1085）：從 `factory_state.json` 推導單一狀態字串 — `archived` / `registered` / `approved` / `pending_approval` / `failed`（scan 或 test FAIL）/ `built` / `new`。
+- 版本採用狀態裡既有的 `build_round`（腳本中沒有其他版本欄位）。
+- argparse：`list` 子命令加上 `--json`（store_true），dispatch 改為 `cmd_status(as_json=a.json)`；docstring 同步更新為 `list [--json]`。
+- 預設的文字表格輸出完全沒動。
+
+**tests/test_list_json.py（新檔）**
+- 以 subprocess 跑 `tool-factory list --json`，`TF_AM_DIR` 指向 `fixtures/agent_made`，驗證：JSON 可解析、欄位恰好是 name/status/version、三支 fixture 工具的值（alpha=registered/v1、beta=failed/v3、gamma=failed/v2）、依名稱排序、以及不帶 `--json` 時輸出仍為非 JSON 的文字表格。
+
+實際輸出範例：
+```
+[{"name": "alpha-tool", "status": "registered", "version": 1}, {"name": "beta-tool", "status": "failed", "version": 3}, {"name": "gamma-tool", "status": "failed", "version": 2}]
+```
+
+執行方式：`TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory list --json`；測試用 `/home/justin/miniconda3/envs/ai_env/bin/pytest tests/test_list_json.py`（目前 venv 沒裝 pytest，ai_env 裡有）。

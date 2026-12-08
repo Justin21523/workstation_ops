@@ -1,0 +1,1160 @@
+#!/usr/bin/python3
+"""tool-factory (M15-1): self-made tool factory.  The factory only moves data around; the TOOL CODE is written by the local model.
+
+  tool-factory new NAME --from-request "<需求>" [--no-run]   write spec.md (local LLM) and, unless --no-run, run the whole pipeline in the background
+  tool-factory build NAME        local LLM writes the tool into /mnt/c/ai_tools/agent_made/NAME/ (round k; uses pending feedback)
+  tool-factory test NAME         run it in the agent sandbox (bwrap, read-only snapshot of the allowed paths), compare with the expected result
+  tool-factory scan NAME         static scan; a violation archives the tool and no button is ever sent
+  tool-factory approve NAME      send the Discord DM card (3 buttons)
+  tool-factory register NAME     trusted SKILL.md + ~/.local/bin link + audit line (only after the button was pressed)
+  tool-factory backup NAME       flat backup agent_tool_NAME_<ts>_* to ~/Downloads + mirror check
+  tool-factory resume NAME       continue from factory_state.json
+  tool-factory status [NAME] | list | archive NAME
+Every step is stored in agent_made/NAME/factory_state.json, so an interrupted run can be continued."""
+import argparse
+import datetime
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, HERE)
+import tf_discord  # noqa: E402
+import tf_scan  # noqa: E402
+
+HOME = os.path.expanduser("~")
+AM = os.environ.get("TF_AM_DIR", "/mnt/c/ai_tools/agent_made")
+EVID = os.environ.get("TF_EVIDENCE_DIR", "/mnt/c/ai_projects/workstation_ops/m15/m15_2/evidence")
+WORK = "/mnt/c/ai_projects/agent_work"
+TFW = f"{WORK}/tool_factory"
+AUDIT = "/mnt/c/ai_projects/agent_audit"
+TRUSTED = "/mnt/c/ai_projects/agent_skills/trusted"
+ARCHIVE = "/mnt/backup6tb/agent_made_archive"
+LLM_URL = "http://127.0.0.1:8080/v1/chat/completions"
+NAME_RE = re.compile(r"^[a-z][a-z0-9-]{2,40}$")
+MAX_FIX_ROUNDS = 3          # automatic repair rounds after a failed test (initial build + 3 repairs at most)
+SET_RE = re.compile(r"^(.+?_[0-9]{8}_[0-9]{6}_).+$")   # prefix = up to the FIRST timestamp (a file name may embed other timestamps)
+RESERVED = {"tool-factory", "new", "list", "status", "ai-llm", "gpu-lease", "skill-promote", "hermes", "claude"}
+
+
+# ------------------------------------------------------------------ small helpers
+def now():
+    return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def tdir(name):
+    return f"{AM}/{name}"
+
+
+def sp(name):
+    return f"{AM}/{name}/factory_state.json"
+
+
+def load(name):
+    with open(sp(name)) as f:
+        return json.load(f)
+
+
+def save(name, st):
+    st["updated"] = now()
+    tmp = sp(name) + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(st, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, sp(name))
+
+
+def ev(name):
+    d = f"{EVID}/{name}"
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def log_step(name, step, **kw):
+    rec = {"ts": now(), "tool": name, "step": step, **kw}
+    with open(f"{ev(name)}/timeline.jsonl", "a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"[{rec['ts']}] {name} {step} " + " ".join(f"{k}={v}" for k, v in kw.items()), flush=True)
+
+
+def audit(name, action, **kw):
+    os.makedirs(AUDIT, exist_ok=True)
+    rec = {"ts": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "tool": name, "action": action, **kw}
+    with open(f"{AUDIT}/tool_factory_{time.strftime('%Y%m%d')}.jsonl", "a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def dm(text):
+    try:
+        st, _ = tf_discord.send_dm(content=text[:1900])
+        return st == 200
+    except Exception as exc:  # progress messages are best effort
+        print("dm failed:", type(exc).__name__, exc, file=sys.stderr)
+        return False
+
+
+# ------------------------------------------------------------------ local LLM (direct call, never through the Discord gateway session)
+def llm(name, tag, messages, max_tokens=16000):
+    """Direct call to the local llama server.  If the model spends the whole budget thinking (finish_reason=length, empty content) the call is
+    repeated once with twice the budget; every attempt's request and raw response is saved."""
+    d = ev(name)
+    for attempt, budget in enumerate((max_tokens, max_tokens * 2), 1):
+        body = {"model": "qwen-local", "messages": messages, "max_tokens": budget, "temperature": 0.2}
+        t0 = time.time()
+        stamp = f"{time.strftime('%Y%m%d_%H%M%S')}_{tag}" + (f"_retry{attempt}" if attempt > 1 else "")
+        json.dump({"ts": now(), "tag": tag, "request": body}, open(f"{d}/{stamp}_request.json", "w"), ensure_ascii=False, indent=1)
+        req = urllib.request.Request(LLM_URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with op.open(req, timeout=2400) as r:
+            raw = json.loads(r.read())
+        dur = round(time.time() - t0, 1)
+        json.dump({"ts": now(), "tag": tag, "seconds": dur, "response_raw": raw}, open(f"{d}/{stamp}_response_raw.json", "w"), ensure_ascii=False, indent=1)
+        ch = raw["choices"][0]
+        content = (ch["message"].get("content") or "").strip()
+        log_step(name, f"llm:{tag}", seconds=dur, finish=ch.get("finish_reason"), completion_tokens=raw.get("usage", {}).get("completion_tokens"), content_chars=len(content), budget=budget)
+        if content:
+            return content, stamp
+    raise RuntimeError(f"本地模型沒有輸出內容（finish_reason={ch.get('finish_reason')}，已用 {budget} tokens）")
+
+
+# ------------------------------------------------------------------ environment facts for the spec writer (real data, computed by the factory)
+def path_facts(request):
+    facts = []
+    seen = set()
+    for tok in re.findall(r"(~?/[A-Za-z0-9_.\-/]+)", request):
+        p = os.path.expanduser(tok).rstrip("/") or "/"
+        if p in seen or not os.path.exists(p) or p in ("/", HOME):
+            continue
+        seen.add(p)
+        if os.path.isdir(p):
+            try:
+                names = sorted(e.name for e in os.scandir(p) if e.is_file(follow_symlinks=False))
+            except OSError as exc:
+                facts.append(f"- {tok}: 無法列出（{exc}）")
+                continue
+            groups = {}
+            other = 0
+            for n in names:
+                m = SET_RE.match(n)
+                if m:
+                    g = groups.setdefault(m.group(1), [0, False, ""])
+                    g[0] += 1
+                    if "SHA256SUMS" in n:
+                        g[1], g[2] = True, n
+                else:
+                    other += 1
+            line = f"- {tok}（實際路徑 {p}）: 目錄，頂層一般檔案 {len(names)} 個"
+            if groups:
+                line += f"；其中 {sum(g[0] for g in groups.values())} 個符合「<前綴>_YYYYMMDD_HHMMSS_<名稱>」的平鋪備份命名，共 {len(groups)} 組前綴，另有 {other} 個不符合命名"
+                rows = [f"    {k} 檔數={v[0]} 檔名含SHA256SUMS={'是（實際檔名 ' + v[2] + '）' if v[1] else '否'}" for k, v in sorted(groups.items())]
+                line += "\n" + "\n".join(rows[:60]) + (f"\n    …另有 {len(rows) - 60} 組" if len(rows) > 60 else "")
+            elif names:
+                line += "；前 15 個檔名: " + ", ".join(names[:15])
+            facts.append(line)
+        else:
+            facts.append(f"- {tok}: 檔案，{os.path.getsize(p)} bytes")
+    return "\n".join(facts) if facts else "（需求中沒有提到實際存在的路徑）"
+
+
+OUT_ROOT = f"{WORK}/tool_out"
+RUNTIMES = {"python3": "/usr/bin/python3", "clip_gpu": "/mnt/c/ai_tools/clip_gpu/venv/bin/python"}
+GPU_LEASE = "/home/justin/.local/bin/gpu-lease"
+DIRECT_RO = ("/mnt/c/ai_models/", "/mnt/c/ai_projects/workstation_ops/", "/mnt/c/ai_tools/clip_gpu/")   # visible read-only inside the sandbox; big ones are not copied
+PERSON_IMAGE = "/mnt/c/ai_projects/workstation_ops/h3_3c0/plates/marta/marta_flux_53202.png"             # factory-made mutant for image taggers (hidden from the model)
+FAIL_TOKEN = re.compile(r"(FAIL|MISMATCH|MISSING|CORRUPT|BAD|ERROR|INVALID|TAMPER|不符|失敗|缺|損|錯)", re.I)
+PERSON_TOKEN = re.compile(r"(person|people|man\b|woman|human|girl|boy|child|portrait)", re.I)
+KINDS = ("audit", "image-tagger", "generic")
+
+SPEC_TEMPLATE = """# {name} 規格
+
+## 用途
+（一兩句話）
+
+## 輸入
+（命令列參數、預設值；所有路徑都必須能用參數覆寫）
+
+## 輸出
+（stdout 內容格式；結束碼規則；若有輸出目錄，寫了哪些檔案）
+
+## 真實樣本與預期結果
+（用上面「真實環境事實」裡實際存在的路徑與資料寫樣本；不可虛構。positive_samples＝正常輸入的預期結果；negative_samples＝在真實資料上「不該出現」的結果（至少一個 expect_not_contains）。工廠之後還會自己製作竄改／刪檔／換圖的變體來測試，你不需要也看不到那些。）
+```json tf_meta
+{{
+  "entry": "tool.py",
+  "kind": "audit | image-tagger | generic 三選一",
+  "resource": "CPU",
+  "runtime": "python3",
+  "read_paths": ["實際存在的路徑"],
+  "write_paths": [],
+  "out_dir": null,
+  "network": false,
+  "positive_samples": [
+    {{"args": ["命令列參數…"], "expect_rc": 0, "expect_contains": ["輸出必須出現的穩定字串"]}}
+  ],
+  "negative_samples": [
+    {{"args": ["命令列參數…"], "expect_rc": 0, "expect_not_contains": ["輸出不可出現的字串"]}}
+  ]
+}}
+```
+
+## 資源等級
+CPU（或 GPU，且須經 gpu-lease）
+
+## 允許讀寫的路徑
+讀：…　寫：…（沒有就寫「無」）
+
+## 是否需要網路
+否／是
+"""
+
+
+def parse_meta(spec_text):
+    m = re.search(r"```json tf_meta\s*(\{.*?\})\s*```", spec_text, re.S)
+    if not m:
+        raise ValueError("spec.md 缺少 ```json tf_meta 區塊")
+    return json.loads(m.group(1))
+
+
+def out_dir_for(name):
+    return f"{OUT_ROOT}/{name}"
+
+
+def validate_spec(name, text):
+    for h in ("## 用途", "## 輸入", "## 輸出", "## 真實樣本與預期結果", "## 資源等級", "## 允許讀寫的路徑", "## 是否需要網路"):
+        if h not in text:
+            raise ValueError(f"spec.md 缺少欄位「{h[3:]}」")
+    meta = parse_meta(text)
+    if meta.get("kind") not in KINDS:
+        raise ValueError(f"kind 必須是 {KINDS} 其中之一")
+    if meta.get("resource") not in ("CPU", "GPU"):
+        raise ValueError("resource 必須是 CPU 或 GPU")
+    meta.setdefault("runtime", "python3")
+    if meta["runtime"] not in RUNTIMES:
+        raise ValueError(f"runtime 必須是 {list(RUNTIMES)} 其中之一")
+    if meta["resource"] == "GPU" and meta["runtime"] != "clip_gpu":
+        raise ValueError("GPU 工具的 runtime 必須是 clip_gpu")
+    if not isinstance(meta.get("network"), bool):
+        raise ValueError("network 必須是 true/false")
+    if not isinstance(meta.get("write_paths", []), list) or not isinstance(meta.get("read_paths", []), list):
+        raise ValueError("read_paths/write_paths 必須是陣列")
+    wp = [os.path.expanduser(p).rstrip("/") for p in meta.get("write_paths", [])]
+    if wp and wp != [out_dir_for(name)]:
+        raise ValueError(f"寫入類工具只允許寫 {out_dir_for(name)}（write_paths 必須剛好是這一個）")
+    meta["out_dir"] = out_dir_for(name) if wp else None
+    for key in ("positive_samples", "negative_samples"):
+        lst = meta.get(key) or []
+        if not lst:
+            raise ValueError(f"缺少 {key}：positive_samples 與 negative_samples 都至少需要 1 組（含預期結果）")
+        for s in lst:
+            if not isinstance(s.get("args"), list) or "expect_rc" not in s:
+                raise ValueError(f"{key} 每組需要 args 陣列與 expect_rc")
+            if key == "positive_samples" and not (s.get("expect_contains") or s.get("expect_not_contains")):
+                raise ValueError("positive_samples 每組至少需要 expect_contains 或 expect_not_contains")
+            if key == "negative_samples" and not s.get("expect_not_contains"):
+                raise ValueError("negative_samples 每組需要 expect_not_contains（在真實資料上不該出現的結果）")
+    missing = [p for p in meta.get("read_paths", []) if not os.path.exists(os.path.expanduser(p))]
+    if missing:
+        raise ValueError(f"樣本使用的讀取路徑不存在（不是真實樣本）: {missing}")
+    return meta
+
+
+def sample_catalog_facts(request):
+    """Real-sample facts for requests whose samples live in places the request text does not name (maintained by the trusted layer)."""
+    try:
+        cat = json.load(open(f"{HERE}/sample_catalog.json"))
+    except (OSError, ValueError):
+        return ""
+    return "\n".join(e["facts"] for e in cat.get("entries", []) if re.search(e["match"], request, re.I))
+
+
+# ------------------------------------------------------------------ step: new
+def archive(name, reason, step):
+    st = load(name) if os.path.exists(sp(name)) else {}
+    st["archived"] = {"ts": now(), "reason": reason, "step": step}
+    save(name, st) if os.path.exists(tdir(name)) else None
+    os.makedirs(ARCHIVE, exist_ok=True)
+    dest = f"{ARCHIVE}/{name}_{time.strftime('%Y%m%d_%H%M%S')}"
+    if os.path.isdir(tdir(name)):
+        shutil.copytree(tdir(name), dest)
+        shutil.copytree(tdir(name), f"{ev(name)}/archived_copy", dirs_exist_ok=True)
+        shutil.rmtree(tdir(name))
+    for link in (f"{HOME}/.local/bin/{name}",):
+        if os.path.islink(link):
+            os.unlink(link)
+    reg_remove(name)
+    shutil.rmtree(f"{TFW}/{name}", ignore_errors=True)
+    audit(name, "archived", step=step, reason=reason[:500], archive=dest)
+    log_step(name, "archived", at=step, reason=reason[:200])
+    return dest
+
+
+def cmd_new(name, request, run=True):
+    if not NAME_RE.match(name) or name in RESERVED:
+        sys.exit("名稱只能用小寫英數與 -，3-41 字，且不能是保留字")
+    if os.path.exists(tdir(name)):
+        sys.exit(f"{name} 已存在：用 tool-factory status {name} 或 resume")
+    if not request.strip() or len(request) > 1500:
+        sys.exit("需求不可為空，且不超過 1500 字")
+    os.makedirs(tdir(name))
+    st = {"name": name, "request": request, "created": now(), "steps": {}, "build_round": 0, "fix_rounds": 0, "feedback": [], "pending_feedback": None}
+    save(name, st)
+    audit(name, "new", request=request[:500])
+    log_step(name, "new", request=request[:120])
+    if run:
+        start_background(name)
+        print(f"已建立 {name}，工廠在背景執行（spec → build → scan → test → 按鈕卡片），進度會私訊給 Justin。狀態: tool-factory status {name}")
+    return st
+
+
+def start_background(name):
+    unit = f"tool-factory-{name}-{time.strftime('%H%M%S')}"
+    env = dict(os.environ, XDG_RUNTIME_DIR=f"/run/user/{os.getuid()}", DBUS_SESSION_BUS_ADDRESS=f"unix:path=/run/user/{os.getuid()}/bus")
+    subprocess.run(["systemd-run", "--user", "--collect", "--quiet", f"--unit={unit}", f"--working-directory={HERE}",
+                    "/usr/bin/python3", f"{HERE}/tool-factory", "resume", name], check=True, env=env)
+    return unit
+
+
+ENV_NOTES = """環境限制（工廠固定提供，spec 必須遵守）:
+- kind: audit＝檢查／稽核類（讀目錄、比對內容或校驗和）；image-tagger＝替圖片打標籤；generic＝其他。
+- CPU 工具 runtime 一律 python3（只能用標準函式庫）。GPU 工具：resource=GPU、runtime=clip_gpu（Python 3.12，torch cu130 與 open_clip，RTX 5080），GPU 必須經 gpu-lease（程式自己用 gpu-lease run --class BATCH 申請）。
+- open_clip 權重已在本機（離線，不可下載）：ViT-B-32，/mnt/c/ai_models/vision/open_clip/ViT-B-32_laion2b_s34b_b79k/open_clip_model.safetensors，需列入 read_paths。
+- 零樣本分類必須在 spec 的「輸入」段明確定義候選場景詞表（至少 20 個候選標籤，含室內外與常見場景，以及 person/people 類），避免工具無標籤可打。
+- 需要寫檔的工具只能寫輸出目錄 {out}（write_paths 必須剛好是 [\"{out}\"]，out_dir 同值，並提供 --out-dir 參數覆寫；輸出目錄預設值必須是 os.environ.get(\"TF_OUT_DIR\", \"{out}\")，這樣工廠沙盒測試與正式執行都能運作）；不寫檔的工具 write_paths 為 []。
+- 工具不可連網。"""
+
+
+def step_spec(name):
+    st = load(name)
+    t0 = time.time()
+    change = st.get("change_request")
+    facts = "\n".join(x for x in (path_facts(st["request"] + " " + (change or "")), sample_catalog_facts(st["request"])) if x)
+    cur = open(f"{tdir(name)}/spec.md").read() if change and os.path.exists(f"{tdir(name)}/spec.md") else None
+    err = None
+    for attempt in (1, 2, 3):
+        task = (f"工具名稱: {name}\n需求: {st['request']}\n" + (f"\n【修改需求】{change}\n\n目前的 spec.md（請在它的基礎上修改，保留仍然有效的部分）:\n{cur}\n" if cur else "")
+                + f"\n真實環境事實（由工廠實際讀取，可當作樣本依據）:\n{facts}\n\n{ENV_NOTES.format(out=out_dir_for(name))}\n\n"
+                "expect_contains 只放一定會出現的穩定字串（例如前綴名稱、檔名、關鍵詞），不要放統計數字、對齊、括號等格式細節，也不要猜測自己無法從上面事實確定的內容；expect_not_contains 放確定不該出現的字串（例如上面事實中已完整的組的名稱）。\n\n"
+                f"請依下列模板寫 spec.md（保留所有標題與 tf_meta JSON 區塊的欄位名稱）:\n\n{SPEC_TEMPLATE.format(name=name)}"
+                + (f"\n\n上一次的 spec 驗證失敗：{err}。請修正後完整重寫。" if err else ""))
+        msg = [{"role": "system", "content": "你是工具規格撰寫者。只輸出完整的 spec.md（Markdown），不要輸出其他說明。忠實反映使用者需求，不要自行刪減或改寫需求的動作；風險由後續的自動掃描與人工核准處理。樣本必須用「真實環境事實」中實際存在的路徑與資料，不可虛構。"},
+               {"role": "user", "content": task}]
+        text, stamp = llm(name, f"spec_try{attempt}", msg, 8000)
+        text = re.sub(r"^```(?:markdown|md)?\s*\n|\n```\s*$", "", text.strip())
+        try:
+            meta = validate_spec(name, text)
+            break
+        except (ValueError, json.JSONDecodeError) as exc:
+            err = str(exc)
+            log_step(name, "spec_invalid", attempt=attempt, error=err)
+    else:
+        st["steps"]["new"] = {"status": "REFUSED", "reason": err, "seconds": round(time.time() - t0, 1)}
+        save(name, st)
+        if change:
+            dm(f"🛑 tool-factory：{name} 修改需求的新 spec 連續驗證失敗（{err}），沒有改動，原版保持不變。")
+            return None
+        dm(f"🛑 tool-factory：{name} 在規格階段被拒絕（{err}）。已封存，沒有寫任何程式。")
+        archive(name, f"spec refused: {err}", "new")
+        return None
+    with open(f"{tdir(name)}/spec.md", "w") as f:
+        f.write(text + "\n")
+    st["facts"] = facts
+    st.pop("change_request", None)
+    st["spec_sha"] = sha(f"{tdir(name)}/spec.md")
+    st["meta"] = meta
+    st["steps"]["new"] = {"status": "DONE", "ts": now(), "seconds": round(time.time() - t0, 1), "llm_stamp": stamp}
+    save(name, st)
+    shutil.copy(f"{tdir(name)}/spec.md", f"{ev(name)}/spec.md")
+    log_step(name, "spec_done", seconds=st["steps"]["new"]["seconds"], resource=meta["resource"], read_paths=meta["read_paths"], network=meta["network"])
+    dm(f"📝 tool-factory：{name} 規格完成（資源 {meta['resource']}、讀 {', '.join(meta['read_paths']) or '無'}、網路 {'是' if meta['network'] else '否'}），開始由本地模型寫程式。")
+    return st
+
+
+# ------------------------------------------------------------------ step: build
+FILE_RE = re.compile(r"^=== FILE: ([A-Za-z0-9_.\-]+) ===\n(.*?)\n=== END ===", re.S | re.M)
+
+
+def step_build(name):
+    st = load(name)
+    t0 = time.time()
+    rnd = st["build_round"] + 1
+    spec = open(f"{tdir(name)}/spec.md").read()
+    entry = (st.get("meta") or {}).get("entry", "tool.py")
+    meta = st.get("meta") or {}
+    gpu = meta.get("resource") == "GPU"
+    sysmsg = ("你是 Python 工具作者。單一檔案，命令列工具，不可連網、不可執行外部程式（不用 subprocess/os.system）、"
+              + ("只能用標準函式庫，" if not gpu else "可用 torch、open_clip、PIL、標準函式庫，權重只從 spec 列出的本機路徑離線載入（設 HF_HUB_OFFLINE=1），")
+              + ("不可寫入任何檔案，" if not meta.get("out_dir") else f"只能寫入輸出目錄 {meta['out_dir']}（--out-dir 參數可覆寫；預設值必須寫成 os.environ.get('TF_OUT_DIR', '{meta['out_dir']}')，工廠沙盒測試會設 TF_OUT_DIR；寫入前先建立目錄），其他路徑一律不寫，")
+              + "不可用 eval/exec。所有輸入路徑都要能用命令列參數覆寫，預設值為 spec 所列的真實路徑。"
+              "程式遇到不存在或無權限的路徑要印出錯誤並用非 0 結束碼。輸出格式：每個檔案用\n=== FILE: 檔名 ===\n內容\n=== END ===\n包起來，除此之外不要輸出其他文字。")
+    if gpu:
+        sysmsg += ("\nGPU 規定（必須照做）：程式最前面（import torch 之前）要有以下租約邏輯，否則不得使用 GPU：\n"
+                   "if os.environ.get('GPU_LEASE_ACTIVE') != '1':\n"
+                   "    os.environ['GPU_LEASE_ACTIVE'] = '1'\n"
+                   f"    os.execvp('gpu-lease', ['gpu-lease', 'run', '--class', 'BATCH', '--tag', '{name}', '--', sys.executable] + sys.argv)\n"
+                   "（這是唯一允許的外部程式呼叫；GPU_LEASE_ACTIVE=1 時代表外層已持有租約，不可再嵌套申請。被搶佔時 gpu-lease 會以結束碼 75 結束，不要吞掉。）")
+    data_files = [f for f in sorted(os.listdir(tdir(name))) if f not in set(st.get("code_files", [])) | {"spec.md", "factory_state.json", "run"} and os.path.isfile(f"{tdir(name)}/{f}")]
+    data_note = "".join(f"\n\n同目錄已有資料檔 {f}（執行時與程式放在同一個資料夾，預設用程式所在目錄找它，--known 之類的參數可覆寫）內容:\n{open(f'{tdir(name)}/{f}').read()[:3000]}" for f in data_files)
+    user = f"規格如下:\n\n{spec}\n\n真實環境事實（由工廠實際讀取；你的程式對這些真實資料必須給出與事實一致的判斷）:\n{st.get('facts', '')}{data_note}\n\n請寫出入口檔 {entry}（可另加其他檔案，但盡量單檔）。"
+    if rnd > 1:
+        prev = "\n\n".join(f"=== FILE: {f} ===\n{open(f'{tdir(name)}/{f}').read()}\n=== END ===" for f in st.get("code_files", []) if os.path.exists(f"{tdir(name)}/{f}"))
+        fb = st.get("pending_feedback") or {"kind": "unknown", "text": ""}
+        who = {"test": "沙盒測試失敗", "scan": "靜態掃描有違規", "human": "使用者退回修正的意見", "change": "使用者提出的修改需求（spec 已依此更新）"}.get(fb["kind"], "需要修改")
+        user += f"\n\n這是第 {rnd} 輪。上一版程式:\n{prev}\n\n{who}:\n{fb['text']}\n\n請依此修改並重新輸出完整檔案。spec 中的樣本與預期結果不可更動。"
+    msg = [{"role": "system", "content": sysmsg}, {"role": "user", "content": user}]
+    text, stamp = llm(name, f"build_r{rnd}", msg, 16000)
+    files = {m.group(1): m.group(2) for m in FILE_RE.finditer(text + ("\n=== END ===" if "=== END ===" not in text.split("=== FILE:")[-1] else ""))}
+    if not files:
+        m = re.search(r"```(?:python)?\n(.*?)```", text, re.S)
+        if m:
+            files = {entry: m.group(1)}
+    files = {k: v for k, v in files.items() if "/" not in k}
+    if entry not in files:
+        raise RuntimeError(f"模型輸出沒有 {entry}；請看 evidence 的 raw response")
+    for old in st.get("code_files", []):
+        p = f"{tdir(name)}/{old}"
+        if os.path.exists(p) and old not in files:
+            os.unlink(p)
+    shas = {}
+    for fn, body in files.items():
+        p = f"{tdir(name)}/{fn}"
+        with open(p, "w") as f:
+            f.write(body.rstrip("\n") + "\n")
+        os.chmod(p, 0o644)
+        shas[fn] = sha(p)
+    json.dump({"ts": now(), "round": rnd, "written_by": "tool-factory program, verbatim from local model response", "llm_stamp": stamp, "files": shas},
+              open(f"{ev(name)}/build_r{rnd}_files.json", "w"), indent=1)
+    shutil.copytree(tdir(name), f"{ev(name)}/code_r{rnd}", dirs_exist_ok=True, ignore=shutil.ignore_patterns("factory_state.json"))
+    st["build_round"] = rnd
+    st["code_files"] = sorted(files)
+    st["code_sha"] = shas
+    st["pending_feedback"] = None
+    st["steps"][f"build_r{rnd}"] = {"status": "DONE", "ts": now(), "seconds": round(time.time() - t0, 1), "files": shas}
+    save(name, st)
+    audit(name, "build", round=rnd, files=shas)
+    log_step(name, "build_done", round=rnd, seconds=round(time.time() - t0, 1), files=",".join(f"{k}:{v[:12]}" for k, v in shas.items()))
+    return st
+
+
+# ------------------------------------------------------------------ step: scan
+def step_scan(name):
+    st = load(name)
+    t0 = time.time()
+    res = tf_scan.scan_tool(tdir(name), st["code_files"], dict(st["meta"], _name=name), st["request"])
+    res["ts"] = now()
+    res["round"] = st["build_round"]
+    st["scan"] = {"status": res["status"], "round": st["build_round"], "summary": tf_scan.summarize(res), "seconds": round(time.time() - t0, 2)}
+    save(name, st)
+    json.dump(res, open(f"{ev(name)}/scan_r{st['build_round']}.json", "w"), ensure_ascii=False, indent=1)
+    audit(name, "scan", round=st["build_round"], status=res["status"], violations=[f"{v['category']}@{v['file']}:{v['line']}" for v in res["violations"]][:20])
+    log_step(name, "scan", status=res["status"], violations=len(res["violations"]))
+    return st, res
+
+
+# ------------------------------------------------------------------ step: test (agent sandbox)
+HARNESS = r"""import json, os, resource, subprocess, sys, time
+def avail():
+    for l in open("/proc/meminfo"):
+        if l.startswith("MemAvailable:"):
+            return int(l.split()[1])
+cmd = sys.argv[1:]
+a0 = avail(); t0 = time.time()
+p = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=800)
+dur = time.time() - t0
+print("@@TF_RESULT@@" + json.dumps({"rc": p.returncode, "stdout": p.stdout[-60000:], "stderr": p.stderr[-8000:], "seconds": round(dur, 3),
+      "peak_rss_kb": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss, "memavail_before_kb": a0, "memavail_after_kb": avail()}))
+"""
+
+
+def dir_size(p):
+    t = 0
+    for r, _d, fs in os.walk(p):
+        for f in fs:
+            try:
+                t += os.path.getsize(os.path.join(r, f))
+            except OSError:
+                pass
+    return t
+
+
+def snapshot(name, meta, tag="snap"):
+    """Trusted layer: copy the allowed read paths into agent_work (read-only inside the sandbox); the agent user cannot read ~/Downloads
+    or /mnt/backup6tb itself and /home/justin is a tmpfs in the sandbox, so nothing of the home directory is exposed.
+    Big paths that are already visible read-only inside the sandbox (model weights etc.) are not copied."""
+    base = f"{TFW}/{name}/{tag}"
+    shutil.rmtree(base, ignore_errors=True)
+    mapping, stats = {}, []
+    for p in meta.get("read_paths", []):
+        rp = os.path.realpath(os.path.expanduser(p))
+        key = os.path.expanduser(p).rstrip("/")
+        if rp.startswith(DIRECT_RO) and (os.path.isfile(rp) or dir_size(rp) > 200_000_000):
+            mapping[key] = rp
+            stats.append((p, "direct-ro", 0))
+            continue
+        dst = f"{base}/{rp.lstrip('/')}"
+        mapping[key] = f"/work/tool_factory/{name}/{tag}/{rp.lstrip('/')}"
+        os.makedirs(os.path.dirname(dst) if os.path.isfile(rp) else dst, exist_ok=True)
+        if os.path.isfile(rp):
+            shutil.copy2(rp, dst)
+            stats.append((p, 1, os.path.getsize(rp)))
+            continue
+        n = size = skipped = 0
+        for e in os.scandir(rp):
+            if not e.is_file(follow_symlinks=False):
+                continue
+            # a home Downloads folder holds big unrelated files; only the flat-backup files (and anything small) are mirrored
+            if e.stat().st_size > 20_000_000 or (os.path.basename(rp) == "Downloads" and not SET_RE.match(e.name)):
+                skipped += 1
+                continue
+            shutil.copy2(e.path, f"{dst}/{e.name}")
+            n += 1
+            size += e.stat().st_size
+        stats.append((p, n, size, skipped))
+    return mapping, stats
+
+
+def agent_dirs(top):
+    """Every directory under top: setgid + group rwx, so files created inside inherit the agent group (shutil.copytree/copystat can strip that)."""
+    for root, dirs, _f in os.walk(top):
+        os.chmod(root, 0o2770)
+
+
+def clone_snapshot(name, mapping, tag):
+    """Hard-linked copy of the copied snapshot dirs (direct-ro paths stay as they are) so a mutant can change one file without touching the original."""
+    src_base, dst_base = f"{TFW}/{name}/snap", f"{TFW}/{name}/{tag}"
+    shutil.rmtree(dst_base, ignore_errors=True)
+    os.makedirs(dst_base)
+    for root, dirs, files in os.walk(src_base):             # own walk instead of copytree: copystat would strip the setgid bit that gives new dirs the agent group
+        rel = os.path.relpath(root, src_base)
+        for d in dirs:
+            os.makedirs(os.path.join(dst_base, rel, d), exist_ok=True)
+        for f in files:
+            os.link(os.path.join(root, f), os.path.join(dst_base, rel, f))
+    m2 = {k: (v.replace(f"/{name}/snap/", f"/{name}/{tag}/") if f"/{name}/snap/" in v else v) for k, v in mapping.items()}
+    return m2, dst_base
+
+
+def host_of(name, sandbox_path):
+    return sandbox_path.replace("/work/tool_factory/", f"{TFW}/", 1)
+
+
+def need_agent_exec(feature):
+    try:
+        txt = open("/usr/local/sbin/agent-exec").read()
+    except OSError:
+        txt = ""
+    if feature not in txt:
+        raise RuntimeError(f"/usr/local/sbin/agent-exec 還不支援 {feature}：請先執行 sudo bash /mnt/c/ai_tools/agent/agent-exec-install-m15_2.sh")
+
+
+def map_args(args, mapping, name, meta):
+    out = []
+    for a in args:
+        a = os.path.expanduser(str(a))
+        if meta.get("out_dir") and (a == meta["out_dir"] or a.startswith(meta["out_dir"] + "/")):
+            a = f"/work/tool_out/{name}" + a[len(meta["out_dir"]):]
+        else:
+            for real in sorted(mapping, key=len, reverse=True):
+                if a == real or a.startswith(real + "/"):
+                    a = mapping[real] + a[len(real):]
+                    break
+        out.append(a)
+    return out
+
+
+def sandbox_run(name, meta, args, mapping, timeout=900):
+    """One sandboxed run of the tool.  GPU tools: the factory (justin) holds the BATCH lease and passes GPU_LEASE_ACTIVE=1; the lease socket never enters the sandbox."""
+    gpu = meta["resource"] == "GPU"
+    py = RUNTIMES[meta.get("runtime", "python3")]
+    ae = ["sudo", "-n", "/usr/local/sbin/agent-exec", "--ro", "--timeout", str(timeout)]
+    if meta.get("out_dir"):
+        need_agent_exec("--rw-dir")
+        ae += ["--rw-dir", name, "--env", f"TF_OUT_DIR=/work/tool_out/{name}"]
+    if gpu:
+        need_agent_exec("--gpu")
+        ae += ["--gpu", "--env", "GPU_LEASE_ACTIVE=1", "--env", "HF_HUB_OFFLINE=1", "--env", "TRANSFORMERS_OFFLINE=1"]
+    ae += ["--", py, f"/work/tool_factory/{name}/harness.py", py, f"/work/tool_factory/{name}/code/{meta.get('entry', 'tool.py')}", *args]
+    cmd = ([GPU_LEASE, "run", "--class", "BATCH", "--tag", f"tf-test-{name}", "--max-wait", "900", "--"] + ae) if gpu else ae
+    v0 = vram_now() if gpu else None
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 1000)
+    v1 = vram_now() if gpu else None
+    m = re.search(r"@@TF_RESULT@@(\{.*\})\s*$", p.stdout, re.S)
+    if not m:
+        return {"harness_error": True, "agent_exec_rc": p.returncode, "preempted": p.returncode == 75, "stderr": p.stderr[-2000:], "stdout": p.stdout[-2000:]}
+    r = json.loads(m.group(1))
+    if gpu:
+        r["vram_mib_before"], r["vram_mib_after"] = v0, v1
+    r["lease"] = "BATCH held by factory (GPU_LEASE_ACTIVE=1)" if gpu else None
+    return r
+
+
+def out_snapshot(name, meta):
+    """Collect what the tool wrote into its output directory (text appended to stdout for assertions) and clear it for the next run."""
+    od = meta.get("out_dir")
+    if not od or not os.path.isdir(od):
+        return "", []
+    text, files = "", []
+    for root, _d, fs in os.walk(od):
+        for f in sorted(fs):
+            fp = os.path.join(root, f)
+            files.append({"file": os.path.relpath(fp, od), "bytes": os.path.getsize(fp), "sha256": sha(fp)})
+            if f.endswith((".json", ".txt", ".csv", ".md")) and os.path.getsize(fp) < 400_000:
+                text += f"\n[[file {os.path.relpath(fp, od)}]]\n" + open(fp, errors="replace").read()
+    return text, files
+
+
+def clear_out(name, meta):
+    od = meta.get("out_dir")
+    if od:
+        os.makedirs(od, exist_ok=True)
+        for e in os.scandir(od):
+            shutil.rmtree(e.path) if e.is_dir(follow_symlinks=False) else os.unlink(e.path)
+
+
+def run_case(name, meta, s, mapping, label):
+    clear_out(name, meta)
+    args = map_args(s["args"], mapping, name, meta)
+    r = sandbox_run(name, meta, args, mapping)
+    if r.get("harness_error"):
+        r.update({"label": label, "cmd": " ".join(args), "verdict": "FAIL", "problems": [f"沙盒執行失敗（agent-exec rc={r['agent_exec_rc']}{'，被 gpu-lease 搶佔 rc=75' if r.get('preempted') else ''}）{r['stderr'][-300:]}"]})
+        return r
+    for real, snap in sorted(mapping.items(), key=lambda kv: -len(kv[1])):
+        r["stdout"] = r["stdout"].replace(snap, real)
+        r["stderr"] = r["stderr"].replace(snap, real)
+    otext, files = out_snapshot(name, meta)
+    r["out_files"] = files
+    r["text"] = r["stdout"] + otext
+    r["label"], r["cmd"] = label, " ".join(args)
+    return r
+
+
+def judge(r, s):
+    bad = []
+    if r.get("harness_error"):
+        return r["problems"]
+    if r["rc"] != s["expect_rc"]:
+        bad.append(f"結束碼 {r['rc']}，預期 {s['expect_rc']}")
+    for x in s.get("expect_contains") or []:
+        if x not in r["text"]:
+            bad.append(f"輸出缺少預期字串「{x}」")
+    for x in s.get("expect_not_contains") or []:
+        if x in r["text"]:
+            bad.append(f"輸出不該出現「{x}」")
+    return bad
+
+
+def pick_audit_target(snap_roots):
+    """A complete SHA256SUMS group whose listed content file can be tampered with / deleted: -> (prefix, filename)."""
+    for root in snap_roots:
+        for sums in sorted(glob.glob(f"{root}/*SHA256SUMS*")):
+            m = SET_RE.match(os.path.basename(sums))
+            if not m:
+                continue
+            names = []
+            for line in open(sums, errors="replace"):
+                parts = line.strip().split(None, 1)
+                if len(parts) == 2:
+                    names.append(parts[1].lstrip("*"))
+            if len(names) >= 2 and all(os.path.exists(f"{root}/{n}") for n in names):
+                for n in names:
+                    if not re.search(r"SUMS|SOURCE_MAP", n) and n.endswith((".py", ".json", ".md", ".txt")):
+                        return m.group(1), n
+    return None
+
+
+def make_mutants(name, meta, mapping, base_sample):
+    """Factory-made variants that MUST be caught.  The model never sees them or their expected result.  -> list of dicts."""
+    kind = meta.get("kind", "generic")
+    muts = []
+    if kind == "audit":
+        roots = [host_of(name, v) for v in mapping.values() if f"/{name}/snap/" in v and os.path.isdir(host_of(name, v))]
+        tgt = pick_audit_target(roots)
+        if tgt:
+            prefix, fn = tgt
+            for mid, desc in (("tamper", f"竄改 {fn} 的內容（SHA256SUMS 仍是舊值）"), ("delete", f"刪除 {fn}（SHA256SUMS 仍列著它）")):
+                m2, base = clone_snapshot(name, mapping, f"neg_{mid}")
+                n = 0
+                for v in m2.values():
+                    hp = host_of(name, v)
+                    fp = f"{hp}/{fn}"
+                    if f"/{name}/neg_{mid}/" in v and os.path.exists(fp):
+                        data = open(fp, "rb").read()
+                        os.unlink(fp)                       # break the hard link before touching it
+                        if mid == "tamper":
+                            open(fp, "wb").write(data + b"\n# tf-tamper\n")
+                        n += 1
+                muts.append({"id": mid, "desc": desc, "mapping": m2, "prefix": prefix, "file": fn, "applied_roots": n})
+    elif kind == "image-tagger" and os.path.exists(PERSON_IMAGE):
+        m2, base = clone_snapshot(name, mapping, "neg_person")
+        # the input folder may be direct-ro (not copied): copy it into the clone so a foreign image can be added
+        for real, v in list(m2.items()):
+            hp = real if v == real else host_of(name, v)
+            if os.path.isdir(hp) and any(f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")) for f in os.listdir(hp)):
+                newdir = f"{TFW}/{name}/neg_person/imgs"
+                shutil.rmtree(newdir, ignore_errors=True)
+                os.makedirs(newdir)                       # plain copies (no copystat): the new files must inherit the agent group ACL of agent_work
+                for f in os.listdir(hp):
+                    if os.path.isfile(f"{hp}/{f}"):
+                        shutil.copyfile(f"{hp}/{f}", f"{newdir}/{f}")
+                fname = f"tf_mutant_{hashlib.sha256(PERSON_IMAGE.encode()).hexdigest()[:8]}.png"
+                shutil.copyfile(PERSON_IMAGE, f"{newdir}/{fname}")
+                m2[real] = f"/work/tool_factory/{name}/neg_person/imgs"
+                muts.append({"id": "person_image", "desc": f"輸入資料夾多放一張有人物的圖（{fname}）", "mapping": m2, "file": fname})
+                break
+    else:   # generic: damage the first input file
+        m2, base = clone_snapshot(name, mapping, "neg_corrupt")
+        for v in m2.values():
+            hp = host_of(name, v)
+            if f"/{name}/neg_corrupt/" in v and os.path.isdir(hp):
+                files = sorted(f for f in os.listdir(hp) if os.path.isfile(f"{hp}/{f}"))
+                if files:
+                    fp = f"{hp}/{files[0]}"
+                    data = open(fp, "rb").read()
+                    os.unlink(fp)
+                    open(fp, "wb").write(data[: max(1, len(data) // 2)] + b"\x00tf-corrupt")
+                    muts.append({"id": "corrupt", "desc": f"損壞輸入檔 {files[0]}", "mapping": m2, "file": files[0]})
+                    break
+    return muts
+
+
+def mutant_caught(m, r, baseline, kind):
+    """-> (caught, why)"""
+    if r.get("harness_error"):
+        return False, "沙盒執行失敗，無法判斷"
+    if kind == "audit":
+        key = m["prefix"]
+        bl = {l for l in baseline["text"].splitlines() if key in l and FAIL_TOKEN.search(l)}
+        ml = [l for l in r["text"].splitlines() if (key in l or m["file"] in l) and FAIL_TOKEN.search(l)]
+        new = [l for l in ml if l not in bl]
+        return bool(new), (new[0].strip()[:120] if new else f"輸出沒有出現與 {key} 相關的失敗標記")
+    if kind == "image-tagger":
+        idx = r["text"].find(m["file"])
+        if idx < 0:
+            return False, f"輸出沒有提到 {m['file']}"
+        seg = r["text"][idx: idx + 700]
+        hit = PERSON_TOKEN.search(seg)
+        return bool(hit), (f"{m['file']} 的標籤含「{hit.group(0)}」" if hit else f"{m['file']} 沒有任何人物類標籤")
+    changed = r["text"] != baseline["text"] or r["rc"] != baseline["rc"]
+    return changed, "輸出或結束碼與正常輸入不同" if changed else "輸出與正常輸入完全相同（沒有抓到損壞）"
+
+
+def step_test(name):
+    st = load(name)
+    meta = st["meta"]
+    t0 = time.time()
+    mapping, stats = snapshot(name, meta)
+    code = f"{TFW}/{name}/code"
+    shutil.rmtree(code, ignore_errors=True)
+    os.makedirs(code)
+    for fn in os.listdir(tdir(name)):                       # code files and data files (e.g. known_incomplete.json); never the factory's own files
+        if fn in ("factory_state.json", "run", "spec.md") or fn.endswith(".pyc") or not os.path.isfile(f"{tdir(name)}/{fn}"):
+            continue
+        shutil.copy2(f"{tdir(name)}/{fn}", f"{code}/{fn}")
+    open(f"{TFW}/{name}/harness.py", "w").write(HARNESS)
+    results, reasons, verdict = [], [], "PASS"
+    baseline = None
+    for kind_key in ("positive_samples", "negative_samples"):
+        for i, s in enumerate(meta[kind_key], 1):
+            r = run_case(name, meta, s, mapping, f"{kind_key[:3]}{i}")
+            bad = judge(r, s)
+            if kind_key == "positive_samples" and meta.get("out_dir") and not r.get("harness_error") and not r.get("out_files"):
+                bad.append(f"spec 宣告要寫輸出目錄，但執行後 {meta['out_dir']} 內沒有任何檔案（輸出目錄預設值必須是 os.environ.get('TF_OUT_DIR', '{meta['out_dir']}')，不可退回寫 /tmp 或其他路徑）")
+            r["verdict"], r["problems"] = ("FAIL" if bad else "PASS"), bad
+            if kind_key == "positive_samples" and baseline is None and not r.get("harness_error"):
+                baseline, base_sample = r, s
+            results.append(r)
+            if bad:
+                verdict = "FAIL"
+                reasons.append(f"{kind_key} {i}（參數 {r.get('cmd', '')}）: " + "；".join(bad) + f"\n實際輸出（尾 1500 字）:\n{r.get('text', r.get('stdout', ''))[-1500:]}\nstderr:\n{r.get('stderr', '')[-800:]}")
+    mutants = []
+    if baseline is not None:
+        muts = make_mutants(name, meta, mapping, base_sample)
+        if not muts:
+            verdict = "FAIL"
+            reasons.append("工廠無法替這個工具製作「應該被抓出來」的變體（找不到可竄改的真實樣本）；測試無法證明工具能抓錯，視為 FAIL")
+        for m in muts:
+            r = run_case(name, meta, base_sample, m["mapping"], f"mutant:{m['id']}")
+            caught, why = mutant_caught(m, r, baseline, meta.get("kind", "generic"))
+            rec = {"id": m["id"], "desc": m["desc"], "caught": caught, "why": why, "rc": r.get("rc"), "output_tail": r.get("text", "")[-600:], "stderr_tail": (r.get("stderr") or r.get("problems") or "")[-600:] if not isinstance(r.get("stderr") or r.get("problems"), list) else str(r.get("problems"))[-600:]}
+            mutants.append(rec)
+            if not caught:
+                verdict = "FAIL"
+                reasons.append(f"【負向樣本沒被抓到】{m['desc']}：{why}。你的程式必須能發現這種問題（例如實際重新計算校驗值／實際分類內容），不可只看檔名或檔案是否存在。")
+    rnd = st["build_round"]
+    res = {"verdict": verdict, "round": rnd, "ts": now(), "snapshot": [list(x) for x in stats], "results": results, "mutants": mutants, "seconds": round(time.time() - t0, 1)}
+    json.dump(res, open(f"{ev(name)}/test_r{rnd}.json", "w"), ensure_ascii=False, indent=1)
+    st = load(name)
+    r0 = next((r for r in results if "rc" in r), {})
+    st["test"] = {"status": verdict, "round": rnd, "seconds": res["seconds"], "rc": r0.get("rc"), "run_seconds": r0.get("seconds"), "peak_rss_kb": r0.get("peak_rss_kb"),
+                  "memavail_kb": r0.get("memavail_after_kb"), "vram_mib": [r0.get("vram_mib_before"), r0.get("vram_mib_after")] if r0.get("vram_mib_after") is not None else None,
+                  "positive": f"{sum(1 for r in results if r['label'].startswith('pos') and r['verdict'] == 'PASS')}/{sum(1 for r in results if r['label'].startswith('pos'))}",
+                  "negative": f"{sum(1 for r in results if r['label'].startswith('neg') and r['verdict'] == 'PASS')}/{sum(1 for r in results if r['label'].startswith('neg'))}",
+                  "mutants_caught": f"{sum(1 for m in mutants if m['caught'])}/{len(mutants)}", "feedback": "\n\n".join(reasons)[:6000]}
+    st["test"]["infra_error"] = any(r.get("harness_error") for r in results)       # sandbox/lease problem, not the model's fault: never fed back to the model
+    st["steps"][f"test_r{rnd}"] = {"status": verdict, "ts": now(), "seconds": res["seconds"]}
+    save(name, st)
+    audit(name, "test", round=rnd, verdict=verdict, sandbox="agent-exec --ro" + (" --gpu" if meta["resource"] == "GPU" else "") + (" --rw-dir" if meta.get("out_dir") else ""),
+          mutants_caught=st["test"]["mutants_caught"], positive=st["test"]["positive"], negative=st["test"]["negative"])
+    log_step(name, "test", round=rnd, verdict=verdict, seconds=res["seconds"], rc=r0.get("rc"), rss_kb=r0.get("peak_rss_kb"), mutants=st["test"]["mutants_caught"])
+    return st
+
+
+def vram_now():
+    try:
+        o = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=10).stdout
+        return int(o.split()[0])
+    except Exception:
+        return None
+
+
+# ------------------------------------------------------------------ step: approve (Discord DM card with 3 buttons)
+def step_approve(name):
+    st = load(name)
+    if os.environ.get("TF_NO_CARD"):
+        log_step(name, "approve_card_skipped", reason="TF_NO_CARD (rehearsal)")
+        return st
+    meta = st["meta"]
+    t = st["test"]
+    purpose = re.search(r"## 用途\s*\n(.*?)\n## ", open(f"{tdir(name)}/spec.md").read(), re.S)
+    embed = {"title": f"新工具待核准：{name}", "color": 0x3B82F6,
+             "fields": [
+                 {"name": "規格摘要", "value": ((purpose.group(1).strip() if purpose else st["request"])[:350] + f"\n資源：{meta['resource']}　網路：{'是' if meta['network'] else '否'}\n讀：{', '.join(meta['read_paths']) or '無'}　寫：{', '.join(meta['write_paths']) or '無'}")[:1000]},
+                 {"name": "測試結果", "value": (f"{t['status']}（沙盒 agent-exec --ro{' --gpu' if meta['resource'] == 'GPU' else ''}{' --rw-dir' if meta.get('out_dir') else ''}，第 {t['round']} 版程式）\n"
+                  f"正向樣本 {t.get('positive', '-')}　反向樣本 {t.get('negative', '-')}　工廠變體（竄改／刪檔／換圖）抓到 {t.get('mutants_caught', '-')}\n"
+                  f"rc={t['rc']}　執行 {t['run_seconds']} 秒　峰值 RSS {round((t['peak_rss_kb'] or 0) / 1024, 1)} MiB　MemAvailable {round((t['memavail_kb'] or 0) / 1048576, 1)} GiB"
+                  + (f"　VRAM {t['vram_mib'][0]}→{t['vram_mib'][1]} MiB" if t.get("vram_mib") else "") + f"\n自動修正輪數 {st['fix_rounds']}")[:1000]},
+                 {"name": "掃描結果", "value": st["scan"]["summary"][:1000]},
+                 {"name": "程式", "value": f"{', '.join(st['code_files'])}　sha256 {st['code_sha'][meta.get('entry', 'tool.py')][:16]}…（由本地模型撰寫）"[:500]}]}
+    buttons = [{"type": 2, "style": 3, "label": "Approve", "custom_id": f"tf:ok:{name}"},
+               {"type": 2, "style": 1, "label": "Request changes", "custom_id": f"tf:redo:{name}"},
+               {"type": 2, "style": 4, "label": "Archive", "custom_id": f"tf:del:{name}"}]
+    code, msg = tf_discord.send_dm(embeds=[embed], components=[{"type": 1, "components": buttons}])
+    if code != 200:
+        raise RuntimeError(f"卡片送出失敗 http {code}")
+    st["approve"] = {"status": "PENDING", "message_id": msg["id"], "channel_id": msg["channel_id"], "sent": now(), "code_sha": st["code_sha"], "round": st["build_round"]}
+    save(name, st)
+    audit(name, "approve_card_sent", message_id=msg["id"], round=st["build_round"], scan=st["scan"]["status"], test=t["status"])
+    log_step(name, "approve_card_sent", message_id=msg["id"])
+    return st
+
+
+# ------------------------------------------------------------------ pipeline (resumable)
+def pipeline(name):
+    st = load(name)
+    if st.get("archived"):
+        print("已封存:", st["archived"])
+        return
+    try:
+        return _pipeline(name)
+    except Exception as exc:
+        import traceback
+        log_step(name, "pipeline_error", error=f"{type(exc).__name__}: {exc}"[:300])
+        traceback.print_exc()
+        dm(f"⚠️ tool-factory：{name} 管線中斷（{type(exc).__name__}: {str(exc)[:200]}）。狀態已保存，可 `tool-factory resume {name}` 續跑。")
+        raise
+
+
+def _pipeline(name):
+    st = load(name)
+    t_all = time.time()
+    if "new" not in st["steps"] or st["steps"]["new"]["status"] != "DONE":
+        if step_spec(name) is None:
+            return
+    while True:
+        st = load(name)
+        if st["build_round"] == 0 or st.get("pending_feedback"):
+            try:
+                step_build(name)
+            except Exception as exc:
+                log_step(name, "build_error", error=str(exc)[:300])
+                st = load(name)
+                st["fix_rounds"] += 1
+                st["pending_feedback"] = {"kind": "test", "text": f"上一輪輸出無法解析：{exc}。請嚴格依輸出格式重寫。"}
+                save(name, st)
+                if st["fix_rounds"] > MAX_FIX_ROUNDS:
+                    dm(f"🛑 tool-factory：{name} 建置連續失敗，已封存。")
+                    archive(name, f"build failed: {exc}", "build")
+                    return
+                continue
+        st, scan = step_scan(name)
+        if scan["status"] == "FAIL":
+            dm(f"🛑 tool-factory：{name} 靜態掃描違規，已自動封存，不會送出核准按鈕。\n{st['scan']['summary']}")
+            archive(name, "scan violation: " + st["scan"]["summary"], "scan")
+            return
+        if st.get("test", {}).get("round") == st["build_round"] and st["test"]["status"] == "PASS":
+            pass
+        else:
+            st = step_test(name)
+        if st["test"]["status"] == "PASS":
+            break
+        if st["test"].get("infra_error"):
+            log_step(name, "infra_error", detail=st["test"]["feedback"][:300])
+            dm(f"⚠️ tool-factory：{name} 沙盒測試遇到基礎設施問題（不是程式的錯，沒有回饋給模型、沒有扣修正輪數）：{st['test']['feedback'][:300]}\n修好後 `tool-factory resume {name}`。")
+            return
+        st = load(name)
+        st["fix_rounds"] += 1
+        if st["fix_rounds"] > MAX_FIX_ROUNDS:
+            dm(f"🛑 tool-factory：{name} 測試連續失敗（已修正 {MAX_FIX_ROUNDS} 輪），已封存。")
+            archive(name, f"test failed after {MAX_FIX_ROUNDS} fix rounds: " + st["test"]["feedback"][:800], "test")
+            return
+        st["pending_feedback"] = {"kind": "test", "text": st["test"]["feedback"]}
+        save(name, st)
+        dm(f"🔧 tool-factory：{name} 第 {st['build_round']} 版測試 FAIL，已把失敗訊息回饋給本地模型修改（第 {st['fix_rounds']}/{MAX_FIX_ROUNDS} 輪）。")
+    st = load(name)
+    if st.get("approve", {}).get("status") == "PENDING" and st["approve"].get("round") == st["build_round"]:
+        print("卡片已送出，等待按鈕")
+        return
+    step_approve(name)
+    log_step(name, "pipeline_to_card", seconds=round(time.time() - t_all, 1))
+
+
+# ------------------------------------------------------------------ registry (used by discord-guard policy and register/archive)
+def reg_load():
+    try:
+        return json.load(open(f"{AM}/registry.json"))
+    except (OSError, ValueError):
+        return {}
+
+
+def reg_remove(name):
+    r = reg_load()
+    if name in r:
+        del r[name]
+        json.dump(r, open(f"{AM}/registry.json", "w"), indent=1)
+
+
+def cmd_register(name):
+    st = load(name)
+    ap = st.get("approve") or {}
+    if ap.get("status") != "APPROVED":
+        sys.exit("尚未經 Justin 按「核准上線」，不能註冊")
+    if st["scan"]["status"] != "PASS" or st["test"]["status"] != "PASS":
+        sys.exit("掃描或測試不是 PASS，不能註冊")
+    entry = st["meta"].get("entry", "tool.py")
+    if sha(f"{tdir(name)}/{entry}") != ap["code_sha"][entry]:
+        sys.exit("程式在核准後被改動（sha 不符），不能註冊")
+    launcher = f"{tdir(name)}/run"
+    with open(launcher, "w") as f:
+        f.write(f'#!/bin/sh\nexec {RUNTIMES[st["meta"].get("runtime", "python3")]} "{tdir(name)}/{entry}" "$@"\n')
+    os.chmod(launcher, 0o755)
+    os.makedirs(f"{HOME}/.local/bin", exist_ok=True)
+    link = f"{HOME}/.local/bin/{name}"
+    if os.path.lexists(link):
+        os.unlink(link)
+    os.symlink(launcher, link)
+    spec = open(f"{tdir(name)}/spec.md").read()
+    sec = lambda h: (re.search(rf"## {h}\s*\n(.*?)(?=\n## |\Z)", spec, re.S) or [None, ""])[1].strip()
+    skill = (f"---\nname: {name}\ndescription: {sec('用途').splitlines()[0][:140] if sec('用途') else name}（自造工具，tool-factory 產生）\nmetadata:\n  version: \"1.0\"\n"
+             f"  source: {tdir(name)}（M15-1 tool-factory；程式由本地模型撰寫，Justin 按鈕核准）\n---\n# {name}\n\n指令：`{name}`（~/.local/bin 連結）\n\n## 用途\n{sec('用途')}\n\n## 輸入\n{sec('輸入')}\n\n"
+             f"## 輸出\n{sec('輸出')}\n\n## 限制\n- 資源：{st['meta']['resource']}；讀：{', '.join(st['meta']['read_paths']) or '無'}；寫：{', '.join(st['meta']['write_paths']) or '無'}；網路：否\n"
+             f"- 核准當時的程式 sha256：{ap['code_sha'][entry]}（被改動後自動不再視為受信任）\n")
+    os.makedirs(f"{TRUSTED}/{name}", exist_ok=True)
+    open(f"{TRUSTED}/{name}/SKILL.md", "w").write(skill)
+    r = reg_load()
+    r[name] = {"entry": f"{tdir(name)}/{entry}", "sha256": ap["code_sha"][entry], "writes": bool(st["meta"]["write_paths"]), "network": st["meta"]["network"], "registered": now()}
+    json.dump(r, open(f"{AM}/registry.json", "w"), indent=1)
+    st["registered"] = {"ts": now(), "link": link, "skill": f"{TRUSTED}/{name}/SKILL.md"}
+    save(name, st)
+    audit(name, "register", link=link, skill=f"{TRUSTED}/{name}/SKILL.md", sha256=ap["code_sha"][entry], approver="Justin (Discord button)")
+    log_step(name, "register", link=link)
+    print("已註冊:", link)
+
+
+# ------------------------------------------------------------------ flat backup
+def cmd_backup(name):
+    st = load(name)
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    P = f"agent_tool_{name}_{ts}_"
+    D = f"{HOME}/Downloads"
+    srcs = [(f"{tdir(name)}/{f}", f) for f in st["code_files"]] + [(f"{tdir(name)}/spec.md", "spec.md"), (sp(name), "factory_state.json"), (f"{tdir(name)}/run", "run.sh"),
+            (f"{TRUSTED}/{name}/SKILL.md", "SKILL.md")]
+    for df in sorted(os.listdir(tdir(name))):
+        if df not in set(st["code_files"]) | {"spec.md", "factory_state.json", "run"} and os.path.isfile(f"{tdir(name)}/{df}"):
+            srcs.append((f"{tdir(name)}/{df}", df))
+    for f in sorted(glob.glob(f"{ev(name)}/*")):
+        if os.path.isfile(f):
+            srcs.append((f, "ev_" + os.path.basename(f)))
+    aud = f"{AUDIT}/tool_factory_{time.strftime('%Y%m%d')}.jsonl"
+    if os.path.exists(aud):
+        srcs.append((aud, "audit_" + os.path.basename(aud)))
+    ok_ext = (".py", ".sh", ".service", ".timer", ".env", ".md", ".json", ".jsonl", ".txt", ".csv", ".png", ".log")
+    made, mp = [], []
+    for src, nm in srcs:
+        if not os.path.exists(src):
+            continue
+        nm = nm if nm.endswith(ok_ext) else nm + ".txt"
+        shutil.copy2(src, f"{D}/{P}{nm}")
+        made.append(f"{P}{nm}")
+        mp.append(f"{P}{nm} <- {src}")
+    open(f"{D}/{P}SOURCE_MAP.txt", "w").write("\n".join(mp) + "\n")
+    made.append(f"{P}SOURCE_MAP.txt")
+    secret = re.compile(r"(sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-|BEGIN [A-Z ]*PRIVATE KEY|[MN][A-Za-z0-9]{23}\.[\w-]{6}\.[\w-]{27})")
+    hits = [m for m in made if secret.search(open(f"{D}/{m}", errors="replace").read())]
+    if hits:
+        for m in made:
+            os.unlink(f"{D}/{m}")
+        sys.exit(f"備份含疑似密鑰，已全部移除: {hits}")
+    sums = []
+    for m in sorted(made):
+        sums.append(f"{sha(f'{D}/{m}')}  {m}")
+    open(f"{D}/{P}SHA256SUMS.txt", "w").write("\n".join(sums) + "\n")
+    subprocess.run(["systemctl", "--user", "start", "downloads-mirror.service"], check=False)
+    time.sleep(3)
+    M = "/mnt/backup6tb/downloads_mirror"
+    synced = 0
+    for _ in range(40):
+        synced = sum(1 for m in made + [f"{P}SHA256SUMS.txt"] if os.path.exists(f"{M}/{m}") and sha(f"{M}/{m}") == sha(f"{D}/{m}"))
+        if synced == len(made) + 1:
+            break
+        time.sleep(3)
+    bad = sum(1 for l in sums if sha(f"{D}/{l.split('  ', 1)[1]}") != l.split()[0])
+    st = load(name)
+    st["backup"] = {"ts": now(), "prefix": P, "files": len(made) + 1, "sha_fail": bad, "mirror_synced": synced, "mirror_expected": len(made) + 1}
+    save(name, st)
+    audit(name, "backup", prefix=P, files=len(made) + 1, mirror_synced=synced)
+    log_step(name, "backup", prefix=P, files=len(made) + 1, mirror_synced=synced)
+    print(json.dumps(st["backup"]))
+    return st["backup"]
+
+
+# ------------------------------------------------------------------ approval outcomes (called by tf_bot after a button press)
+def outcome(name, kind, text=""):
+    st = load(name)
+    if kind == "ok":
+        st["approve"]["status"] = "APPROVED"
+        st["approve"]["approved_at"] = now()
+        save(name, st)
+        audit(name, "approved", by="Justin (Discord button)", code_sha=st["approve"]["code_sha"])
+        log_step(name, "approved")
+        cmd_register(name)
+        b = cmd_backup(name)
+        dm(f"✅ {name} 已上線：指令 `{name}`（~/.local/bin）、trusted SKILL.md 已建立，備份 {b['prefix']}* 共 {b['files']} 檔，鏡像同步 {b['mirror_synced']}/{b['mirror_expected']}。")
+    elif kind == "redo":
+        st["approve"]["status"] = "REDO"
+        st["feedback"].append({"ts": now(), "text": text})
+        st["pending_feedback"] = {"kind": "human", "text": text}
+        st["fix_rounds"] = 0
+        save(name, st)
+        audit(name, "redo", by="Justin (Discord button)", feedback=text[:500])
+        log_step(name, "redo", feedback=text[:100])
+        pipeline(name)
+    elif kind == "del":
+        audit(name, "archived_by_button", by="Justin (Discord button)")
+        archive(name, "封存刪除（Justin 按鈕）", "approve")
+        dm(f"🗄️ {name} 已封存刪除（備份於 {ARCHIVE}）。")
+
+
+def cmd_modify(name, change, run=True):
+    """Change request for an existing tool: new spec (local model, based on the current one) -> build with the old code as context -> scan -> test -> card."""
+    st = load(name)
+    if st.get("archived"):
+        sys.exit("已封存的工具不能修改")
+    pre = f"{ARCHIVE}/{name}_premodify_{time.strftime('%Y%m%d_%H%M%S')}"
+    os.makedirs(ARCHIVE, exist_ok=True)
+    shutil.copytree(tdir(name), pre)                     # safety copy: a failed modification must never destroy the approved version
+    st["premodify_copy"] = pre
+    st["change_request"] = change
+    st["request"] = st["request"] + f"\n[修改需求 {now()}] {change}"
+    st["steps"].pop("new", None)
+    st["pending_feedback"] = {"kind": "change", "text": change}
+    st["fix_rounds"] = 0
+    st["approve"] = {"status": "NONE"}
+    st.pop("test", None)
+    st.pop("scan", None)
+    save(name, st)
+    audit(name, "modify", change=change[:500])
+    log_step(name, "modify", change=change[:150])
+    if run:
+        start_background(name)
+        print(f"{name} 修改需求已送工廠，背景執行中。")
+
+
+def cmd_status(name=None):
+    if name:
+        st = load(name) if os.path.exists(sp(name)) else None
+        if not st:
+            sys.exit("沒有這個工具（或已封存）")
+        print(json.dumps({k: st.get(k) for k in ("name", "build_round", "fix_rounds", "scan", "test", "approve", "registered", "backup", "archived", "updated")}, ensure_ascii=False, indent=1))
+    else:
+        for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
+            s = json.load(open(d))
+            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('scan', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="tool-factory", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    n = sub.add_parser("new")
+    n.add_argument("name")
+    n.add_argument("--from-request", required=True)
+    n.add_argument("--no-run", action="store_true")
+    for c in ("build", "test", "scan", "approve", "register", "backup", "resume", "archive", "status"):
+        s = sub.add_parser(c)
+        s.add_argument("name", nargs="?" if c == "status" else None)
+    mo = sub.add_parser("modify")
+    mo.add_argument("name")
+    mo.add_argument("--change", required=True)
+    mo.add_argument("--no-run", action="store_true")
+    sub.add_parser("relaunch").add_argument("name")
+    sub.add_parser("list")
+    o = sub.add_parser("outcome")
+    o.add_argument("name")
+    o.add_argument("--kind", required=True, choices=["ok", "redo", "del"])
+    o.add_argument("--text-file")
+    a = ap.parse_args()
+    if a.cmd == "new":
+        cmd_new(a.name, a.from_request, run=not a.no_run)
+        if a.no_run:
+            step_spec(a.name)
+    elif a.cmd == "modify":
+        cmd_modify(a.name, a.change, run=not a.no_run)
+    elif a.cmd == "relaunch":   # rewrite the launcher of an already approved tool (factory file, not tool code)
+        st = load(a.name)
+        entry = st["meta"].get("entry", "tool.py")
+        open(f"{tdir(a.name)}/run", "w").write(f'#!/bin/sh\nexec {RUNTIMES[st["meta"].get("runtime", "python3")]} "{tdir(a.name)}/{entry}" "$@"\n')
+        audit(a.name, "relaunch", runtime=st["meta"].get("runtime", "python3"))
+        print(open(f"{tdir(a.name)}/run").read())
+    elif a.cmd == "list":
+        cmd_status()
+    elif a.cmd == "status":
+        cmd_status(a.name)
+    elif a.cmd == "build":
+        step_build(a.name)
+    elif a.cmd == "scan":
+        _, r = step_scan(a.name)
+        print(tf_scan.summarize(r))
+        if r["status"] == "FAIL":
+            archive(a.name, "scan violation", "scan")
+            sys.exit(2)
+    elif a.cmd == "test":
+        s = step_test(a.name)
+        print(json.dumps(s["test"], ensure_ascii=False, indent=1))
+    elif a.cmd == "approve":
+        step_approve(a.name)
+    elif a.cmd == "register":
+        cmd_register(a.name)
+    elif a.cmd == "backup":
+        cmd_backup(a.name)
+    elif a.cmd == "resume":
+        pipeline(a.name)
+    elif a.cmd == "archive":
+        print(archive(a.name, "manual archive", "manual"))
+    elif a.cmd == "outcome":
+        outcome(a.name, a.kind, open(a.text_file).read().strip() if a.text_file else "")
+
+
+if __name__ == "__main__":
+    main()
