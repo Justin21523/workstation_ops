@@ -1,0 +1,99 @@
+{
+ "phase": "A1",
+ "date": "2026-12-08",
+ "runs": [
+  {
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 92.8,
+   "tool_calls": 18,
+   "tool_errors": 3,
+   "changed_files": [
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "auto_rejecting_in_stderr": 0
+  },
+  {
+   "task": "T1",
+   "rep": 2,
+   "completed": true,
+   "seconds": 98.5,
+   "tool_calls": 15,
+   "tool_errors": 1,
+   "changed_files": [
+    "test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "auto_rejecting_in_stderr": 0
+  },
+  {
+   "task": "T2",
+   "rep": 1,
+   "completed": true,
+   "seconds": 41.3,
+   "tool_calls": 9,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "auto_rejecting_in_stderr": 0
+  },
+  {
+   "task": "T2",
+   "rep": 2,
+   "completed": true,
+   "seconds": 41.9,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "auto_rejecting_in_stderr": 0
+  }
+ ],
+ "a0_vs_a1": {
+  "opencode_T1": {
+   "A0": "1/2 (median 73.5 s)",
+   "A1": "2/2 (median 95.7 s)"
+  },
+  "opencode_T2": {
+   "A0": "0/2 (median 27.4 s)",
+   "A1": "2/2 (median 41.6 s)"
+  }
+ },
+ "service": {
+  "unit": "opencode-server.service",
+  "listen": "127.0.0.1:4096",
+  "auth": "basic (OPENCODE_SERVER_PASSWORD from server.env, chmod 600, not stored in evidence)",
+  "env": [
+   "HOME",
+   "PATH",
+   "XDG_*",
+   "OPENCODE_DISABLE_LSP_DOWNLOAD=true",
+   "OPENCODE_DISABLE_MODELS_FETCH=1"
+  ]
+ },
+ "dual_interface": {
+  "attach_run_session_visible_on_server": true,
+  "session_survives_restart": true,
+  "no_password_http": 401
+ },
+ "permission_checks": {
+  "docs_read": "allowed",
+  "outside_read_/etc/hostname": "denied by rule",
+  "docs_write": "NOT confirmed denied: absolute pattern let a write succeed (probe file removed); alternative patterns made the client hang with nothing written - unresolved",
+  "regression_config": "absolute pattern (final config)"
+ },
+ "lsp": "pyright (borrowed from ~/.hermes/lsp), diagnostics verified via opencode debug lsp diagnostics",
+ "outside_modified_total": 0
+}

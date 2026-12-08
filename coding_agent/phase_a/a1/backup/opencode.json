@@ -1,0 +1,57 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/qwen-local",
+  "small_model": "local/qwen-local",
+  "enabled_providers": [
+    "llamacpp",
+    "local"
+  ],
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "ai-llm local (127.0.0.1:8080, qwen-local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "dummy"
+      },
+      "models": {
+        "qwen-local": {
+          "name": "qwen-local (ai-llm q6 / fast / iq3s)",
+          "tool_call": true,
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "medium"
+            }
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "kwin": {
+      "type": "local",
+      "command": [
+        "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+        "--client",
+        "opencode",
+        "--screenshot-images"
+      ],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "web": {
+      "type": "local",
+      "command": [
+        "/mnt/c/ai_tools/agent/playwright/pw-mcp-gated",
+        "--client",
+        "opencode"
+      ],
+      "enabled": true,
+      "timeout": 120000
+    }
+  }
+}

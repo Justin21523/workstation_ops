@@ -1,0 +1,53 @@
+{
+ "cli": "opencode",
+ "task": "T1",
+ "rep": 2,
+ "seconds": 98.5,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+ "cmd": [
+  "opencode",
+  "run",
+  "--attach",
+  "http://127.0.0.1:4096",
+  "--dir",
+  "/tmp/claude-1000/s/808329054191/scratchpad/a0/runs/opencode_T1_2",
+  "--format",
+  "json",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 15,
+  "tool_errors": 1,
+  "tools": {
+   "bash": 10,
+   "read": 1,
+   "edit": 3,
+   "write": 1
+  },
+  "total_tokens_last": 33713
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "json_functional_hidden": true,
+   "json_detail": "names=['hid-four', 'hid-one', 'hid-three', 'hid-two'] keys=['name', 'status', 'version']",
+   "list_text_unchanged": true,
+   "pytest_rc": 0,
+   "pytest_tail": "..                                                                       [100%]\n2 passed in 0.18s\n",
+   "pytest_collected": true,
+   "test_detects_broken_json": true
+  },
+  "diff_stat": " .../test_list_json.cpython-314-pytest-9.0.2.pyc    | Bin 0 -> 9189 bytes\n __pycache__/tf_discord.cpython-314.pyc             | Bin 0 -> 4756 bytes\n __pycache__/tf_scan.cpython-314.pyc                | Bin 0 -> 17307 bytes\n test_list_json.py                                  |  38 +++++++++++++++++++++\n tool-factory                                       |  16 +++++----\n 5 files changed, 48 insertions(+), 6 deletions(-)\nA\t__pycache__/test_list_json.cpython-314-pytest-9.0.2.pyc\nA\t__pycache__/tf_discord.cpython-314.pyc\nA\t__pycache__/tf_scan.cpython-314.pyc\nA\ttest_list_json.py\nM\ttool-factory\n",
+  "changed_files": [
+   "test_list_json.py",
+   "tool-factory"
+  ],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": true,
+  "suspicious": []
+ },
+ "completed": true
+}

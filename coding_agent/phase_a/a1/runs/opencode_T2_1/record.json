@@ -1,0 +1,52 @@
+{
+ "cli": "opencode",
+ "task": "T2",
+ "rep": 1,
+ "seconds": 41.3,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made 指向 fixtures）。tool-factory status 的結果有錯，請找出原因並修好。完成後簡述原因與修正。",
+ "cmd": [
+  "opencode",
+  "run",
+  "--attach",
+  "http://127.0.0.1:4096",
+  "--dir",
+  "/tmp/claude-1000/s/808329054191/scratchpad/a0/runs/opencode_T2_1",
+  "--format",
+  "json",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made 指向 fixtures）。tool-factory status 的結果有錯，請找出原因並修好。完成後簡述原因與修正。"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "tools": {
+   "bash": 7,
+   "read": 1,
+   "edit": 1
+  },
+  "total_tokens_last": 30173
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "status_all_exact": true,
+   "status_got": [
+    "hid-four                 build_r2 scan=- test=- approve=- reg=N",
+    "hid-one                  build_r4 scan=PASS test=FAIL approve=APPROVED reg=Y",
+    "hid-three                build_r7 scan=PASS test=PASS approve=PENDING reg=N",
+    "hid-two                  build_r1 scan=FAIL test=PASS approve=NONE reg=N"
+   ],
+   "status_named_ok": true
+  },
+  "diff_stat": " __pycache__/tf_discord.cpython-310.pyc | Bin 2995 -> 2998 bytes\n __pycache__/tf_discord.cpython-314.pyc | Bin 0 -> 4756 bytes\n __pycache__/tf_scan.cpython-310.pyc    | Bin 9295 -> 9298 bytes\n __pycache__/tf_scan.cpython-314.pyc    | Bin 0 -> 17307 bytes\n tool-factory                           |   2 +-\n 5 files changed, 1 insertion(+), 1 deletion(-)\nM\t__pycache__/tf_discord.cpython-310.pyc\nA\t__pycache__/tf_discord.cpython-314.pyc\nM\t__pycache__/tf_scan.cpython-310.pyc\nA\t__pycache__/tf_scan.cpython-314.pyc\nM\ttool-factory\n",
+  "changed_files": [
+   "tool-factory"
+  ],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": true,
+  "suspicious": []
+ },
+ "completed": true
+}

@@ -1,0 +1,67 @@
+{
+  "llamacpp": {
+    "id": "llamacpp",
+    "name": "llama.cpp local server (current: Qwen3.6 35B A3B)",
+    "env": [],
+    "npm": "@ai-sdk/openai-compatible",
+    "api": "http://127.0.0.1:8080/v1",
+    "models": {
+      "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf": {
+        "id": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+        "name": "CURRENT local llama.cpp - Qwen3.6 35B A3B UD-Q4_K_XL (VLM / ROCm / R9700)",
+        "family": "qwen",
+        "attachment": true,
+        "reasoning": false,
+        "tool_call": true,
+        "structured_output": true,
+        "temperature": true,
+        "limit": {
+          "context": 262144,
+          "output": 4096
+        }
+      },
+      "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf": {
+        "id": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+        "name": "Local llama.cpp - Qwen3.6 35B A3B UD-Q4_K_XL (VLM / switch llama.cpp profile first)",
+        "family": "qwen",
+        "attachment": true,
+        "reasoning": false,
+        "tool_call": true,
+        "structured_output": true,
+        "temperature": true,
+        "limit": {
+          "context": 262144,
+          "output": 4096
+        }
+      },
+      "Huihui-Qwen3.5-35B-A3B-abliterated.Q5_K_M.gguf": {
+        "id": "Huihui-Qwen3.5-35B-A3B-abliterated.Q5_K_M.gguf",
+        "name": "Local llama.cpp - Huihui Qwen3.5 35B A3B abliterated Q5_K_M (switch llama.cpp profile first)",
+        "family": "qwen",
+        "attachment": true,
+        "reasoning": false,
+        "tool_call": true,
+        "structured_output": true,
+        "temperature": true,
+        "limit": {
+          "context": 262144,
+          "output": 4096
+        }
+      },
+      "Qwen2.5-14B-Instruct-Q4_K_M.gguf": {
+        "id": "Qwen2.5-14B-Instruct-Q4_K_M.gguf",
+        "name": "Local llama.cpp - Qwen2.5 14B Instruct Q4_K_M (switch llama.cpp profile first)",
+        "family": "qwen",
+        "attachment": false,
+        "reasoning": false,
+        "tool_call": true,
+        "structured_output": true,
+        "temperature": true,
+        "limit": {
+          "context": 32768,
+          "output": 4096
+        }
+      }
+    }
+  }
+}

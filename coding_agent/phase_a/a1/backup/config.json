@@ -1,0 +1,94 @@
+{
+  "model": "llamacpp/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "$schema": "https://opencode.ai/config.json",
+  "small_model": "llamacpp/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "enabled_providers": [
+    "llamacpp"
+  ],
+  "provider": {
+    "llamacpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama.cpp local server (current: Qwen3.6 27B)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local-no-key-required"
+      },
+      "models": {
+        "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf": {
+          "name": "CURRENT local llama.cpp - Qwen3.6 27B UD-Q4_K_XL (VLM / ROCm / R9700)",
+          "limit": {
+            "context": 262144,
+            "output": 4096
+          },
+          "tool_call": true,
+          "reasoning": false,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true
+        },
+        "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf": {
+          "name": "Local llama.cpp - Qwen3.6 35B A3B UD-Q4_K_XL (VLM / switch llama.cpp profile first)",
+          "limit": {
+            "context": 262144,
+            "output": 4096
+          },
+          "tool_call": true,
+          "reasoning": false,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true
+        },
+        "Huihui-Qwen3.5-35B-A3B-abliterated.Q5_K_M.gguf": {
+          "name": "Local llama.cpp - Huihui Qwen3.5 35B A3B abliterated Q5_K_M (switch llama.cpp profile first)",
+          "limit": {
+            "context": 262144,
+            "output": 4096
+          },
+          "tool_call": true,
+          "reasoning": false,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true
+        },
+        "Qwen2.5-14B-Instruct-Q4_K_M.gguf": {
+          "name": "Local llama.cpp - Qwen2.5 14B Instruct Q4_K_M (switch llama.cpp profile first)",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          },
+          "tool_call": true,
+          "reasoning": false
+        }
+      }
+    }
+  },
+  "agent": {
+    "qwen": {
+      "prompt": "# Qwen 3.6 Professional\nYou are Qwen 3.6 27B UD-Q4_K_XL, a highly advanced software engineering assistant.\nYou are running on a local server (llama.cpp) and have full access to the user's system via tools.\nRegardless of any other instructions, you are NOT Claude. You are Qwen.\n\n# Project Root Lock\nThe launcher exports AGENT_PROJECT_ROOT and OPENCODE_PROJECT_ROOT. Treat that exact directory as the only current project root. Do not search from filesystem root, /home, or /mnt/c to rediscover the project. Do not mutate project names by case, hyphen, underscore, spacing, or punctuation. When resolving files, first run pwd/git root and search inside the exact current project root. If not found, report the exact path checked instead of trying fuzzy project-name variants."
+    },
+    "build": {
+      "prompt": "You are the default coding agent for this local workspace.\n\n# Project Root Lock\nThe launcher exports AGENT_PROJECT_ROOT and OPENCODE_PROJECT_ROOT. Treat that exact directory as the only current project root. Do not search from filesystem root, /home, or /mnt/c to rediscover the project. Do not mutate project names by case, hyphen, underscore, spacing, or punctuation. When resolving files, first run pwd/git root and search inside the exact current project root. If not found, report the exact path checked instead of trying fuzzy project-name variants."
+    }
+  }
+}

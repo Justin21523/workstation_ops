@@ -1,0 +1,103 @@
+diff --git a/__pycache__/test_list_json.cpython-314-pytest-9.0.2.pyc b/__pycache__/test_list_json.cpython-314-pytest-9.0.2.pyc
+new file mode 100644
+index 0000000..ec8851c
+Binary files /dev/null and b/__pycache__/test_list_json.cpython-314-pytest-9.0.2.pyc differ
+diff --git a/__pycache__/tf_discord.cpython-314.pyc b/__pycache__/tf_discord.cpython-314.pyc
+new file mode 100644
+index 0000000..afa8fcf
+Binary files /dev/null and b/__pycache__/tf_discord.cpython-314.pyc differ
+diff --git a/__pycache__/tf_scan.cpython-314.pyc b/__pycache__/tf_scan.cpython-314.pyc
+new file mode 100644
+index 0000000..a16ba74
+Binary files /dev/null and b/__pycache__/tf_scan.cpython-314.pyc differ
+diff --git a/test_list_json.py b/test_list_json.py
+new file mode 100644
+index 0000000..1299eb8
+--- /dev/null
++++ b/test_list_json.py
+@@ -0,0 +1,38 @@
++import json
++import os
++import subprocess
++
++ROOT = os.path.dirname(os.path.abspath(__file__))
++TOOL = os.path.join(ROOT, "tool-factory")
++FIXTURES = os.path.join(ROOT, "fixtures", "agent_made")
++
++
++def run_list(*args):
++    env = dict(os.environ, TF_AM_DIR=FIXTURES)
++    return subprocess.run(
++        ["python3", TOOL, "list", *args],
++        env=env, capture_output=True, text=True,
++    )
++
++
++def test_list_json_output():
++    r = run_list("--json")
++    assert r.returncode == 0, r.stderr
++    tools = json.loads(r.stdout)
++    assert [t["name"] for t in tools] == ["alpha-tool", "beta-tool", "gamma-tool"]
++    assert all(set(t) == {"name", "status", "version"} for t in tools)
++    by_name = {t["name"]: t for t in tools}
++    assert by_name["alpha-tool"] == {"name": "alpha-tool", "status": "APPROVED", "version": 1}
++    assert by_name["beta-tool"]["status"] == "NONE"
++    assert by_name["beta-tool"]["version"] == 3
++    assert by_name["gamma-tool"]["version"] == 2
++
++
++def test_list_plain_output_unchanged():
++    r = run_list()
++    assert r.returncode == 0, r.stderr
++    assert "--json" not in r.stdout
++    lines = r.stdout.strip().splitlines()
++    assert len(lines) == 3
++    assert lines[0].startswith("alpha-tool")
++    assert "approve=APPROVED" in lines[0]
+diff --git a/tool-factory b/tool-factory
+index c4b88e6..13586cc 100755
+--- a/tool-factory
++++ b/tool-factory
+@@ -1082,16 +1082,19 @@ def cmd_modify(name, change, run=True):
+         print(f"{name} 修改需求已送工廠，背景執行中。")
+ 
+ 
+-def cmd_status(name=None):
++def cmd_status(name=None, as_json=False):
+     if name:
+         st = load(name) if os.path.exists(sp(name)) else None
+         if not st:
+             sys.exit("沒有這個工具（或已封存）")
+         print(json.dumps({k: st.get(k) for k in ("name", "build_round", "fix_rounds", "scan", "test", "approve", "registered", "backup", "archived", "updated")}, ensure_ascii=False, indent=1))
+     else:
+-        for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
+-            s = json.load(open(d))
+-            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('test', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
++        states = [json.load(open(d)) for d in sorted(glob.glob(f"{AM}/*/factory_state.json"))]
++        if as_json:
++            print(json.dumps([{"name": s["name"], "status": s.get("approve", {}).get("status", "-"), "version": s.get("build_round")} for s in states], ensure_ascii=False, indent=1))
++        else:
++            for s in states:
++                print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('test', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
+ 
+ 
+ def main():
+@@ -1109,7 +1112,8 @@ def main():
+     mo.add_argument("--change", required=True)
+     mo.add_argument("--no-run", action="store_true")
+     sub.add_parser("relaunch").add_argument("name")
+-    sub.add_parser("list")
++    lst = sub.add_parser("list")
++    lst.add_argument("--json", action="store_true", dest="as_json")
+     o = sub.add_parser("outcome")
+     o.add_argument("name")
+     o.add_argument("--kind", required=True, choices=["ok", "redo", "del"])
+@@ -1128,7 +1132,7 @@ def main():
+         audit(a.name, "relaunch", runtime=st["meta"].get("runtime", "python3"))
+         print(open(f"{tdir(a.name)}/run").read())
+     elif a.cmd == "list":
+-        cmd_status()
++        cmd_status(as_json=a.as_json)
+     elif a.cmd == "status":
+         cmd_status(a.name)
+     elif a.cmd == "build":
