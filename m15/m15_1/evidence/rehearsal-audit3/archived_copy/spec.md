@@ -7,7 +7,7 @@
 ## 輸入
 
 | 參數 | 說明 | 預設值 |
-|------|------|--------|
+| :---- | :---- | :---- |
 | `--dir DIR` | 要掃描的目錄，可重複使用以指定多個目錄 | `/home/justin/Downloads` 與 `/mnt/backup6tb/downloads_mirror` |
 | `--pattern PATTERN` | 平鋪備份檔名正則（命名群組 `prefix` 為分組依據） | `(?P<prefix>.+?)_(?P<date>\d{8})_(?P<time>\d{6})_(?P<name>.+)` |
 | `--sums-filename NAME` | 每組內校驗檔的檔名 | `SHA256SUMS` |
@@ -53,7 +53,7 @@
 ### 結束碼規則
 
 | 結束碼 | 條件 |
-|--------|------|
+| :---- | :---- |
 | `0` | 所有組皆有 SHA256SUMS 且校驗全過 |
 | `1` | 至少一組缺少 SHA256SUMS 或校驗失敗 |
 | `2` | 參數錯誤、目錄不存在或不可讀 |
@@ -64,12 +64,12 @@
 
 根據真實環境事實：
 
-- `/home/justin/Downloads` 中缺少 SHA256SUMS 的組：`m14_1_20261207_011351_`（2 檔）、`m14_5_20261207_192437_`（40 檔）、`m40b2_20261122_103808_`（2 檔）。
+- `/home/justin/Downloads` 中缺少 SHA256SUMS 的組：`m14_1_20261207_011351_`（2 檔）、`m14_5_20261207_192437_`（40 檔）、`m40b2_20261122_103808_`（2 檔）。  
 - `/mnt/backup6tb/downloads_mirror` 中缺少 SHA256SUMS 的組：`m14_1_20261207_011351_`（2 檔）、`m14_4_20261207_174349_`（29 檔）、`m14_5_20261207_192437_`（40 檔）、`m40b2_20261122_103808_`（2 檔）。
 
 預期輸出包含上述 7 筆 `[MISSING]` 行，結束碼為 `1`。
 
-### 樣本 2：僅掃描 mirror 目錄，預期出現 m14_4_20261207_174349_ 為 MISSING
+### 樣本 2：僅掃描 mirror 目錄，預期出現 m14\_4\_20261207\_174349\_ 為 MISSING
 
 ```
 [MISSING] m14_4_20261207_174349_  目錄=/mnt/backup6tb/downloads_mirror  檔數=29
@@ -77,7 +77,7 @@
 
 此組在 `/home/justin/Downloads` 不存在（Downloads 中對應的是 `m14_4_20261207_175007_`），故僅在 mirror 目錄被標記。
 
-```json tf_meta
+```
 {
   "entry": "tool.py",
   "resource": "CPU",
@@ -124,8 +124,7 @@ CPU
 
 ## 允許讀寫的路徑
 
-讀：`/home/justin/Downloads`、`/mnt/backup6tb/downloads_mirror`（以及 `--dir` 指定的任何目錄）
-寫：無
+讀：`/home/justin/Downloads`、`/mnt/backup6tb/downloads_mirror`（以及 `--dir` 指定的任何目錄） 寫：無
 
 ## 是否需要網路
 

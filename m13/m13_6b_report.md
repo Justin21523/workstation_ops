@@ -3,8 +3,9 @@
 日期：2026-12-02　狀態：**verified（R1–R8 全部通過）**。改動前備份：`~/.hermes.m13_6b_20261202_143539/`。
 
 ## 驗收表
+
 | 項目 | 結果 |
-|---|---|
+| :---- | :---- |
 | A 單一窗口 | 通過。`openclaw-task` 固定 deliver=false；`openclaw-relay`（`PathChanged` 監看 outbox＋5 分鐘 timer）先確認第一行 `STATUS:`、等 2 秒確認寫入完成、拿掉 MEDIA／mention、只取 25 行；附件只收真實檔、≤10 MB、`file` 類型白名單。逾時通知用 `--test-timeout` 實測送出（R2 通過） |
 | R1 | 通過。真實任務「md 轉 PDF」（handoff 檔 `m13_6b_test.md`）：OpenClaw 自行安裝 reportlab、嵌入中文字型，產出 PDF；14:55 由 Hermes bot 傳出（附件 `m13_6b_test.pdf`）；Justin 確認 OpenClaw bot 沒發任何訊息 |
 | B 沙盒輸入交接 | 通過。`files` ≤10 個／≤200 MB；目錄 755、檔案 644；沙盒內路徑核對 `openclaw-sandbox`（`agent_work/openclaw`→`/work/openclaw`）一致；來源限制寫在 `openclaw-task` 與 policy 共用規則；`test_policy` 389 案例全過（+15 handoff、+8 yt-picks）；`media-tmp-clean` 7 天搬 handoff（dry-run 驗證） |
@@ -17,16 +18,19 @@
 | R8 | `test_policy` 389/0 失敗；`probe_bypass` 108 探測 auto 0；`preflight` PASS；兩個 gateway `oom` 0；ws-watch 無異常 |
 
 ## 已知限制
-- `agent_work/openclaw/` 目錄 justin 不可寫（沙盒腳本去掉 group write）→ relay 狀態改放 `agent_work/watch/relay_state.json`（與規格路徑不同）；handoff 目錄靠 agent-exec 建立，`root_m13_6b.sh` 可重建。
-- OpenClaw 若不照規則寫 STATUS，10 分鐘後以「格式不符」標記送出。
-- Hermes cron 的 terminal 工具呼叫受 lifecycle guard 掃描預算限制；資料型腳本用 `--script` 注入。
-- 排程手動觸發時可能出現 `fire claim ownership lost`（重疊觸發），重跑即可。
-- 本機模型的 arXiv 直連 403，改用搜尋引擎索引；新聞摘要需抽查。
+
+- `agent_work/openclaw/` 目錄 justin 不可寫（沙盒腳本去掉 group write）→ relay 狀態改放 `agent_work/watch/relay_state.json`（與規格路徑不同）；handoff 目錄靠 agent-exec 建立，`root_m13_6b.sh` 可重建。  
+- OpenClaw 若不照規則寫 STATUS，10 分鐘後以「格式不符」標記送出。  
+- Hermes cron 的 terminal 工具呼叫受 lifecycle guard 掃描預算限制；資料型腳本用 `--script` 注入。  
+- 排程手動觸發時可能出現 `fire claim ownership lost`（重疊觸發），重跑即可。  
+- 本機模型的 arXiv 直連 403，改用搜尋引擎索引；新聞摘要需抽查。  
 - 沒有新增 root 需求：`root_m13_6b.sh`（all／check／undo）只負責 handoff 目錄。
 
 ## 還原
+
 Hermes 設定／SOUL／plugin／skills／cron：`~/.hermes.m13_6b_20261202_143539/`；舊 cron：`agent_work/archive/old_cron_m13_6b_*.json`；relay：`systemctl --user disable --now openclaw-relay.path openclaw-relay.timer`。
 
 ## H3 對接點
-- 虛擬桌面觀察 H3 的可靠性：可行，但必須先確認後端就緒（`ws_status`＋等 `Backend online`）；後端重啟窗口內的截圖會呈現假性錯誤。
+
+- 虛擬桌面觀察 H3 的可靠性：可行，但必須先確認後端就緒（`ws_status`＋等 `Backend online`）；後端重啟窗口內的截圖會呈現假性錯誤。  
 - 單一窗口（Hermes bot）作為之後 H3 審核通知的統一出口：H3 通知本來就走 Hermes bot，M13-6b 讓 OpenClaw 結果也走同一出口。
