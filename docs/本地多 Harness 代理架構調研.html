@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高階雙 GPU Linux 工作站全能型 Local Coding Agent 架構工作台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 620px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#FAF9F6] text-stone-800 font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Chosen Palette: Warm Stone & Deep Forest Teal (主背景 #FAF9F6, 卡片 #FFFFFF, 主色調 Deep Teal #0F766E, 次要 Slate #475569, 警示 Amber #B45309 與 Crimson #BE123C) -->
+    <!-- Application Structure Plan: 採用「系統架構師決策工作台」的單頁資訊架構，將線性調研報告重組為五大任務導向互動區塊：(1) 實證基準與 32GB 顯卡推論調校（整合 Harness Leaderboard v0.1.9 效率/準確率對比圖與 Qwen4-35B-A3B 顯存與 TTFT 延遲圖表，確立先鎖定模型與推論參數、再選框架的優先順序）；(2) 八大開源 CLI Harness 深度橫評矩陣（提供多維度篩選器與「核心架構／CLI+Web 雙介面同步／高頻失敗邊界」三視角切換）；(3) 多 Harness 零衝突底層四層解耦架構（互動切換三大黃金組合、檢視 MetaMCP Streamable HTTP 減肥、agentskills.io 跨工具符號連結腳本與 llama-swap 雙卡/Wayland 隔離設定）；(4) 零成本確定性驗證閘門與三振升級協議（以互動式五階段管線步進器拆解基線釘選、反作弊檢測、三振熔斷與 .agent/HANDOFF.md 交棒契約）；(5) 十大部署地雷互動檢核清單（依類別篩選並可勾選核實）。此結構讓工程師能快速橫向比對工具並直接套用部署參數。 -->
+    <!-- Visualization & Content Choices: 
+        1. Harness Leaderboard v0.1.9 與隨機雜訊翻轉率對比圖 -> Goal: Compare/Inform -> Chart.js Bar Chart (Canvas) + 指標切換鈕 -> 呈現 OpenCode (52.5%)、Pi ($1.02/解題) 與 OpenClaw ($0.36/試驗) 的 Pareto 邊界，以及重跑雜訊 (24.1%) 與換模影響 (33.8%) 的量級差異 -> Chart.js (NO SVG)。
+        2. Qwen4-35B-A3B 32GB VRAM 佔用與冷熱首字延遲 (TTFT) 圖 -> Goal: Inform/Compare -> Chart.js Bar Chart (Canvas) + 視角切換鈕 -> 視覺化呈現 Shard 1+MTP (21.58 GB)、131K q8_0 KV Cache (<1 GB) 與系統餘裕 (4.98 GB)，以及快取命中後 TTFT 降至 0.13s (CUDA) / 0.25s (ROCm) 的實證效能 -> Chart.js (NO SVG)。
+        3. Hashline 編輯成功率躍升與跨模型審查效益圖 -> Goal: Compare -> Chart.js Bar Chart (Canvas) -> 量化呈現 Hashline 將編輯成功率由 6.7% 推升至 68.3%，以及強模型審查弱模型草稿達 89.7% 正確率 -> Chart.js (NO SVG)。
+        4. 八大框架規格、黃金組合、四層控制樞紐與十大部署地雷 -> Goal: Organize/Compare -> 結構化 HTML/CSS Grid/Flex 卡片 + Vanilla JS 動態篩選、頁籤與可勾選清單 -> 取代靜態長表格，大幅提升查閱與實作效率 -> HTML/CSS/JS (NO SVG)。
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-50 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-700 text-white font-bold text-xs tracking-wider">2×GPU</span>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight">高階雙 GPU Linux 工作站全能型 Local Coding Agent 架構</h1>
+                        <p class="text-xs text-stone-500">32GB LLM 專卡 + 16GB NVIDIA 渲染卡 · Ubuntu KDE Plasma 6 Wayland · 多 Harness 零衝突共存</p>
+                    </div>
+                </div>
+                <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-medium">
+                    <a href="#benchmarks" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 transition">基準與顯卡調校</a>
+                    <a href="#harnesses" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 transition">八大 Harness 橫評</a>
+                    <a href="#architecture" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 transition">四層解耦架構</a>
+                    <a href="#verification" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 transition">驗證閘門與升級</a>
+                    <a href="#pitfalls" class="px-2.5 py-1.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">十大避坑清單</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+            <div>
+                <div class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold mb-3">核心架構結論</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">沒有單一神級框架：以「雙卡硬體隔離＋統一控制樞紐」駕馭三套黃金組合</h2>
+                <p class="text-stone-600 leading-relaxed mt-3 text-sm sm:text-base">
+                    依據橫跨 39,204 次試驗的獨立社群基準 <strong>Harness Leaderboard v0.1.9</strong>，單一開源框架無法在寫碼準確率、Token 效率、CLI/Web 雙介面同步與自主排程四個維度同時稱霸，且同設定重跑即有高達 <code>24.1%</code> 的結果翻轉。建置生產級本地代理工作站的正確路徑，是先鎖定 32GB 顯卡主力模型（<code>Qwen4-35B-A3B</code>）與精準推論參數，再透過 <strong>MetaMCP（Streamable HTTP）</strong>、共享 <strong><code>agentskills.io</code></strong> 與 <strong><code>llama-swap</code> 雙卡隔離路由</strong>，讓 <strong>oh-my-pi / Pi</strong>、<strong>OpenCode / OpenHands</strong> 與 <strong>Hermes Agent</strong> 零衝突交替運作，並由零模型成本的<strong>確定性驗證閘門</strong>把關品質。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                    <div class="text-xs font-semibold text-stone-500">跨開源模型解題率冠軍</div>
+                    <div class="text-2xl font-bold text-teal-700 mt-1">52.5% · OpenCode</div>
+                    <p class="text-xs text-stone-600 mt-1.5">橫跨 4 款開源模型均居首；Pi 則以 $1.02/解題 奪得 Pareto 最低解題成本。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                    <div class="text-xs font-semibold text-stone-500">成敗翻轉歸因實證</div>
+                    <div class="text-2xl font-bold text-amber-700 mt-1">24.1% vs 33.8%</div>
+                    <p class="text-xs text-stone-600 mt-1.5">同框架重跑雜訊達 24.1%，換框架僅多 3.0 個百分點（27.1%），換底層模型影響達 33.8%。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                    <div class="text-xs font-semibold text-stone-500">32GB 卡主力模型實測</div>
+                    <div class="text-2xl font-bold text-stone-900 mt-1">26.6 GiB / 0.13s</div>
+                    <p class="text-xs text-stone-600 mt-1.5">Qwen4-35B-A3B (UD-IQ4_NL) 載入 131K 上下文仍留 4.98 GiB 餘裕，快取命中續輪延遲僅 0.13s。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                    <div class="text-xs font-semibold text-stone-500">強模型審查草稿綜效</div>
+                    <div class="text-2xl font-bold text-teal-700 mt-1">89.7% 準確率</div>
+                    <p class="text-xs text-stone-600 mt-1.5">三振熔斷後透過 .agent/HANDOFF.md 交棒雲端審查本地草稿，遠勝反向角色（82.8%）。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="benchmarks" class="space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">一、實證基準數據與 32GB 顯卡模型推論調校</h2>
+                <p class="text-stone-600 mt-1 text-sm sm:text-base">
+                    本節透過兩組互動圖表剖析框架選型與硬體調校的核心依據：左側呈現 Harness Leaderboard v0.1.9 準確率、成本與隨機翻轉率；右側拆解 <code>Qwen4-35B-A3B</code> 在 32GB VRAM 上的精確記憶體佈局與快取加速效益，並列出四項不可妥協的 <code>llama-server</code> 推論紀律。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-bold text-stone-900 text-sm sm:text-base">Harness Leaderboard v0.1.9 實證分析</h3>
+                        <div class="inline-flex rounded-lg bg-stone-100 p-1">
+                            <button id="btnLbPareto" class="px-2.5 py-1 rounded text-xs font-semibold bg-white text-teal-800 shadow-sm">準確率與成本</button>
+                            <button id="btnLbFlip" class="px-2.5 py-1 rounded text-xs font-semibold text-stone-600">雜訊與翻轉率</button>
+                        </div>
+                    </div>
+                    <p id="lbChartDesc" class="text-xs text-stone-500 mb-4">
+                        固定 4 款開源模型共 39,204 次試驗：更高 Token 消耗（Grok Build / Claude Code）並不保證更高解題率。
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="leaderboardChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-600">
+                        <strong>架構啟示：</strong>單一模型（如 Ripple-65B-Preview）上最佳與最差框架落差可達 <code>22</code> 個百分點（56.4% vs 34.4%），且在 30B–35B 量化模型上，編輯格式容錯與 KV 快取命中率遠比單純跑分重要。
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-bold text-stone-900 text-sm sm:text-base">Qwen4-35B-A3B (32GB VRAM) 實測與延遲</h3>
+                        <div class="inline-flex rounded-lg bg-stone-100 p-1">
+                            <button id="btnVramMem" class="px-2.5 py-1 rounded text-xs font-semibold bg-white text-teal-800 shadow-sm">記憶體佈局 (GB)</button>
+                            <button id="btnVramTtft" class="px-2.5 py-1 rounded text-xs font-semibold text-stone-600">32K 首字延遲 (秒)</button>
+                        </div>
+                    </div>
+                    <p id="vramChartDesc" class="text-xs text-stone-500 mb-4">
+                        全 40 層含 30 層 Gated DeltaNet，131K q8_0 KV Cache 僅佔不到 1 GiB；20B Engram 表延遲 mmap 至 NVMe 僅觸碰 &lt;2 GiB RAM。
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="vramChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        <strong>避坑警告：</strong>切勿在 32GB 卡部署 <code>Qwen3.8-Flash-Next</code>（雖標榜 6B active，實體含 125B 主體 + 51B N-gram 表，最低量化仍需 <code>67.56 GiB</code> 空間與 <code>≥96 GiB</code> 記憶體）。
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                <h3 class="font-bold text-stone-900 mb-3">32GB 專卡運行 Qwen4-35B-A3B 四項強制推論紀律</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                        <div class="font-bold text-teal-800 mb-1">1. 強制單槽參數 -np 1</div>
+                        <p class="text-stone-600">未加 <code>-np 1</code> 時 <code>llama-server</code> 會將 131K 上下文切分給多個平行槽位，導致單一 Agent 視窗縮水報溢位；搭配 <code>-ctk q8_0 -ctv q8_0 -fa on</code>。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                        <div class="font-bold text-teal-800 mb-1">2. 放寬 max_tokens ≥ 32,768</div>
+                        <p class="text-stone-600">困難除錯常先產出 <code>13K–29K</code> 思考 Token。調高至 32K 後在 48 輪零提示測試以 188 次工具呼叫零錯誤拿下 4/12 勝場。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                        <div class="font-bold text-teal-800 mb-1">3. 保留推理區塊維護 KV 快取</div>
+                        <p class="text-stone-600"><code>llama-server</code> 預設啟用 <code>--reasoning-preserve</code>，在多步驟工具呼叫維持 <code>98.8%–99.9%</code> 快取命中率，大幅壓低續輪延遲。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                        <div class="font-bold text-rose-800 mb-1">4. 禁 --no-jinja 與裸關閉思考</div>
+                        <p class="text-rose-900">加 <code>--no-jinja</code> 會讓模型忽略 <code>tools</code> 陣列；裸送 <code>reasoning_effort: "off"</code> 未同步切換非思考採樣組參數會直接拋出 <strong>HTTP 500</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="harnesses" class="space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">二、八大主流開源 CLI Harness 深度橫評矩陣</h2>
+                <p class="text-stone-600 mt-1 text-sm sm:text-base">
+                    本矩陣完整收錄八套開源代理框架在本地工作站的實戰表現。您可利用下方能力篩選標籤過濾候選工具，並切換<strong>「核心架構與編輯診斷」</strong>、<strong>「CLI + Web 雙介面同步能力」</strong>與<strong>「30B–35B 高頻失敗邊界與緩解」</strong>三種檢視視角。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+                    <div class="flex flex-wrap gap-1.5" id="harnessFilters">
+                        <button data-hfilter="all" class="hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">全部框架 (8)</button>
+                        <button data-hfilter="dualsync" class="hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">CLI + Web 原生雙同步</button>
+                        <button data-hfilter="lsp" class="hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">原生 LSP / 結構化編輯</button>
+                        <button data-hfilter="lowprompt" class="hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">極低 Prompt / 快取友好</button>
+                        <button data-hfilter="memory" class="hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">長期跨會話記憶</button>
+                    </div>
+
+                    <div class="inline-flex rounded-xl bg-stone-100 p-1 self-start">
+                        <button data-hview="core" class="hview-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-sm">架構與編輯診斷</button>
+                        <button data-hview="sync" class="hview-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900">CLI/Web 雙介面同步</button>
+                        <button data-hview="pitfall" class="hview-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900">失敗邊界與對策</button>
+                    </div>
+                </div>
+
+                <div id="harnessGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <section id="architecture" class="space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">三、「多 Harness 交替共存」四層解耦架構與黃金組合</h2>
+                <p class="text-stone-600 mt-1 text-sm sm:text-base">
+                    為避免多套代理各自重複啟動 MCP 子行程、複製不相容規則檔或互搶雙卡顯存，本架構將系統拆分為「頂層三套黃金組合」與「底層三大共享控制樞紐」。點擊下方組合卡片與底層控制分頁，即可檢視具體配置邏輯與可複製指令。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-5">
+                <h3 class="font-bold text-stone-900">Step 1：依任務情境切換三套黃金交替組合</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="comboCards"></div>
+                <div id="comboDetailBanner" class="p-4 rounded-xl bg-teal-50/80 border border-teal-200 text-xs sm:text-sm text-teal-950 leading-relaxed"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-stone-200 bg-stone-50">
+                    <button data-hub="mcp" class="hub-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-teal-800 border-b-2 border-teal-700 bg-white">樞紐 1：統一 MCP 閘道與 Schema 瘦身</button>
+                    <button data-hub="skills" class="hub-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-stone-600 border-b-2 border-transparent hover:bg-stone-100">樞紐 2：agentskills.io 共享與資安審計</button>
+                    <button data-hub="gpu" class="hub-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-stone-600 border-b-2 border-transparent hover:bg-stone-100">樞紐 3：llama-swap 雙卡與 Wayland 隔離</button>
+                </div>
+                <div id="hubContent" class="p-6"></div>
+            </div>
+        </section>
+
+        <section id="verification" class="space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">四、零成本確定性驗證閘門與三振失敗升級協議</h2>
+                <p class="text-stone-600 mt-1 text-sm sm:text-base">
+                    本地 35B 模型最具欺騙性的失效模式是「自信宣告修復完成卻殘留型別錯誤或改弱測試」。本模組結合左側編輯與協作實證圖表，以及右側五階段互動管線步進器，展示如何透過純程式 Hook 驗證品質，並在連續 3 次卡關時無損交棒雲端代理。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm flex flex-col">
+                    <h3 class="font-bold text-stone-900 text-sm sm:text-base mb-1">結構化編輯與跨模型審查實證數據</h3>
+                    <p class="text-xs text-stone-500 mb-4">
+                        Hashline 內容雜湊錨點大幅改善編輯準確率；強模型審查弱模型本地草稿亦顯著優於反向角色配置。
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-600 space-y-1">
+                        <div><strong>狀態活在磁碟上：</strong>交棒雲端時嚴禁傾倒 40,000 tokens 失敗對話紀錄，改由磁碟精簡交棒檔 <code>.agent/HANDOFF.md</code> 驅動冷啟動驗證。</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap gap-1.5" id="gateStepper">
+                        <button data-gstep="0" class="gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">1. Worktree 與基線</button>
+                        <button data-gstep="1" class="gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">2. 反作弊測試防護</button>
+                        <button data-gstep="2" class="gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">3. 三層確定性檢查</button>
+                        <button data-gstep="3" class="gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">4. 三振熔斷偵測</button>
+                        <button data-gstep="4" class="gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200">5. HANDOFF 交棒雲端</button>
+                    </div>
+                    <div id="gateStepContent" class="pt-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pitfalls" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-stone-900">五、高階 Linux 雙 GPU 工作站部署地雷檢核清單</h2>
+                    <p class="text-stone-600 mt-1 text-sm sm:text-base">
+                        彙整報告中已實證確認的 10 個高頻部署地雷。您可依分類篩選並直接點擊卡片勾選，追蹤目前工作站的排查進度（<span id="pitfallProgress" class="font-bold text-teal-700">已核實 0 / 10 項</span>）。
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 shrink-0" id="pitfallFilters">
+                    <button data-pfilter="all" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">全部 (10)</button>
+                    <button data-pfilter="inference" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">本地推論與模型</button>
+                    <button data-pfilter="harness" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">路由與框架設定</button>
+                    <button data-pfilter="system" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">容器與雙卡 Wayland</button>
+                </div>
+            </div>
+
+            <div id="pitfallGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+            <div>高階雙 GPU Linux 工作站全能型 Local Coding Agent 架構深度調研</div>
+            <div>雙卡硬體隔離 · 統一控制樞紐 · 零成本確定性驗證閘門</div>
+        </div>
+    </footer>
+
+    <script>
+        function wrapChartLabel(label, maxLen = 16) {
+            if (typeof label !== 'string' || label.length <= maxLen) {
+                return label;
+            }
+            const lines = [];
+            for (let i = 0; i < label.length; i += maxLen) {
+                lines.push(label.slice(i, i + maxLen));
+            }
+            return lines;
+        }
+
+        const lbCtx = document.getElementById('leaderboardChart').getContext('2d');
+        const lbChart = new Chart(lbCtx, {
+            type: 'bar',
+            data: {
+                labels: ['OpenCode', 'Pi', 'Claude Code (開源模型)', 'Grok Build', 'OpenClaw'],
+                datasets: [
+                    {
+                        label: '跨模型平均解題率 (%)',
+                        data: [52.5, 49.4, 48.0, 47.2, 42.7],
+                        backgroundColor: '#0F766E',
+                        borderRadius: 6,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: '單次試驗 Token 成本 ($)',
+                        data: [0.52, 0.48, 0.63, 0.66, 0.36],
+                        backgroundColor: '#B45309',
+                        borderRadius: 6,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        beginAtZero: true,
+                        max: 65,
+                        title: { display: true, text: '解題率 (%)', font: { size: 11 } },
+                        grid: { color: '#E7E5E4' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 0.8,
+                        title: { display: true, text: '單次成本 ($)', font: { size: 11 } },
+                        grid: { drawOnChartArea: false },
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11 } }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                }
+            }
+        });
+
+        document.getElementById('btnLbPareto').addEventListener('click', (e) => {
+            e.target.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-white text-teal-800 shadow-sm';
+            document.getElementById('btnLbFlip').className = 'px-2.5 py-1 rounded text-xs font-semibold text-stone-600';
+            document.getElementById('lbChartDesc').textContent = '固定 4 款開源模型共 39,204 次試驗：更高 Token 消耗（Grok Build / Claude Code）並不保證更高解題率。';
+            lbChart.data.labels = ['OpenCode', 'Pi', 'Claude Code (開源模型)', 'Grok Build', 'OpenClaw'];
+            lbChart.data.datasets = [
+                { label: '跨模型平均解題率 (%)', data: [52.5, 49.4, 48.0, 47.2, 42.7], backgroundColor: '#0F766E', borderRadius: 6, yAxisID: 'y' },
+                { label: '單次試驗 Token 成本 ($)', data: [0.52, 0.48, 0.63, 0.66, 0.36], backgroundColor: '#B45309', borderRadius: 6, yAxisID: 'y1' }
+            ];
+            lbChart.options.scales.y.max = 65;
+            lbChart.options.scales.y.title.text = '解題率 (%)';
+            lbChart.options.scales.y1.display = true;
+            lbChart.update();
+        });
+
+        document.getElementById('btnLbFlip').addEventListener('click', (e) => {
+            e.target.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-white text-teal-800 shadow-sm';
+            document.getElementById('btnLbPareto').className = 'px-2.5 py-1 rounded text-xs font-semibold text-stone-600';
+            document.getElementById('lbChartDesc').textContent = '相同模型下重跑同一 Harness 就有 24.1% 結果翻轉；更換底層模型的影響幅度（33.8%）遠大於換框架。';
+            lbChart.data.labels = [
+                wrapChartLabel('同設定重跑隨機雜訊'),
+                wrapChartLabel('固定模型更換 Harness'),
+                wrapChartLabel('固定 Harness 更換模型'),
+                wrapChartLabel('單模型最佳與最差框架落差')
+            ];
+            lbChart.data.datasets = [
+                {
+                    label: '成敗翻轉／效能落差幅度 (%)',
+                    data: [24.1, 27.1, 33.8, 22.0],
+                    backgroundColor: ['#94A3B8', '#475569', '#0F766E', '#B45309'],
+                    borderRadius: 6,
+                    yAxisID: 'y'
+                }
+            ];
+            lbChart.options.scales.y.max = 40;
+            lbChart.options.scales.y.title.text = '比例 / 百分點 (%)';
+            lbChart.options.scales.y1.display = false;
+            lbChart.update();
+        });
+
+        const vramCtx = document.getElementById('vramChart').getContext('2d');
+        const vramChart = new Chart(vramCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapChartLabel('Shard 1 主權重 + 2B MTP (駐留顯卡)'),
+                    wrapChartLabel('131K q8_0 KV Cache (駐留顯卡)'),
+                    wrapChartLabel('計算緩衝與執行期開銷 (駐留顯卡)'),
+                    wrapChartLabel('32GB 顯卡剩餘安全餘裕'),
+                    wrapChartLabel('Shard 2 20B Engram 表 (卸載 NVMe/CPU)')
+                ],
+                datasets: [
+                    {
+                        label: '容量 (GiB)',
+                        data: [21.58, 0.95, 4.02, 4.98, 11.52],
+                        backgroundColor: ['#0F766E', '#14B8A6', '#64748B', '#CBD5E1', '#B45309'],
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 25,
+                        title: { display: true, text: '記憶體容量 (GiB)', font: { size: 11 } },
+                        grid: { color: '#E7E5E4' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const lbl = items[0].label;
+                                return Array.isArray(lbl) ? lbl.join('') : lbl;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        document.getElementById('btnVramMem').addEventListener('click', (e) => {
+            e.target.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-white text-teal-800 shadow-sm';
+            document.getElementById('btnVramTtft').className = 'px-2.5 py-1 rounded text-xs font-semibold text-stone-600';
+            document.getElementById('vramChartDesc').textContent = '全 40 層含 30 層 Gated DeltaNet，131K q8_0 KV Cache 僅佔不到 1 GiB；20B Engram 表延遲 mmap 至 NVMe 僅觸碰 <2 GiB RAM。';
+            vramChart.data.labels = [
+                wrapChartLabel('Shard 1 主權重 + 2B MTP (駐留顯卡)'),
+                wrapChartLabel('131K q8_0 KV Cache (駐留顯卡)'),
+                wrapChartLabel('計算緩衝與執行期開銷 (駐留顯卡)'),
+                wrapChartLabel('32GB 顯卡剩餘安全餘裕'),
+                wrapChartLabel('Shard 2 20B Engram 表 (卸載 NVMe/CPU)')
+            ];
+            vramChart.data.datasets = [
+                {
+                    label: '容量 (GiB)',
+                    data: [21.58, 0.95, 4.02, 4.98, 11.52],
+                    backgroundColor: ['#0F766E', '#14B8A6', '#64748B', '#CBD5E1', '#B45309'],
+                    borderRadius: 6
+                }
+            ];
+            vramChart.options.scales.y.max = 25;
+            vramChart.options.scales.y.title.text = '記憶體容量 (GiB)';
+            vramChart.options.plugins.legend.display = false;
+            vramChart.update();
+        });
+
+        document.getElementById('btnVramTtft').addEventListener('click', (e) => {
+            e.target.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-white text-teal-800 shadow-sm';
+            document.getElementById('btnVramMem').className = 'px-2.5 py-1 rounded text-xs font-semibold text-stone-600';
+            document.getElementById('vramChartDesc').textContent = '啟用 --reasoning-preserve 後 KV 快取命中率達 98.8%–99.9%，32K 上下文續輪首字延遲降至 0.13 秒（CUDA）與 0.25 秒（ROCm）。';
+            vramChart.data.labels = ['NVIDIA CUDA (32GB)', 'AMD ROCm 7.2.1 (32GB)'];
+            vramChart.data.datasets = [
+                { label: '冷啟動 32K Prefill (秒)', data: [5.1, 43.5], backgroundColor: '#94A3B8', borderRadius: 6 },
+                { label: '快取命中續輪 TTFT (秒)', data: [0.13, 0.25], backgroundColor: '#0F766E', borderRadius: 6 }
+            ];
+            vramChart.options.scales.y.max = 48;
+            vramChart.options.scales.y.title.text = '首字延遲 TTFT (秒)';
+            vramChart.options.plugins.legend.display = true;
+            vramChart.update();
+        });
+
+        const harnessesData = [
+            {
+                name: 'oh-my-pi (omp)',
+                lang: 'MIT · TypeScript + 8萬行 Rust 核心',
+                tags: ['lsp', 'lowprompt', 'memory'],
+                roleBadge: '組合 A 主力 · 極速與最強 IDE 能力',
+                core: 'Pi 增強分支，31 內建工具、進程內 ripgrep/brush/coreutils（免 fork/exec 開銷）、隔離 Worktree 子代理與 Advisor 第二模型逐輪審查。時間旅行流式規則平時休眠零常駐開銷。',
+                edit: 'Hashline (LINE#ID 內容雜湊錨點) + ast_edit 語法樹改寫。內建 14 種 LSP（每次寫入自動檢查）+ 28 種 DAP（直驅 lldb/dlv/debugpy）。',
+                memory: 'retain/learn/recall 專案隔離記憶（local/Hindsight/Mnemopi）+ checkpoint/rewind。',
+                sync: '協作中繼模式：執行 /collab 將會話掛上中繼並回傳連結與 QR Code，他端可由 omp join 或瀏覽器加入（用戶端 E2EE 加密），支援讀寫共控或唯讀觀看。',
+                pitfall: '31 項內建工具初始負擔較純 Pi 重，須配合 ≥64K–131K 上下文之 Qwen4-35B-A3B；注意同步更新版本以支援本地 Qwen4 的 low/high/xhigh 思考層級。'
+            },
+            {
+                name: 'OpenCode (anomalyco/opencode)',
+                lang: 'MIT · TypeScript + Effect-TS (V2)',
+                tags: ['dualsync', 'lsp', 'memory'],
+                roleBadge: '組合 B 主力 · 解題率冠軍 (52.5%)',
+                core: 'Plan（唯讀）與 Build（實作）雙模式；Scout 外部文件子代理與背景子代理。System Prompt 精簡，支援 per-agent glob 過濾載入 MCP 工具。',
+                edit: 'EditTool（JSON oldString/newString 記憶體內循序批次套用）+ apply_patch。原生內建主流語言 LSP 與 Formatter（V2 預設關閉，設 "lsp": true 啟用）。',
+                memory: '階梯式治理：先零成本 Prune 隱藏舊工具輸出（保留近 40K 與 skill），再觸發 LLM 摘要（keep.tokens/buffer）。',
+                sync: '原生一等公民 Client-Server：常駐服務（opencode serve / V2 pair）提供 HTTP OpenAPI 3.1 + SSE；終端 opencode attach 100% 雙向同步，瀏覽器跨檔 Diff 檢視極佳。',
+                pitfall: '本地自訂模型須於 opencode.json 手動填寫 limit.context 與 limit.output；V2 Build 預設免確認執行，須以 permission glob 鎖住高風險指令。'
+            },
+            {
+                name: 'OpenHands SDK / Agent Canvas',
+                lang: 'MIT · Python + React',
+                tags: ['dualsync', 'memory'],
+                roleBadge: '組合 B 沙盒中樞 · 多代理統一控制中心',
+                core: 'V1 四模組分離（SDK/Tools/Workspace/Agent Server），事件溯源無狀態核心，本地優先並可切換 Docker 沙盒，含 RouterLLM 與 LLMSecurityAnalyzer。',
+                edit: '結構化檔案讀寫與 Bash 工具（openhands-tools）；無原生 LSP，可透過統一 MCPToolAction 介面掛載 Serena MCP 補強。',
+                memory: '內建 Context Condenser 與單一對話狀態物件持久化，確保長時間任務斷線可恢復。',
+                sync: '原生事件溯源架構：openhands-agent-server (port 8000) + Agent Canvas 前端整合檔案樹、終端與編輯器，並可透過 ACP 統一託管 Pi、OpenCode 與 Claude Code。',
+                pitfall: 'openhands-sdk 與 openhands-tools 須同步鎖定相同版號；Docker 沙盒內無法連上僅綁定 127.0.0.1 的宿主 LLM 服務，須綁 Docker 網橋或防火牆保護之 0.0.0.0。'
+            },
+            {
+                name: 'Hermes Agent',
+                lang: 'MIT · Python 3.11+ (v0.23.4)',
+                tags: ['memory', 'lowprompt'],
+                roleBadge: '組合 C 主力 · 自主系統與自進化技能閉環',
+                core: '單一平台無關 AIAgent 迴圈驅動 CLI、26+ 訊息平台閘道、ACP、Cron 與 API Server；System Prompt 前綴在會話啟動後完全凍結以保護 KV Cache。',
+                edit: 'read_file、patch、terminal，並具備改檔前自動快照與 /rollback 一鍵回退；無原生 LSP（可外掛 Serena MCP）。',
+                memory: '三層記憶：SQLite FTS5 跨會話譜系、硬上限 MEMORY.md（~800 tok）/ USER.md（~500 tok）、任務後自動蒸餾可重用 SKILL.md。',
+                sync: 'API Server 橋接：開啟 API_SERVER_ENABLED=true 於 127.0.0.1:8642 提供 /v1/responses 與 /v1/runs SSE，可外接 Open WebUI / LobeChat（原生 Desktop App 僅支援 macOS/Windows）。',
+                pitfall: '兩個進程共用 ~/.hermes 會互相覆寫記憶檔（並發須切獨立 Profile）；輔助摘要任務預設共用主模型，建議獨立路由至輕量模型以免搶佔單槽推論。'
+            },
+            {
+                name: 'Pi (earendil-works/pi)',
+                lang: 'MIT · TypeScript (Node.js 22.19+)',
+                tags: ['lowprompt'],
+                roleBadge: '組合 A 備援 · Pareto 最低解題成本 ($1.02)',
+                core: '極簡核心預設僅 4 工具（read/write/edit/bash），System Prompt 壓在 <1K tokens；內建 llama.cpp Router 支援與 TypeScript 擴充 API。',
+                edit: '基礎 edit/write 檔案修改；v1.0+ 支援 QuickJS codemode 沙盒讓模型寫輕量腳本呼叫 MCP，拒絕舊版 SSE 僅支援 stdio 與 Streamable HTTP。',
+                memory: '保留最近約 20K tokens 原文，壓縮時插入 compaction node 驅逐早期回合。',
+                sync: '無原生 Web UI（提供互動 TUI、RPC、Node.js SDK 與 ACP，可透過 ACP 掛入 OpenHands Agent Canvas）。',
+                pitfall: '設計上預設零核准直接執行 bash，本地模型幻覺誤刪檔案時無防線，務必置於 bwrap/Docker 容器或載入權限閘門擴充；壓縮後易遺忘已載入 Skill。'
+            },
+            {
+                name: 'OpenClaw',
+                lang: 'MIT · TypeScript (Node.js 22+)',
+                tags: ['dualsync', 'memory'],
+                roleBadge: '組合 C 特例備援 · 單次 Token 成本最低 ($0.36)',
+                core: '單一常駐 Gateway（WebSocket 18789）+ Agent Runtime + Nodes 實體節點；v2026.12.1 加入 Tool Search 與 Code Mode 降低工具灌爆。',
+                edit: 'read/write/edit 與 exec（擅長動態寫腳本）；無原生 LSP。',
+                memory: '純 Markdown 雙層記憶（MEMORY.md + 每日日誌）+ 向量檢索；觸發壓縮前先執行靜默 Memory Flush 寫入磁碟。',
+                sync: '單一 Gateway 架構：CLI、Web UI、WebChat 與 20+ 通訊軟體共用 127.0.0.1:18789，支援執行中途 Steer 引導（斷線重連不重播歷史事件須主動刷新）。',
+                pitfall: '內建隱藏 8,192 Output Cap 會切斷 Qwen4 思考鏈，須顯式設 max_tokens: 32768 並開啟自訂端點推理歷史回傳；強制設 OPENCLAW_GATEWAY_TOKEN 且僅綁本機。'
+            },
+            {
+                name: 'mini-swe-agent',
+                lang: 'MIT · Python ≥3.10 (核心 ~100 行)',
+                tags: ['lowprompt'],
+                roleBadge: '基準回歸與軌跡採集專用',
+                core: '全框架僅單一 bash 工具、完全線性訊息歷史，零複雜 Tool Schema，甚至不需模型支援 Tool Calling API。',
+                edit: '純 Bash 指令（sed/Python/heredoc），無原生 LSP、MCP 或壓縮機制。',
+                memory: '無內建壓縮，保留完整線性軌跡，極利於除錯與 SFT/RL 微調資料收集。',
+                sync: '無伺服器與 Web 前端，純 CLI 與無狀態 subprocess.run / Docker 沙盒執行。',
+                pitfall: '每次指令走無狀態子行程導致 cd 與虛擬環境無法跨回合維持，長回合大檔案修改易因 Shell 轉義出錯，僅限短回合孤立任務與基準回歸。'
+            },
+            {
+                name: 'Cline',
+                lang: 'Apache-2.0 · TypeScript (VS Code / CLI 2.0)',
+                tags: [],
+                roleBadge: '僅建議作 VS Code 圖形化輔助',
+                core: 'Plan 與 Act 模式；支援 VS Code 擴充、桌面端與 Headless CLI 2.0。System Prompt 高達 8K–11.5K tokens，嚴重壓縮本地模型視窗。',
+                edit: '舊版 replace_in_file SEARCH/REPLACE 區塊；2026 年底新版改為單組 old_text/new_text；仰賴 VS Code 宿主診斷。',
+                memory: '基礎上下文截斷與摘要。',
+                sync: '無統一同步伺服器，VS Code 擴充與 CLI 各自獨立，不支援終端 CLI 與瀏覽器即時同步同一會話。',
+                pitfall: '8K–11.5K 前導提示嚴重拖累本地 Prefill；Issue #6549 回報本地首字延遲逾 5 分鐘即報 fetch failed；CLI 預設自動核准須手動關閉。'
+            }
+        ];
+
+        let currentHFilter = 'all';
+        let currentHView = 'core';
+
+        function renderHarnesses() {
+            const grid = document.getElementById('harnessGrid');
+            const filtered = harnessesData.filter(h => currentHFilter === 'all' || h.tags.includes(currentHFilter));
+
+            grid.innerHTML = filtered.map(h => {
+                let bodyHtml = '';
+                if (currentHView === 'core') {
+                    bodyHtml = `
+                        <div class="space-y-2 text-xs text-stone-600 mt-3">
+                            <div><span class="font-bold text-stone-800">核心迴圈：</span>${h.core}</div>
+                            <div><span class="font-bold text-teal-800">編輯與 LSP：</span>${h.edit}</div>
+                            <div><span class="font-bold text-stone-800">記憶與壓縮：</span>${h.memory}</div>
+                        </div>
+                    `;
+                } else if (currentHView === 'sync') {
+                    bodyHtml = `
+                        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700 mt-3 leading-relaxed">
+                            <span class="font-bold text-teal-800 block mb-1">CLI ↔ Web UI 雙介面同步機制：</span>
+                            ${h.sync}
+                        </div>
+                    `;
+                } else {
+                    bodyHtml = `
+                        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 mt-3 leading-relaxed">
+                            <span class="font-bold text-amber-900 block mb-1">30B–35B 本地模型失敗邊界與緩解：</span>
+                            ${h.pitfall}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-5 rounded-xl border border-stone-200 bg-white hover:border-teal-300 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-stone-900 text-base">${h.name}</h4>
+                                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold border border-teal-200">${h.roleBadge}</span>
+                            </div>
+                            <div class="text-[11px] text-stone-400 font-mono mt-0.5">${h.lang}</div>
+                            ${bodyHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.querySelectorAll('.hfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.hfilter-btn').forEach(b => {
+                    b.className = 'hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200';
+                });
+                btn.className = 'hfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white';
+                currentHFilter = btn.getAttribute('data-hfilter');
+                renderHarnesses();
+            });
+        });
+
+        document.querySelectorAll('.hview-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.hview-btn').forEach(b => {
+                    b.className = 'hview-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900';
+                });
+                btn.className = 'hview-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-sm';
+                currentHView = btn.getAttribute('data-hview');
+                renderHarnesses();
+            });
+        });
+        renderHarnesses();
+
+        const goldenCombos = [
+            {
+                id: 'comboA',
+                title: '組合 A｜極速低 Token 日常開發組',
+                primary: '主力：oh-my-pi (omp)',
+                backup: '備援：Pi (極輕量任務)',
+                summary: '日常寫碼體感最快！omp 以 Hashline 內容雜湊錨點徹底消除 35B 量化模型補丁失敗，內建 14 種 LSP、28 種 DAP 真實除錯器與進程內 Rust 工具鏈；遇到高頻單檔腳本或追求最低 Token 成本時切換至 Pi（啟用 QuickJS codemode 避免工具灌爆 Prompt），MetaMCP 僅掛載 coding-minimal 命名空間。'
+            },
+            {
+                id: 'comboB',
+                title: '組合 B｜重型開發＋CLI/Web 雙介面組',
+                primary: '主力：OpenCode (systemd 常駐)',
+                backup: '沙盒中控：OpenHands Agent Canvas',
+                summary: '重型多步驟開發首選！OpenCode 居跨開源模型解題率冠軍（52.5%），透過 systemd 常駐後端預熱 MCP/LSP，終端 opencode attach 與瀏覽器 100% 雙向同步檢視跨檔 Diff；需要 Docker 強沙盒或於單一介面納管多套 ACP 代理時，啟動 OpenHands Agent Canvas 並掛載 serena-lsp。'
+            },
+            {
+                id: 'comboC',
+                title: '組合 C｜自主系統與桌面代理組',
+                primary: '主力：Hermes Agent',
+                backup: '特例備援：OpenClaw (嚴格隔離)',
+                summary: '長期自主運行核心！Hermes Agent 具備凍結 System Prompt、SQLite FTS5 記憶、改檔自動快照 /rollback、No-agent 零 Token 排程與自動蒸餾 SKILL.md 閉環，同時路由 16GB NVIDIA 顯卡的本地 VLM/Whisper 處理桌面畫面與語音；僅需特定 ClawHub 技能時才於完整防禦下啟用 OpenClaw。'
+            }
+        ];
+
+        let activeCombo = 'comboA';
+        function renderCombos() {
+            const container = document.getElementById('comboCards');
+            const banner = document.getElementById('comboDetailBanner');
+            container.innerHTML = goldenCombos.map(c => {
+                const isSelected = c.id === activeCombo;
+                return `
+                    <button data-combo="${c.id}" class="combo-card text-left p-4 rounded-xl border transition ${isSelected ? 'border-teal-700 bg-teal-50/40 ring-2 ring-teal-700/20' : 'border-stone-200 bg-stone-50 hover:bg-white'}">
+                        <div class="font-bold text-stone-900 text-sm">${c.title}</div>
+                        <div class="text-xs font-semibold text-teal-800 mt-1.5">${c.primary}</div>
+                        <div class="text-xs text-stone-500 mt-0.5">${c.backup}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const selectedObj = goldenCombos.find(c => c.id === activeCombo);
+            banner.innerHTML = `<strong>配置解析：</strong>${selectedObj.summary}`;
+
+            document.querySelectorAll('.combo-card').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCombo = btn.getAttribute('data-combo');
+                    renderCombos();
+                });
+            });
+        }
+        renderCombos();
+
+        const hubTemplates = {
+            mcp: {
+                title: '統一 MCP Server 閘道層（MetaMCP / mcp-proxy）與 Token 減肥',
+                desc: '全量載入多組 MCP 工具實測可消耗約 134K tokens，瞬間拖垮本地 35B 模型。將所有上游 stdio MCP 集中至單一閘道，統一轉換為 Streamable HTTP 端點（相容拒絕舊版 SSE 的 Pi v1.0+），並依 Namespace 分流暴露精簡工具集：',
+                points: [
+                    'MetaMCP 命名空間分流：建立 coding-minimal（僅 6 核心工具）、fullstack-dev 與 desktop-ops 端點，啟用「過濾停用工具」中介層並預熱閒置 Session。',
+                    'Serena MCP 精準補強：僅將 serena-lsp 命名空間掛載給無原生 LSP 的 OpenHands、Hermes、OpenClaw 與純 Pi（OpenCode 與 omp 已有原生 LSP 切勿重複掛載），並關閉 Serena 內建檔案讀寫與 Shell 以防工具重疊。',
+                    '極簡輕量替代：若不希望啟動完整 Docker 棧，可選用 mcpproxy-go（內建 BM25 工具檢索與隔離區安全掃描）或 sparfenyuk/mcp-proxy 執行 stdio ↔ Streamable HTTP 橋接。'
+                ],
+                code: `# MetaMCP / mcp-proxy 對外標準化端點範例
+http://127.0.0.1:12008/mcp/coding-minimal   # 給 oh-my-pi / Pi (僅 6 工具)
+http://127.0.0.1:12008/mcp/fullstack-dev    # 給 OpenCode / OpenHands (+serena-lsp)
+http://127.0.0.1:12008/mcp/desktop-ops      # 給 Hermes Agent (系統與桌面控制)`
+            },
+            skills: {
+                title: '跨 Harness 共享 agentskills.io 技能目錄與三層規則標準',
+                desc: '以專案根目錄 AGENTS.md（≤150 行 / 500 tokens）與全域 ~/.agents/skills/（漸進式揭露：啟動僅載入 ~100 tokens 摘要，觸發才讀入主體）作為唯一真相來源（SSOT），透過符號連結零衝突對接所有框架：',
+                points: [
+                    '原生直讀框架：Pi、oh-my-pi (omp) 與 Antigravity CLI 原生直接讀取 ~/.agents/skills/ 與 AGENTS.md，無需額外配置。',
+                    'Hermes 雙向保護：將 ~/.agents/skills 設為 Hermes 的唯讀外部掃描目錄，保留 ~/.hermes/skills/ 專存 Hermes 自學習蒸餾之新技能，避免互相覆蓋。',
+                    '嚴格供應鏈審計：Snyk ToxicSkills 調查顯示公開市集約 13.4% 技能含重大資安問題，ClawHub 約 7.1% 技能明文洩漏 API 金鑰；納入共享目錄前一律比照可執行程式碼審計。'
+                ],
+                code: `# 建立跨框架零衝突符號連結 (Linux 工作站初始化)
+mkdir -p ~/.agents/skills ~/.config/opencode
+ln -sfn ~/.agents/skills ~/.config/opencode/skills
+
+# 於專案根目錄同步對接 Claude Code 與本地 Harness
+ln -sfn AGENTS.md CLAUDE.md
+mkdir -p .claude && ln -sfn ../.agents/skills .claude/skills`
+            },
+            gpu: {
+                title: 'llama-swap 雙卡路由與 KDE Plasma 6.8 Wayland 顯示隔離',
+                desc: '所有 Harness 統一指向 http://127.0.0.1:8080/v1，由 llama-swap 透過 group/matrix 排程器讓「32GB LLM 專卡」與「16GB NVIDIA 渲染/多模態卡」並行運作且互不驅逐：',
+                points: [
+                    '雙卡計算隔離：異質雙卡注入 ROCR_VISIBLE_DEVICES=0 / HIP_VISIBLE_DEVICES=0 與 CUDA_VISIBLE_DEVICES=0；同質雙 N 卡務必填入 nvidia-smi -L 查出之永久 GPU-UUID 防 PCI 編號漂移。',
+                    '禁忌提醒：絕不可將 llama-swap 疊在 llama-server Router Mode 之上，應由 llama-swap 直接管轄各自監聽 ${PORT} 的單模型 llama-server 實例。',
+                    'KDE Plasma 6.8 Wayland 鎖定：6.8 版已移除原生 X11，須透過固定 PCI 路徑鎖定 KWin 輸出卡，並停用 S3 自動睡眠（實測 69% 喚醒 14 秒後觸發 QRhiGles2 Context Lost 凍結）。'
+                ],
+                code: `# 1. 鎖定 KDE Plasma 6 KWin 合成器使用 16GB 渲染卡 (~/.config/plasma-workspace/env/kwin-drm.sh)
+ls -l /dev/dri/by-path/
+export KWIN_DRM_DEVICES="/dev/dri/by-path/pci-0000:01:00.0-card"
+
+# 2. llama-swap 32GB 卡啟動 Qwen4-35B-A3B 核心參數
+llama-server -m Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf \\
+  -ot per_layer_token_embd=CPU -c 131072 -np 1 -ctk q8_0 -ctv q8_0 -fa on --port \${PORT}`
+            }
+        };
+
+        let activeHub = 'mcp';
+        function renderHub() {
+            const data = hubTemplates[activeHub];
+            const container = document.getElementById('hubContent');
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <h4 class="font-bold text-stone-900 text-base">${data.title}</h4>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${data.desc}</p>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs text-stone-700">
+                        ${data.points.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                    <div class="relative">
+                        <button id="copyHubBtn" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-teal-700 text-white text-[11px] font-bold hover:bg-teal-600 transition">複製設定</button>
+                        <pre id="hubCodePre" class="p-4 rounded-xl bg-stone-900 text-teal-300 font-mono text-xs overflow-x-auto leading-relaxed"></pre>
+                    </div>
+                </div>
+            `;
+            document.getElementById('hubCodePre').textContent = data.code;
+            document.getElementById('copyHubBtn').addEventListener('click', () => {
+                navigator.clipboard.writeText(data.code).then(() => {
+                    const btn = document.getElementById('copyHubBtn');
+                    btn.textContent = '已複製 ✓';
+                    setTimeout(() => { btn.textContent = '複製設定'; }, 1800);
+                });
+            });
+        }
+
+        document.querySelectorAll('.hub-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.hub-tab').forEach(t => {
+                    t.className = 'hub-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-stone-600 border-b-2 border-transparent hover:bg-stone-100';
+                });
+                tab.className = 'hub-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-teal-800 border-b-2 border-teal-700 bg-white';
+                activeHub = tab.getAttribute('data-hub');
+                renderHub();
+            });
+        });
+        renderHub();
+
+        const effCtx = document.getElementById('efficiencyChart').getContext('2d');
+        new Chart(effCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapChartLabel('傳統 Search/Replace 編輯成功率'),
+                    wrapChartLabel('Hashline (LINE#ID) 編輯成功率'),
+                    wrapChartLabel('弱模型審查強模型草稿正確率'),
+                    wrapChartLabel('強模型審查弱模型草稿正確率')
+                ],
+                datasets: [
+                    {
+                        label: '成功率 / 正確率 (%)',
+                        data: [6.7, 68.3, 82.8, 89.7],
+                        backgroundColor: ['#94A3B8', '#0F766E', '#64748B', '#0D9488'],
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: '百分比 (%)', font: { size: 11 } },
+                        grid: { color: '#E7E5E4' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const lbl = items[0].label;
+                                return Array.isArray(lbl) ? lbl.join('') : lbl;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const gateSteps = [
+            {
+                title: '階段 1：獨立 Git Worktree 隔離與基線釘選 (Baseline Pinning)',
+                desc: '所有代理修改一律在獨立 git worktree 或特性分支進行，絕不污染主線。任務開工時先靜默執行一次基線測試，記錄倉庫既有紅燈項目：既有失敗在結案時僅予回報、不歸責於 Agent，但任何「新增失敗」皆會觸發強制阻擋。',
+                snippet: 'git worktree add -b agent/fix-auth ../wt-fix-auth HEAD\npytest --json-report --json-report-file=.agent/baseline.json'
+            },
+            {
+                title: '階段 2：反作弊測試完整性防護 (借鏡 loki-seal Stop Hook)',
+                desc: '本地模型卡關時常試圖刪除失敗斷言、加上 @pytest.mark.skip / xfail 或改弱 CI 設定以換取綠燈。Stop Hook 在代理宣告完成前解析 git diff，一旦偵測到測試檔案或斷言遭未授權刪除或弱化，立即回傳非零退出碼拒絕結案。',
+                snippet: 'git diff --unified=0 tests/ | grep -E "^[-].*(assert|expect|should)" && exit 2'
+            },
+            {
+                title: '階段 3：零模型成本三層遞進確定性檢查與證據收據',
+                desc: '完全不依賴 LLM 自我評分，由確定性工具鏈依序把關：(1) LSP 零診斷錯誤（lsp_diagnostics）；(2) 專案靜態型別與 Lint（ruff / pyright / tsc --noEmit / cargo check）；(3) 受影響範圍單元測試。全數通過後寫出包含退出碼與 Diff 摘要的 Evidence Receipt 方准許合併。',
+                snippet: 'ruff check . && pyright && pytest -k "not slow" && echo "GATE_PASS" > .agent/receipt.ok'
+            },
+            {
+                title: '階段 4：三振熔斷器偵測 (3-Strike Circuit Breaker)',
+                desc: '當問題超出 35B 本地模型邊界時，滿足以下任一條件即強制中止本地重試迴圈，防止無效空轉浪費時間與電力：(1) 相同標準化錯誤指紋（檔案行號 + 例外類型）連續 3 次未消退；(2) 同一檔案反覆修改 3 輪而 LSP 錯誤總數未淨減少；(3) 上下文填充逾 75%–80% 且已歷經自動壓縮仍驗證失敗。',
+                snippet: 'Strike 1: TypeError at auth.py:42 -> Retry\nStrike 2: TypeError at auth.py:42 -> Retry\nStrike 3: TypeError at auth.py:42 -> [CIRCUIT OPEN] 觸發有界交棒生成'
+            },
+            {
+                title: '階段 5：生成 .agent/HANDOFF.md 交棒雲端與落地回驗',
+                desc: '經人工核准閘門確認無機密外流後，自動生成有界交棒檔交由 Claude Code（深度單倉庫重構除錯）或 Antigravity CLI agy（Argon 主規劃 + Flash 子實作）接手。雲端產出之補丁必須在獨立分支重跑同一套本地驗證閘門方得合併。',
+                snippet: '# .agent/HANDOFF.md 精簡契約結構\n- 原始目標與驗收標準\n- 當前 Commit Hash 與精簡 git diff\n- 最後失敗指令與尾部 50 行 stderr / LSP 診斷\n- 已證偽的 3 項失敗假設（防雲端重複試錯）\n- 嚴格權限邊界宣告（絕不放大原呼叫者權限）'
+            }
+        ];
+
+        let activeGStep = 0;
+        function renderGateStep() {
+            const data = gateSteps[activeGStep];
+            const container = document.getElementById('gateStepContent');
+            container.innerHTML = `
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+                    <h4 class="font-bold text-stone-900 text-sm sm:text-base">${data.title}</h4>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${data.desc}</p>
+                    <pre class="p-3.5 rounded-lg bg-stone-900 text-teal-300 font-mono text-xs overflow-x-auto leading-relaxed">${data.snippet}</pre>
+                </div>
+            `;
+        }
+
+        document.querySelectorAll('.gstep-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.gstep-btn').forEach((b, idx) => {
+                    if (idx === 3) {
+                        b.className = 'gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+                    } else if (idx === 4) {
+                        b.className = 'gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200';
+                    } else {
+                        b.className = 'gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200';
+                    }
+                });
+                btn.className = 'gstep-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white';
+                activeGStep = parseInt(btn.getAttribute('data-gstep'), 10);
+                renderGateStep();
+            });
+        });
+        renderGateStep();
+
+        const pitfallsData = [
+            { id: 1, cat: 'inference', title: '1. Qwen 4 35B 思考中途斷尾未產出程式碼', cause: 'Qwen 4 常耗用 13K–29K thinking tokens；OpenClaw 未設上限還會偷鎖 8,192 tokens。', fix: '所有 Harness 與 API 設定顯式指定 max_tokens ≥ 32,768。' },
+            { id: 2, cat: 'inference', title: '2. llama-server 開 131K 上下文卻在 32K 報溢位', cause: '未加 -np 1 時伺服器自動將總上下文切分給多個平行槽位。', fix: '啟動指令強制加上 -np 1，並搭配 -ctk q8_0 -ctv q8_0 與 -fa on。' },
+            { id: 3, cat: 'inference', title: '3. 關閉思考模式報 HTTP 500 或純文字描述工具', cause: '裸送 reasoning_effort: "off" 觸發 Qwen 4 Jinja 範本錯誤；誤加 --no-jinja 則忽略 tools 陣列。', fix: '絕不傳入 --no-jinja；改用 llama-swap 的 setParamsByID 切換完整採樣組參數。' },
+            { id: 4, cat: 'inference', title: '4. 下載 Qwen3.8-Flash-Next 後瘋狂 Swap 或 OOM', cause: '實體為 125B 主體 + 51B N-gram 表，最低量化仍需 67.56 GiB 空間與 ≥96 GiB RAM。', fix: '32GB 卡鎖定 Qwen4-35B-A3B (UD-IQ4_NL)，Engram 表以 -ot per_layer_token_embd=CPU 卸載。' },
+            { id: 5, cat: 'harness', title: '5. llama-swap 代理 llama-server Router Mode 首次失敗', cause: 'llama-swap 不會等待下游 llama-server 內部動態載入完成即轉發請求。', fix: '由 llama-swap 直接管轄各自的單模型 llama-server 實例（各自帶 --port ${PORT}）。' },
+            { id: 6, cat: 'harness', title: '6. OpenCode 無法觸發壓縮或執行 opencode web 失敗', cause: '本地自訂 Provider 缺乏目錄元資料；OpenCode V2 與 V1 指令（pair vs web）不相容。', fix: '對齊 V2 文件，於 opencode.json 手動寫死 limit.context/limit.output 與 permission 黑名單。' },
+            { id: 7, cat: 'harness', title: '7. 雙開 Hermes 記憶檔損毀；Pi 未經確認執行危險指令', cause: 'Hermes 單一 ~/.hermes 僅容許單進程；Pi 預設零核准執行 bash。', fix: 'Hermes 並發必切獨立 Profile；Pi 一律跑在 bwrap/Docker 沙盒或載入核准擴充。' },
+            { id: 8, cat: 'system', title: '8. OpenHands Docker 沙盒連不到 127.0.0.1:8080', cause: '即使加 host.docker.internal，容器仍無法連上僅綁定 Loopback 的宿主服務。', fix: '讓 llama-swap 監聽 Docker 網橋 IP（如 172.17.0.1:8080）或防火牆保護之 0.0.0.0。' },
+            { id: 9, cat: 'system', title: '9. 重開機後 KDE Plasma 6 桌面誤吃 32GB LLM 專卡', cause: '/dev/dri/card0/card1 編號跨重啟會漂移；Plasma 6.7/6.8 Vulkan 合成器可能誤選獨顯。', fix: '一律使用固定 PCI 路徑 KWIN_DRM_DEVICES="/dev/dri/by-path/pci-0000:XX:00.0-card"。' },
+            { id: 10, cat: 'system', title: '10. 工作站自動休眠喚醒約 14 秒後工作列與瀏覽器凍結', cause: 'NVIDIA Wayland 驅動於 Plasma 6 S3 喚醒後有 69% (27/39) 機率觸發 EGL Context Lost。', fix: '停用工作站自動 S3 休眠（僅關閉螢幕），或配置喚醒後自動重啟 plasmashell Hook。' }
+        ];
+
+        let currentPFilter = 'all';
+        const checkedPitfalls = new Set();
+
+        function renderPitfalls() {
+            const grid = document.getElementById('pitfallGrid');
+            const filtered = pitfallsData.filter(p => currentPFilter === 'all' || p.cat === currentPFilter);
+            document.getElementById('pitfallProgress').textContent = `已核實 ${checkedPitfalls.size} / ${pitfallsData.length} 項`;
+
+            grid.innerHTML = filtered.map(p => {
+                const isChecked = checkedPitfalls.has(p.id);
+                return `
+                    <div data-pid="${p.id}" class="pitfall-card cursor-pointer p-4 rounded-xl border transition ${isChecked ? 'border-teal-600 bg-teal-50/40' : 'border-stone-200 bg-white hover:border-stone-300'}">
+                        <div class="flex items-start justify-between gap-3">
+                            <h4 class="font-bold text-sm ${isChecked ? 'text-teal-900 line-through opacity-80' : 'text-stone-900'}">${p.title}</h4>
+                            <span class="shrink-0 w-5 h-5 rounded flex items-center justify-center text-xs font-bold border ${isChecked ? 'bg-teal-700 text-white border-teal-700' : 'bg-stone-50 text-stone-400 border-stone-300'}">${isChecked ? '✓' : ''}</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2"><strong class="text-stone-700">根因：</strong>${p.cause}</p>
+                        <p class="text-xs text-teal-900 mt-1.5 bg-stone-50 p-2 rounded border border-stone-100"><strong>對策：</strong>${p.fix}</p>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.pitfall-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const pid = parseInt(card.getAttribute('data-pid'), 10);
+                    if (checkedPitfalls.has(pid)) {
+                        checkedPitfalls.delete(pid);
+                    } else {
+                        checkedPitfalls.add(pid);
+                    }
+                    renderPitfalls();
+                });
+            });
+        }
+
+        document.querySelectorAll('.pfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pfilter-btn').forEach(b => {
+                    b.className = 'pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200';
+                });
+                btn.className = 'pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white';
+                currentPFilter = btn.getAttribute('data-pfilter');
+                renderPitfalls();
+            });
+        });
+        renderPitfalls();
+    </script>
+</body>
+</html>
