@@ -29,3 +29,6 @@
 
 ## 證據
 `result.json`、`runs/`、`a1_driver.py`（A0 driver 副本，opencode 改 `--attach --dir`）、`opencode.json.final`、`opencode-server.service`、`backup/`、`driver.log`。
+
+---
+**A1 結案**（2026-12-08；後續 A2a 見 `../a2a/a2a_report.md`）

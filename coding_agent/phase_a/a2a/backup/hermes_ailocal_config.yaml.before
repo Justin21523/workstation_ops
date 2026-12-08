@@ -1,0 +1,53 @@
+# ai-llm local profile (M15S2A, 2026-11-20): Hermes -> 127.0.0.1:8080 (ai-llm q6/fast/iq3s/iq3s-max, model qwen-local).
+# Separate profile so ~/.hermes/config.yaml (default model + its model.max_tokens 4096) stays untouched.
+# Provider block mirrors the default profile's working local-ollama entry (same keys); reasoning_content is parsed natively.
+model:
+  provider: ai-llm-local
+  default: qwen-local
+  base_url: http://127.0.0.1:8080/v1
+  api_key: dummy
+  context_length: 131072
+  max_tokens: 16384
+providers:
+  ai-llm-local:
+    base_url: http://127.0.0.1:8080/v1
+    api_key: dummy
+    rate_limit_delay: 0
+    request_timeout_seconds: 1800
+    stale_timeout_seconds: 1800
+  # ai-llm-proxy (M15S2B3): same endpoint via the measuring proxy 8090 -> 8080; hermes-local uses it when AI_LLM_PROXY=1.
+  ai-llm-proxy:
+    base_url: http://127.0.0.1:8090/v1
+    api_key: dummy
+    rate_limit_delay: 0
+    request_timeout_seconds: 1800
+    stale_timeout_seconds: 1800
+terminal:
+  backend: local
+  cwd: "."
+  timeout: 900
+agent:
+  max_turns: 100
+mcp_servers:
+  kwin:
+    command: /mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit
+    args:
+      - --client
+      - hermes-local
+      - --screenshot-images
+    timeout: 120
+  web:
+    command: /mnt/c/ai_tools/agent/playwright/pw-mcp-gated
+    args:
+      - --client
+      - hermes-local
+    timeout: 180
+_config_version: 56
+gateway:
+  standalone: true
+plugins:
+  enabled:
+    - hermes-mobile-app-connector
+  disabled: []
+_default_plugins_installed:
+  - hermes-mobile-app-connector

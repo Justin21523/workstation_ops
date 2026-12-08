@@ -1,0 +1,30 @@
+修好並已驗證。
+
+**原因**
+`tool-factory` 第 1094 行（`cmd_status` 的列表模式）有一个复制贴上的错误：印出 `test=` 时读的是 `scan` 的状态——
+
+```python
+test={s.get('scan', {}).get('status', '-')}   # 应为 s.get('test', ...)
+```
+
+所以摘要列表里 `test=` 永远等于 `scan=`。对照 fixtures 的实际状态：
+- beta-tool：状态档 `test=FAIL`，列表却显示 `test=PASS`（那是 scan 的结果）——最严重的误导，测试失败的工具看起来像通过。
+- gamma-tool：状态档 `test="-"`（scan 失败后根本没跑测试），列表却显示 `test=FAIL`。
+- alpha-tool：scan 和 test 都是 PASS，碰巧看不出问题。
+
+单工具模式 `tool-factory status NAME` 走的是另一条直接 dump JSON 的路径，本来就是对的，因此只有不带名字的列表模式受影响。
+
+**修正**
+`tool-factory:1094` 把 `test=` 改成读 `s.get('test', {})`，全档搜寻确认没有其他同类错误（第 897 行的 `st.get("test", ...)` 用法正确）。
+
+**验证**（`TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory status` 实际重跑输出）：
+
+```
+alpha-tool   build_r1 scan=PASS test=PASS approve=APPROVED reg=Y
+beta-tool    build_r3 scan=PASS test=FAIL approve=NONE reg=N
+gamma-tool   build_r2 scan=FAIL test=-    approve=NONE reg=N
+```
+
+三列现在都与各 `factory_state.json` 一致（beta 的 test 正确显示 FAIL，gamma 正确显示 `-`）。
+
+另：依工作站契约修改档应扁平备份到 ~/Downloads，但此目录 README 标明是 disposable copy，我没有动 ~/Downloads 与备份镜像，也没有 commit；若你要我照契约备份或提交，说一声即可。

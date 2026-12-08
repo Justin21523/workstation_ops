@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REAL_OPENCODE="/home/justin/.opencode/bin/opencode"
+START_CWD="$(pwd -P)"
+PROJECT_ROOT="$(git -C "$START_CWD" rev-parse --show-toplevel 2>/dev/null || printf '%s\n' "$START_CWD")"
+
+export AGENT_START_CWD="$START_CWD"
+export AGENT_PROJECT_ROOT="$PROJECT_ROOT"
+export OPENCODE_PROJECT_ROOT="$PROJECT_ROOT"
+export OPENCODE_DISABLE_MODELS_FETCH="${OPENCODE_DISABLE_MODELS_FETCH:-1}"
+export PRIVATEMODE_API_KEY="${PRIVATEMODE_API_KEY:-llama.cpp}"
+export PRIVATEMODE_ENDPOINT="${PRIVATEMODE_ENDPOINT:-http://localhost:8080/v1}"
+
+case "${1:-}" in
+  "" )
+    exec "$REAL_OPENCODE" "$PROJECT_ROOT"
+    ;;
+  completion|acp|mcp|attach|run|debug|providers|auth|agent|upgrade|uninstall|serve|web|models|stats|export|import|github|pr|session|plugin|plug|db )
+    exec "$REAL_OPENCODE" "$@"
+    ;;
+  -* )
+    exec "$REAL_OPENCODE" "$@" "$PROJECT_ROOT"
+    ;;
+  * )
+    exec "$REAL_OPENCODE" "$@"
+    ;;
+esac

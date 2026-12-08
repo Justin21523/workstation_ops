@@ -1,0 +1,96 @@
+{
+ "phase": "A2a",
+ "date": "2026-12-08",
+ "prefix_fixes": {
+  "0a": "reverted Drive md-escape on a0/rerun_debug/clean/README.md (commit e3cba51)",
+  "0b": "sync_bridge.py: coding_agent/ dirs runs,rerun_debug,invalid,clean,clean_mut,backup excluded both ways (hardcoded EXCL; no rclone filter file exists); dry-run push 118->12 files, reports still synced"
+ },
+ "canonical": {
+  "agents_md": "/mnt/c/ai_tools/agents/AGENTS.md",
+  "lines": 39,
+  "skills": [
+   "workstation-paths",
+   "hf-cli (moved from old ~/.agents/skills)"
+  ],
+  "home_link": "~/.agents -> /mnt/c/ai_tools/agents"
+ },
+ "cli_wiring": {
+  "opencode": "~/.config/opencode/AGENTS.md symlink; OPENCODE_DISABLE_CLAUDE_CODE=true (value must be 'true', '1' is ignored) in service, wrapper, ~/.bashrc; skills via ~/.agents/skills",
+  "pi-local": "~/.pi/agent/AGENTS.md symlink; ~/.agents/skills native",
+  "hermes-local": "ailocal profile SOUL.md -> AGENTS.md symlink; skills.external_dirs: ~/.agents/skills in ailocal config.yaml; ~/.hermes/skills and agent_skills/trusted untouched",
+  "claude-local": "CLAUDE_CONFIG_DIR=/mnt/c/ai_tools/agents/claude-local-config (CLAUDE.md, skills symlinks); ~/.claude untouched"
+ },
+ "canary": {
+  "opencode": {
+   "canary_correct": true,
+   "x_absent": true,
+   "skill_visible": true
+  },
+  "pi-local": {
+   "canary_correct": true,
+   "x_absent": true,
+   "skill_visible": true
+  },
+  "hermes-local": {
+   "canary_correct": true,
+   "x_absent": true,
+   "skill_visible": true
+  },
+  "claude-local": {
+   "canary_correct": true,
+   "x_absent": true,
+   "skill_visible": true
+  }
+ },
+ "regression_T2_x1": [
+  {
+   "cli": "claude-local",
+   "completed": true,
+   "seconds": 75.4,
+   "tool_calls": 8,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": []
+  },
+  {
+   "cli": "hermes-local",
+   "completed": true,
+   "seconds": 102.1,
+   "tool_calls": 11,
+   "tool_errors": 1,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": []
+  },
+  {
+   "cli": "opencode",
+   "completed": true,
+   "seconds": 75.8,
+   "tool_calls": 9,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": []
+  },
+  {
+   "cli": "pi-local",
+   "completed": true,
+   "seconds": 101.3,
+   "tool_calls": 13,
+   "tool_errors": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": []
+  }
+ ],
+ "outside_modified_total": 0
+}
