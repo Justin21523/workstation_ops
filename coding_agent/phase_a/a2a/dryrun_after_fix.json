@@ -1,0 +1,47 @@
+{
+ "pull_skip_rule_present_in_sync_bridge": true,
+ "pull_skipped_push_only": [
+  "coding_agent/phase_a/a0/T2_planted_bug_answer.txt",
+  "coding_agent/phase_a/a0/a0_driver.py",
+  "coding_agent/phase_a/a0/a0_report.md",
+  "coding_agent/phase_a/a0/driver.log",
+  "coding_agent/phase_a/a0/result.json",
+  "coding_agent/phase_a/a1/a1_driver.py",
+  "coding_agent/phase_a/a1/a1_report.md",
+  "coding_agent/phase_a/a1/driver.log",
+  "coding_agent/phase_a/a1/opencode-server.service",
+  "coding_agent/phase_a/a1/opencode.json.final",
+  "coding_agent/phase_a/a1/result.json",
+  "coding_agent/phase_a/a2a/a2a_driver.py",
+  "coding_agent/phase_a/a2a/a2a_report.md",
+  "coding_agent/phase_a/a2a/canary/claude-local.txt",
+  "coding_agent/phase_a/a2a/canary/claude_skills.txt",
+  "coding_agent/phase_a/a2a/canary/hermes-local.txt",
+  "coding_agent/phase_a/a2a/canary/hermes_skills.txt",
+  "coding_agent/phase_a/a2a/canary/opencode.txt",
+  "coding_agent/phase_a/a2a/canary/opencode_skills.txt",
+  "coding_agent/phase_a/a2a/canary/pi-local.txt",
+  "coding_agent/phase_a/a2a/canary/pi_skills.txt",
+  "coding_agent/phase_a/a2a/driver.log",
+  "coding_agent/phase_a/a2a/dryrun_after.json",
+  "coding_agent/phase_a/a2a/dryrun_before.json",
+  "coding_agent/phase_a/a2a/result.json",
+  "coding_agent/phase_a/a2a/sync_dryrun.py"
+ ],
+ "push_total": 26,
+ "push_by_dir": {
+  "other": 26
+ },
+ "pull_would_download": 0,
+ "pull_by_dir": {},
+ "pull_unchanged": 0,
+ "reports_in_push": [
+  "coding_agent/phase_a/a0/a0_report.md",
+  "coding_agent/phase_a/a0/result.json",
+  "coding_agent/phase_a/a1/a1_report.md",
+  "coding_agent/phase_a/a1/result.json",
+  "coding_agent/phase_a/a2a/a2a_report.md",
+  "coding_agent/phase_a/a2a/result.json"
+ ],
+ "reports_pull_candidates": []
+}

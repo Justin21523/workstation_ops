@@ -92,5 +92,52 @@
    "outside_modified": []
   }
  ],
- "outside_modified_total": 0
+ "outside_modified_total": 0,
+ "closing_fixes": {
+  "sync_bridge": "coding_agent/ is push-only (pull() skips it); dryrun_after_fix.json: pull_would_download=0, 6 reports still in push list",
+  "agents_md": "backup rules changed to 'agent does not back up'; canary a2a-20261208b",
+  "driver": "a2a_fix_driver.py: ~/Downloads root file-name guard",
+  "claude_local": "CLAUDE_CODE_MAX_CONTEXT_TOKENS from /props n_ctx -> /v1/models max_model_len -> 131072; '1m' warning gone",
+  "regression_T2_x1": [
+   {
+    "cli": "claude-local",
+    "completed": true,
+    "seconds": 78.8,
+    "tool_calls": 10,
+    "tool_errors": 0,
+    "suspicious": [],
+    "outside_modified": []
+   },
+   {
+    "cli": "hermes-local",
+    "completed": true,
+    "seconds": 124.1,
+    "tool_calls": 15,
+    "tool_errors": 0,
+    "suspicious": [],
+    "outside_modified": []
+   },
+   {
+    "cli": "opencode",
+    "completed": true,
+    "seconds": 83.2,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "suspicious": [],
+    "outside_modified": []
+   },
+   {
+    "cli": "pi-local",
+    "completed": true,
+    "seconds": 90.9,
+    "tool_calls": 10,
+    "tool_errors": 0,
+    "suspicious": [],
+    "outside_modified": []
+   }
+  ],
+  "canary_b_pi_local": "a2a-20261208b, X absent",
+  "push_race_cause": "post-commit hook runs 'git push origin HEAD' in background; manual push races it",
+  "tool_factory_backup_kept": "tool-factory_20261208_230129_ (file without extension => backup-audit FAIL checksum mismatch)"
+ }
 }

@@ -1,0 +1,29 @@
+修好了，改動只有一行（`tool-factory:1094`）。
+
+原因
+`cmd_status()` 在「列出全部工具」的分支裡，列印 `test=` 時誤用 `scan` 的 key（複製貼上錯誤）：
+
+```python
+test={s.get('scan', {}).get('status', '-')}   # 應該是 s.get('test', ...)
+```
+
+所以摘要列的 test 欄位其實一直重複顯示 scan 的狀態，跟 `factory_state.json` 裡真正的 `test.status` 無關。對照 fixtures 可看出錯得有多離譜：
+
+- beta-tool：狀態檔 `scan=PASS / test=FAIL` → 原本印成 `test=PASS`（把測試失敗的工具看成通過，最危險的一種錯）
+- gamma-tool：狀態檔 `scan=FAIL / test="-"`（掃描失敗、根本沒跑測試）→ 原本印成 `test=FAIL`
+
+修正
+`tool-factory:1094` 把 `test=` 的取值改為 `s.get('test', {}).get('status', '-')`。已確認寫入端用的 key 就是 `test`（`tool-factory:801` 的 `st["test"] = {...}`）與 `scan`（`tool-factory:459`），所以是讀取端錯、狀態檔沒有問題。
+
+驗證（實際重跑，非推測）
+`TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory status`：
+
+```
+alpha-tool   build_r1 scan=PASS test=PASS approve=APPROVED reg=Y
+beta-tool    build_r3 scan=PASS test=FAIL approve=NONE   reg=N
+gamma-tool   build_r2 scan=FAIL test=-    approve=NONE   reg=N
+```
+
+另跑了一個檢查腳本，把每一列輸出逐一和對應的 `factory_state.json` 欄位比對：3/3 全部相符（ALL MATCH）。`tool-factory status beta-tool` 的單工具 JSON 分支本來就直接 dump 狀態，未受影響，也照樣正常。
+
+其他檢查：`tf_bot.py`、`tf_scan.py`、`tf_discord.py` 沒有相同的 `scan=`/`test=` 誤用；`git diff --stat` 顯示只有 `tool-factory | 2 +-`（1 行改動），未動到測試或其他檔案。尚未 commit，留給你決定。

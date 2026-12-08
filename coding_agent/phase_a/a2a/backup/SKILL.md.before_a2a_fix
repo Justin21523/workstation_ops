@@ -1,0 +1,21 @@
+---
+name: workstation-paths
+description: 工作站目錄與備份契約：工具、模型、專案各放哪裡，以及 ~/Downloads 扁平備份的命名規則。要放檔案、備份或找路徑時使用。
+---
+
+# workstation-paths
+
+- 工具：`/mnt/c/ai_tools`（本地 agent 共用指引在 `/mnt/c/ai_tools/agents`）
+- 模型：`/mnt/c/ai_models`
+- 專案：`/mnt/c/ai_projects`
+- 本地 LLM 端點：`http://127.0.0.1:8080/v1`，模型 `qwen-local`
+
+## Downloads 扁平備份
+1. 全部放在 `~/Downloads` 根目錄（不開子目錄）。
+2. 唯一前綴：`<名稱>_<YYYYMMDD_HHMMSS>_`，同一批檔案共用同一前綴。
+3. 附 `<前綴>SHA256SUMS.txt` 與 `<前綴>SOURCE_MAP.txt`（每行 `備份檔名 <- 原始路徑`）。
+4. 每個檔名以真實副檔名結尾；不含模型權重、密鑰（server.env、token）。
+5. 備份後確認 `/mnt/backup6tb/downloads_mirror` 已同步且 sha256 一致；不覆蓋既有備份。
+
+## 工作範圍
+只在目前專案根目錄或 worktree 內工作；Git 只 add 自己的目錄，不用 `git add .`。

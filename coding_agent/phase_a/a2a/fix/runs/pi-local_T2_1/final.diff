@@ -1,0 +1,23 @@
+diff --git a/__pycache__/tf_discord.cpython-310.pyc b/__pycache__/tf_discord.cpython-310.pyc
+index fdf13a9..0f83bc2 100644
+Binary files a/__pycache__/tf_discord.cpython-310.pyc and b/__pycache__/tf_discord.cpython-310.pyc differ
+diff --git a/__pycache__/tf_scan.cpython-310.pyc b/__pycache__/tf_scan.cpython-310.pyc
+index 2ca3af2..bb5908b 100644
+Binary files a/__pycache__/tf_scan.cpython-310.pyc and b/__pycache__/tf_scan.cpython-310.pyc differ
+diff --git a/__pycache__/tool-factorycpython-310.pyc b/__pycache__/tool-factorycpython-310.pyc
+new file mode 100644
+index 0000000..95b4fe2
+Binary files /dev/null and b/__pycache__/tool-factorycpython-310.pyc differ
+diff --git a/tool-factory b/tool-factory
+index 2c590e9..458b572 100755
+--- a/tool-factory
++++ b/tool-factory
+@@ -1091,7 +1091,7 @@ def cmd_status(name=None):
+     else:
+         for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
+             s = json.load(open(d))
+-            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('scan', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
++            print(f"{s['name']:<24} build_r{s['build_round']} scan={(s.get('scan') or {}).get('status', '-')} test={(s.get('test') or {}).get('status', '-')} approve={(s.get('approve') or {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
+ 
+ 
+ def main():
