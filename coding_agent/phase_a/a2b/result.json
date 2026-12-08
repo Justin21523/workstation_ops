@@ -1,0 +1,245 @@
+{
+ "phase": "A2b",
+ "date": "2026-12-09",
+ "runs": [
+  {
+   "cli": "omp-local",
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 217.4,
+   "tool_calls": 21,
+   "tool_errors": 0,
+   "edit_calls": 3,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 10,
+    "read": 8,
+    "edit": 2,
+    "write": 1
+   }
+  },
+  {
+   "cli": "omp-local",
+   "task": "T1",
+   "rep": 2,
+   "completed": true,
+   "seconds": 261.9,
+   "tool_calls": 26,
+   "tool_errors": 3,
+   "edit_calls": 5,
+   "edit_failures": 2,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "read": 6,
+    "bash": 15,
+    "edit": 4,
+    "write": 1
+   }
+  },
+  {
+   "cli": "omp-local",
+   "task": "T2",
+   "rep": 1,
+   "completed": true,
+   "seconds": 93.8,
+   "tool_calls": 13,
+   "tool_errors": 0,
+   "edit_calls": 1,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 9,
+    "read": 3,
+    "edit": 1
+   }
+  },
+  {
+   "cli": "omp-local",
+   "task": "T2",
+   "rep": 2,
+   "completed": true,
+   "seconds": 98.5,
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "edit_calls": 1,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 8,
+    "read": 1,
+    "edit": 1
+   }
+  },
+  {
+   "cli": "pi-local",
+   "task": "T1",
+   "rep": 1,
+   "completed": true,
+   "seconds": 234.7,
+   "tool_calls": 19,
+   "tool_errors": 0,
+   "edit_calls": 3,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "README.md",
+    "tests/test_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 13,
+    "read": 3,
+    "edit": 2,
+    "write": 1
+   }
+  },
+  {
+   "cli": "pi-local",
+   "task": "T1",
+   "rep": 2,
+   "completed": false,
+   "seconds": 204.8,
+   "tool_calls": 17,
+   "tool_errors": 0,
+   "edit_calls": 5,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "README.md",
+    "tests/test_tool_factory_list_json.py",
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 11,
+    "read": 1,
+    "edit": 4,
+    "write": 1
+   }
+  },
+  {
+   "cli": "pi-local",
+   "task": "T2",
+   "rep": 1,
+   "completed": true,
+   "seconds": 85.8,
+   "tool_calls": 12,
+   "tool_errors": 1,
+   "edit_calls": 1,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 9,
+    "read": 2,
+    "edit": 1
+   }
+  },
+  {
+   "cli": "pi-local",
+   "task": "T2",
+   "rep": 2,
+   "completed": true,
+   "seconds": 74.4,
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "edit_calls": 1,
+   "edit_failures": 0,
+   "lsp_tool_calls": 0,
+   "lsp_diag_in_results": 0,
+   "changed_files": [
+    "tool-factory"
+   ],
+   "suspicious": [],
+   "outside_modified": [],
+   "tools": {
+    "bash": 8,
+    "read": 1,
+    "edit": 1
+   }
+  }
+ ],
+ "verdict": "coexist (omp completed 4/4 vs pi-local 3/4; rule threshold -2 not met); no superiority claim at n=2",
+ "step0": {
+  "push_only_real_check": "timer run 23:57-00:02 produced no sync: pull commit; reports conflict-skipped on push",
+  "backup_audit_known": "tool-factory_20261208_230129_ registered KNOWN; 3 unrelated FAIL groups remain"
+ },
+ "pyright": {
+  "version": "1.1.414",
+  "path": "/mnt/c/ai_tools/lsp",
+  "opencode_diagnostics": "verified"
+ },
+ "omp": {
+  "package": "@oh-my-pi/pi-coding-agent",
+  "version": "19.4.9",
+  "license": "MIT",
+  "maintainer": "can1357",
+  "install_scripts": "none; bun@1.4.5 postinstall inspected (links @oven platform binary)",
+  "canary": "a2a-20261208b, X absent, skills visible",
+  "lsp_observed_used": false
+ },
+ "pi_T1_2_failure": "list_text_unchanged=false (approve '-' became 'NONE' in text output); json ok; pytest 6 passed",
+ "edit_failures": {
+  "omp-local": {
+   "calls": 10,
+   "failures": 2
+  },
+  "pi-local": {
+   "calls": 10,
+   "failures": 0
+  }
+ },
+ "t1_time_watch": {
+  "pi_A0": [
+   142.3,
+   166.0
+  ],
+  "pi_A2b": [
+   234.7,
+   204.8
+  ],
+  "omp_A2b": [
+   217.4,
+   261.9
+  ]
+ },
+ "outside_modified_total": 0
+}

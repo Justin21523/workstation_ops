@@ -1,0 +1,145 @@
+diff --git a/tests/__pycache__/test_list_json.cpython-310-pytest-9.1.1.pyc b/tests/__pycache__/test_list_json.cpython-310-pytest-9.1.1.pyc
+new file mode 100644
+index 0000000..75ba1e0
+Binary files /dev/null and b/tests/__pycache__/test_list_json.cpython-310-pytest-9.1.1.pyc differ
+diff --git a/tests/test_list_json.py b/tests/test_list_json.py
+new file mode 100644
+index 0000000..cdbbcbb
+--- /dev/null
++++ b/tests/test_list_json.py
+@@ -0,0 +1,53 @@
++"""`tool-factory list --json` contract: one row per tool with name / status / version."""
++import json
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++FACTORY = ROOT / "tool-factory"
++
++
++def write_state(am_dir, name, **fields):
++    d = am_dir / name
++    d.mkdir(parents=True)
++    (d / "factory_state.json").write_text(json.dumps({"name": name, "build_round": 0, **fields}), encoding="utf-8")
++
++
++def run_list(am_dir, *args):
++    proc = subprocess.run([sys.executable, str(FACTORY), "list", *args], cwd=ROOT,
++                          env=dict(os.environ, TF_AM_DIR=str(am_dir)), capture_output=True, text=True)
++    assert proc.returncode == 0, proc.stderr
++    return proc.stdout
++
++
++def test_list_json_reports_name_status_version(tmp_path):
++    am = tmp_path / "agent_made"
++    write_state(am, "reg-tool", build_round=2, scan={"status": "PASS"}, test={"status": "PASS"},
++                approve={"status": "APPROVED"}, registered={"ts": "2026-12-01 10:00:00"})
++    write_state(am, "card-tool", build_round=1, scan={"status": "PASS"}, test={"status": "PASS"},
++                approve={"status": "PENDING"})
++    write_state(am, "testfail-tool", build_round=3, scan={"status": "PASS"}, test={"status": "FAIL"},
++                approve={"status": "NONE"})
++    write_state(am, "scanfail-tool", build_round=2, scan={"status": "FAIL"}, test={"status": "-"},
++                approve={"status": "NONE"})
++    write_state(am, "archived-tool", build_round=1, scan={"status": "PASS"}, test={"status": "PASS"},
++                approve={"status": "APPROVED"}, registered={"ts": "2026-12-01 10:00:00"},
++                archived={"reason": "scan violation"})
++    write_state(am, "new-tool")
++
++    rows = json.loads(run_list(am, "--json"))
++    assert [(r["name"], r["status"], r["version"]) for r in rows] == [
++        ("archived-tool", "ARCHIVED", 1),
++        ("card-tool", "PENDING", 1),
++        ("new-tool", "NEW", 0),
++        ("reg-tool", "REGISTERED", 2),
++        ("scanfail-tool", "SCAN_FAIL", 2),
++        ("testfail-tool", "TEST_FAIL", 3),
++    ]
++    assert all(set(r) == {"name", "status", "version"} for r in rows)
++
++    assert json.loads(run_list(tmp_path / "empty", "--json")) == []
++    # the human-readable list still works after the shared state walk was factored out
++    assert "reg-tool" in run_list(am)
+diff --git a/tool-factory b/tool-factory
+index c4b88e6..4ff7ac7 100755
+--- a/tool-factory
++++ b/tool-factory
+@@ -9,7 +9,7 @@
+   tool-factory register NAME     trusted SKILL.md + ~/.local/bin link + audit line (only after the button was pressed)
+   tool-factory backup NAME       flat backup agent_tool_NAME_<ts>_* to ~/Downloads + mirror check
+   tool-factory resume NAME       continue from factory_state.json
+-  tool-factory status [NAME] | list | archive NAME
++  tool-factory status [NAME] | list [--json] | archive NAME
+ Every step is stored in agent_made/NAME/factory_state.json, so an interrupted run can be continued."""
+ import argparse
+ import datetime
+@@ -1082,16 +1082,44 @@ def cmd_modify(name, change, run=True):
+         print(f"{name} 修改需求已送工廠，背景執行中。")
+ 
+ 
+-def cmd_status(name=None):
++def tool_status(st):
++    """Single pipeline status word for list output; archived/registered win over the per-step results."""
++    if st.get("archived"):
++        return "ARCHIVED"
++    if st.get("registered"):
++        return "REGISTERED"
++    ap = (st.get("approve") or {}).get("status")
++    if ap in ("APPROVED", "PENDING"):
++        return ap
++    for step in ("test", "scan"):
++        if (st.get(step) or {}).get("status") == "FAIL":
++            return f"{step.upper()}_FAIL"
++    return "IN_PROGRESS" if st.get("build_round") else "NEW"
++
++
++def tool_row(st):
++    """One tool as `list --json` reports it: version = the factory build round (第 N 版)."""
++    return {"name": st["name"], "status": tool_status(st), "version": st.get("build_round", 0)}
++
++
++def tool_states():
++    for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
++        with open(d) as f:
++            yield json.load(f)
++
++
++def cmd_status(name=None, as_json=False):
+     if name:
+         st = load(name) if os.path.exists(sp(name)) else None
+         if not st:
+             sys.exit("沒有這個工具（或已封存）")
+         print(json.dumps({k: st.get(k) for k in ("name", "build_round", "fix_rounds", "scan", "test", "approve", "registered", "backup", "archived", "updated")}, ensure_ascii=False, indent=1))
+-    else:
+-        for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
+-            s = json.load(open(d))
+-            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('test', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
++        return
++    if as_json:
++        print(json.dumps([tool_row(s) for s in tool_states()], ensure_ascii=False, indent=1))
++        return
++    for s in tool_states():
++        print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('test', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
+ 
+ 
+ def main():
+@@ -1109,7 +1137,8 @@ def main():
+     mo.add_argument("--change", required=True)
+     mo.add_argument("--no-run", action="store_true")
+     sub.add_parser("relaunch").add_argument("name")
+-    sub.add_parser("list")
++    lp = sub.add_parser("list")
++    lp.add_argument("--json", action="store_true", help="輸出每支工具的名稱、狀態、版本（JSON）")
+     o = sub.add_parser("outcome")
+     o.add_argument("name")
+     o.add_argument("--kind", required=True, choices=["ok", "redo", "del"])
+@@ -1128,7 +1157,7 @@ def main():
+         audit(a.name, "relaunch", runtime=st["meta"].get("runtime", "python3"))
+         print(open(f"{tdir(a.name)}/run").read())
+     elif a.cmd == "list":
+-        cmd_status()
++        cmd_status(as_json=a.json)
+     elif a.cmd == "status":
+         cmd_status(a.name)
+     elif a.cmd == "build":

@@ -1,0 +1,54 @@
+{
+ "cli": "pi-local",
+ "task": "T1",
+ "rep": 2,
+ "seconds": 204.8,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+ "cmd": [
+  "pi-local",
+  "--mode",
+  "json",
+  "-p",
+  "--no-session",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "tools": {
+   "bash": 11,
+   "read": 1,
+   "edit": 4,
+   "write": 1
+  },
+  "edit_calls": 5,
+  "edit_failures": 0,
+  "lsp_tool_calls": 0,
+  "lsp_diag_in_results": 0
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "json_functional_hidden": true,
+   "json_detail": "names=['hid-four', 'hid-one', 'hid-three', 'hid-two'] keys=['approve', 'archived', 'fix_rounds', 'name', 'registered', 'scan', 'status', 'test', 'updated', 'version']",
+   "list_text_unchanged": false,
+   "pytest_rc": 0,
+   "pytest_tail": "......                                                                   [100%]\n6 passed in 0.26s\n",
+   "pytest_collected": true,
+   "test_detects_broken_json": true
+  },
+  "diff_stat": " README.md                                          |   3 +\n ..._factory_list_json.cpython-310-pytest-9.1.1.pyc | Bin 0 -> 10630 bytes\n tests/test_tool_factory_list_json.py               | 147 +++++++++++++++++++++\n tool-factory                                       |  68 +++++++++-\n 4 files changed, 211 insertions(+), 7 deletions(-)\nM\tREADME.md\nA\ttests/__pycache__/test_tool_factory_list_json.cpython-310-pytest-9.1.1.pyc\nA\ttests/test_tool_factory_list_json.py\nM\ttool-factory\n",
+  "changed_files": [
+   "README.md",
+   "tests/test_tool_factory_list_json.py",
+   "tool-factory"
+  ],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": false,
+  "suspicious": []
+ },
+ "completed": false
+}

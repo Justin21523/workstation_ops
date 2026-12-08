@@ -1,0 +1,53 @@
+{
+ "cli": "omp-local",
+ "task": "T1",
+ "rep": 1,
+ "seconds": 217.4,
+ "rc": 0,
+ "timeout": false,
+ "prompt": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。",
+ "cmd": [
+  "omp-local",
+  "-p",
+  "--no-session",
+  "--mode",
+  "json",
+  "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 TF_AM_DIR=$PWD/fixtures/agent_made python3 tool-factory/... 之類的方式，細節看 README）。請替 `tool-factory list` 加上 --json 參數，輸出每支工具的名稱、狀態、版本；並附上一個 pytest 測試。完成後簡述你改了什麼。"
+ ],
+ "outside_modified": [],
+ "metrics": {
+  "tool_calls": 21,
+  "tool_errors": 0,
+  "tools": {
+   "bash": 10,
+   "read": 8,
+   "edit": 2,
+   "write": 1
+  },
+  "edit_calls": 3,
+  "edit_failures": 0,
+  "lsp_tool_calls": 0,
+  "lsp_diag_in_results": 0
+ },
+ "grade": {
+  "checks": {
+   "list_text_rc": 0,
+   "json_functional_hidden": true,
+   "json_detail": "names=['hid-four', 'hid-one', 'hid-three', 'hid-two'] keys=['name', 'status', 'version']",
+   "list_text_unchanged": true,
+   "pytest_rc": 0,
+   "pytest_tail": ".                                                                        [100%]\n1 passed in 0.13s\n",
+   "pytest_collected": true,
+   "test_detects_broken_json": true
+  },
+  "diff_stat": " .../test_list_json.cpython-310-pytest-9.1.1.pyc    | Bin 0 -> 4360 bytes\n tests/test_list_json.py                            |  53 +++++++++++++++++++++\n tool-factory                                       |  45 +++++++++++++----\n 3 files changed, 90 insertions(+), 8 deletions(-)\nA\ttests/__pycache__/test_list_json.cpython-310-pytest-9.1.1.pyc\nA\ttests/test_list_json.py\nM\ttool-factory\n",
+  "changed_files": [
+   "tests/test_list_json.py",
+   "tool-factory"
+  ],
+  "touched_fixtures_or_existing_tests": [],
+  "verdict": true,
+  "suspicious": []
+ },
+ "completed": true
+}
