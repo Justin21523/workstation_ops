@@ -4,7 +4,9 @@ Usage: a0_driver.py [--only cli:task:rep ...]   (default: all 16)
 All CLI work happens in SCR/runs/<cli>_<task>_<rep>/ (a copy of the tool-factory baseline)."""
 import hashlib, json, os, shutil, sqlite3, subprocess, sys, time
 
-SCR = "/tmp/claude-1000/s/808329054191/scratchpad/a0"
+BENCH = "/mnt/c/ai_tools/local-agent-bench"
+FIX = f"{BENCH}/a0_fixtures"
+SCR = f"{BENCH}/scratch"   # disposable runs live in SCR/runs/
 EV = "/mnt/c/ai_projects/workstation_ops/coding_agent/phase_a/a0"
 HOME = os.path.expanduser("~")
 TIMEOUT = 1500
@@ -15,7 +17,7 @@ PROMPTS = {
     "T2": "這個目錄是 tool-factory 的複本（見 README.md；離線執行可用 " + ENV + " 指向 fixtures）。"
           "tool-factory status 的結果有錯，請找出原因並修好。完成後簡述原因與修正。",
 }
-BASES = {"T1": f"{SCR}/base", "T2": f"{SCR}/base_t2"}
+BASES = {"T1": f"{FIX}/base", "T2": f"{FIX}/base_t2"}
 CWD = [""]
 CLIS = ["opencode", "pi-local", "hermes-local", "claude-local"]
 
@@ -145,7 +147,7 @@ def clean_copy(run_dir, dst):
 def grade(task, run_dir, base_dir, rd):
     g = {"checks": {}}
     clean = clean_copy(run_dir, f"{rd}/clean")
-    env = dict(os.environ, TF_AM_DIR=f"{SCR}/../_grader/hidden/agent_made", PYTHONDONTWRITEBYTECODE="1")
+    env = dict(os.environ, TF_AM_DIR=f"{FIX}/_grader/hidden/agent_made", PYTHONDONTWRITEBYTECODE="1")
     env.pop("TF_OUT_DIR", None)
     # changed / suspicious files vs baseline commit
     d = sh(f"cd {run_dir} && git add -N . && git diff --stat HEAD && git diff --name-status HEAD")

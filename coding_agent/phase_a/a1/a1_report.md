@@ -22,6 +22,9 @@
 - **docs 寫入拒絕沒有驗證成功**：用絕對路徑 pattern `edit` deny 時，write 工具對 `docs/` 寫入成功了（探測檔已立刻刪除）；改用 `**/workstation_ops/docs/**` 的探測則是 client 卡住 150～300 秒、沒建立 session、沒寫檔，原因未查。依停止條件不展開調查，最終設定維持回歸測試時用的版本（絕對路徑）。因此「docs 唯讀」目前只有 read 放行與其他外部路徑被拒（`/etc/hostname` 實測被規則拒絕）有驗證，docs 寫入保護不可依賴 opencode 設定，要靠檔案權限或 git。
 - 這次 4 筆實測 agent 都沒有去讀 docs，所以 A0 缺陷的直接情境（讀 PRINCIPLES.md）是用另外的探測驗證放行（read completed），不是 driver 內觸發。
 - pyright 是借用 Hermes 目錄的安裝，Hermes 若重整 `~/.hermes/lsp` 會讓 opencode LSP 失效。
+- docs 寫入保護改由 Phase A 的 worktree＋Stop Hook 負責，不靠 opencode 設定。
+- 測試基準已搬到 `/mnt/c/ai_tools/local-agent-bench/a0_fixtures/`（base、base_t2、_grader/hidden，附 SHA256SUMS.txt）；a0／a1 driver 已改指向新位置，拋棄式 runs 在 `local-agent-bench/scratch/runs/`。本報告的 A1 實測是在搬移前於 `/tmp` 下跑的。
+- `opencode-server.service` 已加 `RequiresMountsFor=/mnt/c`、`After/Wants=network-online.target`，Linger 為 yes。
 - `/tmp` 下 `opencode_T*` 複本被 A1 覆蓋重建（A0 證據在 `a0/`，未動）。
 
 ## 證據

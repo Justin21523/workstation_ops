@@ -1,6 +1,8 @@
 [Unit]
 Description=opencode headless server (127.0.0.1:4096) -> ai-llm qwen-local
-After=network.target
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/c
 
 [Service]
 Type=simple
