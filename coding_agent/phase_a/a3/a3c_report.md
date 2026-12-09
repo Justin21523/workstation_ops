@@ -42,3 +42,6 @@
 ## 限制
 - 回歸只保護「既有測試」；沒有既有測試的 repo 會有 `no_tests` 警告，回歸形同虛設。
 - agent 若改程式去偵測 pytest 環境而作假，閘門不處理。
+
+## 附：backup-audit 後續
+A3b 補回的 clip-tag 檔案，在本輪結束時又被 Downloads 端的清理機制部分移除（來源端剩 10 檔、SHA256SUMS 不在），audit 再度 FAIL（missing SHA256SUMS）。鏡像 17 檔完整且驗證 0 失敗，所以沒有再補（補了也會再被清掉），改登記為 KNOWN（`known_incomplete.json`，改前備份 `backup/known_incomplete.json.before_a3c`），原因寫明。結果：FAIL=0（含 KNOWN）。m14_1／m40b2 兩組維持 OK。

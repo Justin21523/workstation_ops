@@ -1,0 +1,15 @@
+{
+  "schema": "list of known incomplete flat-backup groups; each entry has prefix, reason, date",
+  "entries": [
+    {
+      "prefix": "m14_4_20261207_174349_",
+      "reason": "Mirror-only partial set without SHA256SUMS; superseded by m14_4_20261207_175007_ (complete, verified).",
+      "date": "2026-12-07"
+    },
+    {
+      "prefix": "tool-factory_20261208_230129_",
+      "reason": "Known exception: A2a defect evidence (backup contains an extension-less file); kept on purpose, mirror is add-only.",
+      "date": "2026-12-09"
+    }
+  ]
+}
