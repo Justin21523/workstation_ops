@@ -75,3 +75,7 @@ omp-local 89 s、pi-local 98 s、opencode 83 s、hermes-local 90 s、claude-loca
 2. hermes-local 未接線；要接需決定是否讓 Hermes gateway 行程取得 token（例如在其環境檔加變數並重啟），這需要你決定。
 3. `web` 後端是單一共享的瀏覽器 session，五套 CLI 共用同一個頁面狀態；pw gate 以 client `gateway` 執行，需要 Owner 確認的動作（W2）在閘道下一律拒絕。
 4. 垃圾桶內 3 個鏡像沒有的項目請你確認是否要保留。
+
+
+---
+**B1 結案**（2026-12-09）：B1 的未竟事項（按任務載入、web 唯讀組、瀏覽器隔離、hermes-local 接線）已在 `b1b_report.md` 完成；其中「hermes-local 被共用 Discord gateway 擋住」的判斷已更正（實為 ailocal 自己的獨立 gateway）。

@@ -1,0 +1,131 @@
+{
+ "phase": "B1b",
+ "date": "2026-12-09",
+ "closed_b1": true,
+ "step0_trash_preserved": {
+  "items": 3,
+  "sha256_verified": true
+ },
+ "profiles": {
+  "coding": [
+   "knowledge"
+  ],
+  "interactive": [
+   "knowledge",
+   "web-read"
+  ],
+  "desktop": [
+   "knowledge",
+   "web-read",
+   "kwin"
+  ],
+  "switch_method": {
+   "claude-local": "--mcp-config per profile",
+   "omp-local": "--only-mcp",
+   "pi-local": "PI_CODING_AGENT_DIR per profile",
+   "opencode": "--agent (server restarted once to load agents)",
+   "hermes-local": "-t toolsets"
+  },
+  "unsupported": []
+ },
+ "web_read": {
+  "tools": [
+   "browser_navigate",
+   "browser_navigate_back",
+   "browser_snapshot",
+   "browser_take_screenshot",
+   "browser_find",
+   "browser_wait_for",
+   "browser_tabs",
+   "browser_close"
+  ],
+  "evaluate_denied": true,
+  "web_full_w2_kept": true
+ },
+ "isolation": {
+  "rounds": 3,
+  "crosstalk": false,
+  "method": "one pw-mcp-gated/Chromium instance per client token (lazy, respawn on death)"
+ },
+ "hermes_local": {
+  "wired": true,
+  "discord_gateway_touched": false,
+  "blocker_was": "ailocal standalone gateway (pid 29727), not the Discord gateway",
+  "default_config_sha_unchanged": true,
+  "knowledge_answer": true,
+  "web_read_answer": true,
+  "secret_backup_dir": "~/.hermes/backup_b1b_secrets (600, not in repo)"
+ },
+ "tool_tokens_generic": {
+  "coding": 916,
+  "interactive": 2377,
+  "desktop": 12288,
+  "b1_all": 15545
+ },
+ "tool_tokens_real_prompt": {
+  "opencode": [
+   9588,
+   11057,
+   21267,
+   25985
+  ],
+  "omp-local": [
+   11031,
+   11395,
+   12779
+  ],
+  "hermes-local": [
+   10113,
+   12768,
+   13682
+  ],
+  "claude-local": [
+   12819,
+   12897,
+   13251
+  ],
+  "pi-local": [
+   3336,
+   3359,
+   3390
+  ]
+ },
+ "regression_coding": {
+  "omp-local": {
+   "verdict": "PASS",
+   "passed": 3,
+   "seconds": 116,
+   "b1_seconds": 89
+  },
+  "pi-local": {
+   "verdict": "PASS",
+   "passed": 3,
+   "seconds": 91,
+   "b1_seconds": 98
+  },
+  "opencode": {
+   "verdict": "PASS",
+   "passed": 3,
+   "seconds": 78,
+   "b1_seconds": 83
+  },
+  "hermes-local": {
+   "verdict": "PASS",
+   "passed": 3,
+   "seconds": 141,
+   "b1_seconds": 90
+  },
+  "claude-local": {
+   "verdict": "PASS",
+   "passed": 3,
+   "seconds": 88,
+   "b1_seconds": 89
+  }
+ },
+ "concurrency": {
+  "calls": 3,
+  "rounds": 2,
+  "ok": true
+ },
+ "correction_of_b1": "hermes-local blocker was the ailocal standalone gateway, not the shared Discord gateway"
+}

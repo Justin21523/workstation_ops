@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "knowledge": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/knowledge",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+      },
+      "timeout": 120000
+    },
+    "web": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/web",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+      },
+      "timeout": 120000
+    }
+  }
+}

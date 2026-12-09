@@ -1,0 +1,18 @@
+{
+ "mcpServers": {
+  "knowledge": {
+   "type": "http",
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_CLAUDE_LOCAL}"
+   }
+  },
+  "web-read": {
+   "type": "http",
+   "url": "http://127.0.0.1:8770/mcp/web-read",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_CLAUDE_LOCAL}"
+   }
+  }
+ }
+}

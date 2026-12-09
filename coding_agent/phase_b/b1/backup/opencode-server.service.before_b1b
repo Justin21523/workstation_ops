@@ -1,0 +1,26 @@
+[Unit]
+Description=opencode headless server (127.0.0.1:4096) -> ai-llm qwen-local
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/c
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+EnvironmentFile=%h/.config/opencode/server.env
+EnvironmentFile=%h/.config/mcp-gateway/env.opencode
+Environment=HOME=%h
+Environment=PATH=%h/.nvm/versions/node/v24.18.0/bin:%h/.opencode/bin:%h/.local/bin:%h/bin:/usr/local/bin:/usr/bin:/bin
+Environment=XDG_CONFIG_HOME=%h/.config
+Environment=XDG_DATA_HOME=%h/.local/share
+Environment=XDG_STATE_HOME=%h/.local/state
+Environment=XDG_CACHE_HOME=/mnt/c/ai_cache
+Environment=OPENCODE_DISABLE_MODELS_FETCH=1
+Environment=OPENCODE_DISABLE_LSP_DOWNLOAD=true
+Environment=OPENCODE_DISABLE_CLAUDE_CODE=true
+ExecStart=%h/.opencode/bin/opencode serve --hostname 127.0.0.1 --port 4096
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,68 @@
+[
+ {
+  "round": 1,
+  "clients": [
+   {
+    "client": "MCP_GW_TOKEN_PROBE",
+    "want": "https://example.com/",
+    "seen": "https://example.com/",
+    "title": "Example Domain",
+    "snapshot_has_url": true,
+    "ok": true
+   },
+   {
+    "client": "MCP_GW_TOKEN_OPENCODE",
+    "want": "https://example.org/",
+    "seen": "https://example.org/",
+    "title": "Example Domain",
+    "snapshot_has_url": true,
+    "ok": true
+   }
+  ],
+  "isolated": true
+ },
+ {
+  "round": 2,
+  "clients": [
+   {
+    "client": "MCP_GW_TOKEN_PROBE",
+    "want": "https://example.org/",
+    "seen": "https://example.org/",
+    "title": "Example Domain",
+    "snapshot_has_url": true,
+    "ok": true
+   },
+   {
+    "client": "MCP_GW_TOKEN_OPENCODE",
+    "want": "https://example.com/",
+    "seen": "https://example.com/",
+    "title": "Example Domain",
+    "snapshot_has_url": true,
+    "ok": true
+   }
+  ],
+  "isolated": true
+ },
+ {
+  "round": 3,
+  "clients": [
+   {
+    "client": "MCP_GW_TOKEN_PROBE",
+    "want": "https://example.com/",
+    "seen": "https://example.com/",
+    "title": "Example Domain",
+    "snapshot_has_url": true,
+    "ok": true
+   },
+   {
+    "client": "MCP_GW_TOKEN_OPENCODE",
+    "want": "https://example.org/",
+    "seen": "https://example.org/",
+    "title": "Example Domain",
+    "snapshot_has_url": true,
+    "ok": true
+   }
+  ],
+  "isolated": true
+ }
+]

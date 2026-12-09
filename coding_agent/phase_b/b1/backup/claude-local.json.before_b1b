@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "kwin": {
+      "type": "stdio",
+      "command": "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+      "args": [
+        "--client",
+        "claude-local",
+        "--screenshot-images"
+      ]
+    },
+    "web": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/web",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_CLAUDE_LOCAL}"
+      }
+    },
+    "knowledge": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/knowledge",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_CLAUDE_LOCAL}"
+      }
+    }
+  }
+}

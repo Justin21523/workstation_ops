@@ -1,0 +1,69 @@
+{
+ "mcp": {
+  "kwin": {
+   "type": "local",
+   "command": [
+    "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+    "--client",
+    "opencode",
+    "--screenshot-images"
+   ],
+   "enabled": true,
+   "timeout": 60000
+  },
+  "web": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/web",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 120000
+  },
+  "knowledge": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 120000
+  },
+  "web-read": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/web-read",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 120000
+  }
+ },
+ "agent": {
+  "coding": {
+   "mode": "primary",
+   "description": "MCP profile coding: knowledge only",
+   "permission": {
+    "kwin_*": "deny",
+    "web_*": "deny",
+    "web-read_*": "deny"
+   }
+  },
+  "interactive": {
+   "mode": "primary",
+   "description": "MCP profile interactive: knowledge + web-read",
+   "permission": {
+    "kwin_*": "deny",
+    "web_*": "deny"
+   }
+  },
+  "desktop": {
+   "mode": "primary",
+   "description": "MCP profile desktop: knowledge + web-read + kwin",
+   "permission": {
+    "web_*": "deny"
+   }
+  }
+ },
+ "default_agent": "interactive"
+}
