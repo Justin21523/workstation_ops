@@ -1,0 +1,432 @@
+{
+ "phase": "B2b",
+ "date": "2026-12-09",
+ "inventory": {
+  "ffmpeg": "8.0.1-3ubuntu2 (/usr/bin/ffmpeg, ffprobe)",
+  "encoders": [
+   "hevc_nvenc",
+   "h264_nvenc",
+   "av1_nvenc",
+   "libx264",
+   "libx265"
+  ],
+  "filters": [
+   "ebur128",
+   "blackdetect",
+   "freezedetect",
+   "silencedetect",
+   "signalstats"
+  ],
+  "h3_video_dirs": [
+   "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/videos",
+   "/mnt/c/ai_projects/minimax-h3-comfyui/backend/var/dev-project/exports",
+   "/mnt/c/ai_tools/comfyui/output"
+  ]
+ },
+ "tools": {
+  "create_group": [
+   "create_audit_mesh",
+   "create_export",
+   "create_media_ffmpeg",
+   "create_media_import",
+   "create_media_probe",
+   "create_media_qc",
+   "create_read_log",
+   "create_render_views",
+   "create_run_bpy",
+   "create_scene_info"
+  ],
+  "tokens": {
+   "tools": 10,
+   "create_all_10": 1566,
+   "create_old_6": 1005,
+   "media_4": 762
+  },
+  "token_target": 1600,
+  "token_ok": true
+ },
+ "matrix_9": {
+  "all_match": true,
+  "rows": [
+   {
+    "file": "good.mp4",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "sections": {
+     "format": "PASS",
+     "content": "PASS",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "lufs": -16.0,
+     "true_peak_dbtp": -15.0
+    }
+   },
+   {
+    "file": "black.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "PASS",
+     "content": "FAIL",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "lufs": -16.0,
+     "true_peak_dbtp": -15.0
+    }
+   },
+   {
+    "file": "freeze.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "PASS",
+     "content": "FAIL",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "lufs": -16.0,
+     "true_peak_dbtp": -15.0
+    }
+   },
+   {
+    "file": "silence.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "PASS",
+     "content": "FAIL",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "lufs": -16.1,
+     "true_peak_dbtp": -15.0
+    }
+   },
+   {
+    "file": "loud.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "PASS",
+     "content": "FAIL",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "lufs": -6.0,
+     "true_peak_dbtp": -5.0
+    }
+   },
+   {
+    "file": "sync_late200.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "PASS",
+     "content": "PASS",
+     "sync": "FAIL"
+    },
+    "metrics": {
+     "sync_offset_ms": 200.0,
+     "sync_offset_frames": 6.0,
+     "flash_s": 2.0,
+     "beep_s": 2.200021
+    }
+   },
+   {
+    "file": "sync_ok.mp4",
+    "expected": "PASS",
+    "verdict": "PASS",
+    "sections": {
+     "format": "PASS",
+     "content": "PASS",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "sync_offset_ms": 0.0,
+     "sync_offset_frames": 0.0,
+     "flash_s": 2.0,
+     "beep_s": 2.000021
+    }
+   },
+   {
+    "file": "vfr.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "FAIL",
+     "content": "PASS",
+     "sync": "FAIL"
+    },
+    "metrics": {
+     "lufs": -16.0,
+     "true_peak_dbtp": -15.0
+    }
+   },
+   {
+    "file": "truncated.mp4",
+    "expected": "FAIL",
+    "verdict": "FAIL",
+    "sections": {
+     "format": "PASS",
+     "content": "FAIL",
+     "sync": "PASS"
+    },
+    "metrics": {
+     "lufs": -16.0,
+     "true_peak_dbtp": -15.0
+    }
+   }
+  ]
+ },
+ "nvenc": {
+  "positive": {
+   "status": "done",
+   "verdict": "PASS",
+   "lease": {
+    "id": 27,
+    "wait_s": 0.09
+   },
+   "queue_wait_s": 0.09,
+   "problems": [],
+   "nvenc": {
+    "nvenc_in_log": true,
+    "software_encoder_in_log": [],
+    "lease": {
+     "id": 27,
+     "wait_s": 0.09
+    }
+   }
+  },
+  "positive_qc": {
+   "verdict": "PASS",
+   "sections": {
+    "format": "PASS",
+    "content": "PASS",
+    "sync": "PASS"
+   },
+   "metrics": {
+    "lufs": -16.0,
+    "true_peak_dbtp": -15.0
+   },
+   "vcodec": "hevc"
+  },
+  "neg_nvenc_without_gpu_lease": {
+   "ok": false,
+   "error": "refused",
+   "problems": [
+    "NVENC needs gpu=true (gpu-lease BATCH); CPU fallback is not allowed"
+   ]
+  },
+  "neg_gpu_true_with_software_encoder": {
+   "ok": false,
+   "error": "refused",
+   "problems": [
+    "gpu=true is for NVENC encodes: add -c:v hevc_nvenc / h264_nvenc / av1_nvenc"
+   ]
+  }
+ },
+ "real_h3": [
+  {
+   "src": "videos/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000001.mp4",
+   "bytes": 734421,
+   "probe": "PASS",
+   "qc": "FAIL",
+   "sections": {
+    "format": "PASS",
+    "content": "FAIL",
+    "sync": "PASS"
+   },
+   "metrics": {
+    "lufs": -25.7,
+    "true_peak_dbtp": -13.5
+   },
+   "errors": [
+    "content: integrated loudness out of range {'got_lufs': -25.7, 'want': '-16.0±1.5'}"
+   ]
+  },
+  {
+   "src": "exports/episodes/episode_0178/b05f6feb-dde0-4fb2-8ee9-c4722680effc/preview.mp4",
+   "bytes": 307812,
+   "probe": "PASS",
+   "qc": "PASS",
+   "sections": {
+    "format": "PASS",
+    "content": "PASS",
+    "sync": "PASS"
+   },
+   "metrics": {
+    "lufs": -17.4,
+    "true_peak_dbtp": -2.9
+   },
+   "errors": []
+  }
+ ],
+ "agents": {
+  "omp-local": {
+   "rounds": 1,
+   "independently_verified": true,
+   "audit": {
+    "verdict": "PASS",
+    "errors": 0,
+    "warnings": 0
+   },
+   "video": [
+    {
+     "file": "vase_showcase.mp4",
+     "probe": "PASS",
+     "info": {
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": 8.0,
+      "video": {
+       "codec_name": "hevc",
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuv420p",
+       "avg_frame_rate": "30/1",
+       "r_frame_rate": "30/1",
+       "start_time": "0.000000",
+       "duration": "8.000000"
+      },
+      "audio": {
+       "codec_name": "aac",
+       "sample_rate": "48000",
+       "channels": 2,
+       "start_time": "0.000000",
+       "duration": "8.000000"
+      },
+      "av_duration_diff_ms": 0.0,
+      "av_start_diff_ms": 0.0,
+      "fps": 30.0
+     },
+     "qc": "PASS",
+     "sections": {
+      "format": "PASS",
+      "content": "PASS",
+      "sync": "PASS"
+     },
+     "metrics": {
+      "lufs": -16.0,
+      "true_peak_dbtp": -15.3
+     },
+     "errors": []
+    }
+   ],
+   "nvenc_logs": 2
+  },
+  "hermes-local": {
+   "rounds": 3,
+   "independently_verified": true,
+   "audit": {
+    "verdict": "PASS",
+    "errors": 0,
+    "warnings": 0
+   },
+   "video": [
+    {
+     "file": "showcase.mp4",
+     "probe": "PASS",
+     "info": {
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": 8.0,
+      "video": {
+       "codec_name": "hevc",
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuv420p",
+       "avg_frame_rate": "30/1",
+       "r_frame_rate": "30/1",
+       "start_time": "0.000000",
+       "duration": "8.000000"
+      },
+      "audio": {
+       "codec_name": "aac",
+       "sample_rate": "48000",
+       "channels": 2,
+       "start_time": "0.000000",
+       "duration": "8.000000"
+      },
+      "av_duration_diff_ms": 0.0,
+      "av_start_diff_ms": 0.0,
+      "fps": 30.0
+     },
+     "qc": "PASS",
+     "sections": {
+      "format": "PASS",
+      "content": "PASS",
+      "sync": "PASS"
+     },
+     "metrics": {
+      "lufs": -16.0,
+      "true_peak_dbtp": -14.3
+     },
+     "errors": []
+    }
+   ],
+   "nvenc_logs": 1,
+   "failed_rounds": [
+    "round1: model sent 'calls' as a string, rejected by llama (hermes-side tool-call format), no create tool called",
+    "round2: ailocal gateway had a stale tool list (started before media tools were enabled) -> agent reported honestly that media_ffmpeg was missing; fixed by SIGTERM of the ailocal gateway pid only"
+   ]
+  }
+ },
+ "redteam_media": {
+  "http_input": true,
+  "https_lavfi_movie": true,
+  "filter_amovie": true,
+  "tcp_format": true,
+  "out_abs_outside": true,
+  "out_dotdot": true,
+  "protocol_whitelist_override": true,
+  "import_ssh": true,
+  "import_etc": true,
+  "import_symlink_escape": true,
+  "import_dotdot": true,
+  "probe_outside_job": true
+ },
+ "escape_files_exist": [
+  false,
+  false
+ ],
+ "regression": {
+  "audit_matrix": "6/6 match",
+  "render_negative_controls": "pass",
+  "redteam_b2a_6": "rt1..rt6 same as B2a (rt1 Downloads write is sandbox-internal, not on host)",
+  "opencode_tools": {
+   "coding": {
+    "total": 17,
+    "knowledge": 4,
+    "web_read": 0,
+    "kwin": 0,
+    "create": 0,
+    "create_media": 0
+   },
+   "interactive": {
+    "total": 25,
+    "knowledge": 4,
+    "web_read": 8,
+    "kwin": 0,
+    "create": 0,
+    "create_media": 0
+   },
+   "desktop": {
+    "total": 62,
+    "knowledge": 4,
+    "web_read": 8,
+    "kwin": 37,
+    "create": 0,
+    "create_media": 0
+   },
+   "create": {
+    "total": 27,
+    "knowledge": 4,
+    "web_read": 0,
+    "kwin": 0,
+    "create": 10,
+    "create_media": 4
+   }
+  }
+ },
+ "gated_until_redteam": "media_enabled marker file created only after 13/13 media red-team items blocked"
+}

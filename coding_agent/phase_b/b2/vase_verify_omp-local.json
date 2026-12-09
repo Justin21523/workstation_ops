@@ -1,0 +1,80 @@
+{
+ "client": "omp-local",
+ "job": "vase-omp",
+ "audit": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0
+ },
+ "images": {
+  "front": {
+   "bytes": 942484,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  },
+  "side": {
+   "bytes": 951149,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  },
+  "back": {
+   "bytes": 945057,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  },
+  "three_quarter": {
+   "bytes": 952075,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  }
+ },
+ "videos": [
+  "/mnt/c/ai_projects/agent_work/tool_out/create-omp-local-vase-omp/vase_showcase.mp4"
+ ],
+ "video_checks": [
+  {
+   "file": "vase_showcase.mp4",
+   "probe": "PASS",
+   "info": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": 8.0,
+    "video": {
+     "codec_name": "hevc",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "avg_frame_rate": "30/1",
+     "r_frame_rate": "30/1",
+     "start_time": "0.000000",
+     "duration": "8.000000"
+    },
+    "audio": {
+     "codec_name": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "start_time": "0.000000",
+     "duration": "8.000000"
+    },
+    "av_duration_diff_ms": 0.0,
+    "av_start_diff_ms": 0.0,
+    "fps": 30.0
+   },
+   "qc": "PASS",
+   "sections": {
+    "format": "PASS",
+    "content": "PASS",
+    "sync": "PASS"
+   },
+   "metrics": {
+    "lufs": -16.0,
+    "true_peak_dbtp": -15.3
+   },
+   "errors": []
+  }
+ ],
+ "nvenc_logs": [
+  "/mnt/c/ai_projects/agent_work/tool_out/create-omp-local-vase-omp/logs/ffmpeg_47c4e32c7fb9.err",
+  "/mnt/c/ai_projects/agent_work/tool_out/create-omp-local-vase-omp/logs/ffmpeg_5830104804bf.err"
+ ],
+ "success": true
+}

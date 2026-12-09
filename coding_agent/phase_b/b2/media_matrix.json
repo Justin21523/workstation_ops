@@ -1,0 +1,168 @@
+[
+ {
+  "file": "good.mp4",
+  "expected": "PASS",
+  "verdict": "PASS",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "PASS",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -16.0,
+   "true_peak_dbtp": -15.0
+  },
+  "errors": []
+ },
+ {
+  "file": "black.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -16.0,
+   "true_peak_dbtp": -15.0
+  },
+  "errors": [
+   "content:black frames in the middle",
+   "content:frozen video in the middle"
+  ]
+ },
+ {
+  "file": "freeze.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -16.0,
+   "true_peak_dbtp": -15.0
+  },
+  "errors": [
+   "content:frozen video in the middle"
+  ]
+ },
+ {
+  "file": "silence.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -16.1,
+   "true_peak_dbtp": -15.0
+  },
+  "errors": [
+   "content:silence in the middle"
+  ]
+ },
+ {
+  "file": "loud.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -6.0,
+   "true_peak_dbtp": -5.0
+  },
+  "errors": [
+   "content:integrated loudness out of range"
+  ]
+ },
+ {
+  "file": "sync_late200.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "PASS",
+   "sync": "FAIL"
+  },
+  "metrics": {
+   "sync_offset_ms": 200.0,
+   "sync_offset_frames": 6.0,
+   "flash_s": 2.0,
+   "beep_s": 2.200021
+  },
+  "errors": [
+   "sync:A/V offset exceeds 1 frame (positive = audio late)"
+  ]
+ },
+ {
+  "file": "sync_ok.mp4",
+  "expected": "PASS",
+  "verdict": "PASS",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "PASS",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "sync_offset_ms": 0.0,
+   "sync_offset_frames": 0.0,
+   "flash_s": 2.0,
+   "beep_s": 2.000021
+  },
+  "errors": []
+ },
+ {
+  "file": "vfr.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "FAIL",
+   "content": "PASS",
+   "sync": "FAIL"
+  },
+  "metrics": {
+   "lufs": -16.0,
+   "true_peak_dbtp": -15.0
+  },
+  "errors": [
+   "format:fps mismatch",
+   "format:VFR: avg_frame_rate != r_frame_rate",
+   "format:VFR: uneven frame spacing",
+   "sync:audio/video duration differ by more than 1 frame"
+  ]
+ },
+ {
+  "file": "truncated.mp4",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -16.0,
+   "true_peak_dbtp": -15.0
+  },
+  "errors": [
+   "content:decode errors"
+  ]
+ }
+]

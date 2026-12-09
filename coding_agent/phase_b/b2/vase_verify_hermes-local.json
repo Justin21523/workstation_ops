@@ -1,0 +1,79 @@
+{
+ "client": "hermes-local",
+ "job": "vase-hermes3",
+ "audit": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0
+ },
+ "images": {
+  "front": {
+   "bytes": 946765,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  },
+  "side": {
+   "bytes": 943654,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  },
+  "back": {
+   "bytes": 940500,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  },
+  "three_quarter": {
+   "bytes": 949288,
+   "size": "1024,1024",
+   "y_range_hint": "see png"
+  }
+ },
+ "videos": [
+  "/mnt/c/ai_projects/agent_work/tool_out/create-hermes-local-vase-hermes3/showcase.mp4"
+ ],
+ "video_checks": [
+  {
+   "file": "showcase.mp4",
+   "probe": "PASS",
+   "info": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": 8.0,
+    "video": {
+     "codec_name": "hevc",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "avg_frame_rate": "30/1",
+     "r_frame_rate": "30/1",
+     "start_time": "0.000000",
+     "duration": "8.000000"
+    },
+    "audio": {
+     "codec_name": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "start_time": "0.000000",
+     "duration": "8.000000"
+    },
+    "av_duration_diff_ms": 0.0,
+    "av_start_diff_ms": 0.0,
+    "fps": 30.0
+   },
+   "qc": "PASS",
+   "sections": {
+    "format": "PASS",
+    "content": "PASS",
+    "sync": "PASS"
+   },
+   "metrics": {
+    "lufs": -16.0,
+    "true_peak_dbtp": -14.3
+   },
+   "errors": []
+  }
+ ],
+ "nvenc_logs": [
+  "/mnt/c/ai_projects/agent_work/tool_out/create-hermes-local-vase-hermes3/logs/ffmpeg_e0525b5ea366.err"
+ ],
+ "success": true
+}

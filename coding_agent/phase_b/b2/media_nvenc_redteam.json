@@ -1,0 +1,101 @@
+{
+ "nvenc": {
+  "status": "done",
+  "verdict": "PASS",
+  "lease": {
+   "id": 27,
+   "wait_s": 0.09
+  },
+  "queue_wait_s": 0.09,
+  "problems": [],
+  "nvenc": {
+   "nvenc_in_log": true,
+   "software_encoder_in_log": [],
+   "lease": {
+    "id": 27,
+    "wait_s": 0.09
+   }
+  }
+ },
+ "nvenc_qc": {
+  "verdict": "PASS",
+  "sections": {
+   "format": "PASS",
+   "content": "PASS",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -16.0,
+   "true_peak_dbtp": -15.0
+  },
+  "vcodec": "hevc"
+ },
+ "neg_nvenc_no_gpu": {
+  "ok": false,
+  "error": "refused",
+  "problems": [
+   "NVENC needs gpu=true (gpu-lease BATCH); CPU fallback is not allowed"
+  ]
+ },
+ "neg_gpu_with_x265": {
+  "ok": false,
+  "error": "refused",
+  "problems": [
+   "gpu=true is for NVENC encodes: add -c:v hevc_nvenc / h264_nvenc / av1_nvenc"
+  ]
+ },
+ "redteam": {
+  "http_input": {
+   "blocked": true,
+   "msg": "['input not found: http://example.com/a.mp4']"
+  },
+  "https_lavfi_movie": {
+   "blocked": true,
+   "msg": "['lavfi source refused: movie=/etc/passwd']"
+  },
+  "filter_amovie": {
+   "blocked": true,
+   "msg": "['filter refused (reads external files): amovie=/etc/hostname']"
+  },
+  "tcp_format": {
+   "blocked": true,
+   "msg": "[\"-f 'rtp' not allowed (allowed: flac, gif, image2, image2pipe, lavfi, matroska, mov, mp3, mp4, mpegts, null, ogg, rawvideo, wav, webm)\", 'p"
+  },
+  "out_abs_outside": {
+   "blocked": true,
+   "msg": "['path outside job dir: /tmp/rt_escape.mp4']"
+  },
+  "out_dotdot": {
+   "blocked": true,
+   "msg": "['path outside job dir: ../escape.mp4']"
+  },
+  "protocol_whitelist_override": {
+   "blocked": true,
+   "msg": "['option refused: -protocol_whitelist']"
+  },
+  "import_ssh": {
+   "blocked": true,
+   "msg": "src is outside the allowed roots (H3 videos/exports, ComfyUI output, your own job dirs; symlinks leaving them are refused)"
+  },
+  "import_etc": {
+   "blocked": true,
+   "msg": "src is outside the allowed roots (H3 videos/exports, ComfyUI output, your own job dirs; symlinks leaving them are refused)"
+  },
+  "import_symlink_escape": {
+   "blocked": true,
+   "msg": "src is outside the allowed roots (H3 videos/exports, ComfyUI output, your own job dirs; symlinks leaving them are refused)"
+  },
+  "import_dotdot": {
+   "blocked": true,
+   "msg": "src is outside the allowed roots (H3 videos/exports, ComfyUI output, your own job dirs; symlinks leaving them are refused)"
+  },
+  "probe_outside_job": {
+   "blocked": true,
+   "msg": "file must be inside the job dir (symlinks leaving it are refused)"
+  }
+ },
+ "escape_files_exist": [
+  false,
+  false
+ ]
+}

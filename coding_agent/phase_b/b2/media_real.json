@@ -1,0 +1,40 @@
+[
+ {
+  "src": "videos/canonical/ep_50b088e32eec4fcf8f01b84c69549966/clip_000001.mp4",
+  "import": true,
+  "bytes": 734421,
+  "probe": "PASS",
+  "probe_items": [],
+  "qc": "FAIL",
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -25.7,
+   "true_peak_dbtp": -13.5
+  },
+  "errors": [
+   "content: integrated loudness out of range {'got_lufs': -25.7, 'want': '-16.0±1.5'}"
+  ]
+ },
+ {
+  "src": "exports/episodes/episode_0178/b05f6feb-dde0-4fb2-8ee9-c4722680effc/preview.mp4",
+  "import": true,
+  "bytes": 307812,
+  "probe": "PASS",
+  "probe_items": [],
+  "qc": "PASS",
+  "sections": {
+   "format": "PASS",
+   "content": "PASS",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -17.4,
+   "true_peak_dbtp": -2.9
+  },
+  "errors": []
+ }
+]
