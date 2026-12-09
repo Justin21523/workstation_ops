@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 58.9,
+ "stdout": "我呼叫了 `mcp__knowledge__rag_search`（query「H3 對白 QC 規則」）。\n\nH3 對白 QC 由 `h3-dialogue-qc`（`/h3qc`）用 CPU faster-whisper 轉寫後與資料庫 `dialogue_turns` 比對：**PASS＝CER ≤ 0.15 且多出字數 ≤ 8，WARN＝CER ≤ 0.40，其餘 FAIL**，FAIL 就換 seed reroll。來源：`/mnt/c/ai_projects/workstation_ops/h3_1/h3_1_report.md`（report_date 2026-12-02）與 `/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md`（report_date 2026-12-06）；兩者 truth_scope 皆為 authored，非 canonical。\n",
+ "stderr": "claude-local: CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 (source: props)\n[claude-code:unrecognized_model] {\"model\":\"qwen-local\",\"query_source\":\"sdk\"}\n",
+ "cli": "claude-local",
+ "kind": "knowledge",
+ "t0": 1796781479.4295926
+}

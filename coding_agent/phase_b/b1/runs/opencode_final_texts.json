@@ -1,0 +1,4 @@
+{
+ "H3 對白 QC 規則查詢": "呼叫了 `knowledge_rag_search`（rag_search）。規則：用 CPU faster-whisper 轉寫後與劇本 `dialogue_turns` 比對，PASS＝CER≤0.15 且多出字≤8，WARN＝CER≤0.40，其餘 FAIL（FAIL 自動拒絕並換 seed reroll）。來源：`/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md`（報告日期 2026-12-06）與 `/mnt/c/ai_projects/workstation_ops/h3_1/h3_1_report.md`（2026-12-02），兩者均為 authored、非 canonical。",
+ "取得 example.com 頁面標題": "Example Domain"
+}

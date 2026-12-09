@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 72.8,
+ "stdout": "**H3 對白 QC 規則**：用 CPU 的 faster-whisper（large-v3 int8）轉寫音訊，再與資料庫的 `dialogue_turns` 比對，判定為 PASS＝CER ≤ 0.15 且多出字數 ≤ 8、WARN＝CER ≤ 0.40、其餘 FAIL，結果 JSON 寫到 `/mnt/c/ai_projects/agent_work/h3_qc/`（同一時間只跑一個，單支約 5～30 秒）。\n\n- 呼叫的工具：先試 `rag_search`，但它的查詢 worker 啟動失敗（`worker exited rc=1`），改由 **`mcp__knowledge_rag_keyword \"對白 QC\"`** 命中，再用 `mcp__knowledge_rag_get` 取全文確認。\n- 出處：`/mnt/c/ai_projects/workstation_ops/h3_1/h3_1_report.md`（報告日期 2026-12-02）與 `/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md`（報告日期 2026-12-06）；兩者 `truth_scope=authored`，非 canonical。\n",
+ "stderr": "Working...\n",
+ "cli": "omp-local",
+ "kind": "knowledge",
+ "t0": 1796780544.0172849
+}

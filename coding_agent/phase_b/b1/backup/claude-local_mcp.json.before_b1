@@ -1,0 +1,21 @@
+{
+ "mcpServers": {
+  "kwin": {
+   "type": "stdio",
+   "command": "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+   "args": [
+    "--client",
+    "claude-local",
+    "--screenshot-images"
+   ]
+  },
+  "web": {
+   "type": "stdio",
+   "command": "/mnt/c/ai_tools/agent/playwright/pw-mcp-gated",
+   "args": [
+    "--client",
+    "claude-local"
+   ]
+  }
+ }
+}

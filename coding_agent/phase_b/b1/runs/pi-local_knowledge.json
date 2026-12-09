@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 50.8,
+ "stdout": "**H3 對白 QC 規則**（`h3-dialogue-qc` / `/h3qc`）：用 ffmpeg 取音訊 → faster-whisper large-v3（CPU）轉寫，再和資料庫的 `dialogue_turns` 比對；判定為 PASS＝CER ≤ 0.15 且多出字數 ≤ 8，WARN＝CER ≤ 0.40，其餘 FAIL，結果 JSON 寫到 `/mnt/c/ai_projects/agent_work/h3_qc/`。FAIL 時就換 seed reroll（渲染 → QC → FAIL 換 seed），這是 H3 正式支援的流程。\n\n**呼叫的工具**：主要用 `mcp__knowledge__rag_search`（query「H3 對白 QC 規則」，gpu+rerank 模式，命中 `h3_1/h3_1_report.md`、`docs/CURRENT_STATE.md`）；另補呼 `mcp__knowledge__rag_keyword`（text「對白 QC」「h3-dialogue-qc」，fts 模式）交叉驗證同一份規則。注意：`rag_keyword` 的參數名是 `text` 不是 `query`，且多詞 AND 查詢容易回空（「H3 對白 QC CER PASS FAIL」回 0 筆）。來源文件標記為 `truth_scope=authored`，非 canonical。\n",
+ "stderr": "",
+ "cli": "pi-local",
+ "kind": "knowledge",
+ "t0": 1796781331.6284287
+}

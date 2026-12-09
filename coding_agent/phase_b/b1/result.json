@@ -1,0 +1,37 @@
+{
+ "phase": "B1",
+ "downloads": {
+  "cron_timer_script_deleter_found": false,
+  "trash_batch": "2026-12-09T09:05:23-09:06:32, 271 files",
+  "actor": "unknown (user-level desktop trash action)",
+  "mirror_only_files": 1339,
+  "in_trash": 268,
+  "removed_not_in_trash": 1071,
+  "trash_not_in_mirror": 3
+ },
+ "gateway": {
+  "impl": "FastMCP 4.2.7 (Apache-2.0)",
+  "url": "127.0.0.1:8770/mcp/{knowledge,web}",
+  "unit": "mcp-gateway.service"
+ },
+ "wiring": {
+  "opencode": "remote",
+  "pi-local": "http",
+  "omp-local": "http",
+  "claude-local": "http",
+  "hermes-local": "skipped (shares live gateway process; needs token in gateway env)"
+ },
+ "real_calls": "4/4 CLIs knowledge+web correct, audited",
+ "concurrency": "3 parallel ok",
+ "tool_tokens": {
+  "baseline_prompt_tokens": 11,
+  "method": "chat/completions usage.prompt_tokens with tools minus without (OpenAI tools format)",
+  "rag": 916,
+  "web": 4919,
+  "kwin": 10112,
+  "kwin+web": 14830,
+  "kwin+web+rag": 15545,
+  "rag+web": 5634
+ },
+ "code_run_regression": "5/5 PASS passed=3 outside_writes none"
+}

@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 48.3,
+ "stdout": "482, \\\"mode\\\": \\\"fts\\\", \\\"test_asset\\\": false, \\\"text\\\": \\\"## H3-1（2026-12-02）：對白 QC 工具＋相容性檢查修正\\\\n- 新工具 `h3-dialogue-qc`（~/.local/bin 軟連結；`/h3qc <candidate_id|latest>` 一行結果；discord-guard 自動放行；skill h3-studio 有說明）：CPU 語音辨識比對劇本，PASS＝CER≤0.15 且多出字≤8，WARN＝CER≤0.40，其餘 FAIL；結果在 agent_work/h3_qc/。\\\\n- `h3_1_compat` 已套用：H3 相容性檢查改檢 /mnt/c/ai_tools/comfyui-next（官方 v0.47.1，sha256 32da0ea6…6492）；舊目錄 comfyui/comfy_extras/nodes_minimax_h3.py 保留不刪。\\\\n- `h3_1_prompt`（去掉 lead-i\\\", \\\"file_mtime\\\": \\\"2026-12-09T08:58:46+0800\\\", \\\"report_date\\\": \\\"2026-12-06\\\", \\\"report_date_source\\\": \\\"in_document_header\\\", \\\"note\\\": \\\"truth_scope=authored，不是 canonical\\\"}]}\",\"metadata\":{\"truncated\":false},\"title\":\"\",\"time\":{\"start\":1796780401939,\"end\":1796780402027}},\"id\":\"prt_2587523ec001sFvyr7918zQ8XN\",\"sessionID\":\"ses_da78b6ba4ffeQ1YPP5KKrq5W23\",\"messageID\":\"msg_25875204e0017ZjSWrkqP7sbBp\"}}\n{\"type\":\"step_finish\",\"timestamp\":1796780402039,\"sessionID\":\"ses_da78b6ba4ffeQ1YPP5KKrq5W23\",\"part\":{\"id\":\"prt_25875256d001vbLLixl8dvcvxl\",\"reason\":\"tool-calls\",\"messageID\":\"msg_25875204e0017ZjSWrkqP7sbBp\",\"sessionID\":\"ses_da78b6ba4ffeQ1YPP5KKrq5W23\",\"type\":\"step-finish\",\"tokens\":{\"total\":24679,\"input\":43,\"output\":52,\"reasoning\":0,\"cache\":{\"write\":0,\"read\":24584}},\"cost\":0}}\n{\"type\":\"step_start\",\"timestamp\":1796780402057,\"sessionID\":\"ses_da78b6ba4ffeQ1YPP5KKrq5W23\",\"part\":{\"id\":\"prt_258752587001IfLuNLfBmUs2VY\",\"messageID\":\"msg_2587525710019cNPAIkHCHKXP6\",\"sessionID\":\"ses_da78b6ba4ffeQ1YPP5KKrq5W23\",\"type\":\"step-start\"}}\n",
+ "stderr": "",
+ "cli": "opencode",
+ "kind": "knowledge",
+ "t0": 1796780364.4433677
+}

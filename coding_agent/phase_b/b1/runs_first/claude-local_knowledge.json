@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 61.2,
+ "stdout": "**H3 對白 QC 規則**：`h3-dialogue-qc` 用 CPU 語音辨識比對劇本，PASS＝CER≤0.15 且多出字≤8，WARN＝CER≤0.40，其餘 FAIL；另外 `dlg_align` 固定做 0–100 英文基數/序數詞與阿拉伯數字的雙向等價正規化，避免 ASR 轉寫誤殺。\n\n- 呼叫的工具：`mcp__knowledge__rag_keyword`（全文關鍵字精確查詢，text=「對白 QC」）。`mcp__knowledge__rag_search` 也試過，但回傳 `RuntimeError('查詢 worker 無法啟動：worker exited rc=1')`，沒有結果。\n- 來源：`/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md`（report_date 2026-12-06）、`/mnt/c/ai_projects/workstation_ops/h3_1/h3_1_report.md`（2026-12-02）、`/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md`（H3-3c-2，2026-12-06）。三者 `truth_scope=authored`，不是 canonical。\n",
+ "stderr": "claude-local: CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 (source: props)\n[claude-code:unrecognized_model] {\"model\":\"qwen-local\",\"query_source\":\"sdk\"}\n",
+ "cli": "claude-local",
+ "kind": "knowledge",
+ "t0": 1796780825.2791617
+}

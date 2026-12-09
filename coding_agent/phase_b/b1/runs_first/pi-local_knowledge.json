@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 69.0,
+ "stdout": "**查詢結果**\n\nH3 對白 QC 有兩條鐵律：`h3-speaker-qc` 嘴型判定在 `others >= own * 1.5` 且 `others >= 0.015` 時直接判 `FAIL_WRONG_MOUTH`（修補「B 動嘴出 A 聲」漏網），且 `dlg_align` 固定做 `0–100` 英文基數／序數詞與阿拉伯數字的雙向等價正規化，以消除 ASR 轉寫誤殺。\n\n**工具呼叫說明**\n- 實際有效的是 `mcp__knowledge__rag_keyword`（`text: \"對白 QC\"`，另補查 `\"h3-speaker-qc\"`、`\"dlg_align\"`，mode=fts）。\n- `mcp__knowledge__rag_search` 呼叫失敗：`{\"error\":\"internal_error\",\"message\":\"RuntimeError('查詢 worker 無法啟動：worker exited rc=1')\"`，故改由關鍵字查詢取得結果。\n\n**引用來源**（皆 `truth_scope=authored`，非 canonical）\n- `/mnt/c/ai_projects/workstation_ops/docs/PRINCIPLES.md` — 「長片編排與對白 QC 通用規範（H3-3c-2, 2026-12-06）」與「開發順序與多 Agent 架構定案（H3-3c0, 2026-12-05）」\n- `/mnt/c/ai_projects/workstation_ops/h3_3c0/h3_3c0_report.md`（報告日期 2026-12-05）\n- `/mnt/c/ai_projects/workstation_ops/h3_3c2_final/e2e3_report.md`（報告日期 2026-12-06）\n",
+ "stderr": "",
+ "cli": "pi-local",
+ "kind": "knowledge",
+ "t0": 1796780451.3676867
+}

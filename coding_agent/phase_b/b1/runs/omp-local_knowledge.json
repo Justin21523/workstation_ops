@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 69.8,
+ "stdout": "**H3 對白 QC 規則**（`h3-dialogue-qc` / `/h3qc`）：用 ffmpeg 取音訊 → faster-whisper large-v3（純 CPU）轉寫，再與資料庫的 `dialogue_turns` 比對，判定為 PASS＝CER ≤ 0.15 且多出字數 ≤ 8、WARN＝CER ≤ 0.40、其餘 FAIL，結果 JSON 寫到 `/mnt/c/ai_projects/agent_work/h3_qc/`。FAIL 的處理方向是換 seed reroll（渲染 → QC → FAIL 就 reroll），M14 的「ASR 硬性 QC＋自動 reroll」當時仍待 Justin 決定。\n\n- 呼叫的工具：先 `mcp__knowledge_rag_search \"H3 對白 QC 規則\" --k 6`，再用 `mcp__knowledge_rag_get` 取 chunk 全文與前後文。\n- 來源：`/mnt/c/ai_projects/workstation_ops/h3_1/h3_1_report.md`（報告日期 2026-12-02，`truth_scope=authored`，非 canonical）與 `/mnt/c/ai_projects/workstation_ops/docs/CURRENT_STATE.md`（2026-12-06，同為 authored）。\n",
+ "stderr": "Working...\n",
+ "cli": "omp-local",
+ "kind": "knowledge",
+ "t0": 1796781401.7277942
+}

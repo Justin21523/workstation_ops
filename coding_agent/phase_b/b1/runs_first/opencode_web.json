@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 38.6,
+ "stdout": "vvCGdFWGO\",\"part\":{\"id\":\"prt_258755110001prDVrMo98vwJtM\",\"messageID\":\"msg_2587550f50013wvsNKl91Ecc0Z\",\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"type\":\"step-start\"}}\n{\"type\":\"tool_use\",\"timestamp\":1796780448441,\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"part\":{\"type\":\"tool\",\"tool\":\"web_browser_navigate\",\"callID\":\"call_2552174ad5b94f37ad702479\",\"state\":{\"status\":\"completed\",\"input\":{\"url\":\"https://example.com\"},\"output\":\"### Ran Playwright code\\n```js\\nawait page.goto('https://example.com');\\n```\\n### Page\\n- Page URL: https://example.com/\\n- Page Title: Example Domain\\n### Snapshot\\n- [Snapshot](web/page-2026-12-09T01-40-48-422Z.yml)\",\"metadata\":{\"truncated\":false},\"title\":\"\",\"time\":{\"start\":1796780448263,\"end\":1796780448426}},\"id\":\"prt_25875d8e7001vPEsw1gwD7WhuW\",\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"messageID\":\"msg_2587550f50013wvsNKl91Ecc0Z\"}}\n{\"type\":\"step_finish\",\"timestamp\":1796780448441,\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"part\":{\"id\":\"prt_25875daac001nA7bQKEf19yG7M\",\"reason\":\"tool-calls\",\"messageID\":\"msg_2587550f50013wvsNKl91Ecc0Z\",\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"type\":\"step-finish\",\"tokens\":{\"total\":24570,\"input\":24517,\"output\":53,\"reasoning\":0,\"cache\":{\"write\":0,\"read\":0}},\"cost\":0}}\n{\"type\":\"step_start\",\"timestamp\":1796780448459,\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"part\":{\"id\":\"prt_25875dac9001mUUsknyPY9FrNb\",\"messageID\":\"msg_25875dab2001rSzHdD72KOYwyM\",\"sessionID\":\"ses_da78aaf18ffew3eRqvvCGdFWGO\",\"type\":\"step-start\"}}\n",
+ "stderr": "",
+ "cli": "opencode",
+ "kind": "web",
+ "t0": 1796780412.7316017
+}

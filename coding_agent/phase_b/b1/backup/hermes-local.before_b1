@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# hermes-local: Hermes Agent against the local ai-llm endpoint (127.0.0.1:8080, model qwen-local).
+# Uses the separate Hermes profile "ailocal" (~/.hermes/profiles/ailocal/config.yaml), so the default
+# ~/.hermes/config.yaml is not touched. Non-interactive: hermes-local -z "<task>".
+set -uo pipefail
+BASE="http://127.0.0.1:8080"
+code=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "$BASE/v1/models")
+if [ "$code" != "200" ]; then
+  echo "hermes-local: $BASE/v1/models is not reachable (HTTP $code). 先執行 ai-llm fast" >&2
+  exit 1
+fi
+PROVIDER=ai-llm-local
+# AI_LLM_PROXY=1: provider ai-llm-proxy (127.0.0.1:8090 measuring proxy -> 8080); default unchanged.
+if [ "${AI_LLM_PROXY:-}" = "1" ]; then
+  pcode=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "http://127.0.0.1:8090/v1/models")
+  [ "$pcode" = "200" ] || { echo "hermes-local: AI_LLM_PROXY=1 but 127.0.0.1:8090 is not reachable (HTTP $pcode); systemctl --user start ai-llm-proxy" >&2; exit 1; }
+  PROVIDER=ai-llm-proxy
+fi
+exec /home/justin/.local/bin/hermes -p ailocal --provider "$PROVIDER" -m qwen-local "$@"
