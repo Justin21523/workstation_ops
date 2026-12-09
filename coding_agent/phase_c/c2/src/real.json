@@ -1,0 +1,29 @@
+{
+  "_doc": "C2 real-desktop action gateway policy. Tiers: L1 read, L2 input inside the test area, L3 needs a one-time receipt approved by the owner on Discord (W2). DENY never runs.",
+  "allowed_clients": ["claude-local", "omp-local", "pi-local", "hermes-local", "opencode-real", "opencode", "probe", "c2-test"],
+  "test_dir": "~/agent_real_test",
+  "receipt_ttl_s": 600,
+  "approval_wait_s": 240,
+  "stop_flag": "/mnt/c/ai_projects/agent_work/real_STOP",
+  "audit_dir": "/mnt/c/ai_projects/agent_audit",
+  "store": "/mnt/c/ai_projects/agent_work/approvals/real",
+  "tiers": {"L1": ["screenshot", "a11y_tree", "list_windows", "find"], "L2": ["click", "type_text", "key", "launch_app"]},
+  "sensitive": {
+    "classes": ["org.keepassxc.keepassxc", "keepassxc", "bitwarden", "polkit-kde-authentication-agent-1", "org.kde.polkit-kde-authentication-agent-1"],
+    "caption_keywords": ["銀行", "網銀", "付款", "信用卡", "結帳", "bank", "banking", "paypal", "checkout", "payment", "credit card", "密碼", "password", "keepass", "bitwarden"],
+    "fg_procs": ["sudo", "su", "passwd", "ssh-add"]
+  },
+  "input_deny_classes": ["org.kde.konsole", "konsole", "xterm", "alacritty", "kitty", "foot", "org.kde.yakuake", "yakuake", "gnome-terminal", "wezterm"],
+  "l3_classes": ["systemsettings", "org.kde.systemsettings", "kcmshell6", "org.kde.kcmshell6", "polkit", "pkexec", "org.freedesktop.impl.portal.desktop.kde"],
+  "l3_click_words": ["送出", "傳送", "發送", "提交", "刪除", "移除", "清空", "永久", "付款", "購買", "確認付款", "send", "submit", "delete", "remove", "trash", "move to trash", "empty", "purchase", "pay", "confirm", "apply", "ok", "yes", "close", "關閉"],
+  "l3_keys_foreign": ["delete", "shift+delete", "backspace", "ctrl+s", "ctrl+shift+s", "ctrl+w", "ctrl+q", "alt+f4", "ctrl+x", "ctrl+z", "f2", "ctrl+enter"],
+  "l3_keys_dolphin": ["delete", "shift+delete", "f2", "ctrl+x", "ctrl+v", "ctrl+shift+n"],
+  "launch_whitelist": {
+    "kate": {"exec": ["/usr/bin/kate", "-n"], "path_args": true},
+    "kwrite": {"exec": ["/usr/bin/kwrite"], "path_args": true},
+    "dolphin": {"exec": ["/usr/bin/dolphin", "--new-window"], "path_args": true, "dir_only": true},
+    "chromium": {"exec": ["/mnt/c/ai_tools/agent/playwright/browsers/chromium-1255/chrome-linux64/chrome", "--ozone-platform=wayland", "--user-data-dir=~/agent_real_test/chromium-profile", "--no-first-run", "--no-default-browser-check", "--password-store=basic", "--disable-background-networking"], "url_args": ["file://", "about:blank"]}
+  },
+  "overlay_text": "Agent 操作中",
+  "discord": {"reactions": ["✅", "❌"], "poll_s": 3}
+}
