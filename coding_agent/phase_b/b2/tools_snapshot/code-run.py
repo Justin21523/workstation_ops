@@ -14,9 +14,11 @@ def cli_cmd(cli, prompt, wt, usage, profile="coding"):
     if cli == "pi-local": return ["pi-local", "--mode", "json", "-p", "--no-session", prompt]
     if cli == "omp-local": return ["omp-local", "-p", "--no-session", "--mode", "json", prompt]
     if cli == "hermes-local": return ["hermes-local", "-z", prompt, "--usage-file", usage]
-    if cli == "claude-local":
+    if cli == "claude-local":   # B2a fix: allow the MCP servers of the chosen profile (otherwise claude blocks every MCP call)
+        allow = {"coding": ["mcp__knowledge"], "interactive": ["mcp__knowledge", "mcp__web-read"],
+                 "desktop": ["mcp__knowledge", "mcp__web-read", "mcp__kwin"], "create": ["mcp__knowledge", "mcp__create"]}[profile]
         return ["claude-local", "-p", prompt, "--output-format", "stream-json", "--verbose",
-                "--permission-mode", "acceptEdits", "--allowedTools", "Bash"]
+                "--permission-mode", "acceptEdits", "--allowedTools", ",".join(["Bash"] + allow)]
     if os.path.isfile(cli) and os.access(cli, os.X_OK): return [os.path.realpath(cli), prompt]
     sys.exit(f"unknown cli: {cli}")
 

@@ -1,0 +1,26 @@
+CALL: run_bpy {"job": "table-claude", "reset": true}
+CALL: audit_mesh {"job": "table-claude", "max_faces": 20000}
+  -> {"result":"{\"rc\": 0, \"seconds\": 0.2, \"log\": \"/mnt/c/ai_projects/agent_work/tool_out/create-claude-local-table-claude/logs/audit_mesh_162657.log\", \"ok\": true, \"
+CALL: render_views {"job": "table-claude", "resolution": 512, "wait": 55}
+CALL: read_log {"job": "table-claude", "ticket": "ff63da9c68bb"}
+CALL: read_log {"job": "table-claude", "ticket": "ff63da9c68bb"}
+FINAL: 已排定等待，計時結束後會自動接續查詢渲染狀態。
+CALL: read_log {"job": "table-claude", "ticket": "ff63da9c68bb"}
+FINAL: 仍在佇列中；45 秒的等待計時還在跑，結束後我會再查。
+CALL: read_log {"job": "table-claude", "ticket": "ff63da9c68bb"}
+FINAL: 仍在佇列，已排定 60 秒後再查詢。
+CALL: read_log {"job": "table-claude", "ticket": "ff63da9c68bb"}
+  -> {"result":"{\"ticket\": \"ff63da9c68bb\", \"status\": \"done\", \"job\": \"table-claude\", \"created\": 1796804823.182563, \"started\": 1796804967.246735, \"finished\": 1
+FINAL: 讀取工作目錄外的圖片未获准，但渲染工具已自檢通過（四張圖 nonblack_fraction 1.0、verdict PASS），不再擴大範圍。
+
+## 完成回報（job：table-claude）
+
+**1. 建模（run_bpy）**
+- 桌面 1.2 × 0.8 × 0.05 m，頂面在 z = 0.75；4 支桌腳 0.06 × 0.06 × 0.70 m，距邊緣內縮 0.09 m。
+- 5 個封閉方塊合併為單一物件 `Table`，`transform_apply` 後 scale = (1,1,1)，UV 以 cube project 建立。
+
+**2. audit_mesh verdict：PASS**
+- errors 0、warnings 0；`Table`：40 頂點 / 60 邊 / 30 面 / 5 個 island（桌面＋4 桌腳），全部四邊面，無需修正。
+
+**3. render_views（resolution 512）**
+- ticket：`ff63da9c68bb`，status **done**，verdict **PASS**（無 black i

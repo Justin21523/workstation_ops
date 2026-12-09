@@ -6,7 +6,7 @@ import blender_mcp as B
 out = {"client": client, "job": job}
 a = json.loads(B.audit_mesh(job=job))["audit"]; out["audit"] = {"verdict": a["verdict"], "errors": a["errors"], "warnings": a["warnings"], "objects": a["objects"], "items": [f'{i["level"]}:{i["dim"]}:{i["msg"]}' for i in a["items"]]}
 e = json.loads(B.export(job=job, format="glb", name="verify"))["export"]; out["glb_reimport"] = e
-rd = f"{B.ROOT}/{job}/renders"; imgs = {}
+rd = f"{B.TOOL_OUT}/{B._name(job)}/renders"; imgs = {}
 try:
     import numpy as np; from PIL import Image
     for v in ("front", "side", "back", "three_quarter"):

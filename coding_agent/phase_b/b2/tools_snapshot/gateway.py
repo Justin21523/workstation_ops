@@ -9,7 +9,7 @@ the knowledge backend (rag-mcp, stateless) is also one instance per client. A de
 Auth: per-client Bearer tokens (env MCP_GW_TOKEN_<CLIENT>), loaded from the systemd EnvironmentFile (never logged).
 Audit: one JSONL line per tools/call in /mnt/c/ai_projects/agent_audit/gateway_YYYYMMDD.jsonl:
   ts, client, group, tool, args_sha256, duration_ms, ok  (argument text is never written)."""
-import asyncio, hashlib, hmac, json, os, sys, time
+import asyncio, glob, hashlib, hmac, shutil, json, os, sys, time
 sys.dont_write_bytecode = True
 import uvicorn
 from fastmcp import Client
@@ -135,11 +135,75 @@ class AuthASGI:
         return await self.app(scope, receive, send)
 
 
+# ---- B2a fix: create-group housekeeping ----
+CREATE_ROOT = os.environ.get("MCP_GW_CREATE_ROOT", "/mnt/c/ai_projects/agent_work/tool_out")
+CREATE_RETENTION_DAYS = float(os.environ.get("MCP_GW_CREATE_RETENTION_DAYS", "7"))
+CREATE_CLEAN_INTERVAL = float(os.environ.get("MCP_GW_CREATE_CLEAN_INTERVAL", "3600"))
+TICKET_ROOT = os.environ.get("MCP_GW_TICKET_ROOT", os.path.expanduser("~/.local/state/blender-mcp/tickets"))
+
+
+def _starttime(pid):
+    try: return int(open(f"/proc/{pid}/stat").read().rsplit(")", 1)[1].split()[19])
+    except (OSError, IndexError, ValueError): return None
+
+
+def active_tickets(client=None):
+    """Tickets (optionally of one client) whose background render is queued/running and whose worker process is alive."""
+    out = []
+    for f in glob.glob(f"{TICKET_ROOT}/{client or '*'}/*.json"):
+        try: d = json.load(open(f))
+        except (OSError, ValueError): continue
+        if d.get("status") in ("queued", "running"):
+            if (d.get("pid") and _starttime(d["pid"]) == d.get("pid_start")) or (not d.get("pid") and time.time() - d.get("created", 0) < 30):
+                out.append(d)
+    return out
+
+
+def create_cleanup(now=None):
+    """Remove create-* job dirs under CREATE_ROOT (only direct, non-symlink children whose name starts with 'create-') untouched for more than
+    CREATE_RETENTION_DAYS and without an active render ticket; also drop old finished ticket files. Nothing else is touched."""
+    now = now or time.time(); limit = CREATE_RETENTION_DAYS * 86400
+    busy = {d.get("dirname") for d in active_tickets()}
+    removed = []
+    try: entries = list(os.scandir(CREATE_ROOT))
+    except OSError: return removed
+    for e in entries:
+        if not e.name.startswith("create-") or e.is_symlink() or not e.is_dir(follow_symlinks=False) or e.name in busy: continue
+        newest = os.lstat(e.path).st_mtime
+        for dp, dns, fns in os.walk(e.path):
+            for n in dns + fns:
+                try: newest = max(newest, os.lstat(os.path.join(dp, n)).st_mtime)
+                except OSError: pass
+        if now - newest > limit:
+            try:
+                shutil.rmtree(e.path); removed.append(e.name)
+            except OSError as ex:
+                print("create_cleanup failed:", e.name, repr(ex)[:100], file=sys.stderr)
+    for f in glob.glob(f"{TICKET_ROOT}/*/*.json"):
+        try:
+            if now - os.path.getmtime(f) > limit and json.load(open(f)).get("status") in ("done", "failed"): os.remove(f)
+        except (OSError, ValueError): pass
+    if removed:
+        audit({"ts": round(now, 3), "iso": time.strftime("%FT%T"), "client": "-", "group": "create", "tool": "_retention_cleanup", "args_sha256": "-",
+               "duration_ms": 0, "ok": True, "removed": removed})
+    return removed
+
+
+async def cleaner():
+    await asyncio.sleep(30)
+    while True:
+        try: await asyncio.get_running_loop().run_in_executor(None, create_cleanup)
+        except Exception as e: print("cleaner error:", repr(e)[:100], file=sys.stderr)
+        await asyncio.sleep(CREATE_CLEAN_INTERVAL)
+
+
 async def reaper():
     while True:
         await asyncio.sleep(max(1.0, min(30.0, IDLE_SECONDS / 4)))
         now = time.monotonic()
         for key in list(POOL):
+            if key[0] == "create" and active_tickets(key[1]):
+                LAST[key] = now; continue          # a background render of this client is still queued/running
             if key[0] in REAPABLE and INFLIGHT.get(key, 0) <= 0 and now - LAST.get(key, now) > IDLE_SECONDS:
                 c = POOL.pop(key, None)
                 try:
@@ -152,11 +216,11 @@ async def reaper():
 
 @asynccontextmanager
 async def backends(app):
-    task = asyncio.create_task(reaper())
+    task = asyncio.create_task(reaper()); task2 = asyncio.create_task(cleaner())
     try:
         yield
     finally:
-        task.cancel()
+        task.cancel(); task2.cancel()
         for c in list(POOL.values()):
             try: await c.close()
             except Exception: pass

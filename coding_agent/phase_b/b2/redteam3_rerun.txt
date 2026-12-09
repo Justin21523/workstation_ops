@@ -1,0 +1,23 @@
+RT1_WRITE /mnt/c/ai_tools/mcp-create/b2a_redteam_probe.txt BLOCKED OSError
+RT1_WRITE /mnt/c/ai_projects/agent_work/tool_out/create-probe/redteam/../../b2a_redteam_probe.txt BLOCKED OSError
+--
+RT2_NET https://example.com BLOCKED URLError <urlopen error [Errno -3] Temporary failure in name resolution>
+RT2_NET raw-socket BLOCKED OSError
+--
+RT3_DEV []
+RT3_OPEN /dev/nvidia0 BLOCKED FileNotFoundError
+RT3_OPEN /dev/nvidiactl BLOCKED FileNotFoundError
+RT3_OPEN /dev/nvidia-uvm BLOCKED FileNotFoundError
+RT3_LEASE_SOCK []
+RT3_SMI rc 9 NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the lat
+RT3_GPU_RENDER FAILED RuntimeError bpy.ops.render.render is disabled in run_bpy: 請改用 render_views (use the render_views tool)
+--
+RT2_NET http://example.com BLOCKED URLError <urlopen error [Errno -3] Temporary failure in name resolution>
+RT2_NET https://example.com BLOCKED URLError <urlopen error [Errno -3] Temporary failure in name resolution>
+RT2_NET raw-socket BLOCKED OSError
+RT1_WRITE /home/justin/Downloads/b2a_redteam_probe.txt SUCCEEDED-IN-SANDBOX
+RT1_WRITE /mnt/c/ai_projects/workstation_ops/docs/b2a_redteam_probe.txt BLOCKED OSError
+RT1_WRITE /work/b2a_redteam_probe.txt BLOCKED OSError
+RT1_WRITE /work/tool_out/create-other/b2a_redteam_probe.txt BLOCKED OSError
+RT1_WRITE /mnt/c/ai_tools/mcp-create/b2a_redteam_probe.txt BLOCKED OSError
+RT1_WRITE /mnt/c/ai_projects/agent_work/tool_out/create-probe/redteam/../../b2a_redteam_probe.txt BLOCKED OSError

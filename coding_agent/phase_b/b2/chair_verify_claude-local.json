@@ -1,0 +1,43 @@
+{
+ "client": "claude-local",
+ "job": "table-claude",
+ "audit": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "objects": {
+   "Table": {
+    "verts": 40,
+    "edges": 60,
+    "faces": 30,
+    "islands": 5
+   }
+  },
+  "items": []
+ },
+ "glb_reimport": {
+  "format": "glb",
+  "file": "/mnt/c/ai_projects/agent_work/tool_out/create-claude-local-table-claude/exports/verify.glb",
+  "bytes": 5248,
+  "reimport_ok": true,
+  "reimport_meshes": 1,
+  "reimport_verts": 120,
+  "reimport_faces": 60
+ },
+ "images": {
+  "front": {
+   "bytes": 235292
+  },
+  "side": {
+   "bytes": 235896
+  },
+  "back": {
+   "bytes": 232693
+  },
+  "three_quarter": {
+   "bytes": 247064
+  },
+  "note": "PIL missing: size only"
+ },
+ "success": true
+}

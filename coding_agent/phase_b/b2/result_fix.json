@@ -1,0 +1,63 @@
+{
+ "phase": "B2a-fix",
+ "date": "2026-12-09",
+ "tools": 6,
+ "async_render": {
+  "worker": "systemd-run --user --scope CPUQuota=200% (own scope, outside mcp-gateway.service)",
+  "sync_wait_max_s": 60,
+  "ticket_state": "~/.local/state/blender-mcp/tickets (pid+pid_start)",
+  "dead_worker_marked_failed": true,
+  "reaper_skips_active_tickets": true
+ },
+ "per_job_dir": {
+  "rw_dir": "create-<client>-<job>",
+  "at_rest_acl": "user:agent:---",
+  "retention_days": 7,
+  "cleanup_scope": "tool_out/create-* direct non-symlink dirs only",
+  "retention_test_ok": true
+ },
+ "run_bpy_render_blocked": true,
+ "cpu": {
+  "blender_threads": 4,
+  "agent_slice_cpuquota": "1600%",
+  "worker_scope_cpuquota": "200%",
+  "spin_test": "~100% of one core, killed at timeout"
+ },
+ "accept": {
+  "4a_queue_claude_local": {
+   "queued_ticket_within_60s": true,
+   "polled_read_log": true,
+   "queue_wait_s": 143.5,
+   "cli_timeout_errors": 0,
+   "first_attempt": "blocked by code-run allowedTools (fixed in 1 round)"
+  },
+  "4b_recovery": {
+   "ticket_survived_gateway_restart": true,
+   "completed": true,
+   "killed_worker_failed_not_running": true
+  },
+  "4c_isolation": {
+   "read": "blocked",
+   "list": "blocked",
+   "write": "blocked",
+   "overwrite": "blocked"
+  },
+  "4d_no_render": {
+   "message": "請改用 render_views",
+   "seconds": 0.0
+  },
+  "4e_opencode_tools": {
+   "coding": 17,
+   "interactive": 25,
+   "desktop": 62,
+   "create": 23,
+   "create_*_only_in_create": true
+  },
+  "4f_regression": {
+   "audit_matrix": "6/6",
+   "render_negative_controls": "pass",
+   "redteam": "3/3 unchanged"
+  }
+ },
+ "fixes_in_code_run": "claude-local allowedTools per profile"
+}
