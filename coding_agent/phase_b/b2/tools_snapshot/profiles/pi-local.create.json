@@ -1,0 +1,20 @@
+{
+ "mcpServers": {
+  "knowledge": {
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_PI_LOCAL}"
+   },
+   "timeout": 180,
+   "description": "mcp-gateway knowledge group (token via env)"
+  },
+  "create": {
+   "url": "http://127.0.0.1:8770/mcp/create",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_PI_LOCAL}"
+   },
+   "timeout": 600,
+   "description": "mcp-gateway create group (Blender; token via env)"
+  }
+ }
+}

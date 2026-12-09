@@ -18,12 +18,12 @@ def ptok(tools):
     r = urllib.request.Request("http://127.0.0.1:8080/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(r, timeout=300))["usage"]["prompt_tokens"]
 async def main():
-    S = {"knowledge": await spec_http("knowledge"), "web-read": await spec_http("web-read"), "web": await spec_http("web"), "kwin": await spec_kwin()}
+    S = {"knowledge": await spec_http("knowledge"), "web-read": await spec_http("web-read"), "web": await spec_http("web"), "kwin": await spec_kwin(), "create": await spec_http("create")}
     base = ptok([])
     m = lambda *g: ptok([t for x in g for t in S[x]]) - base
     out = {"baseline_prompt_tokens": base, "tools_count": {k: len(v) for k, v in S.items()},
            "single": {k: m(k) for k in S},
-           "profile": {"coding": m("knowledge"), "interactive": m("knowledge", "web-read"), "desktop": m("knowledge", "web-read", "kwin")},
+           "profile": {"create": m("knowledge", "create"), "coding": m("knowledge"), "interactive": m("knowledge", "web-read"), "desktop": m("knowledge", "web-read", "kwin")},
            "b1_wiring_all": m("knowledge", "web", "kwin")}
-    print(json.dumps(out, indent=1)); json.dump(out, open("tool_tokens_profiles.json", "w"), indent=1)
+    print(json.dumps(out, indent=1)); json.dump(out, open("tool_tokens_profiles_b2a.json", "w"), indent=1)
 asyncio.run(main())

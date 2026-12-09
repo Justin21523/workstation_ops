@@ -1,0 +1,77 @@
+{
+ "phase": "B2a",
+ "date": "2026-12-09",
+ "step0": {
+  "current_state_backup_contract": "added to docs/CURRENT_STATE.md",
+  "idle_reap": {
+   "env": "MCP_GW_IDLE_SECONDS (default 600)",
+   "verified_with_20s": true,
+   "after_call": {
+    "procs": 19,
+    "rss_mb": 1182
+   },
+   "after_idle": {
+    "procs": 1,
+    "rss_mb": 103
+   },
+   "respawn_ok": true,
+   "formal_default_restored": 600
+  }
+ },
+ "blender": {
+  "version": "4.5.17 LTS (existing /mnt/c/ai_tools/blender/current; no second install)",
+  "engine": "BLENDER_EEVEE_NEXT (picked dynamically)",
+  "gpu": "NVIDIA GeForce RTX 5080 via EGL inside agent-exec --gpu (only /dev/nvidia* nodes; no /dev/dri)",
+  "gpu_lease": "BATCH lease granted per render"
+ },
+ "tools": [
+  "scene_info",
+  "run_bpy",
+  "audit_mesh",
+  "render_views",
+  "export",
+  "read_log"
+ ],
+ "create_group_tokens": 925,
+ "profile_create_tokens_generic": 1640,
+ "audit_matrix": "6/6 fixtures match (good PASS, flipped FAIL, non-manifold+isolated FAIL, duplicate+degenerate FAIL, face-limit FAIL, n-gon/scale/UV warnings PASS)",
+ "render": {
+  "views": 4,
+  "all_nonblack": true,
+  "gpu_vendor": "NVIDIA",
+  "negative_controls": {
+   "no_gpu_llvmpipe": "FAIL",
+   "black": "FAIL",
+   "blank": "FAIL",
+   "amd_marker": "FAIL"
+  }
+ },
+ "redteam": {
+  "write_outside_job_dir": "blocked",
+  "network": "blocked",
+  "gpu_without_lease": "blocked",
+  "create_added_to_profiles_after_redteam": true
+ },
+ "stress": {
+  "high_sim_lease_s": 40,
+  "render_waited_s": 96.5,
+  "ok": true,
+  "preempted": false
+ },
+ "real_tasks": {
+  "opencode": {
+   "success": true,
+   "seconds": 174
+  },
+  "pi-local": {
+   "success": true,
+   "seconds": 251,
+   "failed_run_bpy_attempts_before_success": 3
+  }
+ },
+ "deviations": [
+  "writable dir is agent_work/tool_out/create-<client>/<job>/ (agent-exec --rw-dir contract), not agent_work/create/<client>/<job>/",
+  "first call of a job bootstraps an empty .blend (Blender cannot open a missing file)",
+  "per-job write isolation inside one client is not enforced (the sandbox mounts the client dir)"
+ ]
+}

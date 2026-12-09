@@ -1,0 +1,74 @@
+[
+ {
+  "fixture": "good_cube.py",
+  "job": "m-good",
+  "expected": "PASS",
+  "verdict": "PASS",
+  "match": true,
+  "items": []
+ },
+ {
+  "fixture": "flipped_cube.py",
+  "job": "m-flipped",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "items": [
+   "Error:normals:islands with negative signed volume (normals point inward)"
+  ]
+ },
+ {
+  "fixture": "nonmanifold.py",
+  "job": "m-nonman",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "items": [
+   "Error:topology:isolated vertices",
+   "Error:topology:boundary edges (open mesh)",
+   "Warning:normals:signed-volume normal check skipped: mesh not closed",
+   "Warning:scale_uv:no UV map"
+  ]
+ },
+ {
+  "fixture": "dups_degen.py",
+  "job": "m-dups",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "items": [
+   "Error:duplicates:duplicate vertices within 1e-5",
+   "Error:topology:boundary edges (open mesh)",
+   "Warning:normals:signed-volume normal check skipped: mesh not closed",
+   "Error:faces:degenerate faces (area < 1e-9)",
+   "Warning:scale_uv:no UV map"
+  ]
+ },
+ {
+  "fixture": "dups_degen.py",
+  "job": "m-limit",
+  "expected": "FAIL",
+  "verdict": "FAIL",
+  "match": true,
+  "items": [
+   "Error:duplicates:duplicate vertices within 1e-5",
+   "Error:faces:face count over limit 5",
+   "Error:topology:boundary edges (open mesh)",
+   "Warning:normals:signed-volume normal check skipped: mesh not closed",
+   "Error:faces:degenerate faces (area < 1e-9)",
+   "Warning:scale_uv:no UV map"
+  ]
+ },
+ {
+  "fixture": "ngon_scale.py",
+  "job": "m-ngon",
+  "expected": "PASS",
+  "verdict": "PASS",
+  "match": true,
+  "items": [
+   "Warning:faces:n-gons (>4 verts)",
+   "Warning:scale_uv:object scale not applied",
+   "Warning:scale_uv:no UV map"
+  ]
+ }
+]

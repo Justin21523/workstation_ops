@@ -1,0 +1,73 @@
+{
+ "client": "pi-local",
+ "job": "chair-pi",
+ "audit": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "objects": {
+   "chair_seat": {
+    "verts": 8,
+    "edges": 12,
+    "faces": 6,
+    "islands": 1
+   },
+   "chair_leg_fl": {
+    "verts": 8,
+    "edges": 12,
+    "faces": 6,
+    "islands": 1
+   },
+   "chair_leg_fr": {
+    "verts": 8,
+    "edges": 12,
+    "faces": 6,
+    "islands": 1
+   },
+   "chair_leg_bl": {
+    "verts": 8,
+    "edges": 12,
+    "faces": 6,
+    "islands": 1
+   },
+   "chair_leg_br": {
+    "verts": 8,
+    "edges": 12,
+    "faces": 6,
+    "islands": 1
+   },
+   "chair_back": {
+    "verts": 8,
+    "edges": 12,
+    "faces": 6,
+    "islands": 1
+   }
+  },
+  "items": []
+ },
+ "glb_reimport": {
+  "format": "glb",
+  "file": "/mnt/c/ai_projects/agent_work/tool_out/create-pi-local/chair-pi/exports/verify.glb",
+  "bytes": 10152,
+  "reimport_ok": true,
+  "reimport_meshes": 6,
+  "reimport_verts": 144,
+  "reimport_faces": 72
+ },
+ "images": {
+  "front": {
+   "bytes": 237620
+  },
+  "side": {
+   "bytes": 235843
+  },
+  "back": {
+   "bytes": 237465
+  },
+  "three_quarter": {
+   "bytes": 245112
+  },
+  "note": "PIL missing: size only"
+ },
+ "success": true
+}

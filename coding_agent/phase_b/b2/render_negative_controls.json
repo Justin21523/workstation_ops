@@ -1,0 +1,31 @@
+{
+ "no_gpu_render": {
+  "gpu": {
+   "vendor": "Mesa",
+   "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "version": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1",
+   "engine": "BLENDER_EEVEE_NEXT"
+  },
+  "problems": [
+   "no gpu-lease grant observed",
+   "GPU is not NVIDIA: {'vendor': 'Mesa', 'renderer': 'llvmpipe (LLVM 22.1.2, 256 bits)', 'version': '4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1', 'engine': 'BLENDER_EEVEE_NEXT'}",
+   "software/AMD renderer markers in log: ['llvmpipe', 'mesa']"
+  ]
+ },
+ "black_views": [
+  "view front is black",
+  "view side is black",
+  "view back is black",
+  "view three_quarter is black"
+ ],
+ "blank_views": [
+  "view front is blank (uniform image, no object visible)",
+  "view side is blank (uniform image, no object visible)",
+  "view back is blank (uniform image, no object visible)",
+  "view three_quarter is blank (uniform image, no object visible)"
+ ],
+ "amd_marker": [
+  "software/AMD renderer markers in log: ['amd', 'radeon']"
+ ],
+ "good_synthetic": []
+}

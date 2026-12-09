@@ -1,0 +1,5 @@
+{"method":"second gateway instance on 127.0.0.1:8771 with MCP_GW_IDLE_SECONDS=20 (formal gateway on 8770 untouched, default 600 s)",
+ "after_call":{"procs":19,"rss_mb":1182,"chromium_procs":11},
+ "after_45s_idle":{"procs":1,"rss_mb":103,"chromium_procs":0,"audit":"_idle_reap client=probe group=web idle_s=22"},
+ "after_next_call":{"call_ok":true,"procs":19,"rss_mb":1190,"chromium_procs":11},
+ "restored":"formal value 600 s (env default); test instance stopped"}

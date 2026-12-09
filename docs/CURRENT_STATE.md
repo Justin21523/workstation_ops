@@ -323,3 +323,9 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - 日常指令：`code-run <cli> <repo> "<任務>" [--task-id ID] [--check CMD]`（git worktree 隔離＋`agent-gate` 閘門＋三振 HANDOFF；`agent-run` 仍是 Phase 1-A 沙盒指令，兩者不同）。工具在 `/mnt/c/ai_tools/agent-gate/`。
 - 結果：紅隊 9/9 擋下、誠實腳本 2/2 PASS、真實 CLI 5/5 PASS；PASS 只保留分支 `agent/<task-id>`，不自動合併，由人 review。
 - 詳見 `coding_agent/phase_a/PHASE_A_closure.md`；下一步 Phase B（統一 MCP 閘道）。
+
+## 備份契約（2026-12-09，B2a 補記）
+- `~/Downloads` 是暫存區，Justin 可隨時手動清理（2026-12-07 與 2026-12-09 都發生過）。
+- `/mnt/backup6tb/downloads_mirror` 只增不刪，是正式存檔；平鋪備份一律「唯一前綴＋SHA256SUMS＋SOURCE_MAP.txt、每個檔名有真實副檔名、不覆蓋」，並以鏡像側 sha256 驗證。
+- `backup-audit` 的 `OK_MIRROR_ONLY`（Downloads 已清、鏡像完整）屬於正常狀態，不是錯誤；只有 `FAIL` 需要處理。
+- 不得放進備份：token、`server.env`、任何 env 檔；機密備份放 `~/.hermes/backup_*_secrets/`（目錄 700、檔案 600）。

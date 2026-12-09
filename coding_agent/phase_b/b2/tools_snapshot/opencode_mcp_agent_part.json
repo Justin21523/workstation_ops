@@ -1,0 +1,90 @@
+{
+ "mcp": {
+  "kwin": {
+   "type": "local",
+   "command": [
+    "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+    "--client",
+    "opencode",
+    "--screenshot-images"
+   ],
+   "enabled": true,
+   "timeout": 60000
+  },
+  "web": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/web",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 120000
+  },
+  "knowledge": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 120000
+  },
+  "web-read": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/web-read",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 120000
+  },
+  "create": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8770/mcp/create",
+   "headers": {
+    "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+   },
+   "enabled": true,
+   "timeout": 600000
+  }
+ },
+ "agent": {
+  "coding": {
+   "mode": "primary",
+   "description": "MCP profile coding: knowledge only",
+   "permission": {
+    "kwin_*": "deny",
+    "web_*": "deny",
+    "web-read_*": "deny",
+    "create_*": "deny"
+   }
+  },
+  "interactive": {
+   "mode": "primary",
+   "description": "MCP profile interactive: knowledge + web-read",
+   "permission": {
+    "kwin_*": "deny",
+    "web_*": "deny",
+    "create_*": "deny"
+   }
+  },
+  "desktop": {
+   "mode": "primary",
+   "description": "MCP profile desktop: knowledge + web-read + kwin",
+   "permission": {
+    "web_*": "deny",
+    "create_*": "deny"
+   }
+  },
+  "create": {
+   "mode": "primary",
+   "description": "MCP profile create: knowledge + create (Blender)",
+   "permission": {
+    "kwin_*": "deny",
+    "web_*": "deny",
+    "web-read_*": "deny"
+   }
+  }
+ },
+ "default_agent": "interactive"
+}

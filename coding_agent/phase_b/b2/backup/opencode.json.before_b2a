@@ -1,0 +1,127 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/qwen-local",
+  "small_model": "local/qwen-local",
+  "enabled_providers": [
+    "local"
+  ],
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "ai-llm local (127.0.0.1:8080, qwen-local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "dummy"
+      },
+      "models": {
+        "qwen-local": {
+          "name": "qwen-local (ai-llm q6 / fast / iq3s)",
+          "tool_call": true,
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "medium"
+            }
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "kwin": {
+      "type": "local",
+      "command": [
+        "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+        "--client",
+        "opencode",
+        "--screenshot-images"
+      ],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "web": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8770/mcp/web",
+      "headers": {
+        "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+      },
+      "enabled": true,
+      "timeout": 120000
+    },
+    "knowledge": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8770/mcp/knowledge",
+      "headers": {
+        "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+      },
+      "enabled": true,
+      "timeout": 120000
+    },
+    "web-read": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8770/mcp/web-read",
+      "headers": {
+        "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+      },
+      "enabled": true,
+      "timeout": 120000
+    }
+  },
+  "permission": {
+    "external_directory": {
+      "*": "deny",
+      "/mnt/c/ai_projects/workstation_ops/docs/**": "allow"
+    },
+    "edit": {
+      "*": "allow",
+      "/mnt/c/ai_projects/workstation_ops/docs/**": "deny"
+    },
+    "bash": "allow",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow"
+  },
+  "lsp": {
+    "python": {
+      "command": [
+        "/mnt/c/ai_tools/lsp/node_modules/.bin/pyright-langserver",
+        "--stdio"
+      ],
+      "extensions": [
+        ".py",
+        ".pyi"
+      ]
+    }
+  },
+  "agent": {
+    "coding": {
+      "mode": "primary",
+      "description": "MCP profile coding: knowledge only",
+      "permission": {
+        "kwin_*": "deny",
+        "web_*": "deny",
+        "web-read_*": "deny"
+      }
+    },
+    "interactive": {
+      "mode": "primary",
+      "description": "MCP profile interactive: knowledge + web-read",
+      "permission": {
+        "kwin_*": "deny",
+        "web_*": "deny"
+      }
+    },
+    "desktop": {
+      "mode": "primary",
+      "description": "MCP profile desktop: knowledge + web-read + kwin",
+      "permission": {
+        "web_*": "deny"
+      }
+    }
+  },
+  "default_agent": "interactive"
+}
