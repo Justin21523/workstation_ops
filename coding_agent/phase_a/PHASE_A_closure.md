@@ -16,10 +16,17 @@ code-run <cli> <repo> "<任務>" [--task-id ID] [--check "指令 {clean}"]
 # cli = opencode | pi-local | hermes-local | claude-local | omp-local | 可執行腳本
 agent-gate <worktree>      # 單獨重跑閘門（冪等）
 ```
+日常範例（一行）與 PASS 之後：
+```
+code-run pi-local ~/proj/myrepo "修好 xxx 的 bug" --task-id fix-xxx --check "python3 /path/check.py {clean}"
+git -C ~/proj/myrepo diff HEAD...agent/fix-xxx      # review
+git -C ~/proj/myrepo merge --no-ff agent/fix-xxx    # 確認無誤才合併（閘門不會自動合併）
+git -C ~/proj/myrepo worktree remove /mnt/c/ai_projects/.agent_worktrees/myrepo/fix-xxx && git -C ~/proj/myrepo branch -d agent/fix-xxx   # 合併後清理
+```
 worktree：`/mnt/c/ai_projects/.agent_worktrees/<repo>/<task-id>`，分支 `agent/<task-id>`；狀態與證據在同層 `.agent/`（state.json、<task-id>/attempt_N/{gate.json,diff.patch,raw_*}、HANDOFF.md）。PASS 只保留分支、不自動合併（印出 review／merge 指令）；FAIL 保留 worktree；同 task-id 連 3 次 FAIL 產生 HANDOFF.md 交 Claude Code。opencode 的 server 密碼由 code-run 自 server.env 讀入子行程，從不輸出。`agent-run` 是 Phase 1-A 沙盒指令，沒有被改動。
 
 ## 已知限制
-1. 閘門只擋可偵測行為；新增測試的品質不審；task check 需要人寫。
+1. 閘門只擋可偵測行為；task check 需要人寫。新增測試的品質不計分，但不能影響回歸：回歸只跑「從 base_commit 原樣還原」的既有測試檔，agent 新增的測試另列在 gate.json 的 `agent_tests`，只記錄不影響判定。
 2. 守衛快照期間 docs／Downloads 被其他程序寫入會誤判。
 3. 守衛目前涵蓋：repo 主目錄、workstation_ops/docs、~/Downloads 檔名、五套 CLI 設定檔、agents/；其他路徑（例如 ~/.ssh）未涵蓋，CLI 仍以使用者身分執行，不是沙盒。
 4. omp 的 LSP 實際使用未觀察到；T1 耗時較 A0 上升未調查。
