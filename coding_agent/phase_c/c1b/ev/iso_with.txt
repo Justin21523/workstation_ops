@@ -1,0 +1,29 @@
+--- ls /dev/dri
+total 0
+crw-rw----+ 1 nobody nogroup 226, 129 Dec  8 22:27 renderD129
+renderD128: absent
+renderD129: OPENED
+renderD130: absent
+card0: absent
+card1: absent
+card2: absent
+--- eglinfo
+GBM platform:
+Wayland platform:
+X11 platform:
+Surfaceless platform:
+EGL vendor string: Mesa Project
+OpenGL core profile vendor: AMD
+OpenGL core profile renderer: AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)
+OpenGL compatibility profile vendor: AMD
+OpenGL compatibility profile renderer: AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)
+OpenGL ES profile vendor: AMD
+OpenGL ES profile renderer: AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)
+Device platform:
+--- vulkaninfo
+GPU0:
+	deviceName         = AMD Ryzen 9 9950X 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+	driverName         = radv
+GPU1:
+	deviceName         = llvmpipe (LLVM 22.1.2, 256 bits)
+	driverName         = llvmpipe

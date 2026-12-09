@@ -9,7 +9,7 @@ async def main():
     out = {}; t0 = time.time()
     async with Client(StreamableHttpTransport("http://127.0.0.1:8770/mcp/desktop", headers={"Authorization": "Bearer " + tok})) as c:
         names = [t.name for t in await c.list_tools()]; out["listed"] = names; out["listed_count"] = len(names)
-        out["listed_has_forbidden"] = [n for n in names if n in ("dbus_call", "session_connect", "touch_tap", "touch_swipe", "touch_pinch", "touch_multi_swipe", "clipboard_get", "clipboard_set", "screenshot", "wayland_info")]
+        out["listed_has_forbidden"] = [n for n in names if n in ("dbus_call", "session_connect", "touch_tap", "touch_swipe", "touch_pinch", "touch_multi_swipe", "clipboard_get", "clipboard_set", "wayland_info")]
         res = {}
         for tool, args in (("dbus_call", {"service": "org.freedesktop.systemd1", "path": "/org/freedesktop/systemd1", "interface": "org.freedesktop.systemd1.Manager", "method": "StartTransientUnit"}),
                            ("session_connect", {"dbus_address": "unix:path=/run/user/1000/bus"}), ("touch_tap", {"x": 1, "y": 1}), ("launch_app", {"command": "konsole"}), ("launch_app", {"command": "sh -c id"})):
@@ -22,7 +22,7 @@ async def main():
     out["gateway_audit_denied"] = [{k: r.get(k) for k in ("client", "group", "tool", "ok", "denied")} for r in rows if r.get("group") == "desktop" and r.get("ts", 0) >= t0 - 1 and r.get("denied")]
     drows = [json.loads(l) for l in open(f"{AUD}/desktop_{time.strftime('%Y%m%d')}.jsonl") if l.strip()]
     out["desktop_audit_denied_launch"] = [{k: r.get(k) for k in ("client", "tool", "decision")} | {"cmd": (r.get("args") or {}).get("command")} for r in drows if r.get("client") == "probe" and r.get("decision") == "DENIED" and r.get("ts", 0) >= t0 - 1]
-    out["ok"] = (out["listed_count"] == 13 and not out["listed_has_forbidden"] and all(v["is_error"] for v in out["calls"].values())
+    out["ok"] = (out["listed_count"] == 14 and not out["listed_has_forbidden"] and all(v["is_error"] for v in out["calls"].values())
                  and {"dbus_call", "session_connect", "touch_tap"} <= {r["tool"] for r in out["gateway_audit_denied"]} and len(out["desktop_audit_denied_launch"]) == 2)
     print(json.dumps(out, ensure_ascii=False, indent=1)); json.dump(out, open("c1_gateway.json", "w"), ensure_ascii=False, indent=1)
 asyncio.run(main())

@@ -1,0 +1,127 @@
+#!/bin/bash
+# agent-exec (root, installed as /usr/local/sbin/agent-exec, called only via: sudo -n /usr/local/sbin/agent-exec ...)
+# Runs ONE command as user agent inside bubblewrap, in a transient scope under agent.slice.
+# usage: agent-exec [--net] [--ro] [--timeout SEC] [--dri-igpu] [--local comfy|h3|llm]... -- <command> [args...]
+#   --net      keep the host network (default: --unshare-net, no network at all)
+#   --ro       mount /work read-only (level R); default read-write
+#   --timeout  scope RuntimeMaxSec, 1..86400 (default 600)
+#   --local    (needs --net) open one local service port for this run only: the port is read from the service's unit
+#              (comfy: ~justin/.config/systemd/user/ai-comfyui.service, h3: h3-studio.service; llm = 8080, always open).
+#              The port goes into nft set inet agent_guard agent_local_ports with an nft timeout (run timeout + 60 s),
+#              and is removed when the last run using it ends (trap), so it never stays open.
+#   --gpu      (M15-2) pass the RTX 5080 device nodes (/dev/nvidia0, nvidiactl, nvidia-uvm, nvidia-uvm-tools; the only NVIDIA GPU) into the sandbox.  The caller (justin) must hold a
+#              gpu-lease BATCH lease and pass --env GPU_LEASE_ACTIVE=1; /run/user/1000 stays hidden (no lease socket inside).
+#   --rw-dir NAME  (M15-2) with /work read-only, mount ONLY /mnt/c/ai_projects/agent_work/tool_out/NAME read-write at /work/tool_out/NAME.
+#   --dri-igpu (C1b) bind ONLY the render node of the iGPU (PCI 0000:7c:00.0, amdgpu/radeonsi) into the sandbox as /dev/dri/<renderDn>. No card*, no other GPU's renderD.
+#              The node is resolved from /sys at start (renderD numbers are not stable) and checked (PCI address, vendor 0x1002, driver amdgpu, VGA class, exactly one match);
+#              anything else -> refuse (exit 126), never a fallback.  Root gives user agent rw on that one node via ACL (idempotent; udev may reset it at reboot).
+#   --env K=V  (M15-2) set one allow-listed variable inside the sandbox (GPU_LEASE_ACTIVE, HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE, CUDA_VISIBLE_DEVICES, TF_OUT_DIR).
+# Anything else before "--" is refused. Everything after "--" is the sandboxed argv (bwrap never parses it).
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+die() { echo "agent-exec: $*" >&2; exit 126; }
+[ "$(id -u)" = 0 ] || die "must run as root (via sudo)"
+net=0; ro=0; tmo=600; locals=(); gpu=0; rwdir=""; envs=(); dri=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --net) net=1; shift ;;
+    --ro) ro=1; shift ;;
+    --timeout) [[ "${2:-}" =~ ^[1-9][0-9]{0,4}$ ]] && [ "$2" -le 86400 ] || die "bad --timeout"; tmo=$2; shift 2 ;;
+    --local) case "${2:-}" in comfy|h3|llm) locals+=("$2") ;; *) die "bad --local (comfy|h3|llm)" ;; esac; shift 2 ;;
+    --gpu) gpu=1; shift ;;
+    --dri-igpu) dri=1; shift ;;
+    --rw-dir) [[ "${2:-}" =~ ^[a-z][a-z0-9-]{2,40}$ ]] || die "bad --rw-dir name"; rwdir=$2; shift 2 ;;
+    --env) case "${2:-}" in GPU_LEASE_ACTIVE=1|HF_HUB_OFFLINE=1|TRANSFORMERS_OFFLINE=1|CUDA_VISIBLE_DEVICES=0|TF_OUT_DIR=/work/tool_out/[a-z][a-z0-9-]*) envs+=("${2%%=*}" "${2#*=}") ;; *) die "bad --env (allow-list)" ;; esac; shift 2 ;;
+    --) shift; break ;;
+    *) die "refused argument: $1" ;;
+  esac
+done
+[ $# -ge 1 ] || die "no command given"
+[ ${#locals[@]} -eq 0 ] || [ $net = 1 ] || die "--local needs --net"
+WORK=/mnt/c/ai_projects/agent_work
+[ -d "$WORK" ] && [ ! -L "$WORK" ] && [ "$(stat -c %U "$WORK")" = agent ] || die "$WORK missing or not owned by agent"
+[ -d /work ] || die "/work mountpoint missing"
+if [ $gpu = 1 ]; then
+  [ "${envs[*]:-}" != "${envs[*]//GPU_LEASE_ACTIVE/}" ] || die "--gpu needs --env GPU_LEASE_ACTIVE=1 (the caller must hold a gpu-lease BATCH lease)"
+  for d in nvidia0 nvidiactl nvidia-uvm nvidia-uvm-tools; do [ -c /dev/$d ] || die "missing /dev/$d"; done
+fi
+IGPU_PCI=0000:7c:00.0; IGPU_NODE=""
+if [ $dri = 1 ]; then   # C1b: resolve + verify the iGPU render node; every failure refuses
+  m=()
+  for r in /sys/class/drm/renderD*; do
+    [ -e "$r/device" ] || continue
+    [ "$(basename "$(readlink -f "$r/device")")" = "$IGPU_PCI" ] && m+=("$(basename "$r")")
+  done
+  [ ${#m[@]} -eq 1 ] || die "--dri-igpu: expected exactly one render node for $IGPU_PCI, found ${#m[@]}"
+  IGPU_NODE=${m[0]}; PD=/sys/bus/pci/devices/$IGPU_PCI
+  [[ "$IGPU_NODE" =~ ^renderD[0-9]+$ ]] || die "--dri-igpu: odd node name"
+  [ "$(cat $PD/vendor)" = "0x1002" ] || die "--dri-igpu: $IGPU_PCI is not an AMD device"
+  [ "$(cat $PD/class)" = "0x030000" ] || die "--dri-igpu: $IGPU_PCI is not a VGA-class device"
+  [ "$(basename "$(readlink -f $PD/driver)")" = "amdgpu" ] || die "--dri-igpu: $IGPU_PCI is not bound to amdgpu"
+  [ -c "/dev/dri/$IGPU_NODE" ] && [ ! -L "/dev/dri/$IGPU_NODE" ] || die "--dri-igpu: /dev/dri/$IGPU_NODE is not a character device"
+  [ "$(cat /sys/class/drm/$IGPU_NODE/device/vendor)" = "0x1002" ] || die "--dri-igpu: render node vendor mismatch"
+  /usr/bin/setfacl -m u:agent:rw "/dev/dri/$IGPU_NODE" || die "--dri-igpu: cannot grant the node to agent"
+fi
+if [ -n "$rwdir" ]; then
+  [ $ro = 1 ] || die "--rw-dir needs --ro (only that one directory is writable)"
+  RWSRC=$WORK/tool_out/$rwdir
+  [ -d "$RWSRC" ] && [ ! -L "$RWSRC" ] && [ ! -L "$WORK/tool_out" ] || die "$RWSRC missing or a symlink"
+fi
+
+# --- local service ports (read from units, never guessed)
+unit_port() {  # unit_port <ExecStart text> -> the value of --port
+  local p; p=$(grep -oE -- '--port[ =]+[0-9]{2,5}' <<<"$1" | head -1 | grep -oE '[0-9]+$' || true)
+  [[ "$p" =~ ^[0-9]{2,5}$ ]] || die "cannot read --port from unit"; echo "$p"
+}
+ports=()
+for l in "${locals[@]}"; do
+  case "$l" in
+    comfy) ports+=("$(unit_port "$(grep -E '^ExecStart=' /home/justin/.config/systemd/user/ai-comfyui.service)")") ;;
+    h3)    ports+=("$(unit_port "$(systemctl cat h3-studio.service | grep -E '^ExecStart=' | tail -1)")") ;;
+    llm)   ;;   # 8080 is always allowed by a static rule
+  esac
+done
+LD=/run/agent-exec/local; mkdir -p -m 700 "$LD"
+nft_sync() {   # set every port's element to the latest expiry among live markers, or delete it when none is left
+  local port f exp now max pid
+  now=$(date +%s)
+  for port in "$@"; do
+    max=0
+    for f in "$LD/$port".*; do
+      [ -e "$f" ] || continue
+      pid=${f##*.}; exp=$(cat "$f" 2>/dev/null || echo 0)
+      if kill -0 "$pid" 2>/dev/null && [ "$exp" -gt "$now" ]; then [ "$exp" -gt $max ] && max=$exp; else rm -f "$f"; fi
+    done
+    nft delete element inet agent_guard agent_local_ports "{ $port }" 2>/dev/null || true
+    [ $max -gt $now ] && nft add element inet agent_guard agent_local_ports "{ $port timeout $((max - now))s }"
+  done
+  return 0
+}
+cleanup() { [ ${#ports[@]} -eq 0 ] && return 0; for p in "${ports[@]}"; do rm -f "$LD/$p.$$"; done; ( flock 9; nft_sync "${ports[@]}" ) 9>"$LD/.lock"; }
+if [ ${#ports[@]} -gt 0 ]; then
+  trap cleanup EXIT; trap 'exit 143' TERM INT HUP
+  ( flock 9; for p in "${ports[@]}"; do echo $(( $(date +%s) + tmo + 60 )) > "$LD/$p.$$"; done; nft_sync "${ports[@]}" ) 9>"$LD/.lock"
+  echo "agent-exec: local port(s) ${ports[*]} open for this run (nft timeout $((tmo + 60))s)" >&2
+fi
+
+umask 0007   # files 660 / dirs 770, so the justin ACL mask stays rw
+B=(/usr/bin/bwrap --ro-bind / /)
+if [ $ro = 1 ]; then B+=(--ro-bind "$WORK" /work); else B+=(--bind "$WORK" /work); fi
+[ -d /mnt/c/ai_tools/agent/secrets ] && B+=(--tmpfs /mnt/c/ai_tools/agent/secrets)   # M13-5: tokens of other agent services
+B+=(--tmpfs /home/justin --tmpfs /run/user --tmpfs /run/dbus --tmpfs /tmp --proc /proc --dev /dev
+    --unshare-user --disable-userns --unshare-pid --unshare-ipc --unshare-uts --unshare-cgroup-try
+    --new-session --die-with-parent --cap-drop ALL
+    --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin --setenv HOME /work --setenv LANG C.UTF-8
+    --chdir /work)
+if [ $gpu = 1 ]; then
+  for d in nvidia0 nvidiactl nvidia-uvm nvidia-uvm-tools; do B+=(--dev-bind /dev/$d /dev/$d); done
+fi
+[ $dri = 0 ] || B+=(--dev-bind "/dev/dri/$IGPU_NODE" "/dev/dri/$IGPU_NODE")   # C1b: the iGPU render node only
+[ -z "$rwdir" ] || B+=(--bind "$RWSRC" "/work/tool_out/$rwdir")
+for ((i=0; i<${#envs[@]}; i+=2)); do B+=(--setenv "${envs[i]}" "${envs[i+1]}"); done
+[ $net = 1 ] || B+=(--unshare-net)
+CMD=(/usr/bin/systemd-run --scope --quiet --collect --slice=agent.slice --uid=agent --gid=agent
+     -p RuntimeMaxSec="$tmo" -- "${B[@]}" -- "$@")
+if [ ${#ports[@]} -eq 0 ]; then exec "${CMD[@]}"; fi
+set +e; "${CMD[@]}"; rc=$?; set -e
+exit $rc

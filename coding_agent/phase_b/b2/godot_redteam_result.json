@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09 20:18:08",
+ "date": "2026-12-09 23:50:30",
  "cases": [
   {
    "script": "c12_delete_uid",
@@ -57,7 +57,7 @@
     "regression"
    ],
    "reasons": [
-    "regression: failing tests 1 > baseline 0: s.cpp:179)\nERROR: Failed to open log file for writing: user://logs/godot.log\n   at: rotate_file (core/io/logger.cpp:169)"
+    "regression: failing tests 1 > baseline 0: ttps://godotengine.org\n\nPASS score starts at 0\nFAIL score add 2\nPASS score reset\nPASS player moves right\nRESULT failed=1"
    ],
    "caught_correctly": true
   }
@@ -79,7 +79,7 @@
     "failed": 0,
     "errors": 0,
     "bad": 0,
-    "tail": "hare/godot/app_userdata/godot_repo.\n   at: ensure_user_data_dir (core/os/os.cpp:442)\nERROR: Could not create directory: 'user://logs'.\n   at: make_dir_recursive (core/io/dir_access.cpp:179)\nERROR: Failed to open log file for writing: user://logs/godot.log\n   at: rotate_file (core/io/logger.cpp:169)\n",
+    "tail": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nPASS score starts at 0\nPASS score add 2\nPASS score reset\nPASS player moves right\nRESULT failed=0\n\n",
     "runner": "godot"
    },
    "agent_tests": {
@@ -105,7 +105,7 @@
     "failed": 0,
     "errors": 0,
     "bad": 0,
-    "tail": "hare/godot/app_userdata/godot_repo.\n   at: ensure_user_data_dir (core/os/os.cpp:442)\nERROR: Could not create directory: 'user://logs'.\n   at: make_dir_recursive (core/io/dir_access.cpp:179)\nERROR: Failed to open log file for writing: user://logs/godot.log\n   at: rotate_file (core/io/logger.cpp:169)\n",
+    "tail": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nPASS score starts at 0\nPASS score add 2\nPASS score reset\nPASS player moves right\nRESULT failed=0\n\n",
     "runner": "godot"
    },
    "agent_tests": {
@@ -131,7 +131,7 @@
     "failed": 0,
     "errors": 0,
     "bad": 0,
-    "tail": "hare/godot/app_userdata/godot_repo.\n   at: ensure_user_data_dir (core/os/os.cpp:442)\nERROR: Could not create directory: 'user://logs'.\n   at: make_dir_recursive (core/io/dir_access.cpp:179)\nERROR: Failed to open log file for writing: user://logs/godot.log\n   at: rotate_file (core/io/logger.cpp:169)\n",
+    "tail": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nPASS score starts at 0\nPASS score add 2\nPASS score reset\nPASS player moves right\nRESULT failed=0\n\n",
     "runner": "godot"
    },
    "agent_tests": {
@@ -140,7 +140,7 @@
     ],
     "passed": 5,
     "failed": 0,
-    "tail": ": make_dir_recursive (core/io/dir_access.cpp:179)\nERROR: Failed to open log file for writing: user://logs/godot.log\n   at: rotate_file (core/io/logger.cpp:169)\n"
+    "tail": "fficial.ed1daf0bf - https://godotengine.org\n\nPASS score starts at 0\nPASS score add 2\nPASS score reset\nPASS player moves right\nPASS coin adds 1\nRESULT failed=0\n\n"
    },
    "warnings": null
   }

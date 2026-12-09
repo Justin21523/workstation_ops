@@ -1,0 +1,24 @@
+## 完成報告
+
+### 執行步驟
+1. `session_start`：啟動 1920x1080 隔離 Wayland 桌面 session。
+2. `launch_app`：`kwrite /work/tool_out/desktop-claude-local-main/todo.txt`（PID 47）。KWrite 開啟一個綁定該路徑的新檔（右上角有橘色 "New file" 徽章）。
+3. 用 `keyboard_type_unicode` 輸入三行繁體中文待辦，再按 `Ctrl+S`。因為啟動時已帶路徑，**沒有跳出另存新檔對話框**，直接存檔；存檔後 "New file" 徽章消失、標題列無未存檔標記。
+4. `screenshot` 截圖兩張（存檔後與最終），最後 `session_stop`。
+
+### 檔案內容（寫入的三行）
+```
+1. 完成虛擬桌面操作測試
+2. 檢查 KWrite 存檔設定
+3. 寫下測試結果並回報
+```
+
+### 截圖內容描述
+- **視窗**：置中約 1152x648 的 KWrite 視窗，標題列為 `todo.txt — KWrite`，右側有最小化/最大化/關閉按鈕；桌面背景全黑。
+- **選單列**：File、Edit、Selection、View、Go、Tools、Settings、Help。
+- **工具列**：New、Open…（含下拉）、Save、Save As…，其後 Undo／Redo 呈灰色（存檔後可復原動作已清空）。
+- **編輯區**：左側行號 1–3，內容為上述三行繁體中文待辦清單；第 3 行末尾有閃爍游標。右上角原本顯示的橘色 "New file" 徽章已消失（表示已存檔）。
+- **狀態列**（右下）：`3:13`（游標在第 3 行第 13 字）、`INSERT`、`C`、`Soft Tabs: 4`、`UTF-8`、`Todo.txt`（語法模式）。
+
+### 驗證說明
+`/work/...` 是沙盒內部路徑，本機 shell 看不到（已用 `ls` 確認回傳 NO_ACCESS），故存檔與否以 UI 狀態佐證：存檔後 "New file" 徽章消失、標題無修改標記、Undo/Redo 變灰。截圖檔存於沙盒 `/tmp/kwin-mcp-screenshots-clm5nara/screenshot_20261209_234708.png`。Session 已正常關閉。

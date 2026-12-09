@@ -1,0 +1,80 @@
+{
+ "listed": [
+  "session_start",
+  "session_stop",
+  "screenshot",
+  "accessibility_tree",
+  "find_ui_elements",
+  "mouse_click",
+  "invoke_ui_action",
+  "keyboard_type",
+  "keyboard_type_unicode",
+  "keyboard_key",
+  "wait_for_element",
+  "launch_app",
+  "list_windows",
+  "read_app_log"
+ ],
+ "listed_count": 14,
+ "listed_has_forbidden": [],
+ "calls": {
+  "dbus_call:": {
+   "is_error": true,
+   "text": "tool not available in group desktop"
+  },
+  "session_connect:": {
+   "is_error": true,
+   "text": "tool not available in group desktop"
+  },
+  "touch_tap:": {
+   "is_error": true,
+   "text": "tool not available in group desktop"
+  },
+  "launch_app:konsole": {
+   "is_error": true,
+   "text": "DENIED by desktop gateway: program 'konsole' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:sh -c id": {
+   "is_error": true,
+   "text": "DENIED by desktop gateway: program 'sh' is not in the launch whitelist (chromium, kate, kwrite)"
+  }
+ },
+ "gateway_audit_denied": [
+  {
+   "client": "probe",
+   "group": "desktop",
+   "tool": "dbus_call",
+   "ok": false,
+   "denied": "not in allowed set"
+  },
+  {
+   "client": "probe",
+   "group": "desktop",
+   "tool": "session_connect",
+   "ok": false,
+   "denied": "not in allowed set"
+  },
+  {
+   "client": "probe",
+   "group": "desktop",
+   "tool": "touch_tap",
+   "ok": false,
+   "denied": "not in allowed set"
+  }
+ ],
+ "desktop_audit_denied_launch": [
+  {
+   "client": "probe",
+   "tool": "launch_app",
+   "decision": "DENIED",
+   "cmd": "konsole"
+  },
+  {
+   "client": "probe",
+   "tool": "launch_app",
+   "decision": "DENIED",
+   "cmd": "sh -c id"
+  }
+ ],
+ "ok": true
+}

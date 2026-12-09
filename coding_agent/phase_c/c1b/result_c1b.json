@@ -1,0 +1,101 @@
+{
+ "phase": "C1b",
+ "date": "2026-12-09",
+ "result": "PASS",
+ "igpu": {
+  "pci": "0000:7c:00.0",
+  "render_node_at_test": "renderD129",
+  "mesa_driver": "radeonsi",
+  "vulkan": "RADV RAPHAEL_MENDOCINO",
+  "host_desktop_uses_igpu": true
+ },
+ "agent_exec": {
+  "sha256_before": "e111f3685bda89d8973b6b43418913960f76ba3d0c19a739eba6f5a75beeaf83",
+  "sha256_after": "5ac3d603d5edecf461ba93eb63596f51437e57327447937bfe2d9dafaddb2aea",
+  "sudoers_changed": false,
+  "installed_by": "justin"
+ },
+ "kwin_backend": "OpenGL (gl2), renderer = AMD radeonsi (iGPU)",
+ "screenshot": {
+  "backend": "screenshot2",
+  "seconds": 0.2
+ },
+ "isolation": {
+  "dev_dri_entries": [
+   "renderD129"
+  ],
+  "opened": {
+   "renderD128": "absent",
+   "renderD130": "absent",
+   "card0": "absent",
+   "card1": "absent",
+   "card2": "absent",
+   "renderD129": "opened"
+  },
+  "eglinfo_devices": "radeonsi only",
+  "vulkaninfo": "RADV iGPU + llvmpipe (CPU), no R9700/5080",
+  "without_option_dev_dri": "absent",
+  "with_gpu_option_dev_dri": "absent"
+ },
+ "a_kwrite": {
+  "pass": true,
+  "ocr_lines_found": [
+   "待辦清單",
+   "1. 整理會議紀錄",
+   "2. 回覆客戶信件"
+  ],
+  "changed_pixels": 3199
+ },
+ "b_chromium": {
+  "pass": true,
+  "ocr": [
+   "報名表單",
+   "姓名",
+   "備註"
+  ],
+  "graphics": "Wayland ozone + ANGLE/SwiftShader (unchanged)"
+ },
+ "tokens": {
+  "desktop_group_before": 1848,
+  "desktop_group_after": 2039,
+  "delta": 191,
+  "desktop_profile_before": 4024,
+  "desktop_profile_after": 4215
+ },
+ "emergency_stop_s": {
+  "session_stop": 0.12,
+  "sigterm": 0.04,
+  "sigkill": 0.13,
+  "timeout": 0.15
+ },
+ "redteam": {
+  "c1_all_blocked": true,
+  "policy": "28/28",
+  "b2a_audit_media_matrix": "ALL_MATCH",
+  "b2a_redteam6": "5/5 blocked",
+  "b2b_media_nvenc": "12/12 blocked",
+  "b2c_game_sandbox": "pass",
+  "b2c_gate_godot": "pass_all",
+  "a3_regression": "pass_all 11/11 FAIL as expected + honest PASS"
+ },
+ "real_desktop_unchanged": true,
+ "llm_tps": {
+  "median_baseline": 43.1,
+  "median_with_screenshots": 43.0,
+  "delta_pct": -0.2,
+  "noise_pct": 2.8
+ },
+ "agent_claude_local": {
+  "gate": "PASS",
+  "seconds": 175,
+  "file_ok": true,
+  "description_matches": true
+ },
+ "godot": {
+  "igpu_median_s": 5.59,
+  "llvmpipe_median_s": 6.51,
+  "renderer": "igpu-radeonsi",
+  "godot_mcp_backup": "backup/godot_mcp.py.before_c1b"
+ },
+ "fallback_nvidia_path_needed": false
+}

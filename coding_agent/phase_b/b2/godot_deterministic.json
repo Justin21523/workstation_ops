@@ -11,8 +11,8 @@
   "issues": [],
   "files_copied": 9,
   "frames": 60,
-  "seconds": 2.2,
-  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_220009.log"
+  "seconds": 1.9,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_234836.log"
  },
  "test_ok": {
   "ok": true,
@@ -39,8 +39,8 @@
    }
   ],
   "issues": [],
-  "seconds": 2.0,
-  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_220011.log"
+  "seconds": 1.5,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_234838.log"
  },
  "check_syntax": {
   "ok": false,
@@ -56,8 +56,8 @@
   ],
   "files_copied": 9,
   "frames": 60,
-  "seconds": 2.1,
-  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_220014.log"
+  "seconds": 2.0,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_234840.log"
  },
  "test_fail": {
   "ok": false,
@@ -84,31 +84,31 @@
    }
   ],
   "issues": [],
-  "seconds": 1.7,
-  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_220015.log"
+  "seconds": 1.5,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_234841.log"
  },
  "check_not_whitelisted": {
   "ok": false,
   "error": "project must be inside .agent_worktrees/ or .agent_targets/ (realpath checked)"
  },
  "screenshot": {
-  "ticket": "2af052ca6e03",
+  "ticket": "bb64454276a7",
   "status": "done",
   "job": "det",
-  "created": 1796824815.7508693,
-  "started": 1796824822.1397066,
-  "finished": 1796824822.2360249,
+  "created": 1796831321.6212642,
+  "started": 1796831326.9933739,
+  "finished": 1796831327.0298064,
   "queue_wait_s": null,
   "lease": null,
   "verdict": "PASS",
   "problems": [],
   "renderer": {
-   "mode": "software-llvmpipe",
-   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
-   "vendor": "Mesa",
+   "mode": "igpu-radeonsi",
+   "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)",
+   "vendor": "AMD",
    "api": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1"
   },
-  "screenshot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_2af052ca6e03.png",
+  "screenshot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_bb64454276a7.png",
   "checks": {
    "readable": true,
    "max_channel": 242,
@@ -118,14 +118,14 @@
    "dominant_fraction": 0.9897
   },
   "error": null,
-  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/shot_2af052ca6e03.log",
-  "pid": 486037,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/shot_bb64454276a7.log",
+  "pid": 561108,
   "attempts": [
    {
-    "mode": "software (private kwin virtual compositor + llvmpipe; no Xvfb)",
+    "mode": "igpu (radeonsi, --dri-igpu)",
     "ok": true,
     "problems": [],
-    "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)"
+    "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)"
    }
   ],
   "ok": true

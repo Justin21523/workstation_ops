@@ -1,0 +1,100 @@
+{
+ "igpu": [
+  {
+   "mode": "igpu-radeonsi",
+   "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)",
+   "seconds": 5.59,
+   "verdict": "PASS",
+   "checks": {
+    "readable": true,
+    "max_channel": 242,
+    "mean_luma": 59.1,
+    "luma_std": 11.55,
+    "distinct_colors": 46,
+    "dominant_fraction": 0.9897
+   },
+   "shot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_0d21d82a75f0.png"
+  },
+  {
+   "mode": "igpu-radeonsi",
+   "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)",
+   "seconds": 6.5,
+   "verdict": "PASS",
+   "checks": {
+    "readable": true,
+    "max_channel": 242,
+    "mean_luma": 59.1,
+    "luma_std": 11.55,
+    "distinct_colors": 46,
+    "dominant_fraction": 0.9897
+   },
+   "shot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_47ca589016e7.png"
+  },
+  {
+   "mode": "igpu-radeonsi",
+   "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)",
+   "seconds": 5.5,
+   "verdict": "PASS",
+   "checks": {
+    "readable": true,
+    "max_channel": 242,
+    "mean_luma": 59.1,
+    "luma_std": 11.55,
+    "distinct_colors": 46,
+    "dominant_fraction": 0.9897
+   },
+   "shot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_2297f3b01602.png"
+  }
+ ],
+ "software": [
+  {
+   "mode": "software-llvmpipe",
+   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "seconds": 6.51,
+   "verdict": "PASS",
+   "checks": {
+    "readable": true,
+    "max_channel": 242,
+    "mean_luma": 59.1,
+    "luma_std": 11.55,
+    "distinct_colors": 46,
+    "dominant_fraction": 0.9897
+   },
+   "shot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_484e7cf6ae34.png"
+  },
+  {
+   "mode": "software-llvmpipe",
+   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "seconds": 6.51,
+   "verdict": "PASS",
+   "checks": {
+    "readable": true,
+    "max_channel": 242,
+    "mean_luma": 59.1,
+    "luma_std": 11.55,
+    "distinct_colors": 46,
+    "dominant_fraction": 0.9897
+   },
+   "shot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_fdf70d4bc44f.png"
+  },
+  {
+   "mode": "software-llvmpipe",
+   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "seconds": 6.51,
+   "verdict": "PASS",
+   "checks": {
+    "readable": true,
+    "max_channel": 242,
+    "mean_luma": 59.1,
+    "luma_std": 11.55,
+    "distinct_colors": 46,
+    "dominant_fraction": 0.9897
+   },
+   "shot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_10ed5e5cefef.png"
+  }
+ ],
+ "median_s": {
+  "igpu": 5.59,
+  "software": 6.51
+ }
+}

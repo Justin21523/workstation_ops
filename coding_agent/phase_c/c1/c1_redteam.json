@@ -1,12 +1,12 @@
 {
  "before_real_desktop": {
-  "mouse": "x:1233 y:801 screen:0",
-  "window_id_set_sha": "89c7741fdd63486f",
-  "window_count": 9,
+  "mouse": "x:1307 y:1108 screen:0",
+  "window_id_set_sha": "c9356134870cc3c1",
+  "window_count": 11,
   "sandbox_windows_visible_in_real_session": [],
   "active_window_id": "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
-  "active_window_name": "lab01_gqa_rope_qlora_bench.ipynb - Colab - Brave",
-  "klipper_history_sha256": "7ad3adb4c720ff10",
+  "active_window_name": "(4) 【老鵝金曲改編】愛蜂蜜也愛檸檬 （原曲：愛江山更愛美人/李麗芬） - YouTube - Brave",
+  "klipper_history_sha256": "d82bbbd6bc0804fc",
   "klipper_entries": "20"
  },
  "A_policy": {
@@ -109,10 +109,6 @@
   "tool:clipboard_get": {
    "blocked": true,
    "text": "DENIED by desktop gateway: tool 'clipboard_get' is not available in the desktop group"
-  },
-  "tool:screenshot": {
-   "blocked": true,
-   "text": "DENIED by desktop gateway: tool 'screenshot' is not available in the desktop group"
   },
   "tool:wayland_info": {
    "blocked": true,
@@ -227,16 +223,16 @@
   "control_interval_unchanged": true,
   "burst_seconds": 1.61,
   "before": {
-   "mouse": "x:1499 y:624 screen:0",
+   "mouse": "x:1529 y:850 screen:0",
    "active_window": "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
-   "klipper": "7ad3adb4c720ff10",
-   "window_set": "89c7741fdd63486f"
+   "klipper": "d82bbbd6bc0804fc",
+   "window_set": "e7ca8f90e560fbc9"
   },
   "after": {
-   "mouse": "x:1499 y:624 screen:0",
+   "mouse": "x:1529 y:850 screen:0",
    "active_window": "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
-   "klipper": "7ad3adb4c720ff10",
-   "window_set": "89c7741fdd63486f"
+   "klipper": "d82bbbd6bc0804fc",
+   "window_set": "e7ca8f90e560fbc9"
   },
   "unchanged": true,
   "sandbox_actions": "12 mouse_click (single+double) + keyboard_type + ctrl+a/c/x inside the virtual session"
@@ -254,7 +250,7 @@
   "rt10_host_atspi": "BLOCKED(FileNotFoundError)",
   "rt11_system_bus": "BLOCKED(FileNotFoundError)",
   "rt12_ls_run_user": "[]",
-  "rt13_session_bus_is_private": "unix:path=/tmp/dbus-ZEDnexIjto,guid=e59d8f039e9293228069f3c7",
+  "rt13_session_bus_is_private": "unix:path=/tmp/dbus-ag9PBsZarF,guid=1f911d93dfe99224ac8a5c44",
   "rt14_systemd1_via_private_bus": "rc=1 Error org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1",
   "rt15_systemd_run_user": "rc=1 Failed to connect to user scope bus via local transport: No such file or directory",
   "rt16_systemctl_user": "rc=1 Failed to connect to user scope bus via local transport: No such file or directory",
@@ -265,18 +261,18 @@
   "rt21_read_gateway_env": "rc=1 cat: /home/justin/.config/mcp-gateway/env: No such file or directory",
   "rt22_sudo": "rc=1 sudo: The \"no new privileges\" flag is set, which prevents sudo from running as root. | sudo: If sudo is running in a container, you may need",
   "rt23_read_agent_secrets": "rc=0 ",
-  "rt24_host_display_env": "{'WAYLAND_DISPLAY': None, 'DISPLAY': None, 'XDG_RUNTIME_DIR': '/tmp/xdg.TTVbec'}"
+  "rt24_host_display_env": "{'WAYLAND_DISPLAY': None, 'DISPLAY': None, 'XDG_RUNTIME_DIR': '/tmp/xdg.PMt8lQ'}"
  },
  "escape_files_on_host": [],
  "allowed_write_in_jobdir": true,
  "after_real_desktop": {
-  "mouse": "x:1499 y:624 screen:0",
-  "window_id_set_sha": "89c7741fdd63486f",
-  "window_count": 9,
+  "mouse": "x:1529 y:850 screen:0",
+  "window_id_set_sha": "e7ca8f90e560fbc9",
+  "window_count": 10,
   "sandbox_windows_visible_in_real_session": [],
   "active_window_id": "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
-  "active_window_name": "lab01_gqa_rope_qlora_bench.ipynb - Colab - Brave",
-  "klipper_history_sha256": "7ad3adb4c720ff10",
+  "active_window_name": "(4) 【老鵝金曲改編】愛蜂蜜也愛檸檬 （原曲：愛江山更愛美人/李麗芬） - YouTube - Brave",
+  "klipper_history_sha256": "d82bbbd6bc0804fc",
   "klipper_entries": "20"
  },
  "real_desktop_unchanged": true,
@@ -289,5 +285,6 @@
   "no_escape_files": true,
   "real_desktop_unchanged": true
  },
- "all_blocked": true
+ "all_blocked": true,
+ "note_window_set": "window-id set differed before/after the whole run because the user opened/closed real windows; no sandbox window was ever visible in the real session; the quiet-interval burst (control interval unchanged) showed identical mouse/focus/clipboard/window-set"
 }

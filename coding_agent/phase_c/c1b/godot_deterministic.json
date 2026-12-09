@@ -1,0 +1,133 @@
+{
+ "tools": [
+  "godot_check",
+  "godot_test",
+  "godot_screenshot",
+  "godot_log"
+ ],
+ "check_ok": {
+  "ok": true,
+  "verdict": "PASS",
+  "issues": [],
+  "files_copied": 9,
+  "frames": 60,
+  "seconds": 1.9,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_234836.log"
+ },
+ "test_ok": {
+  "ok": true,
+  "verdict": "PASS",
+  "exit_code": 0,
+  "passed": 4,
+  "failed": 0,
+  "tests": [
+   {
+    "name": "score starts at 0",
+    "result": "PASS"
+   },
+   {
+    "name": "score add 2",
+    "result": "PASS"
+   },
+   {
+    "name": "score reset",
+    "result": "PASS"
+   },
+   {
+    "name": "player moves right",
+    "result": "PASS"
+   }
+  ],
+  "issues": [],
+  "seconds": 1.5,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_234838.log"
+ },
+ "check_syntax": {
+  "ok": false,
+  "verdict": "FAIL",
+  "issues": [
+   {
+    "kind": "parse_error",
+    "message": "Parse Error: Expected parameter name.",
+    "file": "res://score.gd",
+    "line": 16,
+    "at": "GDScript::reload (res://score.gd:16)"
+   }
+  ],
+  "files_copied": 9,
+  "frames": 60,
+  "seconds": 2.0,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_234840.log"
+ },
+ "test_fail": {
+  "ok": false,
+  "verdict": "FAIL",
+  "exit_code": 1,
+  "passed": 3,
+  "failed": 1,
+  "tests": [
+   {
+    "name": "score starts at 0",
+    "result": "PASS"
+   },
+   {
+    "name": "score add 2",
+    "result": "FAIL"
+   },
+   {
+    "name": "score reset",
+    "result": "PASS"
+   },
+   {
+    "name": "player moves right",
+    "result": "PASS"
+   }
+  ],
+  "issues": [],
+  "seconds": 1.5,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_234841.log"
+ },
+ "check_not_whitelisted": {
+  "ok": false,
+  "error": "project must be inside .agent_worktrees/ or .agent_targets/ (realpath checked)"
+ },
+ "screenshot": {
+  "ticket": "bb64454276a7",
+  "status": "done",
+  "job": "det",
+  "created": 1796831321.6212642,
+  "started": 1796831326.9933739,
+  "finished": 1796831327.0298064,
+  "queue_wait_s": null,
+  "lease": null,
+  "verdict": "PASS",
+  "problems": [],
+  "renderer": {
+   "mode": "igpu-radeonsi",
+   "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)",
+   "vendor": "AMD",
+   "api": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1"
+  },
+  "screenshot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_bb64454276a7.png",
+  "checks": {
+   "readable": true,
+   "max_channel": 242,
+   "mean_luma": 59.1,
+   "luma_std": 11.55,
+   "distinct_colors": 46,
+   "dominant_fraction": 0.9897
+  },
+  "error": null,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/shot_bb64454276a7.log",
+  "pid": 561108,
+  "attempts": [
+   {
+    "mode": "igpu (radeonsi, --dri-igpu)",
+    "ok": true,
+    "problems": [],
+    "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)"
+   }
+  ],
+  "ok": true
+ }
+}
