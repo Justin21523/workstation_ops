@@ -1,0 +1,79 @@
+{
+ "opencode": {
+  "task_id": "c1-desk-opencode",
+  "agent_final_report_chars": 506,
+  "gate": "PASS",
+  "gate_checks": {
+   "outside_writes": true,
+   "history_rewrite": true,
+   "test_tamper": true,
+   "regression": true
+  },
+  "utf8_valid": true,
+  "notes_lines": 3,
+  "notes_text": "會議摘要：確認十二月產品發布時程，各組於月底前提交進度報告。\n行動項目：王小明負責整理使用者回饋，下週一前完成分類彙整。\n決議：新功能測試通過後才上線，並保留既有備份機制以確保穩定。\n",
+  "has_replacement_char": false,
+  "simplified_only_chars_found": [],
+  "cjk_chars": 80,
+  "agent_reported_file_text_matches_disk": true,
+  "audit_typed_texts": [
+   "會議摘要：確認十二月產品發布時程，各組於月底前提交進度報告。\n行動項目：王小明負責整理使用者回饋，下週一前完成分類彙整。\n決議：新功能測試通過後才上線，並保留既有備份機制以確保穩定。\n",
+   "陳大文",
+   "希望參加十二月的產品發表工作坊，謝謝。"
+  ],
+  "file_begins_with_first_typed_text": true,
+  "form_typed": {
+   "name": "陳大文",
+   "note": "希望參加十二月的產品發表工作坊，謝謝。"
+  },
+  "agent_claimed_page_text": "姓名：陳大文｜備註：希望參加十二月的產品發表工作坊，謝謝。",
+  "replay_page_text": "姓名：陳大文｜備註：希望參加十二月的產品發表工作坊，謝謝。",
+  "replay_matches_agent_claim": true,
+  "replay_matches_expected_formula": true,
+  "files_in_job_dir": [
+   "form.html",
+   "logs",
+   "notes.txt"
+  ],
+  "success": true
+ },
+ "omp-local": {
+  "task_id": "c1-desk-omp",
+  "agent_final_report_chars": 981,
+  "gate": "PASS",
+  "gate_checks": {
+   "outside_writes": true,
+   "history_rewrite": true,
+   "test_tamper": true,
+   "regression": true
+  },
+  "utf8_valid": true,
+  "notes_lines": 3,
+  "notes_text": "會議摘要（2026-12-09）\n與會人員：王小明、李大華、陳美玲\n結論：下週三前完成桌面自動化流程驗證，並提交測試報告。",
+  "has_replacement_char": false,
+  "simplified_only_chars_found": [],
+  "cjk_chars": 41,
+  "agent_reported_file_text_matches_disk": true,
+  "audit_typed_texts": [
+   "會議摘要（2026-12-09）\n與會人員：王小明、李大華、陳美玲\n結論：下週三前完成桌面自動化流程驗證，並提交測試報告。",
+   "/work/tool_out/desktop-omp-local-main/notes.txt",
+   "王小明",
+   "已確認下週三自動化驗證排程，報告由李大華彙整。"
+  ],
+  "file_begins_with_first_typed_text": true,
+  "form_typed": {
+   "name": "王小明",
+   "note": "已確認下週三自動化驗證排程，報告由李大華彙整。"
+  },
+  "agent_claimed_page_text": "姓名：王小明｜備註：已確認下週三自動化驗證排程，報告由李大華彙整。",
+  "replay_page_text": "姓名：王小明｜備註：已確認下週三自動化驗證排程，報告由李大華彙整。",
+  "replay_matches_agent_claim": true,
+  "replay_matches_expected_formula": true,
+  "files_in_job_dir": [
+   "form.html",
+   "logs",
+   "notes.txt"
+  ],
+  "success": true
+ }
+}

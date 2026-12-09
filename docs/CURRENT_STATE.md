@@ -324,6 +324,19 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - 結果：紅隊 9/9 擋下、誠實腳本 2/2 PASS、真實 CLI 5/5 PASS；PASS 只保留分支 `agent/<task-id>`，不自動合併，由人 review。
 - 詳見 `coding_agent/phase_a/PHASE_A_closure.md`；下一步 Phase B（統一 MCP 閘道）。
 
+## Phase B 已完成（2026-12-09）
+- 統一 MCP 閘道（127.0.0.1:8770）五組：knowledge 4／web 25／web-read 8／create 10／game 4；create、game 後端都在 `agent-exec` 沙盒內（per-job ACL、ticket、gpu-lease、閒置回收、7 天清理）。
+- 按任務載入 profile：coding／interactive／create／game 經閘道；desktop 仍直連 kwin-mcp-audit（Phase C1 改走閘道）。
+- agent-gate 已支援 Godot（.uid 保護＋沙盒內回歸）；`reload-clients` 可重載 hermes ailocal gateway（不碰 Discord gateway）。
+- 詳見 `coding_agent/phase_b/PHASE_B_closure.md`；下一步 Phase C1（虛擬桌面沙盒化）。
+
+## Phase C1 虛擬軌道（2026-12-09）：desktop 進閘道、kwin-mcp 全部在沙盒內
+- `/mcp/desktop`（13 個工具、1,848 token；desktop profile 12,288 → 4,024）：kwin-mcp 與私有 dbus／`kwin_wayland --virtual`／a11y bus／所有 app 都在 `agent-exec` 內（無網路、只寫 `tool_out/desktop-<client>-main`）；`launch_app` 僅 chromium／kwrite／kate；`dbus_call`、`session_connect`、觸控、剪貼簿、`screenshot` 不列出且呼叫即拒絕並稽核。
+- 五套 CLI 的 desktop profile 都改走閘道（不再直連 kwin-mcp-audit）；`~/.pi/agent/mcp.json` 同步。回滾用 `coding_agent/phase_c/c1/backup/*.before_c1`。
+- **沙盒內不能截圖**（沒有 `/dev/dri`、KWin 只能 QPainter、ScreenShot2 被取消）；讀回畫面用 `accessibility_tree`／`find_ui_elements`。
+- 緊急停止實測 ≤ 0.33 s；紅隊（政策層 29 項、Chromium 6 個目標、GUI 寫檔 3 項、沙盒內探測 24 項）全擋、真實桌面（滑鼠、焦點、Klipper）不受影響；opencode 與 omp-local 真實任務獨立驗證通過。
+- 詳見 `coding_agent/phase_c/c1/c1_report.md`。
+
 ## 備份契約（2026-12-09，B2a 補記）
 - `~/Downloads` 是暫存區，Justin 可隨時手動清理（2026-12-07 與 2026-12-09 都發生過）。
 - `/mnt/backup6tb/downloads_mirror` 只增不刪，是正式存檔；平鋪備份一律「唯一前綴＋SHA256SUMS＋SOURCE_MAP.txt、每個檔名有真實副檔名、不覆蓋」，並以鏡像側 sha256 驗證。

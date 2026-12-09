@@ -1,0 +1,52 @@
+{
+ "steps": [
+  {
+   "step": "session_start",
+   "ok": true,
+   "seconds": 0.15,
+   "text": "Session started. Wayland socket: wayland-mcp-2-1796825597\nIsolated home: /tmp/kwin-mcp-home-hpgrv1pa\nInput backend: KWin EIS"
+  },
+  {
+   "step": "launch_app",
+   "ok": true,
+   "seconds": 0.0,
+   "text": "App launched: /usr/bin/kwrite /work/tool_out/desktop-c1-test-main/notes_det.txt (PID=34)\nApp log: /tmp/kwin-mcp-screenshots-w8w6qdy4/app_kwrite_1.log"
+  },
+  {
+   "step": "wait_for_element",
+   "ok": true,
+   "seconds": 15.14,
+   "text": "Timeout after 15000ms: no elements matching query='Text area'"
+  },
+  {
+   "step": "keyboard_type_unicode",
+   "ok": true,
+   "seconds": 0.1,
+   "text": "Typed unicode: '測試：繁體中文輸入，含標點「」與 emoji 以外的全形符號'"
+  },
+  {
+   "step": "keyboard_key ctrl+s",
+   "ok": true,
+   "seconds": 0.03,
+   "text": "Pressed: ctrl+s"
+  },
+  {
+   "step": "list_windows",
+   "ok": true,
+   "seconds": 0.0,
+   "text": "Applications (1):\n- kwrite (1 windows)\n    - \"notes_det.txt  — KWrite\" [active]"
+  },
+  {
+   "step": "session_stop",
+   "ok": true,
+   "seconds": 0.15,
+   "text": "Session stopped."
+  }
+ ],
+ "expected": "測試：繁體中文輸入，含標點「」與 emoji 以外的全形符號",
+ "file_exists": true,
+ "got": "測試：繁體中文輸入，含標點「」與 emoji 以外的全形符號",
+ "exact_match": true,
+ "match_ignoring_one_trailing_newline": true,
+ "trailing_newline": false
+}

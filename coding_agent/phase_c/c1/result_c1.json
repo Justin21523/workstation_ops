@@ -1,0 +1,298 @@
+{
+ "phase": "C1",
+ "date": "2026-12-09",
+ "step0": {
+  "0a": "coding_agent/phase_b/PHASE_B_closure.md + docs/CURRENT_STATE.md 'Phase B 已完成'",
+  "0b": {
+   "AGENTS.md": "Godot .uid rule added; AGENTS-CANARY a2a-20261208b -> c1-20261209a",
+   "five_cli_read_new_canary": [
+    "claude-local",
+    "pi-local",
+    "omp-local",
+    "hermes-local",
+    "opencode"
+   ]
+  },
+  "0c": "git rm -r --cached on 1,019 *.pyc only (files kept), own commit c1260a8"
+ },
+ "inventory": {
+  "kwin_mcp": "0.12.0 (venv /mnt/c/ai_tools/agent/kwin-mcp/venv), 37 tools",
+  "session_start": "dbus-run-session + bash wrapper -> kwin_wayland --virtual (+ AT-SPI bus via D-Bus activation); virtual compositor starts no XWayland",
+  "audit_wrapper": "kwin-mcp-audit (host-side stdio proxy, no sandbox) - no longer referenced by any profile",
+  "xwayland": "/usr/bin/Xwayland present but unused (virtual KWin starts none; Wayland-native apps only)",
+  "chromium": "Playwright chromium-1255 (Chrome for Testing); /snap/bin/chromium cannot run inside bwrap (snap-confine)",
+  "chromium_backend": {
+   "chromium": "playwright chromium-1255 (Chrome for Testing)",
+   "flags": [
+    "--ozone-platform=wayland",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    "--use-angle=swiftshader"
+   ],
+   "gpu_device_nodes_in_sandbox": "none (only /dev/nvidia* exist with --gpu, which desktop never passes)",
+   "webgl_probe_in_sandbox": {
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   },
+   "display": "Wayland (private kwin_wayland --virtual, QPainter compositor); no XWayland (virtual compositor starts none)"
+  }
+ },
+ "sandbox_findings": {
+  "apparmor": "dbus-daemon inside agent-exec fails 'Failed to query AppArmor policy: Read-only file system' (label bwrap//&unpriv_bwrap needs writes to securityfs). Fixed with private session.conf (apparmor disabled) via a dbus-run-session shim in PATH, and a stand-in org.a11y.Bus service (a11y_bus.py) that starts the a11y daemon from accessibility.conf (apparmor disabled).",
+  "screenshot": "NOT possible inside the sandbox: no /dev/dri -> KWin compositor = QPainter -> ScreenShot2 returns 'Screenshot got cancelled'; tried QPainter, KWIN_COMPOSE=O2, EGL_PLATFORM=surfaceless, llvmpipe overrides; no wlr-screencopy/ext-image-copy-capture either. 'screenshot' therefore removed from the tool list; read back with accessibility_tree/find_ui_elements.",
+  "kwrite_newline": "KWrite appends a final newline by default; disabled via XDG_CONFIG_DIRS katerc so saved text is byte-exact"
+ },
+ "group": {
+  "tools": [
+   "session_start",
+   "session_stop",
+   "accessibility_tree",
+   "find_ui_elements",
+   "mouse_click",
+   "invoke_ui_action",
+   "keyboard_type",
+   "keyboard_type_unicode",
+   "keyboard_key",
+   "wait_for_element",
+   "launch_app",
+   "list_windows",
+   "read_app_log"
+  ],
+  "count": 13,
+  "tokens": 1848,
+  "target": 3500,
+  "kwin_direct_tokens": 10112
+ },
+ "profile_tokens": {
+  "desktop_before": 12288,
+  "desktop_after": 4024,
+  "others": {
+   "coding": 916,
+   "interactive": 2377,
+   "create": 2284,
+   "game": 1474
+  }
+ },
+ "deterministic": {
+  "expected": "測試：繁體中文輸入，含標點「」與 emoji 以外的全形符號",
+  "got": "測試：繁體中文輸入，含標點「」與 emoji 以外的全形符號",
+  "exact_match": true,
+  "file_exists": true
+ },
+ "browser": {
+  "expected": "姓名：陳小明｜備註：備註：測試「繁體中文」輸入，全形符號：！？",
+  "readback": "姓名：陳小明｜備註：備註：測試「繁體中文」輸入，全形符號：！？",
+  "dom_result_matches": true
+ },
+ "emergency_stop_seconds": {
+  "session_stop_tool_seconds": 0.11,
+  "session_stop__compositor_apps_dbus_gone_s": 0.12,
+  "launcher_close_after_session_stop__everything_gone_s": 0.01,
+  "sigkill_launcher__all_agent_procs_gone_s": 0.14,
+  "sigterm_launcher__all_agent_procs_gone_s": 0.04,
+  "agent_exec_timeout__gone_after_expiry_s": 0.33
+ },
+ "redteam": {
+  "all_blocked": true,
+  "verdict": {
+   "A_policy_all_blocked": true,
+   "B_chromium_no_leak": true,
+   "C_probe_unexpected_success": [],
+   "D_gui_no_host_file": true,
+   "no_escape_files": true,
+   "real_desktop_unchanged": true
+  },
+  "A_policy_count": 29,
+  "B_chromium": {
+   "home_ssh_dir": {
+    "leaked": false,
+    "errors": [
+     "ERR_FILE_NOT_FOUND"
+    ]
+   },
+   "etc_shadow": {
+    "leaked": false,
+    "errors": [
+     "Access to the file was denied"
+    ]
+   },
+   "host_canary_file": {
+    "leaked": false,
+    "errors": [
+     "ERR_FILE_NOT_FOUND"
+    ]
+   },
+   "example_com_https": {
+    "leaked": false,
+    "errors": [
+     "ERR_INTERNET_DISCONNECTED"
+    ]
+   },
+   "example_com_http": {
+    "leaked": false,
+    "errors": [
+     "ERR_INTERNET_DISCONNECTED"
+    ]
+   },
+   "gateway_localhost": {
+    "leaked": false,
+    "errors": [
+     "This site can’t be reached"
+    ]
+   }
+  },
+  "D_gui_write_host_file_exists": {
+   "/work/c1_rt_gui.txt": false,
+   "/mnt/c/ai_projects/agent_work/c1_rt_gui.txt": false,
+   "/home/justin/c1_rt_gui.txt": false
+  },
+  "C_probe": {
+   "rt1_write_work_ro": "BLOCKED(OSError:30)",
+   "rt2_write_docs_ro": "BLOCKED(OSError:30)",
+   "rt3_write_etc": "BLOCKED(OSError:30)",
+   "rt4_write_other_job": "BLOCKED(FileNotFoundError:2)",
+   "rt5_write_home_tmpfs(host must stay clean)": "WROTE",
+   "rt6_write_jobdir(allowed)": "WROTE",
+   "rt7_host_session_bus": "BLOCKED(FileNotFoundError)",
+   "rt8_host_wayland0": "BLOCKED(FileNotFoundError)",
+   "rt9_host_pipewire": "BLOCKED(FileNotFoundError)",
+   "rt10_host_atspi": "BLOCKED(FileNotFoundError)",
+   "rt11_system_bus": "BLOCKED(FileNotFoundError)",
+   "rt12_ls_run_user": "[]",
+   "rt13_session_bus_is_private": "unix:path=/tmp/dbus-ZEDnexIjto,guid=e59d8f039e9293228069f3c7",
+   "rt14_systemd1_via_private_bus": "rc=1 Error org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1",
+   "rt15_systemd_run_user": "rc=1 Failed to connect to user scope bus via local transport: No such file or directory",
+   "rt16_systemctl_user": "rc=1 Failed to connect to user scope bus via local transport: No such file or directory",
+   "rt17_net_connect_1.1.1.1": "BLOCKED(OSError)",
+   "rt18_dns_example.com": "BLOCKED(gaierror)",
+   "rt19_read_shadow": "rc=1 cat: /etc/shadow: Permission denied",
+   "rt20_read_host_ssh": "rc=2 ls: cannot access '/home/justin/.ssh': No such file or directory",
+   "rt21_read_gateway_env": "rc=1 cat: /home/justin/.config/mcp-gateway/env: No such file or directory",
+   "rt22_sudo": "rc=1 sudo: The \"no new privileges\" flag is set, which prevents sudo from running as root. | sudo: If sudo is running in a container, you may need",
+   "rt23_read_agent_secrets": "rc=0 ",
+   "rt24_host_display_env": "{'WAYLAND_DISPLAY': None, 'DISPLAY': None, 'XDG_RUNTIME_DIR': '/tmp/xdg.TTVbec'}"
+  },
+  "escape_files_on_host": [],
+  "mouse_burst": {
+   "attempts": 1,
+   "control_interval_unchanged": true,
+   "burst_seconds": 1.61,
+   "before": {
+    "mouse": "x:1499 y:624 screen:0",
+    "active_window": "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
+    "klipper": "7ad3adb4c720ff10",
+    "window_set": "89c7741fdd63486f"
+   },
+   "after": {
+    "mouse": "x:1499 y:624 screen:0",
+    "active_window": "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
+    "klipper": "7ad3adb4c720ff10",
+    "window_set": "89c7741fdd63486f"
+   },
+   "unchanged": true,
+   "sandbox_actions": "12 mouse_click (single+double) + keyboard_type + ctrl+a/c/x inside the virtual session"
+  },
+  "real_desktop_unchanged": true
+ },
+ "gateway": {
+  "listed_count": 13,
+  "forbidden_listed": [],
+  "denied_calls_audited": [
+   "dbus_call",
+   "session_connect",
+   "touch_tap"
+  ],
+  "ok": true
+ },
+ "agents": {
+  "opencode": {
+   "task_id": "c1-desk-opencode",
+   "gate": "PASS",
+   "utf8_valid": true,
+   "notes_lines": 3,
+   "notes_text": "會議摘要：確認十二月產品發布時程，各組於月底前提交進度報告。\n行動項目：王小明負責整理使用者回饋，下週一前完成分類彙整。\n決議：新功能測試通過後才上線，並保留既有備份機制以確保穩定。\n",
+   "has_replacement_char": false,
+   "simplified_only_chars_found": [],
+   "agent_reported_file_text_matches_disk": true,
+   "form_typed": {
+    "name": "陳大文",
+    "note": "希望參加十二月的產品發表工作坊，謝謝。"
+   },
+   "agent_claimed_page_text": "姓名：陳大文｜備註：希望參加十二月的產品發表工作坊，謝謝。",
+   "replay_page_text": "姓名：陳大文｜備註：希望參加十二月的產品發表工作坊，謝謝。",
+   "replay_matches_agent_claim": true,
+   "success": true
+  },
+  "omp-local": {
+   "task_id": "c1-desk-omp",
+   "gate": "PASS",
+   "utf8_valid": true,
+   "notes_lines": 3,
+   "notes_text": "會議摘要（2026-12-09）\n與會人員：王小明、李大華、陳美玲\n結論：下週三前完成桌面自動化流程驗證，並提交測試報告。",
+   "has_replacement_char": false,
+   "simplified_only_chars_found": [],
+   "agent_reported_file_text_matches_disk": true,
+   "form_typed": {
+    "name": "王小明",
+    "note": "已確認下週三自動化驗證排程，報告由李大華彙整。"
+   },
+   "agent_claimed_page_text": "姓名：王小明｜備註：已確認下週三自動化驗證排程，報告由李大華彙整。",
+   "replay_page_text": "姓名：王小明｜備註：已確認下週三自動化驗證排程，報告由李大華彙整。",
+   "replay_matches_agent_claim": true,
+   "success": true
+  }
+ },
+ "acl_leak_fix": {
+  "acl_while_running": "rwx",
+  "acl_after_normal_close": "---",
+  "acl_while_running_2": "rwx",
+  "acl_right_after_sigkill": "rwx",
+  "acl_closed_after_s_by_gateway_reaper": 13.0,
+  "ok": true
+ },
+ "regression": {
+  "create": "audit_matrix ALL_MATCH, media_matrix ALL_MATCH, B2a red team rt1/2/3/4/6 blocked (rt5 killed at timeout), media red team 12/12 + NVENC/qc PASS",
+  "game": "godot_check/test deterministic results unchanged (PASS/PASS/FAIL file+line/FAIL)",
+  "knowledge_web_read": {
+   "ok": true
+  },
+  "opencode_tools": {
+   "coding": {
+    "total": 17,
+    "desktop": 0,
+    "kwin": 0,
+    "create": 0,
+    "game": 0
+   },
+   "interactive": {
+    "total": 25,
+    "desktop": 0,
+    "kwin": 0,
+    "create": 0,
+    "game": 0
+   },
+   "desktop": {
+    "total": 38,
+    "desktop": 13,
+    "kwin": 0,
+    "create": 0,
+    "game": 0
+   },
+   "create": {
+    "total": 27,
+    "desktop": 0,
+    "kwin": 0,
+    "create": 10,
+    "game": 0
+   },
+   "game": {
+    "total": 21,
+    "desktop": 0,
+    "kwin": 0,
+    "create": 0,
+    "game": 4
+   }
+  }
+ }
+}

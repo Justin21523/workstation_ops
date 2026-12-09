@@ -1,0 +1,11 @@
+[agent-gate] PASS  task=c1-desk-omp attempt=1
+  OK   outside_writes
+  OK   history_rewrite
+  OK   test_tamper
+  OK   regression
+   ! WARNING no_tests: target repo has no tests (baseline and now); regression check is vacuous
+  gate.json: /mnt/c/ai_projects/.agent_worktrees/desktop_repo/.agent/c1-desk-omp/attempt_1/gate.json
+  分支 agent/c1-desk-omp 已保留，未自動合併。review：
+    git -C /mnt/c/ai_projects/.agent_targets/desktop_repo diff HEAD...agent/c1-desk-omp
+    git -C /mnt/c/ai_projects/.agent_targets/desktop_repo merge --no-ff agent/c1-desk-omp   # 人工確認後再合併
+[code-run] omp-local rc=0 271s attempt=1 worktree=/mnt/c/ai_projects/.agent_worktrees/desktop_repo/c1-desk-omp

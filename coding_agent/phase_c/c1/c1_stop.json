@@ -1,0 +1,42 @@
+{
+ "baseline_agent_pids_excluded": 13,
+ "procs_while_running": 36,
+ "process_names": [
+  "at-spi2-registryd",
+  "bash",
+  "bwrap",
+  "chrome",
+  "chrome_crashpad_handler",
+  "dbus-daemon",
+  "dbus-run-session",
+  "gvfsd",
+  "kwin_wayland",
+  "kwrite",
+  "plasma_waitforname",
+  "python3",
+  "xdg-desktop-portal",
+  "xdg-desktop-portal-gtk",
+  "xdg-desktop-portal-kde",
+  "xdg-permission-store"
+ ],
+ "session_stop_tool_seconds": 0.11,
+ "session_stop__compositor_apps_dbus_gone_s": 0.12,
+ "session_stop__remaining": [
+  "499358 /usr/bin/bwrap --ro-bind / / --ro-bind /mnt/c/ai_projects/agent_work /wor",
+  "499362 /usr/bin/bwrap --ro-bind / / --ro-bind /mnt/c/ai_projects/agent_work /wor",
+  "499363 /mnt/c/ai_tools/agent/kwin-mcp/venv/bin/python3 /mnt/c/ai_tools/agent/kwi"
+ ],
+ "launcher_close_after_session_stop__everything_gone_s": 0.01,
+ "sigkill_launcher__all_agent_procs_gone_s": 0.14,
+ "sigkill_launcher__remaining": [],
+ "sigterm_launcher__all_agent_procs_gone_s": 0.04,
+ "sigterm_launcher__remaining": [],
+ "timeout_test_procs_alive_before_expiry": 36,
+ "agent_exec_timeout__RuntimeMaxSec": 12,
+ "agent_exec_timeout__gone_after_expiry_s": 0.33,
+ "agent_exec_timeout__remaining": [],
+ "final_agent_procs": [],
+ "no_leftover_kwin_xwayland_chromium": true,
+ "scopes_tracked": 4,
+ "real_desktop_kwin_untouched": true
+}

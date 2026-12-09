@@ -1,0 +1,43 @@
+{
+ "baseline_prompt_tokens": 11,
+ "tools_count": {
+  "knowledge": 4,
+  "web-read": 8,
+  "create": 10,
+  "game": 4,
+  "desktop": 13,
+  "kwin": 37
+ },
+ "single": {
+  "knowledge": 916,
+  "web-read": 1662,
+  "create": 1569,
+  "game": 759,
+  "desktop": 1848,
+  "kwin": 10112
+ },
+ "desktop_group_target": 3500,
+ "desktop_profile_BEFORE_knowledge+web-read+kwin_direct": 12288,
+ "desktop_profile_AFTER_knowledge+web-read+desktop_gateway": 4024,
+ "other_profiles": {
+  "coding": 916,
+  "interactive": 2377,
+  "create": 2284,
+  "game": 1474
+ },
+ "desktop_tool_names": [
+  "session_start",
+  "session_stop",
+  "accessibility_tree",
+  "find_ui_elements",
+  "mouse_click",
+  "invoke_ui_action",
+  "keyboard_type",
+  "keyboard_type_unicode",
+  "keyboard_key",
+  "wait_for_element",
+  "launch_app",
+  "list_windows",
+  "read_app_log"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "mcpServers": {
+  "knowledge": {
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_PI_LOCAL}"
+   },
+   "timeout": 180,
+   "description": "mcp-gateway knowledge group (token via env)"
+  },
+  "web-read": {
+   "url": "http://127.0.0.1:8770/mcp/web-read",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_PI_LOCAL}"
+   },
+   "timeout": 180,
+   "description": "mcp-gateway web-read group (token via env)"
+  },
+  "kwin": {
+   "command": "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+   "args": [
+    "--client",
+    "pi-local",
+    "--screenshot-images"
+   ],
+   "timeout": 120,
+   "description": "KDE Wayland desktop automation in an isolated virtual KWin session (kwin-mcp, audited)"
+  }
+ }
+}

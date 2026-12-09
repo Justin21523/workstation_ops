@@ -1,0 +1,201 @@
+#!/usr/bin/python3
+"""desktop_mcp (C1): stdio MCP launcher/proxy for kwin-mcp running ENTIRELY inside the agent-exec sandbox.
+  gateway <-stdio-> desktop_mcp (this file, host side: audit, tool allow-list, launch whitelist, per-job ACL) <-stdio-> sudo agent-exec ... sandbox_inner.sh (kwin-mcp)
+usage: desktop_mcp --client NAME [--job JOB] [--timeout SEC]
+"""
+import fcntl, hashlib, json, os, re, shlex, signal, subprocess, sys, threading, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from desktop_access import reconcile
+CFG = json.load(open(os.path.join(HERE, "desktop.json")))
+WORK = "/mnt/c/ai_projects/agent_work"
+TOOL_OUT = os.environ.get("DESKTOP_MCP_TOOL_OUT", f"{WORK}/tool_out")
+AUDIT_DIR = "/mnt/c/ai_projects/agent_audit"
+ACCESS_DIR = os.path.expanduser("~/.local/state/desktop-mcp/access")
+ALLOW = set(CFG["allow_tools"]); STRIP = set(CFG["strip_params"]); WL = CFG["launch_whitelist"]; PARAMS = CFG["params"]; DESC = CFG.get("desc_override", {})
+
+argv = sys.argv[1:]
+def opt(n, d):
+    return argv[argv.index(n) + 1] if n in argv else d
+CLIENT = re.sub(r"[^a-z0-9-]", "-", opt("--client", "unknown").lower())
+JOB = opt("--job", "main"); TIMEOUT = int(opt("--timeout", "7200"))
+NAME = f"desktop-{CLIENT}-{JOB}"
+if not re.fullmatch(r"[a-z][a-z0-9-]{2,40}", NAME): sys.exit(f"desktop_mcp: bad job dir name {NAME}")
+JD = f"{TOOL_OUT}/{NAME}"
+
+
+def audit(rec):
+    try:
+        os.makedirs(AUDIT_DIR, exist_ok=True)
+        with open(f"{AUDIT_DIR}/desktop_{time.strftime('%Y%m%d')}.jsonl", "a") as f:
+            f.write(json.dumps({"ts": round(time.time(), 3), "client": CLIENT, "via": "desktop_mcp", **rec}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def summarize(v, k=""):
+    if isinstance(v, str):
+        cap = 400 if k == "text" else 120      # typed text is kept longer so a run can be reconstructed from the audit
+        return v if len(v) <= cap else v[:cap - 3] + "..."
+    if isinstance(v, dict): return {kk: summarize(x, kk) for kk, x in list(v.items())[:20]}
+    if isinstance(v, list): return [summarize(x) for x in v[:10]]
+    return v
+
+
+def facl(*a): subprocess.run(["setfacl", *a], check=False, stderr=subprocess.DEVNULL)
+
+
+def access(delta):   # rest state u:agent:---; rwx only while a live launcher uses the dir (pid files, see desktop_access.py)
+    reconcile(NAME, True if delta > 0 else False)
+
+
+# ---------------- request rewriting ----------------
+def deny(reason): raise PermissionError(reason)
+
+
+def rewrite_launch(command):
+    """command string -> hardened command string, or PermissionError."""
+    try: toks = shlex.split(command)
+    except ValueError as e: deny(f"unparsable command: {e}")
+    if not toks: deny("empty command")
+    head = toks[0]
+    key = head if head in WL else next((k for k, v in WL.items() if v["exec"] == head), None)
+    if key is None: deny(f"program '{head}' is not in the launch whitelist ({', '.join(sorted(WL))})")
+    spec = WL[key]; out = []
+    for a in toks[1:]:
+        if a.startswith("-"): deny(f"option '{a}' is not allowed for {key} (fixed safe options are added automatically)")
+        if spec["args"] == "url" and not any(a.startswith(p) for p in spec["url_prefixes"]): deny(f"argument '{a}' is not an allowed URL for {key}")
+        if spec["args"] == "path" and re.search(r"[;&|<>$`\\\"'(){}*?!#~\n\0]", a): deny(f"shell metacharacters are not allowed in path argument '{a[:40]}'")
+        if spec["args"] == "url" and re.search(r"[;|<>$`\\\"'(){}\s\0]", a): deny(f"unsafe characters in URL argument '{a[:40]}'")
+        out.append(a)
+    return shlex.join([spec["exec"], *spec["flags"], *out])
+
+
+def rewrite_call(name, args):
+    if name not in ALLOW: deny(f"tool '{name}' is not available in the desktop group")
+    args = dict(args or {})
+    unknown = sorted(set(args) - set(PARAMS.get(name, [])))
+    if unknown and name in ("launch_app", "session_start"):      # tools that start processes: nothing outside the schema gets through
+        deny(f"unknown parameter(s) {unknown} for {name}; allowed: {PARAMS.get(name, [])}")
+    for k in unknown: args.pop(k)                                 # other tools: extra fields are dropped (kwin-mcp ignored them anyway)
+    for k in STRIP:
+        if k in args and not (k in ("isolate_home",)):
+            if k == "env" and args[k]: deny("'env' is not allowed")
+            args.pop(k, None)
+    args.pop("isolate_home", None)
+    if name == "launch_app":
+        args["command"] = rewrite_launch(args.get("command", ""))
+    if name == "session_start":
+        args["isolate_home"] = True
+        if args.get("app_command"): args["app_command"] = rewrite_launch(args["app_command"])
+    return args
+
+
+def first_sentence(s, n):
+    s = " ".join((s or "").split()); m = re.match(r"(.+?[.。])(\s|$)", s)
+    s = m.group(1) if m else s
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def shrink_schema(sch):
+    if isinstance(sch, dict):
+        sch = {k: shrink_schema(v) for k, v in sch.items() if k not in ("title", "$defs", "additionalProperties") or k == "$defs"}
+        if "description" in sch: sch["description"] = first_sentence(sch["description"], 90)
+        props = sch.get("properties")
+        if isinstance(props, dict):
+            sch["properties"] = {k: v for k, v in props.items() if k not in STRIP}
+            if isinstance(sch.get("required"), list): sch["required"] = [r for r in sch["required"] if r in sch["properties"]]
+        return sch
+    if isinstance(sch, list): return [shrink_schema(x) for x in sch]
+    return sch
+
+
+def rewrite_tools(tools):
+    out = []
+    for t in tools:
+        if t.get("name") not in ALLOW: continue
+        t = dict(t); t["description"] = DESC.get(t["name"]) or first_sentence(t.get("description", ""), 170)
+        if "inputSchema" in t: t["inputSchema"] = shrink_schema(t["inputSchema"])
+        t.pop("outputSchema", None); t.pop("annotations", None); t.pop("title", None)
+        out.append(t)
+    return out
+
+
+# ---------------- process plumbing ----------------
+def prepare_job():
+    if not os.path.isdir(JD):
+        os.makedirs(JD, exist_ok=True); facl("-d", "-m", "u:agent:rwx", JD); facl("-m", "u:agent:---", JD)
+    os.makedirs(f"{JD}/logs", exist_ok=True)
+
+
+prepare_job(); access(+1)
+CMD = ["sudo", "-n", "/usr/local/sbin/agent-exec", "--ro", "--rw-dir", NAME, "--timeout", str(TIMEOUT), "--", "/bin/bash", os.path.join(HERE, "sandbox_inner.sh")]
+srv = subprocess.Popen(CMD, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=sys.stderr, bufsize=0)
+out_lock = threading.Lock(); srv_lock = threading.Lock()
+pending = {}      # client request id -> (method, tool, args, t0, decision)
+done = threading.Event()
+
+
+def to_client(obj):
+    with out_lock:
+        sys.stdout.write(json.dumps(obj, ensure_ascii=False) + "\n"); sys.stdout.flush()
+
+
+def to_server(obj):
+    with srv_lock:
+        srv.stdin.write((json.dumps(obj, ensure_ascii=False) + "\n").encode()); srv.stdin.flush()
+
+
+def text_of(resp):
+    return "\n".join(c.get("text", "") for c in (resp.get("result") or {}).get("content", []) if c.get("type") == "text")
+
+
+def server_reader():
+    for line in iter(srv.stdout.readline, b""):
+        try: msg = json.loads(line)
+        except ValueError: continue
+        meta = pending.pop(msg.get("id"), None) if "id" in msg and ("result" in msg or "error" in msg) else None
+        if meta and meta[0] == "tools/list" and "result" in msg:
+            msg["result"]["tools"] = rewrite_tools(msg["result"].get("tools", []))
+        elif meta and meta[0] == "tools/call":
+            err = "error" in msg or bool((msg.get("result") or {}).get("isError"))
+            audit({"tool": meta[1], "args": summarize(meta[2]), "ok": not err, "decision": "allow", "error": (text_of(msg)[:200] if err else None),
+                   "duration_s": round(time.time() - meta[3], 3)})
+        to_client(msg)
+    done.set()
+
+
+def shutdown(*_):
+    t0 = time.time()
+    try:
+        if srv.poll() is None:
+            srv.terminate()      # sudo relays SIGTERM to agent-exec -> systemd-run scope -> bwrap (pid-namespace init dies => everything dies)
+            try: srv.wait(5)
+            except subprocess.TimeoutExpired: srv.kill()
+    finally:
+        access(-1)
+        audit({"tool": "_backend_exit", "ok": True, "decision": "allow", "duration_s": round(time.time() - t0, 3)})
+    os._exit(0)
+
+
+for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP): signal.signal(s, shutdown)
+threading.Thread(target=server_reader, daemon=True).start()
+for line in sys.stdin:
+    try: msg = json.loads(line)
+    except ValueError: continue
+    mid = msg.get("id"); method = msg.get("method")
+    if method == "tools/call" and mid is not None:
+        p = msg.get("params") or {}; name = p.get("name", "?"); a = p.get("arguments") or {}
+        try:
+            p["arguments"] = rewrite_call(name, a); msg["params"] = p
+            pending[mid] = ("tools/call", name, a, time.time())
+        except PermissionError as e:
+            audit({"tool": name, "args": summarize(a), "ok": False, "decision": "DENIED", "error": str(e)[:200], "duration_s": 0})
+            to_client({"jsonrpc": "2.0", "id": mid, "result": {"resultType": "complete", "content": [{"type": "text", "text": f"DENIED by desktop gateway: {e}"}], "isError": True}})
+            continue
+    elif method == "tools/list" and mid is not None:
+        pending[mid] = ("tools/list",)
+    try: to_server(msg)
+    except (BrokenPipeError, OSError): break
+shutdown()

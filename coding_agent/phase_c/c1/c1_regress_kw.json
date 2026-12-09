@@ -1,0 +1,28 @@
+{
+ "knowledge_tools": [
+  "rag_search",
+  "rag_keyword",
+  "rag_get",
+  "rag_status"
+ ],
+ "knowledge_call": {
+  "tool": "rag_search",
+  "is_error": false,
+  "text": "{\"mode\": \"gpu\", \"rerank_applied\": true, \"results\": [{\"chunk_id\": \"d0acea4521c8445092c9\", \"file_path\": \"/mnt/c/ai_projects/workstation_ops/m15/M15_closure.md\", \"title\": \"## 已知限制\", \"domain\": \"project_do"
+ },
+ "web_read_tools": [
+  "browser_close",
+  "browser_find",
+  "browser_navigate",
+  "browser_navigate_back",
+  "browser_take_screenshot",
+  "browser_snapshot",
+  "browser_tabs",
+  "browser_wait_for"
+ ],
+ "web_read_navigate": {
+  "is_error": false,
+  "has_example_domain": true
+ },
+ "ok": true
+}

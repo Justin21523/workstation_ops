@@ -1,0 +1,4 @@
+#!/bin/bash
+# C1: shim in front of /usr/bin/dbus-run-session (kwin-mcp calls it by name). Inside agent-exec the bus daemon cannot query AppArmor
+# (read-only /sys), so use a private session config with apparmor mediation disabled. Only used inside the sandbox.
+exec /usr/bin/dbus-run-session --config-file=/mnt/c/ai_tools/mcp-desktop/session.conf "$@"

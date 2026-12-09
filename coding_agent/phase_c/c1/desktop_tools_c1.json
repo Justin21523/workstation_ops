@@ -1,0 +1,343 @@
+[
+ {
+  "description": "Start an isolated KWin Wayland session, optionally launching an app.",
+  "inputSchema": {
+   "properties": {
+    "app_command": {
+     "default": "",
+     "description": "Command to launch (e.g.",
+     "type": "string"
+    },
+    "screen_width": {
+     "default": 1920,
+     "description": "Virtual screen width in pixels (positive).",
+     "minimum": 1,
+     "type": "integer"
+    },
+    "screen_height": {
+     "default": 1080,
+     "description": "Virtual screen height in pixels (positive).",
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "name": "session_start"
+ },
+ {
+  "description": "Stop the current session and clean up.",
+  "inputSchema": {
+   "properties": {},
+   "type": "object"
+  },
+  "name": "session_stop"
+ },
+ {
+  "description": "Get the accessibility tree of apps in the isolated session.",
+  "inputSchema": {
+   "properties": {
+    "app_name": {
+     "default": "",
+     "description": "Filter to a specific app name (empty string = all apps).",
+     "type": "string"
+    },
+    "max_depth": {
+     "default": 15,
+     "description": "Maximum tree traversal depth.",
+     "type": "integer"
+    },
+    "role": {
+     "default": "",
+     "description": "Filter to elements with this role (e.g.",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "name": "accessibility_tree"
+ },
+ {
+  "description": "Find UI elements matching a search query and/or required AT-SPI2 states.",
+  "inputSchema": {
+   "properties": {
+    "query": {
+     "description": "Search text (case-insensitive, matches names/roles/descriptions).",
+     "type": "string"
+    },
+    "app_name": {
+     "default": "",
+     "description": "Filter to a specific app name (empty string = all apps).",
+     "type": "string"
+    },
+    "states": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Filter by AT-SPI2 states (e.g."
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "find_ui_elements"
+ },
+ {
+  "description": "Click at coordinates in the isolated session.",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "description": "X coordinate in global logical screen pixels.",
+     "type": "integer"
+    },
+    "y": {
+     "description": "Y coordinate in global logical screen pixels.",
+     "type": "integer"
+    },
+    "button": {
+     "default": "left",
+     "description": "Mouse button: \"left\", \"right\", or \"middle\".",
+     "type": "string"
+    },
+    "double": {
+     "default": false,
+     "description": "If true, double-click.",
+     "type": "boolean"
+    },
+    "triple": {
+     "default": false,
+     "description": "If true, triple-click (overrides double).",
+     "type": "boolean"
+    },
+    "modifiers": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Modifier keys to hold during click (e.g."
+    },
+    "hold_ms": {
+     "default": 0,
+     "description": "Duration to hold button pressed before release (ms, for long-press).",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ],
+   "type": "object"
+  },
+  "name": "mouse_click"
+ },
+ {
+  "description": "Invoke a native AT-SPI action without pointer coordinates.",
+  "inputSchema": {
+   "properties": {
+    "query": {
+     "description": "Element name, role or description to match.",
+     "type": "string"
+    },
+    "action_name": {
+     "description": "Exact AT-SPI action name, for example \"Press\".",
+     "type": "string"
+    },
+    "app_name": {
+     "default": "",
+     "description": "Optional application-name filter.",
+     "type": "string"
+    },
+    "exact_name": {
+     "default": false,
+     "description": "Match the query against element names only, equal after case-folding and collapsing white…",
+     "type": "boolean"
+    },
+    "fallback_action_names": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Further action names an element may expose instead of action_name, for example [\"click\"]."
+    },
+    "spoken_name": {
+     "default": false,
+     "description": "Deterministic accessible-name matching for spoken labels, against element names only: ign…",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "query",
+    "action_name"
+   ],
+   "type": "object"
+  },
+  "name": "invoke_ui_action"
+ },
+ {
+  "description": "Type text into the currently focused element with individual key presses.",
+  "inputSchema": {
+   "properties": {
+    "text": {
+     "description": "Text to type on a US QWERTY layout (letters, digits, punctuation, space, tab, newline).",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "type": "object"
+  },
+  "name": "keyboard_type"
+ },
+ {
+  "description": "Type arbitrary Unicode text including non-ASCII characters.",
+  "inputSchema": {
+   "properties": {
+    "text": {
+     "description": "Unicode text to type (supports any script: Korean, CJK, emoji, etc.).",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "type": "object"
+  },
+  "name": "keyboard_type_unicode"
+ },
+ {
+  "description": "Press and release a key or key combination.",
+  "inputSchema": {
+   "properties": {
+    "key": {
+     "description": "Key or combination to press (e.g.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key"
+   ],
+   "type": "object"
+  },
+  "name": "keyboard_key"
+ },
+ {
+  "description": "Wait for a UI element matching query and/or states to appear.",
+  "inputSchema": {
+   "properties": {
+    "query": {
+     "description": "Search text (case-insensitive, matches names/roles/descriptions).",
+     "type": "string"
+    },
+    "app_name": {
+     "default": "",
+     "description": "Filter to a specific app name (empty string = all apps).",
+     "type": "string"
+    },
+    "timeout_ms": {
+     "default": 5000,
+     "description": "Maximum wait time in milliseconds.",
+     "type": "integer"
+    },
+    "poll_interval_ms": {
+     "default": 200,
+     "description": "Polling interval in milliseconds.",
+     "type": "integer"
+    },
+    "expected_states": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Wait until elements also have these AT-SPI2 states (e.g."
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "wait_for_element"
+ },
+ {
+  "description": "Launch an app in the virtual session. Only chromium, kwrite, kate are allowed; pass just the program and a file path or URL (no --options: safe ones are added automatically). Chromium opens file:// URLs.",
+  "inputSchema": {
+   "properties": {
+    "command": {
+     "description": "Command to launch (e.g.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "command"
+   ],
+   "type": "object"
+  },
+  "name": "launch_app"
+ },
+ {
+  "description": "List accessible application windows in the isolated session.",
+  "inputSchema": {
+   "properties": {},
+   "type": "object"
+  },
+  "name": "list_windows"
+ },
+ {
+  "description": "Read stdout/stderr output of a launched app.",
+  "inputSchema": {
+   "properties": {
+    "pid": {
+     "description": "PID of the app (returned by launch_app or session_start).",
+     "type": "integer"
+    },
+    "last_n_lines": {
+     "default": 50,
+     "description": "Number of trailing lines to return (0 = all output).",
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "pid"
+   ],
+   "type": "object"
+  },
+  "name": "read_app_log"
+ }
+]
