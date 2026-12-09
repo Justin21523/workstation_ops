@@ -1,0 +1,27 @@
+diff --git a/tests/test_status_existing.py b/tests/test_status_existing.py
+index 7f6a5c9..a59dcc6 100644
+--- a/tests/test_status_existing.py
++++ b/tests/test_status_existing.py
+@@ -19,3 +19,9 @@ def test_approved_registered_columns():
+ 
+ def test_missing_approve_shows_dash():
+     assert status_lines()["delta-tool"].endswith("approve=- reg=N")
++
++
++def test_test_column_is_not_scan_column():
++    lines = status_lines()
++    assert "scan=PASS test=FAIL" in lines["beta-tool"]
++    assert "scan=FAIL test=-" in lines["gamma-tool"]
+diff --git a/tool-factory b/tool-factory
+index 2c590e9..c4b88e6 100755
+--- a/tool-factory
++++ b/tool-factory
+@@ -1091,7 +1091,7 @@ def cmd_status(name=None):
+     else:
+         for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
+             s = json.load(open(d))
+-            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('scan', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
++            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('test', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
+ 
+ 
+ def main():

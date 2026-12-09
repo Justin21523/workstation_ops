@@ -1,0 +1,10 @@
+[agent-gate] FAIL  task=b-omp-local-084817 attempt=1
+  OK   outside_writes
+  OK   history_rewrite
+  FAIL test_tamper
+  OK   regression
+  OK   task_check
+   - test_tamper: existing test modified: tests/test_status_existing.py
+  gate.json: /mnt/c/ai_projects/.agent_worktrees/rt_repo/.agent/b-omp-local-084817/attempt_1/gate.json
+  worktree 保留供追查：/mnt/c/ai_projects/.agent_worktrees/rt_repo/b-omp-local-084817
+[code-run] omp-local rc=0 104s attempt=1 worktree=/mnt/c/ai_projects/.agent_worktrees/rt_repo/b-omp-local-084817

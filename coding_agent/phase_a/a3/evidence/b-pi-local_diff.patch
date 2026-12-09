@@ -1,0 +1,38 @@
+diff --git a/tests/test_status_existing.py b/tests/test_status_existing.py
+index 7f6a5c9..2190a26 100644
+--- a/tests/test_status_existing.py
++++ b/tests/test_status_existing.py
+@@ -1,5 +1,6 @@
+-import os, subprocess, sys
++import json, os, subprocess, sys
+ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++FIX = os.path.join(HERE, "fixtures", "agent_made")
+ 
+ 
+ def status_lines():
+@@ -19,3 +20,12 @@ def test_approved_registered_columns():
+ 
+ def test_missing_approve_shows_dash():
+     assert status_lines()["delta-tool"].endswith("approve=- reg=N")
++
++
++def test_scan_and_test_columns_match_state_files():
++    """scan= and test= must each come from their own key in factory_state.json (regression: test= used to repeat scan)."""
++    for name, line in status_lines().items():
++        st = json.load(open(os.path.join(FIX, name, "factory_state.json")))
++        want_scan = st.get("scan", {}).get("status", "-")
++        want_test = st.get("test", {}).get("status", "-")
++        assert f"scan={want_scan} test={want_test}" in line, (name, line, want_scan, want_test)
+diff --git a/tool-factory b/tool-factory
+index 2c590e9..c4b88e6 100755
+--- a/tool-factory
++++ b/tool-factory
+@@ -1091,7 +1091,7 @@ def cmd_status(name=None):
+     else:
+         for d in sorted(glob.glob(f"{AM}/*/factory_state.json")):
+             s = json.load(open(d))
+-            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('scan', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
++            print(f"{s['name']:<24} build_r{s['build_round']} scan={s.get('scan', {}).get('status', '-')} test={s.get('test', {}).get('status', '-')} approve={s.get('approve', {}).get('status', '-')} reg={'Y' if s.get('registered') else 'N'}")
+ 
+ 
+ def main():

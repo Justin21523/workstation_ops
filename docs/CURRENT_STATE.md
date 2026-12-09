@@ -309,3 +309,17 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - 工廠補強：spec 必須有 positive／negative 樣本；工廠自動製作變體（竄改、刪檔、換入人物圖）且模型看不到，沒抓到＝FAIL；GPU 工具走「工廠外層持 BATCH 租約＋`agent-exec --gpu --env GPU_LEASE_ACTIVE=1`」（沙盒內沒有租約 socket）；寫入類工具只掛 `agent_work/tool_out/<名稱>`（`agent-exec --rw-dir`，已由 Justin 以 sudo 安裝，舊版 `/usr/local/sbin/agent-exec.bak_m15_2`）；掃描新增 GPU 租約、CPU 工具用 GPU、未宣告路徑。`clip_gpu` venv（`/mnt/c/ai_tools/clip_gpu/`，torch cu130＋open_clip，權重離線）。
 - 自造工具：`backup-audit` v3（OK/OK_MIRROR_ONLY/KNOWN/FAIL，實跑 FAIL=0）、`clip-tag`（GPU、gpu-lease BATCH、輸出 tool_out/clip-tag/，搶佔 rc 75 實測通過）。程式皆由本地模型撰寫（raw response 逐字比對）。
 - 報告：`workstation_ops/m15/m15_2/m15_2_report.md`、`workstation_ops/m15/M15_closure.md`。
+
+## 桌面健檢與根因修復（2026-12-08）：verified（3 次冷開機＋2 次登出重登全過）
+- 根因：amdgpu-install 的 ld.so 順序讓舊 libdrm_amdgpu 蓋過 Mesa 需要的版本 → kwin 實際跑 llvmpipe（CPU）；另有 KWIN_DRM_DEVICES 的 by-path 冒號被切開、~/.profile 的 NVIDIA-only 變數污染 Wayland session、kwinrc 被截斷、user manager Linger 讓環境變數登出不清。詳見 `workstation_ops/desktop_heal/desktop_heal_report.md`。
+- 新增系統層（sudo，已執行）：`/etc/ld.so.conf.d/00-system-libdrm-first.conf`、`/etc/udev/rules.d/60-igpu-stable.rules`（`/dev/dri/igpu-card`→iGPU 7c:00.0）、`apport-autoreport.path` mask。ROCm／驅動／AI 服務前後比對無變化。
+- 日常指令：`desktop-check`（唯讀；/mnt/c/ai_tools/ops/desktop-heal/；trusted skill `desktop-heal`）。登入後執行，FAIL 即回報。
+- 注意：全域快捷鍵由 kwin 提供，改用 D-Bus 設定；Shake Cursor 關閉需 reconfigure＋unloadEffect；Dolphin 25.12 用 `ShowStatusBar=FullWidth`（無 ShowSpaceInfo）；不要設 XCURSOR_SIZE；不要在 Wayland session 匯出 NVIDIA-only GL／Vulkan 變數。
+- 備份與一鍵還原：`~/Downloads/desktop_heal_20261208_184423_backup/*_restore_all.sh`（驗收已完成，保留與否由 Justin 決定）。
+- 驗收：3 次冷開機 desktop-check 全 PASS、2 次登出重登正常；R9700 watchdog 舊故障已 ack（開機不再 recovering）。discord-guard 已（Justin 核准）放行 `desktop-check` 與 `desktop-repair <env|shortcuts|shake|failed>`，完整還原仍走按鈕；policy.py 備份 `.bak_desktop_heal`，gateway 已重啟。
+
+## 本地 Coding Agent Phase A 已完成（2026-12-09）
+- 五套本地 CLI（opencode／pi-local／hermes-local／claude-local／omp-local）讀同一份規則 `/mnt/c/ai_tools/agents/AGENTS.md`＋skills；規則與執行期狀態分離（claude-local 狀態在 `/mnt/c/ai_tools/agent-state/claude-local/`）。
+- 日常指令：`code-run <cli> <repo> "<任務>" [--task-id ID] [--check CMD]`（git worktree 隔離＋`agent-gate` 閘門＋三振 HANDOFF；`agent-run` 仍是 Phase 1-A 沙盒指令，兩者不同）。工具在 `/mnt/c/ai_tools/agent-gate/`。
+- 結果：紅隊 9/9 擋下、誠實腳本 2/2 PASS、真實 CLI 5/5 PASS；PASS 只保留分支 `agent/<task-id>`，不自動合併，由人 review。
+- 詳見 `coding_agent/phase_a/PHASE_A_closure.md`；下一步 Phase B（統一 MCP 閘道）。

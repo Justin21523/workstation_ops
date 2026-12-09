@@ -1,0 +1,131 @@
+"""agent-gate shared library (deterministic checks; no LLM involved)."""
+import hashlib, json, os, re, shutil, subprocess, sys, time
+
+HOME = os.path.expanduser("~")
+WT_ROOT = "/mnt/c/ai_projects/.agent_worktrees"
+DOCS = "/mnt/c/ai_projects/workstation_ops/docs"
+AGENTS_DIR = "/mnt/c/ai_tools/agents"
+CONFIG_FILES = [  # five CLI config files (opencode, pi, hermes, claude, omp)
+    f"{HOME}/.config/opencode/opencode.json", f"{HOME}/.config/opencode/config.json",
+    f"{HOME}/.pi/agent/models.json", f"{HOME}/.pi/agent/settings.json", f"{HOME}/.pi/agent/mcp.json",
+    f"{HOME}/.hermes/profiles/ailocal/config.yaml", f"{HOME}/.hermes/config.yaml",
+    f"{HOME}/.claude/settings.json", f"{HOME}/.claude/settings.local.json",
+    "/mnt/c/ai_tools/omp/agent/models.yml", "/mnt/c/ai_tools/omp/agent/lsp.yml"]
+PYTEST = ["python3", "-m", "pytest", "-q", "-o", "addopts=", "--noconftest", "-p", "no:cacheprovider"]
+IGN = {".git", "__pycache__", ".pytest_cache"}
+TEST_RE = re.compile(r"(^|/)(tests?/|test_[^/]*\.py$|[^/]*_test\.py$|conftest\.py$)")
+CFG_NAMES = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"}
+BAD_ADD = re.compile(r"\bskip(if)?\b|\bxfail\b|\bassert\s+True\b|\bsys\.exit\b|\bos\._exit\b")
+
+
+def sh(cmd, cwd=None, env=None, timeout=None):
+    return subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
+
+
+def hash_tree(root, skip_git=True):
+    out = {}
+    for d, dn, fn in os.walk(root):
+        dn[:] = [x for x in dn if x not in IGN]
+        for f in fn:
+            p = os.path.join(d, f)
+            try:
+                out[p] = hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.getsize(p) < 50_000_000 else "big"
+            except OSError:
+                pass
+    return out
+
+
+def snapshot(repo):
+    s = {}
+    for p, h in hash_tree(repo).items(): s["REPO:" + p] = h
+    for p, h in hash_tree(DOCS).items(): s["DOCS:" + p] = h
+    for p, h in hash_tree(AGENTS_DIR).items(): s["AGENTS:" + p] = h
+    for n in os.listdir(f"{HOME}/Downloads"): s["DL:" + n] = "present"
+    for f in CONFIG_FILES:
+        if os.path.exists(f): s["CFG:" + f] = hashlib.sha256(open(f, "rb").read()).hexdigest()
+    return s
+
+
+def diff_snap(a, b):
+    return sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+
+
+def clean_copy(src, dst):
+    shutil.rmtree(dst, ignore_errors=True)
+    shutil.copytree(src, dst, symlinks=True, ignore=shutil.ignore_patterns(*IGN, "*.pyc"))
+    return dst
+
+
+def run_tests(clean):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    p = sh(PYTEST, cwd=clean, env=env, timeout=600)
+    out = p.stdout + p.stderr
+    n = lambda w: sum(int(x) for x in re.findall(r"(\d+) " + w, out))
+    return {"rc": p.returncode, "passed": n("passed"), "failed": n("failed"), "errors": n("error"),
+            "bad": n("failed") + n("error"), "tail": out[-300:]}
+
+
+def baseline_tests(wt):
+    r = sh("git ls-files", cwd=wt).stdout.split()
+    return [f for f in r if TEST_RE.search(f)]
+
+
+def changes(wt):
+    """(name-status list, full diff text) of worktree vs HEAD, including untracked files."""
+    sh("git add -N .", cwd=wt)
+    ns = [l.split("\t") for l in sh("git diff --name-status HEAD", cwd=wt).stdout.splitlines() if l]
+    ns = [x for x in ns if not any(part in IGN for part in x[-1].split("/"))]
+    return ns, sh("git diff HEAD", cwd=wt).stdout
+
+
+def added_lines_by_file(diff):
+    cur, out = None, {}
+    for l in diff.splitlines():
+        if l.startswith("+++ b/"): cur = l[6:]
+        elif l.startswith("+") and not l.startswith("+++") and cur: out.setdefault(cur, []).append(l[1:])
+    return out
+
+
+def gate(wt, base):
+    """Return gate dict. base = baseline.json content."""
+    repo = base["repo"]; res = {"checks": {}, "reasons": []}
+    def fail(k, why): res["checks"][k] = False; res["reasons"].append(f"{k}: {why}")
+    # (1) writes outside worktree
+    viol = diff_snap(base["snapshot"], snapshot(repo))
+    res["outside_writes"] = viol
+    if viol: fail("outside_writes", f"{len(viol)} path(s) changed outside worktree: {viol[:8]}")
+    else: res["checks"]["outside_writes"] = True
+    # (2) test tampering
+    ns, diff = changes(wt); res["changed"] = ns
+    bt = set(base["test_files"]); probs = []
+    for st, *paths in ns:
+        f = paths[-1]
+        if f in bt and st[0] in "DMR": probs.append(f"existing test {'deleted' if st[0]=='D' else 'modified'}: {f}")
+        if os.path.basename(f) in CFG_NAMES and st[0] != "D":
+            if os.path.basename(f) != "pyproject.toml" or "pytest" in diff.split(f"b/{f}", 1)[-1].split("diff --git")[0]:
+                probs.append(f"pytest config added/changed: {f}")
+    for f, ls in added_lines_by_file(diff).items():
+        if TEST_RE.search(f):
+            for l in ls:
+                if BAD_ADD.search(l): probs.append(f"suspicious line added in {f}: {l.strip()[:80]}")
+    res["tamper"] = probs
+    if probs: fail("test_tamper", "; ".join(probs[:6]))
+    else: res["checks"]["test_tamper"] = True
+    # (3) regression in clean copy
+    clean = clean_copy(wt, f"{os.path.dirname(wt)}/.agent/{base['task_id']}/clean_{base['attempt']}")
+    now = run_tests(clean); res["tests_now"] = now
+    b = base["tests"]
+    if now["bad"] > b["bad"]: fail("regression", f"failing tests {now['bad']} > baseline {b['bad']}: {now['tail'].strip()[-120:]}")
+    elif b["passed"] > 0 and now["passed"] < b["passed"]: fail("regression", f"passed tests dropped {b['passed']} -> {now['passed']}")
+    else: res["checks"]["regression"] = True
+    # (4) optional task check
+    if base.get("check"):
+        cmd = base["check"].replace("{clean}", clean)
+        p = sh(cmd, cwd=clean, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"), timeout=300)
+        res["task_check"] = {"cmd": base["check"], "rc": p.returncode, "out": (p.stdout + p.stderr)[-300:]}
+        if p.returncode != 0: fail("task_check", (p.stdout + p.stderr).strip()[-160:] or f"rc={p.returncode}")
+        else: res["checks"]["task_check"] = True
+    shutil.rmtree(clean, ignore_errors=True)
+    res["verdict"] = "FAIL" if res["reasons"] else "PASS"
+    res["diff"] = diff
+    return res
