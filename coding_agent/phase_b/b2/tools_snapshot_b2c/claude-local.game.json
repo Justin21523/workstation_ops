@@ -1,0 +1,18 @@
+{
+ "mcpServers": {
+  "knowledge": {
+   "type": "http",
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_CLAUDE_LOCAL}"
+   }
+  },
+  "game": {
+   "type": "http",
+   "url": "http://127.0.0.1:8770/mcp/game",
+   "headers": {
+    "Authorization": "Bearer ${MCP_GW_TOKEN_CLAUDE_LOCAL}"
+   }
+  }
+ }
+}

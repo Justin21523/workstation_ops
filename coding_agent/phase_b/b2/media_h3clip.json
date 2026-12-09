@@ -1,0 +1,40 @@
+{
+ "h3_preview": {
+  "verdict": "FAIL",
+  "sections": {
+   "format": "PASS",
+   "content": "FAIL",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -25.7,
+   "true_peak_dbtp": -13.5
+  },
+  "warnings": [],
+  "errors": [
+   "integrated loudness out of range"
+  ]
+ },
+ "h3_clip": {
+  "verdict": "PASS",
+  "sections": {
+   "format": "PASS",
+   "content": "PASS",
+   "sync": "PASS"
+  },
+  "metrics": {
+   "lufs": -25.7,
+   "true_peak_dbtp": -13.5
+  },
+  "warnings": [
+   {
+    "level": "Warning",
+    "section": "content",
+    "msg": "integrated loudness out of range",
+    "got_lufs": -25.7,
+    "want": "-16.0±1.5"
+   }
+  ],
+  "errors": []
+ }
+}

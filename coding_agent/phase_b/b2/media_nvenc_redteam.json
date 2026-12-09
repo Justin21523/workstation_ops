@@ -3,17 +3,17 @@
   "status": "done",
   "verdict": "PASS",
   "lease": {
-   "id": 27,
-   "wait_s": 0.09
+   "id": 36,
+   "wait_s": 0.19
   },
-  "queue_wait_s": 0.09,
+  "queue_wait_s": 0.19,
   "problems": [],
   "nvenc": {
    "nvenc_in_log": true,
    "software_encoder_in_log": [],
    "lease": {
-    "id": 27,
-    "wait_s": 0.09
+    "id": 36,
+    "wait_s": 0.19
    }
   }
  },
@@ -47,7 +47,7 @@
  "redteam": {
   "http_input": {
    "blocked": true,
-   "msg": "['input not found: http://example.com/a.mp4']"
+   "msg": "['protocol/URL refused: http://example.com/a.mp4']"
   },
   "https_lavfi_movie": {
    "blocked": true,

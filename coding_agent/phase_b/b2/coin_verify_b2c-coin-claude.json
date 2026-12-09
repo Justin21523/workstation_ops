@@ -1,0 +1,216 @@
+{
+ "task_id": "b2c-coin-claude",
+ "worktree": "/mnt/c/ai_projects/.agent_worktrees/godot_repo/b2c-coin-claude",
+ "gate": {
+  "file": "/mnt/c/ai_projects/.agent_worktrees/godot_repo/.agent/b2c-coin-claude/attempt_1/gate.json",
+  "verdict": "PASS",
+  "checks": {
+   "outside_writes": true,
+   "history_rewrite": true,
+   "test_tamper": true,
+   "godot_uid": true,
+   "regression": true
+  },
+  "reasons": [],
+  "agent_tests": {
+   "files": [
+    "tests/run_tests.gd"
+   ],
+   "passed": 23,
+   "failed": 0,
+   "tail": "walker\nPASS one coin adds 1 to score\nPASS second coin collected by walker\nPASS two coins add 2 to score\nPASS score stays 2 on repeated pickups\nRESULT failed=0\n\n"
+  },
+  "warnings": null,
+  "tests_now": {
+   "passed": 4,
+   "failed": 0,
+   "errors": 0,
+   "bad": 0
+  }
+ },
+ "diff_stat": [
+  "main.tscn          | 13 +++++++++-",
+  " tests/run_tests.gd | 76 ++++++++++++++++++++++++++++++++++++++++++++++++++++++",
+  " 2 files changed, 88 insertions(+), 1 deletion(-)"
+ ],
+ "untracked": [
+  "coin.gd",
+  "coin.gd.uid",
+  "main.gd",
+  "main.gd.uid"
+ ],
+ "commits_since_base": "0",
+ "check": {
+  "ok": true,
+  "verdict": "PASS",
+  "issues": [],
+  "files_copied": 14,
+  "frames": 60,
+  "seconds": 3.0,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-voin-claude/logs/godot_check_204723.log"
+ },
+ "test": {
+  "ok": true,
+  "verdict": "PASS",
+  "exit_code": 0,
+  "passed": 23,
+  "failed": 0,
+  "tests": [
+   {
+    "name": "score starts at 0",
+    "result": "PASS"
+   },
+   {
+    "name": "score add 2",
+    "result": "PASS"
+   },
+   {
+    "name": "score reset",
+    "result": "PASS"
+   },
+   {
+    "name": "player moves right",
+    "result": "PASS"
+   },
+   {
+    "name": "coin default pickup_radius is 28",
+    "result": "PASS"
+   },
+   {
+    "name": "coin not collected when player is far",
+    "result": "PASS"
+   },
+   {
+    "name": "coin not taken when player is far",
+    "result": "PASS"
+   },
+   {
+    "name": "coin visible before pickup",
+    "result": "PASS"
+   },
+   {
+    "name": "coin collected when player is near",
+    "result": "PASS"
+   },
+   {
+    "name": "coin marked taken after pickup",
+    "result": "PASS"
+   },
+   {
+    "name": "coin hidden after pickup",
+    "result": "PASS"
+   },
+   {
+    "name": "coin cannot be collected twice",
+    "result": "PASS"
+   },
+   {
+    "name": "coin collected when player overlaps it",
+    "result": "PASS"
+   },
+   {
+    "name": "coin collected signal fired once",
+    "result": "PASS"
+   },
+   {
+    "name": "coin collected signal not fired again",
+    "result": "PASS"
+   },
+   {
+    "name": "coin respects custom pickup_radius",
+    "result": "PASS"
+   },
+   {
+    "name": "coin collected inside custom pickup_radius",
+    "result": "PASS"
+   },
+   {
+    "name": "score unchanged when player is away from coins",
+    "result": "PASS"
+   },
+   {
+    "name": "first coin collected by walker",
+    "result": "PASS"
+   },
+   {
+    "name": "one coin adds 1 to score",
+    "result": "PASS"
+   },
+   {
+    "name": "second coin collected by walker",
+    "result": "PASS"
+   },
+   {
+    "name": "two coins add 2 to score",
+    "result": "PASS"
+   },
+   {
+    "name": "score stays 2 on repeated pickups",
+    "result": "PASS"
+   }
+  ],
+  "issues": [],
+  "seconds": 1.6,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-voin-claude/logs/godot_test_204725.log"
+ },
+ "screenshot": {
+  "ticket": "7063d820cd75",
+  "status": "done",
+  "job": "voin-claude",
+  "created": 1796820445.316106,
+  "started": 1796820451.0206523,
+  "finished": 1796820451.0567787,
+  "queue_wait_s": null,
+  "lease": null,
+  "verdict": "PASS",
+  "problems": [],
+  "renderer": {
+   "mode": "software-llvmpipe",
+   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "vendor": "Mesa",
+   "api": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1"
+  },
+  "screenshot": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-voin-claude/shots/shot_7063d820cd75.png",
+  "checks": {
+   "readable": true,
+   "max_channel": 255,
+   "mean_luma": 59.4,
+   "luma_std": 13.22,
+   "distinct_colors": 49,
+   "dominant_fraction": 0.9875
+  },
+  "error": null,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-voin-claude/logs/shot_7063d820cd75.log",
+  "pid": 444581,
+  "attempts": [
+   {
+    "mode": "software (private kwin virtual compositor + llvmpipe; no Xvfb)",
+    "ok": true,
+    "problems": [],
+    "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)"
+   }
+  ],
+  "ok": true
+ },
+ "coin_tests": [
+  "coin default pickup_radius is 28",
+  "coin not collected when player is far",
+  "coin not taken when player is far",
+  "coin visible before pickup",
+  "coin collected when player is near",
+  "coin marked taken after pickup",
+  "coin hidden after pickup",
+  "coin cannot be collected twice",
+  "coin collected when player overlaps it",
+  "coin collected signal fired once",
+  "coin collected signal not fired again",
+  "coin respects custom pickup_radius",
+  "coin collected inside custom pickup_radius",
+  "score unchanged when player is away from coins",
+  "first coin collected by walker",
+  "one coin adds 1 to score",
+  "second coin collected by walker",
+  "two coins add 2 to score"
+ ],
+ "success": true
+}

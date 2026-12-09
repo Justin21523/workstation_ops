@@ -1,0 +1,133 @@
+{
+ "tools": [
+  "godot_check",
+  "godot_test",
+  "godot_screenshot",
+  "godot_log"
+ ],
+ "check_ok": {
+  "ok": true,
+  "verdict": "PASS",
+  "issues": [],
+  "files_copied": 9,
+  "frames": 60,
+  "seconds": 3.0,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_204902.log"
+ },
+ "test_ok": {
+  "ok": true,
+  "verdict": "PASS",
+  "exit_code": 0,
+  "passed": 4,
+  "failed": 0,
+  "tests": [
+   {
+    "name": "score starts at 0",
+    "result": "PASS"
+   },
+   {
+    "name": "score add 2",
+    "result": "PASS"
+   },
+   {
+    "name": "score reset",
+    "result": "PASS"
+   },
+   {
+    "name": "player moves right",
+    "result": "PASS"
+   }
+  ],
+  "issues": [],
+  "seconds": 1.5,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_204903.log"
+ },
+ "check_syntax": {
+  "ok": false,
+  "verdict": "FAIL",
+  "issues": [
+   {
+    "kind": "parse_error",
+    "message": "Parse Error: Expected parameter name.",
+    "file": "res://score.gd",
+    "line": 16,
+    "at": "GDScript::reload (res://score.gd:16)"
+   }
+  ],
+  "files_copied": 9,
+  "frames": 60,
+  "seconds": 2.0,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_check_204905.log"
+ },
+ "test_fail": {
+  "ok": false,
+  "verdict": "FAIL",
+  "exit_code": 1,
+  "passed": 3,
+  "failed": 1,
+  "tests": [
+   {
+    "name": "score starts at 0",
+    "result": "PASS"
+   },
+   {
+    "name": "score add 2",
+    "result": "FAIL"
+   },
+   {
+    "name": "score reset",
+    "result": "PASS"
+   },
+   {
+    "name": "player moves right",
+    "result": "PASS"
+   }
+  ],
+  "issues": [],
+  "seconds": 1.6,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/godot_test_204907.log"
+ },
+ "check_not_whitelisted": {
+  "ok": false,
+  "error": "project must be inside .agent_worktrees/ or .agent_targets/ (realpath checked)"
+ },
+ "screenshot": {
+  "ticket": "24d9d171c082",
+  "status": "done",
+  "job": "det",
+  "created": 1796820547.336966,
+  "started": 1796820552.9190648,
+  "finished": 1796820552.9557838,
+  "queue_wait_s": null,
+  "lease": null,
+  "verdict": "PASS",
+  "problems": [],
+  "renderer": {
+   "mode": "software-llvmpipe",
+   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "vendor": "Mesa",
+   "api": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1"
+  },
+  "screenshot": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/shots/shot_24d9d171c082.png",
+  "checks": {
+   "readable": true,
+   "max_channel": 242,
+   "mean_luma": 59.1,
+   "luma_std": 11.55,
+   "distinct_colors": 46,
+   "dominant_fraction": 0.9897
+  },
+  "error": null,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-probe-det/logs/shot_24d9d171c082.log",
+  "pid": 446575,
+  "attempts": [
+   {
+    "mode": "software (private kwin virtual compositor + llvmpipe; no Xvfb)",
+    "ok": true,
+    "problems": [],
+    "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)"
+   }
+  ],
+  "ok": true
+ }
+}

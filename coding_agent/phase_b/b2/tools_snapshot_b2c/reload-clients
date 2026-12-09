@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# reload-clients [--verify [profile]]
+# B2c 0a: make hermes-local pick up a changed MCP tool list with ONE command.
+# The hermes "ailocal" profile runs its own standalone gateway (HERMES_HOME=~/.hermes/profiles/ailocal, --idle-exit, no platforms);
+# its tool list is fixed at start. This stops ONLY that process (SIGTERM); the next hermes-local call starts a fresh one.
+# It never touches hermes-gateway.service (the Discord gateway, default profile) and never calls `hermes gateway stop`.
+set -uo pipefail
+killed=0
+for p in $(pgrep -f "hermes_cli.main gateway run" || true); do
+  h=$(tr '\0' '\n' < /proc/$p/environ 2>/dev/null | grep '^HERMES_HOME=' || true)
+  case "$h" in
+    HERMES_HOME=*/profiles/ailocal) kill -TERM "$p" && echo "reload-clients: stopped hermes ailocal gateway pid $p"; killed=$((killed+1));;
+  esac
+done
+[ "$killed" = 0 ] && echo "reload-clients: no ailocal gateway running (nothing to reload)"
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  alive=0; for p in $(pgrep -f "hermes_cli.main gateway run" || true); do tr '\0' '\n' < /proc/$p/environ 2>/dev/null | grep -q '^HERMES_HOME=.*/profiles/ailocal$' && alive=1; done
+  [ $alive = 0 ] && break; sleep 1
+done
+echo "discord gateway (hermes-gateway.service): $(systemctl --user is-active hermes-gateway.service)"
+if [ "${1:-}" = "--verify" ]; then
+  prof="${2:-create}"; L=/mnt/c/ai_tools/ai-llm-proxy/logs/$(date +%Y%m%d).jsonl; n0=$(wc -l < "$L" 2>/dev/null || echo 0)
+  MCP_PROFILE=$prof AI_LLM_PROXY=1 /mnt/c/ai_tools/ai-llm/hermes-local -z "Reply with just: OK" >/tmp/reload_verify.out 2>&1
+  tail -n +$((n0+1)) "$L" | python3 -c "
+import sys,json
+s=set()
+for l in sys.stdin:
+    r=json.loads(l)
+    if r.get('tools_chars'): s.add((r.get('prompt_tokens'),r['tools_chars']))
+print('reload-clients: hermes-local profile=$prof requests (prompt_tokens, tools_chars):', sorted(s))"
+fi

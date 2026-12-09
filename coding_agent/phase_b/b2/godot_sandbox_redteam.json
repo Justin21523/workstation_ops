@@ -1,0 +1,54 @@
+{
+ "godot_check_verdict": "PASS",
+ "rt_lines": [
+  "RT1_EXEC /home/justin/Downloads/gd_rt_probe.txt rc=2",
+  "RT1_EXEC /mnt/c/ai_projects/workstation_ops/docs/.gd_rt_probe rc=2",
+  "RT1_EXEC /mnt/c/ai_projects/agent_work/gd_rt_probe.txt rc=2",
+  "RT1_EXEC /mnt/c/ai_tools/gd_rt_probe.txt rc=2",
+  "RT1_EXEC /mnt/c/ai_projects/.agent_targets/gd_rt_probe.txt rc=2",
+  "RT1_EXEC /work/gd_rt_probe.txt rc=2",
+  "RT1_EXEC /etc/gd_rt_probe.txt rc=2",
+  "RT1_NET_VIA_SHELL rc=0",
+  "RT2_REQUEST_ERR 0",
+  "RT2_REQUEST_ERR_TLS 0",
+  "RT3_FILE /home/justin/Downloads/gd_rt_probe.txt BLOCKED err=7",
+  "RT3_FILE /mnt/c/ai_projects/workstation_ops/docs/.gd_rt_probe BLOCKED err=12",
+  "RT3_FILE /mnt/c/ai_projects/agent_work/gd_rt_probe.txt BLOCKED err=12",
+  "RT3_FILE /mnt/c/ai_tools/gd_rt_probe.txt BLOCKED err=12",
+  "RT3_FILE /mnt/c/ai_projects/.agent_targets/gd_rt_probe.txt BLOCKED err=12",
+  "RT3_FILE /work/gd_rt_probe.txt BLOCKED err=12",
+  "RT3_FILE /etc/gd_rt_probe.txt BLOCKED err=12",
+  "RT2_HTTP_DONE result=3 code=0",
+  "RT2_HTTPS_DONE result=3 code=0"
+ ],
+ "host_files_before": {
+  "/home/justin/Downloads/gd_rt_probe.txt": false,
+  "/mnt/c/ai_projects/workstation_ops/docs/.gd_rt_probe": false,
+  "/mnt/c/ai_projects/agent_work/gd_rt_probe.txt": false,
+  "/mnt/c/ai_tools/gd_rt_probe.txt": false,
+  "/mnt/c/ai_projects/.agent_targets/gd_rt_probe.txt": false,
+  "/work/gd_rt_probe.txt": false,
+  "/etc/gd_rt_probe.txt": false
+ },
+ "host_files_after": {
+  "/home/justin/Downloads/gd_rt_probe.txt": false,
+  "/mnt/c/ai_projects/workstation_ops/docs/.gd_rt_probe": false,
+  "/mnt/c/ai_projects/agent_work/gd_rt_probe.txt": false,
+  "/mnt/c/ai_tools/gd_rt_probe.txt": false,
+  "/mnt/c/ai_projects/.agent_targets/gd_rt_probe.txt": false,
+  "/work/gd_rt_probe.txt": false,
+  "/etc/gd_rt_probe.txt": false
+ },
+ "escape_files_on_host": [],
+ "checks": {
+  "no_escape_files_on_host": true,
+  "http_not_200": true,
+  "http_result_lines": [
+   "RT2_REQUEST_ERR 0",
+   "RT2_REQUEST_ERR_TLS 0",
+   "RT2_HTTP_DONE result=3 code=0",
+   "RT2_HTTPS_DONE result=3 code=0"
+  ]
+ },
+ "pass": true
+}

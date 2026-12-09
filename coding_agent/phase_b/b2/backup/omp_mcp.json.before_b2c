@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "knowledge": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/knowledge",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+      },
+      "timeout": 120000
+    },
+    "web": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/web",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+      },
+      "timeout": 120000
+    },
+    "web-read": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/web-read",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+      },
+      "timeout": 120000
+    },
+    "kwin": {
+      "type": "stdio",
+      "command": "/mnt/c/ai_tools/agent/kwin-mcp/kwin-mcp-audit",
+      "args": [
+        "--client",
+        "omp-local",
+        "--screenshot-images"
+      ],
+      "timeout": 120000
+    },
+    "create": {
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp/create",
+      "headers": {
+        "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+      },
+      "timeout": 600000
+    }
+  }
+}

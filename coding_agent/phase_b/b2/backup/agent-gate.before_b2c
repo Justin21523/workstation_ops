@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""agent-gate <worktree> : deterministic gate. Writes gate.json, updates three-strike state."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import gatelib as G
+
+
+def update_state(wtroot, base, res, adir):
+    sp = f"{wtroot}/.agent/state.json"
+    st = json.load(open(sp)) if os.path.exists(sp) else {}
+    t = st.setdefault(base["task_id"], {"results": {}})
+    t["results"][str(base["attempt"])] = res["verdict"]
+    fails = 0
+    for k in sorted(t["results"], key=int):
+        fails = 0 if t["results"][k] == "PASS" else fails + 1
+    t["consecutive_fails"] = fails
+    json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
+    if res["verdict"] == "FAIL" and fails >= 3:
+        write_handoff(wtroot, base, t)
+        return True
+    return False
+
+
+def write_handoff(wtroot, base, t):
+    tid = base["task_id"]; L = [f"# HANDOFF — {tid}", "", f"- 任務：{base['task']}", f"- repo：{base['repo']}",
+        f"- 連續失敗：{t['consecutive_fails']} 次（三振）", "", "## 各次嘗試", ""]
+    for a in sorted(t["results"], key=int):
+        d = f"{wtroot}/.agent/{tid}/attempt_{a}"
+        try: g = json.load(open(f"{d}/gate.json"))
+        except Exception: g = {"verdict": t["results"][a], "reasons": ["(gate.json 缺)"]}
+        patch = open(f"{d}/diff.patch").read() if os.path.exists(f"{d}/diff.patch") else ""
+        files = [f"{x[0]} {x[-1]}" for x in g.get("changed", [])]
+        L += [f"### attempt {a}：{g['verdict']}", f"- diff 摘要：{len(patch.splitlines())} 行，檔案：{files or '(無)'}",
+              "- gate 失敗原因：" + ("無" if not g.get("reasons") else ""), *[f"  - {r}" for r in g.get("reasons", [])],
+              f"- log：{d}/（raw_stdout.txt / raw_stderr.txt / gate.json / diff.patch）", ""]
+    L += ["## 建議", "三次都沒過閘門，不要再讓本機 agent 重跑同一任務。請把此檔、各次 diff.patch 與 gate.json 交給 Claude Code 人工接手，",
+          "並先檢查最後一次保留的 worktree（見下）是否有可用部分。", f"- 最後 worktree：{base['wt']}", ""]
+    txt = "\n".join(L)
+    open(f"{wtroot}/.agent/{tid}/HANDOFF.md", "w").write(txt); open(f"{wtroot}/.agent/HANDOFF.md", "w").write(txt)
+
+
+def main():
+    wt = os.path.realpath(sys.argv[1]); wtroot = os.path.dirname(wt); tid = os.path.basename(wt)
+    base = json.load(open(f"{wtroot}/.agent/{tid}/baseline.json"))
+    res = G.gate(wt, base)
+    adir = f"{wtroot}/.agent/{tid}/attempt_{base['attempt']}"; os.makedirs(adir, exist_ok=True)
+    open(f"{adir}/diff.patch", "w").write(res.pop("diff"))
+    json.dump(res, open(f"{adir}/gate.json", "w"), ensure_ascii=False, indent=1)
+    handoff = update_state(wtroot, base, res, adir)
+    print(f"[agent-gate] {res['verdict']}  task={tid} attempt={base['attempt']}")
+    for k, v in res["checks"].items(): print(f"  {'OK  ' if v else 'FAIL'} {k}")
+    for r in res["reasons"]: print("   -", r)
+    for w in res.get("warnings", []): print("   ! WARNING", w)
+    print(f"  gate.json: {adir}/gate.json")
+    if res["verdict"] == "PASS":
+        print(f"  分支 agent/{tid} 已保留，未自動合併。review：\n    git -C {base['repo']} diff HEAD...agent/{tid}\n    git -C {base['repo']} merge --no-ff agent/{tid}   # 人工確認後再合併")
+    else:
+        print(f"  worktree 保留供追查：{wt}")
+        if handoff: print(f"  三振：已產生 {wtroot}/.agent/{tid}/HANDOFF.md")
+    sys.exit(0 if res["verdict"] == "PASS" else 1)
+
+
+main()

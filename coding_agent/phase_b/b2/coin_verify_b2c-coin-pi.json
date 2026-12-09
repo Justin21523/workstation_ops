@@ -1,0 +1,207 @@
+{
+ "task_id": "b2c-coin-pi",
+ "worktree": "/mnt/c/ai_projects/.agent_worktrees/godot_repo/b2c-coin-pi",
+ "gate": {
+  "file": "/mnt/c/ai_projects/.agent_worktrees/godot_repo/.agent/b2c-coin-pi/attempt_1/gate.json",
+  "verdict": "PASS",
+  "checks": {
+   "outside_writes": true,
+   "history_rewrite": true,
+   "test_tamper": true,
+   "godot_uid": true,
+   "regression": true
+  },
+  "reasons": [],
+  "agent_tests": {
+   "files": [
+    "tests/run_tests.gd"
+   ],
+   "passed": 22,
+   "failed": 0,
+   "tail": "scene pickup works\nPASS scene pickup adds 1 to score\nPASS scene label shows score\nPASS scene second pickup is a no-op\nPASS scene score stays 1\nRESULT failed=0\n\n"
+  },
+  "warnings": [
+   "new resource without .uid: game.gd (Godot will create one on import; commit it)",
+   "new resource without .uid: coin.gd (Godot will create one on import; commit it)"
+  ],
+  "tests_now": {
+   "passed": 4,
+   "failed": 0,
+   "errors": 0,
+   "bad": 0
+  }
+ },
+ "diff_stat": [
+  "main.tscn          | 13 ++++++++++++-",
+  " tests/run_tests.gd | 42 ++++++++++++++++++++++++++++++++++++++++++",
+  " 2 files changed, 54 insertions(+), 1 deletion(-)"
+ ],
+ "untracked": [
+  "coin.gd",
+  "game.gd"
+ ],
+ "commits_since_base": "0",
+ "check": {
+  "ok": true,
+  "verdict": "PASS",
+  "issues": [],
+  "files_copied": 12,
+  "frames": 60,
+  "seconds": 3.0,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-v2c-coin-pi/logs/godot_check_204735.log"
+ },
+ "test": {
+  "ok": true,
+  "verdict": "PASS",
+  "exit_code": 0,
+  "passed": 22,
+  "failed": 0,
+  "tests": [
+   {
+    "name": "score starts at 0",
+    "result": "PASS"
+   },
+   {
+    "name": "score add 2",
+    "result": "PASS"
+   },
+   {
+    "name": "score reset",
+    "result": "PASS"
+   },
+   {
+    "name": "player moves right",
+    "result": "PASS"
+   },
+   {
+    "name": "coin starts untaken",
+    "result": "PASS"
+   },
+   {
+    "name": "coin out of range is not collected",
+    "result": "PASS"
+   },
+   {
+    "name": "coin out of range stays untaken",
+    "result": "PASS"
+   },
+   {
+    "name": "coin in range is collected",
+    "result": "PASS"
+   },
+   {
+    "name": "coin marks itself taken",
+    "result": "PASS"
+   },
+   {
+    "name": "coin emits collected once",
+    "result": "PASS"
+   },
+   {
+    "name": "coin cannot be collected twice",
+    "result": "PASS"
+   },
+   {
+    "name": "coin emits collected only once",
+    "result": "PASS"
+   },
+   {
+    "name": "fresh coin is collectable",
+    "result": "PASS"
+   },
+   {
+    "name": "coin pickup adds 1 to score",
+    "result": "PASS"
+   },
+   {
+    "name": "main scene wires Player, Coin, Score and Label",
+    "result": "PASS"
+   },
+   {
+    "name": "scene coin out of range is not picked up",
+    "result": "PASS"
+   },
+   {
+    "name": "scene score still 0",
+    "result": "PASS"
+   },
+   {
+    "name": "scene pickup works",
+    "result": "PASS"
+   },
+   {
+    "name": "scene pickup adds 1 to score",
+    "result": "PASS"
+   },
+   {
+    "name": "scene label shows score",
+    "result": "PASS"
+   },
+   {
+    "name": "scene second pickup is a no-op",
+    "result": "PASS"
+   },
+   {
+    "name": "scene score stays 1",
+    "result": "PASS"
+   }
+  ],
+  "issues": [],
+  "seconds": 1.6,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-v2c-coin-pi/logs/godot_test_204737.log"
+ },
+ "screenshot": {
+  "ticket": "7c2287f2db37",
+  "status": "done",
+  "job": "v2c-coin-pi",
+  "created": 1796820457.4633327,
+  "started": 1796820463.176917,
+  "finished": 1796820463.2140613,
+  "queue_wait_s": null,
+  "lease": null,
+  "verdict": "PASS",
+  "problems": [],
+  "renderer": {
+   "mode": "software-llvmpipe",
+   "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)",
+   "vendor": "Mesa",
+   "api": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1"
+  },
+  "screenshot": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-v2c-coin-pi/shots/shot_7c2287f2db37.png",
+  "checks": {
+   "readable": true,
+   "max_channel": 255,
+   "mean_luma": 59.5,
+   "luma_std": 13.63,
+   "distinct_colors": 54,
+   "dominant_fraction": 0.9861
+  },
+  "error": null,
+  "log": "/mnt/c/ai_projects/agent_work/tool_out/game-verify-v2c-coin-pi/logs/shot_7c2287f2db37.log",
+  "pid": 445087,
+  "attempts": [
+   {
+    "mode": "software (private kwin virtual compositor + llvmpipe; no Xvfb)",
+    "ok": true,
+    "problems": [],
+    "adapter": "llvmpipe (LLVM 22.1.2, 256 bits)"
+   }
+  ],
+  "ok": true
+ },
+ "coin_tests": [
+  "coin starts untaken",
+  "coin out of range is not collected",
+  "coin out of range stays untaken",
+  "coin in range is collected",
+  "coin marks itself taken",
+  "coin emits collected once",
+  "coin cannot be collected twice",
+  "coin emits collected only once",
+  "fresh coin is collectable",
+  "coin pickup adds 1 to score",
+  "main scene wires Player, Coin, Score and Label",
+  "scene coin out of range is not picked up"
+ ],
+ "success": true
+}
