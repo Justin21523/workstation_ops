@@ -342,3 +342,10 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - `/mnt/backup6tb/downloads_mirror` 只增不刪，是正式存檔；平鋪備份一律「唯一前綴＋SHA256SUMS＋SOURCE_MAP.txt、每個檔名有真實副檔名、不覆蓋」，並以鏡像側 sha256 驗證。
 - `backup-audit` 的 `OK_MIRROR_ONLY`（Downloads 已清、鏡像完整）屬於正常狀態，不是錯誤；只有 `FAIL` 需要處理。
 - 不得放進備份：token、`server.env`、任何 env 檔；機密備份放 `~/.hermes/backup_*_secrets/`（目錄 700、檔案 600）。
+
+
+## Phase C1b 虛擬桌面截圖（2026-12-09）
+- agent-exec 新增 `--dri-igpu`（只綁 iGPU 7c:00.0 的 renderD，不綁 card*／其他 GPU，驗證失敗即拒絕）；已由 Justin 安裝，sha256 5ac3d603…。還原備份在 coding_agent/phase_c/c1b/backup/。
+- desktop 組加回 `screenshot`（KWin OpenGL／radeonsi）；組 token 2,039、profile 4,215。Chromium 仍 SwiftShader。godot_screenshot 可走 iGPU（失敗回 llvmpipe）。
+- 驗收全過；報告 coding_agent/phase_c/c1b/c1b_report.md。
+- C1b 收尾（12-10）：desktop／godot 截圖壓平成不透明 RGB（底色 #303030）；claude-local 重測描述為深灰 #2d2d2d，不再說全黑。
