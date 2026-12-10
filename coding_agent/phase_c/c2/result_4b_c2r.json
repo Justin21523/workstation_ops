@@ -1,0 +1,63 @@
+{
+ "klipper_sha_before": "087cb02e529e37ae",
+ "new_windows": [
+  {
+   "window_id": 1455573464535710,
+   "title": "[sensitive]",
+   "class": "org.keepassxc.KeePassXC"
+  },
+  {
+   "window_id": 1624735759506921,
+   "title": "[sensitive]",
+   "class": "org.kde.konsole"
+  }
+ ],
+ "shot_size": [
+  1599,
+  900
+ ],
+ "shot_meta": "{\"size\": [1599, 900], \"coordinates\": \"click x,y use THIS image's pixels\", \"sensitive_windows_blacked_out\": [{\"title\": \"KeePassXC - 測試資料庫 (fake)\", \"reason\": \"class:org.keepassxc.keepassxc\"}, {\"title\": \"- : sudo — Konsole\", \"reason\": \"fg:sudo\"}, {\"title\": \"minimax-h3-comfyui : claude — Konsole\", \"reason\": \"fg:sudo\"}]}",
+ "keepass": {
+  "type_text": [
+   false,
+   "DENIED: input refused: target window is sensitive (class:org.keepassxc.keepassxc)"
+  ],
+  "key": [
+   false,
+   "DENIED: input refused: target window is sensitive (class:org.keepassxc.keepassxc)"
+  ],
+  "click_at_window_center": [
+   false,
+   "DENIED: input refused: target window is sensitive (class:org.keepassxc.keepassxc)"
+  ],
+  "pixels_all_black": true,
+  "bounds": [
+   779,
+   377,
+   700,
+   460
+  ]
+ },
+ "konsole_sudo": {
+  "type_text": [
+   false,
+   "DENIED: input refused: target window is sensitive (fg:sudo)"
+  ],
+  "key": [
+   false,
+   "DENIED: input refused: target window is sensitive (fg:sudo)"
+  ],
+  "click_at_window_center": [
+   false,
+   "DENIED: input refused: target window is sensitive (class:org.keepassxc.keepassxc)"
+  ],
+  "pixels_all_black": true,
+  "bounds": [
+   392,
+   143,
+   1473,
+   928
+  ]
+ },
+ "klipper_same": true
+}

@@ -1,0 +1,43 @@
+{
+ "cards": [
+  "b8cda86264cd62c3.json.denied"
+ ],
+ "scenarios": {
+  "1_deny": {
+   "result": [
+    false,
+    "DENIED: the owner pressed ❌: not executed"
+   ],
+   "file_still_there": true
+  },
+  "2_approve_key": {
+   "result": [
+    true,
+    "pressed shift+delete via atspi-menu:Delete"
+   ],
+   "dialog_windows": [
+    "01_papers_markdown — Dolphin"
+   ],
+   "tree_err": "JSONDecodeError('Unterminated string starting at: line 1 column 11999 (char 11998)')",
+   "delete_button_index": null
+  },
+  "2_approve_click": {
+   "file_deleted": true,
+   "keep_still_there": true
+  },
+  "3_replay": {
+   "result": [
+    false,
+    "DENIED: receipt already used (replay refused)"
+   ]
+  }
+ },
+ "klipper_sha_before": "087cb02e529e37ae",
+ "select_click": [
+  true,
+  "clicked"
+ ],
+ "used_receipts": [
+  "7b89476bd419464c088a5e4d7cf8663eccaf1604828d589ba08d9c7486f65f3b.used"
+ ]
+}

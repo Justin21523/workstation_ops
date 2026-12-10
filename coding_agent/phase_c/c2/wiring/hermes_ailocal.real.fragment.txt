@@ -1,0 +1,5 @@
+60:  real:
+61-    url: http://127.0.0.1:8770/mcp/real
+62-    headers:
+63-      Authorization: Bearer ${MCP_GW_TOKEN_HERMES_LOCAL}
+64-    timeout: 600

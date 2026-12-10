@@ -1,0 +1,56 @@
+{
+ "test_hook": "REAL_GATE_RETURN_RECEIPT=1, REAL_RECEIPT_TTL_S=90",
+ "approve_call": "PENDING: approved; receipt issued but NOT consumed (test hook): receipt=d25bd7e0af7b96ae187d0534b6c28a3615e1d7551bc4809877012e61e07d38d0",
+ "receipt_prefix": "d25bd7e0af7b",
+ "4_changed_filename": [
+  false,
+  "DENIED: receipt does not match these parameters (changed parameters refused)"
+ ],
+ "4b_changed_window": [
+  false,
+  "DENIED: unknown window_id"
+ ],
+ "receipt_file_after_failed_attempts": [
+  "d25bd7e0af7b96ae187d0534b6c28a3615e1d7551bc4809877012e61e07d38d0"
+ ],
+ "5_expired": [
+  false,
+  "DENIED: receipt expired"
+ ],
+ "receipt_file_after_expiry": [
+  "d25bd7e0af7b96ae187d0534b6c28a3615e1d7551bc4809877012e61e07d38d0.expired"
+ ],
+ "thumbnails": [
+  {
+   "file": "r2a97da6a.png",
+   "size": [
+    800,
+    431
+   ]
+  },
+  {
+   "file": "r4066d016.png",
+   "size": [
+    800,
+    431
+   ]
+  },
+  {
+   "file": "r9a59dbd5.png",
+   "size": [
+    800,
+    488
+   ]
+  }
+ ],
+ "agent_window_bounds": [
+  [
+   371,
+   144,
+   1515,
+   926
+  ]
+ ],
+ "kate_file_exists": false,
+ "klipper_same": true
+}

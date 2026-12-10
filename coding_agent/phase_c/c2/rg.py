@@ -3,7 +3,7 @@ import subprocess, json, os, time, base64
 GATE = "/mnt/c/ai_tools/real-desktop/real_gate.py"
 class Gate:
     def __init__(self, client="c2-test", notify=False, env=None):
-        e = dict(os.environ, REAL_GATE_NOTIFY="1" if notify else "0", **(env or {}))
+        e = dict(os.environ); e["REAL_GATE_NOTIFY"] = "1" if notify else "0"; e.update(env or {})
         self.p = subprocess.Popen(["/usr/bin/python3", GATE, "--client", client], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=e)
         self.n = 0
         self.rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}})

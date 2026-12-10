@@ -1,0 +1,12 @@
+{
+ "method": "each wrapper run with MCP_PROFILE=real against the measuring proxy (ai-llm-proxy, now logging tool_names); omp/opencode via a temp config copy whose baseURL points at the proxy (same flags as the wrapper). Prompt: 'Reply with just: OK'.",
+ "claude-local": ["DeferredToolPlaceholder","Edit","Glob","Grep","Read","Write","mcp__knowledge__rag_get","mcp__knowledge__rag_keyword","mcp__knowledge__rag_search","mcp__knowledge__rag_status","mcp__real__a11y_tree","mcp__real__click","mcp__real__find","mcp__real__key","mcp__real__launch_app","mcp__real__list_windows","mcp__real__screenshot","mcp__real__type_text"],
+ "pi-local": ["codemode (QuickJS sandbox: no fs/network/shell; only calls the other listed tools)","edit","find","grep","ls","read","write"],
+ "pi-local_note": "MCP tools (knowledge, real) are reached through codemode; tools sent: codemode,edit,find,grep,ls,read,write",
+ "omp-local": ["edit","glob","grep","mcp__knowledge_rag_get","mcp__knowledge_rag_keyword","mcp__knowledge_rag_search","mcp__knowledge_rag_status","mcp__real_a11y_tree","mcp__real_click","mcp__real_find","mcp__real_key","mcp__real_launch_app","mcp__real_list_windows","mcp__real_screenshot","mcp__real_type_text","read","report_issue","todo","write"],
+ "hermes-local": ["patch","read_file","search_files","tool_call","tool_describe","tool_search","write_file"],
+ "hermes-local_note": "MCP tools (knowledge, real) are deferred behind tool_search/tool_call; no terminal / execute_code / browser toolset",
+ "opencode_agent_real": ["edit","glob","grep","knowledge_rag_*","list_mcp_resource_templates","list_mcp_resources","read","read_mcp_resource","real_a11y_tree","real_click","real_find","real_key","real_launch_app","real_list_windows","real_screenshot","real_type_text","skill","todowrite","write"],
+ "opencode_agent_coding": ["bash","edit","glob","grep","knowledge_rag_*","list_mcp_resource_templates","list_mcp_resources","read","read_mcp_resource","skill","task","todowrite","webfetch","write"],
+ "shell_like_tools_in_real_profiles": []
+}

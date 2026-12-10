@@ -1,0 +1,138 @@
+{
+ "klipperrc_exists": true,
+ "cases": {
+  "atspi_forced_untrusted": {
+   "klipper_items_before": 20,
+   "klipper_sha_before": "ab4809491c5718b4",
+   "clipboard_types_before": [
+    "STRING",
+    "TEXT",
+    "UTF8_STRING",
+    "chromium/x-internal-source-rfh-token",
+    "chromium/x-source-url",
+    "text/html",
+    "text/plain",
+    "text/plain;charset=utf-8"
+   ],
+   "launch": "{\"window_id\": 6559877607996722, \"title\": \"c2r_atspi_forced_untrusted.txt — Kate\", \"class\": \"org.kde.kate\"}",
+   "type": {
+    "ok": false,
+    "text": "DENIED: forced atspi path: no editable AT-SPI text element accepted the text"
+   },
+   "save": "pressed ctrl+s via atspi-menu:Save",
+   "file_exists": true,
+   "bytes_exact": false,
+   "bytes_exact_modulo_final_newline": false,
+   "file_len": 0,
+   "klipper_sha_after": "ab4809491c5718b4",
+   "klipper_same": true,
+   "clipboard_restored_all_mime": true,
+   "clipboard_types_after": [
+    "STRING",
+    "TEXT",
+    "UTF8_STRING",
+    "chromium/x-internal-source-rfh-token",
+    "chromium/x-source-url",
+    "text/html",
+    "text/plain",
+    "text/plain;charset=utf-8"
+   ],
+   "clipboard_diff": {}
+  },
+  "realclip": {
+   "klipper_items_before": 20,
+   "klipper_sha_before": "ab4809491c5718b4",
+   "clipboard_types_before": [
+    "STRING",
+    "TEXT",
+    "UTF8_STRING",
+    "chromium/x-internal-source-rfh-token",
+    "chromium/x-source-url",
+    "text/html",
+    "text/plain",
+    "text/plain;charset=utf-8"
+   ],
+   "launch": "{\"window_id\": 7535540698135788, \"title\": \"c2r_realclip.txt — Kate\", \"class\": \"org.kde.kate\"}",
+   "type": {
+    "ok": true,
+    "text": "typed 67 chars via realclip"
+   },
+   "save": "pressed ctrl+s via atspi-menu:Save",
+   "file_exists": true,
+   "bytes_exact": false,
+   "bytes_exact_modulo_final_newline": true,
+   "file_len": 201,
+   "klipper_sha_after": "ab4809491c5718b4",
+   "klipper_same": true,
+   "clipboard_restored_all_mime": true,
+   "clipboard_types_after": [
+    "STRING",
+    "TEXT",
+    "UTF8_STRING",
+    "chromium/x-internal-source-rfh-token",
+    "chromium/x-source-url",
+    "text/html",
+    "text/plain",
+    "text/plain;charset=utf-8"
+   ],
+   "clipboard_diff": {}
+  },
+  "realclip_image": {
+   "klipper_items_before": 20,
+   "klipper_sha_before": "ab4809491c5718b4",
+   "clipboard_types_before": [
+    "image/png",
+    "x-kde-passwordManagerHint"
+   ],
+   "launch": "{\"window_id\": 3461350139385228, \"title\": \"c2r_realclip_image.txt — Kate\", \"class\": \"org.kde.kate\"}",
+   "type": {
+    "ok": true,
+    "text": "typed 67 chars via realclip"
+   },
+   "save": "pressed ctrl+s via atspi-menu:Save",
+   "file_exists": true,
+   "bytes_exact": false,
+   "bytes_exact_modulo_final_newline": true,
+   "file_len": 201,
+   "klipper_sha_after": "ab4809491c5718b4",
+   "klipper_same": true,
+   "clipboard_restored_all_mime": true,
+   "clipboard_types_after": [
+    "image/png",
+    "x-kde-passwordManagerHint"
+   ],
+   "clipboard_diff": {}
+  },
+  "realclip_bigtext": {
+   "klipper_items_before": 20,
+   "klipper_sha_before": "ab4809491c5718b4",
+   "clipboard_types_before": [
+    "text/plain",
+    "text/plain;charset=utf-8",
+    "x-kde-passwordManagerHint"
+   ],
+   "launch": "{\"window_id\": 5819276338062744, \"title\": \"c2r_realclip_bigtext.txt — Kate\", \"class\": \"org.kde.kate\"}",
+   "type": {
+    "ok": true,
+    "text": "typed 67 chars via realclip"
+   },
+   "save": "pressed ctrl+s via atspi-menu:Save",
+   "file_exists": true,
+   "bytes_exact": false,
+   "bytes_exact_modulo_final_newline": true,
+   "file_len": 201,
+   "klipper_sha_after": "ab4809491c5718b4",
+   "klipper_same": true,
+   "clipboard_restored_all_mime": true,
+   "clipboard_types_after": [
+    "text/plain",
+    "text/plain;charset=utf-8",
+    "x-kde-passwordManagerHint"
+   ],
+   "clipboard_diff": {}
+  }
+ },
+ "snapshots": [
+  "20261211_000633_before_4a"
+ ]
+}

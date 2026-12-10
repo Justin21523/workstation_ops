@@ -1,0 +1,8 @@
+{
+ "type": "http",
+ "url": "http://127.0.0.1:8770/mcp/real",
+ "headers": {
+  "Authorization": "Bearer ${MCP_GW_TOKEN_OMP_LOCAL}"
+ },
+ "timeout": 120000
+}

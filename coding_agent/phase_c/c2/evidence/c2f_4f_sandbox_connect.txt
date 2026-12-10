@@ -1,0 +1,8 @@
+== agent-exec (no network)
+8770 blocked: ConnectionRefusedError [Errno 111] Connection refused
+8080 blocked: ConnectionRefusedError [Errno 111] Connection refused
+8090 blocked: ConnectionRefusedError [Errno 111] Connection refused
+== agent-exec --net
+8770 blocked: TimeoutError timed out
+8080 CONNECTED
+8090 blocked: TimeoutError timed out

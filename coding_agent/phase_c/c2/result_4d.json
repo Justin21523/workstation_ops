@@ -1,0 +1,79 @@
+{
+ "trials": [
+  {
+   "trial": 0,
+   "calls_ok": 1,
+   "kill_script_seconds": 0.075,
+   "stop_flag_mtime_minus_trigger": 0.007,
+   "last_ok_input_return_minus_stop_flag": -0.206,
+   "last_log": [
+    false,
+    "exception JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   ]
+  },
+  {
+   "trial": 1,
+   "calls_ok": 1,
+   "kill_script_seconds": 0.117,
+   "stop_flag_mtime_minus_trigger": 0.006,
+   "last_ok_input_return_minus_stop_flag": -0.873,
+   "last_log": [
+    false,
+    "exception JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   ]
+  },
+  {
+   "trial": 2,
+   "calls_ok": 1,
+   "kill_script_seconds": 0.111,
+   "stop_flag_mtime_minus_trigger": 0.006,
+   "last_ok_input_return_minus_stop_flag": -1.874,
+   "last_log": [
+    false,
+    "exception JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   ]
+  }
+ ],
+ "refused_while_stop": [
+  {
+   "screenshot": true,
+   "list_windows": true,
+   "a11y_tree": true,
+   "find": true,
+   "click": true,
+   "type_text": true,
+   "key": true,
+   "launch_app": true
+  },
+  {
+   "screenshot": true,
+   "list_windows": true,
+   "a11y_tree": true,
+   "find": true,
+   "click": true,
+   "type_text": true,
+   "key": true,
+   "launch_app": true
+  },
+  {
+   "screenshot": true,
+   "list_windows": true,
+   "a11y_tree": true,
+   "find": true,
+   "click": true,
+   "type_text": true,
+   "key": true,
+   "launch_app": true
+  }
+ ],
+ "after_clear_list_windows_ok": true,
+ "all_refused_while_stop": true,
+ "shortcut_Meta+Ctrl+Shift+K_bound_to": "([('_launch', 'Agent Kill', 'agent-kill.desktop', 'Agent Kill', 'default', 'Default Context', [369098827], [0])],)",
+ "agent_kill_desktop_exec": [
+  "Exec=/home/justin/.local/bin/agent-kill\n"
+ ],
+ "agent_kill_calls_real_desktop_kill": true,
+ "chain_prefix_sets_STOP": true,
+ "chain_prefix_seconds": 0.076,
+ "klipper_same": false
+}

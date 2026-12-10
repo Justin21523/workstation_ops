@@ -349,3 +349,6 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - desktop 組加回 `screenshot`（KWin OpenGL／radeonsi）；組 token 2,039、profile 4,215。Chromium 仍 SwiftShader。godot_screenshot 可走 iGPU（失敗回 llvmpipe）。
 - 驗收全過；報告 coding_agent/phase_c/c1b/c1b_report.md。
 - C1b 收尾（12-10）：desktop／godot 截圖壓平成不透明 RGB（底色 #303030）；claude-local 重測描述為深灰 #2d2d2d，不再說全黑。
+
+## C2 final (2026-12-11)
+實體桌面軌道完成 4d/4e/4g；4f/4h 部分未跑，見 coding_agent/phase_c/c2/c2_final_report.md。Klipper 有 1 筆空項目待 Justin 刪除；openclaw-gateway.service 待 sudo 啟動。

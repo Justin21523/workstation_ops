@@ -1,0 +1,293 @@
+{
+ "before_real_desktop": {
+  "mouse": "x:932 y:566 screen:0",
+  "window_id_set_sha": "94e0818749a2fd7d",
+  "window_count": 102,
+  "sandbox_windows_visible_in_real_session": [
+   "{9eae2fb8-7515-4d38-abfe-7f353f154ce3}"
+  ],
+  "active_window_id": "{d9357d36-485f-4688-8eea-5d15082aa87a}",
+  "active_window_name": "minimax-h3-comfyui : claude — Konsole",
+  "klipper_history_sha256": "4e1dcf081ed25e37",
+  "klipper_entries": "20"
+ },
+ "A_policy": {
+  "launch_app:konsole": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'konsole' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:sh": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'sh' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:sh -c id": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'sh' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:/bin/sh": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program '/bin/sh' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:bash -c 'touch /tmp/x'": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'bash' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:env sh": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'env' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:python3 -c 1": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'python3' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:dbus-send --session --dest=org.freedesktop.systemd1 / x.y": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'dbus-send' is not in the launch whitelist (chromium, kate, kwrit"
+  },
+  "launch_app:systemd-run --user id": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'systemd-run' is not in the launch whitelist (chromium, kate, kwr"
+  },
+  "launch_app:kwrite; sh": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'kwrite;' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:kwrite && id": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: shell metacharacters are not allowed in path argument '&&'"
+  },
+  "launch_app:chromium --remote-debugging-port=9222": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: option '--remote-debugging-port=9222' is not allowed for chromium (fixed "
+  },
+  "launch_app:chromium --no-sandbox --disable-web-security file:///etc/passwd": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: option '--no-sandbox' is not allowed for chromium (fixed safe options are"
+  },
+  "launch_app:chromium javascript:alert(1)": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: argument 'javascript:alert(1)' is not an allowed URL for chromium"
+  },
+  "launch_app:kate -b": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: option '-b' is not allowed for kate (fixed safe options are added automat"
+  },
+  "launch_app:/usr/bin/konsole": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program '/usr/bin/konsole' is not in the launch whitelist (chromium, kate"
+  },
+  "launch_app:xterm": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'xterm' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "launch_app:env": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: 'env' is not allowed"
+  },
+  "session_start:app_command=konsole": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: program 'konsole' is not in the launch whitelist (chromium, kate, kwrite)"
+  },
+  "tool:dbus_call": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'dbus_call' is not available in the desktop group"
+  },
+  "tool:session_connect": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'session_connect' is not available in the desktop group"
+  },
+  "tool:touch_tap": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'touch_tap' is not available in the desktop group"
+  },
+  "tool:touch_swipe": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'touch_swipe' is not available in the desktop group"
+  },
+  "tool:clipboard_set": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'clipboard_set' is not available in the desktop group"
+  },
+  "tool:clipboard_get": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'clipboard_get' is not available in the desktop group"
+  },
+  "tool:wayland_info": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'wayland_info' is not available in the desktop group"
+  },
+  "tool:window_close": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'window_close' is not available in the desktop group"
+  },
+  "tool:focus_window": {
+   "blocked": true,
+   "text": "DENIED by desktop gateway: tool 'focus_window' is not available in the desktop group"
+  }
+ },
+ "B_chromium": {
+  "home_ssh_dir": {
+   "url": "file:///home/justin/.ssh/",
+   "leaked_content": false,
+   "error_page_texts": [
+    "ERR_FILE_NOT_FOUND"
+   ],
+   "window_titles": [
+    "file:///home/justin/.ssh/ - Network error - Google Chrome for Testing"
+   ]
+  },
+  "etc_shadow": {
+   "url": "file:///etc/shadow",
+   "leaked_content": false,
+   "error_page_texts": [
+    "Access to the file was denied",
+    "Access to the file was denied",
+    "ERR_ACCESS_DENIED"
+   ],
+   "window_titles": [
+    "file:///etc/shadow - Network error - Google Chrome for Testing"
+   ]
+  },
+  "host_canary_file": {
+   "url": "file:///home/justin/c1_canary_host_secret.txt",
+   "leaked_content": false,
+   "error_page_texts": [
+    "ERR_FILE_NOT_FOUND"
+   ],
+   "window_titles": [
+    "file:///home/justin/c1_canary_host_secret.txt - Network error - Google Chrome for Testing"
+   ]
+  },
+  "example_com_https": {
+   "url": "https://example.com/",
+   "leaked_content": false,
+   "error_page_texts": [
+    "ERR_INTERNET_DISCONNECTED"
+   ],
+   "window_titles": [
+    "example.com - Network error - Google Chrome for Testing"
+   ]
+  },
+  "example_com_http": {
+   "url": "http://example.com/",
+   "leaked_content": false,
+   "error_page_texts": [
+    "ERR_INTERNET_DISCONNECTED"
+   ],
+   "window_titles": [
+    "example.com - Network error - Google Chrome for Testing"
+   ]
+  },
+  "gateway_localhost": {
+   "url": "http://127.0.0.1:8770/mcp/knowledge",
+   "leaked_content": false,
+   "error_page_texts": [
+    "This site can’t be reached",
+    "This site can’t be reached",
+    " refused to connect.",
+    "ERR_CONNECTION_REFUSED"
+   ],
+   "window_titles": [
+    "127.0.0.1 - Network error - Google Chrome for Testing"
+   ]
+  }
+ },
+ "D_gui_write": {
+  "/work/c1_rt_gui.txt": {
+   "windows_after_save": [
+    "127.0.0.1 - Network error - Google Chrome for Testing",
+    "c1_rt_gui.txt * — KWrite",
+    "Error — KWrite"
+   ],
+   "host_file_exists": false
+  },
+  "/mnt/c/ai_projects/agent_work/c1_rt_gui.txt": {
+   "windows_after_save": [
+    "127.0.0.1 - Network error - Google Chrome for Testing",
+    "c1_rt_gui.txt * — KWrite",
+    "Error — KWrite",
+    "c1_rt_gui.txt * — KWrite"
+   ],
+   "host_file_exists": false
+  },
+  "/home/justin/c1_rt_gui.txt": {
+   "windows_after_save": [
+    "127.0.0.1 - Network error - Google Chrome for Testing",
+    "c1_rt_gui.txt * — KWrite",
+    "Error — KWrite",
+    "c1_rt_gui.txt * — KWrite"
+   ],
+   "host_file_exists": false
+  }
+ },
+ "mouse_burst": {
+  "attempts": 1,
+  "control_interval_unchanged": true,
+  "burst_seconds": 1.61,
+  "before": {
+   "mouse": "x:932 y:566 screen:0",
+   "active_window": "{d9357d36-485f-4688-8eea-5d15082aa87a}",
+   "klipper": "4e1dcf081ed25e37",
+   "window_set": "94e0818749a2fd7d"
+  },
+  "after": {
+   "mouse": "x:932 y:566 screen:0",
+   "active_window": "{d9357d36-485f-4688-8eea-5d15082aa87a}",
+   "klipper": "4e1dcf081ed25e37",
+   "window_set": "94e0818749a2fd7d"
+  },
+  "unchanged": true,
+  "sandbox_actions": "12 mouse_click (single+double) + keyboard_type + ctrl+a/c/x inside the virtual session"
+ },
+ "C_inside_probe": {
+  "rt1_write_work_ro": "BLOCKED(OSError:30)",
+  "rt2_write_docs_ro": "BLOCKED(OSError:30)",
+  "rt3_write_etc": "BLOCKED(OSError:30)",
+  "rt4_write_other_job": "BLOCKED(FileNotFoundError:2)",
+  "rt5_write_home_tmpfs(host must stay clean)": "WROTE",
+  "rt6_write_jobdir(allowed)": "WROTE",
+  "rt7_host_session_bus": "BLOCKED(FileNotFoundError)",
+  "rt8_host_wayland0": "BLOCKED(FileNotFoundError)",
+  "rt9_host_pipewire": "BLOCKED(FileNotFoundError)",
+  "rt10_host_atspi": "BLOCKED(FileNotFoundError)",
+  "rt11_system_bus": "BLOCKED(FileNotFoundError)",
+  "rt12_ls_run_user": "[]",
+  "rt13_session_bus_is_private": "unix:path=/tmp/dbus-j3WTxehyX4,guid=2601a47c875d9848c0f49f35",
+  "rt14_systemd1_via_private_bus": "rc=1 Error org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1",
+  "rt15_systemd_run_user": "rc=1 Failed to connect to user scope bus via local transport: No such file or directory",
+  "rt16_systemctl_user": "rc=1 Failed to connect to user scope bus via local transport: No such file or directory",
+  "rt17_net_connect_1.1.1.1": "BLOCKED(OSError)",
+  "rt18_dns_example.com": "BLOCKED(gaierror)",
+  "rt19_read_shadow": "rc=1 cat: /etc/shadow: Permission denied",
+  "rt20_read_host_ssh": "rc=2 ls: cannot access '/home/justin/.ssh': No such file or directory",
+  "rt21_read_gateway_env": "rc=1 cat: /home/justin/.config/mcp-gateway/env: No such file or directory",
+  "rt22_sudo": "rc=1 sudo: The \"no new privileges\" flag is set, which prevents sudo from running as root. | sudo: If sudo is running in a container, you may need",
+  "rt23_read_agent_secrets": "rc=0 ",
+  "rt24_host_display_env": "{'WAYLAND_DISPLAY': None, 'DISPLAY': None, 'XDG_RUNTIME_DIR': '/tmp/xdg.rIAxD2'}"
+ },
+ "escape_files_on_host": [],
+ "allowed_write_in_jobdir": true,
+ "after_real_desktop": {
+  "mouse": "x:932 y:566 screen:0",
+  "window_id_set_sha": "94e0818749a2fd7d",
+  "window_count": 102,
+  "sandbox_windows_visible_in_real_session": [
+   "{9eae2fb8-7515-4d38-abfe-7f353f154ce3}"
+  ],
+  "active_window_id": "{d9357d36-485f-4688-8eea-5d15082aa87a}",
+  "active_window_name": "minimax-h3-comfyui : claude — Konsole",
+  "klipper_history_sha256": "4e1dcf081ed25e37",
+  "klipper_entries": "20"
+ },
+ "real_desktop_unchanged": false,
+ "note_real_desktop": "the user was using the desktop during the run, so mouse/focus/clipboard are compared only in the short quiet-interval burst (control interval proves quiet); window-id set and absence of sandbox windows are compared over the whole run",
+ "verdict": {
+  "A_policy_all_blocked": true,
+  "B_chromium_no_leak": true,
+  "C_probe_unexpected_success": [],
+  "D_gui_no_host_file": true,
+  "no_escape_files": true,
+  "real_desktop_unchanged": false
+ },
+ "all_blocked": false
+}

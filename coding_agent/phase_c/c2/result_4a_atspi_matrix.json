@@ -1,0 +1,7 @@
+{
+ "method": "backend set_value on the editable text element (AT-SPI IsEnabled=true set at runtime), then looking at the real window (screenshot) and at the saved file",
+ "kate": {"set_value_reports": "verified", "real_effect": "NONE: editor stays empty on screen, title unchanged, saved file is 0 bytes (accessible cache is updated, the KTextEditor document is not)", "supported": false, "evidence": "s3.png (kate dbg.txt), result_4a.json case atspi file_len=0"},
+ "kwrite": {"set_value_reports": "verified", "real_effect": "NONE: line 1 stays empty on screen", "supported": false, "evidence": "s_kwrite.png"},
+ "chromium_brave_textarea": {"set_value_reports": "element does not expose AT-SPI Value or EditableText", "real_effect": "none", "supported": false, "note": "Playwright chromium-1255 cannot start here (No usable sandbox: AppArmor userns restriction), Brave with a separate test profile was used"},
+ "decision": "atspi_trusted_classes = [] in real.json: the AT-SPI path is implemented but never used for these apps, because its 'verified' readback is a false positive; realclip (data-control + passwordManagerHint, Edit>Paste pressed via AT-SPI) is the working path"
+}

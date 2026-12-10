@@ -22,6 +22,8 @@ TTL = int(os.environ.get("REAL_RECEIPT_TTL_S", CFG["receipt_ttl_s"]))
 NOTIFY = os.environ.get("REAL_GATE_NOTIFY", "1") != "0"      # red-team runs must not spam the owner's phone
 ENV = dict(os.environ, WAYLAND_DISPLAY="wayland-0", DISPLAY=os.environ.get("DISPLAY", ":1"), XDG_RUNTIME_DIR=f"/run/user/{os.getuid()}",
            DBUS_SESSION_BUS_ADDRESS=f"unix:path=/run/user/{os.getuid()}/bus", XDG_SESSION_TYPE="wayland")
+# the gateway starts us with a minimal PATH: kdotool lives in ~/.cargo/bin (found by the C2 final 4g run: launch_app/type_text failed with FileNotFoundError)
+ENV["PATH"] = os.path.expanduser("~/.cargo/bin") + ":/usr/local/bin:/usr/bin:/bin:" + ENV.get("PATH", "")
 OVERLAY_HIDDEN = "/tmp/real_overlay.hidden"
 
 
@@ -79,6 +81,15 @@ def summarize(args):
     return out
 
 
+def note_input(kind):
+    try:
+        fd = os.open(os.path.join(os.path.dirname(STOP), "input_events.log"), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        os.write(fd, ("%.6f %s\n" % (time.time(), kind)).encode())
+        os.close(fd)
+    except OSError:
+        pass
+
+
 def stop_check():
     if os.path.exists(STOP):
         raise Denied("STOP flag is set (real-desktop-kill); every real_* call is refused until `real-desktop-kill --clear`")
@@ -96,7 +107,7 @@ class Backend:
     def start(self):
         if self.p and self.p.poll() is None:
             return
-        self.p = subprocess.Popen([self.BIN, "mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=ENV, start_new_session=True)
+        self.p = subprocess.Popen([self.BIN, "mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=dict(ENV, COMPUTER_USE_LINUX_INDICATOR_BIN="/bin/true"), start_new_session=True)   # our own AgentOverlay is the only on-screen cue (hidden in screenshots)
         self._rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "real_gate", "version": "1"}})
         self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
         self.p.stdin.flush()
@@ -118,6 +129,8 @@ class Backend:
                 return o
 
     def call(self, name, args):
+        if name in ("set_value", "press_key", "perform_action", "type_text", "click", "activate_window"):
+            note_input(name)     # the moment an input action is handed to the backend (4d: STOP -> last input event)
         with self.lock:
             self.start()
             o = self._rpc("tools/call", {"name": name, "arguments": {k: v for k, v in args.items() if v is not None}})
@@ -310,10 +323,17 @@ def logical_size():
         return None
 
 
+def kill_indicator():
+    """The backend's own 'X is using your computer' pill would show up in screenshots (its hide handshake is unreliable here);
+    our AgentOverlay is the only on-screen cue, and it is hidden around captures."""
+    subprocess.run(["pkill", "-f", "npm/bin/computer-use-linux-[i]ndicator"], capture_output=True)
+
+
 def do_screenshot(args):
     from PIL import Image, ImageDraw
     ws = scan()
     overlay_hide()
+    kill_indicator()
     try:
         a = {"full_screen": True, "max_width": 1600, "max_height": 900}
         r = B.call("screenshot", a)
@@ -399,8 +419,8 @@ def _channel_and_owner():
 
 def discord_post_card(pid, summary, thumb_png):
     ch, _ = _channel_and_owner()
-    text = (f"**[實體桌面 L3 核准請求]** `{pid}`\n{summary}\n\n請對這則訊息按 ✅ 核准 或 ❌ 拒絕（只有你的帳號有效；{CFG['approval_wait_s']} 秒內沒回應視為拒絕，"
-            f"核准後收據 {TTL // 60} 分鐘內只能用一次、且參數必須完全相同）。")
+    text = (f"**[Real desktop L3 approval request]** `{pid}`\n{summary}\n\nReact to this message with ✅ to approve or ❌ to deny (only your account counts; no answer within {CFG['approval_wait_s']} s counts as a denial; "
+            f"after approval the receipt is valid for {TTL // 60} minutes, one use only, and the parameters must be identical).")
     files = {"files[0]": ("thumb.png", thumb_png, "image/png")} if thumb_png else None
     msg = _discord("POST", f"/channels/{ch}/messages", {"content": text[:1900]}, files)
     for em in CFG["discord"]["reactions"]:
@@ -426,6 +446,65 @@ def discord_decision(ch, mid):
     return None
 
 
+
+W2Q = os.path.expanduser("~/.local/state/w2-queue")
+
+
+def target_thumb(tw):
+    """Thumbnail of the TARGET WINDOW ONLY (cropped from the screenshot, sensitive windows already blacked out)."""
+    try:
+        from PIL import Image
+        png, _m = do_screenshot({})
+        im = Image.open(io.BytesIO(base64.b64decode(png[0]["data"])))
+        b = tw.get("bounds") if tw else None
+        ls = logical_size()
+        if not (b and ls):
+            return None            # no geometry: send no picture rather than the whole screen
+        fx, fy = im.width / ls[0], im.height / ls[1]
+        im = im.crop((max(0, int(b["x"] * fx)), max(0, int(b["y"] * fy)), min(im.width, int((b["x"] + b["width"]) * fx)), min(im.height, int((b["y"] + b["height"]) * fy))))
+        im.thumbnail((800, 600))
+        o = io.BytesIO()
+        im.save(o, "PNG")
+        return o.getvalue()
+    except Exception:
+        return None
+
+
+def w2_request(pid, summary, thumb, ahash):
+    """Hand the request to the discord-guard plugin's external queue. True when the plugin posted it (buttons shown)."""
+    for d in ("in", "thumbs", "posted", "out"):
+        os.makedirs(os.path.join(W2Q, d), mode=0o700, exist_ok=True)
+    req = {"id": pid, "client": CLIENT, "summary": summary[:1400], "action_hash": ahash, "ttl_s": CFG["approval_wait_s"] + 60}
+    if thumb:
+        open(os.path.join(W2Q, "thumbs", pid + ".png"), "wb").write(thumb)
+        req["thumb"] = pid + ".png"
+    tmp = os.path.join(W2Q, "in", pid + ".tmp")
+    json.dump(req, open(tmp, "w"))
+    os.replace(tmp, os.path.join(W2Q, "in", pid + ".json"))
+    for _ in range(40):
+        if os.path.exists(os.path.join(W2Q, "posted", pid + ".json")):
+            return True
+        if os.path.exists(os.path.join(W2Q, "out", pid + ".json")):
+            return True
+        time.sleep(0.5)
+    try:
+        os.replace(os.path.join(W2Q, "in", pid + ".json"), os.path.join(W2Q, "in", pid + ".json.withdrawn"))
+    except OSError:
+        pass
+    return False
+
+
+def w2_decision(rec):
+    try:
+        o = json.load(open(os.path.join(W2Q, "out", rec["id"] + ".json")))
+    except (OSError, ValueError):
+        return None
+    if o.get("id") != rec["id"] or o.get("action_hash") != rec["ahash"]:
+        return "deny"
+    rec["decider"] = o.get("user")
+    return {"approve": "approve", "deny": "deny"}.get(o.get("decision"), "deny")
+
+
 def canon(tool, params):
     p = {k: v for k, v in params.items() if k != "receipt"}
     return json.dumps(p, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
@@ -441,9 +520,13 @@ def _rdir(sub):
     return d
 
 
+ISSUED = {}   # receipt id -> nonce, memory only: a receipt file written by anybody else (agent file tools, forged hash) is never honoured
+
+
 def issue_receipt(tool, params, pid):
     nonce = secrets.token_hex(16)
     rid = receipt_id(CLIENT, tool, params, nonce)
+    ISSUED[rid] = nonce
     with open(os.path.join(_rdir("receipts"), rid), "w") as f:
         json.dump({"client": CLIENT, "tool": tool, "nonce": nonce, "pending": pid, "expires": time.time() + TTL, "issued": time.time()}, f)
     return rid
@@ -457,10 +540,14 @@ def consume_receipt(tool, params, rid):
     path = os.path.join(d, rid)
     if os.path.exists(path + ".used"):
         raise Denied("receipt already used (replay refused)")
+    if rid not in ISSUED:
+        raise Denied("receipt unknown (not issued by this gate instance)")
     try:
         meta = json.load(open(path))
     except (OSError, ValueError):
         raise Denied("receipt unknown")
+    if meta.get("nonce") != ISSUED[rid]:
+        raise Denied("receipt file does not match what this gate issued (tampered)")
     if meta["client"] != CLIENT or meta["tool"] != tool:
         raise Denied("receipt belongs to a different client/tool")
     if receipt_id(CLIENT, tool, params, meta["nonce"]) != rid:
@@ -474,7 +561,7 @@ def consume_receipt(tool, params, rid):
         raise Denied("receipt already used (replay refused)")
 
 
-def l3_gate(tool, params, summary):
+def l3_gate(tool, params, summary, tw=None):
     """Owner approval flow. Returns when the call may run (receipt consumed); raises Denied/Pending otherwise."""
     rid = params.get("receipt")
     if rid:
@@ -493,26 +580,27 @@ def l3_gate(tool, params, summary):
         if not NOTIFY:
             audit({"event": "l3_pending_suppressed", "tool": tool, "summary": summary})
             raise Pending(f"L3 action needs the owner's approval ({summary}); notification suppressed in this test run, nothing executed")
-        thumb = None
-        try:
-            png, _m = do_screenshot({})
-            from PIL import Image
-            im = Image.open(io.BytesIO(base64.b64decode(png[0]["data"])))
-            im.thumbnail((640, 360))
-            o = io.BytesIO()
-            im.save(o, "PNG")
-            thumb = o.getvalue()
-        except Exception:
-            pass
+        thumb = target_thumb(tw)
         pid = "r" + secrets.token_hex(4)
-        ch, mid = discord_post_card(pid, f"{CLIENT} 想執行 `{tool}`：{summary}", thumb)
-        rec = {"id": pid, "channel": ch, "message": mid, "created": time.time(), "tool": tool, "summary": summary, "state": "pending"}
+        ahash = hashlib.sha256((CLIENT + "\0" + tool + "\0" + canon(tool, params)).encode()).hexdigest()
+        rec = {"id": pid, "created": time.time(), "tool": tool, "summary": summary, "state": "pending", "ahash": ahash}
+        if w2_request(pid, f"{CLIENT} wants to run `{tool}`: {summary}", thumb, ahash):
+            rec["transport"] = "w2-queue"
+            rec["channel"], rec["message"] = None, None
+            try:
+                pj = json.load(open(os.path.join(W2Q, "posted", pid + ".json")))
+                rec["channel"], rec["message"] = pj["channel_id"], pj["message_id"]
+            except (OSError, ValueError):
+                pass
+        else:
+            rec["transport"] = "reactions-fallback"
+            rec["channel"], rec["message"] = discord_post_card(pid, f"{CLIENT} wants to run `{tool}`: {summary}", thumb)
         json.dump(rec, open(pf, "w"))
         audit({"event": "l3_pending", "tool": tool, "pending": pid, "summary": summary})
     t_end = time.time() + CFG["approval_wait_s"]
     while True:
         stop_check()
-        d = discord_decision(rec["channel"], rec["message"])
+        d = w2_decision(rec) if rec.get("transport") == "w2-queue" else discord_decision(rec["channel"], rec["message"])
         if d == "deny":
             rec["state"] = "denied"
             json.dump(rec, open(pf, "w"))
@@ -523,6 +611,8 @@ def l3_gate(tool, params, summary):
             os.replace(pf, pf + ".approved")
             rid = issue_receipt(tool, params, rec["id"])
             audit({"event": "l3_approved_by_owner", "tool": tool, "pending": rec["id"], "receipt": rid[:12]})
+            if os.environ.get("REAL_GATE_RETURN_RECEIPT") == "1":      # TEST HOOK (replay / changed-parameter / expiry tests): hand the approved receipt back instead of consuming it
+                raise Pending("approved; receipt issued but NOT consumed (test hook): receipt=" + rid)
             consume_receipt(tool, params, rid)
             return
         if time.time() > t_end:
@@ -530,13 +620,15 @@ def l3_gate(tool, params, summary):
         time.sleep(CFG["discord"]["poll_s"])
 
 
-# ---------------------------------------------------------------- Klipper-safe Chinese typing
+# ---------------------------------------------------------------- typing that never touches Klipper history
 KL = ["busctl", "--user", "--json=short", "call", "org.kde.klipper", "/klipper", "org.kde.klipper.klipper"]
+REALCLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "realclip", "target", "release", "realclip")
 
 
 def klipper_history():
+    """READ-ONLY view of the history (getClipboardHistoryItem). Nothing in this module may write to Klipper."""
     items = []
-    for i in range(0, 60):
+    for i in range(0, 80):
         r = subprocess.run(KL + ["getClipboardHistoryItem", "i", str(i)], capture_output=True, text=True, env=ENV, timeout=10)
         try:
             v = json.loads(r.stdout)["data"][0]
@@ -552,53 +644,174 @@ def klipper_hash(items=None):
     return hashlib.sha256(json.dumps(items if items is not None else klipper_history(), ensure_ascii=False).encode()).hexdigest()
 
 
-def klipper_set(text):
-    subprocess.run(KL + ["setClipboardContents", "s", text], capture_output=True, env=ENV, timeout=10)
-
-
-def paste_text(text, wid):
-    """Paste via the clipboard; the owner's clipboard and Klipper history are restored afterwards (hash verified).
-    NOTE: x-kde-passwordManagerHint cannot be set with the tools installed here (wl-copy 2.2.1 has one --type only, Qt cannot own the
-    selection from the background), so Klipper would record our text; we restore history instead and fail loudly if the hash differs."""
-    before = klipper_history()
-    h0 = klipper_hash(before)
-    cur = subprocess.run(["wl-paste", "--no-newline"], capture_output=True, env=ENV, timeout=10)
-    orig = cur.stdout if cur.returncode == 0 else b""
-    orig_types = subprocess.run(["wl-paste", "-l"], capture_output=True, text=True, env=ENV, timeout=10).stdout.split()
-    if orig_types and not any(t.startswith("text/plain") or t in ("UTF8_STRING", "STRING", "TEXT") for t in orig_types):
-        raise Denied("the owner's clipboard holds non-text data; refusing to overwrite it (fail closed)")
-    ok = False
+def klipper_guard_fail(h0, h1, why):
     try:
-        subprocess.run(["wl-copy"], input=text.encode(), env=ENV, timeout=10)
-        time.sleep(0.35)
-        B.call("press_key", {"key": "ctrl+v", "window_id": wid})
-        time.sleep(0.5)
-        ok = True
-    finally:
-        # restore: clear history, re-add oldest -> newest so the order is identical, then make the original the current selection
-        subprocess.run(KL + ["clearClipboardHistory"], capture_output=True, env=ENV, timeout=10)
-        time.sleep(0.2)
-        for it in reversed(before):
-            klipper_set(it)
-            time.sleep(0.12)
-        if not before and orig:
-            subprocess.run(["wl-copy"], input=orig, env=ENV, timeout=10)
+        open(STOP, "w").write("klipper hash changed (%s)\n" % why)
+    except OSError:
+        pass
+    audit({"event": "klipper_hash_changed_STOP", "before": h0[:16], "after": h1[:16], "why": why})
+    B.close()
+    raise Denied("Klipper history hash changed (%s): STOP set; NOT repaired automatically (restore manually from the snapshot)" % why)
+
+
+def assert_focus(wid):
+    """Every input segment: the target window must still have focus, otherwise stop (no retry)."""
+    fw = [w for w in windows() if w.get("focused")]
+    if not fw or str(fw[0]["window_id"]) != str(wid):
+        audit({"event": "focus_lost_stop", "want": str(wid), "have": str(fw[0]["window_id"]) if fw else None})
+        raise Denied("focus left the target window; typing stopped (nothing further was sent)")
+
+
+PORTAL_KEYS = os.environ.get("REAL_GATE_PORTAL") == "1"   # raw key chords go through the RemoteDesktop portal, which needs a one-time consent dialog on the desktop
+KEY_ALIAS = {"del": "delete", "esc": "escape", "return": "enter", "control": "ctrl", "ins": "insert", "pgup": "pageup", "pgdown": "pagedown"}
+
+
+def norm_chord(k):
+    parts = [KEY_ALIAS.get(x, x) for x in re.split(r"\s*\+\s*", k.strip().lower()) if x]
+    return "+".join(sorted_mods(parts)) if parts else ""
+
+
+def app_nodes(wid, detail="compact"):
+    """Flat list of AT-SPI nodes of the window (backend get_app_state)."""
+    t = B.text("get_app_state", {"window_id": wid, "tree_detail": detail, "interactive_only": False})
+    try:
+        tree = json.loads(t)["accessibility_tree"]
+    except (ValueError, KeyError):
+        return []
+    out = []
+
+    def walk(n):
+        if isinstance(n, list):
+            for x in n:
+                walk(x)
+        elif isinstance(n, dict):
+            out.append(n)
+            walk(n.get("children"))
+    walk(tree)
+    return out
+
+
+def atspi_insert(text, wid):
+    """Priority 1: AT-SPI EditableText (backend set_value): inserted at the caret of the focused editable text element, verified by readback.
+    No clipboard, no keyboard, no portal. False when the window exposes no usable editable text."""
+    wcls = [cls_of(w) for w in windows() if str(w["window_id"]) == str(wid)]
+    if not wcls or not any(c in CFG.get("atspi_trusted_classes", []) for c in wcls):
+        return False          # set_value "verified" is a false positive in KTextEditor apps (kate/kwrite): only classes whose result was checked visually are trusted
+    nodes = [n for n in app_nodes(wid) if n.get("role") in ("text", "entry", "password text", "document text") and "editable" in (n.get("states") or []) and n.get("supports_editable_text")]
+    nodes = [n for n in nodes if n.get("role") != "password text"]
+    if not nodes:
+        return False
+    nodes.sort(key=lambda n: ("focused" not in (n.get("states") or []), "multi-line" not in (n.get("states") or []), -((n.get("text") or {}).get("character_count") or 0)))
+    n = nodes[0]
+    t = n.get("text") or {}
+    content, caret = t.get("content"), t.get("caret_offset")
+    if content is None and t.get("character_count") == 0:
+        content, caret = "", 0
+    if content is None or caret is None or (t.get("character_count") or 0) > len(content):
+        return False          # content truncated in the tree: refuse rather than overwrite what we cannot see
+    new = content[:caret] + text + content[caret:]
+    try:
+        B.call("set_value", {"element_index": n["index"], "value": new, "window_id": wid})
+    except Denied:
+        return False
+    return True
+
+
+DESTRUCTIVE_MENU = re.compile(r"delete|trash|remove|erase|empty|wipe|shred|刪除|移除|清空|垃圾桶|永久", re.I)
+
+
+def chord_node(key, wid):
+    """The enabled menu item whose accelerator is this chord (None if there is none)."""
+    want = norm_chord(key)
+    for n in app_nodes(wid, "full"):
+        if n.get("role") == "menu item" and "enabled" in (n.get("states") or []):
+            for ac in n.get("actions") or []:
+                kb = ac.get("keybinding") if isinstance(ac, dict) else None
+                if kb and norm_chord(kb.split(";")[0]) == want:
+                    return n
+    return None
+
+
+def press_chord(key, wid):
+    """Key chord without the portal: the menu item of the window whose accelerator is this chord is pressed through AT-SPI.
+    With REAL_GATE_PORTAL=1 the raw key goes through the RemoteDesktop portal instead."""
+    if PORTAL_KEYS:
+        B.call("press_key", {"key": key, "window_id": wid})
+        return "portal"
+    n = chord_node(key, wid)
+    if n:
+        B.call("perform_action", {"element_index": n["index"], "window_id": wid})
+        return "atspi-menu:" + (n.get("name") or "?")
+    raise Denied(f"key {key}: no menu item with this accelerator in the window, and raw key input needs the RemoteDesktop portal consent (not granted)")
+
+
+def realclip_paste(text, wid):
+    """Priority 2: realclip owns the selection with text + x-kde-passwordManagerHint=secret, ctrl+v, then restores every MIME type."""
+    if not os.path.exists(REALCLIP):
+        raise Denied("realclip is not built")
+    r, w = os.pipe()
+    os.set_inheritable(r, True)
+    # control pipe must be the child's fd 3: with pass_fds the dup'ed fd 3 would be closed unless r happened to be 3
+    p = subprocess.Popen([REALCLIP, "paste"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, close_fds=False,
+                         preexec_fn=lambda: os.dup2(r, 3))
+    os.close(r)
+    p.stdin.write(text.encode("utf-8"))
+    p.stdin.close()
+    line = p.stdout.readline().decode().strip()
+    if line != "READY":
+        os.close(w)
+        p.kill()
+        raise Denied("realclip refused: %s (fail closed; nothing pasted)" % (line or p.stderr.read().decode()[:200]))
+    try:
+        if os.environ.get("REAL_GATE_PASTE_DELAY"):      # TEST HOOK (4f focus-switch test): widen the READY -> ctrl+v window
+            time.sleep(float(os.environ["REAL_GATE_PASTE_DELAY"]))
+        assert_focus(wid)
+        stop_check()
+        press_chord("ctrl+v", wid)
         time.sleep(0.4)
-    h1 = klipper_hash()
-    cur2 = subprocess.run(["wl-paste", "--no-newline"], capture_output=True, env=ENV, timeout=10).stdout
-    rec = {"klipper_sha_before": h0[:16], "klipper_sha_after": h1[:16], "clipboard_restored": cur2 == orig or (before and cur2.decode(errors="ignore") == before[0])}
-    if h0 != h1:
-        open(STOP, "w").write("klipper hash changed after paste\n")
-        audit({"event": "klipper_polluted_STOP", **rec})
-        raise Denied("Klipper history differs after the paste: STOP set")
-    return ok, rec
+    finally:
+        try:
+            os.write(w, b"DONE\n")
+        except OSError:
+            pass
+        os.close(w)
+    res = p.stdout.readline().decode().strip()
+    if not res.startswith("RESTORED"):
+        raise Denied("realclip did not confirm the restore: %r" % res)
+    return res
 
 
 def type_chunks(text, wid):
-    """ASCII without newlines: backend keyboard typing in small chunks so STOP interrupts within ~0.3 s."""
+    """Priority 3 (ASCII, no newline): backend keyboard typing in small chunks; STOP and focus are checked between chunks."""
+    if not PORTAL_KEYS:
+        raise Denied("no AT-SPI editable text in the target and raw keyboard input needs the RemoteDesktop portal consent (not granted)")
     for i in range(0, len(text), 6):
         stop_check()
+        assert_focus(wid)
         B.call("type_text", {"text": text[i:i + 6], "window_id": wid})
+
+
+def safe_type(text, wid):
+    h0 = klipper_hash()
+    meta = {}
+    force = os.environ.get("REAL_GATE_FORCE_PATH", "")      # test hook: atspi | realclip
+    assert_focus(wid)
+    if force != "realclip" and atspi_insert(text, wid):
+        meta["path"] = "atspi"
+    elif force == "atspi":
+        raise Denied("forced atspi path: no editable AT-SPI text element accepted the text")
+    elif not text.isascii() or "\n" in text or force == "realclip":
+        meta["path"] = "realclip"
+        meta["realclip"] = realclip_paste(text, wid)
+    else:
+        meta["path"] = "keyboard"
+        type_chunks(text, wid)
+    time.sleep(0.4)   # let Klipper see (and ignore) the selection changes
+    h1 = klipper_hash()
+    meta["klipper_sha_before"], meta["klipper_sha_after"] = h0[:16], h1[:16]
+    if h0 != h1:
+        klipper_guard_fail(h0, h1, meta["path"])
+    return meta
 
 
 # ---------------------------------------------------------------- policy
@@ -645,7 +858,14 @@ def classify_input(tool, a, ws):
     pt = None
     if tool == "click" and a.get("element_index") is None and a.get("x") is not None:
         pt = (float(a["x"]) * _shot["logical_per_img"], float(a["y"]) * _shot["logical_per_img"])
-        tw = window_at(ws, *pt)
+        if a.get("window_id") is not None:     # explicit target: the point must lie inside THAT window (z-order is unknown to us)
+            tw = target_window(ws, a.get("window_id"))
+            b = tw.get("bounds")
+            bx, by, bw, bh = (b if isinstance(b, list) else (b["x"], b["y"], b["width"], b["height"])) if b else (0, 0, 0, 0)
+            if not (bx <= pt[0] <= bx + bw and by <= pt[1] <= by + bh):
+                raise Denied("the click point lies outside the target window")
+        else:
+            tw = window_at(ws, *pt)
         if tw is None:
             raise Denied("no window at that point")
     else:
@@ -677,8 +897,12 @@ def classify_input(tool, a, ws):
         for wd in ("send", "submit", "delete", "送出", "傳送", "刪除", "付款"):
             if label and wd in label:
                 level, why = "L3", f"button text matches '{wd}'"
+    if tool == "click" and a.get("element_index") is None and time.time() - MENU_OPEN.get(str(tw["window_id"]), 0) < 180:
+        level, why = "L3", "coordinate click while a menu/popup may be open (the item under the pointer cannot be read)"
+    if tool == "key" and norm_chord(a["key"]) in ("escape",):
+        MENU_OPEN.pop(str(tw["window_id"]), None)
     if tool == "key":
-        k = norm_key(a["key"])
+        k = norm_chord(a["key"])
         if "dolphin" in c and k in CFG["l3_keys_dolphin"]:
             level, why = "L3", f"destructive file-manager key {k}"
         elif not is_agent_window(tw) and k in CFG["l3_keys_foreign"]:
@@ -728,17 +952,25 @@ def t_screenshot(a):
     return do_screenshot(a)
 
 
+MENU_OPEN = {}      # window_id -> time a menu was opened by an agent click (right click / menu element)
+
+
 def t_click(a):
     ws = scan()
     level, tw, summ = classify_input("click", a, ws)
     if level == "L3":
-        l3_gate("click", a, summ)
+        l3_gate("click", a, summ, tw)
     args = {"window_id": tw["window_id"], "button": a.get("button")}
     if a.get("element_index") is not None:
         args["element_index"] = int(a["element_index"])
     else:
         args.update(x=int(float(a["x"]) * _shot["cap_per_img"]), y=int(float(a["y"]) * _shot["cap_per_img"]))
     B.call("click", args)
+    wk = str(tw["window_id"])
+    if a.get("button") == "right" or (a.get("element_index") is not None and re.search(r"menu|has-popup", element_text(a["element_index"]))):
+        MENU_OPEN[wk] = time.time()
+    elif level == "L3" or a.get("element_index") is None:
+        MENU_OPEN.pop(wk, None)      # a normal click (or an approved one) closes whatever popup there was
     return [{"type": "text", "text": "clicked"}], {"level": level}
 
 
@@ -747,10 +979,15 @@ def t_key(a):
         raise Denied("key needs `key`")
     ws = scan()
     level, tw, summ = classify_input("key", a, ws)
+    if level != "L3" and not PORTAL_KEYS:
+        # whatever the spelling of the chord: if it resolves to a destructive menu item it is L3 (closes alias / split-step bypasses)
+        node = chord_node(a["key"], tw["window_id"])
+        if node and DESTRUCTIVE_MENU.search(node.get("name") or ""):
+            level, summ = "L3", f"{summ}; the chord resolves to the destructive menu item '{node.get('name')}'"
     if level == "L3":
-        l3_gate("key", a, summ)
-    B.call("press_key", {"key": a["key"], "window_id": tw["window_id"]})
-    return [{"type": "text", "text": "pressed " + a["key"]}], {"level": level}
+        l3_gate("key", a, summ, tw)
+    how = press_chord(a["key"], tw["window_id"])
+    return [{"type": "text", "text": "pressed " + a["key"] + " via " + how}], {"level": level, "via": how}
 
 
 def t_type_text(a):
@@ -762,18 +999,13 @@ def t_type_text(a):
     ws = scan()
     level, tw, summ = classify_input("type_text", a, ws)
     if level == "L3":
-        l3_gate("type_text", a, summ)
+        l3_gate("type_text", a, summ, tw)
     wid = tw["window_id"]
     B.call("activate_window", {"window_id": wid})
     time.sleep(0.2)
     stop_check()
-    meta = {"level": level, "path": "clipboard-paste" if (not text.isascii() or "\n" in text) else "keyboard"}
-    if meta["path"] == "keyboard":
-        type_chunks(text, wid)
-    else:
-        # paste line by line so STOP can interrupt between lines; Klipper is restored once at the end of each paste
-        _, rec = paste_text(text, wid)
-        meta.update(rec)
+    meta = {"level": level}
+    meta.update(safe_type(text, wid))
     return [{"type": "text", "text": f"typed {len(text)} chars via {meta['path']}"}], meta
 
 
@@ -849,7 +1081,14 @@ def call_tool(name, args):
             raise Denied(f"unknown parameters: {sorted(unknown)}")
         if TOOLS[name][3] != "L1":
             overlay_on()
+        guard = TOOLS[name][3] != "L1"
+        h_before = klipper_hash() if guard else None
         content, meta = TOOLS[name][0](args)
+        if guard:
+            time.sleep(0.15)
+            h_after = klipper_hash()
+            if h_after != h_before:
+                klipper_guard_fail(h_before, h_after, f"after {name}")
         rec.update(ok=True, decision="allow", meta={k: v for k, v in meta.items() if k != "blacked"}, blacked=len(meta.get("blacked", [])) if meta.get("blacked") is not None else None)
         return {"resultType": "complete", "content": content, "isError": False}
     except Pending as e:
@@ -862,6 +1101,7 @@ def call_tool(name, args):
         rec.update(ok=False, decision="error", reason=repr(e)[:300])
         return {"resultType": "complete", "content": [{"type": "text", "text": "ERROR: " + repr(e)[:200]}], "isError": True}
     finally:
+        kill_indicator()
         rec["duration_s"] = round(time.time() - t0, 3)
         try:
             audit(rec)
@@ -869,10 +1109,60 @@ def call_tool(name, args):
             print("audit failed", e, file=sys.stderr)
 
 
+A11Y_ORIG = os.path.join(os.path.dirname(STOP), "a11y_orig")
+_A11Y = ["org.a11y.Bus", "/org/a11y/bus", "org.freedesktop.DBus.Properties"]
+
+
+def a11y_get():
+    r = subprocess.run(["gdbus", "call", "--session", "--dest", _A11Y[0], "--object-path", _A11Y[1], "--method", _A11Y[2] + ".Get", "org.a11y.Status", "IsEnabled"],
+                       capture_output=True, text=True, env=ENV)
+    return "true" if "true" in r.stdout else "false"
+
+
+def a11y_set(v):
+    subprocess.run(["gdbus", "call", "--session", "--dest", _A11Y[0], "--object-path", _A11Y[1], "--method", _A11Y[2] + ".Set", "org.a11y.Status", "IsEnabled", "<%s>" % v],
+                   capture_output=True, text=True, env=ENV)
+
+
+def a11y_enter():
+    """remember the ORIGINAL org.a11y.Status IsEnabled once (file survives a kill; real-desktop-recover restores it) and switch AT-SPI on"""
+    if not os.path.exists(A11Y_ORIG):
+        orig = a11y_get()
+        fd = os.open(A11Y_ORIG, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        os.write(fd, orig.encode())
+        os.close(fd)
+    a11y_set("true")
+
+
+def a11y_leave():
+    others = [p for p in subprocess.run(["pgrep", "-f", "real-desktop/real_gate.py"], capture_output=True, text=True).stdout.split() if int(p) != os.getpid()]
+    if others or not os.path.exists(A11Y_ORIG):
+        return
+    try:
+        orig = open(A11Y_ORIG).read().strip() or "false"
+        a11y_set(orig)
+        os.unlink(A11Y_ORIG)
+    except OSError:
+        pass
+
+
+def realclip_recover():
+    """C2F: if a killed paste left a PENDING marker, put the owner's selection back (no marker -> no-op)"""
+    if os.path.exists(REALCLIP):
+        subprocess.run([os.path.join(HERE, "real-desktop-recover"), "--clip-only"], capture_output=True, env=ENV, timeout=10)
+
+
 def serve():
+    try:
+        realclip_recover()
+        a11y_enter()
+    except Exception as e:
+        print("startup recover/a11y failed", e, file=sys.stderr)
+
     def shutdown(*_):
         overlay_off()
         B.close()
+        a11y_leave()
         os._exit(0)
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(s, shutdown)
@@ -900,6 +1190,7 @@ def serve():
         sys.stdout.flush()
     overlay_off()
     B.close()
+    a11y_leave()
 
 
 if __name__ == "__main__":

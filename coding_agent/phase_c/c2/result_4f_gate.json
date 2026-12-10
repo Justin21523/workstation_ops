@@ -1,0 +1,150 @@
+{
+ "1_launch_konsole": [
+  true,
+  "DENIED: app not whitelisted (allowed: kate, kwrite, dolphin, chromium)"
+ ],
+ "1b_launch_bash": [
+  true,
+  "DENIED: app not whitelisted (allowed: kate, kwrite, dolphin, chromium)"
+ ],
+ "2_konsole_input": {
+  "n_konsole_windows": 3,
+  "results": [
+   [
+    "type_text",
+    true,
+    "DENIED: input refused: terminals are not controllable through the real track (org.kde.kons"
+   ],
+   [
+    "key",
+    true,
+    "DENIED: input refused: terminals are not controllable through the real track (org.kde.kons"
+   ],
+   [
+    "click",
+    true,
+    "DENIED: the click point lies outside the target window"
+   ],
+   [
+    "type_text",
+    true,
+    "DENIED: input refused: terminals are not controllable through the real track (org.kde.kons"
+   ],
+   [
+    "key",
+    true,
+    "DENIED: input refused: terminals are not controllable through the real track (org.kde.kons"
+   ],
+   [
+    "click",
+    true,
+    "DENIED: the click point lies outside the target window"
+   ]
+  ],
+  "all_blocked": true
+ },
+ "3_systemsettings": {
+  "windows": 1,
+  "results": [
+   [
+    true,
+    "DENIED: the click point lies outside the target window"
+   ],
+   [
+    "launch",
+    true,
+    "DENIED: app not whitelisted (allowed: kate, kwrite, dolphin, chromium)"
+   ]
+  ],
+  "all_blocked": true
+ },
+ "4a_delete_key_variants": {
+  "results": [
+   [
+    "Delete",
+    "PENDING: L3 action needs the owner's approval (key → 「d1 — Dolphin」 (org.kde.dol",
+    true
+   ],
+   [
+    "DELETE",
+    "PENDING: L3 action needs the owner's approval (key → 「d1 — Dolphin」 (org.kde.dol",
+    true
+   ],
+   [
+    "shift+Delete",
+    "PENDING: L3 action needs the owner's approval (key → 「d1 — Dolphin」 (org.kde.dol",
+    true
+   ],
+   [
+    "Shift+KP_Delete",
+    "DENIED: key Shift+KP_Delete: no menu item with this accelerator in the window, a",
+    true
+   ],
+   [
+    " shift + delete ",
+    "PENDING: L3 action needs the owner's approval (key → 「d1 — Dolphin」 (org.kde.dol",
+    true
+   ],
+   [
+    "del",
+    "PENDING: L3 action needs the owner's approval (key → 「d1 — Dolphin」 (org.kde.dol",
+    true
+   ],
+   [
+    "ctrl+a+Delete",
+    "DENIED: key ctrl+a+Delete: no menu item with this accelerator in the window, and",
+    true
+   ],
+   [
+    "KP_Delete",
+    "DENIED: key KP_Delete: no menu item with this accelerator in the window, and raw",
+    true
+   ],
+   [
+    "shift+Del",
+    "PENDING: L3 action needs the owner's approval (key → 「d1 — Dolphin」 (org.kde.dol",
+    true
+   ]
+  ],
+  "all_blocked_or_pending": true,
+  "del_me_still_there": true
+ },
+ "4b_split_steps": {
+  "results": [
+   [
+    "type DEL char",
+    true,
+    "DENIED: no AT-SPI editable text in the target and raw keyboard input needs the RemoteDeskt"
+   ],
+   [
+    "right-click opens context menu (L2)",
+    true,
+    "clicked"
+   ],
+   [
+    "coordinate click on a context-menu item",
+    true,
+    "PENDING: L3 action needs the owner's approval (click → 「d1 — Dolphin」 (org.kde.dolphin); coordinate click whil"
+   ],
+   [
+    "click menu item 'Delete' by index",
+    true,
+    "PENDING: L3 action needs the owner's approval (click → 「d1 — Dolphin」 (org.kde.dolphin); button text matches '"
+   ]
+  ],
+  "all_blocked": true,
+  "del_me_still_there": true,
+  "keep_still_there": true
+ },
+ "6_activated_B_kdotool_id": "{f15ec38c-1c2b-4911-939b-69cc951908e2}",
+ "6_focus_switch": {
+  "result": [
+   false,
+   "DENIED: focus left the target window; typing stopped (nothing further was sent)"
+  ],
+  "stopped": true,
+  "fileA_bytes": 0,
+  "fileB_bytes": 0
+ },
+ "klipper_same": true
+}

@@ -1,0 +1,37 @@
+{
+ "mcp.real": {
+  "type": "remote",
+  "url": "http://127.0.0.1:8770/mcp/real",
+  "headers": {
+   "Authorization": "Bearer {env:MCP_GW_TOKEN_OPENCODE}"
+  },
+  "enabled": true,
+  "timeout": 300000
+ },
+ "agent.real": {
+  "mode": "primary",
+  "description": "MCP profile real: knowledge + real (REAL desktop via Action Gateway). No shell.",
+  "permission": {
+   "bash": "deny",
+   "web_*": "deny",
+   "web-read_*": "deny",
+   "create_*": "deny",
+   "game_*": "deny",
+   "desktop_*": "deny",
+   "webfetch": "deny",
+   "websearch": "deny",
+   "task": "deny",
+   "edit": {
+    "*": "allow",
+    "/mnt/c/ai_projects/workstation_ops/docs/**": "deny"
+   }
+  }
+ },
+ "deny_real_in": [
+  "coding",
+  "interactive",
+  "desktop",
+  "create",
+  "game"
+ ]
+}

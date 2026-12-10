@@ -1,0 +1,13 @@
+[package]
+name = "realclip"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+wayland-client = "=0.31.11"
+wayland-protocols = { version = "=0.32.9", features = ["client", "staging"] }
+libc = "=0.2.191"
+rustix = { version = "=0.38.44", features = ["event", "fs", "pipe"] }
+
+[profile.release]
+opt-level = 2
