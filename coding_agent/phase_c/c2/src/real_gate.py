@@ -1124,6 +1124,32 @@ def a11y_set(v):
                    capture_output=True, text=True, env=ENV)
 
 
+THEME_KEEP = os.path.expanduser("~/.local/state/real-desktop/editor_theme_orig")
+THEME_FILES = ("katerc", "kwriterc")
+
+
+def theme_guard(save):
+    """Kate/KWrite persist 'Color Theme' themselves; a launch from the gate once left Breeze Light behind. Remember it at start, put it back at the end."""
+    import configparser
+    try:
+        if save:
+            if os.path.exists(THEME_KEEP):
+                return
+            d = {}
+            for f in THEME_FILES:
+                for ln in open(os.path.expanduser("~/.config/" + f), errors="replace"):
+                    if ln.startswith("Color Theme="):
+                        d[f] = ln.strip().split("=", 1)[1]
+            open(THEME_KEEP, "w").write(json.dumps(d))
+            return
+        d = json.load(open(THEME_KEEP))
+        for f, v in d.items():
+            subprocess.run(["kwriteconfig6", "--file", f, "--group", "KTextEditor Renderer", "--key", "Color Theme", v], env=ENV, capture_output=True)
+        os.unlink(THEME_KEEP)
+    except (OSError, ValueError):
+        pass
+
+
 def a11y_enter():
     """remember the ORIGINAL org.a11y.Status IsEnabled once (file survives a kill; real-desktop-recover restores it) and switch AT-SPI on"""
     if not os.path.exists(A11Y_ORIG):
@@ -1132,6 +1158,7 @@ def a11y_enter():
         os.write(fd, orig.encode())
         os.close(fd)
     a11y_set("true")
+    theme_guard(True)
 
 
 def a11y_leave():
@@ -1142,6 +1169,7 @@ def a11y_leave():
         orig = open(A11Y_ORIG).read().strip() or "false"
         a11y_set(orig)
         os.unlink(A11Y_ORIG)
+        theme_guard(False)
     except OSError:
         pass
 

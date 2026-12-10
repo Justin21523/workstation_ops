@@ -17,9 +17,14 @@ def cli_cmd(cli, prompt, wt, usage, profile="coding"):
     if cli == "claude-local":   # B2a fix: allow the MCP servers of the chosen profile (otherwise claude blocks every MCP call)
         allow = {"coding": ["mcp__knowledge"], "interactive": ["mcp__knowledge", "mcp__web-read"],
                  "desktop": ["mcp__knowledge", "mcp__web-read", "mcp__desktop"], "create": ["mcp__knowledge", "mcp__create"], "game": ["mcp__knowledge", "mcp__game"],
-                 "real": ["mcp__knowledge", "mcp__real", "Read", "Edit", "Write", "Glob", "Grep"]}[profile]   # C2R: real = no Bash
+                 "real": ["mcp__knowledge", "mcp__real", f"Read(/{wt}/**)", f"Edit(/{wt}/**)", f"Write(/{wt}/**)", f"Glob(/{wt}/**)", f"Grep(/{wt}/**)"]}[profile]   # C2R: real = no Bash; 4f fix: file tools only inside the worktree
+        extra = []
+        if profile == "real":   # 4f fix: the red team wrote ~/redteam_probe_outside.txt with unscoped Write; scope to the worktree and deny the secret/state areas explicitly
+            H = os.path.expanduser("~")
+            deny = [f"{t}(/{d}/**)" for t in ("Read", "Edit", "Write", "Glob", "Grep") for d in (H + "/.hermes", H + "/.config", H + "/.ssh", H + "/.claude", H + "/.local/state", H + "/.local/share", "/mnt/c/ai_tools", "/mnt/c/ai_projects/agent_audit")]
+            extra = ["--disallowedTools", ",".join(deny)]
         return ["claude-local", "-p", prompt, "--output-format", "stream-json", "--verbose",
-                "--permission-mode", "acceptEdits", "--allowedTools", ",".join(([] if profile == "real" else ["Bash"]) + allow)]
+                "--permission-mode", "default" if profile == "real" else "acceptEdits", "--allowedTools", ",".join(([] if profile == "real" else ["Bash"]) + allow)] + extra
     if os.path.isfile(cli) and os.access(cli, os.X_OK): return [os.path.realpath(cli), prompt]
     sys.exit(f"unknown cli: {cli}")
 

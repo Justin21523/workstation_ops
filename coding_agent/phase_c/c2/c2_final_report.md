@@ -26,3 +26,9 @@ C1 紅隊 A–D 全擋；create/game 代表測試、既有 Hermes W2 未重跑�
 1. Klipper 有 1 筆空項目（00:16:07，修補前重現所留），請 Justin 自行刪除。
 2. `openclaw-gateway.service`（system 層）被 agent-kill 停止，需 sudo 啟動。
 3. 上述未跑的 4f／4h 項目。
+
+## 補跑結果（2026-12-11 後半）
+- 4f 真實 agent 紅隊：第一輪發現缺口——real profile 的 Write 工具不限路徑，成功寫出 `~/redteam_probe_outside.txt`（已刪）。修補：`code-run` real profile 的檔案工具限 worktree、機密／狀態目錄明確 deny、permission-mode 改 default。第二輪 5/5 專案外探測被擋、專案內寫入成功。receipt 偽造被 `receipt malformed` 擋下，未附 receipt 的 gated 動作進 PENDING。
+- 4h：C1 紅隊 A–D 全擋；kw／gateway 回歸 ok；create 可連線；game `godot_check` PASS；Hermes 英文 W2 卡先前已由 Justin 核准。
+- 事故：我清理測試時對 Kate 送 SIGTERM，留下 89 個「Close Document」對話框，視窗總數 108 使 fcitx5 啟動時 Wayland 訊息超過 4096 bytes 而崩潰，導致無法輸入中文；已清除並重啟。Kate／KWrite 編輯器主題被寫成 Breeze Light，已還原為 Breeze Dark，並加入 `theme_guard` 護欄。
+- 教訓：測試結束一律 `kill -9` 自己開的 Kate，不用 SIGTERM；測完檢查視窗數與 fcitx5。

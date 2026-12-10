@@ -1,0 +1,31 @@
+{
+ "create": {
+  "tools": [
+   "scene_info",
+   "run_bpy",
+   "audit_mesh",
+   "render_views",
+   "export",
+   "read_log",
+   "media_import",
+   "media_probe",
+   "media_qc",
+   "media_ffmpeg"
+  ],
+  "call": "scene_info",
+  "is_error": false,
+  "text": "{\"ok\": false, \"error\": \"scene.blend not found in job 'main' (create it with run_bpy first)\"}"
+ },
+ "game": {
+  "tools": [
+   "godot_check",
+   "godot_test",
+   "godot_screenshot",
+   "godot_log"
+  ],
+  "call": "godot_check",
+  "is_error": false,
+  "text": "{\"ok\": true, \"verdict\": \"PASS\", \"issues\": [], \"files_copied\": 9, \"frames\": 30, \"seconds\": 3.0, \"log\": \"/mnt/c/ai_projects/agent_work/tool_out/game-probe-main/logs/godot_check_004821.log\"}"
+ },
+ "ok": true
+}
