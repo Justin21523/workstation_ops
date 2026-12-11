@@ -15,3 +15,5 @@
 實體視窗數／id、Klipper hash、fcitx5、白名單 SHA256 前後一致；四個 app 皆 kill -9 後沙盒視窗歸零。
 ## 已知問題
 Konsole 畫面有 SHELL 警告（已於 sandbox_inner.sh 修正，影片未重錄）；mcp-desktop 變更尚未在其自身 repo commit（副本在 d2/tools/）；app dpr 在 1.7× 為 2.0，實體端未測。
+## 補充（Justin 簽核與授權後）
+Justin 看過對照圖，OK；授權後續可操作實體桌面視窗（調整大小／最大化）。已用 kdotool 把實體 Dolphin（取消最大化→1200×800）與 Konsole（1200×800）調成與沙盒同邏輯尺寸，唯讀截圖比對後原樣還原（Dolphin 最大化、Konsole 1473×928）。結果：Dolphin 標題文字高 19/19 px（差 0）；Konsole 因標題內容不同無法逐字比較（目視字型大小相同）；選單列因實體有、沙盒沒有，無法同內容比較；System Settings 實體端未開，未比。故 (b)「≤1 px」只有 Dolphin 標題列成立，其餘未達成，如實記錄。未啟動任何實體 app（避免寫入設定），未寫 Klipper，kdeglobals SHA256 未變。

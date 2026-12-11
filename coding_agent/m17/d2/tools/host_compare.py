@@ -16,8 +16,8 @@ im = Image.open(out).convert("RGB"); sc = im.size[0] / 2259.0
 sbx = json.load(open(f"{SH}/evidence/appearance_check.json"))["apps"]; res = {"host_guard_ok": ok, "apps": {}}
 def sh(c): return subprocess.run(c, capture_output=True, text=True).stdout.strip()
 for app, cls in (("kate", "org.kde.kate"), ("dolphin", "org.kde.dolphin"), ("konsole", "org.kde.konsole"), ("systemsettings", "systemsettings")):
-    for w in sh(["kdotool", "search", "--classname", cls]).split():
-        g = {k: v for k, v in (l.split(":", 1) for l in sh(["kdotool", "getwindowgeometry", w]).splitlines() if ":" in l)}
+    for w in sh(["kdotool", "search", "--class", cls]).split():
+        g = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in sh(["kdotool", "getwindowgeometry", w]).splitlines() if ":" in l)}
         try:
             x, y = map(float, g["Position"].split(",")); gw, gh = (float(v) for v in g["Geometry"].split("x"))
         except Exception: continue

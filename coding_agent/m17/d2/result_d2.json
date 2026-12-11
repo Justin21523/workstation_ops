@@ -34,7 +34,7 @@
  "step3": {
   "a_colors_pass": true,
   "c_no_white_pass": true,
-  "b_menu_height": "sandbox values measured; host side NOT measured: Dolphin/Konsole on host are covered by a maximised Brave, Kate/System Settings not open; host must not be operated. Run tools/host_compare.py after Justin makes them visible.",
+  "b_menu_height": "Justin 授權後實測：Dolphin 實體與沙盒標題列文字高 19/19 px（差 0）；Konsole 標題文字內容不同（含/不含下伸字母）無法逐字比較，僅目視字型大小一致（evidence/host_vs_sandbox_titlebar.json）；實體 Kate 視窗存在但未量測；System Settings 實體端未開。選單列：實體有選單列、沙盒預設隱藏，非同內容比較，故 ≤1 px 判定未完全達成。",
   "sandbox_menu_px": {
    "kate": 19,
    "dolphin": 17,
@@ -132,5 +132,5 @@
   "App devicePixelRatio is 2.0 at 1.7 scale (Qt rounding), host dpr not measured",
   "witness video is not PipeWire-based"
  ],
- "justin_signoff": null
+ "justin_signoff": "Justin 2026-12-11：已看過對照圖，OK；並授權之後可操作實體桌面視窗（調整大小、最大化等）"
 }
