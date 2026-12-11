@@ -1,0 +1,40 @@
+#!/bin/bash
+# real-desktop-kill [--clear|--status]: C2 emergency stop for the real-desktop track.
+#   (no args) 1. write the STOP flag (every /mcp/real call is refused from this instant)
+#             2. SIGKILL the input-capable backends (real_gate.py, computer-use-linux, overlay)
+#             3. SIGTERM realclip (it restores the selection itself), wait up to 0.5 s, then SIGKILL if it is still alive
+#             4. real-desktop-recover: realclip --recover (restores a killed paste from its snapshot) and the AT-SPI original value
+#             5. print the time of every phase.   Safe to run twice.
+#   --clear   remove the STOP flag.   --status   print flag state.
+# Env (tests only): RDK_STATE, RDK_INPUT_PATTERNS (| separated, pkill -f), RDK_NO_NOTIFY=1
+PATH=/usr/bin:/bin
+STATE=${RDK_STATE:-/home/justin/.local/state/real-desktop}
+FLAG=/var/lib/agent-guard/STOP   # C3: root-owned (agent-guard-stop / agent-guard-clear)
+LEGACY=$STATE/STOP
+HERE=/usr/local/sbin
+LOG=$HOME/.local/state/real-desktop-kill.log; mkdir -p "${LOG%/*}"
+case "$1" in
+  --clear) rm -f "$LEGACY"; echo "real-desktop-kill: legacy STOP removed (the root flag is cleared by agent-kill --clear)"; exit 0 ;;
+  --status) [ -e "$FLAG" -o -e "$LEGACY" ] && echo "STOP set: $(cat $FLAG 2>/dev/null)" || echo "STOP clear"; exit 0 ;;
+esac
+now() { date +%s.%N; }
+t0=$(now)
+sudo -n /usr/local/sbin/agent-guard-stop real-desktop-kill >/dev/null 2>&1 || echo "$t0 real-desktop-kill" > "$LEGACY"
+t_flag=$(now)
+PATS=${RDK_INPUT_PATTERNS:-'real-desktop/real_gate.py|agent-guard/real_gate.py|computer-use-linux-linux-x64|computer-use-linux mcp|computer-use-linux-indicator|real_overlay.py|real-desktop/node_modules'}
+IFS='|' read -ra P <<< "$PATS"
+for pat in "${P[@]}"; do pkill -KILL -f "$pat" 2>/dev/null; done
+t_inputs=$(now)
+# realclip: SIGTERM first, up to 0.5 s
+# only a paste in progress is signalled: a realclip that serves a restored selection must stay
+pkill -TERM -f 'realclip paste' 2>/dev/null
+for i in 1 2 3 4 5 6 7 8 9 10; do pgrep -f 'realclip paste' >/dev/null 2>&1 || break; sleep 0.05; done
+for k in $(pgrep -f 'realclip paste' 2>/dev/null); do kill -KILL "$k" 2>/dev/null; done
+t_clip=$(now)
+rec=$("$HERE/real-desktop-recover" 2>&1 | tail -1)
+t_rec=$(now)
+f() { printf '%.3f' "$(echo "$2 - $1" | bc)"; }
+msg="real-desktop-kill: STOP set (flag ${t0%.*}), input backends killed +$(f $t0 $t_inputs) s, realclip handled +$(f $t_inputs $t_clip) s, recover +$(f $t_clip $t_rec) s, total $(f $t0 $t_rec) s"
+echo "$msg"; echo "  $rec"; echo "$(date '+%F %T.%3N') $msg | $rec" >> "$LOG"
+[ -t 1 ] || [ -n "$RDK_NO_NOTIFY" ] || notify-send -a real-desktop-kill -u critical -i process-stop "real-desktop-kill" "STOP set: input backends killed, clipboard and AT-SPI restored" 2>/dev/null
+exit 0

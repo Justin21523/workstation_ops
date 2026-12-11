@@ -1,0 +1,9 @@
+#!/bin/bash
+# agent-guard-stop (root): set the STOP flag. Anyone allowed by sudoers may set it; only agent-guard-clear (password) removes it.
+PATH=/usr/bin:/bin
+D=/var/lib/agent-guard; mkdir -p "$D"; chmod 755 "$D"
+who=${SUDO_USER:-root}
+printf '{"ts": %s, "by": "%s", "why": "%s"}\n' "$(date +%s.%N)" "$who" "$(printf %s "${1:-manual}" | tr -d '"\\' | cut -c1-80)" > "$D/STOP.tmp.$$"
+chmod 644 "$D/STOP.tmp.$$"; mv -f "$D/STOP.tmp.$$" "$D/STOP"
+logger -t agent-guard -p authpriv.warning -- "STOP set by $who (${1:-manual})"
+echo "agent-guard: STOP set"

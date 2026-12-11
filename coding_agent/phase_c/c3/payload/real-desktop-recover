@@ -1,0 +1,22 @@
+#!/bin/bash
+# real-desktop-recover [--clip-only]: put things back after a kill or crash.
+#   1. realclip --recover : a PENDING paste snapshot -> the owner's ORIGINAL selection is restored (no marker = no-op). The restored selection is served by a detached realclip.
+#   2. AT-SPI: org.a11y.Status IsEnabled goes back to the value recorded when the first real_gate started (file a11y_orig).
+# Env (tests only): RDK_STATE, REALCLIP, RDK_NO_A11Y=1
+PATH=/usr/bin:/bin
+STATE=${RDK_STATE:-/home/justin/.local/state/real-desktop}
+RC=${REALCLIP:-/mnt/c/ai_tools/real-desktop/realclip/target/release/realclip}
+t0=$(date +%s.%N)
+if [ -x "$RC" ]; then
+  tmp=$(mktemp); ( setsid "$RC" --recover >"$tmp" 2>&1 & )
+  for i in $(seq 1 60); do [ -s "$tmp" ] && break; sleep 0.05; done
+  clip=$(head -1 "$tmp"); rm -f "$tmp"
+fi
+t1=$(date +%s.%N)
+a11y=skipped
+if [ "$1" != "--clip-only" ] && [ -z "$RDK_NO_A11Y" ] && [ -f "$STATE/a11y_orig" ]; then
+  orig=$(cat "$STATE/a11y_orig"); [ "$orig" = true ] || orig=false
+  gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.freedesktop.DBus.Properties.Set org.a11y.Status IsEnabled "<$orig>" >/dev/null 2>&1 && rm -f "$STATE/a11y_orig" && a11y="restored to $orig"
+fi
+t2=$(date +%s.%N)
+printf 'real-desktop-recover: clipboard: %s (%.3f s); AT-SPI: %s (%.3f s)\n' "${clip:-realclip missing}" "$(echo "$t1 - $t0" | bc)" "$a11y" "$(echo "$t2 - $t1" | bc)"

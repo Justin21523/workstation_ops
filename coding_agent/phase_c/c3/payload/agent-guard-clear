@@ -1,0 +1,8 @@
+#!/bin/bash
+# agent-guard-clear (root, needs the owner's sudo PASSWORD): remove STOP and bring the sandboxed OpenClaw gateway back.
+PATH=/usr/bin:/bin
+[ "$(id -u)" = 0 ] || { echo "run through sudo" >&2; exit 2; }
+rm -f /var/lib/agent-guard/STOP
+logger -t agent-guard -p authpriv.warning -- "STOP cleared by ${SUDO_USER:-root}"
+systemctl start openclaw-gateway.service 2>&1 | head -2
+echo "agent-guard: STOP cleared; openclaw-gateway: $(systemctl is-active openclaw-gateway.service)"

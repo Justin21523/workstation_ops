@@ -1,0 +1,3 @@
+#!/bin/bash
+# agent-guard-askpass: GUI password prompt for `sudo -A` when agent-kill --clear is started from a shortcut (no tty)
+exec /usr/bin/kdialog --title "agent-kill --clear" --password "Owner password: clear the agent STOP flag and restart OpenClaw"

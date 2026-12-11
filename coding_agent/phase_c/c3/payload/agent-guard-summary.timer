@@ -1,0 +1,8 @@
+[Unit]
+Description=agent-guard: activity summary every 30 minutes
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=30min
+Persistent=false
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,45 @@
+#!/bin/bash
+# agent-kill: SIGKILL everything in agent.slice (primary), pkill -u agent as fallback; prints elapsed time and leftovers.
+# Every run is appended to ~/.local/state/agent-kill.log.
+# Bound to a KDE global shortcut via ~/.local/share/applications/agent-kill.desktop; without a tty it also sends a notification.
+PATH=/usr/bin:/bin
+# C3: --clear releases the STOP flag (needs the owner's sudo password; a GUI prompt when there is no tty) and restarts openclaw-gateway
+if [ "$1" = "--clear" ]; then
+  if [ -t 0 ]; then sudo /usr/local/sbin/agent-guard-clear; else SUDO_ASKPASS=/usr/local/sbin/agent-guard-askpass sudo -A /usr/local/sbin/agent-guard-clear; fi
+  rc=$?; /usr/local/sbin/real-desktop-kill --clear >/dev/null 2>&1; exit $rc
+fi
+# C3: write the root-owned STOP flag FIRST (every real_gate / asudo call is refused from this instant)
+sudo -n /usr/local/sbin/agent-guard-stop agent-kill >/dev/null 2>&1
+count() {   # processes of user agent + processes in agent.slice cgroups
+  local u c
+  u=$(pgrep -c -u agent 2>/dev/null || true)
+  c=$(cat /sys/fs/cgroup/agent.slice/cgroup.procs /sys/fs/cgroup/agent.slice/*/cgroup.procs /sys/fs/cgroup/agent.slice/*/*/cgroup.procs 2>/dev/null | sort -u | wc -l)
+  echo $(( ${u:-0} > c ? ${u:-0} : c ))
+}
+t0=$(date +%s.%N); before=$(count)
+# C2R: the real-desktop emergency stop rides on the same shortcut (STOP flag first, then the real backends); never fails agent-kill
+[ -x /usr/local/sbin/real-desktop-kill ] && /usr/local/sbin/real-desktop-kill >/dev/null 2>&1 </dev/null || true
+# M13-5: queue a stop first, so Restart= cannot bring the sandboxed OpenClaw gateway back after the kill
+oc=$(systemctl is-active openclaw-gateway.service 2>/dev/null)
+sudo -n /usr/bin/systemctl stop --no-block openclaw-gateway.service 2>/dev/null; rc0=$?
+sudo -n /usr/bin/systemctl kill --signal=KILL agent.slice 2>/dev/null; rc1=$?
+n=$(count); i=0
+while [ "$n" -gt 0 ] && [ $i -lt 40 ]; do sleep 0.05; n=$(count); i=$((i+1)); done
+fb=no
+if [ "$n" -gt 0 ]; then
+  fb=yes; sudo -n /usr/bin/pkill -KILL -u agent 2>/dev/null; i=0
+  while [ "$n" -gt 0 ] && [ $i -lt 60 ]; do sleep 0.05; n=$(count); i=$((i+1)); done
+fi
+el=$(echo "$(date +%s.%N) - $t0" | bc)
+msg=$(printf 'agent-kill: %.3f s, before %d, remaining %d (systemctl rc=%d, pkill fallback=%s, openclaw was %s, stop rc=%d, now %s)' \
+    "$el" "$before" "$n" "$rc1" "$fb" "$oc" "$rc0" "$(systemctl is-active openclaw-gateway.service 2>/dev/null)")
+echo "$msg"
+LOG=$HOME/.local/state/agent-kill.log; mkdir -p "${LOG%/*}"
+echo "$(date "+%F %T.%3N") tty=$([ -t 1 ] && echo yes || echo no) $msg" >> "$LOG"
+if ! [ -t 1 ]; then   # launched from the KDE shortcut: popup notification (no sound), rc logged
+  notify-send -a agent-kill --hint=string:desktop-entry:agent-kill -u critical -i process-stop "agent-kill" "$msg" 2>/dev/null; nrc=$?
+  echo "$(date "+%F %T.%3N") feedback: notify-send rc=$nrc" >> "$LOG"
+fi
+# C2F: last step, once more: put a killed paste's clipboard back (no marker = no-op)
+[ -x /usr/local/sbin/real-desktop-recover ] && /usr/local/sbin/real-desktop-recover --clip-only >> "$LOG" 2>&1
+[ "$n" -eq 0 ]

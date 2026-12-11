@@ -1,0 +1,396 @@
+#!/usr/bin/python3
+"""asudo (root, 755) - C3 agent-run sudo. Everything runs directly except the hard-block list in /etc/agent-guard/policy.json.
+usage:  sudo -n /usr/local/sbin/asudo [--timeout S] -- CMD ARGS...        |   sudo -n /usr/local/sbin/asudo -c 'shell string'
+        asudo --check [-c STR | -- CMD ...]   (dry run, no root needed: prints the verdict; env ASUDO_POLICY overrides the policy ONLY in --check)
+Every run (and every block) is written to journald (tag agent-guard) and to a hash-chained file in /var/lib/agent-guard/audit/.
+System-changing runs are queued for the English Discord activity summary (agent-guard-summary)."""
+import fcntl, hashlib, json, os, re, shlex, subprocess, sys, time
+
+POLICY_PATH = "/etc/agent-guard/policy.json"
+STATE = "/var/lib/agent-guard"
+SAFE_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+WRAPPERS = {"env", "nohup", "nice", "ionice", "timeout", "stdbuf", "command", "exec", "time", "setsid", "chrt", "taskset", "unbuffer", "flock", "xargs", "busybox", "doas_never"}
+SECRET_RE = re.compile(r"(?i)((?:token|password|passwd|secret|api[_-]?key|authorization)\s*[=:]\s*)\S+|(Bearer\s+)\S+")
+
+
+class Blocked(Exception):
+    pass
+
+
+def load_policy(check):
+    path = os.environ.get("ASUDO_POLICY") if check and os.environ.get("ASUDO_POLICY") else POLICY_PATH
+    try:
+        with open(path) as f:
+            p = json.load(f)
+        assert p["version"] >= 3 and "asudo" in p
+        return p
+    except Exception as e:
+        print(f"asudo: policy unreadable ({path}: {e!r}) - fail closed", file=sys.stderr)
+        sys.exit(78)
+
+
+def mask(s):
+    return SECRET_RE.sub(lambda m: (m.group(1) or m.group(2)) + "***", s)
+
+
+def norm(path, home="/root"):
+    path = path.replace("~", home, 1) if path.startswith("~") else path
+    cut = re.search(r"[*?\[]", path)
+    glob = bool(cut)
+    if cut:
+        path = path[:cut.start()]
+        if not path.endswith("/"):
+            path = os.path.dirname(path) or "/"
+    try:
+        return os.path.realpath(path) if path.startswith("/") else os.path.realpath(os.path.join(os.getcwd(), path)), glob
+    except OSError:
+        return os.path.normpath(path), glob
+
+
+def under(t, base):
+    return t == base or t.startswith(base.rstrip("/") + "/")
+
+
+def segments(s):
+    """split a shell string into [(tokens, redirect_targets)] - heuristic, errs on the side of finding more commands"""
+    s = s.replace("\n", ";").replace("`", ";").replace("$(", ";(")
+    try:
+        lx = shlex.shlex(s, posix=True, punctuation_chars=True)
+        lx.whitespace_split = True
+        toks = list(lx)
+    except ValueError:
+        toks = s.split()
+    segs, cur, reds, i = [], [], [], 0
+    while i < len(toks):
+        t = toks[i]
+        if re.fullmatch(r"[;&|()]+", t):
+            if cur or reds:
+                segs.append((cur, reds)); cur, reds = [], []
+        elif re.fullmatch(r"[0-9]*>>?|>\|?|&>>?|[0-9]*>&?", t) or t in (">", ">>"):
+            if i + 1 < len(toks):
+                reds.append(toks[i + 1]); i += 1
+        elif re.match(r"^[0-9]*>>?\S+", t):
+            reds.append(re.sub(r"^[0-9]*>>?", "", t))
+        else:
+            cur.append(t)
+        i += 1
+    if cur or reds:
+        segs.append((cur, reds))
+    return segs
+
+
+def strip_prefix(tokens):
+    i = 0
+    while i < len(tokens):
+        t = tokens[i]
+        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t):
+            i += 1; continue
+        if os.path.basename(t) in WRAPPERS:
+            i += 1
+            while i < len(tokens) and (tokens[i].startswith("-") or re.fullmatch(r"[0-9.]+[smhd]?", tokens[i])):
+                i += 1
+            continue
+        break
+    return tokens[i:]
+
+
+class Judge:
+    def __init__(self, pol):
+        self.p = pol["asudo"]; self.hb = self.p["hard_block"]
+        self.bdev = re.compile(self.hb["block_device_regex"])
+        self.prot = [os.path.realpath(x) for x in self.hb["protected_paths"]] + self.hb["protected_paths"]
+        self.mirror = self.hb["mirror_paths"]
+        self.roots = self.hb["protected_roots_no_mutation"]
+
+    def verdict(self, tokens, depth=0):
+        """raise Blocked(reason) or return None"""
+        if depth > 4:
+            raise Blocked("shell nesting too deep to analyse")
+        cmdtxt = " ".join(tokens)
+        for toks, reds in segments(cmdtxt) if depth == 0 and len(tokens) == 1 else [(tokens, [])]:
+            self.segment(toks, reds, depth)
+
+    def segment(self, tokens, reds, depth):
+        for r in reds:
+            self.check_target_write(r, "redirect")
+        tokens = strip_prefix(tokens)
+        if not tokens:
+            return
+        b = os.path.basename(tokens[0]); args = tokens[1:]
+        hb = self.hb
+        if b in hb["deny_nested"]:
+            raise Blocked(f"nested {b} is not allowed inside asudo")
+        if b in hb["binaries"] or re.match(r"^mkfs(\.|$)", b):
+            raise Blocked(f"{b} is on the hard-block list")
+        # interpreters: -c / -e bodies are analysed
+        if b in hb["interpreters"]:
+            body = None
+            for k, a in enumerate(args):
+                if a in ("-c", "-e", "-E") or (a.startswith("-") and a.endswith("c") and not a.startswith("--")):
+                    body = " ".join(args[k + 1:]); break
+            if body is not None:
+                if b in ("bash", "sh", "dash", "zsh"):
+                    for toks, reds in segments(body):
+                        self.segment(toks, reds, depth + 1)
+                else:
+                    self.interp_body(b, body)
+            else:
+                for a in args:
+                    if not a.startswith("-") and os.path.isfile(a):
+                        try:
+                            txt = open(a, errors="replace").read(200000)
+                        except OSError:
+                            break
+                        if b in ("bash", "sh", "dash", "zsh"):
+                            for toks, reds in segments(txt):
+                                self.segment(toks, reds, depth + 1)
+                        else:
+                            self.interp_body(b, txt)
+                        break
+        # block devices
+        if b == "dd":
+            for a in args:
+                if a.startswith("of="):
+                    self.check_target_write(a[3:], "dd of=")
+        elif b in hb["block_device_writers"] and b != "cat":
+            if b == "nvme" and not (args and args[0] in ("format", "sanitize", "write", "write-zeroes", "dsm", "fw-commit", "fw-download", "security-send")):
+                pass
+            elif b == "hdparm" and not any(x.startswith("--security") or x in ("--trim-sector-ranges", "--dco-restore", "--yes-i-know-what-i-am-doing") for x in args):
+                pass
+            else:
+                for a in args:
+                    if self.bdev.match(a):
+                        raise Blocked(f"{b} on block device {a}")
+        # systemctl / journalctl / kill
+        if b == "systemctl":
+            verbs = [a for a in args if not a.startswith("-")]
+            if verbs and verbs[0] in hb["guard_unit_verbs"]:
+                for u in verbs[1:]:
+                    base = re.sub(r"\.(service|socket|timer|target)$", "", u)
+                    if base in hb["guard_units"] or u in hb["guard_units"]:
+                        raise Blocked(f"systemctl {verbs[0]} {u}: guard unit")
+        if b == "journalctl":
+            for a in args:
+                if any(a == f or a.startswith(f + "=") for f in hb["journalctl_blocked_flags"]):
+                    raise Blocked(f"journalctl {a}: would alter the journal")
+        if b in ("kill", "pkill", "killall", "skill"):
+            for a in args:
+                if re.search(r"journal|agent-guard|asudo", a):
+                    raise Blocked(f"{b} targeting a guard process")
+                if a.isdigit():
+                    try:
+                        comm = open(f"/proc/{a}/comm").read().strip()
+                        if "journal" in comm or "agent-guard" in comm:
+                            raise Blocked(f"{b} {a} ({comm}): guard process")
+                    except OSError:
+                        pass
+        # mutators vs protected / mirror / roots
+        mutator = b in hb["mutator_binaries"] and b not in ("systemctl",)
+        if b == "find" and not any(a in ("-delete", "-exec", "-execdir", "-ok", "-fprint", "-fprintf") for a in args):
+            mutator = False
+        if b == "sed" and not any(a == "-i" or a.startswith("-i") or a == "--in-place" for a in args):
+            mutator = False
+        if b == "tar" and not any(a.startswith("-") and re.search(r"x", a) or a in ("--extract", "--get") for a in args):
+            mutator = False
+        if mutator:
+            paths = [a for a in args if ("/" in a or a.startswith("~")) and not a.startswith("-")]
+            paths += [a.split("=", 1)[1] for a in args if "=" in a and a.split("=", 1)[1].startswith("/")]
+            rec = any(re.fullmatch(r"-[a-zA-Z]*[rR][a-zA-Z]*", a) or a in ("--recursive", "-delete") for a in args) or b in ("mv", "find") or "--delete" in args
+            dest_only = b in hb["dest_last_arg_binaries"]
+            targets = paths[-1:] if dest_only and paths else paths
+            for t in targets:
+                self.check_mutation(b, t, rec, args)
+        elif b in ("cp", "install", "rsync") and False:
+            pass
+
+    def interp_body(self, b, body):
+        refs = [p for p in re.findall(r"/[\w./~*+-]+", body)]
+        words = self.hb["interpreter_write_words"]
+        for r in refs:
+            t, _ = norm(r)
+            hit = [x for x in self.prot + self.mirror if under(t, x) or under(x, t) and t not in ("/", "")]
+            if (hit or self.bdev.match(r)) and any(w in body for w in words):
+                raise Blocked(f"{b} body touches protected path {r}")
+
+    def check_target_write(self, raw, why):
+        if self.bdev.match(raw):
+            raise Blocked(f"{why} to block device {raw}")
+        t, g = norm(raw)
+        for x in self.prot + self.mirror:
+            if under(t, x):
+                raise Blocked(f"{why} into protected path {raw}")
+
+    def check_mutation(self, b, raw, rec, args):
+        if self.bdev.match(raw):
+            raise Blocked(f"{b} on block device {raw}")
+        t, glob = norm(raw)
+        for x in self.prot + self.mirror:
+            if under(t, x):
+                raise Blocked(f"{b} on protected path {raw}")
+            if under(x, t) and t != "/" and (rec or glob or b == "mv"):
+                raise Blocked(f"{b} on {raw} would reach protected path {x}")
+            if t == "/" and (rec or glob):
+                raise Blocked(f"{b} on / reaches protected path {x}")
+        for r in self.roots:
+            if t == r and (b in ("rm", "rmdir", "chattr", "chmod", "chown", "chgrp", "mv", "unlink", "shred", "truncate", "find") and (rec or glob or b != "find") and b not in ("mkdir",)):
+                raise Blocked(f"{b} on protected root {r}")
+        if b in ("rm", "rmdir", "unlink", "shred") and rec:
+            for d, n in self.hb["no_recursive_delete_depth"].items():
+                if under(t, d):
+                    rel = [x for x in os.path.relpath(t, d).split(os.sep) if x and x != "."]
+                    if len(rel) <= n:
+                        raise Blocked(f"recursive delete of {raw} is too close to the root {d}")
+
+
+READ_BIN = None
+
+
+def classify(tokens, pol):
+    """('read'|'change', rollback_hint)"""
+    p = pol["asudo"]; ro = set(p["read_only_binaries"]); sub = p["read_only_subcommands"]
+    text = " ".join(tokens)
+    chg, hint = False, None
+    for toks, reds in segments(text) if len(tokens) == 1 else [(tokens, [])]:
+        toks = strip_prefix(toks)
+        if reds:
+            chg = True
+        if not toks:
+            continue
+        b = os.path.basename(toks[0]); args = toks[1:]
+        if b in ("bash", "sh", "dash", "zsh") and "-c" in args:
+            c2, h2 = classify([" ".join(args[args.index("-c") + 1:])], pol)
+            chg |= c2 == "change"; hint = hint or h2; continue
+        if b in sub:
+            ok = any(a in sub[b] for a in args) if sub[b] else False
+            if b == "journalctl" or b == "git":
+                ok = ok or b == "journalctl"
+            if not ok:
+                chg = True
+        elif b not in ro:
+            chg = True
+        if b in ("apt", "apt-get") and any(a in ("install", "remove", "purge", "autoremove", "upgrade", "dist-upgrade", "full-upgrade") for a in args) and not any(a in ("-s", "--dry-run", "--simulate") for a in args):
+            chg = True
+            pk = [a for a in args if not a.startswith("-") and a not in ("install", "remove", "purge", "autoremove", "upgrade", "dist-upgrade", "full-upgrade", "update")]
+            if "install" in args and pk:
+                hint = f"apt-get remove --purge -y {' '.join(pk)}"
+            elif ("remove" in args or "purge" in args) and pk:
+                hint = f"apt-get install -y {' '.join(pk)}"
+        if b == "systemctl":
+            v = [a for a in args if not a.startswith("-")]
+            inv = {"start": "stop", "stop": "start", "enable": "disable", "disable": "enable"}
+            if v and v[0] in inv and len(v) > 1:
+                hint = hint or f"systemctl {inv[v[0]]} {' '.join(v[1:])}"
+            elif v and v[0] == "restart":
+                hint = hint or "(restart: no rollback needed)"
+    return ("change" if chg else "read"), hint
+
+
+def touches_etc(tokens, pol):
+    p = pol["asudo"]; text = " ".join(tokens)
+    if not p.get("etckeeper"):
+        return False
+    if "/etc/" in text or text.endswith("/etc"):
+        return True
+    for toks, _ in segments(text) if len(tokens) == 1 else [(tokens, [])]:
+        toks = strip_prefix(toks)
+        if toks and os.path.basename(toks[0]) in p["etc_touch_binaries"]:
+            return True
+    return False
+
+
+def pkgset():
+    r = subprocess.run(["dpkg-query", "-W", "-f=${Package}\\n"], capture_output=True, text=True)
+    return set(r.stdout.split())
+
+
+def audit(rec):
+    os.makedirs(STATE + "/audit", exist_ok=True)
+    path = f"{STATE}/audit/asudo_{time.strftime('%Y%m%d')}.jsonl"
+    new = not os.path.exists(path)
+    with open(path, "ab+") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        lines = [l for l in fh.read().split(b"\n") if l.strip()]
+        rec["prev"] = hashlib.sha256(lines[-1]).hexdigest() if lines else "0" * 64
+        fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True).encode() + b"\n")
+    if new:
+        os.chmod(path, 0o644)
+        subprocess.run(["chattr", "+a", path], capture_output=True)
+    subprocess.run(["logger", "-t", "agent-guard", "-p", "authpriv.notice", "--", "asudo " + json.dumps({k: v for k, v in rec.items() if k != "prev"}, ensure_ascii=False)[:1800]], capture_output=True)
+
+
+def queue(kind, text, rollback=None):
+    with open(f"{STATE}/activity.jsonl", "a") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.write(json.dumps({"ts": round(time.time(), 3), "kind": kind, "text": text[:400], "rollback": rollback}, ensure_ascii=False) + "\n")
+
+
+def main():
+    a = sys.argv[1:]
+    check = False; timeout = None; shell = None; argv = []
+    while a:
+        x = a.pop(0)
+        if x == "--check": check = True
+        elif x == "--timeout": timeout = int(a.pop(0))
+        elif x == "-c": shell = " ".join(a); a = []
+        elif x == "--": argv = a; a = []
+        else: argv = [x] + a; a = []
+    if not argv and shell is None:
+        print(__doc__); sys.exit(2)
+    pol = load_policy(check)
+    tokens = argv if shell is None else [shell]
+    who = os.environ.get("SUDO_USER", "?")
+    cmdtxt = mask(shell if shell is not None else shlex.join(argv))
+    if not check and os.geteuid() != 0:
+        print("asudo: must run as root (sudo -n /usr/local/sbin/asudo ...)", file=sys.stderr); sys.exit(2)
+    if not check and pol["asudo"]["hard_block"].get("block_when_stop_set") and os.path.exists(pol["paths"]["stop_flag"]):
+        audit({"ts": time.time(), "user": who, "event": "refused_stop", "cmd": cmdtxt}); print("asudo: STOP flag is set - refused (the owner must clear it)", file=sys.stderr); sys.exit(75)
+    try:
+        Judge(pol).verdict(tokens if shell is None else [shell])
+    except Blocked as e:
+        if check:
+            print(f"BLOCKED: {e}"); sys.exit(77)
+        audit({"ts": time.time(), "user": who, "event": "blocked", "cmd": cmdtxt, "reason": str(e)})
+        queue("blocked", f"{cmdtxt} ({e})")
+        print(f"asudo: BLOCKED by policy: {e}", file=sys.stderr); sys.exit(77)
+    klass, hint = classify(tokens, pol)
+    if check:
+        print(f"ALLOWED class={klass} etc={touches_etc(tokens, pol)} rollback={hint}"); sys.exit(0)
+    etc = touches_etc(tokens, pol); pre = post = None
+    if etc:
+        subprocess.run(["etckeeper", "commit", "-m", f"asudo pre: {cmdtxt[:120]}"], capture_output=True)
+        pre = subprocess.run(["git", "-C", "/etc", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    pk0 = pkgset() if (pol["asudo"].get("apt_track") and re.search(r"\b(apt|apt-get|dpkg)\b", cmdtxt)) else None
+    env = {"PATH": SAFE_PATH, "HOME": "/root", "LANG": os.environ.get("LANG", "C.UTF-8"), "SUDO_USER": who, "DEBIAN_FRONTEND": "noninteractive"}
+    t0 = time.time()
+    cmd = ["/bin/bash", "-c", shell] if shell is not None else argv
+    try:
+        rc = subprocess.run(cmd, env=env, timeout=timeout or pol["asudo"]["max_runtime_s"]).returncode
+    except subprocess.TimeoutExpired:
+        rc = 124
+    except FileNotFoundError:
+        rc = 127
+        print(f"asudo: {cmd[0]}: not found", file=sys.stderr)
+    rec = {"ts": round(t0, 3), "user": who, "event": "run", "cmd": cmdtxt, "rc": rc, "seconds": round(time.time() - t0, 2), "class": klass}
+    if etc:
+        subprocess.run(["etckeeper", "commit", "-m", f"asudo: {cmdtxt[:120]}"], capture_output=True)
+        post = subprocess.run(["git", "-C", "/etc", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+        rec.update(etc_before=pre, etc_after=post)
+        if pre and post and pre != post:
+            hint = (hint + "; " if hint else "") + f"git -C /etc revert --no-edit {post}"
+            klass = "change"
+    if pk0 is not None:
+        pk1 = pkgset(); add, rem = sorted(pk1 - pk0), sorted(pk0 - pk1)
+        if add or rem:
+            klass = "change"
+            rec.update(pkgs_added=add, pkgs_removed=rem)
+            hint = ((f"apt-get remove --purge -y {' '.join(add)}" if add else "") + ("; " if add and rem else "") + (f"apt-get install -y {' '.join(rem)}" if rem else ""))
+    rec["class"], rec["rollback"] = klass, hint
+    audit(rec)
+    if klass == "change":
+        queue("change", cmdtxt + (f" [rc={rc}]" if rc else ""), hint)
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()

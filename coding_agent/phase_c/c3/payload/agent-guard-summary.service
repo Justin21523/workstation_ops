@@ -1,0 +1,5 @@
+[Unit]
+Description=agent-guard: Discord activity summary (English)
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/agent-guard-summary

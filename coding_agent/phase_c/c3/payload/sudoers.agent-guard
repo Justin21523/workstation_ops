@@ -1,0 +1,4 @@
+# agent-guard (C3). Installed by bootstrap_c3.sh, root:root 0440, chattr +i. Validated with visudo -c.
+justin ALL=(root) NOPASSWD: /usr/local/sbin/asudo, /usr/local/sbin/asudo *, /usr/local/sbin/agent-guard-stop, /usr/local/sbin/agent-guard-stop *, /usr/local/sbin/agent-guard-note *, /usr/local/sbin/agent-guard-summary --flush
+# clearing STOP needs the owner's password on purpose (an agent must not be able to release the brake)
+justin ALL=(root) /usr/local/sbin/agent-guard-clear
