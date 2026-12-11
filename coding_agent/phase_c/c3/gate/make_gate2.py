@@ -111,3 +111,19 @@ s = open("real_gate.py").read()
 old = 'REALCLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "realclip", "target", "release", "realclip")'
 new = 'REALCLIP = os.path.join(HERE, "realclip", "target", "release", "realclip")'
 assert s.count(old) == 1; open("real_gate.py", "w").write(s.replace(old, new))
+
+s = open("real_gate.py").read()
+old = """        with open(path, "ab+") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            fh.seek(0)
+            lines = [l for l in fh.read().split(b"\\n") if l.strip()]
+            prev = hashlib.sha256(lines[-1]).hexdigest() if lines else _last_line_sha(d)"""
+new = """        with open(path, "ab") as fh:     # C3: write side is a pure O_APPEND fd (the audit file is chattr +a); the chain tail is read through a separate read-only fd
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            try:
+                with open(path, "rb") as rf:
+                    lines = [l for l in rf.read().split(b"\\n") if l.strip()]
+            except OSError:
+                lines = []
+            prev = hashlib.sha256(lines[-1]).hexdigest() if lines else _last_line_sha(d)"""
+assert s.count(old) == 1, s.count(old); open("real_gate.py", "w").write(s.replace(old, new))

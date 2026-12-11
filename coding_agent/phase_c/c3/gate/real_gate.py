@@ -67,10 +67,13 @@ def audit(rec):
     path = os.path.join(d, f"real_{time.strftime('%Y%m%d')}.jsonl")
     with _alock:
         import fcntl
-        with open(path, "ab+") as fh:
+        with open(path, "ab") as fh:     # C3: write side is a pure O_APPEND fd (the audit file is chattr +a); the chain tail is read through a separate read-only fd
             fcntl.flock(fh, fcntl.LOCK_EX)
-            fh.seek(0)
-            lines = [l for l in fh.read().split(b"\n") if l.strip()]
+            try:
+                with open(path, "rb") as rf:
+                    lines = [l for l in rf.read().split(b"\n") if l.strip()]
+            except OSError:
+                lines = []
             prev = hashlib.sha256(lines[-1]).hexdigest() if lines else _last_line_sha(d)
             rec = dict(rec, ts=round(time.time(), 3), iso=time.strftime("%FT%T"), client=CLIENT, prev=prev)
             fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True).encode() + b"\n")

@@ -1,0 +1,6 @@
+[Unit]
+Description=agent-guard: keep gate/gateway audit files append-only and pre-create tomorrow's
+[Service]
+Type=oneshot
+Environment=AUDIT_OWNER=justin
+ExecStart=/usr/local/sbin/agent-guard-audit-lock

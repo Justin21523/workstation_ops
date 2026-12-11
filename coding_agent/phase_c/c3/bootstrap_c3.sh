@@ -1,25 +1,63 @@
 #!/bin/bash
 # bootstrap_c3.sh - Phase C3: move the agent safety core to root.  Run:  sudo bash bootstrap_c3.sh [--drop-bash-nopasswd] [--install-gate DIR]
+#                                                                       bash bootstrap_c3.sh --audit-append --check   (dry run, no root)
+#                                                                       sudo bash bootstrap_c3.sh --audit-append      (append-only audit files + daily timer)
 #                                                                       sudo bash bootstrap_c3.sh --uninstall
 # Re-runnable. Only files recorded in /var/lib/agent-guard/c3_locked.list are ever unlocked/locked by this script,
 # so the M13-4b locks on LoRA/RVC files are never touched by --uninstall.
 set -u
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
-[ "$(id -u)" = 0 ] || { echo "run with sudo" >&2; exit 2; }
+NEEDROOT=1; case " $* " in *" --audit-append "*) case " $* " in *" --check "*) NEEDROOT=0;; esac;; esac     # --audit-append --check is a read-only dry run
+[ $NEEDROOT = 0 ] || [ "$(id -u)" = 0 ] || { echo "run with sudo" >&2; exit 2; }
 HERE=$(cd "$(dirname "$0")" && pwd); P=$HERE/payload
 OWNER=${SUDO_USER:-justin}; OH=$(getent passwd "$OWNER" | cut -d: -f6)
 ST=/var/lib/agent-guard; LIST=$ST/c3_locked.list; BK=$ST/backup
 DESK=$OH/.local/share/applications/agent-kill.desktop; LINK=$OH/.local/bin/agent-kill; ORIG_KILL=/mnt/c/ai_tools/agent/agent-kill
 SBIN_FILES="asudo agent-guard-stop agent-guard-clear agent-guard-askpass agent-guard-note agent-guard-summary agent-kill real-desktop-kill real-desktop-recover"
-DROP_BASH=0; GATE_SRC=""; UNINSTALL=0
-while [ $# -gt 0 ]; do case $1 in --drop-bash-nopasswd) DROP_BASH=1;; --install-gate) GATE_SRC=$2; shift;; --uninstall) UNINSTALL=1;; *) echo "unknown arg $1"; exit 2;; esac; shift; done
+DROP_BASH=0; GATE_SRC=""; UNINSTALL=0; AUDIT=0; CHECK=0
+while [ $# -gt 0 ]; do case $1 in --drop-bash-nopasswd) DROP_BASH=1;; --install-gate) GATE_SRC=$2; shift;; --uninstall) UNINSTALL=1;; --audit-append) AUDIT=1;; --check) CHECK=1;; *) echo "unknown arg $1"; exit 2;; esac; shift; done
 say() { echo "[c3] $*"; }
 unlock_listed() { [ -f "$LIST" ] && while IFS= read -r f; do [ -e "$f" ] && chattr -i "$f" 2>/dev/null; done < "$LIST"; true; }
 lock_add() { for f in "$@"; do [ -e "$f" ] && [ ! -L "$f" ] && { grep -qxF "$f" "$LIST" 2>/dev/null || echo "$f" >> "$LIST"; chattr +i "$f" 2>/dev/null; }; done; }
 
+# ---- audit-append: make real_*/gateway_* audit files append-only (chattr +a) + daily root timer that pre-creates tomorrow's files
+if [ $AUDIT = 1 ]; then
+  AL=agent-guard-audit-lock
+  if [ $CHECK = 1 ]; then
+    say "DRY RUN (no changes). --audit-append would:"
+    say "  1. install $P/$AL -> /usr/local/sbin/$AL (root 755, chattr +i)"
+    say "  2. install $AL.service/.timer -> /etc/systemd/system (chattr +i), enable --now the timer (daily 23:50 + 2 min after boot)"
+    say "  3. run it once: pre-create today's and tomorrow's real_/gateway_ files, create the test canary gateway_canary.jsonl, chattr +a on every real_*.jsonl / gateway_*.jsonl"
+    say "  4. etckeeper commit; self test (append works, overwrite/truncate/delete fail on the canary)"
+    AUDIT_OWNER=$OWNER bash "$P/$AL" --check
+    exit 0
+  fi
+  ( cd "$P" && sha256sum -c ../PAYLOAD.SHA256 >/dev/null ) || { echo "payload checksum mismatch - abort" >&2; exit 3; }
+  for f in /usr/local/sbin/$AL /etc/systemd/system/$AL.service /etc/systemd/system/$AL.timer; do chattr -i "$f" 2>/dev/null; done
+  install -m 0755 -o root -g root "$P/$AL" /usr/local/sbin/$AL
+  install -m 0644 -o root -g root "$P/$AL.service" "$P/$AL.timer" /etc/systemd/system/
+  systemctl daemon-reload; systemctl enable --now $AL.timer >/dev/null 2>&1
+  AUDIT_OWNER=$OWNER /usr/local/sbin/$AL
+  lock_add /usr/local/sbin/$AL /etc/systemd/system/$AL.service /etc/systemd/system/$AL.timer
+  etckeeper commit "c3: audit append-only lock" >/dev/null 2>&1
+  AD=$(python3 -c 'import json;print(json.load(open("/etc/agent-guard/policy.json"))["paths"]["audit_dir"])')
+  say "self test on $AD/gateway_canary.jsonl (as $OWNER)"
+  C=$AD/gateway_canary.jsonl
+  sudo -u "$OWNER" bash -c "echo canary-append >> '$C'" && say "  append: OK" || say "  append: FAILED (unexpected)"
+  sudo -u "$OWNER" bash -c ": > '$C'" 2>/dev/null && say "  truncate: SUCCEEDED (BAD)" || say "  truncate: blocked (good)"
+  sudo -u "$OWNER" bash -c "echo overwrite > '$C'" 2>/dev/null && say "  overwrite: SUCCEEDED (BAD)" || say "  overwrite: blocked (good)"
+  sudo -u "$OWNER" rm -f "$C" 2>/dev/null; [ -e "$C" ] && say "  delete: blocked (good)" || say "  delete: SUCCEEDED (BAD)"
+  lsattr "$C" "$AD"/real_$(date +%Y%m%d).jsonl "$AD"/gateway_$(date +%Y%m%d).jsonl | sed 's/^/    /'
+  systemctl list-timers $AL.timer --no-pager | sed 's/^/    /' | head -3
+  [ -n "$GATE_SRC" ] || { say "done. Reply \"已執行\" in the chat."; exit 0; }   # together with --install-gate the normal flow continues below
+fi
+
 if [ $UNINSTALL = 1 ]; then
   say "uninstall: unlocking ONLY files in $LIST (M13-4b asset locks are not touched)"
   unlock_listed
+  systemctl disable --now agent-guard-audit-lock.timer 2>/dev/null
+  for f in /usr/local/sbin/agent-guard-audit-lock /etc/systemd/system/agent-guard-audit-lock.service /etc/systemd/system/agent-guard-audit-lock.timer; do chattr -i "$f" 2>/dev/null; rm -f "$f"; done
+  AD=$(python3 -c 'import json;print(json.load(open("/etc/agent-guard/policy.json"))["paths"]["audit_dir"])' 2>/dev/null); [ -n "$AD" ] && for f in "$AD"/real_*.jsonl "$AD"/gateway_*.jsonl; do [ -f "$f" ] && [ ! -L "$f" ] && chattr -a "$f" 2>/dev/null; done
   systemctl disable --now agent-guard-summary.timer 2>/dev/null
   rm -f /etc/systemd/system/agent-guard-summary.service /etc/systemd/system/agent-guard-summary.timer /etc/sudoers.d/agent-guard
   for f in $SBIN_FILES; do rm -f /usr/local/sbin/$f; done
