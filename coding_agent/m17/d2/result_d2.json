@@ -34,7 +34,7 @@
  "step3": {
   "a_colors_pass": true,
   "c_no_white_pass": true,
-  "b_menu_height": "Justin 授權後實測：Dolphin 實體與沙盒標題列文字高 19/19 px（差 0）；Konsole 標題文字內容不同（含/不含下伸字母）無法逐字比較，僅目視字型大小一致（evidence/host_vs_sandbox_titlebar.json）；實體 Kate 視窗存在但未量測；System Settings 實體端未開。選單列：實體有選單列、沙盒預設隱藏，非同內容比較，故 ≤1 px 判定未完全達成。",
+  "b_menu_height": "Justin 授權後實測：Dolphin 實體與沙盒標題列文字高 19/19 px（差 0）；Konsole 標題文字內容不同（含/不含下伸字母）無法逐字比較，僅目視字型大小一致（evidence/host_vs_sandbox_titlebar.json）；實體 Kate 視窗存在但未量測；System Settings 實體端未開。選單列：實體有選單列、沙盒預設隱藏，非同內容比較，故 ≤1 px 判定未完全達成。 【補測】Justin 同意後開實體 System Settings 並調整實體 Kate 比對：標題列文字高 SS 19/19、Kate 17/15（內容不同）；Kate 選單列 44/44；標題列色 (41,44,48) 兩邊相同；並排圖目視版面/字型/色彩一致（evidence/host_vs_sandbox_ss_kate.json、shots/cmp_*.png）。實體端已還原（System Settings 關閉）。",
   "sandbox_menu_px": {
    "kate": 19,
    "dolphin": 17,
