@@ -358,3 +358,10 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - agent 用 `asudo` 自行做系統層工作（預設放行、少數硬擋、etckeeper 與回滾指令、30 分鐘英文 Discord 摘要）；實體桌面全開，L3 只剩付款／金融送出／憑證輸入；卡號、CVV、密碼管理器、Klipper 寫入、等密碼的終端機永遠硬擋。
 - 已知限制：有 shell 的 agent 可繞過 gate；同 uid 可偽造 bot 卡片；agent_audit 全部 `*.jsonl` 審計檔已 append-only（ext4 chattr +a，每小時 timer 補鎖新檔）。報告：coding_agent/phase_c/c3/c3_report.md。
 - 補完（同日）：各 CLI token 已量（claude +379／pi +128／omp +2,181／hermes +3,646）；Hermes 英文 W2 以實際卡片佐證；c2f_4d 已改未重跑（需 Justin 密碼）；ws-watch 等三工具不需改寫。
+
+## M17 D1（2026-12-11）：推理線材正規化 Sidecar 上線，5 套 CLI 已改接
+- `ai-llm-sidecar.service`（systemd --user，已 enable）：127.0.0.1:**8082** → 8080（規格原為 8081，但 fast 引擎後端占用 8081，Justin 同意改 8082）。`/v1/chat/completions` 做 reasoning 雙欄位、`<think>`／`<tool_call>` 洩漏轉正式欄位、arguments 修成合法 JSON、tool_call_id 補齊、`enable_thinking`／`reasoning_effort` 轉換；其他路徑（含 `/v1/messages`）原樣透傳。不寫 prompt／回覆，log 只有 metadata（/mnt/c/ai_tools/ai-llm/sidecar/logs/）。
+- 6 關回歸 iq3s／fast／q6 各 4 格：改造後 12/12 通過、0 格退步；改造前其實也都通過（只缺其中一個 reasoning 欄位；q6 原生不吃 enable_thinking／reasoning_effort）。洩漏修復只有單元測試（17 項）驗證，真引擎沒有重現洩漏。
+- 5 套 CLI（opencode／pi-local／hermes-local[ailocal]／claude-local／omp-local）已指向 :8082，備份 `*.before_m17d1`；冒煙 5/5 通過。hermes-gateway（default profile）未動。
+- OpenClaw 2026.12.1：不受 CVE-2026-44109（< 2026.4.15）影響；官方 advisories 無涵蓋 2026.12.1 的項目，查無「12/6 ACP 越權」；未升級。`openclaw security audit` 因需 sudo 未跑，待 Justin。asciinema 3.2.1 已裝到 ~/.local/bin。opencode 為 1.18.34（1.x）。
+- 報告：`coding_agent/m17/d1/d1_report.md`、`result_d1.json`、`witness_d1.md`（待 Justin 簽核）。

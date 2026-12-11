@@ -1,0 +1,326 @@
+{
+ "task": "M17 D1",
+ "date": "2026-12-11",
+ "sidecar": {
+  "port": 8082,
+  "upstream": 8080,
+  "unit": "ai-llm-sidecar.service",
+  "tests": "17 passed"
+ },
+ "port_deviation": "spec said :8081; fast profile engine uses 127.0.0.1:8081 behind compat-shim; Justin chose :8082",
+ "cells": [
+  {
+   "cell": "iq3s_stream_tools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 7.8
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 14.5
+   }
+  },
+  {
+   "cell": "iq3s_stream_notools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 2.3
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 2.4
+   }
+  },
+  {
+   "cell": "iq3s_plain_tools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 6.9
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 7.4
+   }
+  },
+  {
+   "cell": "iq3s_plain_notools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 2.0
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 2.0
+   }
+  },
+  {
+   "cell": "fast_stream_tools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 1.1
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 1.5
+   }
+  },
+  {
+   "cell": "fast_stream_notools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 0.7
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 0.8
+   }
+  },
+  {
+   "cell": "fast_plain_tools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 1.1
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 1.1
+   }
+  },
+  {
+   "cell": "fast_plain_notools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 0.8
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 0.8
+   }
+  },
+  {
+   "cell": "q6_stream_tools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 2.4
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 2.0
+   }
+  },
+  {
+   "cell": "q6_stream_notools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 2.0
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 2.1
+   }
+  },
+  {
+   "cell": "q6_plain_tools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 2.0
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 2.0
+   }
+  },
+  {
+   "cell": "q6_plain_notools",
+   "before": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": false,
+    "secs": 2.0
+   },
+   "after": {
+    "pass": true,
+    "failed": [],
+    "reasoning_fields": [
+     "reasoning",
+     "reasoning_content"
+    ],
+    "both_reasoning_fields": true,
+    "secs": 2.1
+   }
+  }
+ ],
+ "all_cells_after_pass": true,
+ "any_cell_worse": false,
+ "cli_smoke": {
+  "opencode": "PASS",
+  "pi-local": "PASS",
+  "hermes-local": "PASS",
+  "claude-local": "PASS",
+  "omp-local": "PASS"
+ },
+ "cli_repointed": [
+  "opencode",
+  "pi-local",
+  "hermes-local",
+  "claude-local",
+  "omp-local"
+ ],
+ "cli_reverted": [],
+ "versions": {
+  "opencode": "1.18.34",
+  "pi": "1.5.2",
+  "omp(oh-my-pi)": "19.4.9",
+  "hermes": "0.23.6",
+  "openclaw": "2026.12.1",
+  "kwin-mcp": "0.12.0",
+  "tmux": "3.6",
+  "asciinema": "3.2.1 (installed, official binary, sha256 verified)"
+ },
+ "openclaw": {
+  "installed": "2026.12.1",
+  "npm_latest": "2026.12.8",
+  "cve_2026_44109_affected": false,
+  "newer_high_advisory_affecting_installed": false,
+  "acp_12_06_advisory_found": false,
+  "security_audit_run": false,
+  "upgraded": false
+ },
+ "witness_sha256": {
+  "d1_fast_after.cast": "633bbc4b9bbc4b26a90282a45ef07ccec17f697492e00175082205f8edbb8040",
+  "d1_fast_before.cast": "afb618c07f20cd79c273fd810373f366a54e1fd2f95a2e2684f97b89b27e3d84",
+  "d1_iq3s_after.cast": "71d502b24fa58f7dc23c7f96bb4592d792d097b9b80558ccf13c9d926e06e1f8",
+  "d1_iq3s_before.cast": "a19c2b7dd5ff1f9cf819ffea0c88015b0be1342cc9ac4b70aa0a354b08718765",
+  "d1_q6_after.cast": "6174bc51d7249d93aeda181becd6231d3d88c2ab2f50a08a403eecc36e07dc44",
+  "d1_q6_before.cast": "169ecbd8c90bc710f23ffa0488b56c541e761aa64a254d706c6c4aac845aa411",
+  "d1_smoke_claude-local.cast": "afdf0cabdcad0e4aacafac7e9a6899dab8a489fdd1bceaf29985a0fb2e1c226d",
+  "d1_smoke_hermes-local.cast": "59f5cf2061d4a05aa9d43e4a527b11e78d69e477bab9f733e2015fafc7cc86f4",
+  "d1_smoke_omp-local.cast": "d29ee5134c544cfc71938efc93d8925823c61f66f826872f90d6a754e2178cd2",
+  "d1_smoke_opencode.cast": "1aed11dd59a1f7f5d99689d401e92b7ea9a47a9290de158307ec5fa23b7869dc",
+  "d1_smoke_pi-local.cast": "26abfb839b035e291a4748ba54d99ce025a3425fa203dd370ff865f8e17efc22"
+ }
+}

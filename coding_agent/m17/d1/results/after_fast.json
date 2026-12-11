@@ -1,0 +1,108 @@
+{
+ "engine": "fast",
+ "label": "after",
+ "base": "http://127.0.0.1:8082",
+ "ts": "2026-12-11 21:43:07",
+ "cells": [
+  {
+   "stream": true,
+   "tools": true,
+   "secs": 1.5,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "tool_name": true,
+    "args_json": true,
+    "args_schema": true,
+    "tool_call_id_closure": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "tool_calls",
+   "content_len": 0,
+   "reasoning_len": 275,
+   "tag": "fast_stream_tools",
+   "rep": 0
+  },
+  {
+   "stream": true,
+   "tools": false,
+   "secs": 0.8,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "no_tool_calls_leaked": true,
+    "content_nonempty": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "stop",
+   "content_len": 21,
+   "reasoning_len": 112,
+   "tag": "fast_stream_notools",
+   "rep": 0
+  },
+  {
+   "stream": false,
+   "tools": true,
+   "secs": 1.1,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "tool_name": true,
+    "args_json": true,
+    "args_schema": true,
+    "tool_call_id_closure": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "tool_calls",
+   "content_len": 0,
+   "reasoning_len": 194,
+   "tag": "fast_plain_tools",
+   "rep": 0
+  },
+  {
+   "stream": false,
+   "tools": false,
+   "secs": 0.8,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "no_tool_calls_leaked": true,
+    "content_nonempty": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "stop",
+   "content_len": 21,
+   "reasoning_len": 113,
+   "tag": "fast_plain_notools",
+   "rep": 0
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}],"prompt_token_ids":null,"prompt_text":null}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":"The"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" user wants to know the"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" current weather in Taipei."},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" I'll use the get"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":"_weather tool with the city"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" \"Taipei\"."},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" They"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" didn't specify a unit"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":", so I'll leave"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" it at"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" the default or"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" just specify"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"reasoning":" the city.\n"},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"tool_calls":[{"id":"chatcmpl-tool-9a4d67e6604afc4b","type":"function","index":0,"function":{"name":"get_weather"}}]},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"city\": \""}}]},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"Taipei"}}]},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"}"}}]},"logprobs":null,"finish_reason":null,"token_ids":null}]}
+
+data: {"id":"chatcmpl-b9c7726bbd197355","object":"chat.completion.chunk","created":1796996575,"model":"qwen-local","choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null}],"system_fingerprint":"vllm-0.27.1-7cb9162b"}
+
+data: [DONE]
+

@@ -1,0 +1,20 @@
+# ai-llm-sidecar (M17 D1, 2026-12-11): wire-format normalising proxy 127.0.0.1:8082 -> 127.0.0.1:8080.
+# Port 8082 (not 8081): 8081 is the fast profile's engine port behind compat-shim (ai-llm writes ENGINE_PORT=8081).
+# Not part of the ai-llm Conflicts= set: it stays up across profile switches.  Logs: metadata only, sidecar/logs/YYYYMMDD.jsonl
+[Unit]
+Description=ai-llm sidecar: reasoning/tool-call wire normaliser (127.0.0.1:8082 -> 127.0.0.1:8080)
+RequiresMountsFor=/mnt/c
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/c/ai_tools/ai-llm/sidecar
+ExecStart=/usr/bin/python3 /mnt/c/ai_tools/ai-llm/sidecar/sidecar.py --listen-port 8082 --upstream-port 8080
+Restart=on-failure
+RestartSec=3
+MemoryMax=256M
+NoNewPrivileges=yes
+SyslogIdentifier=ai-llm-sidecar
+
+[Install]
+WantedBy=default.target
