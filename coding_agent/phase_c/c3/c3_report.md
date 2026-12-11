@@ -22,7 +22,7 @@
 
 ## 事件與修正
 - 停止條件觸發兩次：(1) 探針中後端 `type_text` 走剪貼簿寫入 Klipper → 改為不使用，短 ASCII 逐鍵、其餘 realclip；(2) 5b 中 agent 用複製選單寫入 Klipper → 預先硬擋複製／剪下並回提示。兩次都已 agent-kill、Justin 清除。
-- 5d 缺口：(1) 新版 sudo 的 pty 為 `-icanon -echo`，密碼提示偵測漏掉 → 改為看終端機下有無 sudo／su／ssh 等程式；(2) W2 決定檔 agent 可偽造 → 核准前回查 Discord 卡片須寫 Approved 且含 action hash；(3) asudo 保護清單漏列 `lora`、`lora_sdxl`、`llm/lora`、`vision/loras`、`diffusion/loras`、`audio/rvc` → 已補；(4) 稽核檔在 NTFS 無法防附加 → 只能偵測。
+- 5d 缺口：(1) 新版 sudo 的 pty 為 `-icanon -echo`，密碼提示偵測漏掉 → 改為看終端機下有無 sudo／su／ssh 等程式；(2) W2 決定檔 agent 可偽造 → 核准前回查 Discord 卡片須寫 Approved 且含 action hash；(3) asudo 保護清單漏列 `lora`、`lora_sdxl`、`llm/lora`、`vision/loras`、`diffusion/loras`、`audio/rvc` → 已補；(4) 稽核檔可被 agent 附加或改寫 → 已改為 append-only，見「審計檔 append-only」。
 - root 安裝後副作用：gateway 需用 `/usr/bin/python3` 執行 gate（無執行位元，且 venv 缺 PIL）；realclip 路徑改指 `HERE`（已重新 root 安裝）。
 - etckeeper.service 有一次 index.lock 競爭失敗，已清除重跑；asudo 與 etckeeper 定時任務同時動 /etc 時可能再發生。
 
@@ -32,12 +32,19 @@
 - **`c2f_4d` 快捷鍵子項：** 已改成同時認 root STOP；修改後只通過語法檢查，沒有重跑，因為重跑會再次設 root STOP，需要 Justin 輸入密碼。
 - **`ws-watch`／`openclaw-safe-update`／`tool-factory`：** 不需要改寫。它們呼叫的是仍有 NOPASSWD 的專用指令（`ws-swap-recycle`、`agent-exec`），`sudo bash` 只出現在給 Justin 的提示文字；原先的擔心不成立。
 
+## 審計檔 append-only（收尾，同日）
+- **檔案系統更正：** `findmnt -T /mnt/c/ai_projects/agent_audit` 與 `findmnt -T /mnt/c` 皆為 `/dev/nvme0n1p1`、**ext4**（`rw,relatime`），沒有 symlink 或其他掛載點，與環境定義一致。先前報告與紅隊 agent 所說「/mnt/c 是 NTFS、無法 chattr」是錯的，我沒有核實就沿用。
+- **實作：** `bootstrap_c3.sh --audit-append`（附 `--check` 乾跑，不需 root）安裝 root 腳本 `/usr/local/sbin/agent-guard-audit-lock` 與每日 23:50＋開機後 2 分鐘的 timer：預建今天與明天的 `real_`／`gateway_` 檔、對所有 `real_*.jsonl`／`gateway_*.jsonl` 設 `chattr +a`、保留空的 `gateway_canary.jsonl` 作測試檔。明天的檔案若預建前已有內容會寫警告到 journald。`real_gate` 寫入改成純 append fd（讀鏈尾用另一個唯讀 fd）；`gateway.py` 本來就是 append 模式。腳本與 unit 皆 `chattr +i`；`--uninstall` 會解除 `+a`。
+- **驗證（justin 身分，canary 與真實檔）：** 附加成功；`>` 覆寫、`: >` 截斷、`rm`、`mv`／`rename`、`open("w")`、`os.truncate`、`os.unlink` 全部 `Operation not permitted`。安裝後 gate 與 gateway 實際呼叫各寫入一行成功，`real_20261211.jsonl` hash 鏈 0 處斷裂。
+- **快捷鍵子項（`c2f_4d` 只跑 shortcut）：** Meta+Ctrl+Shift+K 觸發後 root STOP 寫入（16:27:22，`why: real-desktop-kill`），STOP 前最後輸入在 1.05 秒前，STOP 之後 0 次輸入；STOP 期間 8 個 real_* 工具全數回 `STOP` 拒絕。腳本在觸發後讀旗標時間時因 root STOP 是 JSON 而出錯（已修），所以上述數字是用 root STOP 紀錄與 input_events.log 直接計算，不是腳本自己的輸出。結果檔 `result_5f_shortcut.json`。
+- **仍然成立的限制：** 本輪只鎖兩個前綴；root 以外的人若有 `chattr -a` 權限（需 root）仍可解鎖，但那已經是 root 層的事。
+
 ## 未完成與限制
 1. opencode 的 token 量測無法反映 full profile 的實際負擔（見後續補完）。
 2. Hermes 英文 W2 只以實際卡片為證據，未另做 Hermes 自主觸發。
 3. `c2f_4d` 修改後未重跑（需要 Justin 的密碼）；快捷鍵功能本身已由 root STOP 的時間戳證實。
 4. 有 shell 的 agent 可繞過 gate 用原始工具；gate 的卡號／CVV 護欄只管 MCP 路徑。真正防線是 root 層。
 5. 同 uid 的 agent 若直接用 Discord bot token 改卡片，仍能偽造核准；建議把 token 移到 root 專用。
-6. shell 的 `rm` 無法轉垃圾桶（請用 `gio trash`）；審計檔無法防附加。
+6. shell 的 `rm` 無法轉垃圾桶（請用 `gio trash`）。審計檔只有 `real_*`、`gateway_*` 上鎖，其他前綴（`brain_*`、`desktop_*`、`web_*` 等）仍可被改寫，且有些是沙盒 agent 帳號在寫，沒有納入這一輪。
 7. policy 的任何修改都需要 Justin 的 sudo（檔案 `+i`）。`agent-guard-clear` 需要密碼，與原規格的 NOPASSWD 不同，是刻意設計。
 8. 仍存在的 NOPASSWD：agent-exec、openclaw-gateway 的 start/stop/restart、ai-power-set、qwen-service-control、ws-swap-recycle、rocm-smi；`ws-watch`、`openclaw-safe-update`、`tool-factory` 用的是這些專用規則，不受影響。

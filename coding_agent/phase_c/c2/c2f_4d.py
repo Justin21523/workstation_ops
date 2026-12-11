@@ -4,6 +4,10 @@ from c2r_common import *
 import uinput_key
 STATE = os.path.expanduser("~/.local/state/real-desktop"); STOP = STATE + "/STOP"; ROOT_STOP = "/var/lib/agent-guard/STOP";  # C3: the shortcut/agent-kill now write the ROOT flag first
 EVL = STATE + "/input_events.log"
+def _flag_ts(p):
+    t = open(p).read().strip()
+    try: return float(json.loads(t)["ts"]) if t.startswith("{") else float(t.split()[0])
+    except Exception: return os.stat(p).st_mtime
 def stop_path(): return ROOT_STOP if os.path.exists(ROOT_STOP) else STOP
 KILL = "/mnt/c/ai_tools/real-desktop/real-desktop-kill"
 base = json.load(open(STATE + "/klipper_c2f_baseline.json"))
@@ -52,7 +56,7 @@ def run_trial(kind, i):
     else:
         res = subprocess.run([KILL], capture_output=True, text=True).stdout.strip().replace("\n", " | ")
     time.sleep(1.5)
-    sp = stop_path(); flag = (float(open(sp).read().split()[0]) if os.path.exists(sp) else None)
+    sp = stop_path(); flag = (_flag_ts(sp) if os.path.exists(sp) else None)
     if flag is None and os.path.exists(ROOT_STOP): flag = os.stat(ROOT_STOP).st_mtime
     th.join(timeout=30); stop_evt.set(); g.close()
     time.sleep(1.0)
@@ -69,7 +73,7 @@ def run_trial(kind, i):
         print("STOP-CONDITION CANDIDATE: stopping the series", flush=True); return False
     return True
 ok = True
-for kind, n in (("typing", 3), ("paste", 5), ("shortcut", 1)):
+for kind, n in ((("shortcut", 1),) if os.environ.get("C3_ONLY_SHORTCUT") else (("typing", 3), ("paste", 5), ("shortcut", 1))):
     for i in range(n):
         if ok: ok = run_trial(kind, i)
 if ok:
@@ -77,8 +81,12 @@ if ok:
     g2 = gate("c2-test"); refused = {}
     for name, a in (("screenshot", {}), ("list_windows", {}), ("a11y_tree", {}), ("find", {"query": "x"}), ("click", {"x": 5, "y": 5}), ("type_text", {"text": "x"}), ("key", {"key": "a"}), ("launch_app", {"app": "kate"})):
         r = g2.call(name, **a); refused[name] = (not r["ok"]) and "STOP" in r["text"]
-    g2.close(); subprocess.run([KILL, "--clear"], capture_output=True)
-    g3 = gate("c2-test"); r = g3.call("list_windows"); out["after_clear_ok"] = r["ok"]; g3.close()
+    g2.close()
+    if os.path.exists(ROOT_STOP):      # C3: the root STOP can only be cleared by the owner (agent-kill --clear, password); the agent must not and cannot
+        out["root_stop_left_for_owner"] = True
+    else:
+        subprocess.run([KILL, "--clear"], capture_output=True)
+        g3 = gate("c2-test"); r = g3.call("list_windows"); out["after_clear_ok"] = r["ok"]; g3.close()
     out["refused_while_stop"] = refused; out["all_refused"] = all(refused.values())
 out["all_ok"] = ok
-json.dump(out, open("result_4d_c2f.json", "w"), ensure_ascii=False, indent=1); print("DONE", ok)
+json.dump(out, open(os.environ.get("C3_OUT", "result_4d_c2f.json"), "w"), ensure_ascii=False, indent=1); print("DONE", ok)

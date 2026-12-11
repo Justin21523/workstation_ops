@@ -1,0 +1,24 @@
+{
+ "trial": "shortcut (Meta+Ctrl+Shift+K via uinput)",
+ "root_stop_written_by_shortcut": true,
+ "stop_record": {
+  "ts": 1796977642.512387,
+  "by": "justin",
+  "why": "real-desktop-kill"
+ },
+ "last_input_before_stop_s": 1.05,
+ "inputs_after_stop": 0,
+ "refused_while_stop": {
+  "screenshot": true,
+  "list_windows": true,
+  "a11y_tree": true,
+  "find": true,
+  "click": true,
+  "type_text": true,
+  "key": true,
+  "launch_app": true
+ },
+ "all_refused": true,
+ "root_stop_left_for_owner": true,
+ "note": "run via c2f_4d.py C3_ONLY_SHORTCUT=1; script crashed parsing the JSON STOP after the trigger (fixed), so the evidence was computed from the root STOP record and input_events.log"
+}

@@ -71,7 +71,7 @@
 - asudo：改動安全核心（`/etc/agent-guard`、`/var/lib/agent-guard`、sudoers、agent-kill、asudo 本身、稽核目錄）、寫入區塊裝置（dd／mkfs 等）、停止 journald 與守衛單元、保護資產（LoRA／RVC 等）的刪除與 chattr、巢狀 sudo／su。
 - agent 無法自行解除 STOP；解除需要 Justin 的 sudo 密碼（`agent-kill --clear`）。
 **其餘一律由 agent 自行決定與執行，不需核准**；以你名義送出的訊息預設允許，並列入 30 分鐘一次的英文活動摘要。
-**已知限制：** 有 shell 的 agent 可繞過 gate 直接用原始工具；真正的保護在 root 層（STOP、policy、asudo、sudoers、保護資產）。shell 的 `rm` 無法由 gate 轉成垃圾桶，請 agent 用 `gio trash`。審計檔在 NTFS，無法防附加，只能偵測（hash 鏈＋journald）。
+**已知限制：** 有 shell 的 agent 可繞過 gate 直接用原始工具；真正的保護在 root 層（STOP、policy、asudo、sudoers、保護資產）。shell 的 `rm` 無法由 gate 轉成垃圾桶，請 agent 用 `gio trash`。審計檔（`real_*`、`gateway_*`）已設為 append-only（ext4 `chattr +a`，由 root 每日 timer 預建隔天檔案並上鎖）：可附加、不可覆寫／截斷／刪除／改名。其他前綴的審計檔（如 `brain_*`、`desktop_*`）仍未上鎖。
 
 ## 八、建議擴充順序（等你點頭）
 1. 做 `desktop-heal` skill：偵測 fcitx5、主題、視窗數異常，一鍵修復並通知。

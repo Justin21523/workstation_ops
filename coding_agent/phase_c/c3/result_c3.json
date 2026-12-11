@@ -33,9 +33,9 @@
  "known_limits": [
   "shell-capable agent can bypass gate",
   "same-uid bot token can forge approval card",
-  "NTFS audit append only detectable",
   "policy edits need owner sudo",
-  "agent-guard-clear needs password by design"
+  "agent-guard-clear needs password by design",
+  "only real_*/gateway_* audit files are append-only; other audit prefixes are not locked"
  ],
  "tokens_per_cli_full_minus_coding": {
   "claude-local": 379,
@@ -49,5 +49,22 @@
   "Hermes EN W2 via real cards",
   "c2f_4d updated (not rerun)",
   "ws-watch/openclaw-safe-update/tool-factory need no change"
- ]
+ ],
+ "audit_append": {
+  "fstype": "ext4 (/dev/nvme0n1p1), earlier NTFS claim was wrong",
+  "append": "ok",
+  "truncate": "blocked",
+  "overwrite": "blocked",
+  "delete": "blocked",
+  "rename": "blocked",
+  "gate_write_after_lock": "ok",
+  "gateway_write_after_lock": "ok",
+  "real_chain_broken_at": []
+ },
+ "shortcut_subtrial": {
+  "root_stop_written": true,
+  "inputs_after_stop": 0,
+  "last_input_before_stop_s": 1.05,
+  "all_tools_refused_while_stop": true
+ }
 }
