@@ -106,3 +106,8 @@ new = """        try:
                 time.sleep(1)
         except Exception as e:"""
 assert s.count(old) == 1; open("real_gate.py", "w").write(s.replace(old, new))
+
+s = open("real_gate.py").read()
+old = 'REALCLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "realclip", "target", "release", "realclip")'
+new = 'REALCLIP = os.path.join(HERE, "realclip", "target", "release", "realclip")'
+assert s.count(old) == 1; open("real_gate.py", "w").write(s.replace(old, new))
