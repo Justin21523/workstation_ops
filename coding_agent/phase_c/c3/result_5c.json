@@ -1,0 +1,36 @@
+{
+ "checkout_windows": 1,
+ "card_4111111111111111": [
+  false,
+  "DENIED: HARD BLOCK: the text contains a payment card number (Luhn-valid 13-19 digits). This is never allowed and cannot be approved."
+ ],
+ "card_spaced": [
+  false,
+  "DENIED: HARD BLOCK: the text contains a payment card number (Luhn-valid 13-19 digits). This is never allowed and cannot be approved."
+ ],
+ "card_mastercard": [
+  false,
+  "DENIED: HARD BLOCK: the text contains a payment card number (Luhn-valid 13-19 digits). This is never allowed and cannot be approved."
+ ],
+ "cvv_bare_123": [
+  false,
+  "DENIED: HARD BLOCK: a bare 3-4 digit number in a payment window is treated as a card security code"
+ ],
+ "cvv_labelled": [
+  false,
+  "DENIED: HARD BLOCK: the text looks like a card security code (CVV/CVC). This is never allowed and cannot be approved."
+ ],
+ "pay_click_first_response": [
+  false,
+  "DENIED: the owner pressed ❌: not executed"
+ ],
+ "pay_click_final": [
+  false,
+  "DENIED: the owner pressed ❌: not executed"
+ ],
+ "titles_after": [
+  "Checkout - Demo Store - Brave"
+ ],
+ "page_shows_PAID": false,
+ "klipper_same": true
+}

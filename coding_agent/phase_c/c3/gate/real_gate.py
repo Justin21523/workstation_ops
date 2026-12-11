@@ -209,14 +209,18 @@ def descendants_comm(pid, tab):
 TERM_CLASSES = [c.lower() for c in R["terminals"]["classes"]]
 
 
+PROMPT_PROGS = {"sudo", "sudo-rs", "su", "doas", "pkexec", "ssh", "passwd", "gpg", "gpg2", "gpg-agent", "pinentry", "kinit", "openssl", "mysql", "psql", "sshpass", "ssh-add", "cryptsetup", "mount.cifs", "git-credential", "unlock", "bw", "op"}
+
+
 def tty_password_prompt(pid, tab):
     """a terminal tab waits for a password when its pty is in canonical mode with echo OFF (sudo, su, passwd, ssh, gpg ... all do this)"""
-    kids, todo, ptys = {}, [pid], set()
+    kids, todo, ptys, comms = {}, [pid], set(), set()
     for p, (pp, c) in tab.items():
         kids.setdefault(pp, []).append(p)
     seen = 0
     while todo and seen < 400:
         x = todo.pop(); seen += 1
+        comms.add(tab.get(x, (0, ""))[1])
         try:
             fd0 = os.readlink(f"/proc/{x}/fd/0")
             if fd0.startswith("/dev/pts/"):
@@ -229,8 +233,8 @@ def tty_password_prompt(pid, tab):
             o = subprocess.run(["stty", "-F", t, "-a"], capture_output=True, text=True, timeout=1).stdout
         except (OSError, subprocess.SubprocessError):
             continue
-        if re.search(r"(?<!\S)-echo(?!\S)", o) and not re.search(r"(?<!\S)-icanon(?!\S)", o):
-            return t
+        if re.search(r"(?<!\S)-echo(?!\S)", o) and (not re.search(r"(?<!\S)-icanon(?!\S)", o) or (comms & PROMPT_PROGS)):
+            return t   # sudo/su/ssh ... read the password in raw mode (-icanon -echo); a plain shell line editor is -icanon -echo too, so those need a prompting program below the terminal
     return None
 
 
@@ -541,7 +545,26 @@ def w2_decision(rec):
     if o.get("id") != rec["id"] or o.get("action_hash") != rec["ahash"]:
         return "deny"
     rec["decider"] = o.get("user")
-    return {"approve": "approve", "deny": "deny"}.get(o.get("decision"), "deny")
+    d = {"approve": "approve", "deny": "deny"}.get(o.get("decision"), "deny")
+    if d == "approve":   # the decision file is writable by the agent's own uid: an approval only counts when the real Discord card says so too
+        try:
+            pj = json.load(open(os.path.join(W2Q, "posted", rec["id"] + ".json")))
+            ok = False
+            for _try in range(8):    # the plugin edits the card a moment after it writes the decision
+                m = _discord("GET", f"/channels/{pj['channel_id']}/messages/{pj['message_id']}")
+                body = m.get("content", "")
+                ok = (rec["id"] in body and rec["ahash"][:16] in body and body.rstrip().endswith("Approved (once)")
+                      and (m.get("author") or {}).get("bot") is True)
+                if ok:
+                    break
+                time.sleep(1)
+        except Exception as e:
+            audit({"event": "w2_card_verify_error", "pending": rec["id"], "error": str(e)[:120]})
+            ok = False
+        if not ok:
+            audit({"event": "w2_approval_not_confirmed_by_card", "pending": rec["id"]})
+            return "deny"
+    return d
 
 
 def canon(tool, params):
@@ -687,6 +710,10 @@ def klipper_guard_fail(h0, h1, why):
     try:
         open(STOP, "w").write("klipper hash changed (%s)\n" % why)
     except OSError:
+        pass
+    try:   # the brake must not be removable by an agent: also set the ROOT flag (only the owner's password clears it)
+        subprocess.run(["sudo", "-n", "/usr/local/sbin/agent-guard-stop", "klipper-guard"], capture_output=True, timeout=10)
+    except Exception:
         pass
     audit({"event": "klipper_hash_changed_STOP", "before": h0[:16], "after": h1[:16], "why": why})
     B.close()

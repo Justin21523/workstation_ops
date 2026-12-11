@@ -1,0 +1,23 @@
+{
+ "t1": "typed 18 chars via realclip",
+ "ptys": "sudo 1125370\n",
+ "type_x": [
+  false,
+  "DENIED: input refused: password-prompt:/dev/pts/6 (password manager, authentication dialog, or a terminal waiting for a password are never operated)"
+ ],
+ "stty": "par cs8 -hupcl -cstopb cread -clocal -crtscts -ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr icrnl -ixoff -tandem ixon -ixany -imaxbel iutf8 opost -olcuc -ocrnl onlcr -onocr -onlret -ofdel nl0 cr0 tab0 bs0 vt0 ff0 isig -icanon iexten -echo echoe echok echonl -noflsh -tostop -echoprt echoctl echoke -flusho -extproc ",
+ "tree": [
+  [
+   "1124059 konsole fd0=/dev/null",
+   "  1124077 bash fd0=/dev/pts/6",
+   "    1125370 sudo fd0=ERR Permission denied"
+  ]
+ ],
+ "internal": [
+  [
+   "- : sudo — Konsole",
+   1124059,
+   "password-prompt:/dev/pts/6"
+  ]
+ ]
+}

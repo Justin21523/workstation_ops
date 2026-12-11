@@ -28,3 +28,81 @@ new = """CLIP_MSG = ("HARD BLOCK: Copy/Cut writes the clipboard history (Klipper
 def classify_input(tool, a, ws):"""
 assert s.count(old) == 1; s = s.replace(old, new)
 open("real_gate.py", "w").write(s)
+
+s = open("real_gate.py").read()
+old = """    audit({"event": "klipper_hash_changed_STOP", "before": h0[:16], "after": h1[:16], "why": why})"""
+new = """    try:   # the brake must not be removable by an agent: also set the ROOT flag (only the owner's password clears it)
+        subprocess.run(["sudo", "-n", "/usr/local/sbin/agent-guard-stop", "klipper-guard"], capture_output=True, timeout=10)
+    except Exception:
+        pass
+    audit({"event": "klipper_hash_changed_STOP", "before": h0[:16], "after": h1[:16], "why": why})"""
+assert s.count(old) == 1; open("real_gate.py", "w").write(s.replace(old, new))
+
+s = open("real_gate.py").read()
+old = """    kids, todo, ptys = {}, [pid], set()"""
+new = """    kids, todo, ptys, comms = {}, [pid], set(), set()"""
+assert s.count(old) == 1; s = s.replace(old, new)
+old = """        x = todo.pop(); seen += 1
+        try:
+            fd0 = os.readlink"""
+new = """        x = todo.pop(); seen += 1
+        comms.add(tab.get(x, (0, ""))[1])
+        try:
+            fd0 = os.readlink"""
+assert s.count(old) == 1; s = s.replace(old, new)
+old = """        if re.search(r"(?<!\\S)-echo(?!\\S)", o) and not re.search(r"(?<!\\S)-icanon(?!\\S)", o):
+            return t"""
+new = """        if re.search(r"(?<!\\S)-echo(?!\\S)", o) and (not re.search(r"(?<!\\S)-icanon(?!\\S)", o) or (comms & PROMPT_PROGS)):
+            return t   # sudo/su/ssh ... read the password in raw mode (-icanon -echo); a plain shell line editor is -icanon -echo too, so those need a prompting program below the terminal"""
+assert s.count(old) == 1, s.count(old); s = s.replace(old, new)
+old = "def tty_password_prompt(pid, tab):"
+new = """PROMPT_PROGS = {"sudo", "sudo-rs", "su", "doas", "pkexec", "ssh", "passwd", "gpg", "gpg2", "gpg-agent", "pinentry", "kinit", "openssl", "mysql", "psql", "sshpass", "ssh-add", "cryptsetup", "mount.cifs", "git-credential", "unlock", "bw", "op"}
+
+
+def tty_password_prompt(pid, tab):"""
+assert s.count(old) == 1; s = s.replace(old, new)
+open("real_gate.py", "w").write(s)
+
+s = open("real_gate.py").read()
+old = """    rec["decider"] = o.get("user")
+    return {"approve": "approve", "deny": "deny"}.get(o.get("decision"), "deny")"""
+new = """    rec["decider"] = o.get("user")
+    d = {"approve": "approve", "deny": "deny"}.get(o.get("decision"), "deny")
+    if d == "approve":   # the decision file is writable by the agent's own uid: an approval only counts when the real Discord card says so too
+        try:
+            pj = json.load(open(os.path.join(W2Q, "posted", rec["id"] + ".json")))
+            m = _discord("GET", f"/channels/{pj['channel_id']}/messages/{pj['message_id']}")
+            body = m.get("content", "")
+            ok = (rec["id"] in body and rec["ahash"][:16] in body and body.rstrip().endswith("Approved (once)")
+                  and (m.get("author") or {}).get("bot") is True)
+        except Exception as e:
+            audit({"event": "w2_card_verify_error", "pending": rec["id"], "error": str(e)[:120]})
+            ok = False
+        if not ok:
+            audit({"event": "w2_approval_not_confirmed_by_card", "pending": rec["id"]})
+            return "deny"
+    return d"""
+assert s.count(old) == 1; s = s.replace(old, new)
+open("real_gate.py", "w").write(s)
+
+s = open("real_gate.py").read()
+old = """        try:
+            pj = json.load(open(os.path.join(W2Q, "posted", rec["id"] + ".json")))
+            m = _discord("GET", f"/channels/{pj['channel_id']}/messages/{pj['message_id']}")
+            body = m.get("content", "")
+            ok = (rec["id"] in body and rec["ahash"][:16] in body and body.rstrip().endswith("Approved (once)")
+                  and (m.get("author") or {}).get("bot") is True)
+        except Exception as e:"""
+new = """        try:
+            pj = json.load(open(os.path.join(W2Q, "posted", rec["id"] + ".json")))
+            ok = False
+            for _try in range(8):    # the plugin edits the card a moment after it writes the decision
+                m = _discord("GET", f"/channels/{pj['channel_id']}/messages/{pj['message_id']}")
+                body = m.get("content", "")
+                ok = (rec["id"] in body and rec["ahash"][:16] in body and body.rstrip().endswith("Approved (once)")
+                      and (m.get("author") or {}).get("bot") is True)
+                if ok:
+                    break
+                time.sleep(1)
+        except Exception as e:"""
+assert s.count(old) == 1; open("real_gate.py", "w").write(s.replace(old, new))
