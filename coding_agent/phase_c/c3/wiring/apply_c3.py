@@ -48,7 +48,7 @@ def f(s):
 edit("/mnt/c/ai_tools/agent-gate/code-run", f)
 # gateway: root-owned gate when installed, dev path before that
 def f(s):
-    return s.replace('("/mnt/c/ai_tools/real-desktop/real_gate.py", ["--client"])', '(("/usr/local/lib/agent-guard/real_gate.py" if os.path.exists("/usr/local/lib/agent-guard/real_gate.py") else "/mnt/c/ai_tools/real-desktop/real_gate.py"), ["--client"])')
+    return s.replace('("/mnt/c/ai_tools/real-desktop/real_gate.py", ["--client"])', '("/usr/bin/python3", [("/usr/local/lib/agent-guard/real_gate.py" if os.path.exists("/usr/local/lib/agent-guard/real_gate.py") else "/mnt/c/ai_tools/real-desktop/real_gate.py"), "--client"])')
 edit("/mnt/c/ai_tools/mcp-gateway/gateway.py", f)
 # profiles: full = union
 for cli in ("claude-local", "pi-local"):

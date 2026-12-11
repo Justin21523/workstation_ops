@@ -684,7 +684,7 @@ def l3_gate(tool, params, summary, tw=None):
 
 # ---------------------------------------------------------------- typing that never touches Klipper history
 KL = ["busctl", "--user", "--json=short", "call", "org.kde.klipper", "/klipper", "org.kde.klipper.klipper"]
-REALCLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "realclip", "target", "release", "realclip")
+REALCLIP = os.path.join(HERE, "realclip", "target", "release", "realclip")
 
 
 def klipper_history():
