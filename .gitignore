@@ -18,3 +18,7 @@ __pycache__/
 # M17 D1: terminal recordings (mirrored to /mnt/backup6tb; repo keeps only the witness sheet + SHA256)
 coding_agent/m17/witness/*.cast
 coding_agent/m17/witness/*.mp4
+
+# M17 D2: host screenshots / sandbox screenshots contain private content -> local + mirror only
+coding_agent/m17/d2/shots/
+coding_agent/m17/witness/*.png

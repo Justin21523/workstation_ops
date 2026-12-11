@@ -1,0 +1,253 @@
+{
+ "tag": "d2_witness",
+ "igpu_element": "varenderD129h264enc",
+ "host_before": {
+  "host_windows": 7,
+  "window_ids": [
+   "{0869cd25-0100-4856-b2f9-d0983f775459}",
+   "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
+   "{58f6dc7b-834e-4562-a391-d64dad9f1dbe}",
+   "{5c929eb4-ca89-45e9-9ec8-705ac2d7f654}",
+   "{aa7cc41a-3d0f-4640-a2ee-4771c66c833b}",
+   "{d9357d36-485f-4688-8eea-5d15082aa87a}",
+   "{ff3e837c-5ac8-45c7-a46c-b6cd671cadc7}"
+  ],
+  "klipper_entries": 1385,
+  "klipper_sha": "07d572495593c9d2",
+  "fcitx5_alive": true,
+  "spectaclerc_sha": "1cb7b82df2632dfa",
+  "whitelist": {
+   "kdeglobals": "5e7ef7bfdc5989d1",
+   "kdedefaults/kdeglobals": "1ac2be398378b5bc",
+   "kdedefaults/plasmarc": "96d7bdb55b3daa53",
+   "kdedefaults/kcminputrc": "dbd40160fe36e158",
+   "kdedefaults/kwinrc": "d767e730f81936e9",
+   "kwinrc": "4a7c63919a21f3c7",
+   "kcminputrc": "0b6eeb4352193038",
+   "gtk-3.0/settings.ini": "94017defb65ef717",
+   "gtk-4.0/settings.ini": "3a63c5d665d88602",
+   "fontconfig/fonts.conf": "807eac0df07dc82c"
+  }
+ },
+ "encoder_evidence_part1": {
+  "pid": 1290615,
+  "dri_fds": [
+   "/dev/dri/renderD129"
+  ],
+  "drm_fdinfo": [
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "106082334 ns"
+   },
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "106082334 ns"
+   },
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "106082334 ns"
+   }
+  ]
+ },
+ "part1_frames_pushed_before_kill": 57,
+ "part1_after_kill": {
+  "ffprobe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "4/1"
+    }
+   ],
+   "format": {
+    "duration": "13.500000",
+    "size": "2451495"
+   }
+  },
+  "decode_errors": "",
+  "decodable": true,
+  "frames": "54",
+  "moof_boxes": 27
+ },
+ "encoder_evidence_part2": {
+  "pid": 1290902,
+  "dri_fds": [
+   "/dev/dri/renderD129"
+  ],
+  "drm_fdinfo": [
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "71333371 ns"
+   },
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "71333371 ns"
+   },
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "71333371 ns"
+   }
+  ]
+ },
+ "click_check": {
+  "targets": 20,
+  "clicks": 20,
+  "max_abs_axis_err": 0.467,
+  "max_euclid_err": 0.627
+ },
+ "app_open_and_kill9": {
+  "kate": {
+   "windows_with_app": 1,
+   "windows_after_kill9": 0
+  },
+  "dolphin": {
+   "windows_with_app": 1,
+   "windows_after_kill9": 0
+  },
+  "konsole": {
+   "windows_with_app": 1,
+   "windows_after_kill9": 0
+  },
+  "systemsettings": {
+   "windows_with_app": 3,
+   "windows_after_kill9": 0
+  }
+ },
+ "sandbox_windows_end": "(no accessible applications found)",
+ "encoder_final_evidence": {
+  "pid": 1290902,
+  "dri_fds": [
+   "/dev/dri/renderD129"
+  ],
+  "drm_fdinfo": [
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "1861006921 ns"
+   },
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "1861006921 ns"
+   },
+   {
+    "drm-driver": "amdgpu",
+    "drm-pdev": "0000:7c:00.0",
+    "drm-engine-enc": "1861006921 ns"
+   }
+  ]
+ },
+ "part2": {
+  "ffprobe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "4/1"
+    }
+   ],
+   "format": {
+    "duration": "49.250000",
+    "size": "9459748"
+   }
+  },
+  "decode_errors": "",
+  "decodable": true,
+  "frames": "197",
+  "moof_boxes": 98
+ },
+ "host_after": {
+  "host_windows": 7,
+  "window_ids": [
+   "{0869cd25-0100-4856-b2f9-d0983f775459}",
+   "{300a7d2d-5b82-49f4-99ea-47adb41a19e1}",
+   "{58f6dc7b-834e-4562-a391-d64dad9f1dbe}",
+   "{5c929eb4-ca89-45e9-9ec8-705ac2d7f654}",
+   "{aa7cc41a-3d0f-4640-a2ee-4771c66c833b}",
+   "{d9357d36-485f-4688-8eea-5d15082aa87a}",
+   "{ff3e837c-5ac8-45c7-a46c-b6cd671cadc7}"
+  ],
+  "klipper_entries": 1385,
+  "klipper_sha": "07d572495593c9d2",
+  "fcitx5_alive": true,
+  "spectaclerc_sha": "1cb7b82df2632dfa",
+  "whitelist": {
+   "kdeglobals": "5e7ef7bfdc5989d1",
+   "kdedefaults/kdeglobals": "1ac2be398378b5bc",
+   "kdedefaults/plasmarc": "96d7bdb55b3daa53",
+   "kdedefaults/kcminputrc": "dbd40160fe36e158",
+   "kdedefaults/kwinrc": "d767e730f81936e9",
+   "kwinrc": "4a7c63919a21f3c7",
+   "kcminputrc": "0b6eeb4352193038",
+   "gtk-3.0/settings.ini": "94017defb65ef717",
+   "gtk-4.0/settings.ini": "3a63c5d665d88602",
+   "fontconfig/fonts.conf": "807eac0df07dc82c"
+  }
+ },
+ "host_guard": {
+  "windows_same": true,
+  "window_ids_same": true,
+  "fcitx5_alive": true,
+  "klipper_same": true,
+  "whitelist_sha_same": true
+ },
+ "telemetry": {
+  "samples": 79,
+  "baseline": {
+   "nv5080_mem_mib": {
+    "min": 367,
+    "max": 367,
+    "mean": 367.0
+   },
+   "r9700_busy": {
+    "min": 3,
+    "max": 4,
+    "mean": 3.1
+   },
+   "r9700_vram_mib": {
+    "min": 31204,
+    "max": 31204,
+    "mean": 31204.0
+   },
+   "igpu_busy": {
+    "min": 3,
+    "max": 26,
+    "mean": 10.6
+   }
+  },
+  "during": {
+   "nv5080_mem_mib": {
+    "min": 367,
+    "max": 367,
+    "mean": 367.0
+   },
+   "r9700_busy": {
+    "min": 3,
+    "max": 4,
+    "mean": 3.0
+   },
+   "r9700_vram_mib": {
+    "min": 31204,
+    "max": 31204,
+    "mean": 31204.0
+   },
+   "igpu_busy": {
+    "min": 5,
+    "max": 27,
+    "mean": 13.1
+   }
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+  "allow_tools": [
+    "session_start",
+    "session_stop",
+    "accessibility_tree",
+    "find_ui_elements",
+    "invoke_ui_action",
+    "mouse_click",
+    "keyboard_type",
+    "keyboard_type_unicode",
+    "keyboard_key",
+    "launch_app",
+    "list_windows",
+    "wait_for_element",
+    "read_app_log",
+    "screenshot"
+  ],
+  "strip_params": [
+    "screenshot_after_ms",
+    "keep_screenshots",
+    "keep_home",
+    "isolate_home",
+    "env",
+    "enable_clipboard"
+  ],
+  "launch_whitelist": {
+    "chromium": {
+      "exec": "/mnt/c/ai_tools/agent/playwright/browsers/chromium-1255/chrome-linux64/chrome",
+      "flags": [
+        "--ozone-platform=wayland",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+        "--use-angle=swiftshader",
+        "--user-data-dir=/tmp/chrome-profile",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--password-store=basic",
+        "--disable-background-networking",
+        "--force-renderer-accessibility"
+      ],
+      "args": "url",
+      "url_prefixes": [
+        "file://",
+        "http://",
+        "https://",
+        "about:blank",
+        "chrome://gpu"
+      ]
+    },
+    "kwrite": {
+      "exec": "/usr/bin/kwrite",
+      "flags": [],
+      "args": "path"
+    },
+    "kate": {
+      "exec": "/usr/bin/kate",
+      "flags": [
+        "--new"
+      ],
+      "args": "path"
+    }
+  },
+  "launch_denied_examples": [
+    "konsole",
+    "sh",
+    "bash",
+    "python3",
+    "dbus-send",
+    "systemd-run"
+  ],
+  "params": {
+    "session_start": [
+      "app_command",
+      "enable_clipboard",
+      "env",
+      "isolate_home",
+      "keep_home",
+      "keep_screenshots",
+      "screen_height",
+      "screen_width"
+    ],
+    "session_stop": [],
+    "accessibility_tree": [
+      "app_name",
+      "max_depth",
+      "role"
+    ],
+    "find_ui_elements": [
+      "app_name",
+      "query",
+      "states"
+    ],
+    "mouse_click": [
+      "button",
+      "double",
+      "hold_ms",
+      "image_x",
+      "image_y",
+      "modifiers",
+      "screenshot_after_ms",
+      "triple",
+      "x",
+      "y"
+    ],
+    "invoke_ui_action": [
+      "action_name",
+      "app_name",
+      "exact_name",
+      "fallback_action_names",
+      "query",
+      "spoken_name"
+    ],
+    "keyboard_type": [
+      "screenshot_after_ms",
+      "text"
+    ],
+    "keyboard_type_unicode": [
+      "screenshot_after_ms",
+      "text"
+    ],
+    "keyboard_key": [
+      "key",
+      "screenshot_after_ms"
+    ],
+    "wait_for_element": [
+      "app_name",
+      "expected_states",
+      "poll_interval_ms",
+      "query",
+      "timeout_ms"
+    ],
+    "launch_app": [
+      "command",
+      "env"
+    ],
+    "list_windows": [],
+    "read_app_log": [
+      "last_n_lines",
+      "pid"
+    ],
+    "screenshot": [
+      "include_cursor",
+      "region",
+      "max_edge"
+    ]
+  },
+  "kwin_mcp_version": "0.12.0 (params list generated from its tools/list; update when kwin-mcp is upgraded)",
+  "desc_override": {
+    "launch_app": "Launch an app in the virtual session. Only chromium, kwrite, kate are allowed; pass just the program and a file path or URL (no --options: safe ones are added automatically). Chromium opens file:// URLs.",
+    "mouse_click": "Click at logical x,y (accessibility/window coordinates) OR at image_x,image_y = pixel of the latest screenshot image (converted by coordmap)."
+  }
+}

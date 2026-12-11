@@ -1,0 +1,136 @@
+{
+ "job": "M17 D2",
+ "kwin_mcp": "0.12.0 (PyPI latest; no upgrade)",
+ "step0_openclaw_audit": "1 critical, 6 warn, 1 info; report only (evidence/openclaw_audit.txt)",
+ "step1": {
+  "theme_guard": "PASS (host whitelist SHA256 identical before/after, reran at end)",
+  "fc_match_equal_host": true,
+  "logical_geometry": "2259x1271 scale 1.7 = host",
+  "xft_dpi_file": 163,
+  "xwayland": "virtual KWin starts no Xwayland; .Xresources written but not exercised"
+ },
+ "step2": {
+  "coordmap_unit_tests": "6 pass",
+  "click_1.7x": {
+   "max_axis": 0.499,
+   "max_euclid": 0.583
+  },
+  "click_1.7x_physical_image": {
+   "max_axis": 0.467,
+   "max_euclid": 0.627
+  },
+  "control_1.0x": {
+   "max_axis": 0.498,
+   "max_euclid": 0.649
+  },
+  "recorded_run": {
+   "targets": 20,
+   "clicks": 20,
+   "max_abs_axis_err": 0.467,
+   "max_euclid_err": 0.627
+  },
+  "real_gate": "NOT modified (root-locked); proposal in evidence/real_gate_proposed_patch.md"
+ },
+ "step3": {
+  "a_colors_pass": true,
+  "c_no_white_pass": true,
+  "b_menu_height": "sandbox values measured; host side NOT measured: Dolphin/Konsole on host are covered by a maximised Brave, Kate/System Settings not open; host must not be operated. Run tools/host_compare.py after Justin makes them visible.",
+  "sandbox_menu_px": {
+   "kate": 19,
+   "dolphin": 17,
+   "konsole": 23,
+   "systemsettings": 25,
+   "gtk4": null
+  }
+ },
+ "step4": {
+  "encoder": "varenderD129h264enc (iGPU renderD129, drm-pdev 0000:7c:00.0 confirmed via fdinfo)",
+  "source": "kwin-mcp screenshots -> gst-launch fdsrc (fallback: no PipeWire/screencast path in sandbox)",
+  "kill9_part1": true,
+  "part1_frames": "54",
+  "part2_frames": "197",
+  "telemetry": {
+   "samples": 79,
+   "baseline": {
+    "nv5080_mem_mib": {
+     "min": 367,
+     "max": 367,
+     "mean": 367.0
+    },
+    "r9700_busy": {
+     "min": 3,
+     "max": 4,
+     "mean": 3.1
+    },
+    "r9700_vram_mib": {
+     "min": 31204,
+     "max": 31204,
+     "mean": 31204.0
+    },
+    "igpu_busy": {
+     "min": 3,
+     "max": 26,
+     "mean": 10.6
+    }
+   },
+   "during": {
+    "nv5080_mem_mib": {
+     "min": 367,
+     "max": 367,
+     "mean": 367.0
+    },
+    "r9700_busy": {
+     "min": 3,
+     "max": 4,
+     "mean": 3.0
+    },
+    "r9700_vram_mib": {
+     "min": 31204,
+     "max": 31204,
+     "mean": 31204.0
+    },
+    "igpu_busy": {
+     "min": 5,
+     "max": 27,
+     "mean": 13.1
+    }
+   }
+  },
+  "nvidia_5080": "367 MiB constant baseline (ComfyUI pid 3560 + desktop); recorder pid never listed, no change",
+  "r9700": "busy 3-4%, VRAM unchanged"
+ },
+ "step5": {
+  "host_guard": {
+   "windows_same": true,
+   "window_ids_same": true,
+   "fcitx5_alive": true,
+   "klipper_same": true,
+   "whitelist_sha_same": true
+  },
+  "kill9_gui": {
+   "kate": {
+    "windows_with_app": 1,
+    "windows_after_kill9": 0
+   },
+   "dolphin": {
+    "windows_with_app": 1,
+    "windows_after_kill9": 0
+   },
+   "konsole": {
+    "windows_with_app": 1,
+    "windows_after_kill9": 0
+   },
+   "systemsettings": {
+    "windows_with_app": 3,
+    "windows_after_kill9": 0
+   }
+  }
+ },
+ "known_issues": [
+  "Konsole witness frame shows 'Could not find ...' bash warning: SHELL unset; fixed afterwards in sandbox_inner.sh, witness not re-recorded",
+  "host-side comparison (b) pending",
+  "App devicePixelRatio is 2.0 at 1.7 scale (Qt rounding), host dpr not measured",
+  "witness video is not PipeWire-based"
+ ],
+ "justin_signoff": null
+}

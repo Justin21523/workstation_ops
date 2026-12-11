@@ -365,3 +365,7 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - 5 套 CLI（opencode／pi-local／hermes-local[ailocal]／claude-local／omp-local）已指向 :8082，備份 `*.before_m17d1`；冒煙 5/5 通過。hermes-gateway（default profile）未動。
 - OpenClaw 2026.12.1：不受 CVE-2026-44109（< 2026.4.15）影響；官方 advisories 無涵蓋 2026.12.1 的項目，查無「12/6 ACP 越權」；未升級。`openclaw security audit` 因需 sudo 未跑，待 Justin。asciinema 3.2.1 已裝到 ~/.local/bin。opencode 為 1.18.34（1.x）。
 - 報告：`coding_agent/m17/d1/d1_report.md`、`result_d1.json`、`witness_d1.md`（待 Justin 簽核）。
+
+
+## M17 D2（P2-0）2026-12-11
+沙盒桌面外觀繼承（唯讀白名單、theme_guard PASS）、coordmap 單一換算（20 點 ≤0.65 px）、iGPU(renderD129) fMP4 見證完成；openclaw audit 1 critical/6 warn（僅回報）。未完：實體端選單字高比對、Justin 簽核、real_gate 換算（root 鎖定，提案在 coding_agent/m17/d2/evidence/real_gate_proposed_patch.md）。報告：coding_agent/m17/d2/d2_report.md。
