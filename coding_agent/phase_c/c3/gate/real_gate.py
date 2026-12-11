@@ -844,10 +844,8 @@ def key_for_char(ch):
         return ("shift+" + ch.lower()) if ch.isupper() else ch
     if ch.isdigit() and ch.isascii():
         return ch
-    if ch in _PLAIN:
-        return _PLAIN[ch]
-    if ch in _SHIFT:
-        return "shift+" + _SHIFT[ch]
+    if ch == " ":
+        return "space"        # the backend press_key only knows named keys and single US letters/digits: everything else goes through realclip (Klipper-safe)
     return None
 
 
@@ -1025,6 +1023,10 @@ def credential_field(n):
     return None
 
 
+CLIP_MSG = ("HARD BLOCK: Copy/Cut writes the clipboard history (Klipper), which is write-protected. To move text: read it (a11y_tree / screenshot) and type_text it "
+            "(realclip is Klipper-safe), or write it to a file from the terminal (for example `df -h > ~/file.txt`) and open that file.")
+
+
 def classify_input(tool, a, ws):
     """-> (level, target_window, summary).  level: 'L2' | 'L3'; raises Denied for hard blocks.
     C3: every app and every window (agent-opened or not) is L2. L3 = payment/bank/wallet submits and credential fields only."""
@@ -1062,6 +1064,8 @@ def classify_input(tool, a, ws):
         hint = permanent_delete_hint(label)
         if hint:
             raise Denied(f"permanent deletion ('{hint}') is not allowed: use 'Move to Trash' (everything destructive must stay recoverable)")
+        if re.search(r"(?<![a-z])(copy|cut)(?![a-z])|複製|剪下", label):
+            raise Denied(CLIP_MSG)
         if ctx and a.get("element_index") is None:
             level, why = "L3", f"coordinate click in a payment/bank/wallet window ({ctx}); the button under the pointer cannot be read"
         elif ctx and submit_word(label):
@@ -1078,6 +1082,9 @@ def classify_input(tool, a, ws):
                 k = "delete"
             else:
                 raise Denied(f"{k} deletes permanently: not allowed (use the normal Delete / Move to Trash)")
+        term = any(t in c for t in TERM_CLASSES)
+        if k in ("ctrl+shift+c", "ctrl+insert") or (k in ("ctrl+c", "ctrl+x", "shift+delete") and not term) or (term and k == "ctrl+shift+a"):
+            raise Denied(CLIP_MSG)
         if ctx and k in ("enter", "kp_enter", "ctrl+enter", "return"):
             level, why = "L3", f"Enter in a payment/bank/wallet window ({ctx}) may submit the form"
     if tool == "type_text":

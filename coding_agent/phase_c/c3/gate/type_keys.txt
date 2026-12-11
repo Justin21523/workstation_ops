@@ -8,10 +8,8 @@ def key_for_char(ch):
         return ("shift+" + ch.lower()) if ch.isupper() else ch
     if ch.isdigit() and ch.isascii():
         return ch
-    if ch in _PLAIN:
-        return _PLAIN[ch]
-    if ch in _SHIFT:
-        return "shift+" + _SHIFT[ch]
+    if ch == " ":
+        return "space"        # the backend press_key only knows named keys and single US letters/digits: everything else goes through realclip (Klipper-safe)
     return None
 
 
