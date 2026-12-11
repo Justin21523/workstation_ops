@@ -35,7 +35,7 @@
   "same-uid bot token can forge approval card",
   "policy edits need owner sudo",
   "agent-guard-clear needs password by design",
-  "only real_*/gateway_* audit files are append-only; other audit prefixes are not locked"
+  "new audit prefixes stay unlocked until the hourly timer runs"
  ],
  "tokens_per_cli_full_minus_coding": {
   "claude-local": 379,
@@ -59,7 +59,17 @@
   "rename": "blocked",
   "gate_write_after_lock": "ok",
   "gateway_write_after_lock": "ok",
-  "real_chain_broken_at": []
+  "real_chain_broken_at": [],
+  "scope": "all top-level *.jsonl (75 files)",
+  "prefixes_tested": 15,
+  "exclude_globs": [],
+  "sandbox_agent_can_write_audit": false,
+  "tool_calls_audited_after_lock": [
+   "create scene_info",
+   "web browser_navigate",
+   "desktop list_windows"
+  ],
+  "timer": "hourly + 23:50 + boot"
  },
  "shortcut_subtrial": {
   "root_stop_written": true,

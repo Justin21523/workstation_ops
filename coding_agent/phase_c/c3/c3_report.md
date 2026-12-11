@@ -37,7 +37,11 @@
 - **實作：** `bootstrap_c3.sh --audit-append`（附 `--check` 乾跑，不需 root）安裝 root 腳本 `/usr/local/sbin/agent-guard-audit-lock` 與每日 23:50＋開機後 2 分鐘的 timer：預建今天與明天的 `real_`／`gateway_` 檔、對所有 `real_*.jsonl`／`gateway_*.jsonl` 設 `chattr +a`、保留空的 `gateway_canary.jsonl` 作測試檔。明天的檔案若預建前已有內容會寫警告到 journald。`real_gate` 寫入改成純 append fd（讀鏈尾用另一個唯讀 fd）；`gateway.py` 本來就是 append 模式。腳本與 unit 皆 `chattr +i`；`--uninstall` 會解除 `+a`。
 - **驗證（justin 身分，canary 與真實檔）：** 附加成功；`>` 覆寫、`: >` 截斷、`rm`、`mv`／`rename`、`open("w")`、`os.truncate`、`os.unlink` 全部 `Operation not permitted`。安裝後 gate 與 gateway 實際呼叫各寫入一行成功，`real_20261211.jsonl` hash 鏈 0 處斷裂。
 - **快捷鍵子項（`c2f_4d` 只跑 shortcut）：** Meta+Ctrl+Shift+K 觸發後 root STOP 寫入（16:27:22，`why: real-desktop-kill`），STOP 前最後輸入在 1.05 秒前，STOP 之後 0 次輸入；STOP 期間 8 個 real_* 工具全數回 `STOP` 拒絕。腳本在觸發後讀旗標時間時因 root STOP 是 JSON 而出錯（已修），所以上述數字是用 root STOP 紀錄與 input_events.log 直接計算，不是腳本自己的輸出。結果檔 `result_5f_shortcut.json`。
-- **仍然成立的限制：** 本輪只鎖兩個前綴；root 以外的人若有 `chattr -a` 權限（需 root）仍可解鎖，但那已經是 root 層的事。
+- **範圍擴大（同日第二次收尾）：** 寫入者盤點（desktop、create、game、gateway、web、rag_mcp、ai_inbox、gpu_lease、promote、tool_factory、brain、real、agent-run 的純日期檔）全部用 `"a"` 或 `O_APPEND`，沒有任何 truncate／rename／rotate，因此不需改寫入程式。`agent-guard-audit-lock` 改為鎖所有最上層 `*.jsonl`，為最近 3 天內有檔案的 12 個前綴預建今天與明天的檔案（沿用該前綴的擁有者與權限），timer 改為每小時＋23:50＋開機後。`EXCLUDE_GLOBS` 刻意留空：沒有任何工具需要改寫審計檔；將來要加必須寫明理由，改動需要 Justin 的 sudo。
+- **驗證（justin 身分）：** 75 個 `.jsonl` 全數 `+a`；15 個前綴各挑一個檔，覆寫、截斷、刪除、改名全部 `Operation not permitted`，附加成功（結果檔 `result_audit_prefix_test.json`）。唯一例外是 `openclaw_20261202.jsonl`：附加失敗只因它是 root 擁有的 644 舊檔、沒有寫入者，不是 `+a` 造成。
+- **真實工具呼叫：** create（`scene_info`，ok）、web（`browser_navigate`，ok）、desktop（`list_windows`，回 error 因沒有 session）各呼叫一次，`gateway_` 與各自前綴的稽核行都照常新增（`result_audit_calls.json`）。
+- **沙盒帳號：** 經 `agent-run --level W1` 實測，沙盒內附加、截斷、刪除、建立審計檔全部失敗，原因是沙盒內整個檔案系統唯讀；這與 `+a` 無關，也代表沙盒 agent 本來就不能寫審計檔。`agent-run` 在沙盒外寫的純日期審計行在 `+a` 下仍成功。
+- **仍然成立的限制：** 能取得 root（`chattr -a`）的人仍可解鎖，但那已是 root 層的事；新前綴的檔案在被 timer 掃到之前（最長約一小時）尚未上鎖。
 
 ## 未完成與限制
 1. opencode 的 token 量測無法反映 full profile 的實際負擔（見後續補完）。
@@ -45,6 +49,6 @@
 3. `c2f_4d` 修改後未重跑（需要 Justin 的密碼）；快捷鍵功能本身已由 root STOP 的時間戳證實。
 4. 有 shell 的 agent 可繞過 gate 用原始工具；gate 的卡號／CVV 護欄只管 MCP 路徑。真正防線是 root 層。
 5. 同 uid 的 agent 若直接用 Discord bot token 改卡片，仍能偽造核准；建議把 token 移到 root 專用。
-6. shell 的 `rm` 無法轉垃圾桶（請用 `gio trash`）。審計檔只有 `real_*`、`gateway_*` 上鎖，其他前綴（`brain_*`、`desktop_*`、`web_*` 等）仍可被改寫，且有些是沙盒 agent 帳號在寫，沒有納入這一輪。
+6. shell 的 `rm` 無法轉垃圾桶（請用 `gio trash`）。審計檔已全部 append-only；新前綴的檔案在 timer 掃到之前（最長約一小時）尚未上鎖。
 7. policy 的任何修改都需要 Justin 的 sudo（檔案 `+i`）。`agent-guard-clear` 需要密碼，與原規格的 NOPASSWD 不同，是刻意設計。
 8. 仍存在的 NOPASSWD：agent-exec、openclaw-gateway 的 start/stop/restart、ai-power-set、qwen-service-control、ws-swap-recycle、rocm-smi；`ws-watch`、`openclaw-safe-update`、`tool-factory` 用的是這些專用規則，不受影響。

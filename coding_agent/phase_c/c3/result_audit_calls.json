@@ -1,0 +1,26 @@
+{
+ "create": {
+  "tool": "scene_info",
+  "result": "ok",
+  "audit_lines_added": {
+   "gateway": 1,
+   "create": 1
+  }
+ },
+ "web-read": {
+  "tool": "browser_navigate",
+  "result": "ok",
+  "audit_lines_added": {
+   "gateway": 1,
+   "web": 1
+  }
+ },
+ "desktop": {
+  "tool": "list_windows",
+  "result": "error",
+  "audit_lines_added": {
+   "gateway": 1,
+   "desktop": 1
+  }
+ }
+}

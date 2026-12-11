@@ -356,5 +356,5 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 ## Phase C3 代理人模式（2026-12-11）：5a–5e 通過、5f 大致通過
 - 安全核心（STOP、policy、稽核鏈、agent-kill、sudoers、gate）已 root 擁有並 chattr +i；STOP 只有 Justin 的 sudo 密碼能解（`agent-kill --clear`）。
 - agent 用 `asudo` 自行做系統層工作（預設放行、少數硬擋、etckeeper 與回滾指令、30 分鐘英文 Discord 摘要）；實體桌面全開，L3 只剩付款／金融送出／憑證輸入；卡號、CVV、密碼管理器、Klipper 寫入、等密碼的終端機永遠硬擋。
-- 已知限制：有 shell 的 agent 可繞過 gate；同 uid 可偽造 bot 卡片；NTFS 稽核檔只能偵測。報告：coding_agent/phase_c/c3/c3_report.md。
+- 已知限制：有 shell 的 agent 可繞過 gate；同 uid 可偽造 bot 卡片；agent_audit 全部 `*.jsonl` 審計檔已 append-only（ext4 chattr +a，每小時 timer 補鎖新檔）。報告：coding_agent/phase_c/c3/c3_report.md。
 - 補完（同日）：各 CLI token 已量（claude +379／pi +128／omp +2,181／hermes +3,646）；Hermes 英文 W2 以實際卡片佐證；c2f_4d 已改未重跑（需 Justin 密碼）；ws-watch 等三工具不需改寫。
