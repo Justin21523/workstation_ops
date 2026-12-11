@@ -1,0 +1,31 @@
+_PLAIN = {" ": "space", "-": "minus", "=": "equal", "[": "bracketleft", "]": "bracketright", "\\": "backslash", ";": "semicolon", "'": "apostrophe", ",": "comma", ".": "period", "/": "slash", "`": "grave", "\t": "tab"}
+_SHIFT = {"!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7", "*": "8", "(": "9", ")": "0", "_": "minus", "+": "equal", "{": "bracketleft", "}": "bracketright",
+          "|": "backslash", ":": "semicolon", '"': "apostrophe", "<": "comma", ">": "period", "?": "slash", "~": "grave"}
+
+
+def key_for_char(ch):
+    if ch.isascii() and ch.isalpha():
+        return ("shift+" + ch.lower()) if ch.isupper() else ch
+    if ch.isdigit() and ch.isascii():
+        return ch
+    if ch in _PLAIN:
+        return _PLAIN[ch]
+    if ch in _SHIFT:
+        return "shift+" + _SHIFT[ch]
+    return None
+
+
+def type_chunks(text, wid):
+    """short ASCII: one portal key press per character (the backend's type_text pastes through the clipboard and WRITES Klipper); STOP and focus are checked between presses"""
+    if not PORTAL_KEYS:
+        raise Denied("no AT-SPI editable text in the target and raw keyboard input needs the RemoteDesktop portal consent (not granted)")
+    for i, ch in enumerate(text):
+        k = key_for_char(ch)
+        if k is None:
+            raise Denied(f"character {ch!r} has no key mapping")
+        stop_check()
+        if i % 4 == 0:
+            assert_focus(wid)
+        B.call("press_key", {"key": k, "window_id": wid})
+
+
