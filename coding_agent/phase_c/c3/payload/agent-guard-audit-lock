@@ -1,31 +1,50 @@
 #!/bin/bash
-# agent-guard-audit-lock (root): make the gate/gateway audit files append-only (chattr +a) and pre-create the next day's files.
-# Only regular files named real_*.jsonl / gateway_*.jsonl (and the test canary) are touched; symlinks are skipped.
+# agent-guard-audit-lock (root): make EVERY audit file in agent_audit append-only (chattr +a) and pre-create the active prefixes' files for today and tomorrow.
+# Scope: top-level regular files *.jsonl only (symlinks and sub-directories are skipped).
 # Usage: agent-guard-audit-lock [--check]      --check = report only, change nothing (works without root)
+#
+# EXCLUDE_GLOBS: files that must stay rewritable. Currently EMPTY on purpose: the writer survey (2026-12-11) found no tool that truncates,
+# renames or rotates a file in this directory - every writer opens with "a"/O_APPEND (desktop, create, game, gateway, web, rag_mcp, ai_inbox,
+# gpu_lease, promote, tool_factory, brain, real, and the bare YYYYMMDD.jsonl of agent-run). A future tool that needs to rewrite a file
+# must write it elsewhere or be added here with a stated reason (policy change = owner sudo, because this script is chattr +i).
+EXCLUDE_GLOBS=()
 set -u
 POL=/etc/agent-guard/policy.json
 DIR=$(python3 -c 'import json;print(json.load(open("'$POL'"))["paths"]["audit_dir"])') || exit 3
-OWNER=${AUDIT_OWNER:-justin}
 CHECK=0; [ "${1:-}" = "--check" ] && CHECK=1
 [ -d "$DIR" ] || { echo "no audit dir $DIR"; exit 3; }
 fs=$(findmnt -no FSTYPE -T "$DIR"); case "$fs" in ext4|xfs|btrfs) ;; *) echo "audit dir is on '$fs': chattr +a unsupported"; exit 4;; esac
-today=$(date +%Y%m%d); tomorrow=$(date -d tomorrow +%Y%m%d)
+today=$(date +%Y%m%d); tomorrow=$(date -d tomorrow +%Y%m%d); cutoff=$(date -d "3 days ago" +%Y%m%d)
 say() { echo "[audit-lock] $*"; logger -t agent-guard -p authpriv.info -- "audit-lock $*" 2>/dev/null; }
+excluded() { local b; b=$(basename "$1"); for g in "${EXCLUDE_GLOBS[@]:-}"; do [ -n "$g" ] && [[ "$b" == $g ]] && return 0; done; return 1; }
 n_new=0; n_lock=0; n_already=0
-for pre in real gateway; do
+# prefixes with a file dated within the last 3 days (the bare "YYYYMMDD.jsonl" has prefix "") -> newest file decides owner and mode of the pre-created files
+declare -A PFX_REF
+for f in "$DIR"/*.jsonl; do
+  [ -f "$f" ] && [ ! -L "$f" ] || continue
+  b=$(basename "$f")
+  [[ "$b" =~ ^(.*_)?([0-9]{8})\.jsonl$ ]] || continue
+  pre="${BASH_REMATCH[1]:-__bare__}"; d="${BASH_REMATCH[2]}"
+  [ "$d" -ge "$cutoff" ] || continue
+  prev="${PFX_REF[$pre]:-}"; if [ -z "$prev" ] || [[ "$b" > "$(basename "$prev")" ]]; then PFX_REF[$pre]="$f"; fi
+done
+for pre in "${!PFX_REF[@]}"; do
+  ref="${PFX_REF[$pre]}"; real_pre="$pre"; [ "$pre" = "__bare__" ] && real_pre=""; own=$(stat -c '%U' "$ref"); grp=$(stat -c '%G' "$ref"); mode=$(stat -c '%a' "$ref")
   for day in $today $tomorrow; do
-    f="$DIR/${pre}_${day}.jsonl"
+    f="$DIR/${real_pre}${day}.jsonl"; excluded "$f" && continue
     if [ ! -e "$f" ]; then
-      if [ $CHECK = 1 ]; then echo "would create $f"; else install -m 0664 -o "$OWNER" -g "$OWNER" /dev/null "$f"; n_new=$((n_new+1)); fi
+      if [ $CHECK = 1 ]; then echo "would create $f ($own:$grp $mode)"; else install -m "$mode" -o "$own" -g "$grp" /dev/null "$f"; n_new=$((n_new+1)); fi
     elif [ "$day" = "$tomorrow" ] && [ -s "$f" ]; then
       say "WARNING: next-day file $f already has content before pre-creation (possible forged audit); locking it as is"
     fi
   done
 done
-[ -e "$DIR/gateway_canary.jsonl" ] || { [ $CHECK = 1 ] && echo "would create $DIR/gateway_canary.jsonl (test canary, stays empty)" || install -m 0664 -o "$OWNER" -g "$OWNER" /dev/null "$DIR/gateway_canary.jsonl"; }
-for f in "$DIR"/real_*.jsonl "$DIR"/gateway_*.jsonl; do
+c="$DIR/gateway_canary.jsonl"
+[ -e "$c" ] || { [ $CHECK = 1 ] && echo "would create $c (test canary, stays empty)" || install -m 0664 -o "${AUDIT_OWNER:-justin}" -g "${AUDIT_OWNER:-justin}" /dev/null "$c"; }
+for f in "$DIR"/*.jsonl; do
   [ -f "$f" ] && [ ! -L "$f" ] || continue
+  excluded "$f" && continue
   if lsattr -- "$f" 2>/dev/null | awk '{exit !($1 ~ /a/)}'; then n_already=$((n_already+1)); continue; fi
   if [ $CHECK = 1 ]; then echo "would chattr +a $f"; else chattr +a -- "$f" && n_lock=$((n_lock+1)); fi
 done
-say "dir=$DIR fs=$fs created=$n_new newly_locked=$n_lock already_append_only=$n_already check=$CHECK"
+say "dir=$DIR fs=$fs prefixes=${#PFX_REF[@]} created=$n_new newly_locked=$n_lock already_append_only=$n_already check=$CHECK"

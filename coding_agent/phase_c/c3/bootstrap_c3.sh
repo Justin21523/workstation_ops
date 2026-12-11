@@ -1,7 +1,7 @@
 #!/bin/bash
 # bootstrap_c3.sh - Phase C3: move the agent safety core to root.  Run:  sudo bash bootstrap_c3.sh [--drop-bash-nopasswd] [--install-gate DIR]
 #                                                                       bash bootstrap_c3.sh --audit-append --check   (dry run, no root)
-#                                                                       sudo bash bootstrap_c3.sh --audit-append      (append-only audit files + daily timer)
+#                                                                       sudo bash bootstrap_c3.sh --audit-append      (every audit *.jsonl append-only + hourly timer)
 #                                                                       sudo bash bootstrap_c3.sh --uninstall
 # Re-runnable. Only files recorded in /var/lib/agent-guard/c3_locked.list are ever unlocked/locked by this script,
 # so the M13-4b locks on LoRA/RVC files are never touched by --uninstall.
@@ -20,14 +20,14 @@ say() { echo "[c3] $*"; }
 unlock_listed() { [ -f "$LIST" ] && while IFS= read -r f; do [ -e "$f" ] && chattr -i "$f" 2>/dev/null; done < "$LIST"; true; }
 lock_add() { for f in "$@"; do [ -e "$f" ] && [ ! -L "$f" ] && { grep -qxF "$f" "$LIST" 2>/dev/null || echo "$f" >> "$LIST"; chattr +i "$f" 2>/dev/null; }; done; }
 
-# ---- audit-append: make real_*/gateway_* audit files append-only (chattr +a) + daily root timer that pre-creates tomorrow's files
+# ---- audit-append: make EVERY *.jsonl in agent_audit append-only (chattr +a) + hourly root timer that locks new files and pre-creates today's/tomorrow's for active prefixes
 if [ $AUDIT = 1 ]; then
   AL=agent-guard-audit-lock
   if [ $CHECK = 1 ]; then
     say "DRY RUN (no changes). --audit-append would:"
     say "  1. install $P/$AL -> /usr/local/sbin/$AL (root 755, chattr +i)"
-    say "  2. install $AL.service/.timer -> /etc/systemd/system (chattr +i), enable --now the timer (daily 23:50 + 2 min after boot)"
-    say "  3. run it once: pre-create today's and tomorrow's real_/gateway_ files, create the test canary gateway_canary.jsonl, chattr +a on every real_*.jsonl / gateway_*.jsonl"
+    say "  2. install $AL.service/.timer -> /etc/systemd/system (chattr +i), enable --now the timer (hourly, 23:50, and 2 min after boot)"
+    say "  3. run it once: pre-create today's and tomorrow's file for every prefix active in the last 3 days, create the test canary gateway_canary.jsonl, chattr +a on every top-level *.jsonl (EXCLUDE_GLOBS is empty)"
     say "  4. etckeeper commit; self test (append works, overwrite/truncate/delete fail on the canary)"
     AUDIT_OWNER=$OWNER bash "$P/$AL" --check
     exit 0
@@ -57,7 +57,7 @@ if [ $UNINSTALL = 1 ]; then
   unlock_listed
   systemctl disable --now agent-guard-audit-lock.timer 2>/dev/null
   for f in /usr/local/sbin/agent-guard-audit-lock /etc/systemd/system/agent-guard-audit-lock.service /etc/systemd/system/agent-guard-audit-lock.timer; do chattr -i "$f" 2>/dev/null; rm -f "$f"; done
-  AD=$(python3 -c 'import json;print(json.load(open("/etc/agent-guard/policy.json"))["paths"]["audit_dir"])' 2>/dev/null); [ -n "$AD" ] && for f in "$AD"/real_*.jsonl "$AD"/gateway_*.jsonl; do [ -f "$f" ] && [ ! -L "$f" ] && chattr -a "$f" 2>/dev/null; done
+  AD=$(python3 -c 'import json;print(json.load(open("/etc/agent-guard/policy.json"))["paths"]["audit_dir"])' 2>/dev/null); [ -n "$AD" ] && for f in "$AD"/*.jsonl; do [ -f "$f" ] && [ ! -L "$f" ] && chattr -a "$f" 2>/dev/null; done
   systemctl disable --now agent-guard-summary.timer 2>/dev/null
   rm -f /etc/systemd/system/agent-guard-summary.service /etc/systemd/system/agent-guard-summary.timer /etc/sudoers.d/agent-guard
   for f in $SBIN_FILES; do rm -f /usr/local/sbin/$f; done

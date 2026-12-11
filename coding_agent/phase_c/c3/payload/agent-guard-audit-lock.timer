@@ -1,6 +1,7 @@
 [Unit]
-Description=agent-guard audit append-only lock (daily 23:50 and at boot)
+Description=agent-guard audit append-only lock (hourly, daily 23:50, and at boot)
 [Timer]
+OnCalendar=hourly
 OnCalendar=*-*-* 23:50:00
 OnBootSec=2min
 Persistent=true
