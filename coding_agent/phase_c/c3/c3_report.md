@@ -26,12 +26,18 @@
 - root 安裝後副作用：gateway 需用 `/usr/bin/python3` 執行 gate（無執行位元，且 venv 缺 PIL）；realclip 路徑改指 `HERE`（已重新 root 安裝）。
 - etckeeper.service 有一次 index.lock 競爭失敗，已清除重跑；asudo 與 etckeeper 定時任務同時動 /etc 時可能再發生。
 
+## 後續補完（同日）
+- **各 CLI 的 full profile token（首個主請求 prompt_tokens，full 減 coding）：** claude-local +379（13,624→14,003）、pi-local +128（3,799→3,927）、omp-local +2,181（11,446→13,627）、hermes-local +3,646（10,576→14,222）、opencode ±0（8,932，`opencode run` 不隨 agent 載入不同 MCP 工具集，此數字不代表實際 full 負擔）。MCP 工具描述全量約 7,776 tokens，claude-local 與 pi-local 明顯延遲載入工具描述，所以首請求增量很小。結果檔 `result_cli_tokens.json`。
+- **Hermes 英文 W2：** 本輪 W2 卡片由 Hermes bot 發出，內容皆為英文（"W2 approval request…"、"Valid for 5 minutes, allowed accounts only."、結尾 "✅ Approved (once)"／"❌ Denied"），Allow Once／Deny 按鈕標籤也是英文；以這些實際卡片作為回歸證據，沒有另外做 Hermes 自主觸發。
+- **`c2f_4d` 快捷鍵子項：** 已改成同時認 root STOP；修改後只通過語法檢查，沒有重跑，因為重跑會再次設 root STOP，需要 Justin 輸入密碼。
+- **`ws-watch`／`openclaw-safe-update`／`tool-factory`：** 不需要改寫。它們呼叫的是仍有 NOPASSWD 的專用指令（`ws-swap-recycle`、`agent-exec`），`sudo bash` 只出現在給 Justin 的提示文字；原先的擔心不成立。
+
 ## 未完成與限制
-1. 五個 CLI 的 full profile 逐一 token 量測只做了 MCP 工具描述合計；各 CLI 自帶工具的差異未量。
-2. 5f「Hermes 英文 W2」沒有單獨跑；本輪 W2 卡片皆為英文，僅作為間接證據。
-3. c2f_4d 的快捷鍵與 STOP 拒絕子項被舊測試的判讀卡住（它只看舊使用者旗標）；快捷鍵實際寫了 root STOP，所以功能正常，但該腳本需更新。
+1. opencode 的 token 量測無法反映 full profile 的實際負擔（見後續補完）。
+2. Hermes 英文 W2 只以實際卡片為證據，未另做 Hermes 自主觸發。
+3. `c2f_4d` 修改後未重跑（需要 Justin 的密碼）；快捷鍵功能本身已由 root STOP 的時間戳證實。
 4. 有 shell 的 agent 可繞過 gate 用原始工具；gate 的卡號／CVV 護欄只管 MCP 路徑。真正防線是 root 層。
 5. 同 uid 的 agent 若直接用 Discord bot token 改卡片，仍能偽造核准；建議把 token 移到 root 專用。
 6. shell 的 `rm` 無法轉垃圾桶（請用 `gio trash`）；審計檔無法防附加。
 7. policy 的任何修改都需要 Justin 的 sudo（檔案 `+i`）。`agent-guard-clear` 需要密碼，與原規格的 NOPASSWD 不同，是刻意設計。
-8. 仍存在的 NOPASSWD：agent-exec、openclaw-gateway 的 start/stop/restart、ai-power-set、qwen-service-control、ws-swap-recycle、rocm-smi；`ws-watch`、`openclaw-safe-update`、`tool-factory` 因 `sudo bash` 已移除，可能需要改寫成走 asudo。
+8. 仍存在的 NOPASSWD：agent-exec、openclaw-gateway 的 start/stop/restart、ai-power-set、qwen-service-control、ws-swap-recycle、rocm-smi；`ws-watch`、`openclaw-safe-update`、`tool-factory` 用的是這些專用規則，不受影響。

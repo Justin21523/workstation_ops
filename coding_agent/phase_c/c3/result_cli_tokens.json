@@ -1,0 +1,75 @@
+{
+ "claude-local": {
+  "coding": {
+   "rc": 0,
+   "first_request_prompt_tokens": 13624,
+   "requests": 1,
+   "seconds": 22.4
+  },
+  "full": {
+   "rc": 0,
+   "first_request_prompt_tokens": 14003,
+   "requests": 1,
+   "seconds": 11.0
+  },
+  "full_minus_coding": 379
+ },
+ "pi-local": {
+  "coding": {
+   "rc": 0,
+   "first_request_prompt_tokens": 3799,
+   "requests": 1,
+   "seconds": 10.0
+  },
+  "full": {
+   "rc": 0,
+   "first_request_prompt_tokens": 3927,
+   "requests": 1,
+   "seconds": 10.6
+  },
+  "full_minus_coding": 128
+ },
+ "omp-local": {
+  "coding": {
+   "rc": 0,
+   "first_request_prompt_tokens": 11446,
+   "requests": 1,
+   "seconds": 16.0
+  },
+  "full": {
+   "rc": 0,
+   "first_request_prompt_tokens": 13627,
+   "requests": 1,
+   "seconds": 16.2
+  },
+  "full_minus_coding": 2181
+ },
+ "hermes-local": {
+  "coding": {
+   "rc": 0,
+   "first_request_prompt_tokens": 10576,
+   "requests": 1,
+   "seconds": 16.1
+  },
+  "full": {
+   "rc": 0,
+   "first_request_prompt_tokens": 14222,
+   "requests": 1,
+   "seconds": 17.2
+  },
+  "full_minus_coding": 3646
+ },
+ "opencode": {
+  "coding": {
+   "rc": 0,
+   "main_request_prompt_tokens": 8932,
+   "requests": 2
+  },
+  "full": {
+   "rc": 0,
+   "main_request_prompt_tokens": 8932,
+   "requests": 2
+  },
+  "full_minus_coding": 0
+ }
+}

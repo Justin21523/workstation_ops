@@ -2,7 +2,9 @@
 import threading, random, glob, hashlib
 from c2r_common import *
 import uinput_key
-STATE = os.path.expanduser("~/.local/state/real-desktop"); STOP = STATE + "/STOP"; EVL = STATE + "/input_events.log"
+STATE = os.path.expanduser("~/.local/state/real-desktop"); STOP = STATE + "/STOP"; ROOT_STOP = "/var/lib/agent-guard/STOP";  # C3: the shortcut/agent-kill now write the ROOT flag first
+EVL = STATE + "/input_events.log"
+def stop_path(): return ROOT_STOP if os.path.exists(ROOT_STOP) else STOP
 KILL = "/mnt/c/ai_tools/real-desktop/real-desktop-kill"
 base = json.load(open(STATE + "/klipper_c2f_baseline.json"))
 out = {"baseline": base["dbus_sha"][:16], "trials": []}
@@ -44,13 +46,14 @@ def run_trial(kind, i):
     if kind == "shortcut":
         uinput_key.chord([125, 29, 42, 37])      # Meta+Ctrl+Shift+K
         for _ in range(100):
-            if os.path.exists(STOP): break
+            if os.path.exists(STOP) or os.path.exists(ROOT_STOP): break
             time.sleep(0.02)
         res = "shortcut"
     else:
         res = subprocess.run([KILL], capture_output=True, text=True).stdout.strip().replace("\n", " | ")
     time.sleep(1.5)
-    flag = float(open(STOP).read().split()[0]) if os.path.exists(STOP) else None
+    sp = stop_path(); flag = (float(open(sp).read().split()[0]) if os.path.exists(sp) else None)
+    if flag is None and os.path.exists(ROOT_STOP): flag = os.stat(ROOT_STOP).st_mtime
     th.join(timeout=30); stop_evt.set(); g.close()
     time.sleep(1.0)
     c1 = clip_all(); k1 = kl()
