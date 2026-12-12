@@ -1,0 +1,52 @@
+{
+  "milestone": "M17 P2-2",
+  "base_commit": "2280cda",
+  "timestamp": "2026-12-12T22:34:00+08:00",
+  "adapter_root": "/mnt/c/ai_tools/app-adapters",
+  "summary": {
+    "categories_covered": 10,
+    "apps_tested_including_unity": 11,
+    "passed_count": 10,
+    "blocked_or_unlicensed_count": 1,
+    "missing_optional_packages": [
+      "gamescope",
+      "vesktop",
+      "libreoffice-gtk3"
+    ],
+    "redline_violations": 0
+  },
+  "matrix": [
+    {"id": 1, "app": "Brave", "installed": true, "version": "155.1.97.56", "native_api": "PASS", "gui_fallback": "PASS (L2_rapidocr + L3_holo2-4b icon)", "duration_s": 5.84, "notes": "Closes C3 summary verification gap; isolated profile CDP + 1.7x Wayland sandbox"},
+    {"id": 2, "app": "Dolphin / KDE", "installed": true, "version": "25.12.3", "native_api": "PASS", "gui_fallback": "PASS (L2_rapidocr)", "duration_s": 6.56, "notes": "gio trash across /mnt/c -> /mnt/c/.Trash-1000; isolated HOME kwriteconfig6"},
+    {"id": 3, "app": "LibreOffice", "installed": true, "version": "26.2.7.3", "native_api": "PASS", "gui_fallback": "PASS (kf6 Wayland; gtk3 missing)", "duration_s": 6.6, "notes": "libvclplug_gtk3lo.so not installed; kf6 renders cleanly (std=92.43)"},
+    {"id": 4, "app": "VS Code", "installed": true, "version": "1.141.0", "native_api": "PASS", "gui_fallback": "PASS (L1_atspi)", "duration_s": 7.24, "notes": "--ozone-platform=wayland 1.7x crisp non-white render (white_pct=0.02)"},
+    {"id": 5, "app": "Blender", "installed": true, "version": "4.5.17 LTS", "native_api": "PASS", "gui_fallback": "N/A (headless sync + 2 CPU PNGs)", "duration_s": 1.15, "notes": ".before_edit.blend snapshot + bmesh manifold/volume QC + 2 angles"},
+    {"id": 6, "app": "Godot", "installed": true, "version": "4.7.2-stable", "native_api": "PASS", "gui_fallback": "N/A (godot_screenshot igpu-radeonsi)", "duration_s": 13.25, "notes": "godot_check(.uid) + godot_test + 2523-color 3D render"},
+    {"id": 6, "app": "Unity", "installed": true, "version": "6000.4.9f1", "native_api": "FAIL (no .ulf license, rc=198)", "gui_fallback": "N/A", "duration_s": 0.46, "notes": "Editor + CLI installed; awaits Justin Unity ID activation"},
+    {"id": 7, "app": "Three.js", "installed": true, "version": "three@0.187.0 + Node v24.18.0", "native_api": "PASS", "gui_fallback": "N/A (headless WebGL)", "duration_s": 1.82, "notes": "Offline localhost WebGL, 0 console/page errors, frame 31->58"},
+    {"id": 8, "app": "ComfyUI", "installed": true, "version": "0.47.1 (:8188)", "native_api": "PASS", "gui_fallback": "Prohibited by rule", "duration_s": 0.4, "notes": "Seed randomization + minimal API prompt executed; VRAM 283->283 MiB"},
+    {"id": 9, "app": "Kdenlive / MLT / FFmpeg", "installed": true, "version": "25.12.3 / melt 7.36.1 / ffmpeg 8.0.1", "native_api": "PASS", "gui_fallback": "PASS (Kdenlive 1.7x Wayland GUI)", "duration_s": 2.9, "notes": "MLT XML + melt + AMD iGPU VA-API H.264 4.0s QC (0 black/freeze)"},
+    {"id": 10, "app": "Discord (Safe)", "installed": true, "version": "Flatpak 1.0.174 (vesktop missing)", "native_api": "PASS", "gui_fallback": "PASS (L3 guard mock)", "duration_s": 6.44, "notes": "5500-char paginator (3 pages, <=1024 fields, fence close/reopen, parse=[])"}
+  ],
+  "witness": {
+    "video_path": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/witness/p22_apps_1080p15_fmp4.mp4",
+    "sha256": "4432f04b537fdd683021839fedabb4ab62a8573ba9ac64badb6267ae5381c0e6",
+    "mirror_dir": "/mnt/backup6tb/m17_witness_p22_20261212_223255",
+    "mirror_sha256_ok": true,
+    "vram_baseline_mib": 283,
+    "vram_peak_mib": 5483,
+    "vram_after_exit_mib": 283,
+    "idle_exit_elapsed_s": 27.6,
+    "mem_avail_min_gib": 38.51,
+    "nv_encodersessions_during_rec": "0, 0",
+    "igpu_drm_pdev": "0000:7c:00.0"
+  },
+  "theme_guard": {
+    "ok": true,
+    "changed_files": [],
+    "fcitx5_alive": true,
+    "fcitx5_pid": "5875",
+    "win_count_before": 9,
+    "win_count_after": 9
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "step": 2,
+  "results": [
+    {
+      "app": "blender",
+      "task": "headless_sync_snapshot_bmesh_2angles_cpu",
+      "mode": "native_api",
+      "passed": true,
+      "duration_s": 1.15,
+      "details": {
+        "blender_version": "4.5.17 LTS",
+        "snapshot_saved": true,
+        "bmesh": {
+          "HeroCube": {
+            "verts": 8,
+            "edges": 12,
+            "faces": 6,
+            "non_manifold_edges": 0,
+            "signed_volume": 8.0,
+            "normals_outward": true
+          },
+          "HeroSphere": {
+            "verts": 362,
+            "edges": 744,
+            "faces": 384,
+            "non_manifold_edges": 0,
+            "signed_volume": 4.1013,
+            "normals_outward": true
+          }
+        },
+        "angle1": {
+          "size": [
+            640,
+            360
+          ],
+          "std": 34.97,
+          "unique_colors": 10197,
+          "valid": true
+        },
+        "angle2": {
+          "size": [
+            640,
+            360
+          ],
+          "std": 53.72,
+          "unique_colors": 19428,
+          "valid": true
+        },
+        "shots": [
+          "/tmp/p22_step2/blender/blender_angle1.png",
+          "/tmp/p22_step2/blender/blender_angle2.png"
+        ]
+      },
+      "error": ""
+    },
+    {
+      "app": "godot",
+      "task": "mcp_godot_check_uid_test_screenshot",
+      "mode": "native_api",
+      "passed": true,
+      "duration_s": 13.25,
+      "details": {
+        "godot_version": "4.7.2-stable",
+        "generated_uids": {},
+        "check_ok": true,
+        "test_ok": true,
+        "tests": [
+          {
+            "name": "scene_load_and_nodes",
+            "result": "PASS"
+          }
+        ],
+        "screenshot_status": "done",
+        "verdict": "PASS",
+        "renderer": {
+          "mode": "igpu-radeonsi",
+          "adapter": "AMD Ryzen 9 9950X 16-Core Processor (radeonsi, raphael_mendocino, ACO, DRM 3.64, 7.0.0-42-generic)",
+          "vendor": "AMD",
+          "api": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1"
+        },
+        "shot_colors": 2523,
+        "shot_valid": true
+      },
+      "error": ""
+    },
+    {
+      "app": "unity",
+      "task": "editor_6000_4_9f1_batchmode_probe",
+      "mode": "native_api",
+      "passed": false,
+      "duration_s": 0.46,
+      "details": {
+        "installed": true,
+        "editor_bin": "/home/justin/Unity/Hub/Editor/6000.4.9f1/Editor/Unity",
+        "editor_version": "6000.4.9f1",
+        "unity_cli": "1.0.0-beta.12",
+        "unityhub": "/usr/bin/unityhub",
+        "license_ulf_count": 0,
+        "batchmode_rc": 198,
+        "batchmode_tail": "g::Module] Licensing is initialized (took 0.10s).\n[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)\n[Licensing::Module] Error: 'com.unity.editor.headless' was not found.\n[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)\nNo valid Unity Editor license found. Please activate your license.",
+        "note": "Editor 6000.4.9f1 installed; no .ulf license active so batchmode exits non-zero awaiting Unity ID activation"
+      },
+      "error": "Unity Editor installed (6000.4.9f1) but batchmode rc=198 (no .ulf license)"
+    },
+    {
+      "app": "threejs",
+      "task": "webgl_offline_state_progression_plus_screenshot",
+      "mode": "native_api",
+      "passed": true,
+      "duration_s": 1.82,
+      "details": {
+        "st1": {
+          "frame": 31,
+          "cube_rot_y": 1.86,
+          "sphere_y": 0.0208,
+          "renderer": "WebGLRenderer"
+        },
+        "st2": {
+          "frame": 58,
+          "cube_rot_y": 3.48,
+          "sphere_y": -0.2323,
+          "renderer": "WebGLRenderer"
+        },
+        "console_errors": [],
+        "page_errors": [],
+        "unique_colors": 1726,
+        "img_std": 27.61,
+        "progressed": true,
+        "screenshot": "/tmp/p22_step2/threejs/threejs_webgl.png"
+      },
+      "error": ""
+    }
+  ]
+}

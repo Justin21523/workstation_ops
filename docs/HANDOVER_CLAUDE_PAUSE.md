@@ -222,3 +222,14 @@
   - **步驟 3（模型入庫＋短命 Worker）**：兩款 Apache-2.0 GGUF 已入庫 `/mnt/c/ai_models/vision/grounding/{holo2-4b,ui-venus-2-9b}/q4-k-m/`；`grounder_worker.py` 走 CUDA `llama-server`（`:8084`、`--no-mmap`、停用 Thinking）、`gpu-lease INTERACTIVE` 與 25 秒看門狗。
   - **步驟 4（盲測勝出＋驗收 B＋四層整合）**：`Holo2-4B` 以 20/20（100%、均 `627.83 ms`）勝出 `UI-Venus-2-9B`（15/20）並整合至 `gui_locate.py`（全走 `coordmap.py`）；驗收 B 5/5 命中、VRAM 100% 歸還（`283 → 5483 → 283 MiB`）、iGPU fMP4 見證鏡像 `/mnt/backup6tb/m17_witness_p21_20261212_215006/`。
   - **交付物**：`coding_agent/m17/p21/{p21_report.md,result_p21.json,witness_p21.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p21.md`。
+
+---
+
+## M17 P2-2（2026-12-12）：10 大 App 覆蓋實戰與可重用 Adapter 層（自 `2280cda` 接續）
+- **已完成（0 紅線違規）**：
+  - **步驟 0（盤點＋骨架）**：完成 11+ 本地軟體盤點（`inventory.json`），建置 `/mnt/c/ai_tools/app-adapters/`（`base.py`, `registry.json` 與各 adapter）；盤點缺項為 `gamescope`、`vesktop`、`libreoffice-gtk3`。
+  - **步驟 1（Apps 1–4 生產力）**：Brave（CDP 事實比對補齊 C3＋表單＋視覺點擊）、Dolphin/KDE（`/mnt/c/.Trash-1000` `gio trash`＋隔離 `kwriteconfig6`＋1.7x GUI）、LibreOffice（`pyuno` Calc `SUM=800`/Writer PDF＋`kf6` Wayland GUI）、VS Code（`1.141.0` CLI＋Wayland 1.7x）全部通過。
+  - **步驟 2（Apps 5–7 3D/引擎/WebGL）**：Blender 4.5.17（`.before_edit.blend` 快照＋`bmesh` QC＋2 CPU 算圖）、Godot 4.7.2（`game` MCP check/test/screenshot `igpu-radeonsi` `2523` 色）、Three.js（離線 `0.187.0` headless WebGL `0` console error）皆 PASS；Unity `6000.4.9f1` 因本機無 `.ulf` 授權檔（`-batchmode` `rc=198`）誠實記錄等待授權。
+  - **步驟 3（Apps 8–10 生圖/剪輯/通訊）**：ComfyUI 0.47.1（Seed 單測＋最小 API 測試）、Kdenlive 25.12.3/melt 7.36.1（MLT XML＋iGPU VA-API `renderD129` 算圖 QC `0 black/freeze`＋GUI）、Discord（5,500 字 3 頁分頁器＋`parse=[]`＋L3 敏感欄防護＋雙服務 untouched）全部通過。
+  - **步驟 4（iGPU 見證錄影與 5080 歸還）**：`varenderD129h264enc` 1080p 15fps fMP4（`34.67s`、`104` moof）錄製完成並鏡像至 `/mnt/backup6tb/m17_witness_p22_20261212_223255/`（`sha256sum -c OK`）；見證 `Holo2-4B` 點擊 SVG 無字星號鈕並於 27.6s 自動歸還 VRAM（`283 → 5483 → 283 MiB`）、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875` 存活、實體視窗 `9 → 9`。
+  - **交付物**：`coding_agent/m17/p22/{p22_report.md,result_p22.json,witness_p22.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p22.md`（以及選擇性安裝 `gamescope`/`vesktop`/`libreoffice-gtk3` 與啟用 Unity `.ulf` 授權）。

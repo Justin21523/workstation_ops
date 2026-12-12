@@ -1,0 +1,98 @@
+{
+  "vram_baseline_mib": 283,
+  "vram_peak_mib": 5483,
+  "vram_after_exit_mib": 283,
+  "vram_delta_after_exit_mib": 0,
+  "vram_returned_100pct": true,
+  "idle_exit_elapsed_s": 27.6,
+  "mem_avail_min_gib": 38.51,
+  "holo2_4b_locate": {
+    "ok": true,
+    "model": "holo2-4b",
+    "used_zoom": false,
+    "crop_rect_img": null,
+    "img_x": 612.19,
+    "img_y": 687.61,
+    "logical_x": 612.19,
+    "logical_y": 687.61,
+    "click_x": 612,
+    "click_y": 688,
+    "pass1_ms": 937.61,
+    "pass2_ms": 0.0,
+    "total_ms": 937.61,
+    "pass1_raw": "{\"x\":271,\"y\":541,\"confidence\":\"high\"}",
+    "pass2_raw": null,
+    "peak_vram_mib": 5483,
+    "mem_available_gib": 39.07,
+    "cold_start": true,
+    "cold_start_s": 1.05,
+    "layer": "L3_holo2-4b",
+    "wall_ms": 2208.15
+  },
+  "brave_star_badge_clicked": true,
+  "igpu_fdinfo": {
+    "pid": 312731,
+    "drm_fdinfo": [
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "96530438 ns"
+      },
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "96530438 ns"
+      },
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "96530438 ns"
+      }
+    ]
+  },
+  "nv_encodersessions_before": "0, 0",
+  "nv_encodersessions_after": "0, 0",
+  "video_path": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/witness/p22_apps_1080p15_fmp4.mp4",
+  "video_probe": {
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1"
+        }
+      ],
+      "format": {
+        "duration": "34.666667",
+        "size": "24742368"
+      }
+    },
+    "decodable": true,
+    "decode_err": "",
+    "moof_boxes": 104
+  },
+  "mirror_dir": "/mnt/backup6tb/m17_witness_p22_20261212_223255",
+  "mirror_sha256_check": "p22_apps_1080p15_fmp4.mp4: OK\np22_kdenlive_rendered.mp4: OK",
+  "mirror_sha256_ok": true,
+  "theme_guard": {
+    "ok": true,
+    "changed_files": [],
+    "fcitx5_alive": true,
+    "fcitx5_pid": "5875",
+    "win_count_before": 9,
+    "win_count_after": 9,
+    "hashes": {
+      "/home/justin/.config/kdeglobals": "5e7ef7bfdc5989d1b49d37d956681dc8dbd61f28529e1509077be1e7b2c4c59d",
+      "/home/justin/.config/katerc": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+      "/home/justin/.config/kwinrc": "4a7c63919a21f3c7c5c420b709e7ee454dfcd198282388f2166323454b224d17",
+      "/home/justin/.config/kwinoutputconfig.json": "11ecfe603a1af018e5246381100b736f89f1e8d6c24a487ff56f7a197c5bf43d",
+      "/home/justin/.config/kcminputrc": "0b6eeb4352193038f1a416bcecd7103564c7e91e09d3fc477dc850494dbf2bdc",
+      "/home/justin/.config/kglobalshortcutsrc": "6d71a22e8c1ed45c6bdc6071db1e6db6b2535e6d1fa7101f69d73403028ed757",
+      "/home/justin/.config/fontconfig/fonts.conf": "807eac0df07dc82c9876378e3e2699f298136c569ddaaf2adf1e84049fb5b3d5"
+    }
+  }
+}

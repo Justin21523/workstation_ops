@@ -1,0 +1,102 @@
+{
+  "step": 3,
+  "results": [
+    {
+      "app": "comfyui",
+      "task": "system_stats_seed_unit_plus_minimal_api_prompt",
+      "mode": "native_api",
+      "passed": true,
+      "duration_s": 0.4,
+      "details": {
+        "comfyui_version": "0.47.1",
+        "seed_randomization_ok": true,
+        "queue_idle": true,
+        "live_submitted": true,
+        "prompt_id": "c450d272-dc14-43a8-b816-73f43632d65a",
+        "exec_ok": true,
+        "generated_cleaned": [
+          "p22_comfy_smoke_00002_.png"
+        ],
+        "vram_before_mib": 283,
+        "vram_after_mib": 283
+      },
+      "error": ""
+    },
+    {
+      "app": "kdenlive",
+      "task": "mlt_xml_melt7_vaapi_qc_plus_gui_load",
+      "mode": "hybrid",
+      "passed": true,
+      "duration_s": 2.9,
+      "details": {
+        "xml_valid": true,
+        "melt_version": "7.36.1",
+        "melt_render_ok": true,
+        "vaapi_igpu_encode_ok": true,
+        "qc": {
+          "ffprobe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "h264",
+                "width": 1280,
+                "height": 720,
+                "nb_frames": "100"
+              }
+            ],
+            "format": {
+              "duration": "4.000000",
+              "size": "25722"
+            }
+          },
+          "duration_s": 4.0,
+          "blackdetect_events": 0,
+          "freezedetect_events": 0,
+          "decodable": true
+        },
+        "kdenlive_gui_loaded": true,
+        "screenshot": "/tmp/p22_step3/kdenlive/p22_kdenlive_gui.png",
+        "mp4_path": "/tmp/p22_step3/kdenlive/p22_kdenlive_rendered.mp4"
+      },
+      "error": ""
+    },
+    {
+      "app": "discord",
+      "task": "safe_paginator_5500chars_plus_l3_guard_sandbox",
+      "mode": "hybrid",
+      "passed": true,
+      "duration_s": 6.44,
+      "details": {
+        "pages_count": 3,
+        "pages_ok": true,
+        "fields_ok": true,
+        "services_untouched_active": true,
+        "l3_sensitive_untouched": true,
+        "safe_gui_click": [
+          1003,
+          718
+        ],
+        "screenshot": "/tmp/p22_step3/discord/p22_discord_l3_mock.png"
+      },
+      "error": ""
+    }
+  ],
+  "theme_guard": {
+    "ok": true,
+    "changed_files": [],
+    "fcitx5_alive": true,
+    "fcitx5_pid": "5875",
+    "win_count_before": 9,
+    "win_count_after": 9,
+    "hashes": {
+      "/home/justin/.config/kdeglobals": "5e7ef7bfdc5989d1b49d37d956681dc8dbd61f28529e1509077be1e7b2c4c59d",
+      "/home/justin/.config/katerc": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+      "/home/justin/.config/kwinrc": "4a7c63919a21f3c7c5c420b709e7ee454dfcd198282388f2166323454b224d17",
+      "/home/justin/.config/kwinoutputconfig.json": "11ecfe603a1af018e5246381100b736f89f1e8d6c24a487ff56f7a197c5bf43d",
+      "/home/justin/.config/kcminputrc": "0b6eeb4352193038f1a416bcecd7103564c7e91e09d3fc477dc850494dbf2bdc",
+      "/home/justin/.config/kglobalshortcutsrc": "6d71a22e8c1ed45c6bdc6071db1e6db6b2535e6d1fa7101f69d73403028ed757",
+      "/home/justin/.config/fontconfig/fonts.conf": "807eac0df07dc82c9876378e3e2699f298136c569ddaaf2adf1e84049fb5b3d5"
+    }
+  }
+}

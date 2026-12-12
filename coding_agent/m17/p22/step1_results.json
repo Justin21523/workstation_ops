@@ -1,0 +1,125 @@
+{
+  "step": 1,
+  "results": [
+    {
+      "app": "brave",
+      "task": "cdp_summary_form_plus_gui_locate_click",
+      "mode": "hybrid",
+      "passed": true,
+      "duration_s": 5.84,
+      "details": {
+        "facts_match": true,
+        "form_ok": true,
+        "form_result": "FORM_SUBMITTED:工作站雙卡驗證通過",
+        "gui_locate_layer": "L2_rapidocr",
+        "gui_click": [
+          656,
+          817
+        ],
+        "gui_click_status": "CLICKED_VIA_GUI",
+        "screenshot": "/tmp/p22_step1/p22_brave_gui.png"
+      },
+      "error": ""
+    },
+    {
+      "app": "dolphin",
+      "task": "cli_classify_trash_kwriteconfig6_plus_sandbox_gui",
+      "mode": "hybrid",
+      "passed": true,
+      "duration_s": 6.56,
+      "details": {
+        "classified_ok": true,
+        "gio_trash_verified": true,
+        "kwriteconfig6_isolated_ok": true,
+        "gui_locate_layer": "L2_rapidocr",
+        "gui_click": [
+          1052,
+          531
+        ],
+        "theme_guard": {
+          "ok": true,
+          "changed_files": [],
+          "fcitx5_alive": true,
+          "fcitx5_pid": "5875",
+          "win_count_before": 9,
+          "win_count_after": 9,
+          "hashes": {
+            "/home/justin/.config/kdeglobals": "5e7ef7bfdc5989d1b49d37d956681dc8dbd61f28529e1509077be1e7b2c4c59d",
+            "/home/justin/.config/katerc": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+            "/home/justin/.config/kwinrc": "4a7c63919a21f3c7c5c420b709e7ee454dfcd198282388f2166323454b224d17",
+            "/home/justin/.config/kwinoutputconfig.json": "11ecfe603a1af018e5246381100b736f89f1e8d6c24a487ff56f7a197c5bf43d",
+            "/home/justin/.config/kcminputrc": "0b6eeb4352193038f1a416bcecd7103564c7e91e09d3fc477dc850494dbf2bdc",
+            "/home/justin/.config/kglobalshortcutsrc": "6d71a22e8c1ed45c6bdc6071db1e6db6b2535e6d1fa7101f69d73403028ed757",
+            "/home/justin/.config/fontconfig/fonts.conf": "807eac0df07dc82c9876378e3e2699f298136c569ddaaf2adf1e84049fb5b3d5"
+          }
+        },
+        "screenshot": "/tmp/p22_step1/p22_dolphin_gui.png"
+      },
+      "error": ""
+    },
+    {
+      "app": "libreoffice",
+      "task": "pyuno_calc_writer_pdf_plus_wayland_kf6_gui",
+      "mode": "hybrid",
+      "passed": true,
+      "duration_s": 6.6,
+      "details": {
+        "pyuno_calc_sum": 800.0,
+        "pdftotext_calc_ok": true,
+        "pdftotext_writer_ok": true,
+        "gtk3_vcl_installed": false,
+        "gtk3_note": "libvclplug_gtk3lo.so not installed (falls back to gen/X11, fails in X11-less Wayland sandbox); kf6 renders natively on Wayland",
+        "kf6_render_stats": {
+          "mean_luma": 199.64,
+          "white_pct": 69.34,
+          "std": 92.43
+        },
+        "gui_locate_layer": "L2_rapidocr",
+        "gui_click": [
+          204,
+          304
+        ],
+        "screenshot": "/tmp/p22_step1/p22_lo_kf6.png"
+      },
+      "error": ""
+    },
+    {
+      "app": "vscode",
+      "task": "cli_unittest_plus_wayland_1_7x_gui",
+      "mode": "hybrid",
+      "passed": true,
+      "duration_s": 7.24,
+      "details": {
+        "code_version": "1.141.0",
+        "cli_unittest_ok": true,
+        "gui_app_used": "vscode",
+        "img_std": 16.12,
+        "white_pct": 0.02,
+        "gui_locate_layer": "L1_atspi",
+        "gui_click": [
+          1129,
+          646
+        ],
+        "screenshot": "/tmp/p22_step1/p22_vscode_gui.png"
+      },
+      "error": ""
+    }
+  ],
+  "theme_guard": {
+    "ok": true,
+    "changed_files": [],
+    "fcitx5_alive": true,
+    "fcitx5_pid": "5875",
+    "win_count_before": 9,
+    "win_count_after": 9,
+    "hashes": {
+      "/home/justin/.config/kdeglobals": "5e7ef7bfdc5989d1b49d37d956681dc8dbd61f28529e1509077be1e7b2c4c59d",
+      "/home/justin/.config/katerc": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+      "/home/justin/.config/kwinrc": "4a7c63919a21f3c7c5c420b709e7ee454dfcd198282388f2166323454b224d17",
+      "/home/justin/.config/kwinoutputconfig.json": "11ecfe603a1af018e5246381100b736f89f1e8d6c24a487ff56f7a197c5bf43d",
+      "/home/justin/.config/kcminputrc": "0b6eeb4352193038f1a416bcecd7103564c7e91e09d3fc477dc850494dbf2bdc",
+      "/home/justin/.config/kglobalshortcutsrc": "6d71a22e8c1ed45c6bdc6071db1e6db6b2535e6d1fa7101f69d73403028ed757",
+      "/home/justin/.config/fontconfig/fonts.conf": "807eac0df07dc82c9876378e3e2699f298136c569ddaaf2adf1e84049fb5b3d5"
+    }
+  }
+}
