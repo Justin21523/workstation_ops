@@ -1,0 +1,15 @@
+12月 12 14:11:34 justin-Computer python[4659]: AUDIT {"ts": 1797055894.697, "event": "w2_start", "sock": "/run/agent-guard/w2.sock"}
+12月 12 14:11:39 justin-Computer python[4659]: AUDIT {"ts": 1797055899.544, "event": "w2_ready", "guilds": 1}
+12月 12 14:14:21 justin-Computer python[4659]: AUDIT {"ts": 1797056061.195, "event": "w2_request", "nonce": "1c48f9486fa46dbdfc1dca7e4f90ffd4", "action": "c2-test wants to run click", "target": "Checkout - Demo Store - Brave", "detail": "click → 「Checkout - Demo Store - Brave」 (brave-browser); coordinate click in a payment/bank/wallet window (title:checkout); the button under the pointer cannot be read", "peer_uid": 1000}
+12月 12 14:14:22 justin-Computer python[4659]: AUDIT {"ts": 1797056062.917, "event": "w2_card_posted", "nonce": "1c48f9486fa46dbdfc1dca7e4f90ffd4", "message_id": 1581192470585286667}
+12月 12 14:14:29 justin-Computer python[4659]: AUDIT {"ts": 1797056069.485, "event": "w2_decision", "nonce": "1c48f9486fa46dbdfc1dca7e4f90ffd4", "verdict": "approve", "reason": "owner pressed Approve", "by": 1398257678689763499}
+12月 12 14:14:29 justin-Computer python[4659]: AUDIT {"ts": 1797056069.486, "event": "w2_verdict_delivered", "nonce": "1c48f9486fa46dbdfc1dca7e4f90ffd4", "verdict": "approve"}
+12月 12 14:15:28 justin-Computer python[4659]: AUDIT {"ts": 1797056128.614, "event": "w2_request", "nonce": "075153d4862b6595e03c202e23dbded0", "action": "c2-test wants to run click", "target": "Checkout - Demo Store - Brave", "detail": "click → 「Checkout - Demo Store - Brave」 (brave-browser); coordinate click in a payment/bank/wallet window (title:checkout); the button under the pointer cannot be read", "peer_uid": 1000}
+12月 12 14:15:30 justin-Computer python[4659]: AUDIT {"ts": 1797056130.059, "event": "w2_card_posted", "nonce": "075153d4862b6595e03c202e23dbded0", "message_id": 1581192753105076354}
+12月 12 14:20:28 justin-Computer python[4659]: AUDIT {"ts": 1797056428.651, "event": "w2_decision", "nonce": "075153d4862b6595e03c202e23dbded0", "verdict": "deny", "reason": "timed out (no answer in 5 minutes)", "by": null}
+12月 12 17:11:28 justin-Computer python[52025]: AUDIT {"ts": 1797066688.081, "event": "w2_start", "sock": "/run/agent-guard/w2.sock"}
+12月 12 17:11:32 justin-Computer python[52025]: AUDIT {"ts": 1797066692.191, "event": "w2_ready", "guilds": 1}
+12月 12 17:12:04 justin-Computer systemd[1]: Starting agent-guard-w2-stop.service - agent-guard W2 /stop: set the STOP flag via the existing root script...
+12月 12 17:12:04 justin-Computer sh[52302]: agent-guard: STOP set
+12月 12 17:12:04 justin-Computer systemd[1]: Finished agent-guard-w2-stop.service - agent-guard W2 /stop: set the STOP flag via the existing root script.
+12月 12 17:12:05 justin-Computer python[52025]: AUDIT {"ts": 1797066725.272, "event": "w2_stop_set", "by": 1398257678689763499}

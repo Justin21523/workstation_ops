@@ -1,0 +1,22 @@
+{
+ "rounds": [
+  {
+   "expect": "deny",
+   "elapsed_s": 12.9,
+   "ok": false,
+   "text": "DENIED: not approved (owner pressed Deny): not executed",
+   "titles_after": [
+    "Checkout - Demo Store - Brave"
+   ]
+  },
+  {
+   "expect": "approve",
+   "elapsed_s": 13.2,
+   "ok": false,
+   "text": "DENIED: backend refused: {\"action\":\"click\",\"implemented\":true,\"message\":\"Input was not sent because the remote desktop portal could not start; input was not replayed through ydotool: RemoteDesktop CreateSession call failed: org.freedesktop.DBus.Error.AccessDenied: Portal operation not allowed: Unable to open /proc/1671065/r",
+   "titles_after": [
+    "Checkout - Demo Store - Brave"
+   ]
+  }
+ ]
+}

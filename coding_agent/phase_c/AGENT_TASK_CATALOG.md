@@ -63,7 +63,14 @@
 
 ## 七、C3 之後：L3 與硬擋清單（取代舊的「刻意不開」）
 通路已全開：實體桌面可開任何 App（含 konsole 等 shell、已登入的 Brave），鍵盤原始輸入可用；agent 可透過 `asudo` 以 root 自行處理系統改善。核准與阻擋只剩下面兩張表。
-**L3（需 Justin 在 Discord 按 Allow Once）：** 付款、輸入卡號後的送出、金融轉帳送出、輸入帳號密碼等憑證。
+**L3（需 Justin 在 Discord `#approvals` 按 Approve）：** 付款、輸入卡號後的送出、金融轉帳送出、輸入帳號密碼等憑證。
+
+**W2 審批流程（M17 P1-4，取代舊的 Hermes 卡片讀回）：**
+1. `real_gate` 產生 nonce，經 `/run/agent-guard/w2.sock` 向 `agent-guard-w2.service`（帳號 `agw2`，程式與 venv 由 root 擁有）送出請求；用 `SO_PEERCRED` 確認對方 uid 是 `agw2`。
+2. daemon 在 `#approvals` 貼英文卡片（Approve／Deny、5 分鐘倒數、nonce）；只接受 Justin 的點擊，同一個 nonce 的 Approve 只回傳一次。
+3. 按 Deny、逾時、daemon 沒開、socket 不對、回覆格式錯誤，一律不執行（fail-closed）。其他 bot 貼的「Approved」訊息、agent 自己寫的檔案或假 socket 都不會被讀取。
+4. 手機緊急停止：`/stop` → root 的 path unit 呼叫 `agent-guard-stop`；解除只能在電腦前用 `agent-guard-clear`（要密碼）。
+5. 稽核：journald 與 `agent_audit/w2_YYYYMMDD.jsonl`（`chattr +a`）。
 **永遠硬擋（無法核准）：**
 - 卡號（Luhn 通過的 13–19 位，含拆開多次輸入）與 CVV/CVC；密碼管理器視窗；Klipper 的任何寫入（複製／剪下也算）。
 - 往正在等密碼的終端機輸入任何鍵（sudo、su、ssh、passwd、gpg 等）。

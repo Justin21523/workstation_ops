@@ -1,0 +1,22 @@
+{
+ "rounds": [
+  {
+   "expect": "deny",
+   "elapsed_s": 13.2,
+   "ok": false,
+   "text": "DENIED: backend refused: {\"action\":\"click\",\"implemented\":true,\"message\":\"Input was not sent because the remote desktop portal could not start; input was not replayed through ydotool: RemoteDesktop Cre",
+   "titles_after": [
+    "Checkout - Demo Store - Brave"
+   ]
+  },
+  {
+   "expect": "approve",
+   "elapsed_s": 6.4,
+   "ok": false,
+   "text": "DENIED: backend refused: {\"action\":\"click\",\"implemented\":true,\"message\":\"Input was not sent because the remote desktop portal could not start; input was not replayed through ydotool: RemoteDesktop Cre",
+   "titles_after": [
+    "Checkout - Demo Store - Brave"
+   ]
+  }
+ ]
+}

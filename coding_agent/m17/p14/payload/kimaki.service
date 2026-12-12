@@ -1,0 +1,13 @@
+[Unit]
+Description=Kimaki (Discord -> opencode 2.x) inside bubblewrap, one test worktree only (M17 P1-4)
+After=network-online.target mcp-gateway.service
+
+[Service]
+EnvironmentFile=%h/.config/kimaki/kimaki.env
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/mnt/c/ai_tools/kimaki/run-kimaki.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

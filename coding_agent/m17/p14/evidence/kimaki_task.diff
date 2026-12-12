@@ -1,0 +1,39 @@
+diff --git a/shop/cart.py b/shop/cart.py
+index aea31eb..66dfa82 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -6,13 +6,30 @@ def subtotal(items):
+     return round(sum(p * q for p, q in items), 2)
+ 
+ 
++def item_count(items):
++    """Total quantity of all items. items: list of [unit_price, quantity]."""
++    return sum(q for _, q in items)
++
++
+ def apply_discount(amount, percent):
+     return amount * (1 - percent / 100.0)
+ 
+ 
+ def cart_total(items, discount_percent=0):
+     """Discounted subtotal (shipping not included)."""
+-    total = apply_discount(subtotal(items), discount_percent)
+-    if discount_percent:
+-        total = apply_discount(total, discount_percent)      # coupon handling
+-    return round(total, 2)
++    return round(apply_discount(subtotal(items), discount_percent), 2)
++
++
++FREE_SHIPPING_THRESHOLD = 50.00
++FLAT_SHIPPING_FEE = 5.99
++
++
++def shipping_fee(discounted_amount):
++    """Free shipping at or above FREE_SHIPPING_THRESHOLD, else a flat fee."""
++    return 0.0 if discounted_amount >= FREE_SHIPPING_THRESHOLD else FLAT_SHIPPING_FEE
++
++
++def checkout_total(items, discount_percent=0):
++    """Cart total plus shipping, based on the discounted amount."""
++    total = cart_total(items, discount_percent)
++    return round(total + shipping_fee(total), 2)

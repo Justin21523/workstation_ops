@@ -1,0 +1,9 @@
+[Unit]
+Description=agent-guard W2 /stop request (agw2 drops a file; root runs agent-guard-stop; clearing stays password-only)
+
+[Path]
+PathExists=/run/agent-guard/stop.req
+Unit=agent-guard-w2-stop.service
+
+[Install]
+WantedBy=multi-user.target

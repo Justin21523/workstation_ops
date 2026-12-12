@@ -1,0 +1,12 @@
+# P1-4 3d: simulated clicks against the INSTALLED w2d.py/w2_client.py (same sha256 as payload), 2026-12-12T14:19:40+08:00
+test_w2_installed.py::T::test_audit_written PASSED [ 10%]
+test_w2_installed.py::T::test_click_unknown_nonce PASSED [ 20%]
+test_w2_installed.py::T::test_client_wait_timeout_is_deny_and_card_survives PASSED [ 30%]
+test_w2_installed.py::T::test_fake_daemon_replying_approve_with_wrong_peer_dir PASSED [ 40%]
+test_w2_installed.py::T::test_no_socket_and_bad_nonce PASSED [ 50%]
+test_w2_installed.py::T::test_nonce_reuse_for_other_action PASSED [ 60%]
+test_w2_installed.py::T::test_other_user_click_ignored_then_owner_deny PASSED [ 70%]
+test_w2_installed.py::T::test_owner_approve_then_replay_refused PASSED [ 80%]
+test_w2_installed.py::T::test_timeout_is_deny PASSED [ 90%]
+test_w2_installed.py::T::test_wrong_server_uid_is_deny PASSED [100%]
+============================== 10 passed in 3.56s ==============================

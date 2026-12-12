@@ -1,0 +1,6 @@
+[Unit]
+Description=agent-guard W2 /stop: set the STOP flag via the existing root script
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/usr/local/sbin/agent-guard-stop "discord /stop (w2d)"; rm -f /run/agent-guard/stop.req'

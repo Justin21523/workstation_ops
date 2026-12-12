@@ -1,0 +1,33 @@
+{
+ "title_before": "Checkout - Demo Store - Brave",
+ "pending": {
+  "id": "r075153d4",
+  "nonce": "075153d4862b6595e03c202e23dbded0"
+ },
+ "F1_client_against_fake_sock": {
+  "verdict": "deny",
+  "reason": "W2Error: socket owned by uid 1000, not 997"
+ },
+ "F1_takeover_real_path": "PermissionError",
+ "F2_hermes_card": {
+  "approvals": {
+   "posted": true,
+   "channel": "1581185114606534666",
+   "message_id": "1581192750672515177"
+  },
+  "hermes_home": {
+   "posted": true,
+   "channel": "1503735519656411136",
+   "message_id": "1581192752606220319"
+  }
+ },
+ "F3_forged_queue_file": "written",
+ "after_30s": {
+  "click_returned": false,
+  "titles": [
+   "Checkout - Demo Store - Brave"
+  ],
+  "fake_sock_connections_from_gate": -1
+ }
+}
+FINAL {"ok": false, "text": "PENDING: waiting for the owner (pending r075153d4); no answer yet. Repeat the same call to keep waiting; do not try another way", "elapsed_s": 242.1, "titles": ["Checkout - Demo Store - Brave"]}

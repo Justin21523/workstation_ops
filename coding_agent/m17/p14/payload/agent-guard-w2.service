@@ -1,0 +1,37 @@
+[Unit]
+Description=agent-guard W2 approval bot (M17 P1-4; Discord gateway client + Unix socket, no listening TCP port)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agw2
+Group=agw2-clients
+SupplementaryGroups=agent
+EnvironmentFile=/etc/agent-guard/w2_bot.env
+ExecStart=/usr/local/lib/agent-guard/w2/venv/bin/python -I /usr/local/lib/agent-guard/w2/w2d.py
+Restart=on-failure
+RestartSec=5
+# /run/agent-guard is owned by agw2 and holds w2.sock (0660 agw2:agw2-clients) and the /stop request file
+RuntimeDirectory=agent-guard
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+# only the audit directory (append w2_*.jsonl) and the screenshot hand-over directory are writable; /var/lib/agent-guard (the STOP flag) is NOT
+ReadWritePaths=/mnt/c/ai_projects/agent_audit /var/lib/agent-guard-w2
+ReadOnlyPaths=/var/lib/agent-guard
+
+[Install]
+WantedBy=multi-user.target

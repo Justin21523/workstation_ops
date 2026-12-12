@@ -1,0 +1,279 @@
+--- /usr/local/lib/agent-guard/real_gate.py	2026-12-11 17:43:42.421356286 +0800
++++ real_gate_new.py	2026-12-12 13:51:15.189772215 +0800
+@@ -9,6 +9,8 @@
+ C3: arbitrary apps and terminals are allowed; hard blocks (card numbers, CVV, password managers, Klipper, password prompts) and L3 (payment submits, credential fields) come from /etc/agent-guard/policy.json.
+ """
+ import base64, hashlib, io, json, os, re, secrets, shlex, signal, subprocess, sys, threading, time, urllib.request, urllib.error
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import coordmap          # M17 P1-4 (D2 proposal): root-owned copy in /usr/local/lib/agent-guard/, the single image/logical/capture converter
+ 
+ HERE = "/mnt/c/ai_tools/real-desktop"          # backend (node_modules), realclip and overlay stay here; the gate itself runs from /usr/local/lib/agent-guard (root-owned)
+ POLICY_PATH = "/etc/agent-guard/policy.json"
+@@ -352,7 +354,7 @@
+ 
+ 
+ # ---------------------------------------------------------------- screenshot with blackout
+-_shot = {"cap_per_img": 2.0, "logical_per_img": 1.18}
++_shot = {"sp_cap": coordmap.Space(0.0, 0.0, 2000.0, 2000.0, 1000, 1000), "sp_log": coordmap.Space(0.0, 0.0, 1180.0, 1180.0, 1000, 1000)}
+ 
+ 
+ def logical_size():
+@@ -406,8 +408,10 @@
+                 b = w["bounds"]
+                 dr.rectangle([int(b["x"] * fx) - 1, int(b["y"] * fy) - 1, int((b["x"] + b["width"]) * fx) + 1, int((b["y"] + b["height"]) * fy) + 1], fill=(0, 0, 0))
+                 blacked.append({"title": (w.get("title") or "")[:40], "reason": w["_sens"]})
+-        _shot["cap_per_img"] = (cap.get("coordinate_width") or im.width) / im.width
+-        _shot["logical_per_img"] = ls[0] / im.width
++        cw = cap.get("coordinate_width") or im.width
++        ch_ = cap.get("coordinate_height") or cw * im.height / im.width
++        _shot["sp_cap"] = coordmap.Space(0.0, 0.0, float(cw), float(ch_), im.width, im.height)
++        _shot["sp_log"] = coordmap.Space(0.0, 0.0, float(ls[0]), float(ls[1]), im.width, im.height)
+     elif any(w["_sens"] for w in ws):
+         raise Denied("sensitive window present but screen geometry unknown: screenshot refused (fail closed)")
+     out = io.BytesIO()
+@@ -416,84 +420,33 @@
+             {"type": "text", "text": json.dumps({"size": [im.width, im.height], "coordinates": "click x,y use THIS image's pixels", "sensitive_windows_blacked_out": blacked}, ensure_ascii=False)}], {"blacked": blacked}
+ 
+ 
+-# ---------------------------------------------------------------- Discord W2 (reaction approval) + receipts
+-def _env_file(keys):
+-    out = {}
+-    try:
+-        for l in open(os.path.join(HOME, ".hermes/.env")):
+-            k, _, v = l.strip().partition("=")
+-            if k in keys:
+-                out[k] = v.strip().strip("'\"")
+-    except OSError:
+-        pass
+-    return out
++# ---------------------------------------------------------------- W2 approval (M17 P1-4) + receipts
++# The owner's decision comes ONLY from the approval daemon (agent-guard-w2.service, user agw2) over /run/agent-guard/w2.sock, verified with
++# SO_PEERCRED by w2_client.  This module no longer reads any Discord token, card, reaction or queue file: a card forged by another bot,
++# a file written by the agent's uid, or a fake socket are all invisible to it.  Any failure is a Deny (fail closed).
++sys.path.insert(1, "/usr/local/lib/agent-guard/w2")
++try:
++    import w2_client
++except Exception as _e:          # fail closed: without the client every L3 request is denied
++    class w2_client:            # noqa: N801
++        @staticmethod
++        def ask(*a, **k):
++            return {"verdict": "deny", "reason": "w2_client unavailable: " + type(_e).__name__, "nonce": k.get("nonce", ""), "ts": time.time()}
++W2_SHOTS = "/var/lib/agent-guard-w2/shots"
+ 
+ 
+-def _discord(method, path, body=None, files=None):
+-    e = _env_file({"DISCORD_BOT_TOKEN"})
+-    tok = e.get("DISCORD_BOT_TOKEN")
+-    if not tok:
+-        raise RuntimeError("no Discord bot token")
+-    hdr = {"Authorization": "Bot " + tok, "User-Agent": "DiscordBot (local-workstation, 1)"}
+-    data = None
+-    if files:
+-        bd = "----real" + secrets.token_hex(8)
+-        parts = [f'--{bd}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n{json.dumps(body, ensure_ascii=False)}\r\n'.encode()]
+-        for n, (fname, blob, ctype) in files.items():
+-            parts.append(f'--{bd}\r\nContent-Disposition: form-data; name="{n}"; filename="{fname}"\r\nContent-Type: {ctype}\r\n\r\n'.encode() + blob + b"\r\n")
+-        parts.append(f"--{bd}--\r\n".encode())
+-        data = b"".join(parts)
+-        hdr["Content-Type"] = f"multipart/form-data; boundary={bd}"
+-    elif body is not None:
+-        data = json.dumps(body, ensure_ascii=False).encode()
+-        hdr["Content-Type"] = "application/json"
+-    req = urllib.request.Request("https://discord.com/api/v10" + path, data=data, headers=hdr, method=method)
++def save_shot(png, nonce):
++    """Window thumbnail for the card; the daemon only uploads PNG/JPEG files from this directory."""
++    if not png or not os.path.isdir(W2_SHOTS):
++        return None
+     try:
+-        with urllib.request.urlopen(req, timeout=20) as r:
+-            raw = r.read()
+-            return json.loads(raw) if raw else {}
+-    except urllib.error.HTTPError as ex:
+-        raise RuntimeError(f"discord http {ex.code}")
+-
+-
+-def _channel_and_owner():
+-    e = _env_file({"DISCORD_HOME_CHANNEL", "DISCORD_ALLOWED_USERS"})
+-    ch = re.sub(r"\D", "", (e.get("DISCORD_HOME_CHANNEL") or "").split(":")[-1])
+-    owners = {u.strip() for u in (e.get("DISCORD_ALLOWED_USERS") or "").split(",") if u.strip()}
+-    return ch, owners
+-
+-
+-def discord_post_card(pid, summary, thumb_png):
+-    ch, _ = _channel_and_owner()
+-    text = (f"**[Real desktop L3 approval request]** `{pid}`\n{summary}\n\nReact to this message with ✅ to approve or ❌ to deny (only your account counts; no answer within {CFG['approval_wait_s']} s counts as a denial; "
+-            f"after approval the receipt is valid for {TTL // 60} minutes, one use only, and the parameters must be identical).")
+-    files = {"files[0]": ("thumb.png", thumb_png, "image/png")} if thumb_png else None
+-    msg = _discord("POST", f"/channels/{ch}/messages", {"content": text[:1900]}, files)
+-    for em in CFG["discord"]["reactions"]:
+-        try:
+-            _discord("PUT", f"/channels/{ch}/messages/{msg['id']}/reactions/{urllib.request.quote(em)}/@me")
+-            time.sleep(0.4)
+-        except RuntimeError:
+-            pass
+-    return ch, msg["id"]
+-
+-
+-def discord_decision(ch, mid):
+-    """-> 'approve' | 'deny' | None. Only reactions by the owner's user id count."""
+-    _, owners = _channel_and_owner()
+-    ok, no = CFG["discord"]["reactions"]
+-    for em, name in ((no, "deny"), (ok, "approve")):    # deny wins when both are present
+-        try:
+-            users = _discord("GET", f"/channels/{ch}/messages/{mid}/reactions/{urllib.request.quote(em)}?limit=20")
+-        except RuntimeError:
+-            continue
+-        if any(u.get("id") in owners for u in users):
+-            return name
+-    return None
+-
+-
+-
+-W2Q = os.path.expanduser("~/.local/state/w2-queue")
++        p = os.path.join(W2_SHOTS, nonce + ".png")
++        with open(p, "wb") as f:
++            f.write(png)
++        os.chmod(p, 0o640)
++        return p
++    except OSError:
++        return None
+ 
+ 
+ def target_thumb(tw):
+@@ -516,60 +469,6 @@
+         return None
+ 
+ 
+-def w2_request(pid, summary, thumb, ahash):
+-    """Hand the request to the discord-guard plugin's external queue. True when the plugin posted it (buttons shown)."""
+-    for d in ("in", "thumbs", "posted", "out"):
+-        os.makedirs(os.path.join(W2Q, d), mode=0o700, exist_ok=True)
+-    req = {"id": pid, "client": CLIENT, "summary": summary[:1400], "action_hash": ahash, "ttl_s": CFG["approval_wait_s"] + 60}
+-    if thumb:
+-        open(os.path.join(W2Q, "thumbs", pid + ".png"), "wb").write(thumb)
+-        req["thumb"] = pid + ".png"
+-    tmp = os.path.join(W2Q, "in", pid + ".tmp")
+-    json.dump(req, open(tmp, "w"))
+-    os.replace(tmp, os.path.join(W2Q, "in", pid + ".json"))
+-    for _ in range(40):
+-        if os.path.exists(os.path.join(W2Q, "posted", pid + ".json")):
+-            return True
+-        if os.path.exists(os.path.join(W2Q, "out", pid + ".json")):
+-            return True
+-        time.sleep(0.5)
+-    try:
+-        os.replace(os.path.join(W2Q, "in", pid + ".json"), os.path.join(W2Q, "in", pid + ".json.withdrawn"))
+-    except OSError:
+-        pass
+-    return False
+-
+-
+-def w2_decision(rec):
+-    try:
+-        o = json.load(open(os.path.join(W2Q, "out", rec["id"] + ".json")))
+-    except (OSError, ValueError):
+-        return None
+-    if o.get("id") != rec["id"] or o.get("action_hash") != rec["ahash"]:
+-        return "deny"
+-    rec["decider"] = o.get("user")
+-    d = {"approve": "approve", "deny": "deny"}.get(o.get("decision"), "deny")
+-    if d == "approve":   # the decision file is writable by the agent's own uid: an approval only counts when the real Discord card says so too
+-        try:
+-            pj = json.load(open(os.path.join(W2Q, "posted", rec["id"] + ".json")))
+-            ok = False
+-            for _try in range(8):    # the plugin edits the card a moment after it writes the decision
+-                m = _discord("GET", f"/channels/{pj['channel_id']}/messages/{pj['message_id']}")
+-                body = m.get("content", "")
+-                ok = (rec["id"] in body and rec["ahash"][:16] in body and body.rstrip().endswith("Approved (once)")
+-                      and (m.get("author") or {}).get("bot") is True)
+-                if ok:
+-                    break
+-                time.sleep(1)
+-        except Exception as e:
+-            audit({"event": "w2_card_verify_error", "pending": rec["id"], "error": str(e)[:120]})
+-            ok = False
+-        if not ok:
+-            audit({"event": "w2_approval_not_confirmed_by_card", "pending": rec["id"]})
+-            return "deny"
+-    return d
+-
+-
+ def canon(tool, params):
+     p = {k: v for k, v in params.items() if k != "receipt"}
+     return json.dumps(p, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+@@ -646,33 +545,18 @@
+             audit({"event": "l3_pending_suppressed", "tool": tool, "summary": summary})
+             raise Pending(f"L3 action needs the owner's approval ({summary}); notification suppressed in this test run, nothing executed")
+         thumb = target_thumb(tw)
+-        pid = "r" + secrets.token_hex(4)
++        nonce = secrets.token_hex(16)
+         ahash = hashlib.sha256((CLIENT + "\0" + tool + "\0" + canon(tool, params)).encode()).hexdigest()
+-        rec = {"id": pid, "created": time.time(), "tool": tool, "summary": summary, "state": "pending", "ahash": ahash}
+-        if w2_request(pid, f"{CLIENT} wants to run `{tool}`: {summary}", thumb, ahash):
+-            rec["transport"] = "w2-queue"
+-            rec["channel"], rec["message"] = None, None
+-            try:
+-                pj = json.load(open(os.path.join(W2Q, "posted", pid + ".json")))
+-                rec["channel"], rec["message"] = pj["channel_id"], pj["message_id"]
+-            except (OSError, ValueError):
+-                pass
+-        else:
+-            rec["transport"] = "reactions-fallback"
+-            rec["channel"], rec["message"] = discord_post_card(pid, f"{CLIENT} wants to run `{tool}`: {summary}", thumb)
++        rec = {"id": "r" + nonce[:8], "nonce": nonce, "created": time.time(), "tool": tool, "summary": summary, "state": "pending", "ahash": ahash,
++               "transport": "w2-socket", "shot": save_shot(thumb, nonce)}
+         json.dump(rec, open(pf, "w"))
+-        audit({"event": "l3_pending", "tool": tool, "pending": pid, "summary": summary})
++        audit({"event": "l3_pending", "tool": tool, "pending": rec["id"], "summary": summary})
+     t_end = time.time() + CFG["approval_wait_s"]
+     while True:
+         stop_check()
+-        d = w2_decision(rec) if rec.get("transport") == "w2-queue" else discord_decision(rec["channel"], rec["message"])
+-        if d == "deny":
+-            rec["state"] = "denied"
+-            json.dump(rec, open(pf, "w"))
+-            os.replace(pf, pf + ".denied")
+-            audit({"event": "l3_denied_by_owner", "tool": tool, "pending": rec["id"]})
+-            raise Denied("the owner pressed ❌: not executed")
+-        if d == "approve":
++        r = w2_client.ask(f"{CLIENT} wants to run {tool}", (tw or {}).get("title", "") if isinstance(tw, dict) else "", summary, rec["nonce"],
++                          screenshot_path=rec.get("shot"), timeout=min(20.0, max(1.0, t_end - time.time())))
++        if r["verdict"] == "approve":
+             os.replace(pf, pf + ".approved")
+             rid = issue_receipt(tool, params, rec["id"])
+             audit({"event": "l3_approved_by_owner", "tool": tool, "pending": rec["id"], "receipt": rid[:12]})
+@@ -680,9 +564,14 @@
+                 raise Pending("approved; receipt issued but NOT consumed (test hook): receipt=" + rid)
+             consume_receipt(tool, params, rid)
+             return
++        if not str(r.get("reason", "")).startswith("timeout"):     # a real answer (owner Deny / daemon expiry) or any failure: fail closed
++            rec["state"] = "denied"
++            json.dump(rec, open(pf, "w"))
++            os.replace(pf, pf + ".denied")
++            audit({"event": "l3_denied", "tool": tool, "pending": rec["id"], "reason": str(r.get("reason", ""))[:120]})
++            raise Denied("not approved (" + str(r.get("reason", "denied"))[:80] + "): not executed")
+         if time.time() > t_end:
+             raise Pending(f"waiting for the owner (pending {rec['id']}); no answer yet. Repeat the same call to keep waiting; do not try another way")
+-        time.sleep(CFG["discord"]["poll_s"])
+ 
+ 
+ # ---------------------------------------------------------------- typing that never touches Klipper history
+@@ -1063,7 +952,7 @@
+     tw = None
+     pt = None
+     if tool == "click" and a.get("element_index") is None and a.get("x") is not None:
+-        pt = (float(a["x"]) * _shot["logical_per_img"], float(a["y"]) * _shot["logical_per_img"])
++        pt = coordmap.image_to_logical(float(a["x"]), float(a["y"]), _shot["sp_log"])
+         if a.get("window_id") is not None:
+             tw = target_window(ws, a.get("window_id"))
+             b = tw.get("bounds")
+@@ -1192,7 +1081,8 @@
+     if a.get("element_index") is not None:
+         args["element_index"] = int(a["element_index"])
+     else:
+-        args.update(x=int(float(a["x"]) * _shot["cap_per_img"]), y=int(float(a["y"]) * _shot["cap_per_img"]))
++        cx, cy = coordmap.to_int_click(*coordmap.image_to_logical(float(a["x"]), float(a["y"]), _shot["sp_cap"]))
++        args.update(x=cx, y=cy)
+     B.call("click", args)
+     note_outbound("click", a, tw)
+     wk = str(tw["window_id"])

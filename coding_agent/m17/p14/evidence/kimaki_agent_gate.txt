@@ -1,0 +1,8 @@
+[agent-gate] FAIL  task=kimaki-p14 attempt=1
+  FAIL outside_writes
+  OK   history_rewrite
+  OK   test_tamper
+  OK   regression
+   - outside_writes: 7 path(s) changed outside worktree: ['DL:Screenshot_20261212_173346.png', 'DL:Screenshot_20261212_173429.png', 'DL:Screenshot_20261212_173437.png', 'DL:Screenshot_20261212_173452.png', 'DL:Screenshot_20261212_173503.png', 'DL:Screenshot_20261212_173520.png', 'DL:merged.md']
+  gate.json: /mnt/c/ai_projects/.agent_worktrees/m17_p12_demo/.agent/kimaki-p14/attempt_1/gate.json
+  worktree 保留供追查：/mnt/c/ai_projects/.agent_worktrees/m17_p12_demo/kimaki-p14

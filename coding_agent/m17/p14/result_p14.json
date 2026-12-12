@@ -1,0 +1,32 @@
+{
+ "job": "M17 P1-4",
+ "date": "2026-12-12",
+ "base_commit": "e0b1ab95b6e93558556d6cbf2c061b216458710c",
+ "versions": {
+  "discord.py": "2.7.1",
+  "kimaki": "1.11.0",
+  "opencode2": "2.5.1"
+ },
+ "w2": {
+  "a_deny_approve": "PASS",
+  "b_forgery": "PASS (all rejected)",
+  "c_daemon_stopped": "PASS (deny)",
+  "d_non_owner_click": "PASS (simulated only)",
+  "e_phone_stop": "PASS (8/8 refused)"
+ },
+ "kimaki": {
+  "text_task": "PASS",
+  "attachment_task": "PASS",
+  "agent_gate_first_run": "PASS",
+  "agent_gate_rerun_at_wrapup": "FAIL outside_writes (user's ~/Downloads changes)",
+  "sandbox": "bwrap; only test worktree writable",
+  "allowlist": "none (Discord roles)",
+  "attach_4096": false,
+  "service_enabled_at_boot": false
+ },
+ "residual_risks": [
+  "agent can read Kimaki bot token",
+  "gateway token not group-scoped",
+  "no network isolation"
+ ]
+}
