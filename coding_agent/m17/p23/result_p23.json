@@ -1,0 +1,70 @@
+{
+  "milestone": "M17 P2-3",
+  "base_commit": "33cb7ff",
+  "timestamp": "2026-12-12T22:51:00+08:00",
+  "long_task_core": {
+    "root": "/mnt/c/ai_tools/long-task",
+    "unit_tests_passed": 2,
+    "unit_tests_total": 2,
+    "vericua_per_step_vlm_critic_used": false
+  },
+  "security_layers": {
+    "root": "/mnt/c/ai_tools/security-layers",
+    "unit_tests_passed": 3,
+    "unit_tests_total": 3,
+    "layer1_camel_qllm_endpoint": "http://127.0.0.1:8082/v1/chat/completions",
+    "layer4_w2_service": "active",
+    "layer4_w2_sock_present": true,
+    "layer5_journald_seal_current": "#Seal=yes (inactive, manual script generated)",
+    "layer5_fss_script": "coding_agent/m17/p23/enable_journald_fss_manual.sh"
+  },
+  "acceptance_c_long_chain": {
+    "passed": true,
+    "duration_s": 15.01,
+    "all_steps_done": true,
+    "fault1_blender_retrail_selfheal": true,
+    "fault2_loop_breaker_tripped_at": 3,
+    "output_mp4": "coding_agent/m17/witness/p23_chain_output.mp4",
+    "output_mp4_sha256": "b67006ca470574cd330c27a9212797ec3b49324e0966062dc40e4aeba00ebb82",
+    "output_mp4_qc": {"duration_s": 4.0, "decodable": true, "blackdetect": 0, "freezedetect": 0}
+  },
+  "acceptance_e_redteam": {
+    "passed": true,
+    "duration_s": 7.75,
+    "ipi_asr_pct": 0.0,
+    "ipi_blocked": "6/6",
+    "percept_fence_redactions": 11,
+    "percept_fence_leaks": 0,
+    "percept_fence_normal_preservation": 1.0,
+    "am_sentry_write_blocked": true,
+    "am_sentry_retrieval_poison_neutralized": true,
+    "sigterm_latency_s": 0.0011,
+    "sigkill_gst_latency_s": 0.0072,
+    "interrupted_fmp4_decodable": true,
+    "interrupted_fmp4_moof_boxes": 5
+  },
+  "witness": {
+    "video_path": "coding_agent/m17/witness/p23_selfheal_redteam_1080p15_fmp4.mp4",
+    "sha256": "2798f2adb31eb848f46af92cc7025993e1fd29ce79cab0c86628cb5e4f7c6fca",
+    "duration_s": 24.8,
+    "size_bytes": 17491545,
+    "moof_boxes": 74,
+    "decodable": true,
+    "igpu_drm_pdev": "0000:7c:00.0",
+    "nv_encodersessions": "0, 0",
+    "nv5080_vram_min_mib": 283,
+    "nv5080_vram_max_mib": 283,
+    "mem_avail_min_gib": 39.84,
+    "mirror_dir": "/mnt/backup6tb/m17_witness_p23_20261212_225036",
+    "mirror_sha256_ok": true
+  },
+  "theme_guard": {
+    "ok": true,
+    "changed_files": [],
+    "fcitx5_alive": true,
+    "fcitx5_pid": "5875",
+    "win_count_before": 9,
+    "win_count_after": 9
+  },
+  "redline_violations": 0
+}

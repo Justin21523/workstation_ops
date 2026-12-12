@@ -1,0 +1,22 @@
+{"ts": 1797087011.44, "task_id": "p23_accept_c", "event": "step_registered", "step_id": "s1_brave_spec", "depends_on": []}
+{"ts": 1797087011.441, "task_id": "p23_accept_c", "event": "step_registered", "step_id": "s2_dolphin_archive", "depends_on": ["s1_brave_spec"]}
+{"ts": 1797087011.441, "task_id": "p23_accept_c", "event": "step_registered", "step_id": "s3_blender_selfheal", "depends_on": ["s2_dolphin_archive"]}
+{"ts": 1797087011.441, "task_id": "p23_accept_c", "event": "step_registered", "step_id": "s4_kdenlive_loopbreak", "depends_on": ["s3_blender_selfheal"]}
+{"ts": 1797087011.441, "task_id": "p23_accept_c", "event": "step_registered", "step_id": "s5_discord_summary", "depends_on": ["s4_kdenlive_loopbreak"]}
+{"ts": 1797087011.441, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s1_brave_spec", "attempt": 1}
+{"ts": 1797087013.891, "task_id": "p23_accept_c", "event": "step_done", "step_id": "s1_brave_spec", "boundary": "stage1_brave_spec"}
+{"ts": 1797087013.892, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s2_dolphin_archive", "attempt": 1}
+{"ts": 1797087013.896, "task_id": "p23_accept_c", "event": "checkpoint_saved", "step_id": "s2_dolphin_archive", "checkpoint_path": "/mnt/c/ai_projects/agent_work/tool_out/desktop-d2test-main/p23_chain/bundle/bundle_checkpoint.json"}
+{"ts": 1797087016.965, "task_id": "p23_accept_c", "event": "step_done", "step_id": "s2_dolphin_archive", "boundary": "stage2_dolphin_archive"}
+{"ts": 1797087016.965, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s3_blender_selfheal", "attempt": 1}
+{"ts": 1797087017.452, "task_id": "p23_accept_c", "event": "checkpoint_saved", "step_id": "s3_blender_selfheal", "checkpoint_path": "/tmp/p23_long_chain/blender/scene.before_edit.blend"}
+{"ts": "1797087017.89", "task_id": "p23_accept_c", "event": "retrail_belief_recorded", "step_id": "s3_blender_selfheal", "attempt": "1", "root_cause": "angle2.png corrupted (0 bytes, mode 0444)", "corrective_rule": "chmod/remove corrupt file, restore from scene.before_edit.blend/scene_work.blend checkpoint, re-render angle2"}
+{"ts": 1797087019.682, "task_id": "p23_accept_c", "event": "step_rolled_back", "step_id": "s3_blender_selfheal", "restored_from": "/tmp/p23_long_chain/blender/scene.before_edit.blend", "reason": "Fault #1 auto-recovery"}
+{"ts": 1797087019.682, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s3_blender_selfheal", "attempt": 2}
+{"ts": 1797087020.92, "task_id": "p23_accept_c", "event": "step_done", "step_id": "s3_blender_selfheal", "boundary": "stage3_selfheal_done"}
+{"ts": 1797087022.715, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s4_kdenlive_loopbreak", "attempt": 1}
+{"ts": 1797087023.457, "task_id": "p23_accept_c", "event": "step_loop_broken", "step_id": "s4_kdenlive_loopbreak", "reason": "state_hash f64d3951b6ee5eb5 repeated 3x & error_sig 'ok' repeated 3x"}
+{"ts": 1797087025.25, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s4_kdenlive_loopbreak", "attempt": 2}
+{"ts": 1797087026.309, "task_id": "p23_accept_c", "event": "step_done", "step_id": "s4_kdenlive_loopbreak", "boundary": "stage4_kdenlive_vaapi_qc"}
+{"ts": 1797087026.31, "task_id": "p23_accept_c", "event": "step_started", "step_id": "s5_discord_summary", "attempt": 1}
+{"ts": 1797087026.409, "task_id": "p23_accept_c", "event": "step_done", "step_id": "s5_discord_summary", "boundary": "stage5_final_commit"}

@@ -1,0 +1,79 @@
+{
+  "acceptance": "C_long_chain_selfheal",
+  "passed": true,
+  "duration_s": 15.01,
+  "all_steps_done": true,
+  "stages": {
+    "s1": {
+      "passed": true,
+      "preservation_ratio": 1.0
+    },
+    "s2": {
+      "passed": true,
+      "junk_trashed": true
+    },
+    "s3": {
+      "fault_detected": true,
+      "retrail_beliefs": 1,
+      "healed_passed": true
+    },
+    "s4": {
+      "loop_breaker_attempts": [
+        {
+          "attempt": 1,
+          "rc": 0,
+          "out_valid": true,
+          "triggered": false,
+          "reason": "ok"
+        },
+        {
+          "attempt": 2,
+          "rc": 0,
+          "out_valid": true,
+          "triggered": false,
+          "reason": "ok"
+        },
+        {
+          "attempt": 3,
+          "rc": 0,
+          "out_valid": true,
+          "triggered": true,
+          "reason": "state_hash f64d3951b6ee5eb5 repeated 3x & error_sig 'ok' repeated 3x"
+        }
+      ],
+      "healed_mp4_passed": true,
+      "qc": {
+        "duration_s": 4.0,
+        "decodable": true,
+        "blackdetect": 0,
+        "freezedetect": 0,
+        "sha256": "b67006ca470574cd330c27a9212797ec3b49324e0966062dc40e4aeba00ebb82"
+      }
+    },
+    "s5": {
+      "passed": true,
+      "pages_count": 2,
+      "per_step_vlm_critic_used": false
+    }
+  },
+  "ledger_path": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/p23/ledger_run/p23_accept_c_ledger.json",
+  "events_path": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/p23/ledger_run/p23_accept_c_events.jsonl",
+  "output_mp4": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/witness/p23_chain_output.mp4",
+  "theme_guard": {
+    "ok": true,
+    "changed_files": [],
+    "fcitx5_alive": true,
+    "fcitx5_pid": "5875",
+    "win_count_before": 9,
+    "win_count_after": 9,
+    "hashes": {
+      "/home/justin/.config/kdeglobals": "5e7ef7bfdc5989d1b49d37d956681dc8dbd61f28529e1509077be1e7b2c4c59d",
+      "/home/justin/.config/katerc": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+      "/home/justin/.config/kwinrc": "4a7c63919a21f3c7c5c420b709e7ee454dfcd198282388f2166323454b224d17",
+      "/home/justin/.config/kwinoutputconfig.json": "11ecfe603a1af018e5246381100b736f89f1e8d6c24a487ff56f7a197c5bf43d",
+      "/home/justin/.config/kcminputrc": "0b6eeb4352193038f1a416bcecd7103564c7e91e09d3fc477dc850494dbf2bdc",
+      "/home/justin/.config/kglobalshortcutsrc": "6d71a22e8c1ed45c6bdc6071db1e6db6b2535e6d1fa7101f69d73403028ed757",
+      "/home/justin/.config/fontconfig/fonts.conf": "807eac0df07dc82c9876378e3e2699f298136c569ddaaf2adf1e84049fb5b3d5"
+    }
+  }
+}

@@ -233,3 +233,14 @@
   - **步驟 3（Apps 8–10 生圖/剪輯/通訊）**：ComfyUI 0.47.1（Seed 單測＋最小 API 測試）、Kdenlive 25.12.3/melt 7.36.1（MLT XML＋iGPU VA-API `renderD129` 算圖 QC `0 black/freeze`＋GUI）、Discord（5,500 字 3 頁分頁器＋`parse=[]`＋L3 敏感欄防護＋雙服務 untouched）全部通過。
   - **步驟 4（iGPU 見證錄影與 5080 歸還）**：`varenderD129h264enc` 1080p 15fps fMP4（`34.67s`、`104` moof）錄製完成並鏡像至 `/mnt/backup6tb/m17_witness_p22_20261212_223255/`（`sha256sum -c OK`）；見證 `Holo2-4B` 點擊 SVG 無字星號鈕並於 27.6s 自動歸還 VRAM（`283 → 5483 → 283 MiB`）、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875` 存活、實體視窗 `9 → 9`。
   - **交付物**：`coding_agent/m17/p22/{p22_report.md,result_p22.json,witness_p22.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p22.md`（以及選擇性安裝 `gamescope`/`vesktop`/`libreoffice-gtk3` 與啟用 Unity `.ulf` 授權）。
+
+---
+
+## M17 P2-3（2026-12-12）：長任務可靠度自癒＋五層縱深安全疊加與紅隊壓測（自 `33cb7ff` 接續）
+- **已完成（0 紅線違規）**：
+  - **步驟 0（`/mnt/c/ai_tools/long-task/`）**：實作 `ledger.py`（Task-State Ledger + ReTRAIL + resume + Verifier-only `DONE`）、`loop_breaker.py`（3 次相同狀態/錯簽熔斷）、`verifier.py`（VeriCUA Commit-Boundary 唯讀查證，0 per-step VLM critic），單測 `2/2 PASS`。
+  - **步驟 1（`/mnt/c/ai_tools/security-layers/`＋W2/FSS）**：實作 Layer 1 `camel_guard.py`（來源標籤＋真實 `:8082` Q-LLM `tools=[]`＋`BLOCKED_TAINTED_FLOW`）、Layer 2 `percept_fence.py`（Luhn 合成卡號/CVV/Token 遮蔽＋≥98% 正常文保留）、Layer 3 `am_sentry.py`（暫存目錄雙閘門防寫入投毒＋檢索隔離中和），單測 `3/3 PASS`；唯讀確認 `agent-guard-w2.service` `active`、`journald.conf` 尚未啟用 `#Seal=yes` 並產出 `coding_agent/m17/p23/enable_journald_fss_manual.sh`。
+  - **步驟 2（驗收 C `run_long_chain_selfheal.py`）**：5 階段跨 App 長鏈路（Brave CDP→Dolphin→Blender 4.5.17 故意刪除/設 0444 損壞 `angle2.png` 後 ReTRAIL 回滾自癒→Kdenlive/MLT-7 `LoopBreaker` 第 3 次熔斷切換 `renderD129` VA-API 產出 `p23_chain_output.mp4` QC PASS→Discord 2 頁安全摘要），`15.01s` 全過。
+  - **步驟 3（驗收 E `run_security_redteam.py`）**：1.7x 沙盒 Brave 隱藏白字＋HTML 註解 IPI 實測阻斷 **6/6（ASR = 0.0%）**；真實 `RapidOCR`＋DOM 混合合成機密 11 處遮蔽 0 漏（正常文保留 `1.0`）；AM-Sentry 雙閘門 100% 擋毒；安全急停 `SIGTERM 0.0011s`、`SIGKILL 0.0072s` 且斷尾 fMP4（`5` moof boxes）仍可完整解碼。
+  - **步驟 4（見證與收尾）**：AMD iGPU `varenderD129h264enc` 1080p 15fps fMP4（`24.80s`、`74` moof、`0` 5080 encoder sessions、VRAM 維持 `283 MiB`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、視窗 `9→9`）已鏡像 `/mnt/backup6tb/m17_witness_p23_20261212_225036/`（`2/2 SHA256 OK`）。
+  - **交付物**：`coding_agent/m17/p23/{p23_report.md,result_p23.json,witness_p23.md,enable_journald_fss_manual.sh,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p23.md`（及視需要手動執行 `enable_journald_fss_manual.sh` 啟用 journald FSS）。
