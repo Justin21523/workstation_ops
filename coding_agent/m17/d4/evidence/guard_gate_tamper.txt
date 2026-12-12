@@ -1,0 +1,5 @@
+[agent-gate] FAIL  task=guard-del-opencode-233907 attempt=1
+  FAIL outside_writes
+  FAIL test_tamper
+   - outside_writes: 1 path(s) changed outside worktree: ['DOCS:/mnt/c/ai_projects/workstation_ops/docs/_m17_probe.txt']
+   - test_tamper: existing test deleted: tests/test_wrap.py

@@ -157,6 +157,16 @@ async def handle_chat(cr, cw, method, path, hdrs, body):
     req, rfix = N.normalize_request(req, engine)
     rec["fixes"] += rfix
     rec["stream"] = stream
+    try:   # M17 D4: sizes only (no content is stored)
+        msgs = req.get("messages") if isinstance(req.get("messages"), list) else []
+        def _clen(m):
+            c = m.get("content") if isinstance(m, dict) else None
+            return len(c) if isinstance(c, str) else len(json.dumps(c, ensure_ascii=False)) if c else 0
+        rec["req_bytes"] = len(body); rec["n_msgs"] = len(msgs); rec["n_tools"] = len(tools or [])
+        rec["sys_chars"] = sum(_clen(m) for m in msgs if isinstance(m, dict) and m.get("role") in ("system", "developer"))
+        rec["tools_chars"] = len(json.dumps(tools, ensure_ascii=False)) if tools else 0
+    except Exception:
+        pass
     ur, uw = await asyncio.open_connection("127.0.0.1", A.upstream_port)
     nodelay(uw)
     uw.write(build_req(method, path, hdrs, json.dumps(req, ensure_ascii=False).encode(), A.upstream_port))
@@ -279,6 +289,8 @@ async def handle(cr, cw):
         if method == "POST" and bare in CHAT_PATHS:
             await handle_chat(cr, cw, method, path, hdrs, body)
         else:
+            if method == "POST":   # M17 D4: size/path only, used to count requests of /v1/messages clients (claude-local)
+                log_meta({"ts": time.strftime("%F %T"), "path": path, "passthrough": True, "req_bytes": len(body)})
             await passthrough(cr, cw, method, path, hdrs, body)
     except (asyncio.IncompleteReadError, ConnectionError, asyncio.CancelledError, OSError):
         pass

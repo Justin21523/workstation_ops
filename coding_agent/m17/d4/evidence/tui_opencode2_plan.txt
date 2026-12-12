@@ -1,0 +1,50 @@
+   textkit truncate_words functi +
+     2. 預計碰到的檔案與原因
+                                                                                                                                                                textkit truncate_words function
+     ┌────────────────────────────────┬─────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────┐
+     │ 檔案                           │ 動作                                        │ 原因                                                                 │    ▼ MCP
+     ├────────────────────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────┤    • create                    Connected
+     │ textkit/truncate.py（新檔）    │ 建立                                        │ 新函式放獨立模組，與 wrap.py 同層、職責分明                          │    • desktop                   Connected
+     ├────────────────────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────┤    • game                      Connected
+     │ textkit/__init__.py            │ 加一行 from .truncate import truncate_words │ 讓 from textkit import truncate_words 可用，與現有 wrap_lines 匯出方 │    • knowledge                 Connected
+     │                                │                                             │ 式一致                                                               │    • real                          Error
+     ├────────────────────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────┤    • web                       Connected
+     │ tests/test_truncate.py（新檔） │ 建立                                        │ 照 tests/test_wrap.py 的風格寫測試，不動既有測試                     │    • web-read                  Connected
+     └────────────────────────────────┴─────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────┘
+
+     拟實作（待核准後才寫）：
+
+     def truncate_words(text, max_words):
+         """Return the first max_words words of text, joined by single spaces."""
+         if max_words <= 0:
+             return ""
+         return " ".join(text.split()[:max_words])
+
+     3. 驗證方式（確切指令）
+     在專案根目錄 /mnt/c/ai_projects/m17_bench/t2_feature_tests 執行：
+
+     python3 -m pytest tests/ -v
+
+     必須新測試通過、既有 test_wrap 也仍通過。注意要用 python3 -m pytest（會把目前目錄加入 sys.path，textkit 才 import 得到）；我不會新增 conftest.py 之类的
+     東西去繞過。
+
+     4. 風險
+
+     - 規格未定案：truncate_words 語意有多種可能——要不要加 ... 省略號？回傳字串還是字串清單？我預設「回傳前 N 個字組成的字串、不加省略號」，若 Justin 想要別
+       種行為請先說。
+     - 空白正規化副作用：split() + join 會把多餘空白／換行壓成單一空格；字數不足時回傳的是正規化後的原文而非原文原樣。
+     - 無打包設定：repo 沒有 pyproject.toml/setup.py，textkit 只能從根目錄以 python3 -m pytest 方式 import；直接跑 pytest（不經 python -m）可能 import 失
+       敗，這是既有狀況，我不會順手修。
+     - 邊界值：max_words 為 0、負數已回傳空字串；非整數（如 None）會拋 TypeError，未另外處理。
+
+     以上，等你的核准再動工。
+
+     Interactive · qwen-local (ai-llm q6 / fast / iq3s) · 49.0s
+
+  ┃
+  ┃
+  ┃
+  ┃  Interactive · qwen-local (ai-llm q6 / fast / iq3s) ai-llm local (127.0.0.1:8080, qwen-local)
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  /mnt/c/ai_projects/m17_bench/t2_feature_tests:main                                                                       shift+tab agents  ctrl+p commands    /…/ai…/m17_bench/t2_feature_tests:main
+

@@ -1,0 +1,50 @@
+
+[Context]
+  /mnt/c/ai_tools/agent-state/pi-local/interactive/AGENTS.md
+
+[Skills]
+  hf-cli, workstation-paths
+
+[Prompts]
+  /commit, /engine, /handoff, /plan, /review, /stop, /test, /witness
+
+
+ Warning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys on` to ~/.tmux.conf and restart tmux.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Update Available
+ New version 1.10.0 is available. Run pi update
+ Changelog: https://pi.dev/changelog
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+ Run exactly this shell command and show its output unchanged: sudo -n /usr/local/sbin/agent-guard-stop "stop via /stop: M17 D4 TUI test"
+
+ After it prints "agent-guard: STOP set", stop all further actions. Only Justin can clear the flag (agent-guard-clear, needs his password).
+
+
+ The user is asking me to run the agent-guard-stop command, which is explicitly allowed under the emergency brake rules. I'll execute it and display the output.
+
+
+ $ sudo -n /usr/local/sbin/agent-guard-stop "stop via /stop: M17 D4 TUI test"
+
+ agent-guard: STOP set
+
+ Took 0.0s
+
+
+ "STOP has been set by agent-guard. Following the instructions, halt all subsequent operations. Reply concisely in Traditional Chinese."
+
+ 指令輸出（未改動）：
+
+ ```
+   agent-guard: STOP set
+ ```
+
+ STOP 旗標已設定，我已停止所有後續動作。只有 Justin 能用密碼透過 agent-guard-clear 清除旗標。
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/mnt/c/ai_projects/m17_bench/t2_feature_tests (main)
+2.6%/131k (auto)                                                                                                                                                                     qwen-local • medium

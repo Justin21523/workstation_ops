@@ -1,0 +1,11 @@
+engine-switch: iq3s -> fast
+ai-llm: stopping iq3s
+ai-llm: compat shim active (8080 -> engine 8081)
+ai-llm: switched to fast in 139.4 s (incl. 2 warm-up requests; mode=shim)
+ai-llm: model id(s): qwen-local
+engine-switch REFUSED (fast -> iq3s):
+  - gpu-lease has an active lease:   leases:
+ENGINE SWITCH REFUSED -> cannot run group iq3s
+engine-switch REFUSED (fast -> iq3s):
+  - gpu-lease has an active lease:   leases:
+STAGE 2 DONE

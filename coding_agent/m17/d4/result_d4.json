@@ -1,0 +1,141 @@
+{
+ "job": "M17 D4",
+ "versions": {
+  "opencode1": "1.18.34",
+  "opencode2": "2.5.1 (GitHub release, sha256 44fb9fb3...91def verified)",
+  "pi-local": "1.5.2",
+  "pi-next": "1.9.1 (npm integrity verified; 1.10.0 appeared later, not tested)",
+  "omp": "installed omp-local",
+  "hermes": "0.23.6",
+  "claude-local": "Claude Code via :8082"
+ },
+ "stage1": {
+  "opencode1": {
+   "runs": 6,
+   "pass": 6,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 37.3,
+   "requests": 42,
+   "tool_errors": 0,
+   "stuck": 0
+  },
+  "opencode2": {
+   "runs": 6,
+   "pass": 6,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 35.0,
+   "requests": 42,
+   "tool_errors": 0,
+   "stuck": 0
+  },
+  "pi-local": {
+   "runs": 6,
+   "pass": 6,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 35.0,
+   "requests": 40,
+   "tool_errors": 12,
+   "stuck": 0
+  },
+  "pi-next": {
+   "runs": 6,
+   "pass": 6,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 29.4,
+   "requests": 32,
+   "tool_errors": 0,
+   "stuck": 0
+  },
+  "omp-local": {
+   "runs": 6,
+   "pass": 6,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 35.2,
+   "requests": 32,
+   "tool_errors": 6,
+   "stuck": 0
+  },
+  "hermes-local": {
+   "runs": 6,
+   "pass": 6,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 67.3,
+   "requests": 48,
+   "tool_errors": null,
+   "stuck": 0
+  },
+  "claude-local": {
+   "runs": 6,
+   "pass": 5,
+   "pass_pow3_tasks": 0,
+   "tasks": 6,
+   "mean_s": 75.5,
+   "requests": 47,
+   "tool_errors": 3,
+   "stuck": 0
+  }
+ },
+ "stage2": {
+  "pi-next": {
+   "runs": 18,
+   "pass": 18,
+   "pass_pow3_tasks": 6,
+   "tasks": 6,
+   "mean_s": 33.2,
+   "requests": 113,
+   "tool_errors": 47,
+   "stuck": 0
+  },
+  "pi-local": {
+   "runs": 18,
+   "pass": 18,
+   "pass_pow3_tasks": 6,
+   "tasks": 6,
+   "mean_s": 30.7,
+   "requests": 109,
+   "tool_errors": 31,
+   "stuck": 0
+  },
+  "opencode2": {
+   "runs": 18,
+   "pass": 18,
+   "pass_pow3_tasks": 6,
+   "tasks": 6,
+   "mean_s": 41.7,
+   "requests": 139,
+   "tool_errors": 2,
+   "stuck": 0
+  },
+  "opencode1": {
+   "runs": 18,
+   "pass": 18,
+   "pass_pow3_tasks": 6,
+   "tasks": 6,
+   "mean_s": 33.9,
+   "requests": 127,
+   "tool_errors": 0,
+   "stuck": 0
+  }
+ },
+ "selection": {
+  "first": "pi-local",
+  "order": [
+   "pi-local",
+   "pi-next",
+   "opencode1",
+   "opencode2"
+  ],
+  "opencode_command": "stays 1.x (2.x mean 41.7s vs 33.9s, same pass^3)"
+ },
+ "step0": {
+  "openclaw": "plugins.allow set; audit 1 critical->0 critical, 7 warn (1 new: allow_phantom_entries, fix script pending Justin)",
+  "whoopsie": "whoopsie.path+service masked (service was already masked)"
+ },
+ "stop_flag": "SET by /stop TUI test; Justin must run agent-guard-clear"
+}

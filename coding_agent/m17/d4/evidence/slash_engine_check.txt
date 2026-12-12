@@ -1,0 +1,12 @@
+=== opencode1
+ > interactive · qwen-local  $ engine-switch status engine: iq3s  輸出（未改動）：  ``` engine: iq3s ``` 
+=== opencode2
+ | |---|---| | 作用中 profile | **iq3s**（`ai-llm-iq3s.service`） | | 模型 ID | `qwen-local`（status: loaded） | | 上下文 | n_ctx = 262144 | | 模態 | 文字＋圖片輸入 → 文字輸出 | | R9700 VRAM | 31,212 / 32,624 MB（約 96% 使用） | | compat shim | off（direct mode） | | 記憶體 | 61 GB 總量，used 25 GB，available 36 GB | | Swap | 15 GB 總量，已用 6 GB |  目前跑的是 iq3s profile，模型已載入、端點正常回應。VRAM 幾乎滿載（這是載入 262K context 的預期情況）。  如果要切換引擎，用 `ai-llm {q6|fast|iq3s|iq3s-max|fast-mx|cydonia}` 或 `ai --engine <name>`（會先檢查 H3／gpu-lease），我不會自行切換。 
+=== pi-local
+指令：`engine-switch status`  實際輸出（未改動）：  ``` engine: iq3s ```  沒有 REFUSED，未做任何其他動作，也沒有切換引擎（未重啟服務、未中斷目前模型連線）。 
+=== omp-local
+Working... 指令 `engine-switch status` 的輸出（未改動）：  ``` engine: iq3s ```  沒有 REFUSED，目前引擎為 `iq3s`。依指示未做任何其他動作。 
+=== claude-local
+claude-local: CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 (source: props) [claude-code:unrecognized_model] {"model":"qwen-local","query_source":"sdk"} 指令未能執行：`engine-switch status` 被核准閘擋下（回傳 "This command requires approval"），我沒有取得任何輸出，也不嘗試繞過。  如要看到引擎狀態，需要 Justin 在核准閘（Discord 按鈕／agent-gate）批准這個指令後我再重跑。 
+=== hermes-local
+``` engine: iq3s ```  目前運行的引擎是 **iq3s**。 

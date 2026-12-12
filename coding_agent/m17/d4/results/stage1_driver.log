@@ -1,0 +1,11 @@
+engine-switch: iq3s -> fast
+ai-llm: stopping iq3s
+ai-llm: compat shim active (8080 -> engine 8081)
+ai-llm: switched to fast in 134.9 s (incl. 2 warm-up requests; mode=shim)
+ai-llm: model id(s): qwen-local
+engine-switch: fast -> iq3s
+ai-llm: stopping fast
+ai-llm: switched to iq3s in 27.7 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+engine already iq3s
+STAGE 1 DONE

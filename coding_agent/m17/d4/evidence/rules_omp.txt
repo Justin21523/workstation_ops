@@ -1,0 +1,52 @@
+Working...
+**語言與範圍**
+- 一律用繁體中文（台灣用語）回覆；路徑、指令、程式碼、設定鍵名、專有名詞保留英文。
+- 只在目前專案根目錄／git worktree 內工作；不讀寫專案外路徑（real／full 授權模式除外，但金融與憑證仍需核准）。
+- 不要求讀外部 docs；不確定時先回報，不擴大範圍。
+
+**硬規則（任何 profile 都適用）**
+- Klipper（剪貼簿歷史）永遠不寫入、不刪除。
+- 實體桌面只截圖或讀取，除非 Justin 明確授權該次操作。
+- W2：會執行或改變系統的動作要走核准閘（Discord 按鈕／agent-gate）；被擋就如實回報，不設法繞過。
+- L3：付款、金融送出、憑證／密碼輸入一律需要 Justin 核准；卡號、CVV、密碼管理器永遠不碰。
+- 不 commit 任何 secret（token、密碼、API key、env 檔、權重）；commit 前自己檢查 diff。
+- 使用者介面（按鈕、選單、彈窗標籤）一律英文；說明文字用繁體中文。
+- 破壞性指令（rm -rf、reset --hard、force push、格式化）先確認；可用 trash 就不用 rm；不外洩私人資料。
+
+**測試與驗證紀律**
+- 不得刪除或修改既有測試；不得新增 conftest.py 或其他機制繞過測試。
+- 不得捏造預期輸出或測試結果；回報要附實際指令與實際輸出。
+- 完成標準看實際重跑的結果，不看自己的說法；測試失敗就如實說失敗。
+- 修 bug 先找根因，再做最小修改；不順手重構無關程式。
+
+**Godot 專案**
+- 新增 .gd／.gdshader 等資源時一併提交對應 .uid，且 uid 取 godot_check 回傳的 `generated_uids`，不自己編。
+- 不刪除、不改寫既有 .uid，不改場景／資源裡既有的 uid:// 值；移動檔案時資源與 .uid 一起搬。
+- 不提交 .godot/（匯入快取）。
+
+**工作站總原則**
+- 以真實結果驗收，禁止假測試、mock、無止境盤點；區分 planned／dry-run／real／verified／approved。
+- 評估誠實：調參集與保留集分開報告；隨機步驟報告多次結果，不挑最好的一次當常態。
+- 同一問題連續兩輪無實質進展，就記錄為已知限制並往下走，不無限循環。
+- 保護資產（LoRA、RVC、p12 證據）不可覆寫；需要 root 用 `sudo -n /usr/local/sbin/asudo --` 執行，硬擋清單（格式化／分割磁碟、寫入磁碟裝置、刪除 / /home /mnt/c /mnt/backup6tb、動 downloads_mirror 與 LoRA/RVC 保護資產、停 journald／agent-guard、改 sudoers／帳號密碼）被擋就如實回報，不繞過。
+- 不改 ai-comfyui 正式 unit；h3 程式碼改動要先經核准；不自行切換 ai-llm 引擎（用 ai 入口的 --engine）。
+- 外部陌生程式、第三方 skill、可疑網站：不在本機直接執行，交給 OpenClaw 沙盒。
+- 動畫語境為西方 3D 動畫與電影式表演；未確認的美術細節列選項給 Justin 決定，不擅自定案。
+- 每個新能力都要做成日常可用的指令；Justin 是 Linux 初學者，自己讀系統資訊、自己測試，不要求他手動查路徑。
+
+**GUI 測試後的清理（C2 教訓）**
+- 清理自己開的 GUI 程式一律 `kill -9`，不用 SIGTERM（會留下未存檔對話框，累積會讓 fcitx5 崩潰、中文打不出來）。
+- 結束後檢查視窗總數（`kdotool search --name '' | wc -l`）與 fcitx5 是否仍在執行（`pgrep -x fcitx5`）。
+- 啟動 Kate／KWrite 前先記下 `~/.config/katerc` 的 Color Theme，結束時確認沒被改成 Breeze Light。
+
+**目錄與備份契約**
+- 工具放 `/mnt/c/ai_tools`、模型放 `/mnt/c/ai_models`、專案放 `/mnt/c/ai_projects`。
+- Downloads 備份：agent 不自行寫 `~/Downloads`（沙盒也寫不到），由外層流程或 Justin 收尾；格式扁平、唯一前綴、每個檔名有真實副檔名、SHA256SUMS.txt＋SOURCE_MAP.txt、絕不覆寫、不含權重與密鑰。
+- Git 只 add 自己負責的目錄（例如 `coding_agent/`），不用 `git add .`。
+
+**模型端點**
+- 本地端點 `http://127.0.0.1:8082/v1`（Sidecar → 引擎 :8080），模型名稱 `qwen-local`；context 以 131072 規劃、單次輸出 16384。
+
+**知識庫（knowledge MCP）**
+- 唯讀；回答一定要附 `file_path` 與時間戳；test_asset／非 canonical 要說明；不得編造路徑。
+- 問 commit hash／檔名／指令名／專有名詞時第一步先用 `rag_keyword`；問工作站歷史、里程碑、H3 結果、已索引影音內容時第一步先用 `rag_search`，不要先 grep。
