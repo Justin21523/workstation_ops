@@ -1,0 +1,148 @@
+{
+  "model": "holo2-4b",
+  "pre_services": {
+    "comfy_queue": {
+      "queue_running": [],
+      "queue_pending": []
+    },
+    "sidecar_model": "qwen-local",
+    "iq3s_ping_ms": 221.92,
+    "iq3s_reply": "OK"
+  },
+  "post_services": {
+    "comfy_queue": {
+      "queue_running": [],
+      "queue_pending": []
+    },
+    "sidecar_model": "qwen-local",
+    "iq3s_ping_ms": 139.23,
+    "iq3s_reply": "OK"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "target_id": "icon_play",
+      "layer": "L3_holo2-4b",
+      "cold_start": true,
+      "cold_start_s": 1.06,
+      "used_zoom": false,
+      "hit": true,
+      "err_px": 4.47,
+      "total_ms": 2171.93,
+      "mem_available_gib": 41.19,
+      "vram_mib": 5483
+    },
+    {
+      "round": 2,
+      "target_id": "icon_trash",
+      "layer": "L3_holo2-4b",
+      "cold_start": false,
+      "cold_start_s": 0.0,
+      "used_zoom": false,
+      "hit": true,
+      "err_px": 4.12,
+      "total_ms": 981.26,
+      "mem_available_gib": 40.63,
+      "vram_mib": 5483
+    },
+    {
+      "round": 3,
+      "target_id": "icon_gear",
+      "layer": "L3_holo2-4b",
+      "cold_start": false,
+      "cold_start_s": 0.0,
+      "used_zoom": true,
+      "hit": true,
+      "err_px": 5.1,
+      "total_ms": 1413.33,
+      "mem_available_gib": 39.55,
+      "vram_mib": 5483
+    },
+    {
+      "round": 4,
+      "target_id": "mini_checkbox",
+      "layer": "L3_holo2-4b",
+      "cold_start": false,
+      "cold_start_s": 0.0,
+      "used_zoom": true,
+      "hit": true,
+      "err_px": 2.24,
+      "total_ms": 1386.7,
+      "mem_available_gib": 38.97,
+      "vram_mib": 5483
+    },
+    {
+      "round": 5,
+      "target_id": "mini_port_out",
+      "layer": "L3_holo2-4b",
+      "cold_start": false,
+      "cold_start_s": 0.0,
+      "used_zoom": true,
+      "hit": true,
+      "err_px": 1.0,
+      "total_ms": 1367.48,
+      "mem_available_gib": 38.61,
+      "vram_mib": 5483
+    }
+  ],
+  "hits": 5,
+  "total_rounds": 5,
+  "cold_start_s": 1.06,
+  "warm_mean_ms": 1287.19,
+  "idle_exit_observed_s": 25.07,
+  "vram_baseline_mib": 283,
+  "vram_peak_mib": 5483,
+  "vram_final_mib": 283,
+  "vram_delta_after_exit_mib": 0,
+  "vram_100pct_returned": true,
+  "min_mem_available_gib": 38.47,
+  "mem_ok_ge_10gib": true,
+  "procs_after_exit": [
+    {
+      "pid": 3588,
+      "mib": 260
+    }
+  ],
+  "igpu_recorder": {
+    "pid": 273577,
+    "drm_fdinfo": [
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "37701512 ns"
+      },
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "37701512 ns"
+      },
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "37701512 ns"
+      }
+    ]
+  },
+  "video_probe": {
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "4/1"
+        }
+      ],
+      "format": {
+        "duration": "41.000000",
+        "size": "7842495"
+      }
+    },
+    "decodable": true,
+    "decode_err": "",
+    "moof_boxes": 82
+  },
+  "telemetry_rows": 49
+}

@@ -211,3 +211,14 @@
   - **步驟 3（`ai-orchestrate` 路由重構）**：預設 `planner=iq3s`、`worker=iq3s`、`fast` 併發鎖 `1`、雙連敗或審查邏輯／數學 bug 升級 `q6`；實測單路 `fast` 均 `89.63 tok/s`（切換成本 153s），全 `iq3s` 均 `66.21 tok/s`（零切換、PASS）。
   - **步驟 4（進階題庫 Grader 與 P2-1 核對）**：建立 `coding_agent/m17/p15b/graders/bench{1,2,3}_*/`（`--selftest` 全過）；核對本機無 `RapidOCR`（`ai_env` 有 `onnxruntime 1.23.2`）並產出 `Indeed-UI-8B`／`KV-Ground`／`UI-Venus-2-9B`／`Holo2-4B` HF 精確大小與授權表。
   - **交付物**：`coding_agent/m17/p15b/{p15b_report.md,result_p15b.json,witness_p15b.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p15b.md` 後即可直接推進 P2-1 本地視覺定位實測。
+
+---
+
+## M17 P2-1（2026-12-12）：四層感知路由＋RTX 5080 短命 GUI Grounder 盲測與共存壓測（自 `87b7f70` 接續）
+- **已完成（0 紅線違規）**：
+  - **步驟 0（`~/.gpu_switch.sh` 修復）**：移除尾端 `unset -f`，實證互動 shell 3 函式正常、非互動 shell 0 `BASH_FUNC_*` 殘留。
+  - **步驟 1（CPU RapidOCR）**：建置 `/mnt/c/ai_tools/gui-grounder/{venv,ocr_locate.py}`（`rapidocr-onnxruntime 1.4.4`、強制 `CUDA_VISIBLE_DEVICES=""`），1080p 繁中＋英文 8/8 命中（均 `565.19 ms`）。
+  - **步驟 2（20 靶點基準）**：建立 `coding_agent/m17/p21/bench/bench_app.py`（6 按鈕＋8 純圖示盲區＋6 微目標），驗證 P2-0 1.7x 沙盒與 AT-SPI 盲區。
+  - **步驟 3（模型入庫＋短命 Worker）**：兩款 Apache-2.0 GGUF 已入庫 `/mnt/c/ai_models/vision/grounding/{holo2-4b,ui-venus-2-9b}/q4-k-m/`；`grounder_worker.py` 走 CUDA `llama-server`（`:8084`、`--no-mmap`、停用 Thinking）、`gpu-lease INTERACTIVE` 與 25 秒看門狗。
+  - **步驟 4（盲測勝出＋驗收 B＋四層整合）**：`Holo2-4B` 以 20/20（100%、均 `627.83 ms`）勝出 `UI-Venus-2-9B`（15/20）並整合至 `gui_locate.py`（全走 `coordmap.py`）；驗收 B 5/5 命中、VRAM 100% 歸還（`283 → 5483 → 283 MiB`）、iGPU fMP4 見證鏡像 `/mnt/backup6tb/m17_witness_p21_20261212_215006/`。
+  - **交付物**：`coding_agent/m17/p21/{p21_report.md,result_p21.json,witness_p21.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p21.md`。

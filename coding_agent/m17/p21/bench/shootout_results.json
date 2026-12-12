@@ -1,0 +1,956 @@
+{
+  "timestamp": "2026-12-12T21:48:11+0800",
+  "screen_img_size": [
+    2259,
+    1271
+  ],
+  "space_line": "Coordinate space: logical; origin (0, 0); size 2259x1271; backend screenshot2; coverage full; topology observed stable before/after capture",
+  "window_origin": [
+    369,
+    215
+  ],
+  "groups": [
+    {
+      "group": "Group_A_iq3s_RapidOCR",
+      "mode": "iq3s_ocr",
+      "hits": 20,
+      "total": 20,
+      "hit_rate_pct": 100.0,
+      "hits_by_cat": {
+        "std_button": "6/6",
+        "blind_icon": "8/8",
+        "mini_target": "6/6"
+      },
+      "mean_err_px": 3.25,
+      "p95_err_px": 13.04,
+      "mean_ms": 8744.43,
+      "p95_ms": 17953.7,
+      "cold_start_s": 0.0,
+      "vram_baseline_mib": 283,
+      "vram_peak_mib": 283,
+      "vram_delta_peak_mib": 0,
+      "min_mem_available_gib": 42.3,
+      "idle_watchdog": null,
+      "per_target": [
+        {
+          "id": "btn_save",
+          "cat": "std_button",
+          "source": "rapidocr_cpu",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            495,
+            263
+          ],
+          "err_px": 1.41,
+          "ms": 778.59
+        },
+        {
+          "id": "btn_export",
+          "cat": "std_button",
+          "source": "rapidocr_cpu",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            684,
+            264
+          ],
+          "err_px": 2.0,
+          "ms": 876.6
+        },
+        {
+          "id": "btn_audit",
+          "cat": "std_button",
+          "source": "rapidocr_cpu",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            865,
+            263
+          ],
+          "err_px": 1.41,
+          "ms": 649.66
+        },
+        {
+          "id": "btn_zoom",
+          "cat": "std_button",
+          "source": "rapidocr_cpu",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1040,
+            262
+          ],
+          "err_px": 1.0,
+          "ms": 679.28
+        },
+        {
+          "id": "btn_prefs",
+          "cat": "std_button",
+          "source": "rapidocr_cpu",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1219,
+            263
+          ],
+          "err_px": 1.0,
+          "ms": 663.36
+        },
+        {
+          "id": "btn_close",
+          "cat": "std_button",
+          "source": "rapidocr_cpu",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1764,
+            263
+          ],
+          "err_px": 1.0,
+          "ms": 588.44
+        },
+        {
+          "id": "icon_play",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            526,
+            398
+          ],
+          "err_px": 13.04,
+          "ms": 600.77
+        },
+        {
+          "id": "icon_pause",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            700,
+            398
+          ],
+          "err_px": 7.07,
+          "ms": 9044.69
+        },
+        {
+          "id": "icon_trash",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            876,
+            398
+          ],
+          "err_px": 3.16,
+          "ms": 9479.97
+        },
+        {
+          "id": "icon_search",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1053,
+            398
+          ],
+          "err_px": 1.0,
+          "ms": 9049.5
+        },
+        {
+          "id": "icon_gear",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            526,
+            558
+          ],
+          "err_px": 13.04,
+          "ms": 8941.16
+        },
+        {
+          "id": "icon_folder",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            703,
+            558
+          ],
+          "err_px": 10.05,
+          "ms": 9395.55
+        },
+        {
+          "id": "icon_lock",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            876,
+            558
+          ],
+          "err_px": 3.16,
+          "ms": 8741.95
+        },
+        {
+          "id": "icon_star",
+          "cat": "blind_icon",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1055,
+            558
+          ],
+          "err_px": 2.24,
+          "ms": 8738.59
+        },
+        {
+          "id": "mini_pin_blue",
+          "cat": "mini_target",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1349,
+            435
+          ],
+          "err_px": 0.0,
+          "ms": 17757.23
+        },
+        {
+          "id": "mini_close_x",
+          "cat": "mini_target",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1771,
+            370
+          ],
+          "err_px": 1.0,
+          "ms": 17473.3
+        },
+        {
+          "id": "mini_checkbox",
+          "cat": "mini_target",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1318,
+            584
+          ],
+          "err_px": 0.0,
+          "ms": 18374.67
+        },
+        {
+          "id": "mini_port_in",
+          "cat": "mini_target",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1289,
+            742
+          ],
+          "err_px": 0.0,
+          "ms": 17591.17
+        },
+        {
+          "id": "mini_port_out",
+          "cat": "mini_target",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1549,
+            742
+          ],
+          "err_px": 1.41,
+          "ms": 17510.42
+        },
+        {
+          "id": "mini_plus",
+          "cat": "mini_target",
+          "source": "iq3s_8082",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1826,
+            1044
+          ],
+          "err_px": 2.0,
+          "ms": 17953.7
+        }
+      ]
+    },
+    {
+      "group": "Group_B_Holo2_4B",
+      "mode": "holo2-4b",
+      "hits": 20,
+      "total": 20,
+      "hit_rate_pct": 100.0,
+      "hits_by_cat": {
+        "std_button": "6/6",
+        "blind_icon": "8/8",
+        "mini_target": "6/6"
+      },
+      "mean_err_px": 6.88,
+      "p95_err_px": 18.38,
+      "mean_ms": 627.83,
+      "p95_ms": 756.89,
+      "cold_start_s": 2.11,
+      "vram_baseline_mib": 283,
+      "vram_peak_mib": 5515,
+      "vram_delta_peak_mib": 5232,
+      "min_mem_available_gib": 39.13,
+      "idle_watchdog": {
+        "exited": true,
+        "wait_s": 25.5,
+        "vram_mib": 619,
+        "procs": [
+          {
+            "pid": 3588,
+            "mib": 260
+          },
+          {
+            "pid": 270555,
+            "mib": 330
+          }
+        ]
+      },
+      "per_target": [
+        {
+          "id": "btn_save",
+          "cat": "std_button",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            477,
+            255
+          ],
+          "err_px": 18.38,
+          "ms": 3447.29
+        },
+        {
+          "id": "btn_export",
+          "cat": "std_button",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            691,
+            257
+          ],
+          "err_px": 8.6,
+          "ms": 679.96
+        },
+        {
+          "id": "btn_audit",
+          "cat": "std_button",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            849,
+            255
+          ],
+          "err_px": 16.55,
+          "ms": 291.01
+        },
+        {
+          "id": "btn_zoom",
+          "cat": "std_button",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1019,
+            255
+          ],
+          "err_px": 21.19,
+          "ms": 208.22
+        },
+        {
+          "id": "btn_prefs",
+          "cat": "std_button",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1211,
+            255
+          ],
+          "err_px": 10.63,
+          "ms": 202.07
+        },
+        {
+          "id": "btn_close",
+          "cat": "std_button",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1764,
+            255
+          ],
+          "err_px": 7.0,
+          "ms": 203.56
+        },
+        {
+          "id": "icon_play",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            511,
+            395
+          ],
+          "err_px": 4.47,
+          "ms": 205.14
+        },
+        {
+          "id": "icon_pause",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            691,
+            395
+          ],
+          "err_px": 4.47,
+          "ms": 202.59
+        },
+        {
+          "id": "icon_trash",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            872,
+            395
+          ],
+          "err_px": 4.12,
+          "ms": 200.14
+        },
+        {
+          "id": "icon_search",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1053,
+            395
+          ],
+          "err_px": 4.0,
+          "ms": 200.58
+        },
+        {
+          "id": "icon_gear",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            513,
+            555
+          ],
+          "err_px": 4.0,
+          "ms": 640.24
+        },
+        {
+          "id": "icon_folder",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            684,
+            554
+          ],
+          "err_px": 10.3,
+          "ms": 277.67
+        },
+        {
+          "id": "icon_lock",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            872,
+            555
+          ],
+          "err_px": 4.12,
+          "ms": 635.22
+        },
+        {
+          "id": "icon_star",
+          "cat": "blind_icon",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1044,
+            555
+          ],
+          "err_px": 9.85,
+          "ms": 688.97
+        },
+        {
+          "id": "mini_pin_blue",
+          "cat": "mini_target",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1349,
+            433
+          ],
+          "err_px": 2.0,
+          "ms": 747.21
+        },
+        {
+          "id": "mini_close_x",
+          "cat": "mini_target",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1771,
+            370
+          ],
+          "err_px": 1.0,
+          "ms": 726.55
+        },
+        {
+          "id": "mini_checkbox",
+          "cat": "mini_target",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1316,
+            583
+          ],
+          "err_px": 2.24,
+          "ms": 749.0
+        },
+        {
+          "id": "mini_port_in",
+          "cat": "mini_target",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1289,
+            742
+          ],
+          "err_px": 0.0,
+          "ms": 756.89
+        },
+        {
+          "id": "mini_port_out",
+          "cat": "mini_target",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1550,
+            742
+          ],
+          "err_px": 1.0,
+          "ms": 742.04
+        },
+        {
+          "id": "mini_plus",
+          "cat": "mini_target",
+          "source": "holo2-4b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1825,
+            1042
+          ],
+          "err_px": 3.61,
+          "ms": 752.26
+        }
+      ]
+    },
+    {
+      "group": "Group_C_UI_Venus_2_9B",
+      "mode": "ui-venus-2-9b",
+      "hits": 15,
+      "total": 20,
+      "hit_rate_pct": 75.0,
+      "hits_by_cat": {
+        "std_button": "4/6",
+        "blind_icon": "5/8",
+        "mini_target": "6/6"
+      },
+      "mean_err_px": 252.42,
+      "p95_err_px": 999.0,
+      "mean_ms": 2460.11,
+      "p95_ms": 2854.57,
+      "cold_start_s": 2.11,
+      "vram_baseline_mib": 283,
+      "vram_peak_mib": 7943,
+      "vram_delta_peak_mib": 7660,
+      "min_mem_available_gib": 39.73,
+      "idle_watchdog": {
+        "exited": true,
+        "wait_s": 25.7,
+        "vram_mib": 591,
+        "procs": [
+          {
+            "pid": 3588,
+            "mib": 260
+          },
+          {
+            "pid": 271420,
+            "mib": 302
+          }
+        ]
+      },
+      "per_target": [
+        {
+          "id": "btn_save",
+          "cat": "std_button",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            488,
+            261
+          ],
+          "err_px": 6.08,
+          "ms": 4500.98
+        },
+        {
+          "id": "btn_export",
+          "cat": "std_button",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            683,
+            263
+          ],
+          "err_px": 1.41,
+          "ms": 2789.42
+        },
+        {
+          "id": "btn_audit",
+          "cat": "std_button",
+          "source": "ui-venus-2-9b",
+          "ok": false,
+          "hit": false,
+          "used_zoom": false,
+          "click": [
+            null,
+            null
+          ],
+          "err_px": 999.0,
+          "ms": 2141.5
+        },
+        {
+          "id": "btn_zoom",
+          "cat": "std_button",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1035,
+            261
+          ],
+          "err_px": 4.12,
+          "ms": 2055.95
+        },
+        {
+          "id": "btn_prefs",
+          "cat": "std_button",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1215,
+            261
+          ],
+          "err_px": 4.12,
+          "ms": 2058.82
+        },
+        {
+          "id": "btn_close",
+          "cat": "std_button",
+          "source": "ui-venus-2-9b",
+          "ok": false,
+          "hit": false,
+          "used_zoom": false,
+          "click": [
+            null,
+            null
+          ],
+          "err_px": 999.0,
+          "ms": 2049.06
+        },
+        {
+          "id": "icon_play",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": false,
+          "hit": false,
+          "used_zoom": false,
+          "click": [
+            null,
+            null
+          ],
+          "err_px": 999.0,
+          "ms": 2094.18
+        },
+        {
+          "id": "icon_pause",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            687,
+            397
+          ],
+          "err_px": 6.32,
+          "ms": 2055.52
+        },
+        {
+          "id": "icon_trash",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": false,
+          "hit": false,
+          "used_zoom": false,
+          "click": [
+            null,
+            null
+          ],
+          "err_px": 999.0,
+          "ms": 2096.84
+        },
+        {
+          "id": "icon_search",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1050,
+            398
+          ],
+          "err_px": 3.16,
+          "ms": 2057.61
+        },
+        {
+          "id": "icon_gear",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            506,
+            557
+          ],
+          "err_px": 7.28,
+          "ms": 2057.95
+        },
+        {
+          "id": "icon_folder",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            687,
+            555
+          ],
+          "err_px": 7.21,
+          "ms": 2058.25
+        },
+        {
+          "id": "icon_lock",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": false,
+          "hit": false,
+          "used_zoom": false,
+          "click": [
+            null,
+            null
+          ],
+          "err_px": 999.0,
+          "ms": 2098.53
+        },
+        {
+          "id": "icon_star",
+          "cat": "blind_icon",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": false,
+          "click": [
+            1050,
+            557
+          ],
+          "err_px": 3.61,
+          "ms": 2055.92
+        },
+        {
+          "id": "mini_pin_blue",
+          "cat": "mini_target",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1348,
+            434
+          ],
+          "err_px": 1.41,
+          "ms": 2803.48
+        },
+        {
+          "id": "mini_close_x",
+          "cat": "mini_target",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1770,
+            370
+          ],
+          "err_px": 1.41,
+          "ms": 2846.74
+        },
+        {
+          "id": "mini_checkbox",
+          "cat": "mini_target",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1315,
+            582
+          ],
+          "err_px": 3.61,
+          "ms": 2846.65
+        },
+        {
+          "id": "mini_port_in",
+          "cat": "mini_target",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1288,
+            741
+          ],
+          "err_px": 1.41,
+          "ms": 2854.57
+        },
+        {
+          "id": "mini_port_out",
+          "cat": "mini_target",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1549,
+            741
+          ],
+          "err_px": 2.24,
+          "ms": 2842.74
+        },
+        {
+          "id": "mini_plus",
+          "cat": "mini_target",
+          "source": "ui-venus-2-9b",
+          "ok": true,
+          "hit": true,
+          "used_zoom": true,
+          "click": [
+            1828,
+            1044
+          ],
+          "err_px": 0.0,
+          "ms": 2837.49
+        }
+      ]
+    }
+  ],
+  "winner_model": "holo2-4b",
+  "winner_group": "Group_B_Holo2_4B"
+}

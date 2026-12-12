@@ -1,0 +1,114 @@
+{
+  "task": "m17_p21",
+  "base_commit": "87b7f70",
+  "status": "PASS",
+  "redline_violations": 0,
+  "step0_gpu_switch_fix": {
+    "file": "/home/justin/.gpu_switch.sh",
+    "interactive_type_t": ["function", "function", "function"],
+    "exported_bash_func": "none"
+  },
+  "step1_cpu_rapidocr": {
+    "venv": "/mnt/c/ai_tools/gui-grounder/venv",
+    "script": "/mnt/c/ai_tools/gui-grounder/ocr_locate.py",
+    "rapidocr_onnxruntime_version": "1.4.4",
+    "wheel_sha256": "971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf",
+    "test_1080p_zh_tw_en": {
+      "hits": "8/8",
+      "avg_ms": 565.19,
+      "mean_err_px": 2.74,
+      "cuda_visible_devices": ""
+    }
+  },
+  "step2_sandbox_benchmark": {
+    "app": "coding_agent/m17/p21/bench/bench_app.py",
+    "window_logical_size": [1520, 880],
+    "sandbox_screen_size": [2259, 1271],
+    "dpr": 2.0,
+    "targets_total": 20,
+    "categories": {"std_button": 6, "blind_icon": 8, "mini_target": 6},
+    "atspi_visible_buttons": 6
+  },
+  "step3_models_and_worker": {
+    "llama_server_cuda": "/mnt/c/ai_tools/llama.cpp-cuda/build/bin/llama-server",
+    "llama_version": "9235 (d14ce3dab)",
+    "worker": "/mnt/c/ai_tools/gui-grounder/grounder_worker.py",
+    "loopback_endpoint": "http://127.0.0.1:8084",
+    "idle_watchdog_s": 25.0,
+    "models": {
+      "holo2-4b": {
+        "src": "mradermacher/Holo2-4B-GGUF",
+        "license": "apache-2.0",
+        "path": "/mnt/c/ai_models/vision/grounding/holo2-4b/q4-k-m",
+        "gguf_sha256_prefix": "7081e269fb8b",
+        "mmproj_sha256_prefix": "ddcadf125c40"
+      },
+      "ui-venus-2-9b": {
+        "src": "bartowski/UI-Venus-2-9B-GGUF",
+        "license": "apache-2.0 (per GGUF repo)",
+        "path": "/mnt/c/ai_models/vision/grounding/ui-venus-2-9b/q4-k-m",
+        "gguf_sha256_prefix": "f2a8533b4adf",
+        "mmproj_sha256_prefix": "6ef77c3bf873"
+      }
+    }
+  },
+  "step4_shootout": {
+    "winner_model": "holo2-4b",
+    "group_a_iq3s_rapidocr": {
+      "hits": "20/20",
+      "hit_rate_pct": 100.0,
+      "cats": {"std_button": "6/6", "blind_icon": "8/8", "mini_target": "6/6"},
+      "mean_err_px": 3.25,
+      "p95_err_px": 13.04,
+      "mean_ms": 8744.43,
+      "p95_ms": 17953.7,
+      "vram_peak_mib": 283,
+      "min_mem_available_gib": 42.3
+    },
+    "group_b_holo2_4b": {
+      "hits": "20/20",
+      "hit_rate_pct": 100.0,
+      "cats": {"std_button": "6/6", "blind_icon": "8/8", "mini_target": "6/6"},
+      "mean_err_px": 6.88,
+      "p95_err_px": 18.38,
+      "mean_ms": 627.83,
+      "p95_ms": 756.89,
+      "cold_start_s": 2.11,
+      "vram_peak_mib": 5515,
+      "min_mem_available_gib": 39.13
+    },
+    "group_c_ui_venus_2_9b": {
+      "hits": "15/20",
+      "hit_rate_pct": 75.0,
+      "cats": {"std_button": "4/6", "blind_icon": "5/8", "mini_target": "6/6"},
+      "mean_err_px": 252.42,
+      "p95_err_px": 999.0,
+      "mean_ms": 2460.11,
+      "p95_ms": 2854.57,
+      "cold_start_s": 2.11,
+      "vram_peak_mib": 7943,
+      "min_mem_available_gib": 39.73
+    }
+  },
+  "step4_coexistence_acceptance_b": {
+    "router": "/mnt/c/ai_tools/gui-grounder/gui_locate.py",
+    "hits": "5/5",
+    "cold_start_s": 1.06,
+    "warm_mean_ms": 1287.19,
+    "idle_exit_observed_s": 25.07,
+    "vram_baseline_mib": 283,
+    "vram_peak_mib": 5483,
+    "vram_final_mib": 283,
+    "vram_100pct_returned": true,
+    "min_mem_available_gib": 38.47,
+    "gpu_lease_busy_fallback": "L4_iq3s_fallback (rc=0, vram=283 MiB)",
+    "witness_video": "coding_agent/m17/witness/p21_coexist_1080p_fmp4.mp4",
+    "witness_video_sha256": "a1b851a25d97afacc212ad4127a85bdb9a9aa8affdcce32993a60806cd4c8ff5",
+    "mirror_6tb": "/mnt/backup6tb/m17_witness_p21_20261212_215006/"
+  },
+  "desktop_integrity": {
+    "katerc_sha256": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+    "fcitx5_pid": 5875,
+    "win_count": 9
+  }
+}
