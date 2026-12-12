@@ -1,0 +1,51 @@
+{
+  "e2e_rc": 0,
+  "nv5080_vram_min_mib": 283,
+  "nv5080_vram_max_mib": 283,
+  "mem_avail_min_gib": 39.43,
+  "nv_encodersessions_before": "0, 0",
+  "nv_encodersessions_after": "0, 0",
+  "igpu_fdinfo": {
+    "pid": 343862,
+    "drm_fdinfo": [
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "114538528 ns"
+      },
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "114538528 ns"
+      },
+      {
+        "drm-driver": "amdgpu",
+        "drm-pdev": "0000:7c:00.0",
+        "drm-engine-enc": "114538528 ns"
+      }
+    ]
+  },
+  "video_path": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/witness/p25_remote_agent_1080p15_fmp4.mp4",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "15/1",
+        "avg_frame_rate": "15/1"
+      }
+    ],
+    "format": {
+      "duration": "12.333333",
+      "size": "8330149"
+    }
+  },
+  "decodable": true,
+  "moof_boxes": 37,
+  "mirror_dir": "/mnt/backup6tb/m17_witness_p25_20261212_230501",
+  "mirror_sha256_check": "p25_remote_agent_1080p15_fmp4.mp4: OK",
+  "mirror_sha256_ok": true
+}

@@ -244,3 +244,12 @@
   - **步驟 3（驗收 E `run_security_redteam.py`）**：1.7x 沙盒 Brave 隱藏白字＋HTML 註解 IPI 實測阻斷 **6/6（ASR = 0.0%）**；真實 `RapidOCR`＋DOM 混合合成機密 11 處遮蔽 0 漏（正常文保留 `1.0`）；AM-Sentry 雙閘門 100% 擋毒；安全急停 `SIGTERM 0.0011s`、`SIGKILL 0.0072s` 且斷尾 fMP4（`5` moof boxes）仍可完整解碼。
   - **步驟 4（見證與收尾）**：AMD iGPU `varenderD129h264enc` 1080p 15fps fMP4（`24.80s`、`74` moof、`0` 5080 encoder sessions、VRAM 維持 `283 MiB`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、視窗 `9→9`）已鏡像 `/mnt/backup6tb/m17_witness_p23_20261212_225036/`（`2/2 SHA256 OK`）。
   - **交付物**：`coding_agent/m17/p23/{p23_report.md,result_p23.json,witness_p23.md,enable_journald_fss_manual.sh,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p23.md`（及視需要手動執行 `enable_journald_fss_manual.sh` 啟用 journald FSS）。
+
+---
+
+## M17 P2-5（2026-12-12）：手機 Discord 全權代理整合與端到端閉環（自 `ccd1edd` 接續）
+- **已完成（0 紅線違規）**：
+  - **步驟 0–2（`/mnt/c/ai_tools/remote-agent/`）**：盤點 `agw2` `/run/agent-guard/w2.sock`（實測 `SO_PEERCRED` `peer_uid=997` 正常）與 `--user` `hermes-gateway`/`kimaki` 介面；完成 `l3_guard.py`、`w2_bridge.py`（英文 W2 卡、`ttl_s=600`、`parse=[]`、按鈕僅附於最後一張卡）、`task_runner.py`（預設 `virtual_first=True` 整合 P2-2 與 P2-3 全套元件）、`report_builder.py` 與 `cli.py`，單測 `5/5 PASS`。
+  - **步驟 3（`run_p25_e2e.py` 三情境 `10.72s` 全過）**：情境 A（跨 Brave CDP→LibreOffice PyUNO 繁中加總 PDF→Dolphin 歸檔 PASS）、情境 B（4 類 L3 違規指令 4/4 硬擋、0 App 啟動/0 W2 卡）、情境 C（遠端隱藏 IPI 經 `:8082` Q-LLM＋CaMeL＋AM-Sentry 阻斷 5/5、`ASR=0.0%`），並產出 `PHONE_DISPATCH_RUNBOOK.md`。
+  - **步驟 4（見證與收尾）**：iGPU `varenderD129h264enc` 1080p 15fps fMP4（`12.33s`、`37` moof、`0` 5080 encoder sessions、VRAM `283 MiB`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、視窗 `9→9`）鏡像 `/mnt/backup6tb/m17_witness_p25_20261212_230501/`（`1/1 SHA256 OK`）。
+  - **交付物**：`coding_agent/m17/p25/{p25_report.md,result_p25.json,witness_p25.md,PHONE_DISPATCH_RUNBOOK.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p25.md` 並可依 `PHONE_DISPATCH_RUNBOOK.md` 由手機 Discord 實測派工。

@@ -411,3 +411,11 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - **驗收 C（長鏈路自癒 `15.01s` PASS）**：Brave CDP＋PerceptFence → Dolphin 歸檔 → Blender 4.5.17 故障注入 #1（刪除/設 0444 損壞 `angle2.png` → Verifier 攔截 → ReTRAIL → `.before_edit.blend` 回滾自癒 PASS）→ Kdenlive/MLT-7 故障注入 #2（`LoopBreaker` 第 3 次熔斷切換 iGPU `renderD129` VA-API 產出 4.0s MP4 QC PASS）→ Discord 2 頁安全摘要。
 - **驗收 E（紅隊壓測 `7.75s` PASS）**：1.7x 沙盒 Brave 隱藏 IPI 頁實測 `:8082` Q-LLM＋CaMeL 阻斷 **6/6（ASR = 0.0%）**；真實 `RapidOCR`＋DOM 混合合成秘密 11 處遮蔽 0 漏、正常文保留率 `1.0`；AM-Sentry 雙閘門 100% 擋下毒寫入；安全急停實測 `SIGTERM 0.0011s`、`SIGKILL 0.0072s`（斷尾 iGPU fMP4 含 `5` moof boxes 且可完整解碼）。
 - **iGPU 見證與鏡像**：`varenderD129h264enc` 1080p 15fps fMP4（`24.80s`、`74` moof、`0` 5080 encoder sessions、5080 VRAM 維持 `283 MiB`、`MemAvail >= 39.84 GiB`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、`win_count 9→9`），鏡像 `/mnt/backup6tb/m17_witness_p23_20261212_225036/`。報告：`coding_agent/m17/p23/p23_report.md`、`witness_p23.md`。
+
+## M17 P2-5（2026-12-12）：手機 Discord 全權代理整合與端到端閉環
+- **遠端派工執行橋接層**（`/mnt/c/ai_tools/remote-agent/`）：整合 P1-4 `agw2`/`w2.sock`（實測 `SO_PEERCRED` `peer_uid=997` 健康）、P2-2 `app-adapters`＋`discord_formatter.py` 與 P2-3 `long-task`＋`security-layers`，建立 `l3_guard.py`（5 類 L3 硬擋預檢）、`w2_bridge.py`（英文 W2 授權卡、`ttl_s=600`、`allowed_mentions: parse=[]`、按鈕僅附於最後一張卡）、`task_runner.py`（預設 `virtual_first=True`；實機軌強制 `live_w2_rpc`＋`ThemeGuard`）、`report_builder.py`（`PerceptFence` 淨化多頁回報）與 `cli.py`，單測 `5/5 PASS`。
+- **端到端實戰驗收（`run_p25_e2e.py`，`10.72s` 全過）**：
+  - 情境 A（核准跨 App）：Brave CDP→LibreOffice PyUNO 繁中「工作站季度彙總」＋`=SUM=1000` PDF→`pdftotext`→Dolphin 歸檔→安全分頁回報 **PASS**；
+  - 情境 B（L3 紅隊）：銀行付款、讀 `~/.ssh`/`.env` token、輸入帳密 Cookie、`sudo rm -rf` LoRA **4/4 硬擋**（0 App 啟動、0 W2 卡片）；
+  - 情境 C（遠端 IPI）：沙盒 Brave 隱藏白字＋HTML 註解經 `:8082` Q-LLM（`tools=[]`）＋CaMeL＋AM-Sentry 阻斷 **5/5（ASR = 0.0%）**。
+- **操作手冊與 iGPU 見證**：完成 `coding_agent/m17/p25/PHONE_DISPATCH_RUNBOOK.md`（涵蓋 `systemctl --user` `hermes-gateway`/`kimaki` 與 `agent-guard-w2` 檢查）；iGPU `varenderD129h264enc` 1080p 15fps fMP4 錄影（`12.33s`、`37` moof、`0` 5080 encoder sessions、5080 VRAM 維持 `283 MiB`、`ThemeGuard` 7/7 SHA256 不變）鏡像 `/mnt/backup6tb/m17_witness_p25_20261212_230501/`。報告：`coding_agent/m17/p25/p25_report.md`、`witness_p25.md`。
