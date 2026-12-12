@@ -19,10 +19,34 @@ CAP_REASON = 512 * 1024
 CAP_CONTENT = 256 * 1024
 CAP_ARGS = 64 * 1024
 CAP_RESULT = 2048
+CAP_RESULT_FULL = 32768
 NEW_SESSION_GAP_S = 600
 
-_ERR_RE = re.compile(r"(^\s*error\b|\berror:|traceback \(most recent|\benoent\b|command not found|permission denied|"
-                     r"exit code:? *[1-9]|exited with (code )?[1-9]|\bfailed\b|no such file|not found|\bexception\b|status: *[45]\d\d)", re.I)
+_BASH_FUNC_NOISE_RE = re.compile(
+    r"^.*(?:error importing function definition|syntax error: unexpected end of file from `\{' command on line 0).*$",
+    re.M,
+)
+_EXPLICIT_ERR_RE = re.compile(
+    r"(?:\[is_error\]\s*$|command exited with code [1-9]\d*|process exited with code [1-9]\d*|"
+    r"\bexited with (?:status |code )?[1-9]\d*\b|\bexit code:? *[1-9]\d*\b|"
+    r"traceback \(most recent call last\):|\b(?:SyntaxError|ReferenceError|TypeError|ModuleNotFoundError|ImportError|AssertionError|ENOENT|EACCES|PermissionError):|"
+    r"^\s*(?:Error|ERROR|FATAL|Fatal):|\bcommand not found\b|\bpermission denied\b|"
+    r"\bno such file or directory\b|\bstatus:\s*[45]\d\d\b)",
+    re.I | re.M,
+)
+
+
+def is_tool_error(txt):
+    """Identify genuine tool failures without false positives on harmless bash function warnings or '0 failed' summaries."""
+    if not txt:
+        return False
+    if txt.rstrip().endswith("[is_error]"):
+        return True
+    cleaned = _BASH_FUNC_NOISE_RE.sub("", txt).strip()
+    if not cleaned:
+        return False
+    # Check full text for explicit exit codes / tracebacks, and head for line-anchored Error: prefixes
+    return bool(_EXPLICIT_ERR_RE.search(cleaned[:4000]))
 
 
 def detect_cli(ua, headers_lc):
@@ -296,9 +320,16 @@ class TraceStore:
         for t in reversed(sess.turns[:-1]):
             for ci, c in enumerate(t.calls):
                 if c["result"] is None and (c["id"] == tid or (not tid and not c["id"])):
-                    err = bool(_ERR_RE.search(txt[:600])) or txt.rstrip().endswith("[is_error]")
-                    c["result"] = {"text": _cap(txt, CAP_RESULT), "err": err, "len": len(txt), "ts": time.time()}
-                    n = len(c["result"]["text"]); sess.bytes += n; self.total += n
+                    err = is_tool_error(txt)
+                    lines = txt.count("\n") + (1 if txt else 0)
+                    res_obj = {"text": _cap(txt, CAP_RESULT), "err": err, "len": len(txt), "lines": lines, "ts": time.time()}
+                    if len(txt) > CAP_RESULT:
+                        res_obj["full"] = _cap(txt, CAP_RESULT_FULL)
+                        n = len(res_obj["text"]) + len(res_obj["full"])
+                    else:
+                        n = len(res_obj["text"])
+                    c["result"] = res_obj
+                    sess.bytes += n; self.total += n
                     self.emit({"t": "tool_result", "sid": sess.sid, "turn": t.idx, "i": ci, "id": c["id"], **c["result"]})
                     return
 

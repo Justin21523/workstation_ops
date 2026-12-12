@@ -109,4 +109,34 @@ class T(unittest.TestCase):
         self.assertEqual(s2.summary()["agent_id"], "sub-1")
         self.assertEqual(s2.summary()["task"], "godot3d/player")
 
+    def test_error_detection_no_false_positives_and_line_counts(self):
+        s = TB.TraceStore(tempfile.mkdtemp())
+        # 1. Harmless bash BASH_FUNC noise + pytest 0 failed must NOT mark FAILED
+        h = s.begin(H, req(), "iq3s", True)
+        h.tool_delta(0, "c1", "bash", '{"command":"pytest"}')
+        h.end(200, 10)
+        long_ok = "bash: error importing function definition for `gpu_status'\n" + "\n".join(f"line {i}" for i in range(25)) + "\n25 passed, 0 failed in 0.05s"
+        m2 = req(1, [("c1", long_ok)])["messages"]
+        h2 = s.begin(H, {"messages": m2}, "iq3s", True)
+        h2.tool_delta(0, "c2", "bash", '{"command":"false"}')
+        h2.end(200, 10)
+        m3 = m2 + [
+            {"role": "assistant", "content": "", "tool_calls": [{"id": "c2", "function": {"name": "bash", "arguments": '{"command":"false"}'}}]},
+            {"role": "tool", "tool_call_id": "c2", "content": "Command exited with code 1\nTraceback (most recent call last):\n  File x"},
+        ]
+        h3 = s.begin(H, {"messages": m3}, "iq3s", True)
+        h3.text("done"); h3.end(200, 5)
+        sess = next(iter(s.sessions.values()))
+        r1 = sess.turns[0].calls[0]["result"]
+        r2 = sess.turns[1].calls[0]["result"]
+        self.assertFalse(r1["err"])
+        self.assertEqual(r1["lines"], 27)
+        self.assertTrue(r2["err"])
+        self.assertEqual(sess.summary()["errors"], 1)
+
+    def test_trace_ui_diff_and_collapse_present(self):
+        ui = open(os.path.join(os.path.dirname(__file__), "..", "trace_ui.html"), encoding="utf-8").read()
+        for tok in ("Array.isArray(obj.edits)", "Raw JSON", "Expand all ", "lines.length>15", "computeLineOps"):
+            self.assertIn(tok, ui)
+
 if __name__ == "__main__": unittest.main()

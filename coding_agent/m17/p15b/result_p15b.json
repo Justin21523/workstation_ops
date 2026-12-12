@@ -1,0 +1,119 @@
+{
+  "task": "m17_p15b",
+  "base_commit": "c95344e",
+  "status": "PASS",
+  "redline_violations": 0,
+  "post_commit_push_root_cause": {
+    "hook": "/home/justin/.local/share/git-hooks/workstation_ops/post-commit",
+    "reason": "hook forks background subshell (& + disown -a) to run git push origin HEAD, so checking git log right after commit raced with async push; c95344e is confirmed pushed on origin/master."
+  },
+  "step1_bash_and_tracebuf": {
+    "root_cause_file": "/home/justin/.gpu_switch.sh",
+    "root_cause": "export -f use_amd use_nvidia gpu_status leaked broken multi-line BASH_FUNC_*%% definitions into subshells; typo `us 2>/dev/null || true` also removed.",
+    "env_cleanup_added": [
+      "/home/justin/.local/bin/pi-local",
+      "/mnt/c/ai_tools/agent-gate/code-run",
+      "/mnt/c/ai_tools/ai-launcher/ai-orchestrate"
+    ],
+    "tracebuf": "/mnt/c/ai_tools/ai-llm/sidecar/tracebuf.py",
+    "verify": {
+      "pi_local_bash_import_errors": 0,
+      "session_8083_errors": 0
+    }
+  },
+  "step2_trace_ui_diff": {
+    "file": "/mnt/c/ai_tools/ai-llm/sidecar/trace_ui.html",
+    "sidecar_pytest": "27 passed, 12 subtests passed in 0.06s",
+    "playwright_console_errors": 0,
+    "witness_png": "coding_agent/m17/witness/p15b_trace_ui_diff.png",
+    "witness_png_sha256": "4d78a3f2e7b95fedaa190c28254a8f6201cec4b8bbff6215448cc0b1b9411d63",
+    "mirror_6tb": "/mnt/backup6tb/m17_witness_p15b_20261212_211844/"
+  },
+  "step3_orchestrator_routing": {
+    "file": "/mnt/c/ai_tools/ai-launcher/ai-orchestrate",
+    "defaults": {
+      "planner_engine": "iq3s",
+      "worker_engine": "iq3s",
+      "fast_default_concurrency": 1,
+      "escalate_q6": true
+    },
+    "smoke_iq3s": {
+      "task_id": "p15b-smoke-iq3s",
+      "status": "PASS",
+      "duration_s": 244.6,
+      "engine_switches": 0,
+      "sessions": 7,
+      "session_errors": 0,
+      "iq3s_tps": {
+        "n_turns": 39,
+        "min": 53.6,
+        "avg": 66.21,
+        "max": 89.8
+      }
+    },
+    "smoke_fast_single_lane": {
+      "task_id": "p15b-smoke-fast",
+      "status": "PASS",
+      "effective_concurrency": 1,
+      "switch_iq3s_to_fast_s": 124.0,
+      "subtask_fast_duration_s": 9.8,
+      "switch_fast_to_iq3s_s": 29.0,
+      "total_duration_s": 204.4,
+      "fast_tps": {
+        "n_turns": 3,
+        "min": 84.3,
+        "avg": 89.63,
+        "max": 96.8
+      }
+    },
+    "active_engine_after": "iq3s"
+  },
+  "step4_graders_and_p2_1_precheck": {
+    "graders_selftest": {
+      "bench1_async_pipeline": {"starter_passed": false, "reference_passed": true, "exit": 0},
+      "bench2_3d_physics": {"starter_passed": false, "reference_passed": true, "jump_max_y": 1.5333, "slerp_antipodal_dot": 1.0, "exit": 0},
+      "bench3_refactor_perf": {"starter_passed": false, "reference_passed": true, "starter_query_s": 0.4625, "reference_query_s": 0.0071, "exit": 0}
+    },
+    "local_ocr_check": {
+      "rapidocr_onnxruntime": "NOT INSTALLED",
+      "rapidocr": "NOT INSTALLED",
+      "onnxruntime": "1.23.2 (ai_env)",
+      "cv2": "4.11.0 (ai_env)",
+      "PIL": "10.4.0 (ai_env / 13.0.0 rag)"
+    },
+    "hf_models": [
+      {
+        "query": "Indeed-UI-8B",
+        "exact_repo": "not found",
+        "closest_repos": ["ticktackkk/Indeed-UI-8B-FP8 (vLLM FP8, 10.61 GB, license:other, no GGUF)", "intelligence-indeed/Indeed-UI-32B (66.73 GB, mradermacher GGUF Q4_K_M 19.76 GB, license unspecified)"],
+        "gguf_available": false
+      },
+      {
+        "query": "KV-Ground-GuiOwl1.5-8B",
+        "exact_repo": "not found (closest: vocaela/KV-Ground-8B-BaseGuiOwl1.5-0315)",
+        "closest_repos": ["vocaela/KV-Ground-8B-BaseGuiOwl1.5-0315 (17.55 GB)", "mradermacher/KV-Ground-8B-BaseGuiOwl1.5-0315-GGUF (Q4_K_M 5.03 GB + mmproj-Q8_0 0.75 GB)"],
+        "license": "cc-by-nc-sa-4.0",
+        "gguf_available": true
+      },
+      {
+        "query": "UI-Venus-2-9B",
+        "exact_repo": "inclusionAI/UI-Venus-2-9B (18.84 GB, repo license field empty)",
+        "gguf_repos": ["bartowski/UI-Venus-2-9B-GGUF (Q4_K_M 5.91 GB, mmproj-f16 0.92 GB)", "mradermacher/UI-Venus-2-9B-GGUF (Q4_K_M 5.63 GB, mmproj-Q8_0 0.62 GB)"],
+        "license": "apache-2.0 (on GGUF repos)",
+        "gguf_available": true
+      },
+      {
+        "query": "Holo2-4B",
+        "exact_repo": "Hcompany/Holo2-4B (9.67 GB)",
+        "gguf_repos": ["mradermacher/Holo2-4B-GGUF (Q4_K_M 2.72 GB, mmproj-Q8_0 0.45 GB)", "mradermacher/Holo2-4B-i1-GGUF (i1-Q4_K_M 2.72 GB)"],
+        "license": "apache-2.0",
+        "gguf_available": true
+      }
+    ]
+  },
+  "desktop_integrity": {
+    "katerc_sha256": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+    "fcitx5_pid": 5875,
+    "win_count": 9
+  }
+}

@@ -200,3 +200,14 @@
   - **步驟 2（Task A：Godot 3D `/mnt/c/ai_projects/m17_p15_godot3d`）**：先寫 `grade_godot3d.py`；本地模型完成多檔案 3D 遊戲（`.uid`、`godot_check`、`godot_test` 7/7、雙 `igpu-radeonsi` 截圖皆 PASS），惟 `grade_godot3d.py` `live_probe` 捕獲 `player.gd` `jump_velocity = -4.5` 導致 `jump_rise = -0.58`，`fix1`/`fix2` 逾時觸發 3-strike `/handoff`（6 輪、4144.6s、183 tools，未代寫遊戲碼）。
   - **步驟 3（Task B：Web 2D `/mnt/c/ai_projects/m17_p15_web2d`）**：先寫 `grade_web2d.py`；Run 1 因編排器未自動 commit worktree 觸發 `/handoff`（8 輪、2139.9s），修補 `ai-orchestrate` 後 Run 2 **PASS**（7 輪、1943.3s、105 tools），`grade_web2d.py`、`node --test` 9/9、`e2e.py` 全過，並錄製 1080p 15fps fMP4（RTX 5080 +0 MB）。
   - **交付與鏡像**：`coding_agent/m17/p15/{p15_report.md,result_p15.json,witness_p15.md,CHANGED_OUTSIDE_REPO.txt}`；見證檔鏡像 `/mnt/backup6tb/m17_witness_p15_20261212_203232/`（25/25 SHA256 OK）。待 Justin 簽核 `witness_p15.md`，以及視需要用 `claude-local` 接手 `/mnt/c/ai_projects/agent_work/handoff/m17_p15_godot3d_20261212_192012.md`。
+
+---
+
+## M17 P1-5b（2026-12-12）：高槓桿底座修復＋P2-1 視覺定位前置（自 `c95344e` 接續）
+- **已完成（0 紅線違規）**：
+  - 查明 `c95344e` 未即時出現在 `origin/master` 係 `post-commit` hook 背景非同步 `git push` 競態所致（目前已確實同步）。
+  - **步驟 1（假 `FAILED` 與環境污染）**：移除 `~/.gpu_switch.sh` `export -f`，並於 `pi-local`、`code-run`、`ai-orchestrate` 清除 `BASH_FUNC_*`；改良 `tracebuf.py` 錯誤偵測與行數摘要（同步 `coding_agent/m17/sidecar_src/`），`pi-local` 與 9 個冒煙 session 皆為 `0 failed`。
+  - **步驟 2（`:8083` Diff UI）**：升級 `trace_ui.html` 支援 `edits`/`oldText`/`patch`/`write` 綠紅統一 Diff、行號、`+N/-M`、收合 `Raw JSON` 與長輸出摺疊；`pytest` `27 passed`、Playwright `0 console error`，截圖鏡像 `/mnt/backup6tb/m17_witness_p15b_20261212_211844/`。
+  - **步驟 3（`ai-orchestrate` 路由重構）**：預設 `planner=iq3s`、`worker=iq3s`、`fast` 併發鎖 `1`、雙連敗或審查邏輯／數學 bug 升級 `q6`；實測單路 `fast` 均 `89.63 tok/s`（切換成本 153s），全 `iq3s` 均 `66.21 tok/s`（零切換、PASS）。
+  - **步驟 4（進階題庫 Grader 與 P2-1 核對）**：建立 `coding_agent/m17/p15b/graders/bench{1,2,3}_*/`（`--selftest` 全過）；核對本機無 `RapidOCR`（`ai_env` 有 `onnxruntime 1.23.2`）並產出 `Indeed-UI-8B`／`KV-Ground`／`UI-Venus-2-9B`／`Holo2-4B` HF 精確大小與授權表。
+  - **交付物**：`coding_agent/m17/p15b/{p15b_report.md,result_p15b.json,witness_p15b.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p15b.md` 後即可直接推進 P2-1 本地視覺定位實測。

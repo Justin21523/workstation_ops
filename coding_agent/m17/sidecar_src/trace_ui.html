@@ -25,7 +25,7 @@
 #tl{overflow:auto;flex:1;padding:14px 18px;min-height:0}
 #lanes{display:none;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;padding:12px;gap:12px;align-items:stretch}
 #lanes.active{display:flex}
-.lane{flex:1 0 420px;max-width:640px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-height:0}
+.lane{flex:1 0 440px;max-width:680px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-height:0}
 .lane-hdr{padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);border-radius:8px 8px 0 0}
 .lane-hdr .l1{display:flex;align-items:center;gap:6px;font-weight:700;flex-wrap:wrap}
 .lane-hdr .l2{color:var(--dim);font-size:11px;margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
@@ -39,17 +39,34 @@ details.think pre{margin:6px 0 2px;white-space:pre-wrap;word-break:break-word;co
 .say{white-space:pre-wrap;word-break:break-word}
 details.call{border:1px solid #2c3a52;border-left:3px solid var(--acc);border-radius:5px;background:#131a26}
 details.call.fail{border-color:var(--err);border-left-color:var(--err);background:#241518}
-details.call>summary.ch{padding:5px 8px;display:flex;gap:8px;align-items:center;cursor:pointer;list-style:none}
+details.call>summary.ch{padding:5px 8px;display:flex;gap:8px;align-items:center;cursor:pointer;list-style:none;flex-wrap:wrap}
 details.call>summary.ch::-webkit-details-marker{display:none}
 details.call .nm{color:var(--acc);font-weight:700}details.call.fail .nm{color:var(--err)}
-details.call pre{margin:0;padding:6px 8px;white-space:pre-wrap;word-break:break-word;overflow:auto;color:#b8c4d8;border-top:1px solid #202a3c}
-details.call .res{border-top:1px dashed #2c3a52;color:#a9d8b9}details.call.fail .res{color:#ffb0b0;border-top-color:#5a2a2a}
-details.call .pend{color:var(--warn);padding:4px 8px 6px;font-size:11px;border-top:1px dashed #2c3a52}
-.diff{border-top:1px dashed #2c3a52;padding:6px 8px;font-size:12px;background:#0e141d;overflow:auto}
-.diff .dl{white-space:pre-wrap;word-break:break-word}
-.diff .add{color:#8be9a8;background:#11281b}.diff .del{color:#ff9b9b;background:#2d1417}.diff .hdr{color:#6aa9ff}
+.arg-preview{color:var(--dim);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px}
+details.raw-json{border-top:1px solid #1e2636;background:#10151f}
+details.raw-json>summary{padding:3px 8px;cursor:pointer;color:var(--dim);font-size:11px;user-select:none}
+details.raw-json>summary:hover{color:var(--fg)}
+details.raw-json pre{margin:0;padding:6px 8px;white-space:pre-wrap;word-break:break-word;overflow:auto;color:#9eb0c9;border-top:1px dashed #1e2636;font-size:12px}
+.diff-box{border-top:1px solid #222c3d;background:#0d121a}
+.diff-hdr{padding:5px 8px;background:#141b26;border-bottom:1px solid #222c3d;display:flex;align-items:center;gap:8px;font-size:12px;flex-wrap:wrap}
+.diff-file{color:#e5e9f0;font-weight:700}
+.stat-add{color:#5fd38d;background:#122a1d;padding:0 5px;border-radius:4px;font-size:11px;font-weight:700}
+.stat-del{color:#ff7b7b;background:#2f1519;padding:0 5px;border-radius:4px;font-size:11px;font-weight:700}
+.diff-grid{font-size:12px;overflow-x:auto;padding:3px 0}
+.drow{display:grid;grid-template-columns:42px 42px 18px 1fr;line-height:1.4;padding:0 6px}
+.drow.add{background:#10291b;color:#9ef0b8}.drow.del{background:#2d1418;color:#ffa3a3}.drow.hunk{background:#162030;color:#6aa9ff;font-size:11px;padding:2px 6px}
+.drow .ln{color:#616c80;text-align:right;padding-right:6px;user-select:none}
+.drow.add .ln{color:#498c63}.drow.del .ln{color:#8f4d56}
+.drow .sg{user-select:none;text-align:center;font-weight:700}
+.drow .tx{white-space:pre-wrap;word-break:break-word}
+.res-box{border-top:1px dashed #2c3a52}.fail .res-box{border-top-color:#5a2a2a}
+.res-hdr{padding:4px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim);background:#101722}
+.res-pre{margin:0;padding:6px 8px;white-space:pre-wrap;word-break:break-word;overflow:auto;color:#a9d8b9;font-size:12px}.fail .res-pre{color:#ffb0b0}
+.res-gap{padding:2px 8px;color:var(--warn);font-size:11px;background:#1a1914;border-top:1px dashed #353020;border-bottom:1px dashed #353020}
+.pend{color:var(--warn);padding:4px 8px 6px;font-size:11px;border-top:1px dashed #2c3a52}
 button{background:#232a36;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:12px}
 button:hover{background:#2b3444}button.on{background:#243550;border-color:var(--acc);color:#fff}
+button.mini{padding:1px 7px;font-size:11px}
 .empty{color:var(--dim);padding:30px;text-align:center}
 .parent-link{color:var(--dim);font-size:11px}
 </style></head><body>
@@ -71,7 +88,7 @@ button:hover{background:#2b3444}button.on{background:#243550;border-color:var(--
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let sessions=new Map(), fullCache=new Map(), cur=null, curId=null, viewMode="timeline";
-let allOpen=true, toggledThink=new Map(), toggledCall=new Map(), dirty=false, status={};
+let allOpen=true, toggledThink=new Map(), toggledCall=new Map(), openRaw=new Set(), openResFull=new Set(), dirty=false, status={};
 const ago=t=>{const d=Math.max(0,Date.now()/1000-t);return d<60?Math.round(d)+"s ago":d<3600?Math.round(d/60)+"m ago":Math.round(d/3600)+"h ago"};
 function roleClass(r){
   const s=(r||"").toLowerCase();
@@ -80,18 +97,12 @@ function roleClass(r){
   if(s)return"sub";
   return"";
 }
-function roleBadge(s){
-  if(!s.role)return null;
-  return el("span","role "+roleClass(s.role),s.role);
-}
+function roleBadge(s){return s.role?el("span","role "+roleClass(s.role),s.role):null}
 function buildOrderedSessions(){
   const arr=[...sessions.values()].sort((a,b)=>b.t_last-a.t_last);
   const byParent=new Map(), roots=[], byId=new Map(arr.map(s=>[s.sid,s]));
   const byTaskOrId=new Map();
-  for(const s of arr){
-    if(s.agent_id)byTaskOrId.set(s.agent_id,s);
-    if(s.task)byTaskOrId.set(s.task,s);
-  }
+  for(const s of arr){if(s.agent_id)byTaskOrId.set(s.agent_id,s);if(s.task)byTaskOrId.set(s.task,s)}
   const resolveParent=s=>{
     if(!s.parent)return null;
     if(byId.has(s.parent))return byId.get(s.parent);
@@ -100,10 +111,8 @@ function buildOrderedSessions(){
   };
   for(const s of arr){
     const p=resolveParent(s);
-    if(p&&p.sid!==s.sid){
-      if(!byParent.has(p.sid))byParent.set(p.sid,[]);
-      byParent.get(p.sid).push(s);
-    }else roots.push(s);
+    if(p&&p.sid!==s.sid){if(!byParent.has(p.sid))byParent.set(p.sid,[]);byParent.get(p.sid).push(s)}
+    else roots.push(s);
   }
   const out=[];
   for(const r of roots){
@@ -134,34 +143,142 @@ function renderList(){
   }
 }
 function fmtArgs(a){try{return JSON.stringify(JSON.parse(a),null,2)}catch(e){return a||""}}
-function buildDiffElement(aStr, rText){
-  const lines=[];
+function argSummary(aStr){
+  try{
+    const o=JSON.parse(aStr||"{}");
+    if(o.command)return String(o.command).replace(/\s+/g," ").slice(0,90);
+    if(o.cmd)return String(o.cmd).replace(/\s+/g," ").slice(0,90);
+    const p=o.path??o.filePath??o.file_path;
+    if(p)return String(p);
+    if(o.query)return String(o.query).slice(0,80);
+  }catch(e){}
+  return"";
+}
+function computeLineOps(oldStr, newStr){
+  const a=oldStr===""?[]:oldStr.split("\n"), b=newStr===""?[]:newStr.split("\n");
+  const m=a.length, n=b.length;
+  if(m*n>180000){
+    const ops=[];
+    a.forEach((l,i)=>ops.push({t:"del",o:i+1,n:"",tx:l}));
+    b.forEach((l,j)=>ops.push({t:"add",o:"",n:j+1,tx:l}));
+    return ops;
+  }
+  const dp=Array.from({length:m+1},()=>new Int32Array(n+1));
+  for(let i=m-1;i>=0;i--){
+    for(let j=n-1;j>=0;j--){
+      dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    }
+  }
+  const ops=[];let i=0,j=0;
+  while(i<m&&j<n){
+    if(a[i]===b[j]){ops.push({t:"eq",o:i+1,n:j+1,tx:a[i]});i++;j++}
+    else if(dp[i+1][j]>=dp[i][j+1]){ops.push({t:"del",o:i+1,n:"",tx:a[i]});i++}
+    else{ops.push({t:"add",o:"",n:j+1,tx:b[j]});j++}
+  }
+  while(i<m){ops.push({t:"del",o:i+1,n:"",tx:a[i]});i++}
+  while(j<n){ops.push({t:"add",o:"",n:j+1,tx:b[j]});j++}
+  return ops;
+}
+function hunkOps(ops, ctx=3){
+  const keep=new Uint8Array(ops.length);
+  for(let i=0;i<ops.length;i++){
+    if(ops[i].t!=="eq"){
+      for(let k=Math.max(0,i-ctx);k<=Math.min(ops.length-1,i+ctx);k++)keep[k]=1;
+    }
+  }
+  const out=[];let inGap=false;
+  for(let i=0;i<ops.length;i++){
+    if(keep[i]){
+      if(inGap){out.push({t:"hunk",tx:"@@ … @@"});inGap=false}
+      out.push(ops[i]);
+    }else if(out.length)inGap=true;
+  }
+  return out.length?out:ops;
+}
+function buildDiffElement(callName, aStr, rText){
+  const hunks=[];let filePath="", modeLabel="Edit", adds=0, dels=0;
   try{
     const obj=JSON.parse(aStr||"{}");
-    const oldT=obj.oldText??obj.oldString??obj.old_string??obj.old??null;
-    const newT=obj.newText??obj.newString??obj.new_string??obj.new??null;
-    const path=obj.path??obj.filePath??obj.file_path??"";
-    if(typeof oldT==="string"&&typeof newT==="string"){
-      if(path)lines.push({c:"hdr",t:"--- "+path});
-      for(const l of oldT.split("\n"))lines.push({c:"del",t:"- "+l});
-      for(const l of newT.split("\n"))lines.push({c:"add",t:"+ "+l});
-    }else if(typeof obj.patch==="string"||typeof obj.diff==="string"){
-      const txt=obj.patch||obj.diff;
-      for(const l of txt.split("\n")){
-        const c=l.startsWith("+")&&!l.startsWith("+++")?"add":l.startsWith("-")&&!l.startsWith("---")?"del":l.startsWith("@@")?"hdr":"";
-        lines.push({c,t:l});
+    filePath=String(obj.path??obj.filePath??obj.file_path??"");
+    if(Array.isArray(obj.edits)&&obj.edits.length){
+      obj.edits.forEach((ed,idx)=>{
+        if(ed&&typeof ed==="object"){
+          const o=String(ed.oldText??ed.oldString??ed.old_string??"");
+          const nw=String(ed.newText??ed.newString??ed.new_string??"");
+          const ops=hunkOps(computeLineOps(o,nw));
+          if(obj.edits.length>1)hunks.push({t:"hunk",tx:"@@ edit hunk #"+(idx+1)+" @@"});
+          for(const op of ops){if(op.t==="add")adds++;else if(op.t==="del")dels++;hunks.push(op)}
+        }
+      });
+    }else{
+      const oldT=obj.oldText??obj.oldString??obj.old_string??obj.old??null;
+      const newT=obj.newText??obj.newString??obj.new_string??obj.new??null;
+      if(typeof oldT==="string"&&typeof newT==="string"){
+        for(const op of hunkOps(computeLineOps(oldT,newT))){if(op.t==="add")adds++;else if(op.t==="del")dels++;hunks.push(op)}
+      }else if(typeof obj.patch==="string"||typeof obj.diff==="string"){
+        modeLabel="Patch";
+        const txt=obj.patch||obj.diff;let ol=1,nl=1;
+        for(const l of txt.split("\n")){
+          if(l.startsWith("@@")){hunks.push({t:"hunk",tx:l})}
+          else if(l.startsWith("+")&&!l.startsWith("+++")){adds++;hunks.push({t:"add",o:"",n:nl++,tx:l.slice(1)})}
+          else if(l.startsWith("-")&&!l.startsWith("---")){dels++;hunks.push({t:"del",o:ol++,n:"",tx:l.slice(1)})}
+          else{hunks.push({t:"eq",o:ol++,n:nl++,tx:l.startsWith(" ")?l.slice(1):l})}
+        }
+      }else if(typeof obj.content==="string"&&(filePath||/write|create/i.test(callName||""))){
+        modeLabel="Write";
+        const lines=obj.content.split("\n");
+        lines.forEach((l,i)=>{adds++;hunks.push({t:"add",o:"",n:i+1,tx:l})});
       }
     }
   }catch(e){}
-  if(!lines.length&&rText&&(rText.includes("\n@@ ")||rText.startsWith("--- "))){
+  if(!hunks.length&&rText&&(rText.includes("\n@@ ")||rText.startsWith("--- "))){
+    modeLabel="Diff";let ol=1,nl=1;
     for(const l of rText.split("\n")){
-      const c=l.startsWith("+")&&!l.startsWith("+++")?"add":l.startsWith("-")&&!l.startsWith("---")?"del":l.startsWith("@@")?"hdr":"";
-      lines.push({c,t:l});
+      if(l.startsWith("@@")){hunks.push({t:"hunk",tx:l})}
+      else if(l.startsWith("+")&&!l.startsWith("+++")){adds++;hunks.push({t:"add",o:"",n:nl++,tx:l.slice(1)})}
+      else if(l.startsWith("-")&&!l.startsWith("---")){dels++;hunks.push({t:"del",o:ol++,n:"",tx:l.slice(1)})}
+      else{hunks.push({t:"eq",o:ol++,n:nl++,tx:l.startsWith(" ")?l.slice(1):l})}
     }
   }
-  if(!lines.length)return null;
-  const box=el("div","diff");
-  for(const l of lines){const row=el("div","dl"+(l.c?" "+l.c:""),l.t);box.appendChild(row)}
+  if(!hunks.length)return null;
+  const box=el("div","diff-box");
+  const hdr=el("div","diff-hdr");
+  hdr.append(el("span","diff-file",modeLabel+(filePath?" · "+filePath:"")),el("span","stat-add","+"+adds),el("span","stat-del","-"+dels));
+  box.appendChild(hdr);
+  const grid=el("div","diff-grid");
+  for(const row of hunks){
+    if(row.t==="hunk"){grid.appendChild(el("div","drow hunk",row.tx));continue}
+    const r=el("div","drow "+row.t);
+    r.append(el("span","ln",String(row.o??"")),el("span","ln",String(row.n??"")),
+             el("span","sg",row.t==="add"?"+":row.t==="del"?"-":" "),el("span","tx",row.tx));
+    grid.appendChild(r);
+  }
+  box.appendChild(grid);
+  return box;
+}
+function renderResultBox(ck, r){
+  const box=el("div","res-box");
+  const fullTxt=r.full||r.text||"";
+  const lines=fullTxt.split("\n");
+  const nLines=r.lines||lines.length;
+  const isLong=lines.length>15;
+  const expanded=openResFull.has(ck);
+  const hdr=el("div","res-hdr");
+  const truncNote=r.len>fullTxt.length?" (capped "+fullTxt.length+"/"+r.len+")":"";
+  hdr.appendChild(el("span",null,"result · "+nLines+" lines · "+r.len+" chars"+truncNote));
+  if(isLong){
+    const btn=el("button","mini",expanded?"Collapse (6+6)":"Expand all "+lines.length+" lines");
+    btn.onclick=e=>{e.preventDefault();e.stopPropagation();expanded?openResFull.delete(ck):openResFull.add(ck);renderTL()};
+    hdr.appendChild(btn);
+  }
+  box.appendChild(hdr);
+  if(isLong&&!expanded){
+    box.appendChild(el("pre","res-pre",lines.slice(0,6).join("\n")));
+    box.appendChild(el("div","res-gap","⋯ "+(lines.length-12)+" lines hidden ⋯"));
+    box.appendChild(el("pre","res-pre",lines.slice(-6).join("\n")));
+  }else{
+    box.appendChild(el("pre","res-pre",fullTxt));
+  }
   return box;
 }
 function renderTurn(sid, t){
@@ -190,16 +307,22 @@ function renderTurn(sid, t){
     cd.open=toggledCall.has(ck)?toggledCall.get(ck):allOpen;
     cd.ontoggle=()=>{toggledCall.set(ck,cd.open)};
     const ch=el("summary","ch");
-    ch.append(el("span","nm",c.name||"(unnamed)"),el("span","dim",c.id||""));
+    ch.append(el("span","nm",c.name||"(unnamed)"));
+    const ap=argSummary(c.arguments);if(ap)ch.append(el("span","arg-preview",ap));
     if(r&&r.err)ch.appendChild(el("span","e","FAILED"));
     cd.appendChild(ch);
-    if(c.arguments)cd.appendChild(el("pre",null,fmtArgs(c.arguments)));
-    const diffEl=buildDiffElement(c.arguments,r&&r.text);
+    const diffEl=buildDiffElement(c.name,c.arguments,r&&r.text);
     if(diffEl)cd.appendChild(diffEl);
-    if(r){
-      const p=el("pre","res",r.text+(r.len>r.text.length?"\n… ("+r.len+" chars total)":""));
-      cd.appendChild(p);
-    }else cd.appendChild(el("div","pend","awaiting result (comes with the next request)"));
+    if(c.arguments){
+      const rawDt=el("details","raw-json");
+      rawDt.open=openRaw.has(ck);
+      rawDt.ontoggle=()=>{rawDt.open?openRaw.add(ck):openRaw.delete(ck)};
+      rawDt.appendChild(el("summary",null,"Raw JSON ("+c.arguments.length+" chars)"));
+      rawDt.appendChild(el("pre",null,fmtArgs(c.arguments)));
+      cd.appendChild(rawDt);
+    }
+    if(r)cd.appendChild(renderResultBox(ck,r));
+    else cd.appendChild(el("div","pend","awaiting result (comes with the next request)"));
     b.appendChild(cd);
   }
   d.appendChild(b);return d;
@@ -210,15 +333,12 @@ function laneGroupFor(sid){
   const sel=sessions.get(sid)||all[0];
   let rootKey=sel.parent||sel.agent_id||sel.task||sel.sid;
   for(const s of all){
-    if(sel.parent&&(s.sid===sel.parent||s.agent_id===sel.parent||s.task===sel.parent)){
-      rootKey=s.parent||s.sid;break;
-    }
+    if(sel.parent&&(s.sid===sel.parent||s.agent_id===sel.parent||s.task===sel.parent)){rootKey=s.parent||s.sid;break}
   }
   const group=all.filter(s=>
     s.sid===rootKey||s.parent===rootKey||s.sid===sel.sid||
     (sel.parent&&(s.parent===sel.parent||s.sid===sel.parent||s.agent_id===sel.parent||s.task===sel.parent))||
-    (sel.agent_id&&s.parent===sel.agent_id)||
-    (sel.task&&s.parent===sel.task)
+    (sel.agent_id&&s.parent===sel.agent_id)||(sel.task&&s.parent===sel.task)
   );
   if(group.length<=1){
     const roleGroup=all.filter(s=>s.role||s.parent);
@@ -258,21 +378,14 @@ async function renderLanes(){
     hdr.append(l1,l2);
     const body=el("div","lane-body");
     for(const t of full.turn_list)body.appendChild(renderTurn(s.sid,t));
-    lane.append(hdr,body);
-    L.appendChild(lane);
+    lane.append(hdr,body);L.appendChild(lane);
     if(follow)body.scrollTop=body.scrollHeight;
   }
 }
 function renderTL(){
   dirty=false;
-  if(viewMode==="lanes"){
-    $("#tl").style.display="none";
-    $("#lanes").classList.add("active");
-    renderLanes();
-    return;
-  }
-  $("#lanes").classList.remove("active");
-  $("#tl").style.display="block";
+  if(viewMode==="lanes"){$("#tl").style.display="none";$("#lanes").classList.add("active");renderLanes();return}
+  $("#lanes").classList.remove("active");$("#tl").style.display="block";
   const T=$("#tl");const keep=T.scrollTop;T.textContent="";
   if(!cur){T.appendChild(el("div","empty","Select a session"));return}
   const roleStr=cur.role?("["+cur.role+"] "):"";
@@ -283,60 +396,31 @@ function renderTL(){
 }
 function schedule(){if(!dirty){dirty=true;requestAnimationFrame(renderTL)}}
 async function select(sid){
-  curId=sid;
-  const r=await fetch("/api/session/"+sid);
-  if(!r.ok)return;
-  cur=await r.json();
-  fullCache.set(sid,cur);
-  renderList();
-  renderTL();
+  curId=sid;const r=await fetch("/api/session/"+sid);if(!r.ok)return;
+  cur=await r.json();fullCache.set(sid,cur);renderList();renderTL();
 }
 async function refreshStatus(){try{const j=await (await fetch("/api/record")).json();status=j;
   $("#stat").textContent=j.n_sessions+" sessions in memory · "+(j.bytes/1048576).toFixed(1)+" / "+(j.max_bytes/1048576)+" MB · disk: "+(j.recording?"recording":"off");
   $("#rec").textContent="";if(j.recording){$("#rec").appendChild(el("span","rec","● REC "+j.tag))}}catch(e){}}
 function cachedSessions(sid){
-  const out=[];
-  if(cur&&cur.sid===sid)out.push(cur);
-  const f=fullCache.get(sid);
-  if(f&&f!==cur)out.push(f);
-  return out;
+  const out=[];if(cur&&cur.sid===sid)out.push(cur);
+  const f=fullCache.get(sid);if(f&&f!==cur)out.push(f);return out;
 }
-function turnsOf(sid,i){
-  const out=[];
-  for(const c of cachedSessions(sid)){if(c.turn_list[i])out.push(c.turn_list[i])}
-  return out;
-}
+function turnsOf(sid,i){const out=[];for(const c of cachedSessions(sid)){if(c.turn_list[i])out.push(c.turn_list[i])}return out}
 function onEvent(ev){
   const sm=ev.sid&&sessions.get(ev.sid);
   switch(ev.t){
-   case"session":
-     sessions.set(ev.s.sid,ev.s);
-     if(!fullCache.has(ev.s.sid))fullCache.set(ev.s.sid,{...ev.s,turn_list:[]});
-     renderList();
-     if(viewMode==="lanes")schedule();
-     break;
+   case"session":sessions.set(ev.s.sid,ev.s);if(!fullCache.has(ev.s.sid))fullCache.set(ev.s.sid,{...ev.s,turn_list:[]});renderList();if(viewMode==="lanes")schedule();break;
    case"turn_start":{
      if(sm){sm.turns++;sm.live=true;sm.t_last=ev.ts;sm.engine=ev.engine;if(ev.role)sm.role=ev.role;if(ev.parent)sm.parent=ev.parent;renderList()}
-     for(const c of cachedSessions(ev.sid)){
-       c.turn_list.push({idx:ev.turn,ts:ev.ts,engine:ev.engine,api:ev.api,reasoning:"",content:"",calls:[],usage:{},done:false});
-     }
-     if((cur&&cur.sid===ev.sid)||viewMode==="lanes")schedule();
-     break}
+     for(const c of cachedSessions(ev.sid))c.turn_list.push({idx:ev.turn,ts:ev.ts,engine:ev.engine,api:ev.api,reasoning:"",content:"",calls:[],usage:{},done:false});
+     if((cur&&cur.sid===ev.sid)||viewMode==="lanes")schedule();break}
    case"reasoning":{for(const t of turnsOf(ev.sid,ev.turn)){t.reasoning+=ev.d;schedule()}break}
    case"content":{for(const t of turnsOf(ev.sid,ev.turn)){t.content+=ev.d;schedule()}break}
-   case"tool_call":{
-     for(const t of turnsOf(ev.sid,ev.turn)){t.calls[ev.i]={id:ev.id,name:ev.name,arguments:"",result:null};schedule()}
-     if(sm){sm.calls++;renderList()}break}
-   case"tool_args":{
-     for(const t of turnsOf(ev.sid,ev.turn)){
-       if(t.calls[ev.i]){const c=t.calls[ev.i];c.arguments+=ev.d;if(!c.name&&ev.name)c.name=ev.name;if(!c.id&&ev.id)c.id=ev.id;schedule()}
-     }break}
-   case"tool_result":{
-     for(const t of turnsOf(ev.sid,ev.turn)){if(t.calls[ev.i]){t.calls[ev.i].result={text:ev.text,err:ev.err,len:ev.len};schedule()}}
-     if(sm&&ev.err){sm.errors++;renderList()}break}
-   case"turn_end":{
-     for(const t of turnsOf(ev.sid,ev.turn)){Object.assign(t,{done:true,ms:ev.ms,ttft_ms:ev.ttft_ms,tps:ev.tps,usage:ev.usage,err:ev.err});schedule()}
-     if(sm){sm.live=false;sm.t_last=ev.at;if(ev.err)sm.errors++;renderList()}refreshStatus();break}
+   case"tool_call":{for(const t of turnsOf(ev.sid,ev.turn)){t.calls[ev.i]={id:ev.id,name:ev.name,arguments:"",result:null};schedule()}if(sm){sm.calls++;renderList()}break}
+   case"tool_args":{for(const t of turnsOf(ev.sid,ev.turn)){if(t.calls[ev.i]){const c=t.calls[ev.i];c.arguments+=ev.d;if(!c.name&&ev.name)c.name=ev.name;if(!c.id&&ev.id)c.id=ev.id;schedule()}}break}
+   case"tool_result":{for(const t of turnsOf(ev.sid,ev.turn)){if(t.calls[ev.i]){t.calls[ev.i].result={text:ev.text,full:ev.full,err:ev.err,len:ev.len,lines:ev.lines};schedule()}}if(sm&&ev.err){sm.errors++;renderList()}break}
+   case"turn_end":{for(const t of turnsOf(ev.sid,ev.turn)){Object.assign(t,{done:true,ms:ev.ms,ttft_ms:ev.ttft_ms,tps:ev.tps,usage:ev.usage,err:ev.err});schedule()}if(sm){sm.live=false;sm.t_last=ev.at;if(ev.err)sm.errors++;renderList()}refreshStatus();break}
    case"evict":sessions.delete(ev.sid);fullCache.delete(ev.sid);if(curId===ev.sid){cur=null;curId=null;renderTL()}renderList();break}
 }
 $("#expand").onclick=()=>{allOpen=!allOpen;toggledThink.clear();toggledCall.clear();$("#expand").textContent=allOpen?"Collapse All":"Expand All";renderTL()};
