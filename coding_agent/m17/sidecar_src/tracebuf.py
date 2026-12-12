@@ -93,8 +93,9 @@ class Turn:
 
 
 class Session:
-    def __init__(self, sid, cli, ua, title):
+    def __init__(self, sid, cli, ua, title, role="", parent="", agent_id="", task=""):
         self.sid, self.cli, self.ua, self.title = sid, cli, ua, title
+        self.role, self.parent, self.agent_id, self.task = role, parent, agent_id, task
         self.t_first = self.t_last = time.time()
         self.turns = []
         self.last_n_msgs = 0
@@ -105,9 +106,10 @@ class Session:
         last = self.turns[-1] if self.turns else None
         ncalls = sum(len(t.calls) for t in self.turns)
         nerr = sum(1 for t in self.turns for c in t.calls if (c.get("result") or {}).get("err")) + sum(1 for t in self.turns if t.err)
-        return {"sid": self.sid, "cli": self.cli, "title": self.title, "t_first": self.t_first, "t_last": self.t_last, "turns": len(self.turns),
-                "calls": ncalls, "errors": nerr, "engine": last.engine if last else "", "live": bool(last and not last.done),
-                "bytes": self.bytes}
+        return {"sid": self.sid, "cli": self.cli, "title": self.title, "role": self.role, "parent": self.parent,
+                "agent_id": self.agent_id, "task": self.task, "t_first": self.t_first, "t_last": self.t_last,
+                "turns": len(self.turns), "calls": ncalls, "errors": nerr,
+                "engine": last.engine if last else "", "live": bool(last and not last.done), "bytes": self.bytes}
 
     def full(self):
         d = self.summary(); d["ua"] = self.ua; d["turn_list"] = [t.to_dict() for t in self.turns]
@@ -247,11 +249,16 @@ class TraceStore:
             hl[k] = v
             if k == "user-agent": ua = v
         cli = detect_cli(ua, hl)
+        role = hl.get("x-agent-role", "")[:64]
+        parent = hl.get("x-parent-session", "")[:96]
+        agent_id = hl.get("x-agent-id", "")[:64]
+        task = hl.get("x-agent-task", "")[:120]
         msgs = req.get("messages") if isinstance(req.get("messages"), list) else []
         first_user = next((_text_of(m.get("content")) for m in msgs if isinstance(m, dict) and m.get("role") == "user"), "")
         sysmsg = next((_text_of(m.get("content")) for m in msgs if isinstance(m, dict) and m.get("role") in ("system", "developer")), "")
         if not sysmsg and req.get("system"): sysmsg = _text_of(req.get("system"))
-        key = hashlib.sha1((cli + "\x00" + first_user[:2000] + "\x00" + sysmsg[:300]).encode("utf-8", "replace")).hexdigest()[:10]
+        lane_tag = ("\x00" + role + "\x00" + parent + "\x00" + agent_id) if (role or parent or agent_id) else ""
+        key = hashlib.sha1((cli + lane_tag + "\x00" + first_user[:2000] + "\x00" + sysmsg[:300]).encode("utf-8", "replace")).hexdigest()[:10]
         n = len(msgs)
         sess = None
         for sid in reversed(self.sessions):
@@ -265,9 +272,14 @@ class TraceStore:
             sid = f"{key}-{self.seq}"
             tt = re.sub(r"<system-reminder>.*?</system-reminder>", "", first_user, flags=re.S).strip() or first_user.strip()
             title = (tt.replace("\n", " ")[:90]) or "(no user text)"
-            sess = Session(sid, cli, ua[:120], title)
+            sess = Session(sid, cli, ua[:120], title, role=role, parent=parent, agent_id=agent_id, task=task)
             self.sessions[sid] = sess
             self.emit({"t": "session", "s": sess.summary()})
+        else:
+            if role and not sess.role: sess.role = role
+            if parent and not sess.parent: sess.parent = parent
+            if agent_id and not sess.agent_id: sess.agent_id = agent_id
+            if task and not sess.task: sess.task = task
         self.sessions.move_to_end(sess.sid)
         sess.last_n_msgs = n
         turn = Turn(len(sess.turns), engine, stream, api, n)
@@ -277,7 +289,7 @@ class TraceStore:
             if (tid, len(sess.turns)) in sess.seen_results: continue
             self._attach_result(sess, tid, txt)
         self.emit({"t": "turn_start", "sid": sess.sid, "turn": turn.idx, "ts": turn.ts, "engine": engine, "stream": stream, "api": api,
-                   "cli": cli, "title": sess.title, "n_msgs": n})
+                   "cli": cli, "title": sess.title, "role": sess.role, "parent": sess.parent, "agent_id": sess.agent_id, "task": sess.task, "n_msgs": n})
         return TurnHandle(self, sess, turn)
 
     def _attach_result(self, sess, tid, txt):

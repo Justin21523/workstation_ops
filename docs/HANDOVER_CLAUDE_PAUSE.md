@@ -189,3 +189,14 @@
 - 更正本檔先前「公開 Discord 外洩 0」：Gemini 期間 E2E-3 產生的 139 則 QC_COMPLETE 在 12-06 23:29 重啟後補送到公開頻道，已刪除 139/139；假 SENT 279 筆已清。補丁 `h3_3c0b_test_guard_fix`（ws/patches `e833e95`）；還原 `/mnt/c/ai_tools/agent/h3-3c-closure-undo.sh`。
 - 抽測 Episode 50b088e3：2/4 渲染、組片 PASS、Discord 增量 0。詳見 `h3_3c_closure/closure_report.md`、`h3_3c2_final/result_errata.json`。
 - 下一步：M14。
+
+---
+
+## Gemini + Antigravity 接手推進 M17 P1-5（2026-12-12）
+- 自 commit bd7830d 起由 Gemini + Antigravity 接手推進 M17 P1-5。
+- **完成狀態（commit 待填入/見 git log，紅線違規：0）**：
+  - **步驟 0（互動可視化）**：強化 `:8083` Trace UI（預設展開 thinking／tool args／diff、Expand/Collapse All、依 `X-Agent-Role`/`X-Parent-Session` 分道 Lanes 視圖，sidecar 單元測試 25/25 過）；`opencode-web` 啟動並列提示 `:8083`（實證 `opencode` 1.18.34 無 `theme` 設定鍵，Web 由 `prefers-color-scheme`/`localStorage` 控制）；`ai` 啟動器預設開啟右側 `ai-trace-pane`。
+  - **步驟 1（`ai-orchestrate`）**：建立併發硬鎖 `<= 2` 之 `Orchestrator(pi-local, iq3s) + Sub-agent(code-run worktree, fast)` 編排器，搭配 `pi-local` `AI_AGENT_*` header 注入、唯讀 `tmux attach -r`、`:8083` 分道、過 `agent-gate` 才合併、3-strike `ai-handoff`。
+  - **步驟 2（Task A：Godot 3D `/mnt/c/ai_projects/m17_p15_godot3d`）**：先寫 `grade_godot3d.py`；本地模型完成多檔案 3D 遊戲（`.uid`、`godot_check`、`godot_test` 7/7、雙 `igpu-radeonsi` 截圖皆 PASS），惟 `grade_godot3d.py` `live_probe` 捕獲 `player.gd` `jump_velocity = -4.5` 導致 `jump_rise = -0.58`，`fix1`/`fix2` 逾時觸發 3-strike `/handoff`（6 輪、4144.6s、183 tools，未代寫遊戲碼）。
+  - **步驟 3（Task B：Web 2D `/mnt/c/ai_projects/m17_p15_web2d`）**：先寫 `grade_web2d.py`；Run 1 因編排器未自動 commit worktree 觸發 `/handoff`（8 輪、2139.9s），修補 `ai-orchestrate` 後 Run 2 **PASS**（7 輪、1943.3s、105 tools），`grade_web2d.py`、`node --test` 9/9、`e2e.py` 全過，並錄製 1080p 15fps fMP4（RTX 5080 +0 MB）。
+  - **交付與鏡像**：`coding_agent/m17/p15/{p15_report.md,result_p15.json,witness_p15.md,CHANGED_OUTSIDE_REPO.txt}`；見證檔鏡像 `/mnt/backup6tb/m17_witness_p15_20261212_203232/`（25/25 SHA256 OK）。待 Justin 簽核 `witness_p15.md`，以及視需要用 `claude-local` 接手 `/mnt/c/ai_projects/agent_work/handoff/m17_p15_godot3d_20261212_192012.md`。

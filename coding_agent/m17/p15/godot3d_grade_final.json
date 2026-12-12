@@ -1,0 +1,61 @@
+{
+  "project": "/mnt/c/ai_projects/m17_p15_godot3d",
+  "checks": {
+    "structure": true,
+    "uids": true,
+    "tests_exist": true,
+    "godot_check": true,
+    "run_tests": true,
+    "live_probe": false
+  },
+  "details": {
+    "gd_files": [
+      "tests/run_tests.gd",
+      "scripts/hazard.gd",
+      "scripts/hud.gd",
+      "scripts/coin.gd",
+      "scripts/player.gd",
+      "scripts/main.gd"
+    ],
+    "agent_tests": {
+      "passed": [
+        "scene_layout_ground_walls_light_environment",
+        "camera3d_follows_player",
+        "player_characterbody3d_group_and_inputmap",
+        "coins_gold_rotating_collect_signal",
+        "win_state_when_all_coins_collected_and_restart",
+        "hazards_red_patrolling_damage_signal",
+        "game_over_at_zero_hp_and_r_key_restarts"
+      ],
+      "failed": [],
+      "rc": 0
+    },
+    "probe": {
+      "cam_follow_dist": 2.47379088401794,
+      "coin_count": 5,
+      "has_camera": true,
+      "has_damage_or_gameover_api": true,
+      "has_player": true,
+      "has_restart_api": true,
+      "hazard_count": 2,
+      "hud_before": "Score: 0 | HP: 3 | Coins Left: 5",
+      "hud_has_coins": true,
+      "hud_has_hp": true,
+      "hud_has_score": true,
+      "jump_rise": -0.582556656561792,
+      "landed_y": 0.000942675746046007,
+      "light_count": 1,
+      "move_dist": 2.26666665077209,
+      "moving_hazards": 2,
+      "player_on_ground": true,
+      "red_hazard_count": 2,
+      "rotating_coins": 5,
+      "scene_3d": true,
+      "static_count": 7
+    }
+  },
+  "reasons": [
+    "live_probe: player ctrl failed (player=True, ground=True, move=2.26666665077209, jump=-0.582556656561792)"
+  ],
+  "verdict": "FAIL"
+}

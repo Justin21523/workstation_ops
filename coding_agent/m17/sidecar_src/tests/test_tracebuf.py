@@ -95,4 +95,18 @@ class T(unittest.TestCase):
         self.assertEqual(t.reasoning, "hmm"); self.assertEqual(t.calls[0]["name"], "Bash"); self.assertEqual(t.calls[0]["arguments"], '{"cmd":"ls"}')
         self.assertEqual(t.usage["completion"], 7)
 
+    def test_agent_lane_headers(self):
+        s = TB.TraceStore(tempfile.mkdtemp())
+        h1 = s.begin([("User-Agent", "pi/1.5.2"), ("X-Agent-Role", "orchestrator"), ("X-Agent-Id", "orch-1"), ("X-Agent-Task", "godot3d")], req(), "iq3s", True)
+        h1.text("plan"); h1.end(200, 10)
+        h2 = s.begin([("User-Agent", "pi/1.5.2"), ("X-Agent-Role", "subagent"), ("X-Parent-Session", "orch-1"), ("X-Agent-Id", "sub-1"), ("X-Agent-Task", "godot3d/player")], req(), "fast", True)
+        h2.text("code"); h2.end(200, 10)
+        self.assertEqual(len(s.sessions), 2)
+        s1, s2 = list(s.sessions.values())
+        self.assertEqual(s1.summary()["role"], "orchestrator")
+        self.assertEqual(s2.summary()["role"], "subagent")
+        self.assertEqual(s2.summary()["parent"], "orch-1")
+        self.assertEqual(s2.summary()["agent_id"], "sub-1")
+        self.assertEqual(s2.summary()["task"], "godot3d/player")
+
 if __name__ == "__main__": unittest.main()

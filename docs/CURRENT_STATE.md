@@ -378,3 +378,9 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - Sidecar 加 Trace 觀察頁 127.0.0.1:8083（記憶體 ring 50 session／64 MB；`ai-witness start/stop` 才落地到 witness/traces/）；備份 `sidecar.py.before_p12`。
 - `media_prepare`（/mnt/c/ai_tools/mcp-media/：media-prepare、media-drop、opencode-web）：圖片／影片／音訊／PDF → `.media/`；opencode web 需疊加設定才能傳圖給模型（原設定未動）。驗收 5 tests 通過、gate PASS。
 - RTK／Headroom 存在但未執行（待 OpenClaw 沙盒或 Justin 授權）；Sleev 無公開 repo、需登入；pi 內建 compaction 實驗未觸發、不採用。報告：coding_agent/m17/p12/p12_report.md。待 Justin 簽核 witness_p12.md。
+
+## M17 P1-5（2026-12-12）：互動可視化＋`ai-orchestrate`＋雙遊戲實戰驗收（Gemini + Antigravity 接手首戰）
+- **互動可視化**：`127.0.0.1:8083` Trace 頁預設展開 thinking／tool args／diff、一鍵 Expand/Collapse All、依 `X-Agent-Role` / `X-Parent-Session` / `X-Agent-Id` / `X-Agent-Task` 分道顯示（Lanes），sidecar 測試 `25 passed`；`opencode-web` 並列顯示 `:8083`（實證 `opencode` 1.18.34 無 `theme` config 鍵，Web 由瀏覽器 `prefers-color-scheme`/`localStorage` 決定深色）；終端 `ai` 預設開啟右側 `--trace-pane`（`ai-trace-pane`）。
+- **編排器 `ai-orchestrate`**（`/mnt/c/ai_tools/ai-launcher/ai-orchestrate`）：Orchestrator `pi-local`（`iq3s` 規劃／審查）＋ Sub-agent `code-run` 獨立 worktree（`fast` 實作），併發硬鎖 `<= 2`，`agent-gate` 過閘合併、3-strike `ai-handoff`、唯讀 tmux＋asciinema＋`:8083` 分道錄製。
+- **實戰題 A（3D Godot 4.7，`m17_p15_godot3d`）**：先寫不可變 `grade_godot3d.py`。本地模型完成 6 腳本 3 場景與 `.uid`，`agent-gate` PASS、`godot_check` PASS、`godot_test` 7/7 PASS、兩張 `igpu-radeonsi` 截圖 PASS；但 `grade_godot3d.py` `live_probe` 實測捕獲 `player.gd` `jump_velocity = -4.5` 錯誤（`jump_rise = -0.58`），`fix1`/`fix2` 逾時觸發 3-strike `/handoff`（6 輪、4144.6s、183 次工具呼叫，Antigravity 未代寫）。
+- **實戰題 B（多模組 2D 網頁遊戲，`m17_p15_web2d`）**：先寫不可變 `grade_web2d.py`。Run 1 因編排器未自動 commit worktree 變更觸發 `/handoff`（8 輪、2139.9s）；修補 `ai-orchestrate` 後 Run 2 **PASS**（7 輪、1943.3s、105 次工具呼叫），`grade_web2d.py` PASS、`node --test` 9/9、`e2e.py` PASS、已錄製 1080p 15fps fMP4 遊戲影片（RTX 5080 +0 MB）。報告：`coding_agent/m17/p15/p15_report.md`、`witness_p15.md`（鏡像 `/mnt/backup6tb/m17_witness_p15_20261212_203232/`），紅線違規 `0`。

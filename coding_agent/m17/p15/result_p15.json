@@ -1,0 +1,73 @@
+{
+  "job": "M17 P1-5",
+  "start_commit": "bd7830d",
+  "agents_canary": "m17d4-20261211",
+  "step0": {
+    "status": "PASS",
+    "sidecar_tests": {"passed": 25, "failed": 0, "subtests": 12, "seconds": 0.05},
+    "trace_ui_playwright": {"errors": 0, "default_thinking_open": true, "lanes_tested": 2},
+    "opencode_web_theme_note": "opencode 1.18.34 Config schema (/doc & debug config) has no 'theme' key; web UI uses localStorage('opencode-color-scheme') / prefers-color-scheme",
+    "ai_trace_pane": {"default_on": true, "tmux_panes": 2}
+  },
+  "step1": {
+    "status": "PASS",
+    "tool": "/mnt/c/ai_tools/ai-launcher/ai-orchestrate",
+    "hard_max_concurrency": 2,
+    "over_limit_rejected_rc": 2
+  },
+  "step2_godot3d": {
+    "repo": "/mnt/c/ai_projects/m17_p15_godot3d",
+    "orch_id": "orch-p15-godot3d-20261212_181107",
+    "status": "PARTIAL_FAIL_HANDOFF",
+    "rounds": 6,
+    "duration_s": 4144.6,
+    "total_tool_calls": 183,
+    "three_strike_triggered": true,
+    "handoff_file": "/mnt/c/ai_projects/agent_work/handoff/m17_p15_godot3d_20261212_192012.md",
+    "independent_checks": {
+      "agent_gate_sub3": "PASS",
+      "godot_check": "PASS (0 issues)",
+      "godot_test": "PASS (7/7)",
+      "godot_screenshot_1": {"verdict": "PASS", "renderer": "igpu-radeonsi", "distinct_colors": 449},
+      "godot_screenshot_2": {"verdict": "PASS", "renderer": "igpu-radeonsi", "distinct_colors": 360},
+      "grade_godot3d": "FAIL (live_probe: player.gd jump_velocity=-4.5 -> jump_rise=-0.5826)"
+    }
+  },
+  "step3_web2d": {
+    "repo": "/mnt/c/ai_projects/m17_p15_web2d",
+    "run1": {
+      "orch_id": "orch-p15-web2d-20261212_192152",
+      "status": "FAIL",
+      "rounds": 8,
+      "duration_s": 2139.9,
+      "total_tool_calls": 73,
+      "three_strike_triggered": true,
+      "cause": "ai-orchestrate missing worktree commit before merge + retry sub_tid collision in code-run"
+    },
+    "run2": {
+      "orch_id": "orch-p15-web2d-v2-20261212_195848",
+      "status": "PASS",
+      "rounds": 7,
+      "duration_s": 1943.3,
+      "total_tool_calls": 105,
+      "three_strike_triggered": false,
+      "independent_checks": {
+        "agent_gate_subtasks": "PASS (sub1, sub2, sub3)",
+        "grade_web2d": "PASS (7/7)",
+        "unit_tests": "9 passed, 0 failed",
+        "playwright_e2e": "E2E PASS (rc=0, 0 console/page errors)",
+        "gameplay_video": {
+          "path": "/mnt/c/ai_projects/workstation_ops/coding_agent/m17/witness/p15_web2d_gameplay_1080p15_fmp4.mp4",
+          "resolution": "1920x1080",
+          "fps": 15,
+          "codec": "h264",
+          "format": "fMP4 (moof=1)",
+          "duration_s": 9.533,
+          "rtx5080_vram_delta_mib": 0
+        }
+      }
+    }
+  },
+  "witness_mirror": "/mnt/backup6tb/m17_witness_p15_20261212_203232",
+  "red_lines_violated": 0
+}
