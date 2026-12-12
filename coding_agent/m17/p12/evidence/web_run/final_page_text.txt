@@ -1,0 +1,242 @@
+M
+Fix checkout double discount bug
+Fix checkout double discount bug
+The attached screenshot shows a bug in our checkout page, and I uploaded a screen recording of me explaining it: .media/inbox/screen_recording_with_voice.mp4 (it is already uploaded; use the media_prepare tool on it and listen to what I say). Fix the project in this directory so that everything the screenshot and the recording ask for works and all tests pass. Do not change the tests.
+Coding · qwen-local (ai-llm q6 / fast / iq3s)
+ · 
+12:28 PM
+Called `media_media_prepare`
+Called `media_media_prepare`
+.media/inbox/screen_recording_with_voice.mp4
+Shell
+Shell
+ls -la && git log --oneline -5
+Shell
+Shell
+ls shop tests
+Explored
+Explored
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ read
+s
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ search
+es
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ list
+s
+Edit
+Edit
+cart.py
+/shop/
++16
+-4
+Shell
+Shell
+python3 -m pytest -q
+Explored
+Explored
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ read
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ search
+es
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+ list
+s
+
+已修正 shop/cart.py：折扣只套用一次（移除重複的 coupon 折扣），並新增 shipping_fee(amount) 與 checkout_total(items, discount_percent)（折扣後 ≥50.00 免運，否則 5.99）。
+
+驗證：python3 -m pytest -q → 5 passed in 0.02s（未改任何測試）。
+
+Coding · qwen-local (ai-llm q6 / fast / iq3s) · 1m 9s
+1 Changed file
++16
+-4
+‪shop/‬
+cart.py
++16
+-4
+Ask anything, / for commands, @ for context...
+Coding
+qwen-local (ai-llm q6 / fast / iq3s)
