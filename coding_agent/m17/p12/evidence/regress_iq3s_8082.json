@@ -1,0 +1,108 @@
+{
+ "engine": "iq3s",
+ "label": "p12_after_trace",
+ "base": "http://127.0.0.1:8082",
+ "ts": "2026-12-12 12:02:46",
+ "cells": [
+  {
+   "stream": true,
+   "tools": true,
+   "secs": 7.0,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "tool_name": true,
+    "args_json": true,
+    "args_schema": true,
+    "tool_call_id_closure": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "tool_calls",
+   "content_len": 0,
+   "reasoning_len": 200,
+   "tag": "iq3s_stream_tools",
+   "rep": 0
+  },
+  {
+   "stream": true,
+   "tools": false,
+   "secs": 2.0,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "no_tool_calls_leaked": true,
+    "content_nonempty": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "stop",
+   "content_len": 19,
+   "reasoning_len": 175,
+   "tag": "iq3s_stream_notools",
+   "rep": 0
+  },
+  {
+   "stream": false,
+   "tools": true,
+   "secs": 7.0,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "tool_name": true,
+    "args_json": true,
+    "args_schema": true,
+    "tool_call_id_closure": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "tool_calls",
+   "content_len": 0,
+   "reasoning_len": 208,
+   "tag": "iq3s_plain_tools",
+   "rep": 0
+  },
+  {
+   "stream": false,
+   "tools": false,
+   "secs": 2.0,
+   "http": 200,
+   "checks": {
+    "http200": true,
+    "no_residue": true,
+    "reasoning_nonempty": true,
+    "both_reasoning_fields": true,
+    "no_tool_calls_leaked": true,
+    "content_nonempty": true
+   },
+   "notes": [],
+   "reasoning_fields": [
+    "reasoning",
+    "reasoning_content"
+   ],
+   "finish": "stop",
+   "content_len": 19,
+   "reasoning_len": 175,
+   "tag": "iq3s_plain_notools",
+   "rep": 0
+  }
+ ]
+}

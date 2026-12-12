@@ -18,10 +18,12 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import normalize as N  # noqa: E402
+import tracebuf as TB  # noqa: E402  (M17 P1-2: in-memory trace + 127.0.0.1:8083 viewer)
 
 PROFILES = ("q6", "fast", "iq3s", "iq3s-max", "fast-mx", "cydonia")
 CHAT_PATHS = ("/v1/chat/completions", "/chat/completions")
 A = None
+TRACE = None
 STATS = {"started": time.time(), "requests": 0, "chat": 0, "fixed": 0, "errors": 0}
 _engine_cache = [0.0, "generic"]
 
@@ -157,6 +159,11 @@ async def handle_chat(cr, cw, method, path, hdrs, body):
     req, rfix = N.normalize_request(req, engine)
     rec["fixes"] += rfix
     rec["stream"] = stream
+    th = None
+    try:   # M17 P1-2: in-memory trace only; failure here must never touch the chat path
+        th = TRACE.begin(hdrs, req, engine, stream) if TRACE else None
+    except Exception:
+        th = None
     try:   # M17 D4: sizes only (no content is stored)
         msgs = req.get("messages") if isinstance(req.get("messages"), list) else []
         def _clen(m):
@@ -187,13 +194,16 @@ async def handle_chat(cr, cw, method, path, hdrs, body):
             cw.write(b"HTTP/1.1 200 OK\r\ncontent-type: text/event-stream; charset=utf-8\r\ncache-control: no-cache\r\nx-accel-buffering: no\r\n"
                      b"transfer-encoding: chunked\r\nconnection: close\r\n\r\n")
             await cw.drain()
-            await relay_sse(ur, uh, cw, N.StreamNormalizer(tools), rec)
+            await relay_sse(ur, uh, cw, N.StreamNormalizer(tools), rec, th)
         else:
             raw = b"".join([d async for d in iter_body(ur, uh)])
             try:
                 obj, fx = N.normalize_response(json.loads(raw), tools)
                 raw = json.dumps(obj, ensure_ascii=False).encode()
                 rec["fixes"] += fx
+                if th:
+                    try: th.feed_response(obj)
+                    except Exception: pass
             except Exception as ex:
                 rec["fixes"].append("response_parse_failed")
                 rec["err"] = type(ex).__name__
@@ -203,6 +213,9 @@ async def handle_chat(cr, cw, method, path, hdrs, body):
         try: uw.close()
         except Exception: pass
         rec["ms"] = int((time.time() - t0) * 1000)
+        if th:
+            try: th.end(rec.get("status"), rec["ms"], rec.get("err"))
+            except Exception: pass
         rec["fixes"] = sorted(set(rec["fixes"]))
         STATS["chat"] += 1
         if rec["fixes"]: STATS["fixed"] += 1
@@ -216,7 +229,7 @@ async def iter_body_raw(r):
         yield d
 
 
-async def relay_sse(ur, uh, cw, norm, rec):
+async def relay_sse(ur, uh, cw, norm, rec, th=None):
     buf = b""
     last = None
     done = False
@@ -225,6 +238,10 @@ async def relay_sse(ur, uh, cw, norm, rec):
         for o in objs:
             cw.write(http_chunk(b"data: " + json.dumps(o, ensure_ascii=False).encode() + b"\n\n"))
         await cw.drain()
+        if th:
+            for o in objs:
+                try: th.feed_chunk(o)
+                except Exception: pass
 
     async for piece in iter_body(ur, uh):
         buf += piece
@@ -274,6 +291,41 @@ async def passthrough(cr, cw, method, path, hdrs, body):
         except Exception: pass
 
 
+async def passthrough_traced(cr, cw, method, path, hdrs, body):
+    """POST /v1/messages (claude-local): bytes are forwarded unchanged; a copy is parsed for the trace (M17 P1-2)."""
+    th = tap = None
+    t0 = time.time()
+    try:
+        req = json.loads(body)
+        th = TRACE.begin(hdrs, {"messages": req.get("messages"), "system": req.get("system")}, detect_engine(), bool(req.get("stream")), api="messages")
+        tap = TB.AnthropicTap(th)
+    except Exception:
+        th = tap = None
+    ur, uw = await asyncio.open_connection("127.0.0.1", A.upstream_port)
+    nodelay(uw)
+    uw.write(build_req(method, path, hdrs, body, A.upstream_port))
+    await uw.drain()
+    try:
+        while True:
+            d = await ur.read(65536)
+            if not d: break
+            cw.write(d)
+            await cw.drain()
+            if tap:
+                try: tap.feed(d)
+                except Exception: tap = None
+    except (ConnectionError, OSError):
+        pass
+    finally:
+        try: uw.close()
+        except Exception: pass
+        if th:
+            try:
+                if tap: tap.finish()
+                th.end(tap.status if tap else None, int((time.time() - t0) * 1000))
+            except Exception: pass
+
+
 async def handle(cr, cw):
     nodelay(cw)
     try:
@@ -291,7 +343,10 @@ async def handle(cr, cw):
         else:
             if method == "POST":   # M17 D4: size/path only, used to count requests of /v1/messages clients (claude-local)
                 log_meta({"ts": time.strftime("%F %T"), "path": path, "passthrough": True, "req_bytes": len(body)})
-            await passthrough(cr, cw, method, path, hdrs, body)
+            if method == "POST" and bare == "/v1/messages":
+                await passthrough_traced(cr, cw, method, path, hdrs, body)
+            else:
+                await passthrough(cr, cw, method, path, hdrs, body)
     except (asyncio.IncompleteReadError, ConnectionError, asyncio.CancelledError, OSError):
         pass
     except Exception as ex:
@@ -307,6 +362,10 @@ async def handle(cr, cw):
 
 
 async def main():
+    global TRACE
+    TRACE = TB.TraceStore(A.trace_dir)
+    tsrv = await TB.TraceServer(TRACE, os.path.join(os.path.dirname(os.path.abspath(__file__)), "trace_ui.html"), A.trace_port).start()
+    print(f"trace viewer 127.0.0.1:{A.trace_port} (memory ring {TB.MAX_SESSIONS} sessions / {TB.MAX_BYTES >> 20} MB; disk only while recording)", flush=True)
     srv = await asyncio.start_server(handle, "127.0.0.1", A.listen_port, backlog=128)
     print(f"ai-llm-sidecar listening 127.0.0.1:{A.listen_port} -> 127.0.0.1:{A.upstream_port}", flush=True)
     async with srv:
@@ -317,6 +376,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--listen-port", type=int, default=8082)
     ap.add_argument("--upstream-port", type=int, default=8080)
+    ap.add_argument("--trace-port", type=int, default=8083)
+    ap.add_argument("--trace-dir", default="/mnt/c/ai_projects/workstation_ops/coding_agent/m17/witness/traces")
     ap.add_argument("--log-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"))
     A = ap.parse_args()
     asyncio.run(main())

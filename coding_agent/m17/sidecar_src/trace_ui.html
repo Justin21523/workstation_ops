@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ai-llm trace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f1115;--panel:#161a21;--line:#262c36;--fg:#d8dee9;--dim:#8a93a3;--acc:#6aa9ff;--ok:#5fd38d;--err:#ff6b6b;--warn:#f0b64a;--think:#b79cff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#app{display:grid;grid-template-columns:340px 1fr;height:100%}
+#left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+#top{padding:10px 12px;border-bottom:1px solid var(--line)}
+#top h1{margin:0 0 4px;font-size:14px}#top .m{color:var(--dim);font-size:11px}
+#list{overflow:auto;flex:1}
+.s{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}.s:hover{background:#1c212b}.s.sel{background:#202838;border-left:3px solid var(--acc);padding-left:9px}
+.s .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s .meta{color:var(--dim);font-size:11px;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:0 6px;border-radius:9px;background:#243044;color:var(--acc);font-size:11px;margin-right:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:p 1s infinite}@keyframes p{50%{opacity:.25}}
+.e{color:var(--err)}.rec{background:#3a1d1d;color:var(--err);padding:1px 7px;border-radius:9px;font-size:11px}
+#right{display:flex;flex-direction:column;min-height:0}
+#bar{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;background:var(--panel)}
+#bar .ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tl{overflow:auto;flex:1;padding:14px 18px}
+.turn{border:1px solid var(--line);border-radius:8px;margin-bottom:14px;background:var(--panel)}
+.turn>.h{padding:6px 10px;border-bottom:1px solid var(--line);color:var(--dim);display:flex;gap:12px;flex-wrap:wrap;font-size:11px}
+.turn.err{border-color:var(--err)}.turn .b{padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+details.think{border-left:3px solid var(--think);background:#1a1726;border-radius:4px;padding:4px 8px}
+details.think summary{cursor:pointer;color:var(--think)}details.think pre{margin:6px 0 2px;white-space:pre-wrap;word-break:break-word;color:#cfc3f5}
+.say{white-space:pre-wrap;word-break:break-word}
+.call{border:1px solid #2c3a52;border-left:3px solid var(--acc);border-radius:5px;background:#131a26}
+.call.fail{border-color:var(--err);border-left-color:var(--err);background:#241518}
+.call .ch{padding:4px 8px;display:flex;gap:8px;align-items:center}.call .nm{color:var(--acc);font-weight:700}.call.fail .nm{color:var(--err)}
+.call pre{margin:0;padding:4px 8px 6px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;color:#b8c4d8}
+.call .res{border-top:1px dashed #2c3a52;color:#a9d8b9}.call.fail .res{color:#ffb0b0;border-top-color:#5a2a2a}.call .pend{color:var(--warn);padding:2px 8px 6px;font-size:11px}
+button{background:#232a36;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:3px 9px;cursor:pointer}button:hover{background:#2b3444}
+.empty{color:var(--dim);padding:30px;text-align:center}
+</style></head><body>
+<div id="app">
+ <div id="left"><div id="top"><h1>ai-llm trace <span id="rec"></span></h1><div class="m" id="stat">connecting…</div></div><div id="list"></div></div>
+ <div id="right"><div id="bar"><div class="ttl" id="ttl">Select a session</div><label><input type="checkbox" id="follow" checked> follow</label><button id="expand">expand thinking</button></div>
+ <div id="tl"><div class="empty">Waiting for chat requests through :8082 …<br>Memory only. Nothing is written to disk unless /witness recording is on.</div></div></div>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let sessions=new Map(), cur=null, curId=null, openThink=new Set(), allOpen=false, dirty=false, status={};
+const ago=t=>{const d=Math.max(0,Date.now()/1000-t);return d<60?Math.round(d)+"s ago":d<3600?Math.round(d/60)+"m ago":Math.round(d/3600)+"h ago"};
+function renderList(){
+  const L=$("#list");L.textContent="";
+  const arr=[...sessions.values()].sort((a,b)=>b.t_last-a.t_last);
+  if(!arr.length){L.appendChild(el("div","empty","No sessions yet"));return}
+  for(const s of arr){
+    const d=el("div","s"+(s.sid===curId?" sel":""));
+    const t=el("div","t");if(s.live)t.appendChild(el("span","dot"));t.appendChild(el("span","badge",s.cli));t.appendChild(document.createTextNode(s.title));
+    const m=el("div","meta");m.append(el("span",null,s.engine||"-"),el("span",null,s.turns+" turns"),el("span",null,s.calls+" calls"));
+    if(s.errors){m.appendChild(el("span","e",s.errors+" failed"))}m.appendChild(el("span",null,ago(s.t_last)));
+    d.append(t,m);d.onclick=()=>select(s.sid);L.appendChild(d)}
+}
+function fmtArgs(a){try{return JSON.stringify(JSON.parse(a),null,2)}catch(e){return a||""}}
+function renderTurn(t){
+  const d=el("div","turn"+(t.err?" err":""));d.id="turn-"+t.idx;
+  const h=el("div","h");
+  h.append(el("span",null,"turn "+t.idx),el("span",null,new Date(t.ts*1000).toLocaleTimeString()),el("span",null,t.engine+(t.api==="messages"?" · /v1/messages":"")));
+  if(!t.done)h.appendChild(el("span","e","● live"));
+  const u=t.usage||{};
+  if(t.done){h.append(el("span",null,"in "+(u.prompt??"?")+" tok"),el("span",null,"out "+(u.completion??"?")+(u.approx?"~":"")+" tok"),
+     el("span",null,(t.tps??"?")+" tok/s"),el("span",null,"first "+(t.ttft_ms??"?")+" ms"),el("span",null,((t.ms||0)/1000).toFixed(1)+" s"))}
+  if(t.err)h.appendChild(el("span","e",t.err));
+  d.appendChild(h);const b=el("div","b");
+  if(t.reasoning){const k="r"+curId+"-"+t.idx;const dt=el("details","think");dt.open=allOpen||openThink.has(k)||(!t.done&&!t.content&&!t.calls.length&&false);
+    dt.ontoggle=()=>{dt.open?openThink.add(k):openThink.delete(k)};
+    dt.appendChild(el("summary",null,"thinking · "+t.reasoning.length+" chars"));dt.appendChild(el("pre",null,t.reasoning));b.appendChild(dt)}
+  if(t.content)b.appendChild(el("div","say",t.content));
+  for(const c of t.calls){
+    const r=c.result,cd=el("div","call"+(r&&r.err?" fail":""));
+    const ch=el("div","ch");ch.append(el("span","nm",c.name||"(unnamed)"),el("span","dim",c.id||""));if(r&&r.err)ch.appendChild(el("span","e","FAILED"));
+    cd.appendChild(ch);if(c.arguments)cd.appendChild(el("pre",null,fmtArgs(c.arguments)));
+    if(r){const p=el("pre","res",r.text+(r.len>r.text.length?"\n… ("+r.len+" chars total)":""));cd.appendChild(p)}else cd.appendChild(el("div","pend","awaiting result (comes with the next request)"));
+    b.appendChild(cd)}
+  d.appendChild(b);return d}
+function renderTL(){
+  dirty=false;const T=$("#tl");const keep=T.scrollTop;T.textContent="";
+  if(!cur){T.appendChild(el("div","empty","Select a session"));return}
+  $("#ttl").textContent=cur.cli+" · "+cur.title;
+  for(const t of cur.turn_list)T.appendChild(renderTurn(t));
+  if($("#follow").checked)T.scrollTop=T.scrollHeight;else T.scrollTop=keep}
+function schedule(){if(!dirty){dirty=true;requestAnimationFrame(renderTL)}}
+async function select(sid){curId=sid;const r=await fetch("/api/session/"+sid);if(!r.ok)return;cur=await r.json();renderList();renderTL()}
+async function refreshStatus(){try{const j=await (await fetch("/api/record")).json();status=j;
+  $("#stat").textContent=j.n_sessions+" sessions in memory · "+(j.bytes/1048576).toFixed(1)+" / "+(j.max_bytes/1048576)+" MB · disk: "+(j.recording?"recording":"off");
+  $("#rec").textContent="";if(j.recording){$("#rec").appendChild(el("span","rec","● REC "+j.tag))}}catch(e){}}
+function turnOf(sid,i){if(!cur||cur.sid!==sid)return null;return cur.turn_list[i]||null}
+function onEvent(ev){
+  const sm=ev.sid&&sessions.get(ev.sid);
+  switch(ev.t){
+   case"session":sessions.set(ev.s.sid,ev.s);renderList();break;
+   case"turn_start":{if(sm){sm.turns++;sm.live=true;sm.t_last=ev.ts;sm.engine=ev.engine;renderList()}
+     if(cur&&cur.sid===ev.sid){cur.turn_list.push({idx:ev.turn,ts:ev.ts,engine:ev.engine,api:ev.api,reasoning:"",content:"",calls:[],usage:{},done:false});schedule()}break}
+   case"reasoning":{const t=turnOf(ev.sid,ev.turn);if(t){t.reasoning+=ev.d;schedule()}break}
+   case"content":{const t=turnOf(ev.sid,ev.turn);if(t){t.content+=ev.d;schedule()}break}
+   case"tool_call":{const t=turnOf(ev.sid,ev.turn);if(t){t.calls[ev.i]={id:ev.id,name:ev.name,arguments:"",result:null};schedule()}if(sm){sm.calls++;renderList()}break}
+   case"tool_args":{const t=turnOf(ev.sid,ev.turn);if(t&&t.calls[ev.i]){const c=t.calls[ev.i];c.arguments+=ev.d;if(!c.name&&ev.name)c.name=ev.name;if(!c.id&&ev.id)c.id=ev.id;schedule()}break}
+   case"tool_result":{const t=turnOf(ev.sid,ev.turn);if(t&&t.calls[ev.i]){t.calls[ev.i].result={text:ev.text,err:ev.err,len:ev.len};schedule()}if(sm&&ev.err){sm.errors++;renderList()}break}
+   case"turn_end":{const t=turnOf(ev.sid,ev.turn);if(t){Object.assign(t,{done:true,ms:ev.ms,ttft_ms:ev.ttft_ms,tps:ev.tps,usage:ev.usage,err:ev.err});schedule()}
+     if(sm){sm.live=false;sm.t_last=ev.at;if(ev.err)sm.errors++;renderList()}refreshStatus();break}
+   case"evict":sessions.delete(ev.sid);if(curId===ev.sid){cur=null;curId=null;renderTL()}renderList();break}
+}
+$("#expand").onclick=()=>{allOpen=!allOpen;$("#expand").textContent=allOpen?"collapse thinking":"expand thinking";renderTL()};
+(async function init(){
+  const j=await (await fetch("/api/sessions")).json();for(const s of j.sessions)sessions.set(s.sid,s);renderList();refreshStatus();
+  if(j.sessions.length)select(j.sessions[0].sid);
+  const es=new EventSource("/events");es.onmessage=m=>{try{onEvent(JSON.parse(m.data))}catch(e){}};
+  es.onerror=()=>{$("#stat").textContent="disconnected – retrying…"};es.onopen=refreshStatus;
+  setInterval(refreshStatus,5000);setInterval(renderList,20000)})();
+</script></body></html>
