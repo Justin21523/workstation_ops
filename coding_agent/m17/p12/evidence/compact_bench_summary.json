@@ -1,0 +1,41 @@
+{
+ "ctrl": {
+  "runs": 9,
+  "pass": 9,
+  "input_total": 399055,
+  "new_prefill": 55185,
+  "output": 18604,
+  "requests": 68,
+  "compactions": 0
+ },
+ "comp_6k": {
+  "runs": 9,
+  "pass": 9,
+  "input_total": 388865,
+  "new_prefill": 53572,
+  "output": 18451,
+  "requests": 67,
+  "compactions": 0
+ },
+ "comp_1k": {
+  "runs": 9,
+  "pass": 9,
+  "input_total": 374894,
+  "new_prefill": 55414,
+  "output": 19488,
+  "requests": 62,
+  "compactions": 0
+ },
+ "delta_6k_pct": {
+  "input_total": -2.6,
+  "new_prefill": -2.9,
+  "output": -0.8,
+  "requests": -1.5
+ },
+ "delta_1k_pct": {
+  "input_total": -6.1,
+  "new_prefill": 0.4,
+  "output": 4.8,
+  "requests": -8.8
+ }
+}

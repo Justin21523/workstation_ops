@@ -373,3 +373,8 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 
 ## M17 D4（P1-0／P1-1）2026-12-12
 篩選結果：本機主力 CLI = pi-local 1.5.2（第二階段 pass^3 6/6、30.7 s）；opencode 2.5.1 並排安裝為 `opencode2`（較 1.x 慢約 23%，`opencode` 維持 1.x）；pi 1.9.1 為 `pi-next`。AGENTS.md 單一正本 /mnt/c/ai_tools/agents/AGENTS.md（新增緊急煞車段）。`ai` 統一入口＋8 個共用指令（ai-launcher）。OpenClaw audit critical 1→0。**待 Justin：agent-guard-clear（/stop 實測設了 STOP 旗標）、執行 step0_fix_phantom.sh、簽核 witness_d4.md。** 報告：coding_agent/m17/d4/d4_report.md。
+
+## M17 P1-2／P1-3（2026-12-12）
+- Sidecar 加 Trace 觀察頁 127.0.0.1:8083（記憶體 ring 50 session／64 MB；`ai-witness start/stop` 才落地到 witness/traces/）；備份 `sidecar.py.before_p12`。
+- `media_prepare`（/mnt/c/ai_tools/mcp-media/：media-prepare、media-drop、opencode-web）：圖片／影片／音訊／PDF → `.media/`；opencode web 需疊加設定才能傳圖給模型（原設定未動）。驗收 5 tests 通過、gate PASS。
+- RTK／Headroom 存在但未執行（待 OpenClaw 沙盒或 Justin 授權）；Sleev 無公開 repo、需登入；pi 內建 compaction 實驗未觸發、不採用。報告：coding_agent/m17/p12/p12_report.md。待 Justin 簽核 witness_p12.md。

@@ -1,0 +1,186 @@
+{
+ "checked_at": "2026-12-12 12:32:36",
+ "v2_doc_claims": {
+  "RTK": "v1.2.1",
+  "Headroom": "v0.46.0",
+  "Sleev": "(no version given)"
+ },
+ "github": {
+  "rtk-ai/rtk": {
+   "url": "https://github.com/rtk-ai/rtk",
+   "license": "Apache-2.0",
+   "stars": 89599,
+   "pushed_at": "2026-12-10T12:46:08Z",
+   "archived": false,
+   "open_issues": 1783,
+   "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+   "latest_stable_releases": [
+    [
+     "v1.3.0",
+     "2026-11-30"
+    ],
+    [
+     "v1.2.1",
+     "2026-11-19"
+    ],
+    [
+     "v1.2.0",
+     "2026-11-08"
+    ],
+    [
+     "v1.1.0",
+     "2026-10-25"
+    ]
+   ],
+   "latest_prereleases": [
+    [
+     "dev-1.4.0-rc.720",
+     "2026-12-10"
+    ],
+    [
+     "dev-1.4.0-rc.719",
+     "2026-12-09"
+    ]
+   ]
+  },
+  "headroomlabs-ai/headroom": {
+   "url": "https://github.com/headroomlabs-ai/headroom",
+   "license": "Apache-2.0",
+   "stars": 81933,
+   "pushed_at": "2026-12-12T03:59:03Z",
+   "archived": false,
+   "open_issues": 363,
+   "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+   "latest_stable_releases": [
+    [
+     "v0.46.0",
+     "2026-12-09"
+    ],
+    [
+     "v0.45.0",
+     "2026-11-22"
+    ],
+    [
+     "v0.44.0",
+     "2026-11-10"
+    ],
+    [
+     "v0.43.1",
+     "2026-11-05"
+    ]
+   ],
+   "latest_prereleases": []
+  },
+  "sleev-labs/sleev (repo named by the npm package)": "not found (404)",
+  "search:sleev": {
+   "total": 1163,
+   "top": [
+    [
+     "ca3tie1/CrackSleeve",
+     160,
+     "破解CS4.0"
+    ],
+    [
+     "PaddlePaddle/PaddleSleeve",
+     78,
+     "PaddleSleeve"
+    ],
+    [
+     "larswijn/CardSleeves",
+     148,
+     "CardSleeves Balatro Mod"
+    ],
+    [
+     "kyxiaxiang/CrackSleeve4.7",
+     100,
+     ""
+    ]
+   ]
+  }
+ },
+ "npm": {
+  "rtk": {
+   "latest": "4.4.0",
+   "published": "2026-11-02",
+   "license": "MIT",
+   "description": "Agnostic software release tool for managing versions on changelog (keep-a-changelog), multi-format files (JSON, Makefile",
+   "repository": "git+https://github.com/cliffano/rtk.git",
+   "bin": {
+    "rtk": "bin/rtk.js"
+   },
+   "maintainers": [
+    "cliffano"
+   ]
+  },
+  "sleev": {
+   "latest": "1.8.18",
+   "published": "2026-11-28",
+   "license": "SEE LICENSE IN LICENSE.md",
+   "description": "Sleev CLI tool.",
+   "repository": "git+https://github.com/sleev-labs/sleev.git",
+   "bin": {
+    "sleev": "bin/sleev.js"
+   },
+   "maintainers": [
+    "spooon",
+    "sleeve-org"
+   ]
+  },
+  "headroom": {
+   "latest": "0.0.1",
+   "published": "2026-03-03",
+   "license": "MIT",
+   "description": "placeholder package to reserve the name headroom",
+   "repository": "git+https://github.com/mgks/headroom.git",
+   "bin": null,
+   "maintainers": [
+    "mgks"
+   ]
+  },
+  "headroom-ai": {
+   "latest": "0.46.0",
+   "published": "2026-12-09",
+   "license": "Apache-2.0",
+   "description": "Compress tool outputs, logs, JSON and chat history before each LLM call. Fewer input tokens, same answers. Adapters for ",
+   "repository": "git+https://github.com/headroomlabs-ai/headroom.git",
+   "bin": null,
+   "maintainers": [
+    "chopratejas",
+    "devanshivyas"
+   ]
+  },
+  "@rtk-ai/rtk": "not found"
+ },
+ "pypi": {
+  "rtk": {
+   "version": "0.3.14",
+   "summary": "RTk.GPIO Python Library",
+   "license": "GPLv3",
+   "home": "https://bitbucket.org/ryanteckltd/rtk-gpio-python-side/"
+  },
+  "sleev": "not found",
+  "headroom": {
+   "version": "0.2.7",
+   "summary": "A powerful, extensible command-line AI assistant.",
+   "license": "MIT License                  Copyright (",
+   "home": {
+    "Bug Tracker": "https://github.com/SUNKENDREAMS/headroom/issues",
+    "Homepage": "https://github.com/SUNKENDREAMS/headroom"
+   }
+  },
+  "headroom-ai": {
+   "version": "0.46.0",
+   "summary": "Compress tool outputs, logs, JSON and chat history before each LLM call. Fewer input tokens, same an",
+   "license": "Apache-2.0",
+   "home": {
+    "AI / LLM Index": "https://docs.headroomlabs.ai/llms.txt",
+    "Changelog": "https://github.com/headroomlabs-ai/headroom/blob/main/CHANGELOG.md",
+    "Documentation": "https://docs.headroomlabs.ai/docs",
+    "Homepage": "https://docs.headroomlabs.ai",
+    "Issues": "https://github.com/headroomlabs-ai/headroom/issues",
+    "Repository": "https://github.com/headroomlabs-ai/headroom"
+   }
+  },
+  "rtk-cli": "not found"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "job": "M17 P1-2/P1-3",
+ "versions": {"main_cli": "pi-local 1.5.2", "opencode": "1.18.34 (web tested)", "opencode2": "2.5.1 (web not tested)"},
+ "step1_trace": {"status": "done", "viewer": "127.0.0.1:8083", "ring": "50 sessions / 64 MB memory only", "run": "pi-local t5: 9 turns, 8 tool calls, gate PASS, hidden grader pass",
+   "sse_lag_ms": {"mean": 5.7, "max": 36}, "latency_ab_first_event_ms": {"old": 2.7, "new": 2.6}, "d1_regression": "iq3s 4/4 (fast/q6 not run: no engine switching)",
+   "claude_messages_tap": "3 turns / 2 calls", "unit_tests": "24 passed", "rollback_needed": false},
+ "step2_media": {"status": "done", "vision": {"iq3s": "pass (text, colors, shapes read correctly)", "fast": "not loaded; static: model has vision_config, no mm flags verified", "q6": "not loaded; static: llama-server started without --mmproj (mmproj files exist in model dir)"},
+   "tool": "media_prepare (stdio MCP, separate media server; also CLI media-prepare, upload page media-drop, launcher opencode-web)", "asr": "CPU faster-whisper large-v3 int8 (no GPU, gpu-lease untouched)", "ocr": "tesseract 5.5 chi_tra+eng (already installed)",
+   "opencode_web": {"accepts": "png/jpeg/gif/webp, pdf, text/code (no video/audio)", "needs_overlay": "without modalities.input image the UI says 'Image input unsupported' and the model never gets the image; overlay config adds it, user config untouched", "bind": "127.0.0.1 only"},
+   "acceptance": {"project": "/mnt/c/ai_projects/m17_p12_demo", "task_id_dir": "m17p12-web2-122756", "tests": "5 passed (1 failed + 1 error before)", "gate": "PASS", "narration": "synthetic espeak-ng voice, 17.1 s", "attempt1": "infra failure (port clash from my leftover debug server), not counted"}},
+ "step3_compression": {"RTK": {"github": "rtk-ai/rtk Apache-2.0, stable v1.3.0 (v1.2.1 exists, superseded)", "note": "npm/PyPI packages named rtk are unrelated projects"},
+   "Headroom": {"github": "headroomlabs-ai/headroom Apache-2.0 v0.46.0 (2026-12-09, matches v2); PyPI/npm name is headroom-ai; PyPI 'headroom' is unrelated"},
+   "Sleev": {"github": "not found (sleev-labs/sleev 404)", "npm": "sleev 1.8.18 closed license, needs sign-in, proxies conversation history to a service"},
+   "third_party_executed": false, "reason": "standing rule: unfamiliar third-party code goes to the OpenClaw sandbox; openclaw-gateway is down pending Justin's sudo",
+   "fallback": "pi-local built-in compaction, 3 tasks x 3 runs, engine iq3s", "result": {"ctrl_pass_pow3": "3/3", "comp_6k": "0 compactions fired, tokens -2.6%", "comp_1k": "0 compactions fired, tokens -6.1% (noise)"}, "adopted": false}
+}
