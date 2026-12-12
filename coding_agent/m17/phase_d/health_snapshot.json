@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-12-12T23:35:01+0800",
+  "system_services": {
+    "agent-guard-w2.service": "active",
+    "gpu-monitor-guard.service": "inactive",
+    "ai-llm.service": "inactive",
+    "h3-studio.service": "active"
+  },
+  "user_services": {
+    "ai-llm.service": "inactive",
+    "ai-llm-sidecar.service": "active",
+    "mcp-gateway.service": "active",
+    "ai-comfyui.service": "active",
+    "h3-studio.service": "inactive",
+    "hermes-gateway.service": "active",
+    "kimaki.service": "active",
+    "gpu-monitor-guard.service": "inactive"
+  },
+  "listening_ports": [
+    "LISTEN 0      2048       127.0.0.1:8770       0.0.0.0:*   ",
+    "LISTEN 0      512        127.0.0.1:4096       0.0.0.0:*   ",
+    "LISTEN 0      256        127.0.0.1:8080       0.0.0.0:*   ",
+    "LISTEN 0      128        127.0.0.1:8082       0.0.0.0:*   ",
+    "LISTEN 0      64         127.0.0.1:8083       0.0.0.0:*   ",
+    "LISTEN 0      128        127.0.0.1:8188       0.0.0.0:*   ",
+    "LISTEN 0      2048       127.0.0.1:8000       0.0.0.0:*   "
+  ],
+  "non_loopback_exposed": [],
+  "ai_llm_probe": [
+    "3589 /mnt/c/ai_tools/ai-llm-proxy/venv/bin/python /mnt/c/ai_tools/ai-llm-proxy/ai_llm_proxy.py --host 127.0.0.1 --port 8090 --upstream http://127.0.0.1:8080 --log-dir /mnt/c/ai_tools/ai-llm-proxy/logs",
+    "233545 /usr/bin/python3 /mnt/c/ai_tools/ai-llm/sidecar/sidecar.py --listen-port 8082 --upstream-port 8080",
+    "247525 /mnt/c/ai_tools/llm/strata/venv_strata/bin/python -m serve.server --engine strata --config /mnt/c/ai_tools/ai-llm/strata_iq3s.json --port 8080 --host 127.0.0.1",
+    "361749 bash -c PYTHONDONTWRITEBYTECODE=1 /mnt/c/ai_tools/gui-grounder/venv/bin/python -B - <<'PY' import json, re, subprocess p = \"/mnt/c/ai_projects/workstation_ops/coding_agent/m17/phase_d/health_snapshot.json\" snap = json.load(open(p, encoding=\"utf-8\")) ss = subprocess.run([\"ss\", \"-ltn\"], capture_output=True, text=True).stdout.splitlines() matched = [] non_lb = [] for ln in ss[1:]:     if re.search(r\":(8000|8080|8081|8082|8083|8084|8188|8770|4096)(?:\\s|$)\", ln):         matched.append(ln)         addr = ln.split()[3]         if not (addr.startswith(\"127.0.0.1:\") or addr.startswith(\"[::1]:\") or addr.startswith(\"::1:\")):             non_lb.append(ln) ps_llm = subprocess.run([\"pgrep\", \"-af\", \"llama-server.*8080|ai-llm\"], capture_output=True, text=True).stdout.strip().splitlines() snap[\"listening_ports\"] = matched snap[\"non_loopback_exposed\"] = non_lb snap[\"ai_llm_probe\"] = ps_llm json.dump(snap, open(p, \"w\", encoding=\"utf-8\"), indent=2, ensure_ascii=False) print(\"PORTS:\", json.dumps(matched, indent=2)) print(\"NON_LOOPBACK:\", non_lb) print(\"LLM_PROCS:\", ps_llm) PY"
+  ],
+  "nv5080_vram_enc": "283, 0, 0",
+  "gpu_lease": {
+    "ts": "2026-12-12T23:35:01.168+08:00",
+    "uptime_s": 33812,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5080",
+      "pci": "00000000:01:00.0",
+      "util": 0,
+      "used_mib": 744,
+      "free_mib": 15559,
+      "total_mib": 16303,
+      "unattributed_mib": 480,
+      "util_max_in_window": 0,
+      "procs": {
+        "3588": 260,
+        "3490": 4
+      }
+    },
+    "comfy": {
+      "state": "idle",
+      "running": 0,
+      "pending": 0
+    },
+    "interactive_reasons": [],
+    "unknown_pids": [],
+    "mem_available_gib": 40.74,
+    "llm_profile": "iq3s",
+    "last_high_ago_s": 6310.0,
+    "cooldown_left_s": 0,
+    "disabled": false,
+    "preempting": false,
+    "action": null,
+    "leases": [],
+    "waiting": [],
+    "thresholds": {
+      "util_max": 10.0,
+      "util_window": 15.0,
+      "free_vram_gib": 12.0,
+      "mem_avail_gib": 20.0,
+      "cooldown": 60.0,
+      "term_grace": 8.0,
+      "vram_tol_mib": 256.0,
+      "inter_free_vram_gib": 8.0
+    }
+  },
+  "mem_available": "40.74 GiB",
+  "theme_guard_snapshot": {
+    "hashes": {
+      "/home/justin/.config/kdeglobals": "5e7ef7bfdc5989d1b49d37d956681dc8dbd61f28529e1509077be1e7b2c4c59d",
+      "/home/justin/.config/katerc": "e3485111b8208387d385e0392916ecf176bdf05006782abb8a3eb0f88ded2fc2",
+      "/home/justin/.config/kwinrc": "4a7c63919a21f3c7c5c420b709e7ee454dfcd198282388f2166323454b224d17",
+      "/home/justin/.config/kwinoutputconfig.json": "11ecfe603a1af018e5246381100b736f89f1e8d6c24a487ff56f7a197c5bf43d",
+      "/home/justin/.config/kcminputrc": "0b6eeb4352193038f1a416bcecd7103564c7e91e09d3fc477dc850494dbf2bdc",
+      "/home/justin/.config/kglobalshortcutsrc": "6d71a22e8c1ed45c6bdc6071db1e6db6b2535e6d1fa7101f69d73403028ed757",
+      "/home/justin/.config/fontconfig/fonts.conf": "807eac0df07dc82c9876378e3e2699f298136c569ddaaf2adf1e84049fb5b3d5"
+    },
+    "fcitx5_pid": "5875",
+    "win_count": 9
+  },
+  "systemd_failed_system": "",
+  "systemd_failed_user": "",
+  "recent_commits": [
+    "8cd970d m17_p25: remote-agent bridge, W2/L3 guard, E2E scenarios, and runbook",
+    "ccd1edd m17_p23: long-task self-heal core, 5-layer defense, Acceptance C & E",
+    "33cb7ff m17_p22: 10-app adapter framework, verified coverage, and iGPU witness",
+    "2280cda m17_p21: CPU RapidOCR, 20-target bench, Holo2-4B winner, 4-layer gui_locate, coexist witness",
+    "87b7f70 m17_p15b: fix BASH_FUNC/tracebuf, Diff Trace UI, iq3s routing, 3 graders, P2-1 precheck",
+    "c95344e M17 P1-5: trace lanes & default expand, ai --trace-pane, ai-orchestrate (<=2), graders + Godot3D/Web2D runs, witness",
+    "bd7830d M17 P1-4: W2 approval daemon (agw2, SO_PEERCRED), real_gate on w2_client+coordmap, Kimaki in bwrap, acceptance evidence",
+    "e0b1ab9 M17 P1-2/P1-3: reports, compression lookup and compaction A/B, CURRENT_STATE",
+    "474f99e M17 P1-3: media_prepare MCP (image/video/audio/pdf), media-drop upload page, opencode-web launcher, acceptance run evidence",
+    "05ca5aa M17 P1-2: trace ring buffer + 127.0.0.1:8083 viewer in ai-llm-sidecar, ai-witness trace toggle, tools/finish.sh",
+    "4921e0f M17 D4 (P1-0/P1-1): CLI screening, opencode2/pi-next side-by-side, AGENTS.md single source, ai launcher + 8 slash commands",
+    "ed2b5f4 M17 D2: host Kate/System Settings comparison",
+    "a1cab86 M17 D2: host-side titlebar comparison after Justin sign-off",
+    "c2e4a11 M17 D2 (P2-0): sandbox appearance inheritance, coordmap, iGPU witness",
+    "87705ce M17 D1: ai-llm-sidecar (:8082) 推理線材正規化、6 關回歸 12/12、5 套 CLI 改接與見證單",
+    "d062601 sync: pull 1 file(s) from Drive/ai-workstation",
+    "4e15806 docs(m17): add M17 plan v2 integrating DR-1/2/3, G0 review and C3 closure",
+    "82e8fec sync: pull 1 file(s) from Drive/ai-workstation",
+    "916b948 docs(m17): add M17 plan v2 integrating DR-1/2/3, G0 review and C3 closure",
+    "fd2e5f0 sync: pull 1 file(s) from Drive/ai-workstation",
+    "a04ebd5 sync: pull 2 file(s) from Drive/ai-workstation",
+    "ceae459 C3: all agent_audit *.jsonl append-only (verified per prefix), tool-call and sandbox checks, CURRENT_STATE NTFS->append-only correction",
+    "33a0e68 C3 audit-append: lock every audit *.jsonl, hourly timer, pre-create for all active prefixes (dry run only)",
+    "4e6d6b8 sync: pull 1 file(s) from Drive/ai-workstation",
+    "ba23ddf docs(m17): update to v1.1 with Gemini G0 review"
+  ]
+}

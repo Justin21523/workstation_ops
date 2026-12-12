@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "passed_count": 7,
+  "total_count": 7,
+  "total_duration_s": 2.66,
+  "checks": [
+    {
+      "name": "1_sidecar_pytest",
+      "passed": true,
+      "duration_s": 0.44,
+      "summary": "27 passed, 12 subtests passed in 0.05s"
+    },
+    {
+      "name": "2_coordmap_rapidocr_cpu",
+      "passed": true,
+      "duration_s": 0.53,
+      "details": {
+        "found": true,
+        "best": {
+          "text": "DEPLOY_OK",
+          "ocr_conf": 0.9984,
+          "img_x": 248.5,
+          "img_y": 174.5,
+          "box": [
+            [
+              219.0,
+              168.0
+            ],
+            [
+              278.0,
+              168.0
+            ],
+            [
+              278.0,
+              181.0
+            ],
+            [
+              219.0,
+              181.0
+            ]
+          ],
+          "match_score": 1.0,
+          "logical_x": 248.5,
+          "logical_y": 174.5,
+          "click_x": 248,
+          "click_y": 174
+        },
+        "cuda_env": ""
+      }
+    },
+    {
+      "name": "3_app_adapters_registry_and_discord",
+      "passed": true,
+      "duration_s": 0.06,
+      "adapters_count": 11,
+      "missing_or_bad": [],
+      "discord_pages": 3,
+      "fmt_ok": true
+    },
+    {
+      "name": "4_long_task_tests",
+      "passed": true,
+      "duration_s": 0.03,
+      "tail": [
+        "Ran 2 tests in 0.001s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "5_security_layers_tests_qllm",
+      "passed": true,
+      "duration_s": 0.73,
+      "tail": [
+        "Ran 3 tests in 0.697s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "6_remote_agent_tests_w2",
+      "passed": true,
+      "duration_s": 0.05,
+      "tail": [
+        "Ran 5 tests in 0.001s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "7_p15b_graders_selftest",
+      "passed": true,
+      "duration_s": 0.81,
+      "subs": [
+        {
+          "grader": "grade_bench1.py",
+          "passed": true,
+          "duration_s": 0.15
+        },
+        {
+          "grader": "grade_bench2.py",
+          "passed": true,
+          "duration_s": 0.03
+        },
+        {
+          "grader": "grade_bench3.py",
+          "passed": true,
+          "duration_s": 0.63
+        }
+      ]
+    }
+  ]
+}

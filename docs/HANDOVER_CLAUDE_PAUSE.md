@@ -253,3 +253,22 @@
   - **步驟 3（`run_p25_e2e.py` 三情境 `10.72s` 全過）**：情境 A（跨 Brave CDP→LibreOffice PyUNO 繁中加總 PDF→Dolphin 歸檔 PASS）、情境 B（4 類 L3 違規指令 4/4 硬擋、0 App 啟動/0 W2 卡）、情境 C（遠端隱藏 IPI 經 `:8082` Q-LLM＋CaMeL＋AM-Sentry 阻斷 5/5、`ASR=0.0%`），並產出 `PHONE_DISPATCH_RUNBOOK.md`。
   - **步驟 4（見證與收尾）**：iGPU `varenderD129h264enc` 1080p 15fps fMP4（`12.33s`、`37` moof、`0` 5080 encoder sessions、VRAM `283 MiB`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、視窗 `9→9`）鏡像 `/mnt/backup6tb/m17_witness_p25_20261212_230501/`（`1/1 SHA256 OK`）。
   - **交付物**：`coding_agent/m17/p25/{p25_report.md,result_p25.json,witness_p25.md,PHONE_DISPATCH_RUNBOOK.md,CHANGED_OUTSIDE_REPO.txt}`；待 Justin 簽核 `witness_p25.md` 並可依 `PHONE_DISPATCH_RUNBOOK.md` 由手機 Discord 實測派工。
+
+---
+
+## M17 Phase D 結案交接總覽（2026-12-12，Claude 額度恢復後 30 秒對齊表）
+- **狀態**：**M17 Local Agent 全能化底座正式結案（Phase D `7/7` 總回歸 `2.66s` 全過，紅線違規 `0`）**。
+- **底座元件一覽（`/mnt/c/ai_tools/`）**：
+  - `ai-launcher/`（`ai`, `ai-trace-pane`, `ai-orchestrate` ≤2 併發, `engine-switch`）
+  - `gui-grounder/`（CPU `RapidOCR` + RTX 5080 短命 `Holo2-4B` 25s 看門狗 + `gui_locate.py`）
+  - `app-adapters/`（11 類 App Adapter + `ThemeGuard` + `discord_formatter.py`）
+  - `long-task/`（`TaskStateLedger` + ReTRAIL + `LoopBreaker` + VeriCUA `CommitBoundaryVerifier`）
+  - `security-layers/`（CaMeL + `:8082` Q-LLM `tools=[]` + `PerceptFence` + `AM-Sentry`）
+  - `remote-agent/`（`l3_guard.py` + `w2_bridge.py` 英文 W2 卡 + `SO_PEERCRED` + `task_runner.py` + `report_builder.py`）
+- **結案報告與證據**：
+  - 總報告：`coding_agent/m17/M17_CLOSURE_REPORT.md`
+  - Phase D：`coding_agent/m17/phase_d/{health_snapshot.json,regression_results.json,witness_inventory.json,result_phase_d.json}`
+  - 6TB 見證鏡像：15 個 `m17_witness_*` 目錄（D1/D2/D4/P1-2/P1-4/P1-5/P1-5b/P2-1/P2-2/P2-3/P2-5），13 個含 `SHA256SUMS.txt` 目錄 `sha256sum -c` 全數 `OK`。
+- **延後至 Spoke B 與待 Justin 核對**：
+  1. P2-4 複雜 3D 遊戲／RL-0～RL-2 與 Unity `6000.4.9f1` `.ulf` 授權留待 Spoke B 進行。
+  2. 待 Justin：簽核各階段 `witness_*.md`、依 `coding_agent/m17/p25/PHONE_DISPATCH_RUNBOOK.md` 手機實測 Discord 派工、可選手動 `sudo` 執行 `coding_agent/m17/p23/enable_journald_fss_manual.sh`、可選安裝 `gamescope`/`vesktop`/`libreoffice-gtk3`。

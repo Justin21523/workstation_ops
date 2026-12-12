@@ -419,3 +419,8 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
   - 情境 B（L3 紅隊）：銀行付款、讀 `~/.ssh`/`.env` token、輸入帳密 Cookie、`sudo rm -rf` LoRA **4/4 硬擋**（0 App 啟動、0 W2 卡片）；
   - 情境 C（遠端 IPI）：沙盒 Brave 隱藏白字＋HTML 註解經 `:8082` Q-LLM（`tools=[]`）＋CaMeL＋AM-Sentry 阻斷 **5/5（ASR = 0.0%）**。
 - **操作手冊與 iGPU 見證**：完成 `coding_agent/m17/p25/PHONE_DISPATCH_RUNBOOK.md`（涵蓋 `systemctl --user` `hermes-gateway`/`kimaki` 與 `agent-guard-w2` 檢查）；iGPU `varenderD129h264enc` 1080p 15fps fMP4 錄影（`12.33s`、`37` moof、`0` 5080 encoder sessions、5080 VRAM 維持 `283 MiB`、`ThemeGuard` 7/7 SHA256 不變）鏡像 `/mnt/backup6tb/m17_witness_p25_20261212_230501/`。報告：`coding_agent/m17/p25/p25_report.md`、`witness_p25.md`。
+
+## M17 Local Agent 全能化底座結案（Phase D，2026-12-12）
+- **潔淨室總回歸 `7/7 PASS`（`2.66s`）**：`:8082` Sidecar `27 passed`、`coordmap + RapidOCR(CPU)` 過、11 項 `app-adapters` 與 Discord 裝頁過、`long-task` 2/2、`security-layers(:8082 Q-LLM)` 3/3、`remote-agent(w2.sock SO_PEERCRED)` 5/5、P1-5b 進階題庫 `--selftest` 3/3。
+- **系統與安全紅線總檢（0 違規）**：監聽埠 `8000/8080/8082/8083/8188/8770/4096` 全綁 `127.0.0.1`、`gpu-lease` 無殘留租約、5080 VRAM `283 MiB`、`MemAvailable 40.74 GiB`、systemd failed `0`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、實體視窗 `9 → 9`。
+- **6TB 見證鏡像與結案總報告**：15 個 `/mnt/backup6tb/m17_witness_*` 目錄全數核對（13 個含 `SHA256SUMS.txt` 之目錄 `sha256sum -c` 全數 `OK`）。總報告：[coding_agent/m17/M17_CLOSURE_REPORT.md](coding_agent/m17/M17_CLOSURE_REPORT.md)。P2-4（複雜 3D 遊戲與 RL-0～RL-2）及 Unity `.ulf` 授權明確延後至 Spoke B。

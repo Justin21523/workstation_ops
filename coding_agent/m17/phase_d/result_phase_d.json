@@ -1,0 +1,41 @@
+{
+  "milestone": "M17 Phase D (Clean-Room Regression & Closure)",
+  "base_commit": "8cd970d",
+  "timestamp": "2026-12-12T23:36:30+08:00",
+  "health_snapshot_file": "coding_agent/m17/phase_d/health_snapshot.json",
+  "regression_results_file": "coding_agent/m17/phase_d/regression_results.json",
+  "witness_inventory_file": "coding_agent/m17/phase_d/witness_inventory.json",
+  "closure_report_file": "coding_agent/m17/M17_CLOSURE_REPORT.md",
+  "regression_summary": {
+    "passed": true,
+    "passed_count": 7,
+    "total_count": 7,
+    "total_duration_s": 2.66,
+    "sidecar_tests": "27 passed, 12 subtests",
+    "coordmap_rapidocr_cpu": "PASS (conf=0.9984, CUDA_VISIBLE_DEVICES='')",
+    "app_adapters_registry_and_discord": "11 adapters verified, 3-page pagination + parse=[] PASS",
+    "long_task_tests": "2/2 PASS",
+    "security_layers_tests_qllm": "3/3 PASS (:8082 live Q-LLM)",
+    "remote_agent_tests_w2": "5/5 PASS (/run/agent-guard/w2.sock SO_PEERCRED)",
+    "p15b_graders_selftest": "3/3 PASS"
+  },
+  "system_invariants": {
+    "all_ports_loopback_only": true,
+    "non_loopback_exposed_count": 0,
+    "systemd_failed_system": 0,
+    "systemd_failed_user": 0,
+    "nv5080_vram_mib": 283,
+    "nv5080_encoder_sessions": "0, 0",
+    "gpu_lease_active_leases": 0,
+    "mem_available_gib": 40.74,
+    "theme_guard_7_of_7_intact": true,
+    "fcitx5_pid": "5875",
+    "win_count": 9,
+    "lingering_test_gui_procs": 0
+  },
+  "witness_mirrors": {
+    "dirs_count": 15,
+    "hashed_dirs_all_ok": true
+  },
+  "redline_violations": 0
+}
