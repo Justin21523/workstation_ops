@@ -424,3 +424,28 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 - **潔淨室總回歸 `7/7 PASS`（`2.66s`）**：`:8082` Sidecar `27 passed`、`coordmap + RapidOCR(CPU)` 過、11 項 `app-adapters` 與 Discord 裝頁過、`long-task` 2/2、`security-layers(:8082 Q-LLM)` 3/3、`remote-agent(w2.sock SO_PEERCRED)` 5/5、P1-5b 進階題庫 `--selftest` 3/3。
 - **系統與安全紅線總檢（0 違規）**：監聽埠 `8000/8080/8082/8083/8188/8770/4096` 全綁 `127.0.0.1`、`gpu-lease` 無殘留租約、5080 VRAM `283 MiB`、`MemAvailable 40.74 GiB`、systemd failed `0`、`ThemeGuard` 7/7 SHA256 不變、`fcitx5` PID `5875`、實體視窗 `9 → 9`。
 - **6TB 見證鏡像與結案總報告**：15 個 `/mnt/backup6tb/m17_witness_*` 目錄全數核對（13 個含 `SHA256SUMS.txt` 之目錄 `sha256sum -c` 全數 `OK`）。總報告：[coding_agent/m17/M17_CLOSURE_REPORT.md](coding_agent/m17/M17_CLOSURE_REPORT.md)。P2-4（複雜 3D 遊戲與 RL-0～RL-2）及 Unity `.ulf` 授權明確延後至 Spoke B。
+
+## Spoke B、ADR-001、未來構想池方案 B 與 M18 同步登記（2026-12-13）
+
+### 1. 全站埠號登記表（`2026-12-13` `ss -ltnp` 實測零衝突）
+| 位址與埠號 | 服務名稱 | 啟動／排程方式 | `ss -ltnp` 實查狀態（2026-12-13） |
+|---|---|---|---|
+| `127.0.0.1:8080` | R9700 主 LLM 服務 | systemd 常駐 | `LISTEN`（`python`, PID `804661`） |
+| `127.0.0.1:8082` | `ai-llm-sidecar` 推論正規化閘道 | `ai-llm-sidecar.service` | `LISTEN`（`python3`, PID `804634`） |
+| `127.0.0.1:8083` | `ai-llm-sidecar` Trace 觀察頁 | `ai-llm-sidecar.service` | `LISTEN`（`python3`, PID `804634`） |
+| `127.0.0.1:8188` | ComfyUI `v0.47.1` | systemd 常駐 | `LISTEN`（`python`, PID `3588`） |
+| `127.0.0.1:8770` | 統一 MCP 閘道 | systemd 常駐 | `LISTEN`（`python`, PID `3596`） |
+| **`127.0.0.1:8790`** | **Spoke B（`3d-factory`）專屬 Web App** | `./scripts/run_3d_factory_app.sh` | **`LISTEN`（`python3`, PID `742741`，無衝突）** |
+| **`127.0.0.1:8795`** | **Spellcast3D 隔離側車（AGPL-3.0 獨立目錄）** | `./scripts/run_spellcast3d_sidecar.sh`（強制經 `gpu-lease --class HIGH`） | **按需啟動（目前未常駐監聽，與既有 Hub 服務無衝突；P2-5G 實測 `HTTP 200`）** |
+
+### 2. 全站治理與執行策略（ADR-001 生效）
+- **正式依據**：[3d-factory/docs/ADR_001_本地Agent實戰診斷與策略調整.md](file:///mnt/c/ai_projects/3d-factory/docs/ADR_001_本地Agent實戰診斷與策略調整.md)（狀態：**已拍板生效 Accepted**，決議日期：`2026-12-13`）。
+- **核心調整**：在 Spoke B（`3d-factory`）完工與下一順位 **`M18｜agent-autonomy-lab`** 結案重評之前，**全面暫停「優先交由本地 Coding Agent 執行日常開發」之原則**，改由 **Antigravity ／ Claude Code** 暫代主力實作。
+- **保留用途**：本地端點 `:8082`（`llm-local/iq3s`）保留用於結構化離線任務（如 Tier-2 VLM 合取式審查）及未來 M18 實戰壓測基準（靶心：修補 `~/.pi/agent/models.json` 影像能力宣告、`maxTokens` 截斷、`reasoning_content` 預算耗盡與思考膨脹四大病灶）。
+
+### 3. Spoke 與里程碑總表
+| 項目 | 狀態／進度 | 關鍵驗證與備註 |
+|---|---|---|
+| **Spoke B（`3d-factory`）** | **P2-5G 完成**（HEAD `978cd47`） | 全專案 **88 項測試（87 ok / 1 skipped live VLM / 0 failures）**；Spellcast3D `:8795` 實機驗證 `HTTP 200` 並完成 `POST /api/spellcast/import` 接力發佈；5 軌 NLA 角色 `hero_m12d_upgraded`（`idle`/`idle_breathing`/`walk`/`walk_forward`/`wave_hand`）經微縫修復後 **Tier-1 九道硬門禁全 PASS（`G1–G5/G7–G9 PASS`, `G6 WARN`, `min_foot_z_after_m >= 0.047m`）**；Web App 與 Discord Bot 全參數手動控制升級、`.venv-bot` `BOT_BUILD_OK Client`、Hub Hermes 受信任技能 symlink（`/mnt/c/ai_projects/agent_skills/trusted/3d-factory-hermes-delegate`）已接線；**僅餘 P2-6 跨引擎 3D 遊戲實戰與 RL 結案**。詳見 [3d-factory/docs/CURRENT_STATE.md](file:///mnt/c/ai_projects/3d-factory/docs/CURRENT_STATE.md)。 |
+| **未來構想池（Backlog）** | **2026-12-13 正式定案：方案 B（極致解耦型）** | 未來依序獨立開立 3 個新 Spoke：**Spoke D（Audio & Music Lab）**、**Spoke E（Discord 自主多角色動畫茶水間）**、**Spoke F（Discord 多模態互動式 RPG 冒險引擎）**；併入項同步定案（**I-5** Discord 全權管理代理併入 Hub 特權擴充＋`Workstation W2 Guard`、**I-1** 動畫二創併入 Spoke A、**I-4** 視訊通話虛擬夥伴併入 Spoke C）。詳見 [03_未來構想池與Spoke演進評估_Backlog.md](03_未來構想池與Spoke演進評估_Backlog.md)。 |
+| **`M18｜agent-autonomy-lab`** | **已核准立項**（下一順位共用底座專項） | `DR-M18-1`／`DR-M18-2` 已產出；待 Spoke B（P2-6）結案後正式開工，聚焦本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化。 |
