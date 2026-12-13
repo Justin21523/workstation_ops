@@ -1,7 +1,7 @@
 # **03｜AI 工作站未來構想池（Backlog）與 Spoke 演進評估**
 
 * **建立日期**：2026-12-13  
-* **文件定位**：中長期構想收納與全局整併評估草案（**不打斷當前 Spoke B 3D Factory 主線，亦未定死未來 Spoke 編號**）  
+* **文件定位**：中長期構想收納與已拍板切分藍圖（**2026-12-13 Justin 已定案採用方案 B，不打斷當前 Spoke B 3D Factory 主線**）  
 * **對齊基準**：`00_工作站最高總則與雙軌架構`、`PRINCIPLES.md` 與 `2026-12-13 ADR-001`（暫停本地 Coding Agent 優先，待 Spoke B 完工與「本地 Agent／Hermes／OpenClaw／Discord Bot 實戰調校」專項結案後恢復）  
 * **原始研究與對話封存**：見同層子目錄 `future_backlog_refs/`（收錄完整藍圖文件、互動式 HTML 網頁與原始發想對話）
 
@@ -16,6 +16,9 @@
 * **I-7｜Discord 多模態互動式 RPG 冒險引擎**：結合 SQLite 確定性狀態機、旁白＋多 NPC 扮演、互動按鈕＋自由行動，並分層結合即時插畫（FLUX 3）、語音（CosyVoice/RVC）、短預演（LTX-2.5）與電影過場（H3）。建議歸屬：**候選新 Spoke**（可與 I-6 合併或獨立，見方案 A/B）。
 
 # **二、模組化切分方案比較（保留彈性，啟動時再拍板）**
+
+* **【2026-12-13 正式定案】採用「方案 B：極致解耦型」**——未來依序獨立開立 3 個全新子專案：**Spoke D（Audio & Music Lab：大雜燴洗音、角色音色鍛造與零樂理歌唱／翻唱）**、**Spoke E（自主多角色動畫茶水間）**、**Spoke F（多模態互動式 RPG 冒險引擎）**；既有架構併入部分同步定案（I-5 Discord 全權管理代理併入 Hub 特權擴充＋W2 Guard、I-1 動畫二創併入 Spoke A、I-4 視訊通話虛擬夥伴併入 Spoke C）。  
+* 同步將第三章共用能力抽離清單明定為 Spoke D / E / F 與 Spoke A / B / C 共用的核心介面契約（特別是 Webhook 框架與統一角色設定卡 Schema v2-ws，避免 E 與 F 重複造輪子）。
 
 既有四個區塊歸屬高度明確：I-5 進 Hub（Hermes＋W2 Guard）、I-1 進 Spoke A（H3 Studio）、I-4 進 Spoke C（Elio Persona），且 I-2 ＋ I-3 高度耦合、強烈建議合一（Audio & Music Lab）。唯一需留待未來決策的是 I-6 與 I-7 的切分粒度：
 
