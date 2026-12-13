@@ -7,51 +7,42 @@
 
 # **一、七大中長期構想盤點（100% 本地開源、動畫風格導向）**
 
-| 編號 | 構想領域 | 核心需求摘要 | 建議歸屬傾向（未定死） | 預估前置依賴 |
-| :---- | :---- | :---- | :---- | :---- |
-| **I-1** | 2D/3D 動畫影片二創與局部替換 | 整隻角色替換、特定景物抽換、局部換臉／換整顆頭（身體背景零重繪），以 MiniMax H3 搭配 SAM 2/3、Crop & Stitch、RVC、LatentSync 組成自動化產線 | **直接併入 Spoke A（H3 Studio）**；3D 動作反推重繪協作 Spoke B | Spoke B 骨骼管線、共用音訊清洗／變聲 API |
-| **I-2** | 角色音色鍛造（大雜燴音檔清洗） | 處理散落各集、短台詞、含 BGM／音效之配角音檔，自動分離、CAM++ 聲紋撈取、重組與少樣本訓練，搭配跨說話人情感遷移補齊演技 | **獨立共用底座（候選新 Spoke：Audio & Music Lab）** 或升級 Hub `voice-intake` | 保護現有 `/mnt/c/ai_models/` 唯讀 RVC 資產 |
-| **I-3** | 零樂理 AI 作詞作曲與完整唱歌／翻唱 | 不懂樂理也能用開源模型（ACE-Step 1.5 / YuE2 / DiffRhythm 2）生詞曲導唱，再以 RVC（RMVPE 鎖定音準）完整演唱與 AI Cover 翻唱 | **與 I-2 綁定**（高度共享音訊分離、RVC 權重與混音管線） | I-2 音色庫與 UVR5/Roformer 分離管線 |
-| **I-4** | 視訊通話感 2D/3D 動畫虛擬夥伴 | 2D（Live2D/Inochi2D）與 3D（VRM/Godot）半身視訊感聊天、獨立記憶與性格、低延遲語音對談、三層表情與肢體動作混合 | **直接併入 Spoke C（Elio Persona）** | Spoke B 3D 角色、I-2 音色、未來 RTX 3090 最佳化 |
-| **I-5** | Discord 全權伺服器管理代理人 | 如同個人分身管理 Discord Server（建立頻道、作品策展入庫 LanceDB、公告維護、架構快照備份、權限管理） | **直接併入 Hub 特權擴充**（`discord-admin-mcp` 掛載至 Hermes 主大腦） | **強制接入 Workstation W2 Guard**；待本地 Agent／Bot 調校專項同步落地 |
-| **I-6** | Discord 自主多角色動畫茶水間 | 多位不同性格動畫角色於頻道自主互聊、吐嘈、演進關係，支援人類隨時插話與語音廣播劇 | **候選新 Spoke（Discord 多角互動生態）**（詳見下方方案 A/B） | 統一角色設定卡、單一 Webhook 多角引擎、能量上限防迴圈護欄 |
-| **I-7** | Discord 多模態互動式 RPG 冒險引擎 | 結合 SQLite 確定性狀態機、旁白＋多 NPC 扮演、互動按鈕＋自由行動，並分層結合即時插畫（FLUX 3）、語音（CosyVoice/RVC）、短預演（LTX-2.5）與電影過場（H3） | **候選新 Spoke**（可與 I-6 合併或獨立，詳見下方方案 A/B） | I-6 Webhook 引擎、Spoke A/D 媒體與語音 API、LanceDB Lorebook |
+* **I-1｜2D/3D 動畫影片二創與局部替換**：整隻角色替換、特定景物抽換、局部換臉／換整顆頭（身體背景零重繪），以 MiniMax H3 搭配 SAM 2/3、Crop & Stitch、RVC、LatentSync 組成自動化產線。建議歸屬：**直接併入 Spoke A（H3 Studio）**；3D 動作反推重繪協作 Spoke B。  
+* **I-2｜角色音色鍛造（大雜燴音檔清洗）**：處理散落各集、短台詞、含 BGM／音效之配角音檔，自動分離、CAM++ 聲紋撈取、重組與少樣本訓練，搭配跨說話人情感遷移補齊演技。建議歸屬：**獨立共用底座（候選新 Spoke：Audio & Music Lab）** 或升級 Hub `voice-intake`。  
+* **I-3｜零樂理 AI 作詞作曲與完整唱歌／翻唱**：不懂樂理也能用開源模型（ACE-Step 1.5 / YuE2 / DiffRhythm 2）生詞曲導唱，再以 RVC（RMVPE 鎖定音準）完整演唱與 AI Cover 翻唱。建議歸屬：**與 I-2 綁定**（高度共享音訊分離、RVC 權重與混音管線）。  
+* **I-4｜視訊通話感 2D/3D 動畫虛擬夥伴**：2D（Live2D/Inochi2D）與 3D（VRM/Godot）半身視訊感聊天、獨立記憶與性格、低延遲語音對談、三層表情與肢體動作混合。建議歸屬：**直接併入 Spoke C（Elio Persona）**。  
+* **I-5｜Discord 全權伺服器管理代理人**：如同個人分身管理 Discord Server（建立頻道、作品策展入庫 LanceDB、公告維護、架構快照備份、權限管理）。建議歸屬：**直接併入 Hub 特權擴充**（`discord-admin-mcp` 掛載至 Hermes 主大腦，強制接入 Workstation W2 Guard）。  
+* **I-6｜Discord 自主多角色動畫茶水間**：多位不同性格動畫角色於頻道自主互聊、吐嘈、演進關係，支援人類隨時插話與語音廣播劇。建議歸屬：**候選新 Spoke（Discord 多角互動生態）**（見方案 A/B）。  
+* **I-7｜Discord 多模態互動式 RPG 冒險引擎**：結合 SQLite 確定性狀態機、旁白＋多 NPC 扮演、互動按鈕＋自由行動，並分層結合即時插畫（FLUX 3）、語音（CosyVoice/RVC）、短預演（LTX-2.5）與電影過場（H3）。建議歸屬：**候選新 Spoke**（可與 I-6 合併或獨立，見方案 A/B）。
 
 # **二、模組化切分方案比較（保留彈性，啟動時再拍板）**
 
-既有四個區塊歸屬高度明確：**I-5 進 Hub（Hermes＋W2 Guard）**、**I-1 進 Spoke A（H3 Studio）**、**I-4 進 Spoke C（Elio Persona）**，且 **I-2 ＋ I-3 高度耦合、強烈建議合一（Audio & Music Lab）**。唯一需留待未來決策的是 **I-6（自主茶水間）與 I-7（多模態 RPG）** 的切分粒度：
+既有四個區塊歸屬高度明確：I-5 進 Hub（Hermes＋W2 Guard）、I-1 進 Spoke A（H3 Studio）、I-4 進 Spoke C（Elio Persona），且 I-2 ＋ I-3 高度耦合、強烈建議合一（Audio & Music Lab）。唯一需留待未來決策的是 I-6 與 I-7 的切分粒度：
 
 * **方案 A：精簡聚焦型（新增 2 個 Spoke — 推薦優先考慮）**  
-  * **新 Spoke 1（Audio & Music Lab）**：統包 I-2（大雜燴洗音與角色音色鍛造）＋ I-3（零樂理寫歌與翻唱），對外提供標準化音訊／語音／歌唱 MCP API，供 Spoke A、C 與 Discord 生態共用。  
-  * **新 Spoke 2（Discord Multi-Agent Playspace）**：合併 I-6（自主茶水間）與 I-7（多模態 RPG），共用同一套 Discord Webhook 多角色偽裝引擎、統一角色設定卡、發言權仲裁器與 LanceDB/Graphiti 記憶底座，僅在上層切換「日常茶水間模式」與「SQLite 規則 RPG 模式」。  
-  * *優點*：避免同時維護兩個高度重疊的 Discord Webhook 與記憶專案，降低 Repo、Bot 與上下文碎片化。  
-  * *缺點*：若未來 RPG 引擎擴張為超大型獨立 Web/3D 遊戲，再從中拆出即可。  
-* **方案 B：極致解耦型（新增 3 個 Spoke — 即原草稿 D / E / F）**  
+  * **新 Spoke 1（Audio & Music Lab）**：統包 I-2 ＋ I-3，對外提供標準化音訊／語音／歌唱 MCP API，供 Spoke A、C 與 Discord 生態共用。  
+  * **新 Spoke 2（Discord Multi-Agent Playspace）**：合併 I-6（自主茶水間）與 I-7（多模態 RPG），共用同一套 Discord Webhook 多角色偽裝引擎、統一角色設定卡、發言權仲裁器與 LanceDB/Graphiti 記憶底座，僅在上層切換「茶水間模式」與「SQLite 規則 RPG 模式」。  
+  * 優點：避免重複維護高度重疊的 Webhook 與記憶專案，降低 Repo、Bot 與上下文碎片化。  
+* **方案 B：極致解耦型（新增 3 個 Spoke — 原草稿 D / E / F）**  
   * 分別獨立開立 Audio & Music Lab（D）、自主茶水間（E）、多模態 RPG 引擎（F）。  
-  * *優點*：單一 Repo 職責極度純粹，RPG 的複雜狀態機與電影渲染排程不影響日常茶水間穩定性。  
-  * *缺點*：需額外維護一套共用套件（Webhook 框架＋角色卡 Schema）並多管理一組 Repo／Drive／Notebook。
+  * 優點：單一 Repo 職責純粹，RPG 複雜狀態機不影響茶水間穩定；缺點：須額外維護共用 Webhook／角色卡套件與多一組 Repo／Drive／Notebook。
 
-# **三、跨專案共用能力抽離清單（避免重複造輪子）**
+# **三、跨專案共用能力抽離清單**
 
-* **統一音訊清洗、聲紋與變聲／歌唱服務（Shared Audio Engine）**：將 BS-Roformer 分離、ClearerVoice 降噪去混響、CAM++ 聲紋撈取、GPT-SoVITS/CosyVoice 串流與 RVC（RMVPE）封裝為共用微服務與 MCP 工具，所有 Spoke 一律透過 API 呼叫，不各自裝 venv。  
-* **統一多模態角色設定卡契約（Character Card Schema v2-ws）**：單一 JSON/YAML 標準同時綁定人設、System Prompt、口癖、`voice_model_id`、受保護 RVC 路徑、畫風 LoRA、三視圖路徑、3D `.glb`/`.vrm` 路徑與人際關係矩陣——一張卡同時驅動 Spoke A（影片）、Spoke B（3D）、Spoke C（視訊夥伴）與 Discord 茶水間／RPG。  
-* **Discord Webhook 多角色偽裝與防失控仲裁核心**：單一 Bot ＋ Channel Webhook 取代多 Bot Token 與外部 Tupperbox，內建導演節點（Turn-Taking Director）、無人介入連續發言上限（6–10 句強制休眠冷卻）與 Rate Limit 節流。  
-* **雙層記憶底座（Hub LanceDB ＋ Graphiti）**：公共事件／世界觀 Visual Bible 存 LanceDB；角色私有好感度與跨時間恩怨存 Graphiti。
+1. **統一音訊清洗、聲紋與變聲／歌唱服務（Shared Audio Engine）**：將 BS-Roformer 分離、ClearerVoice 降噪、CAM++ 聲紋撈取、GPT-SoVITS/CosyVoice 與 RVC（RMVPE）封裝為共用微服務與 MCP 工具。  
+2. **統一多模態角色設定卡契約（Character Card Schema v2-ws）**：單一 JSON/YAML 同時綁定人設、System Prompt、`voice_model_id`、受保護 RVC 路徑、畫風 LoRA、三視圖路徑與 3D `.glb`/`.vrm` 路徑，一張卡貫穿 Spoke A/B/C 與 Discord 生態。  
+3. **Discord Webhook 多角色偽裝與防失控仲裁核心**：單一 Bot ＋ Channel Webhook 取代多 Bot Token 與外部 Tupperbox，內建導演節點（Turn-Taking Director）、無人介入連續發言上限（6–10 句強制休眠冷卻）與 Rate Limit 節流。  
+4. **雙層記憶底座（Hub LanceDB ＋ Graphiti）**：公共事件／世界觀 Visual Bible 存 LanceDB；角色私有好感度與跨時間恩怨存 Graphiti。
 
 # **四、底座資源、風格契約與安全風險檢視**
 
-* **風格契約差異提醒（對齊 `PRINCIPLES.md`）**：既有 `PRINCIPLES.md` 針對 H3 原案曾鎖定「西方 3D 動畫／Pixar 參照、排除日系動漫」；未來若正式啟動 2D/3D 二次元動畫二創、Live2D 與動畫茶水間，應在對應子專案中顯式宣告 `style_profile`（例如 `western_3d` vs `anime_2d_3d`），避免與既定 H3 長片風格預設衝突。  
-* **硬體與 `gpu-lease` 排程風險**：  
-  * **現況雙卡（R9700 32GB ＋ RTX 5080 16GB，64GB RAM，1250W PSU）**：R9700 常駐 `:8080` 承載所有對話／導演／GM 推論；RTX 5080 必須嚴格分級排程（`HIGH` 給即時語音與 RPG L1 插畫、`INTERACTIVE` 給變聲／遮罩、`BATCH` 給 H3 過場與模型微調），並記取 P2-4A 教訓——ComfyUI 類任務須避開 `comfy_queue_nonempty` 自搶佔。  
-  * **64GB DDR5 RAM 護欄**：重型並發維持 `<= 2`，禁止同時執行 3D/影片訓練與多路影音渲染。  
-  * **RTX 3090 24GB 擴充紅利**：到位後接管常駐全雙工語音（Elio ＋ 多角色 TTS/RVC）與高顯存 3D，徹底解除語音聊天與視覺生成的搶卡瓶頸。  
-* **Discord Administrator 管理 Bot 最高安全紅線**：  
-  * 絕不允許 LLM 無防護直連 Discord Administrator 權限，嚴防 Prompt Injection 造成炸群。  
-  * 強制三級分權：**L0 唯讀／快照備份至 `/mnt/backup6tb/discord_backups/`（自動）**、**L1 日常公告／策展／建串（自動＋寫入 `#admin-audit-log`）**、**L2 破壞性操作（刪頻道、改 `@everyone`/Admin 權限、Purge、踢封）強制由 `Workstation W2 Guard` 發起 Diff 卡片並須本人實體點擊按鈕核准**。
+* **風格契約隔離（對齊 `PRINCIPLES.md`）**：既有 `PRINCIPLES.md` 針對 H3 原案鎖定「西方 3D 動畫／Pixar 參照、排除日系動漫」；未來啟動 2D/3D 二次元二創與 Live2D 時，須在對應子專案顯式宣告 `style_profile`（`western_3d` vs `anime_2d_3d`），避免汙染既有 H3 長片預設。  
+* **硬體與 `gpu-lease` 排程風險**：R9700 32GB 常駐 `:8080` 承載所有對話／導演／GM 推論；RTX 5080 16GB 嚴格分級排程（`HIGH` 給即時語音與 ComfyUI 類任務、`INTERACTIVE` 給變聲／遮罩、`BATCH` 給 H3 過場與訓練），並維持 64GB DDR5 RAM 重型並發 `<= 2`。未來 RTX 3090 24GB 到位後接管常駐語音鏈，徹底解除搶卡瓶頸。  
+* **Discord Administrator 管理 Bot 最高安全紅線**：嚴禁 LLM 無防護直連 Admin 權限。強制三級分權：L0 唯讀與每日快照備份至 `/mnt/backup6tb/discord_backups/`（自動）；L1 公告／策展／建串（自動＋寫入 `#admin-audit-log`）；L2 破壞性操作（刪頻道、改 `@everyone`/Admin 權限、Purge、踢封）強制由 `Workstation W2 Guard` 發起 Diff 卡片並須本人實體按鈕核准。
 
 # **五、推進順位（維持主線不偏移）**
 
-* **當前主線（不中斷）**：完成 **Spoke B（3D Factory）**（P2-4 → P2-5 專屬 App 與 Discord Bot → P2-6 跨引擎 3D 遊戲實戰與 RL 試玩）。  
-* **下一順位（依 ADR-001）**：啟動「**本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化**」專項，並同步落地 **Hub Discord Server Admin Agent（＋ W2 Guard）**。  
-* **後續展開**：依屆時決定的方案 A 或方案 B，先開立共用聲音底座（Audio & Music Lab），再依序升級 Spoke A／Spoke C 與開啟 Discord 多角互動／多模態 RPG 生態。
+5. **當前主線（不中斷）**：完成 Spoke B（3D Factory：P2-4B → P2-5 專屬 App 與 Discord Bot → P2-6 跨引擎 3D 遊戲實戰與 RL 試玩）。  
+6. **下一順位（依 ADR-001）**：啟動「本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化」專項，並同步落地 Hub Discord Server Admin Agent（＋ W2 Guard）。  
+7. **後續展開**：依方案 A 或 B 先開立共用聲音底座（Audio & Music Lab），再升級 Spoke A／Spoke C 並展開 Discord 多角互動／多模態 RPG 生態。
 
