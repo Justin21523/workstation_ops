@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workstation 創作與多模態互動子專案藍圖 | Hub + Spokes</title>
+  <style>
+    :root {
+      --bg-base: #0b0f17;
+      --bg-surface: #131a26;
+      --bg-card: #182132;
+      --bg-card-hover: #1f2b40;
+      --border: #26344d;
+      --border-strong: #374c70;
+      --text-main: #e6edf7;
+      --text-muted: #98a9c4;
+      --text-dim: #6f82a0;
+      --accent-blue: #4ea1ff;
+      --accent-cyan: #22d3ee;
+      --accent-purple: #a78bfa;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 270px;
+      background: #0e1420;
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 12px 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: rgba(78, 161, 255, 0.12);
+      color: #fff;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 40px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(78, 161, 255, 0.14), rgba(167, 139, 250, 0.12) 55%, rgba(34, 211, 238, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(19, 26, 38, 0.8);
+      color: var(--text-main);
+    }
+
+    .pill.blue { border-color: rgba(78, 161, 255, 0.45); color: var(--accent-blue); }
+    .pill.emerald { border-color: rgba(52, 211, 153, 0.45); color: var(--accent-emerald); }
+    .pill.amber { border-color: rgba(251, 191, 36, 0.45); color: var(--accent-amber); }
+    .pill.purple { border-color: rgba(167, 139, 250, 0.45); color: var(--accent-purple); }
+    .pill.rose { border-color: rgba(251, 113, 133, 0.45); color: var(--accent-rose); }
+
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 900px;
+    }
+
+    section {
+      margin-bottom: 44px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h3 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      color: var(--accent-cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card ul, .card ol {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li { margin-bottom: 5px; }
+
+    .callout {
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .callout.info {
+      background: rgba(78, 161, 255, 0.08);
+      border-left-color: var(--accent-blue);
+    }
+
+    .callout.danger {
+      background: rgba(251, 113, 133, 0.08);
+      border-left-color: var(--accent-rose);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: rgba(78, 161, 255, 0.18);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th {
+      background: #101827;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: rgba(78, 161, 255, 0.12);
+      color: #93c5fd;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .flow-box {
+      background: #0d131f;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.65;
+      margin: 14px 0;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent-blue); }
+
+    .gpu-toggle {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .gpu-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gpu-toggle button.active {
+      background: var(--accent-blue);
+      color: #0b0f17;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 24px 18px 60px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">Hub + Spokes Blueprint</div>
+      <h1>AI Workstation 創作與多模態互動藍圖</h1>
+      <p>v1.0 • 2026-12-13 • Notebooks 參考基準</p>
+    </div>
+
+    <div class="nav-group-title">總覽與對齊</div>
+    <a class="nav-link active" href="#overview"><span class="dot" style="background:var(--accent-blue)"></span>一、Hub + Spokes 與 Discord 對齊</a>
+
+    <div class="nav-group-title">六大創作與互動系統</div>
+    <a class="nav-link" href="#spoke-a"><span class="dot" style="background:var(--accent-cyan)"></span>二、動畫影音二創與換頭 (Spoke A)</a>
+    <a class="nav-link" href="#spoke-d"><span class="dot" style="background:var(--accent-purple)"></span>三、角色音色與 AI 歌唱 (Spoke D)</a>
+    <a class="nav-link" href="#spoke-c"><span class="dot" style="background:var(--accent-emerald)"></span>四、2D/3D 視訊虛擬夥伴 (Spoke C)</a>
+    <a class="nav-link" href="#admin-agent"><span class="dot" style="background:var(--accent-rose)"></span>五、Discord 全權管理代理 (Hub)</a>
+    <a class="nav-link" href="#spoke-e"><span class="dot" style="background:var(--accent-amber)"></span>六、自主多角色茶水間 (Spoke E)</a>
+    <a class="nav-link" href="#spoke-f"><span class="dot" style="background:var(--accent-blue)"></span>七、多模態 RPG 冒險引擎 (Spoke F)</a>
+
+    <div class="nav-group-title">底座資源與實作</div>
+    <a class="nav-link" href="#model-matrix"><span class="dot" style="background:var(--accent-cyan)"></span>八、開源模型技術總表（可篩選）</a>
+    <a class="nav-link" href="#gpu-schedule"><span class="dot" style="background:var(--accent-emerald)"></span>九、gpu-lease 雙卡／三卡排程</a>
+    <a class="nav-link" href="#roadmap"><span class="dot" style="background:var(--accent-purple)"></span>十、ADR-001 路線圖與開立清單</a>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="hero-meta">
+        <span class="pill blue">Hub：Hermes + OpenClaw + W2 Guard</span>
+        <span class="pill emerald">100% 本地開源優先</span>
+        <span class="pill purple">2D / 3D 動畫導向</span>
+        <span class="pill amber">對齊 2026-12-13 ADR-001</span>
+      </div>
+      <h2>AI Workstation 創作與多模態互動子專案藍圖</h2>
+      <p>
+        本頁整合動畫影音替換、散落台詞洗音與 AI 歌唱、2D/3D 視訊通話虛擬夥伴，以及 Discord 伺服器全權管理代理人、自主多角色茶水間與多模態互動式 RPG 冒險引擎之完整技術架構，作為後續開立獨立 Repo、Google Drive 雙向同步目錄與各子專案 Notebooks 的統一基準。
+      </p>
+    </div>
+
+    <!-- 一、總覽 -->
+    <section id="overview">
+      <div class="section-header">
+        <h3>一、Hub + Spokes 架構與現有 Discord Server 生態對齊</h3>
+        <span class="section-tag">NeoJustin215's server ↔ AI Workstation Hub</span>
+      </div>
+
+      <div class="callout">
+        <strong>現行策略對齊（2026-12-13 ADR-001）：</strong>在 <code>Spoke B（3D Factory）</code> 完工且「本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校」專項結案前，日常開發由 <strong>Antigravity / Claude Code</strong> 主導；所有新子專案皆沿用本藍圖之 <code>:8080</code> 統一 LLM、<code>gpu-lease</code> 排程、<code>LanceDB</code> RAG 與 <code>_store</code> 模型倉儲契約。
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>現有 Discord Server 頻道盤點與對應掛載</h4>
+          <ul>
+            <li><strong>語音頻道區：</strong><code>ai-voice-chat</code>（Elio 語音夥伴）、<code>ai-story-room</code>（RPG 語音播報）、<code>ai-lounge</code>（多角色廣播劇）、<code>ai-creative-hour</code>。</li>
+            <li><strong>創作展示區（ai-creations）：</strong><code>#ai-media</code>、<code>#showcase</code>、<code>#ai-prompt-lab</code>（由 Admin Agent 自動策展並入庫 LanceDB）。</li>
+            <li><strong>角色扮演區（roleplay）：</strong><code>#roleplay</code>、<code>#character-creation</code>、<code>#roleplay-discussion</code>（掛載 Spoke E 茶水間與 Spoke F RPG 引擎）。</li>
+            <li><strong>公告與日常區：</strong><code>#rules</code>、<code>#announcements</code>、<code>#faq</code>、<code>#daily-ai-prompt</code>（Admin Agent 自動維運與每日話題觸發）。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>子專案（Spokes）擴充總覽</h4>
+          <ul>
+            <li><strong>Hub 特權擴充：</strong>Discord Server Admin Agent（納編 Hermes ＋ <code>Workstation W2 Guard</code>）。</li>
+            <li><strong>Spoke A（升級）：</strong>H3 Studio 動畫二創、角色／景物替換與局部換頭產線。</li>
+            <li><strong>Spoke B（進行中）：</strong>3D Factory（提供 Blender 4.5 骨骼重定向與 3D 資產底座）。</li>
+            <li><strong>Spoke C（升級）：</strong>Elio Persona 視訊通話感 2D/3D 動畫虛擬夥伴。</li>
+            <li><strong>Spoke D（新增）：</strong>Audio &amp; Music Lab 角色音色鍛造與零樂理歌唱／翻唱工坊。</li>
+            <li><strong>Spoke E / F（新增）：</strong>自主多角色茶水間 ＆ 多模態互動式 RPG 冒險引擎。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、Spoke A -->
+    <section id="spoke-a">
+      <div class="section-header">
+        <h3>二、Spoke A 進階模組：2D/3D 動畫影片替換與局部換頭產線</h3>
+        <span class="section-tag">MiniMax H3 Ref2VA • Wan 2.2-Animate • SAM 2 • Crop &amp; Stitch</span>
+      </div>
+
+      <div class="tabs" data-tabgroup="spokeA">
+        <button class="tab-btn active" data-target="a-full">整隻角色與景物替換</button>
+        <button class="tab-btn" data-target="a-head">只換臉／換整顆頭（身體零重繪）</button>
+        <button class="tab-btn" data-target="a-3d">3D 工業級路線與音畫精修</button>
+      </div>
+
+      <div id="a-full" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h4>核心生成引擎配置</h4>
+            <ul>
+              <li><strong>MiniMax H3 Ref2VA（主力）：</strong>原生支援單次 9 圖 / 3 影 / 3 音（上限 12 檔）混合參考，於單一潛空間同步鎖定動作、外觀、遮擋關係與 32kHz 立體聲。</li>
+              <li><strong>關鍵技巧 — 多視角設定板：</strong>前處理腳本自動將角色拼為「正面＋背面＋側面＋臉部特寫」白底設定板，徹底解決原角色轉身時新角色憑空變形的問題。</li>
+              <li><strong>開源補強模型：</strong><code>Wan 2.2-Animate</code>（Replacement Mode ＋ Relighting LoRA 消除貼圖感）、<code>Wan VACE</code>（景物與道具抽換主力）、<code>MoCha</code>（無骨架端到端，專治誇張 2D 動畫）。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>自動化 App 五層管線</h4>
+            <ol>
+              <li><strong>切鏡層：</strong><code>FFmpeg + SceneDetect</code> 於轉場處自動切分，杜絕跨鏡頭追蹤崩壞。</li>
+              <li><strong>拆解層：</strong><code>SAM 2 / SAM 3</code> 首幀點選生成動態遮罩；<code>UVR5</code> 預先剝離人聲與 BGM。</li>
+              <li><strong>打包層：</strong>自動拼裝三視圖參考板並裁剪 2–15 秒乾淨參考音訊。</li>
+              <li><strong>生成層：</strong>送入 <code>MiniMax H3 Ref2VA</code> 或 <code>Wan VACE</code> 進行條件生成。</li>
+              <li><strong>精修與 QC 層：</strong><code>SeedVR2</code> 修復動畫線條銳利度，過自動 QC 才交付。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div id="a-head" class="tab-panel">
+        <div class="callout info">
+          <strong>為何不能整張圖直接丟進 H3「只換頭」？</strong> H3 為全畫幅潛空間擴散模型，整圖編解碼會造成 2D 賽璐珞線條變軟與背景紋理漂移（Texture Drift）。此外動畫角色 70% 辨識度取決於髮型輪廓，通常建議連同頭髮執行「換整顆頭（Head Swap）」。
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>方案 1：Crop-and-Stitch 局部隔離（最高精度）</h4>
+            <ul>
+              <li>用 <code>SAM 2</code>（換頭）或 <code>Face Parsing</code>（換臉）框選頭部，在脖子與衣領交界處執行<strong>遮罩羽化（Mask Feathering）</strong>。</li>
+              <li>透過 <code>Inpaint Crop &amp; Stitch</code> 節點僅裁切並放大頭部送入 H3 或 Wan VACE 重繪，完成後無損貼回原座標——身體、制服與背景 <strong>100% 保留原始像素</strong>。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>方案 2：LivePortrait Anime Mode（極速零閃爍）</h4>
+            <ul>
+              <li>採「幾何變形場（Motion Warping）」而非重畫像素，讀取原動畫眨眼、挑眉、張嘴關鍵點直接驅動角色大頭照。</li>
+              <li>速度僅數秒且眼睛畫風 100% 不走樣，適合正側臉特寫迷因與快速預演。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="a-3d" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h4>3D 動畫無閃爍工業級路線（銜接 Spoke B）</h4>
+            <p>使用 <code>GVHMR</code> 或 <code>WHAM</code> 直接從原動畫影片反推 SMPL-X 3D 空間骨架運動數據，匯入 <strong>Blender 4.5</strong> 進行比例感知骨骼重定向（Retargeting）套用至自有 VRM/FBX 模型直接渲染，徹底根除 AI 影片常見的手指變形與幀間閃爍。</p>
+          </div>
+          <div class="card">
+            <h4>雙軌音畫同步保險</h4>
+            <p>針對語氣極端誇張的動畫台詞，在 H3 生成畫面的同時並聯一條音訊管線：<code>UVR5</code> 分離原人聲 → <code>RVC</code> 100% 保留原聲優節奏與喘息變聲（或 <code>GPT-SoVITS / CosyVoice</code> 改詞）→ <code>LatentSync 1.6</code> 微調唇形並與原 BGM 混音。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、Spoke D -->
+    <section id="spoke-d">
+      <div class="section-header">
+        <h3>三、Spoke D（新增）：角色音色鍛造廠與零樂理 AI 音樂／翻唱工坊</h3>
+        <span class="section-tag">CAM++ • SenseVoice • GPT-SoVITS • ACE-Step 1.5 • RVC (RMVPE)</span>
+      </div>
+
+      <div class="flow-box">[散落各集大雜燴音檔] ─► BS-Roformer(去音樂) ─► ClearerVoice/DeepFilterNet3(去音效/去混響) ─► Apollo(48kHz修復)
+         │
+         ▼
+   Silero VAD(1.5-8s切分) ─► 3D-Speaker CAM++(聲紋相似度>0.70自動撈取) ─► UTMOS淘汰 ＋ -23 LUFS歸一化
+         │
+         ▼
+   Smart Merging(過短碎片匹配拼接) ＋ 口頭禪去重 ＋ SenseVoice情緒標註 ─► 課程學習微調(GPT-SoVITS / CosyVoice / RVC)</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>配角素材短且平淡？三大補齊「演技」技法</h4>
+          <ul>
+            <li><strong>跨說話人情感遷移：</strong>載入配角微調權重鎖定音色，推理參考音改放「其他激動角色或真人錄製的哭喊片段」，直接遷移音高曲線與顫音。</li>
+            <li><strong>真人演技 ＋ RVC 變聲：</strong>仰天長嘯、戰鬥嘶吼等極端情緒，由真人或高表現力聲線演出底音再過 RVC，保留 100% 戲劇張力。</li>
+            <li><strong>合成資料自舉擴增（Bootstrapping）：</strong>生成多情緒合成語音，經 <code>CAM++ &gt; 0.75</code> 與 <code>UTMOS</code> 篩選後回灌二次微調。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>不懂樂理如何寫歌 ＋ 讓角色不走音完整唱歌？</h4>
+          <ul>
+            <li><strong>兩段式接力：</strong>講話模型（TTS）直接唸歌詞會像唸經，必須先由本地 LLM 產出帶 <code>[Verse]/[Chorus]</code> 標籤的歌詞，交給 <strong>ACE-Step 1.5</strong>（支援局部重繪 Repaint）、<strong>YuE2</strong> 或 <strong>DiffRhythm 2</strong>（10 秒抽卡）生成完整原唱導唱。</li>
+            <li><strong>AI 翻唱三階段洗乾聲：</strong><code>BS-Roformer</code>（去伴奏）→ <code>Mel-Band Roformer Karaoke</code>（去合音防破音）→ <code>UVR-DeEcho-DeReverb</code>（去殘響）。</li>
+            <li><strong>絕不五音不全的物理鎖定：</strong>RVC / Seed-VC 透過 <strong>RMVPE 每 10ms 硬鎖定基頻（F0）</strong>、<code>ContentVec</code> 解耦發音與音色，跨音域設 <code>Transpose ±12</code>（八度移調 100% 貼合和弦），搭配 FAISS Index 消除講話腔。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四、Spoke C -->
+    <section id="spoke-c">
+      <div class="section-header">
+        <h3>四、Spoke C 升級藍圖：視訊通話感 2D/3D 動畫 AI 虛擬夥伴</h3>
+        <span class="section-tag">Elio Persona • Full-Duplex &lt;1.5s • 3-Layer Motion Blending</span>
+      </div>
+
+      <div class="flow-box">麥克風 ─► Silero VAD (插話打斷 &lt;300ms) ─► SenseVoice / Qwen3-ASR (文字+情緒)
+   ─► R9700 本地 LLM (雙層記憶 + 輸出 [emotion:shy][gesture:nod] 演戲標籤)
+   ─► 串流標籤攔截器 ─┬─► 純文字 ─► 句級串流 Qwen3-TTS / CosyVoice + 個人 RVC ─► 音訊輸出 + 音素對嘴
+                      └─► 控制標籤 ─► WebSocket 即時驅動 2D Live2D / 3D VRM 表情與肢體</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>2D 動畫角色（Live2D Cubism / Inochi2D）</th>
+              <th>3D 動畫角色（VRM / Blender 三渲二）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>賽璐珞畫風還原度</strong></td>
+              <td>極高（100% 原汁原味手繪質感與二次元符號差分）</td>
+              <td>中高（透過 MToon / LilToon 著色器與法線編輯達成三渲二）</td>
+            </tr>
+            <tr>
+              <td><strong>動作與視訊房間融合</strong></td>
+              <td>轉頭受限於 ±30°、大動作需預繪手臂差分；背景分層需靠濾鏡融合</td>
+              <td>360° 全空間自由移動、可接 <code>EMAGE</code> 語音生成手勢，角色與房間共享真實光影景深</td>
+            </tr>
+            <tr>
+              <td><strong>三層動作混合與框架</strong></td>
+              <td>底層呼吸眨眼 ＋ 音訊對嘴 ＋ 標籤觸發；框架：<code>Open-LLM-VTuber</code>、<code>airi</code></td>
+              <td>Spring Bone 物理 ＋ <code>uLipSync</code> ＋ 52 組 ARKit Blendshape；引擎：<code>Godot 4 / Unity / Amica</code></td>
+            </tr>
+            <tr>
+              <td><strong>視訊通話沉浸感技巧</strong></td>
+              <td colspan="2">等效 35–50mm 半身構圖 ＋ 隨現實時間變化的動態房間光影 ＋ 背景景深虛化（DoF）＋ Perlin Noise 微幅鏡頭呼吸感晃動。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 五、Server Admin Agent -->
+    <section id="admin-agent">
+      <div class="section-header">
+        <h3>五、Hub 特權擴充：Discord 全權伺服器管理代理人（Server Admin Agent）</h3>
+        <span class="section-tag">discord-admin-mcp • Hermes 特權層 • Workstation W2 Guard</span>
+      </div>
+
+      <div class="callout danger">
+        <strong>最高安全紅線：</strong>絕不讓 LLM 無防護直接操作 Discord Administrator 權限！所有寫入動作強制經由 <code>Workstation W2 Guard</code> 分級策略引擎審核，徹底防範 Prompt Injection 或誤判導致刪頻道炸群。
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>L0 唯讀與災難備份 <span class="pill emerald">自動</span></h4>
+          <ul>
+            <li>盤點全伺服器頻道、身分組與成員活躍度統計。</li>
+            <li>定期將完整伺服器架構（分類、權限覆寫、置頂、Webhook）匯出 JSON 快照備份至 <code>/mnt/backup6tb</code>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>L1 日常維運與策展 <span class="pill blue">自動＋審計</span></h4>
+          <ul>
+            <li>新開 Spoke 時一鍵套用模板建立分類與頻道。</li>
+            <li>自動將 <code>#ai-media</code> 高讚作品搬運至 <code>#showcase</code>，精華提示詞經 <code>ai-inbox</code> 寫入 LanceDB。</li>
+            <li>自動歸檔 30 天無活動討論串、維護 <code>#rules / #faq</code>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>L2 破壞性高風險操作 <span class="pill rose">W2 按鈕核准</span></h4>
+          <ul>
+            <li>刪除頻道／分類、修改 <code>Administrator</code> 或 <code>@everyone</code> 權限。</li>
+            <li>大量刪除訊息（Purge）、踢出或封鎖成員。</li>
+            <li>強制彈出 W2 Discord Diff 確認卡片，須本人點擊放行。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六、Spoke E -->
+    <section id="spoke-e">
+      <div class="section-header">
+        <h3>六、Spoke E（新增）：自主多角色動畫茶水間生態系</h3>
+        <span class="section-tag">#ai-lounge • #roleplay • Webhook Orchestrator</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>核心架構：單一 Bot ＋ Webhook 角色偽裝</h4>
+          <ul>
+            <li><strong>超越 Tupperbox：</strong>無需為 10 位角色註冊 10 個 Bot Token（避免 Rate Limit 封鎖），單一後端引擎透過 Channel Webhook 動態指定 <code>username</code> 與 <code>avatar_url</code> 呈現多位角色同框互動。</li>
+            <li><strong>統一角色卡契約（Character Card V2 擴充）：</strong>標準 JSON/YAML 同時綁定人設、口癖、<code>voice_model_id</code>、<code>lora_trigger</code>、三視圖路徑與人際關係表，實現「一卡通用於茶水間、虛擬夥伴與 RPG」。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>發言權仲裁器與防無限迴圈護欄</h4>
+          <ul>
+            <li><strong>導演節點（Turn-Taking Director）：</strong>每句話後由輕量 LLM 輸出 JSON 決定下一位接話角色、意圖（吐槽／附和／轉題）或自然結束（<code>END</code>）。</li>
+            <li><strong>能量值與冷卻機制：</strong>無人插話時，單輪自主閒聊上限 6–10 句即自動休眠，杜絕半夜兩個 Bot 無限互回燒滿 GPU。</li>
+            <li><strong>長期關係演進：</strong>搭配 <code>LanceDB + Graphiti</code> 記住彼此恩怨與玩家插話內容；進駐 <code>#ai-lounge</code> 語音頻道即可變身「多角色 AI 廣播劇」。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 七、Spoke F -->
+    <section id="spoke-f">
+      <div class="section-header">
+        <h3>七、Spoke F（新增）：多模態互動式 RPG 冒險遊戲引擎</h3>
+        <span class="section-tag">#ai-story-room • Deterministic State + Tiered Media</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>確定性狀態機 ＋ 雙軌敘事導演</h4>
+          <ul>
+            <li><strong>規則歸程式（SQLite）：</strong>精準記錄玩家 HP/MP、背包道具、地圖位置、NPC 好感度、劇情旗標（Flags）與 D20 擲骰檢定，徹底消除 LLM 吃書或算錯血量。</li>
+            <li><strong>分飾多角與操作介面：</strong>主 Bot 負責旁白 Embed 場景卡、Webhook 切換各 NPC 頭像發言；每回合提供 3–4 個 <strong>Discord 互動按鈕（Buttons / Select Menu）</strong>，同時永遠開放「自由輸入行動」。</li>
+            <li><strong>存檔與分歧重播：</strong>支援 <code>/rpg save</code>、<code>/rpg load</code>、<code>/rpg rewind</code>（回溯抉擇點走另一條世界線）與一鍵匯出冒險故事書。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>分層多模態影音演出管線（兼顧流暢與電影感）</h4>
+          <ul>
+            <li><strong>L1 即時回合層（3–8 秒，每回合必出）：</strong>呼叫 <code>FLUX 3 Klein / Qwen-Image-2.1</code>（鎖定 Visual Bible 畫風與角色 LoRA）生場景插畫 ＋ <code>CosyVoice / RVC</code> 產出旁白與角色語音（語音檔或語音頻道即時播報）。</li>
+            <li><strong>L2 動態事件層（15–30 秒，重點劇情）：</strong>觸發 <code>LTX-2.5</code> 5 秒動態預演，或用 <code>LivePortrait</code> 讓 NPC 立繪說話。</li>
+            <li><strong>L3 電影過場層（BATCH 非同步，章節高潮）：</strong>排入 <code>MiniMax H3 Ref2VA</code>，結合場景首幀、角色三視圖與語音軌直接渲染 24fps 帶口型與立體聲的完整劇情動畫，戰役結束自動剪輯成「專屬冒險電影」。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 八、模型總表 -->
+    <section id="model-matrix">
+      <div class="section-header">
+        <h3>八、全系統開源模型技術總表（可即時搜尋篩選）</h3>
+        <span class="section-tag">100% Local Open-Source Stack</span>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="modelSearch" class="search-input" placeholder="搜尋模型名稱、用途或 Spoke（例如 H3、RVC、SAM）..." />
+        <button class="tab-btn active" data-cat="all">全部</button>
+        <button class="tab-btn" data-cat="video">影音／圖像</button>
+        <button class="tab-btn" data-cat="audio">語音／歌唱</button>
+        <button class="tab-btn" data-cat="vtuber">虛擬夥伴／3D</button>
+        <button class="tab-btn" data-cat="agent">大腦／Discord</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="modelTable">
+          <thead>
+            <tr>
+              <th>類別</th>
+              <th>模型 / 工具名稱</th>
+              <th>核心職責與技術亮點</th>
+              <th>歸屬 Spoke</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="video"><td>影音生成</td><td><strong>MiniMax H3 Ref2VA</strong></td><td>多模態混合參考（9圖/3影/3音），動畫角色替換、長片與 RPG L3 電影過場主力</td><td>Spoke A / F</td></tr>
+            <tr data-cat="video"><td>影音替換</td><td><strong>Wan 2.2-Animate / Wan VACE / MoCha</strong></td><td>角色動作遷移＋Relighting LoRA、景物局部抽換、無骨架誇張 2D 動畫替換</td><td>Spoke A</td></tr>
+            <tr data-cat="video"><td>圖像分割</td><td><strong>SAM 2 / SAM 3 ＋ Inpaint Crop &amp; Stitch</strong></td><td>時空動態遮罩追蹤、脖子羽化局部換頭，確保身體與背景 100% 像素零重繪</td><td>Spoke A</td></tr>
+            <tr data-cat="video"><td>表情對嘴</td><td><strong>LivePortrait (Anime) / LatentSync 1.6</strong></td><td>二次元幾何變形極速驅動、擴散級精準唇形同步</td><td>Spoke A / C / F</td></tr>
+            <tr data-cat="video"><td>快速插畫</td><td><strong>FLUX 3 Klein / Qwen-Image-2.1 / LTX-2.5</strong></td><td>RPG L1 每回合即時動畫插畫與 L2 動態預演</td><td>Hub / Spoke F</td></tr>
+            <tr data-cat="audio"><td>洗音撈取</td><td><strong>BS-Roformer / ClearerVoice / CAM++ / SenseVoice</strong></td><td>去音樂、去音效去殘響、48kHz 修復、聲紋自動撈取配角台詞與情緒標註</td><td>Spoke D</td></tr>
+            <tr data-cat="audio"><td>語音克隆</td><td><strong>CosyVoice 3 / GPT-SoVITS v4-v5 / Qwen3-TTS</strong></td><td>少樣本微調、句級低延遲串流、跨說話人情感遷移</td><td>Spoke C / D / E / F</td></tr>
+            <tr data-cat="audio"><td>AI 寫歌</td><td><strong>ACE-Step 1.5 / YuE2 / DiffRhythm 2</strong></td><td>不懂樂理端到端詞曲編唱生成、支援局部重繪（Repaint）與 10 秒快速抽卡</td><td>Spoke D</td></tr>
+            <tr data-cat="audio"><td>歌聲轉換</td><td><strong>RVC v2 (RMVPE) / Seed-VC</strong></td><td>每 10ms 硬鎖定基頻音準不走音、±12 八度移調、完整保留抖音與換氣</td><td>Spoke A / C / D</td></tr>
+            <tr data-cat="vtuber"><td>虛擬夥伴</td><td><strong>Open-LLM-VTuber / airi / Godot 4 (VRM)</strong></td><td>2D Live2D 與 3D 三渲二視訊通話渲染、三層動作混合、<code>uLipSync</code> 對嘴</td><td>Spoke C</td></tr>
+            <tr data-cat="vtuber"><td>3D 動捕</td><td><strong>GVHMR / WHAM ＋ EMAGE ＋ Blender 4.5</strong></td><td>影片反推 3D 骨架重定向、語音即時生成上半身自然手勢</td><td>Spoke B / C</td></tr>
+            <tr data-cat="agent"><td>核心大腦</td><td><strong>Qwen3.8 (27B/Flash) / Cydonia 24B (:8080)</strong></td><td>Hermes 總控、Server Admin 決策、多角色茶水間導演與 RPG GM 敘事</td><td>Hub / 全站</td></tr>
+            <tr data-cat="agent"><td>記憶與安全</td><td><strong>LanceDB (rag-mcp) / Graphiti / W2 Guard</strong></td><td>統一多模態檢索、角色恩怨時間軸圖譜、Discord 高風險管理動作確認閘道</td><td>Hub / Spoke E / F</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 九、GPU 排程 -->
+    <section id="gpu-schedule">
+      <div class="section-header">
+        <h3>九、gpu-lease 算力排程與雙卡／三卡負載分配</h3>
+        <span class="section-tag">1250W PSU 護欄 • 64GB DDR5 RAM</span>
+      </div>
+
+      <div class="gpu-toggle">
+        <button class="active" data-gpu="dual">現行雙卡配置（R9700 32GB ＋ RTX 5080 16GB）</button>
+        <button data-gpu="tri">未來三卡擴充（＋ RTX 3090 24GB on PCIe 4.0 x4）</button>
+      </div>
+
+      <div id="gpu-dual" class="grid-2">
+        <div class="card">
+          <h4>AMD R9700 32GB（ROCm — 常駐 LLM 主力）</h4>
+          <ul>
+            <li>統一端點 <code>:8080</code>（<code>iq3s</code> 主力 / <code>fast</code> / <code>q6</code> / <code>cydonia</code>）。</li>
+            <li>承載所有文字推論：Hermes、Server Admin、Spoke E 茶水間導演、Spoke F RPG GM、歌詞編劇與 Elio 對話大腦。</li>
+            <li>全程常駐不與視覺顯卡搶佔，確保對話響應零冷啟動。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>NVIDIA RTX 5080 16GB（CUDA 13 — 視覺與影音排程）</h4>
+          <ul>
+            <li><strong>HIGH 優先：</strong>Elio 視訊夥伴即時語音與渲染、RPG L1 單回合插畫（FLUX 3 Klein）與配音。</li>
+            <li><strong>INTERACTIVE 優先：</strong>SAM 2 遮罩、RVC 變聲、LTX-2.5 預演、ACE-Step 音樂生成。</li>
+            <li><strong>BATCH 離線排程：</strong>MiniMax H3 Ref2VA 電影過場與長片渲染、GPT-SoVITS / RVC 批次微調訓練。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="gpu-tri" class="grid-3" style="display:none;">
+        <div class="card">
+          <h4>AMD R9700 32GB（LLM 大腦）</h4>
+          <ul>
+            <li>專職全站大語言模型推論與多角色並發對話，零搶佔。</li>
+            <li>支援更大上下文與無審查創作模型（M16 盲評升級）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>NVIDIA RTX 5080 16GB（高速視覺／渲染）</h4>
+          <ul>
+            <li>專職高速影像與影片生成：MiniMax H3 Ref2VA、FLUX 3 Klein、Wan 2.2-Animate、LTX-2.5 與 RPG L1–L3 視覺輸出。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>NVIDIA RTX 3090 24GB（語音常駐＋高顯存 3D）</h4>
+          <ul>
+            <li><strong>徹底解除語音搶卡等待：</strong>常駐 Elio 全雙工語音、多角色即時 TTS/RVC 與 LanceDB 聲紋入庫。</li>
+            <li>離線時段解鎖高顯存 3D（TRELLIS 64³ / X-Part / Puppeteer）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 十、路線圖 -->
+    <section id="roadmap">
+      <div class="section-header">
+        <h3>十、分階段實作路線圖（對齊 ADR-001）與新子專案開立規範</h3>
+        <span class="section-tag">Execution Order &amp; Spoke Checklist</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>四階段推進順序</h4>
+          <ol>
+            <li><strong>階段一（進行中）：</strong>完成 <code>Spoke B（3D Factory）</code> 跨引擎 3D 與遊戲實戰。</li>
+            <li><strong>階段二（緊接啟動）：</strong>完成「本地 Coding Agent／Hermes／OpenClaw／Discord Bot 調校」專項，並落地 <code>Discord Server Admin Agent + W2 Guard</code>。</li>
+            <li><strong>階段三（音畫底座）：</strong>開立 <code>Spoke D（Audio &amp; Music Lab）</code> 輸出標準化洗音／訓練／歌唱 API，同步反哺 <code>Spoke A（H3 動畫二創）</code> 與 <code>Spoke C（Elio 視訊夥伴）</code>。</li>
+            <li><strong>階段四（多角色互動與遊戲）：</strong>共用 Character Card V2 契約，依序開立 <code>Spoke E（自主茶水間）</code> 與 <code>Spoke F（多模態 RPG）</code>，隨 RTX 3090 到位解鎖全並發體驗。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4>新子專案開立標準檢查表（Notebook 必備）</h4>
+          <ul>
+            <li>建立獨立本地目錄、GitHub Repo 與 <code>init-gdrive-sync</code> 雙向同步。</li>
+            <li>開立專屬 Gemini Notebook，並於主控 Notebook 掛載其 <code>CURRENT_STATE</code>。</li>
+            <li>強制呼叫統一 LLM 端點（<code>:8080</code>）與 <code>gpu-lease</code> 顯存租約。</li>
+            <li>模型權重一律軟連結至 <code>/mnt/c/ai_models/_store</code>（嚴禁覆寫 <code>protected</code> 資產）。</li>
+            <li>所有 Discord 高風險操作一律串接 <code>Workstation W2 Guard</code> 按鈕核准。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>AI Workstation Hub + Spokes Reference Architecture • 生成日期：2026-12-13</span>
+      <span>單一獨立 HTML 檔案 — 可直接於瀏覽器開啟或貼入 Google Sites「內嵌程式碼」發布</span>
+    </footer>
+  </main>
+
+  <script>
+    // Sidebar active highlight
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // Spoke A Tabs
+    document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.parentElement;
+        group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-target');
+        const section = group.parentElement;
+        section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    // Model Table Filter & Search
+    const searchInput = document.getElementById('modelSearch');
+    const catBtns = document.querySelectorAll('.filter-bar .tab-btn');
+    const rows = document.querySelectorAll('#modelTable tbody tr');
+    let activeCat = 'all';
+
+    function filterModels() {
+      const q = searchInput.value.trim().toLowerCase();
+      rows.forEach(row => {
+        const cat = row.getAttribute('data-cat');
+        const text = row.innerText.toLowerCase();
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchText = !q || text.includes(q);
+        row.style.display = (matchCat && matchText) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterModels);
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.getAttribute('data-cat');
+        filterModels();
+      });
+    });
+
+    // GPU Toggle
+    const gpuBtns = document.querySelectorAll('.gpu-toggle button');
+    gpuBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        gpuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.getAttribute('data-gpu');
+        document.getElementById('gpu-dual').style.display = mode === 'dual' ? 'grid' : 'none';
+        document.getElementById('gpu-tri').style.display = mode === 'tri' ? 'grid' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
