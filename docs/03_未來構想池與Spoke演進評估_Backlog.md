@@ -1,11 +1,11 @@
 # **03｜AI 工作站未來構想池（Backlog）與 Spoke 演進評估**
 
-* **建立日期**：2026-12-13  
+* **建立日期**：2026-12-13｜最後更新：2026-12-14（納入 2D 動畫風格／原創角色 LoRA 工坊、原始動畫素材拆解管線與四大 Deep Research 調研排程）  
 * **文件定位**：中長期構想收納與已拍板切分藍圖（**2026-12-13 Justin 已定案採用方案 B，不打斷當前 Spoke B 3D Factory 主線**）  
 * **對齊基準**：`00_工作站最高總則與雙軌架構`、`PRINCIPLES.md` 與 `2026-12-13 ADR-001`（暫停本地 Coding Agent 優先，待 Spoke B 完工與「本地 Agent／Hermes／OpenClaw／Discord Bot 實戰調校」專項結案後恢復）  
 * **原始研究與對話封存**：見同層子目錄 `future_backlog_refs/`（收錄完整藍圖文件、互動式 HTML 網頁與原始發想對話）
 
-# **一、七大中長期構想盤點（100% 本地開源、動畫風格導向）**
+# **一、八大中長期構想盤點（100% 本地開源、動畫風格導向）**
 
 * **I-1｜2D/3D 動畫影片二創與局部替換**：整隻角色替換、特定景物抽換、局部換臉／換整顆頭（身體背景零重繪），以 MiniMax H3 搭配 SAM 2/3、Crop & Stitch、RVC、LatentSync 組成自動化產線。建議歸屬：**直接併入 Spoke A（H3 Studio）**；3D 動作反推重繪協作 Spoke B。  
 * **I-2｜角色音色鍛造（大雜燴音檔清洗）**：處理散落各集、短台詞、含 BGM／音效之配角音檔，自動分離、CAM++ 聲紋撈取、重組與少樣本訓練，搭配跨說話人情感遷移補齊演技。建議歸屬：**獨立共用底座（候選新 Spoke：Audio & Music Lab）** 或升級 Hub `voice-intake`。  
@@ -13,7 +13,8 @@
 * **I-4｜視訊通話感 2D/3D 動畫虛擬夥伴**：2D（Live2D/Inochi2D）與 3D（VRM/Godot）半身視訊感聊天、獨立記憶與性格、低延遲語音對談、三層表情與肢體動作混合。建議歸屬：**直接併入 Spoke C（Elio Persona）**。  
 * **I-5｜Discord 全權伺服器管理代理人**：如同個人分身管理 Discord Server（建立頻道、作品策展入庫 LanceDB、公告維護、架構快照備份、權限管理）。建議歸屬：**直接併入 Hub 特權擴充**（`discord-admin-mcp` 掛載至 Hermes 主大腦，強制接入 Workstation W2 Guard）。  
 * **I-6｜Discord 自主多角色動畫茶水間**：多位不同性格動畫角色於頻道自主互聊、吐嘈、演進關係，支援人類隨時插話與語音廣播劇。建議歸屬：**候選新 Spoke（Discord 多角互動生態）**（見方案 A/B）。  
-* **I-7｜Discord 多模態互動式 RPG 冒險引擎**：結合 SQLite 確定性狀態機、旁白＋多 NPC 扮演、互動按鈕＋自由行動，並分層結合即時插畫（FLUX 3）、語音（CosyVoice/RVC）、短預演（LTX-2.5）與電影過場（H3）。建議歸屬：**候選新 Spoke**（可與 I-6 合併或獨立，見方案 A/B）。
+* **I-7｜Discord 多模態互動式 RPG 冒險引擎**：結合 SQLite 確定性狀態機、旁白＋多 NPC 扮演、互動按鈕＋自由行動，並分層結合即時插畫（FLUX 3）、語音（CosyVoice/RVC）、短預演（LTX-2.5）與電影過場（H3）。建議歸屬：**候選新 Spoke**（可與 I-6 合併或獨立，見方案 A/B）。  
+* **I-8｜原始動畫素材自動化拆解工廠與 2D 動畫風格／原創角色 LoRA 工坊（Media Intake \+ LoRA Studio）**：建立「一魚多吃」原始動畫影片拆解管線（PySceneDetect 切鏡 → Grounding-DINO \+ SAM 2/3 \+ BiRefNet 去背裁切 → 自動打標；同步分流音軌至 Spoke D 洗音撈聲紋、動作至 GVHMR 動捕），並以雙軌 2D LoRA 訓練工坊（SDXL 動畫系 Illustrious XL / NoobAI-XL / Pony Diffusion XL 搭配 WD14 標籤 ＋ 新世代 DiT FLUX.2–3 Klein / Qwen-Image 2.1 搭配 JoyCaption；工具鏈含 LoRA-Dataset-Coach / kohya\_ss / ai-toolkit，嚴守不覆寫既有唯讀保護 LoRA）融合喜愛的動畫畫風並創造原創專屬角色，產出正/背/側多視角設定板直供 Spoke B（生 3D `.glb`/`.vrm`）、Spoke A（H3 整片角色替換）、Spoke C（虛擬夥伴）與 Spoke F（RPG 即時插畫）。建議歸屬：**作為跨 Spoke 上游共用創作底座（或併入 Hub 創作工具組＋專屬 LoRA 工坊模組）**。
 
 # **二、模組化切分方案比較（保留彈性，啟動時再拍板）**
 
@@ -45,7 +46,16 @@
 
 # **五、推進順位（維持主線不偏移）**
 
-5. **當前主線（不中斷）**：完成 Spoke B（3D Factory：P2-4B → P2-5 專屬 App 與 Discord Bot → P2-6 跨引擎 3D 遊戲實戰與 RL 試玩）。  
-6. **下一順位（依 ADR-001）**：啟動「本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化」專項，並同步落地 Hub Discord Server Admin Agent（＋ W2 Guard）。  
-7. **後續展開**：依方案 A 或 B 先開立共用聲音底座（Audio & Music Lab），再升級 Spoke A／Spoke C 並展開 Discord 多角互動／多模態 RPG 生態。
+5. **當前主線（收尾中）**：完成 Spoke B（3D Factory v2.4 已完成 P3-4B 大世界底座與 P3-5A 可愛卡通資產初版，現正進行 P3-5A-Fix 高精細化重鍛與 P3-5B 可玩可愛卡通 RPG 探索大世界收官）。  
+6. **下一順位（依 ADR-001）**：啟動 **M18｜agent-autonomy-lab**（本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化），並同步落地 Hub 特權擴充 **Discord Server Admin Agent（`discord-admin-mcp` ＋ W2 Guard）**。  
+7. **後續展開（依已定案方案 B）**：優先建立共用聲音底座 **Spoke D（Audio & Music Lab）** 與 **I-8（原始動畫素材拆解＋2D 動畫 LoRA 工坊）**，再向上升級 **Spoke A（H3 動畫二創）**／**Spoke C（Elio 視訊夥伴）**，並依序開立 **Spoke E（自主多角色動畫茶水間）** 與 **Spoke F（多模態互動式 RPG 冒險引擎）**。
+
+# **六、四大前置 Deep Research 調研排程（2026-12-14 規劃）**
+
+| 代號 | 主題 | 對應專案／Spoke | 建議檢索語言與輸出格式 | 狀態 |
+| :---- | :---- | :---- | :---- | :---- |
+| `DR-M18-Discord` | Discord 全權伺服器管理代理人（`discord-admin-mcp`）、Webhook 多角色自主茶水間與多模態 RPG 狀態機 | Hub Ext \+ Spoke E \+ Spoke F | 英文 Prompt 檢索＋繁體中文輸出 | Planned |
+| `DR-LoRA-2026` | 2026 動漫風格融合、原創角色 LoRA 訓練（Illustrious / NoobAI / Pony / FLUX / Qwen-Image）與原始動畫素材拆解工坊 | I-8（跨 Spoke A/B/C/F 上游） | 英文 Prompt 檢索＋繁體中文輸出 | Planned |
+| `DR-Audio-Lab` | 動畫大雜燴洗音、CAM++ 聲紋撈取、少樣本角色音色鍛造與零樂理 AI 歌唱／翻唱 | Spoke D（Audio & Music Lab） | 英文 Prompt 檢索＋繁體中文輸出 | Planned |
+| `DR-Anime-Video-Companion` | 2D/3D 動畫影片角色替換與局部換頭（Spoke A）暨低延遲視訊通話感 2D/3D 虛擬夥伴（Spoke C） | Spoke A \+ Spoke C | 英文 Prompt 檢索＋繁體中文輸出 | Planned |
 
