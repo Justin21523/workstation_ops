@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spoke A & Spoke C 深度工程研究架構儀表板（2026 年 12 月）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .tab-active {
+      border-bottom: 2px solid #2563eb;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7F4] text-[#1E242B] antialiased selection:bg-blue-100 selection:text-blue-900">
+<!-- Chosen Palette: Warm Alabaster & Studio Slate (#F8F7F4 warm neutral canvas, #FFFFFF elevated cards, #EFECE6 subtle secondary containers, #1E242B deep slate typography, #2563EB cobalt primary accent, #D97706 warm amber secondary accent, #059669 emerald SLA pass badge) -->
+<!-- Application Structure Plan: Designed as a task-oriented Interactive Engineering Architecture Dashboard organized into 5 logical functional views accessible via sticky top navigation: (1) Executive Summary & 4 Bottleneck Breakers (interactive problem-to-solution toggle cards + SLA KPIs), (2) Workstation Topology, VRAM & 1250W PSU Guardrail (interactive dual-GPU vs. future tri-GPU state switcher driving dynamic Chart.js VRAM and PSU power headroom visualizations + CLI script), (3) Spoke A 2D/3D Anime Replacement Pipeline (interactive shot/license Scenario Router, 4-engine comparison matrix, clickable 5-stage Zero-Drift Crop & Stitch explorer with CIELAB math, and GVHMR vs. WHAM 3D benchmark), (4) Spoke C Low-Latency Full-Duplex Companion (interactive TTFA/Barge-In Latency Budget Simulator updating a Chart.js stage breakdown against the 1500ms SLA, interactive 3-Layer Motion & VRM Override guard explorer, client framework comparison, and copyable FastAPI WebSocket JSON schemas), and (5) Unified 5-Layer Architecture & Phased Implementation Checklist. This non-linear dashboard structure allows engineers to immediately simulate hardware constraints, route diffusion/lip-sync workloads, and inspect latency budgets rather than reading static linear prose. -->
+<!-- Visualization & Content Choices: 1. GPU VRAM Allocation Chart (Chart.js Grouped Bar on Canvas) -> Goal: Compare VRAM load vs. physical limit across R9700 32GB, RTX 5080 16GB, and RTX 3090 24GB -> Interactive mode selector (Current Dual-GPU BATCH, Current Dual-GPU HIGH, Future Tri-GPU Concurrent) -> Justifies staged RAM offloading and future 3090 decoupling. 2. 1250W PSU Power Guardrail Chart (Chart.js Stacked Horizontal Bar on Canvas) -> Goal: Compare uncapped 1305W overload vs. power-capped 1075W safe operation -> Interactive guardrail toggle -> Visually proves PSU stability. 3. GVHMR vs. WHAM 3D Mocap Chart (Chart.js Grouped Bar on Canvas) -> Goal: Compare RICH WA-MPJPE, W-MPJPE, and Foot-Sliding errors -> Highlights 3x foot-sliding reduction. 4. Spoke C TTFA Latency Budget Breakdown (Chart.js Stacked/Stage Horizontal Bar on Canvas) -> Goal: Track 8 pipeline stages against 1500ms SLA -> Interactive toggles for Hardware (5080 vs 3090+MTP), RVC (Included vs Bypassed), and Percentile (P50 vs P95) -> Demonstrates exact headroom. All diagrams, icons, and process flows use structured HTML/CSS/Tailwind and Unicode symbols; zero SVG or Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#F8F7F4]/95 backdrop-blur border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-900 text-amber-400 font-bold text-base shadow-sm">⚙️</span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Spoke A &amp; Spoke C 深度工程研究架構</h1>
+              <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-stone-200 text-slate-700">2026 年 12 月基線</span>
+            </div>
+            <p class="text-xs text-slate-500">2D/3D 動漫角色零漂移替換管線 × 低延遲全雙工視訊通話虛擬夥伴</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-slate-700 font-medium">🟥 R9700 32GB 常駐</span>
+          <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-slate-700 font-medium">🟩 RTX 5080 16GB 租賃</span>
+          <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-slate-700 font-medium">🖥️ iGPU renderD129</span>
+          <span class="px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 font-semibold">⚡ PSU 護欄 1,250 W</span>
+        </div>
+      </div>
+      <nav aria-label="主要章節導覽" class="flex overflow-x-auto gap-5 text-sm text-slate-600 pt-1">
+        <a href="#sec-overview" class="nav-link tab-active whitespace-nowrap pb-2.5 transition-colors hover:text-blue-600">1. 總覽與四大瓶頸突破</a>
+        <a href="#sec-hardware" class="nav-link whitespace-nowrap pb-2.5 transition-colors hover:text-blue-600">2. 硬體拓撲、VRAM 與 1250W 護欄</a>
+        <a href="#sec-spoke-a" class="nav-link whitespace-nowrap pb-2.5 transition-colors hover:text-blue-600">3. Spoke A：動漫角色與零漂移換頭</a>
+        <a href="#sec-spoke-c" class="nav-link whitespace-nowrap pb-2.5 transition-colors hover:text-blue-600">4. Spoke C：全雙工視訊伴侶與延遲</a>
+        <a href="#sec-unified" class="nav-link whitespace-nowrap pb-2.5 transition-colors hover:text-blue-600">5. 五層統一規範與實作路線圖</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <section id="sec-overview" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold">
+              <span>📐 系統工程總覽與核心突破</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">單機異質多卡架構下的雙子專案工程定案</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              本互動報告彙整截至 2026 年 12 月之可實作工程規格，統籌規劃<strong>Spoke A（2D/3D 動漫影片角色替換、道具抽換與零背景漂移換頭管線）</strong>與<strong>Spoke C（低延遲全雙工視訊通話感 2D/3D 動漫虛擬夥伴）</strong>。全系統嚴格銜接工作站 Hub + Spokes 雙軌治理（區分 <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">personal_unrestricted</code> 個人軌與 <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">commercial_clean</code> 商用潔淨軌），以常駐 <strong>AMD Radeon AI PRO R9700 32GB</strong> 承載 <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">Qwen3.8-27B</code>（<code class="text-xs font-mono">:8080</code> 對話、<code class="text-xs font-mono">:8082</code> 視覺品管），由 <strong>NVIDIA RTX 5080 16GB</strong> 經 <code class="text-xs font-mono">gpu-lease</code> 動態調度擴散與語音推論，並透過 <strong>AMD iGPU (<code class="text-xs font-mono">renderD129</code>)</strong> 無頭算繪 Blender 4.5.17 LTS，同時無縫複用 <strong>Spoke B</strong> 的 VRM 1.0 與 GVHMR 動捕產線。
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-80">
+            <div class="p-3.5 rounded-xl bg-[#EFECE6]/70 border border-stone-200">
+              <div class="text-xs text-slate-500 font-medium">Spoke A 背景像素漂移</div>
+              <div class="text-2xl font-bold text-emerald-700 mt-1">0.0%</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Crop &amp; Stitch 逆仿射縫合</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#EFECE6]/70 border border-stone-200">
+              <div class="text-xs text-slate-500 font-medium">Spoke A 唇形同步誤差</div>
+              <div class="text-2xl font-bold text-slate-900 mt-1">&lt; 40 ms</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">低於 25fps 單一影格</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#EFECE6]/70 border border-stone-200">
+              <div class="text-xs text-slate-500 font-medium">Spoke C TTFA 預算</div>
+              <div class="text-2xl font-bold text-blue-700 mt-1">957 ms</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">P50（目標 &lt; 1,500 ms）</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#EFECE6]/70 border border-stone-200">
+              <div class="text-xs text-slate-500 font-medium">Barge-In 打斷停止</div>
+              <div class="text-2xl font-bold text-emerald-700 mt-1">138 ms</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">P50（目標 &lt; 300 ms）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-stone-200">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">四項高風險工程瓶頸與對策切換檢視器</h3>
+              <p class="text-xs text-slate-500">點擊下方卡片切換檢視「部署卡關風險（陷阱）」與「本工作站工程解法（對策）」，掌握 16GB VRAM 與 1250W 電源之物理邊界。</p>
+            </div>
+            <button id="toggleAllBottlenecksBtn" class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700 transition-colors">
+              全部切換：陷阱 / 解法
+            </button>
+          </div>
+          <div id="bottleneckGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-hardware" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 text-xs font-semibold">
+            <span>🖥️ 硬體資源拓撲、VRAM 邊界與電源安全護欄</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">gpu-lease 三級排程與未來 RTX 3090 三卡擴充驗證</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            本節展示工作站異質多卡資源分配策略。現行雙卡環境下，<strong>RTX 5080 16GB（Blackwell <code class="text-xs font-mono">sm_120</code>）</strong>由中央 <code class="text-xs font-mono">gpu-lease</code> 依 <code class="text-xs font-mono">HIGH &gt; INTERACTIVE &gt; BATCH</code> 優先序動態調度；未來加裝 <strong>RTX 3090 24GB（PCIe 4.0 x4）</strong> 後，Spoke C 全雙工語音與向量檢索將常駐 3090，徹底消除單卡冷搶佔停頓。請透過下方控制鈕模擬不同運行模式下的 VRAM 負載與 1,250 W 電源功耗封頂效果。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-base font-bold text-slate-900">各顯卡 VRAM 佔用與物理上限模擬</h3>
+                <span id="vramModeBadge" class="px-2 py-0.5 text-xs font-semibold rounded bg-blue-100 text-blue-800">現行雙卡：BATCH 擴散模式</span>
+              </div>
+              <p class="text-xs text-slate-600">切換不同工作站狀態，觀察各卡記憶體餘量與階段式卸載效益：</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button data-vram-mode="dual_batch" class="vram-mode-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-sm">現行雙卡 (BATCH 擴散)</button>
+                <button data-vram-mode="dual_high" class="vram-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-stone-300 text-slate-700 hover:bg-stone-50">現行雙卡 (HIGH 通話搶佔)</button>
+                <button data-vram-mode="tri_concurrent" class="vram-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-stone-300 text-slate-700 hover:bg-stone-50">未來三卡 (+3090 零搶佔並發)</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="vramChart"></canvas>
+            </div>
+            <p id="vramInsightText" class="text-xs text-slate-600 bg-white p-3 rounded-lg border border-stone-200 leading-relaxed">
+              <strong>關鍵觀察：</strong>現行雙卡執行 Spoke A 重型影片擴散（H3 Q4 / Wan 2.2 FP8）時，RTX 5080 達 15.4 GB 逼近 16 GB 上限，須先卸載語音模型並借重 64 GB DDR5 RAM 進行階段切換。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-base font-bold text-slate-900">三卡滿載功耗與 1,250 W PSU 護欄檢核</h3>
+                <span id="psuStatusBadge" class="px-2 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800">護欄啟用：1,075 W (86.0% 安全)</span>
+              </div>
+              <p class="text-xs text-slate-600">三卡原廠滿載理論峰值達 1,305 W（104.4%），必須透過開機功耗牆將峰值壓制於 1,250 W 內：</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="psuCappedBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white shadow-sm">啟用功耗護欄 (1,075 W)</button>
+                <button id="psuUncappedBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-stone-300 text-slate-700 hover:bg-stone-50">未限流原廠峰值 (1,305 W ⚠️)</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="psuChart"></canvas>
+            </div>
+            <div class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs font-mono overflow-x-auto">
+              <div class="flex items-center justify-between text-slate-400 mb-1">
+                <span>未來三卡 systemd 開機持久化功耗上限指令</span>
+                <button id="copyPowerCmdBtn" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 text-[11px] font-sans">複製指令</button>
+              </div>
+              <pre id="powerCmdCode" class="leading-relaxed text-[11px] text-emerald-300">sudo nvidia-smi -i 0 -pl 310          # RTX 5080: 360W -> 310W (-50W)
+sudo nvidia-smi -i 1 -pl 240          # RTX 3090: 350W -> 240W (-110W, 推論損耗僅 5-7%)
+sudo rocm-smi --setpoweroverdrive 260 # AMD R9700: 300W -> 260W (-40W) | BIOS 9950X PPT=170W</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200/90 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="text-lg">⚠️</span>
+          <div class="leading-relaxed">
+            <strong>Blackwell (<code class="font-mono">sm_120</code>) 軟體棧硬性紅線：</strong>RTX 5080 必須綁定 <strong>PyTorch ≥ 2.7.1 + CUDA 12.8</strong>（啟用 <code class="font-mono">comfy-kitchen</code> NVFP4/FP8 與 SageAttention 2.2 須升級至 <strong>PyTorch 2.10–2.11 + CUDA 13.0+</strong>，且務必透過 KJNodes 指定 <code class="font-mono">sageattn_qk_int8_pv_fp16_cuda</code> 避開 Triton 黑畫面）。所有模型權重唯讀軟連結自 <code class="font-mono">/mnt/c/ai_models/_store</code>，修改本地 H3 Studio 原始碼強制使用 <code class="font-mono">h3-apply-patch</code> 提交至 <code class="font-mono">ws/patches</code>。
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-stone-200 rounded-xl">
+          <table class="min-w-full divide-y divide-stone-200 text-xs sm:text-sm text-left">
+            <thead class="bg-[#EFECE6] text-slate-800 font-semibold">
+              <tr>
+                <th class="px-4 py-3">硬體單元與規格</th>
+                <th class="px-4 py-3">服務模組與職責</th>
+                <th class="px-4 py-3">租賃層級</th>
+                <th class="px-4 py-3">現行雙卡配置</th>
+                <th class="px-4 py-3">未來三卡配置 (+RTX 3090 24GB)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white text-slate-700">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">AMD Radeon AI PRO R9700 32GB<div class="text-xs font-normal text-slate-500">RDNA 4 gfx1201 · 640 GB/s · 300W</div></td>
+                <td class="px-4 py-3"><code class="text-xs font-mono">Qwen3.8-27B</code>（<code class="text-xs font-mono">:8080</code> 對話/標籤、<code class="text-xs font-mono">:8082</code> VLM QC、<code class="text-xs font-mono">:8083</code> 工具）</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs font-mono">ALWAYS-ON</span></td>
+                <td class="px-4 py-3">18.0–26.5 GB（Q4_K_M 含長 Context KV 或 Q6_K）</td>
+                <td class="px-4 py-3">維持不變（26–28 GB 含擴充 KV Cache）</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">NVIDIA RTX 5080 16GB<div class="text-xs font-normal text-slate-500">Blackwell sm_120 · 960 GB/s · 360W</div></td>
+                <td class="px-4 py-3">Spoke C 即時音訊（SenseVoice / Qwen3-ASR + CosyVoice 3 + RVC + A2F v2.3.1）</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-mono">HIGH</span></td>
+                <td class="px-4 py-3">推估 8.1–10.8 GB（與 BATCH 互斥切換）</td>
+                <td class="px-4 py-3 font-semibold text-emerald-700">全數遷移至 RTX 3090（0 GB）</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">NVIDIA RTX 5080 16GB</td>
+                <td class="px-4 py-3">Spoke A 互動遮罩與特寫（SAM 3.1 + Anime Parser + LivePortrait / BS-Roformer）</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-mono">INTERACTIVE</span></td>
+                <td class="px-4 py-3">推估 4.8–9.2 GB（餘量約 6.8 GB）</td>
+                <td class="px-4 py-3">留在 RTX 5080（免中斷伴侶對話）</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">NVIDIA RTX 5080 16GB</td>
+                <td class="px-4 py-3">Spoke A 重型影片擴散（H3 Ref2VA Q4 / Wan 2.2 FP8 / MoCha FP8 / SeedVR2）</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-stone-200 text-slate-800 text-xs font-mono">BATCH</span></td>
+                <td class="px-4 py-3">推估 13.4–15.4 GB（須卸載音訊 + 64GB RAM Offload）</td>
+                <td class="px-4 py-3 font-semibold text-emerald-700">獨佔 16 GB 全速運轉（零搶佔中斷）</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">NVIDIA RTX 3090 24GB<div class="text-xs font-normal text-slate-500">未來 PCIe 4.0 x4 · 936 GB/s · 350W</div></td>
+                <td class="px-4 py-3">常駐全雙工伴侶中樞（Qwen3-ASR-1.7B + CosyVoice 3 + RVC + A2F + CAM++/LanceDB + 串流手勢）</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-mono">DEDICATED</span></td>
+                <td class="px-4 py-3 text-slate-400">未安裝（N/A）</td>
+                <td class="px-4 py-3">推估 18.4 GB 常駐（餘量 5.6 GB；離線可突發跑 LatentSync 1.6 18GB）</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">AMD iGPU (<code class="text-xs font-mono">renderD129</code>)</td>
+                <td class="px-4 py-3">Headless Blender 4.5.17 LTS（<code class="text-xs font-mono">BLENDER_EEVEE_NEXT</code> 三渲二零閃爍算繪）</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-mono">OFFSCREEN</span></td>
+                <td class="px-4 py-3">284 MiB 系統共用 RAM（0% 5080 佔用）</td>
+                <td class="px-4 py-3">維持不變</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-spoke-a" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold">
+            <span>🎬 Spoke A：2D/3D 動漫影片角色替換與零漂移換頭管線</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">時空擴散引擎動態路由與 Bit-Exact 局部縫合架構</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            傳統寫實換臉（InsightFace / ArcFace / inswapper）因五官比例失配、破壞賽璐珞平塗與墨線、無法置換髮型剪影以及抽張閃爍，在二次元領域全面失效。Spoke A 改採「<strong>SAM 3.1 時空遮罩 + 參考條件式 3D-DiT 擴散</strong>」與「<strong>3D GVHMR 無頭算繪</strong>」雙軌並進。下方提供互動式場景路由器、五階段零漂移換頭檢視器與 3D 動捕基準對比。
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Spoke A 智慧引擎與對嘴路由器（16 GB VRAM 最佳化）</h3>
+              <p class="text-xs text-slate-600">點選目標影片的鏡頭特性與授權需求，系統將自動推薦最佳生成主幹、對嘴路線、超解析策略與顯存參數：</p>
+            </div>
+          </div>
+          <div id="scenarioButtons" class="flex flex-wrap gap-2"></div>
+          <div id="scenarioOutput" class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm transition-all"></div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">零背景漂移換頭管線（5-Stage Crop &amp; Stitch）互動解析</h3>
+            <p class="text-xs text-slate-600 mt-1">
+              全域 Video VAE 編解碼會導致未遮罩背景出現墨線柔化與色偏。點擊下方五個階段節點，檢視 Spoke A 如何透過分離式裁切與 <code class="text-xs font-mono">uniform</code> CIELAB 色彩轉移，在數學上保證原始身體與背景 <strong>100% 原始無損（0% Pixel Drift）</strong>：
+            </p>
+          </div>
+          <div id="cropStitchSteps" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
+          <div id="cropStitchDetail" class="p-5 rounded-xl bg-[#EFECE6]/60 border border-stone-200 text-sm text-slate-700 leading-relaxed"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+          <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">3D 零閃爍路徑：單目動捕引擎 <code class="text-xs font-mono">RICH</code> 基準對比</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                涉及 360 度連續運鏡或零擴散幻覺需求時，Spoke A 透過 <strong>GVHMR</strong>（2.8–4.2 GB VRAM，隔離於 <code class="text-xs font-mono">personal_unrestricted</code> 軌）提取世界座標 SMPL-X 骨架，經 Spoke B <code class="text-xs font-mono">motion_retarget.py</code> 重定向後交由 AMD iGPU (<code class="text-xs font-mono">renderD129</code>) 無頭算繪 Blender 4.5.17 LTS（<code class="text-xs font-mono">BLENDER_EEVEE_NEXT</code>）。
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="gvhmrChart"></canvas>
+            </div>
+            <div class="text-xs text-slate-600 bg-white p-3 rounded-lg border border-stone-200">
+              <strong>對比結論：</strong>GVHMR 的足部滑步指標（Foot-Sliding = <strong>2.0</strong>）僅為歷史對照 WHAM（<strong>6.0</strong>）的三分之一，配合 <code class="font-mono">FootMR</code> 與 <code class="font-mono">WiLoR/HandFlow</code> 補齊十指動作，可實現極致穩定的三渲二動畫。
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Spoke A 五層自動化管線與跨 Spoke 契約</h3>
+              <p class="text-xs text-slate-600 mt-1">整合 PySceneDetect 切鏡、SAM 3.1 拆解、R9700 <code class="text-xs font-mono">:8082</code> 視覺品管（含 KV Slot 自癒）與雙路超解析（<code class="text-xs font-mono">RealESRGAN_x4plus_anime_6B</code> / <code class="text-xs font-mono">SeedVR2</code>）：</p>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-white border border-stone-200">
+                <div class="font-bold text-slate-900 flex justify-between"><span>L1 前處理切鏡 (CPU 9950X)</span><span class="font-mono text-slate-500">PySceneDetect + FFmpeg</span></div>
+                <p class="text-slate-600 mt-1">依內容閾值切分單鏡頭，確保影格數符合 H3 <code class="font-mono">17k+5</code> 或 Wan 81 影格安全窗。</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-stone-200">
+                <div class="font-bold text-slate-900 flex justify-between"><span>L2 音畫時空拆解 (RTX 5080 INTERACTIVE)</span><span class="font-mono text-slate-500">BS-Roformer + SAM 3.1</span></div>
+                <p class="text-slate-600 mt-1">分離乾人聲與 BGM（12.97 dB SDR）；SAM 3.1 Multiplex 建立跨影格連貫角色與道具 Masklet。</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-stone-200">
+                <div class="font-bold text-slate-900 flex justify-between"><span>L3 參考打包與審查 (R9700 :8082 VLM)</span><span class="font-mono text-slate-500">RMBG 3.0 + vlm_qc_audit</span></div>
+                <p class="text-slate-600 mt-1">自動拼裝 2048×2048 多視角設定板存入 <code class="font-mono">_store/refs/</code>；遇 HTTP 400/500 自動擦除 KV Slot 自癒。</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-stone-200">
+                <div class="font-bold text-slate-900 flex justify-between"><span>L4 核心影像生成 (RTX 5080 BATCH / iGPU)</span><span class="font-mono text-slate-500">H3 / Wan / MoCha / Blender</span></div>
+                <p class="text-slate-600 mt-1">換頭模式強制走 Crop &amp; Stitch；道具抽換採 SAM 3.1 膨脹 8–12px + ProPainter / Wan VACE。</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-stone-200">
+                <div class="font-bold text-slate-900 flex justify-between"><span>L5 音畫精修與最終 QC (R9700 :8082)</span><span class="font-mono text-slate-500">RVC/CosyVoice3 + 混合對嘴</span></div>
+                <p class="text-slate-600 mt-1">唇形偏移 <strong>&lt; 40 ms</strong>，執行五項聯言 VLM 檢核（語意、結構、對稱、材質潔淨度、接地感）。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-spoke-c" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-semibold">
+            <span>🎙️ Spoke C：低延遲全雙工視訊通話感 2D/3D 動漫虛擬夥伴</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">端到端延遲預算模擬、三層動作混合與雙前端架構</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Spoke C 旨在實現首字音訊延遲 <strong>TTFA &lt; 1,500 ms</strong> 與插話打斷 <strong>Barge-In &lt; 300 ms</strong> 的自然視訊通話體驗。系統串接 <code class="text-xs font-mono">WebRTC AEC3 + TEN VAD (16 ms)</code>、串流 ASR、R9700 <code class="text-xs font-mono">Qwen3.8-27B</code>（強制關閉思考鏈 <code class="text-xs font-mono">enable_thinking=False</code>）、並行 <code class="text-xs font-mono">LanceDB + Graphiti</code> 雙時序記憶、零拷貝 <code class="text-xs font-mono">Inline Tag Parser</code> 以及雙向串流 <code class="text-xs font-mono">Fun-CosyVoice3-0.5B-2512</code>。透過下方模擬器探索不同硬體與變聲路線下的延遲餘量。
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Spoke C 端到端 TTFA 與 Barge-In 工程延遲預算模擬器</h3>
+              <p class="text-xs text-slate-600 mt-0.5">切換硬體拓撲、RVC 變聲路線與統計分位數（P50 中位數體感 vs. P95 長尾上限），即時檢核 1,500 ms SLA 達標狀況：</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <div class="inline-flex rounded-lg bg-white p-1 border border-stone-300 text-xs">
+                <button data-lat-hw="5080" class="lat-hw-btn px-2.5 py-1 rounded-md font-semibold bg-blue-600 text-white">現行 RTX 5080</button>
+                <button data-lat-hw="3090" class="lat-hw-btn px-2.5 py-1 rounded-md font-medium text-slate-700">未來 3090 + MTP</button>
+              </div>
+              <div class="inline-flex rounded-lg bg-white p-1 border border-stone-300 text-xs">
+                <button data-lat-rvc="with_rvc" class="lat-rvc-btn px-2.5 py-1 rounded-md font-semibold bg-blue-600 text-white">串接 RVC v2</button>
+                <button data-lat-rvc="no_rvc" class="lat-rvc-btn px-2.5 py-1 rounded-md font-medium text-slate-700">旁路 RVC (CosyVoice3 直出)</button>
+              </div>
+              <div class="inline-flex rounded-lg bg-white p-1 border border-stone-300 text-xs">
+                <button data-lat-pct="p50" class="lat-pct-btn px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-white">P50 中位數</button>
+                <button data-lat-pct="p95" class="lat-pct-btn px-2.5 py-1 rounded-md font-medium text-slate-700">P95 長尾上限</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500">端到端 TTFA 預估總計</div>
+                <div id="ttfaTotalDisplay" class="text-2xl font-bold text-blue-700 mt-0.5">957 ms</div>
+              </div>
+              <span id="ttfaSlaBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">低於 1,500 ms SLA</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500">Barge-In 5 階段打斷延遲</div>
+                <div id="bargeInDisplay" class="text-2xl font-bold text-slate-900 mt-0.5">138 ms</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">低於 300 ms SLA</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500">距離 1.5s SLA 安全餘量</div>
+                <div id="headroomDisplay" class="text-2xl font-bold text-emerald-700 mt-0.5">+543 ms</div>
+              </div>
+              <span class="text-xs text-slate-500 text-right">含熱機 KV Cache<br>&amp; 推測記憶預取</span>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="latencyChart"></canvas>
+          </div>
+          <p id="latencyNoteText" class="text-xs text-slate-600 bg-white p-3 rounded-lg border border-stone-200 leading-relaxed">
+            <strong>架構調校要點：</strong>TEN VAD（16 ms hop）連續 3 幀（48 ms）觸發 Barge-In；LLM 端必須關閉思考鏈並常駐系統 Prompt KV Cache；若 CosyVoice 3 微調後聲紋相似度達 &gt; 0.85，旁路 RVC 可立即再省下 105–155 ms。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">三層動作混合引擎與 VRM 1.0 衝突防呆閘門</h3>
+              <p class="text-xs text-slate-600 mt-1">直接複用 Spoke B 產出之 VRM 1.0（含 52 ARKit Blendshapes），透過三層訊號與 Override 閘門杜絕閉眼穿模與下巴脫臼：</p>
+            </div>
+            <div id="motionLayerCards" class="space-y-2.5"></div>
+            <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>VRM 1.0 衝突防呆契約：</strong>強制啟用 <code class="font-mono">overrideMouth</code>、<code class="font-mono">overrideBlink</code> 與 <code class="font-mono">overrideLookAt</code>（採 <code class="font-mono">blend</code> 或 <code class="font-mono">block</code>），並限制 <code class="font-mono">cheekPuff</code> 與 <code class="font-mono">cheekSuck</code> 互斥，確保笑容彎眼疊加眨眼時眼皮不刺穿臉頰。
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#F8F7F4] border border-stone-200 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-base font-bold text-slate-900">統一 Python FastAPI WebSocket 雙向協定</h3>
+                <span class="text-xs font-mono text-slate-500">ws://127.0.0.1:8780/ws/companion/{id}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">切換檢視 Godot 4.7（旗艦原生桌面）與 Three.js VRM v3.6.1（WebGPU 隨開端）共用之控制封包格式：</p>
+              <div class="flex flex-wrap gap-2 mt-3">
+                <button data-ws-type="motion_trigger" class="ws-tab-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white">1. motion_trigger (搶先表情手勢)</button>
+                <button data-ws-type="audio_viseme_chunk" class="ws-tab-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-slate-700">2. audio_viseme_chunk (音訊口型流)</button>
+                <button data-ws-type="barge_in_interrupt" class="ws-tab-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-slate-700">3. barge_in_interrupt (瞬時打斷)</button>
+              </div>
+            </div>
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs font-mono overflow-x-auto flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-slate-400 pb-2 mb-2 border-b border-slate-700">
+                <span id="wsSchemaTitle">Layer 3 內聯標籤搶先派發封包（音訊前 150–250 ms 送達）</span>
+                <button id="copyWsBtn" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 text-[11px] font-sans">複製 JSON</button>
+              </div>
+              <pre id="wsSchemaCode" class="text-[11px] leading-relaxed text-sky-300 overflow-x-auto"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">2026 年底開源虛擬夥伴前端框架選型比較</h3>
+              <p class="text-xs text-slate-600">結合 Spoke B VRM 1.0 產線與電影感視訊通話規格（35–50 mm 肖像焦段、動態時區光照、DoF 散景、低頻手持微晃），主推 <strong>Godot 4.7 VRM + Three.js VRM v3.6.1</strong> 雙前端策略。</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto border border-stone-200 rounded-xl">
+            <table class="min-w-full divide-y divide-stone-200 text-xs sm:text-sm text-left">
+              <thead class="bg-[#EFECE6] text-slate-800 font-semibold">
+                <tr>
+                  <th class="px-4 py-3">前端路線與代表專案</th>
+                  <th class="px-4 py-3">引擎狀態（2026/12）</th>
+                  <th class="px-4 py-3">Spoke B VRM 銜接</th>
+                  <th class="px-4 py-3">效能與畫質表現</th>
+                  <th class="px-4 py-3">本工作站定位建議</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white text-slate-700">
+                <tr class="bg-blue-50/40">
+                  <td class="px-4 py-3 font-bold text-blue-900">3D：Godot 4.7 VRM<div class="text-xs font-normal text-slate-500">配合 godot-vrm 2.6.1 (MIT)</div></td>
+                  <td class="px-4 py-3">Godot 4.7.2 穩定版、Vulkan Forward+、HDR、<code class="font-mono text-xs">AreaLight3D</code>、Jolt</td>
+                  <td class="px-4 py-3 font-semibold text-emerald-700">100% 原生無縫</td>
+                  <td class="px-4 py-3">原生 <strong>120+ FPS</strong>，最高電影感柔光、景深與 C++ 高速 SpringBone</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-600 text-white text-xs font-semibold">主推首選（旗艦原生桌面 Client）</span></td>
+                </tr>
+                <tr class="bg-emerald-50/30">
+                  <td class="px-4 py-3 font-bold text-slate-900">3D：Three.js VRM<div class="text-xs font-normal text-slate-500">@pixiv/three-vrm v3.6.1 (MIT)</div></td>
+                  <td class="px-4 py-3">Three.js r174+ <code class="font-mono text-xs">WebGPURenderer</code>、<code class="font-mono text-xs">VRMC_springBone_limit</code></td>
+                  <td class="px-4 py-3 font-semibold text-emerald-700">100% 原生無縫</td>
+                  <td class="px-4 py-3">WebGPU 穩定 <strong>60+ FPS</strong>，原生整合 <code class="font-mono text-xs">wLipSync</code> AudioWorklet</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-semibold">必備雙端（跨裝置 Web 隨開端）</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">3D：Amica (semperai/amica)</td>
+                  <td class="px-4 py-3">MIT；Next.js + Three.js + Tauri 桌面封裝</td>
+                  <td class="px-4 py-3">支援 VRM 與 14 種情緒映射</td>
+                  <td class="px-4 py-3">約 60 FPS，內建 Silero VAD 與 RVC 接口</td>
+                  <td class="px-4 py-3 text-slate-600">快速雛形驗證與 UI 互動靈感參考</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">2D：Open-LLM-VTuber</td>
+                  <td class="px-4 py-3">MIT；FastAPI + Live2D (Cubism Core 閉源專有)</td>
+                  <td class="px-4 py-3 text-amber-700">不支援 3D（需手繪 PSD）</td>
+                  <td class="px-4 py-3">60+ FPS 極低 GPU 佔用，限 ±30° 假 3D 轉角</td>
+                  <td class="px-4 py-3 text-slate-600">2D 桌寵快速參考與 WebSocket 拆件來源</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">2D/3D：airi (moeru-ai/airi)</td>
+                  <td class="px-4 py-3">Vue + WebGPU/WASM + Rust Candle (v0.11–v0.15)</td>
+                  <td class="px-4 py-3">支援 VRM 載入與眼動追蹤</td>
+                  <td class="px-4 py-3">雙模式流暢，支援遊戲代理陪玩生態</td>
+                  <td class="px-4 py-3 text-slate-600">長期自主 Agent 與陪玩擴充參考</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">2D：Inochi2D / nijigenerate</td>
+                  <td class="px-4 py-3">BSD-2-Clause 開源 2D 偶戲框架（Web 版仍實驗中）</td>
+                  <td class="px-4 py-3 text-amber-700">不支援 3D（需手繪拆件）</td>
+                  <td class="px-4 py-3">桌面高幀率，免除 Live2D 專有授權枷鎖</td>
+                  <td class="px-4 py-3 text-slate-600">純 2D 開源商用合規備案（追蹤 <code class="font-mono text-xs">nijigenerate</code>）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-unified" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-stone-200 text-slate-800 text-xs font-semibold">
+            <span>🏛️ 全系統五層統一管線規範與分階段實作路線圖</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">跨 Spoke 共享底座與五階段工程落地檢核表</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            為使 Spoke A（離線高精度影音二創）與 Spoke C（全雙工即時視訊伴侶）在同一工作站內共享硬體、唯讀權重倉庫、Spoke B 3D 資產與 R9700 視覺品管而不產生資源衝突，全系統收斂為五層解耦架構，並依序推進五個實作里程碑。
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-slate-900">五層統一系統架構（點擊任一層級展開技術邊界與 SLA 契約）</h3>
+          <div id="unifiedLayersContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">分階段工程實作檢核清單（互動進度追蹤）</h3>
+              <p class="text-xs text-slate-600">勾選已完成之部署階段，追蹤從 Blackwell 環境對齊到三卡算力解耦之完整交付進度：</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span class="text-slate-600">完成進度：</span>
+              <span id="roadmapProgressText" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">0 / 5 階段</span>
+            </div>
+          </div>
+          <div id="roadmapChecklist" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>Spoke A &amp; Spoke C 深度工程研究報告互動架構儀表板 · 2026 年 12 月硬體與開源模型基線</div>
+      <div>R9700 32GB + RTX 5080 16GB + AMD iGPU renderD129 + 未來 RTX 3090 24GB (1,250 W PSU 護欄)</div>
+    </div>
+  </footer>
+
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg transition-opacity">
+    已複製至剪貼簿
+  </div>
+
+  <script>
+    const reportData = {
+      bottlenecks: [
+        {
+          id: 'b1',
+          title: '瓶頸一：MiniMax H3 Ref2VA 16GB VRAM 地板陷阱',
+          tag: 'RTX 5080 16GB',
+          problem: '真正決定 VRAM 地板的並非 33.1B 影片 DiT（AdaLN 剪枝後 Q4_K_M 僅 11.42–11.56 GB），而是截斷至第 50 層的 Qwen3-VL-32B 文字編碼器（Q4_K_M 重達 14.58 GB / NVFP4 15.69 GB），若無足量系統記憶體在 ComfyUI 載入即會凍結崩潰。',
+          solution: '依賴 64 GB DDR5 RAM 執行「先編碼提示詞 → 卸載編碼器 → 載入剪枝 Q4_K_M DiT 取樣」階段式切換，並預先將角色多視角拼裝為單張 2048×2048 設定板搭配 V1.5 Swap LoRA。'
+        },
+        {
+          id: 'b2',
+          title: '瓶頸二：LatentSync 1.6 顯存超標與二次元偵測失效',
+          tag: 'Spoke A 對嘴',
+          problem: 'LatentSync 1.6（512×512）官方最低推論需求高達 18 GB VRAM（16 GB 卡原生必 OOM），且內建 InsightFace / 2DFAN4 偵測器明確不支援 2D 動漫臉部，極易觸發 Face not detected 例外。',
+          solution: '實施三路混合路由：純 2D 動漫改用 MuseTalk 1.5（30+ FPS）或 InfiniteTalk；2.5D 半寫實於 5080 採 LatentSyncEnhanced (chunk_frames=48)；3D 管線則於 Blender 算繪前直驅 52 ARKit 關鍵影格。'
+        },
+        {
+          id: 'b3',
+          title: '瓶頸三：Audio2Face-3D v3.0 串流 500 ms 預緩衝延遲',
+          tag: 'Spoke C 延遲',
+          problem: 'NVIDIA Audio2Face-3D v3.0（Diffusion 架構）在即時串流下採 30 影格批次輸出，第二音節易產生約 170 ms 斷層，迫使前端預緩衝 30 影格（額外增加 ~500 ms 延遲），直接擊穿 1.5 秒 TTFA 目標。',
+          solution: '即時通話鎖定 Audio2Face-3D v2.3.1 Regression（僅 0.6 GB VRAM、逐影格零停頓輸出）或零 GPU 消耗的 uLipSync / wLipSync MFCC 頻譜方案，將口型延遲壓低至 10 ms 級別。'
+        },
+        {
+          id: 'b4',
+          title: '瓶頸四：未來加裝 RTX 3090 三卡峰值突破 1,250 W 護欄',
+          tag: 'PSU 供電安全',
+          problem: '未來加裝 RTX 3090 24GB 後，三卡原廠滿載 TDP 總和（300W + 360W + 350W）加上 9950X 系統負載將達 1,305 W（104.4%），直接超越工作站 1,250 W 電源供應器安全上限。',
+          solution: '透過開機 systemd 持久化功耗上限（5080 鎖 310W、3090 鎖 240W 僅損耗 5–7% 推論吞吐、R9700 鎖 260W、9950X PPT 170W），將滿載峰值穩控於 1,075 W（86.0%），保留 175 W 安全餘量。'
+        }
+      ],
+      vramScenarios: {
+        dual_batch: {
+          badge: '現行雙卡：BATCH 擴散模式',
+          labels: ['AMD R9700 (32GB 上限)', 'RTX 5080 (16GB 上限)', 'RTX 3090 (未安裝)'],
+          used: [22.5, 15.4, 0],
+          free: [9.5, 0.6, 0],
+          insight: '<strong>現行雙卡 BATCH 模式：</strong>RTX 5080 執行 H3 Ref2VA Q4 或 Wan 2.2-Animate FP8 時達 15.4 GB，gpu-lease 必須先卸載 Spoke C 語音模型，並透過 64 GB DDR5 RAM 進行階段式權重交換。'
+        },
+        dual_high: {
+          badge: '現行雙卡：HIGH 即時通話模式',
+          labels: ['AMD R9700 (32GB 上限)', 'RTX 5080 (16GB 上限)', 'RTX 3090 (未安裝)'],
+          used: [20.5, 9.6, 0],
+          free: [11.5, 6.4, 0],
+          insight: '<strong>現行雙卡 HIGH 模式：</strong>視訊通話進線時，gpu-lease 立即暫停 BATCH 擴散，RTX 5080 載入 SenseVoice-Small + CosyVoice 3 + RVC + A2F v2.3.1（約 9.6 GB），保留 6.4 GB 餘量以防 OOM。'
+        },
+        tri_concurrent: {
+          badge: '未來三卡：+RTX 3090 零搶佔並發',
+          labels: ['AMD R9700 (32GB 上限)', 'RTX 5080 (16GB 上限)', 'RTX 3090 (24GB 上限)'],
+          used: [26.8, 15.4, 18.4],
+          free: [5.2, 0.6, 5.6],
+          insight: '<strong>未來三卡全並發模式：</strong>Spoke C 全雙工語音、Qwen3-ASR-1.7B 與 CAM++/LanceDB 常駐 RTX 3090（18.4 GB，餘 5.6 GB），徹底消除冷搶佔；RTX 5080 則可 100% 全時專職 Spoke A 影片擴散。'
+        }
+      },
+      spokeAScenarios: [
+        {
+          id: 'panorama',
+          label: '全身多角度轉身 / 原生音畫生成',
+          engine: 'MiniMax H3 Ref2VA (+ V1.5 Swap LoRA)',
+          license: 'Community License（僅限個人研究軌，排除美/歐/英/韓，本地商用須購權）',
+          vram: 'Pruned Q4_K_M DiT (11.56 GB) + Qwen3-VL L50 Q4 (14.58 GB) 階段切換 + 64GB RAM',
+          lipsync: '原生 32 kHz 立體聲同步生成，或後接 MuseTalk 1.5 / LatentSyncEnhanced',
+          upscale: 'RealESRGAN_x4plus_anime_6B（純 2D）或 SeedVR2 3B FP8（厚塗劣化修復）',
+          tips: '務必先以 RMBG 3.0 去背並拼裝單張 2048×2048 多視角角色設定板（正/背/側/45°/特寫），並搭配 SAM 3.1 遮罩防止鏡位偏移。'
+        },
+        {
+          id: 'relight_comm',
+          label: '複雜光影融合 / 商用潔淨專案 / 道具抽換',
+          engine: 'Wan 2.2-Animate-14B (Relighting LoRA) / Fun VACE A14B',
+          license: 'Apache 2.0（完全符合 commercial_clean 商用潔淨軌）',
+          vram: 'FP8_scaled / Q4_K_M (9.65 GB) + umt5_xxl CPU Offload + SageAttention 2.2 (CUDA 後端)',
+          lipsync: '純 2D 走 MuseTalk 1.5 / InfiniteTalk；2.5D 半寫實走 LatentSyncEnhanced (chunk=48)',
+          upscale: 'realesr-animevideov3（日常快速）或 RealESRGAN_x4plus_anime_6B（英雄鏡頭）',
+          tips: '透過 KJNodes 指定 sageattn_qk_int8_pv_fp16_cuda 獲 ~35% 提速並防黑畫面；局部道具抽換先以 SAM 3.1 膨脹 8–12 px 再送 VACE 重繪。'
+        },
+        {
+          id: 'squash_2d',
+          label: '誇張 2D 擠壓拉伸 / Q 版非標準比例變形',
+          engine: 'MoCha (CVPR 2026 Skeleton-Free RF-DiT)',
+          license: '開源研究權重（建議隔離於個人研究軌並檢核授權條款）',
+          vram: 'Kijai FP8_scaled (14.3 GB) + BlockSwap = 20 + tiled_vae = True（峰值 ~13.4 GB）',
+          lipsync: 'MuseTalk 1.5（免真人 2DFAN4 關鍵點偵測）',
+          upscale: 'RealESRGAN_x4plus_anime_6B（先 4× 放大再降採樣至 1080p 銳化墨線）',
+          tips: '無需 DWPose 骨架即可跨影格追蹤誇張變形；遮罩切忌過寬或過度羽化以免背景溢流，且避開複雜手部持物交互動作戲。'
+        },
+        {
+          id: 'closeup_fast',
+          label: '近景頭肩微動對白 / 極速互動預覽',
+          engine: 'LivePortrait Anime / FasterLivePortrait',
+          license: 'MIT 授權（可商用，極低運算開銷）',
+          vram: 'FP16 原生 PyTorch 2.7+（推估 3.2–4.8 GB，INTERACTIVE 優先級）',
+          lipsync: '原生隱式關鍵點驅動或串接 JoyVASA 音訊驅動',
+          upscale: 'realesr-animevideov3',
+          tips: '於 RTX 4090 可達 12.8 ms/影格（78 FPS）；在 RTX 5080 (sm_120) 切勿直接載入舊版 TRT 8.x DLL，須重編外掛或走原生 PyTorch。'
+        },
+        {
+          id: 'head_swap_zero',
+          label: '僅換頭不動身體與背景（零背景漂移剛性需求）',
+          engine: 'SAM 3.1 + Crop & Stitch + H3 / Wan VACE / LivePortrait',
+          license: '依選用局部生成器而定（純工程無損縫合框架）',
+          vram: 'SAM 3.1 FP16 (~3.5 GB) + 局部裁切固定解析度 (512–1024px) 推論',
+          lipsync: '於局部裁切區塊內同步完成對嘴與色彩對齊',
+          upscale: '無須全圖重算繪，僅對頭部區塊執行細節超解析',
+          tips: '嚴格分離「25–50% 上下文裁切框」與「15–25 px 頸部羽化貼回遮罩」，並以 uniform CIELAB 色彩轉移防跨幀閃爍。'
+        },
+        {
+          id: '3d_zero_flicker',
+          label: '360° 連續運鏡 / 工業級線稿零閃爍 3D 動畫',
+          engine: 'GVHMR 動捕 + Spoke B VRM 1.0 + Headless Blender 4.5.17 LTS',
+          license: 'GVHMR 受 SMPL-X 限制隔離於 personal_unrestricted 軌',
+          vram: 'GVHMR 佔 2.8–4.2 GB；Blender 於 AMD iGPU (renderD129) 執行，0% RTX 5080 佔用',
+          lipsync: 'Audio2Face-3D 或 Wave2ARKit（45 ms/s 音訊）直驅 52 ARKit Blendshapes（誤差 < 16 ms）',
+          upscale: 'Blender BLENDER_EEVEE_NEXT + Grease Pencil 3.0 原生 2K/4K 無損輸出',
+          tips: '鎖定 Blender 4.5.17 LTS 與 Vulkan 後端，使用 MESA_VK_DEVICE_SELECT=renderD129 離屏算繪並串接 R9700 :8082 六視角 VLM QA。'
+        }
+      ],
+      cropStitchStages: [
+        {
+          step: '階段 1',
+          name: 'SAM 3.1 + 動漫臉髮語意分割',
+          summary: '跨影格追蹤主體並合併二次元五官／髮型遮罩',
+          detail: '先以 Meta SAM 3.1（FP16）建立跨影格人物 Masklet，再於 Bounding Box 內疊加二次元專用 BiSeNet 解析器合併出精準的 head_hair_mask，單獨標定頸部與衣領交界線；若新角色髮型較蓬鬆，對髮際外緣執行非對稱膨脹以防原髮梢外露。'
+        },
+        {
+          step: '階段 2',
+          name: '頸部／衣領 15–25 px 漸層羽化',
+          summary: '局部過渡柔化與銳利髮絲邊界分離處理',
+          detail: '僅於頭部遮罩下緣（頸部皮膚與衣領重疊過渡帶）套用半徑 15–25 px 之多階高斯羽化，生成連續權重遮罩 M_feather ∈ [0, 1]；遠離頸部的髮梢與背景邊界則維持銳利邊緣（可選配 ViTMatte），防止接縫斷層與背景光暈。'
+        },
+        {
+          step: '階段 3',
+          name: '分離式局部裁切放大 (Crop)',
+          summary: '納入 25–50% 上下文並縮放至最佳推論解析度',
+          detail: '使用 ComfyUI-Inpaint-CropAndStitch 之 Inpaint Crop (Improved) 節點，將「生成裁切框」與「最終貼回遮罩」徹底分離。計算頭部 Bounding Box 時向外擴張 25%–50% 周邊上下文（納入雙肩、衣領色溫與主光方向），縮放至 512×512 或 768×768 提升遠景小臉細節密度。'
+        },
+        {
+          step: '階段 4',
+          name: '條件擴散與防閃爍 LAB 色彩轉移',
+          summary: '跨鏡頭池化統計基準杜絕色溫呼吸閃爍',
+          detail: '執行局部生成後，於 CIELAB 空間套用溫和的 reinhard_lab 或 mkl_lab 色彩對齊（避免破壞賽璐珞色階）。關鍵防閃爍參數：批次處理時將 source_stats 設為 "uniform"（全鏡頭池化統計）或 "target_frame"，嚴禁預設 "per_frame" 造成逐影格色溫閃爍。'
+        },
+        {
+          step: '階段 5',
+          name: '逆仿射無損縫合貼回 (Stitch)',
+          summary: '數學保證背景與身體 100% 原始像素保留',
+          detail: '透過 Inpaint Stitch (Improved) 將色彩對齊後的頭部區塊逆仿射縮放回原座標，並嚴格僅以原始羽化遮罩 M_feather 與完全未經 VAE 編解碼的原始影格 I_orig 融合：I_final = (1 - M_feather)·I_orig + M_feather·I_matched。凡遮罩外像素 M_feather = 0，達成絕對 0% 背景漂移。'
+        }
+      ],
+      latencyMatrix: {
+        '5080_with_rvc_p50': [160, 75, 90, 320, 2, 150, 115, 45],
+        '5080_with_rvc_p95': [240, 130, 175, 480, 5, 230, 155, 75],
+        '5080_no_rvc_p50': [160, 75, 90, 320, 2, 150, 0, 45],
+        '5080_no_rvc_p95': [240, 130, 175, 480, 5, 230, 0, 75],
+        '3090_with_rvc_p50': [140, 95, 85, 270, 2, 140, 105, 40],
+        '3090_with_rvc_p95': [200, 145, 165, 390, 5, 210, 140, 65],
+        '3090_no_rvc_p50': [140, 95, 85, 270, 2, 140, 0, 40],
+        '3090_no_rvc_p95': [200, 145, 165, 390, 5, 210, 0, 65]
+      },
+      latencyStageLabels: [
+        '1. WebAudio + TEN VAD 斷句',
+        '2. 串流 ASR 定稿',
+        '3. LanceDB ‖ Graphiti 記憶',
+        '4. R9700 Qwen3.8 TTFT+5tok',
+        '5. Inline Tag 解析派發',
+        '6. CosyVoice 3 串流首塊',
+        '7. 即時 RVC v2 (FCPE)',
+        '8. WS 傳輸 + wLipSync 口型'
+      ],
+      motionLayers: [
+        {
+          layer: 'Layer 1 · 程序化生理基礎動態（前端 60–120 FPS 常駐）',
+          badge: '零網路延遲',
+          desc: '前端本地時鐘獨立驅動 0.22–0.28 Hz 胸腔呼吸起伏、2–6 秒隨機自然眨眼、微幅眼球掃視（Micro-Saccades）與鏡頭 Look-At，並透過 VRMC_springBone-1.0 與 VRMC_springBone_limit 執行髮絲與服飾物理防穿模。'
+        },
+        {
+          layer: 'Layer 2 · 音訊驅動對嘴與節奏微點頭（即時串流）',
+          badge: 'CPU 零顯存 / 0.6 GB',
+          desc: '預設採用零 GPU 消耗的 wLipSync（Web AudioWorklet）/ real-time-lip-sync-gd（Godot Rust）將語音 MFCC 映射至 VRM 五大母音與 RMS 下顎開闔；選配 NVIDIA Audio2Face-3D v2.3.1 Regression（0.6 GB VRAM，嚴禁選用存在 500 ms 預緩衝的 v3.0 Diffusion）。'
+        },
+        {
+          layer: 'Layer 3 · LLM 語意表情與上半身共語手勢（標籤搶先觸發）',
+          badge: '音訊前 150–250 ms',
+          desc: '接收 Inline Tag Parser 攔截的 [emotion:...][gesture:...] 指令，以 150–250 ms 平滑阻尼插值驅動 ARKit 52 與二次元紅暈／星星眼材質綁定；現行透過 Spoke B 預烘焙上身 NLA 動作庫 Slerp 混合，未來 3090 升級零前瞻串流手勢 LiveGesture / GestureFAR。'
+        }
+      ],
+      wsSchemas: {
+        motion_trigger: {
+          title: 'Layer 3 內聯標籤搶先派發封包（音訊前 150–250 ms 送達）',
+          code: `{
+  "type": "motion_trigger",
+  "turn_id": "turn_20261214_0042",
+  "timestamp_ms": 1797263045120,
+  "data": {
+    "layer": 3,
+    "emotion": {
+      "name": "shy",
+      "intensity": 0.85,
+      "transition_ms": 200,
+      "vrm_overrides": {
+        "override_blink": "blend",
+        "override_mouth": "none",
+        "override_look_at": "none"
+      },
+      "custom_morphs": { "blush_material_alpha": 0.75 }
+    },
+    "gesture": {
+      "clip_id": "g_look_away_upper_01",
+      "bone_mask": "upper_body",
+      "weight": 0.75,
+      "blend_in_ms": 180
+    }
+  }
+}`
+        },
+        audio_viseme_chunk: {
+          title: 'Layer 2 串流音訊與同步 Viseme 時間軸封包（每 200 ms 串流推送）',
+          code: `{
+  "type": "audio_viseme_chunk",
+  "turn_id": "turn_20261214_0042",
+  "seq": 1,
+  "is_final": false,
+  "sample_rate": 24000,
+  "codec": "pcm_s16le",
+  "audio_base64": "<chunk_200ms_pcm_payload>",
+  "viseme_mode": "vrm_preset_or_arkit52",
+  "visemes": [
+    {"offset_ms": 0, "aa": 0.05, "ih": 0.0, "ou": 0.0, "ee": 0.0, "oh": 0.0, "rms": 0.08},
+    {"offset_ms": 20, "aa": 0.82, "ih": 0.05, "ou": 0.0, "ee": 0.0, "oh": 0.12, "rms": 0.64}
+  ]
+}`
+        },
+        barge_in_interrupt: {
+          title: '全雙工 Barge-In 瞬時打斷控制封包（P50 138 ms 內送達前端）',
+          code: `{
+  "type": "barge_in_interrupt",
+  "aborted_turn_id": "turn_20261214_0042",
+  "timestamp_ms": 1797263046890,
+  "data": {
+    "flush_audio_queue": true,
+    "audio_fade_out_ms": 30,
+    "reset_layer2_visemes_ms": 40,
+    "transition_layer3_state": "listening_attentive"
+  }
+}`
+        }
+      },
+      unifiedLayers: [
+        {
+          id: 'ul1',
+          code: 'Layer 1',
+          name: '硬體底座與核心資產層',
+          stack: 'R9700 32GB + RTX 5080 16GB + iGPU renderD129 + (未來 RTX 3090 24GB) · /mnt/c/ai_models/_store',
+          contract: '唯讀 Symlink 掛載共享權重，protected/ 鎖定 chattr +i，refs/ 統一存放 2048×2048 設定圖；直連 Spoke B (:8770/mcp/create & :8790) 取得 VRM 1.0 + 52 ARKit 資產。',
+          sla: '三卡滿載功耗上限鎖定 1,075 W（嚴守 1,250 W PSU 護欄）'
+        },
+        {
+          id: 'ul2',
+          code: 'Layer 2',
+          name: '視覺生成與動作合成層',
+          stack: 'SAM 3.1 Multiplex · MiniMax H3 Ref2VA · Wan 2.2-Animate/VACE · MoCha · LivePortrait · GVHMR+Blender 4.5 · MuseTalk 1.5 / LatentSyncEnhanced · Anime6B / SeedVR2 · Audio2Face v2.3.1',
+          contract: '接收原始影片或音訊驅動訊號；輸出 24 fps 零漂移替換影格、3D 零閃爍 RGBA 序列或 60 FPS ARKit 52 權重流。',
+          sla: '換頭背景漂移 0.0% · 唇形同步誤差 < 40 ms'
+        },
+        {
+          id: 'ul3',
+          code: 'Layer 3',
+          name: '全雙工音訊與認知推論層',
+          stack: 'WebRTC AEC3 + TEN VAD (16 ms) / Silero v6 (32 ms) · SenseVoice / Qwen3-ASR · Qwen3.8-27B (:8080) · LanceDB + Graphiti · CosyVoice 3 / Qwen3-TTS + RVC v2 (FCPE) · BS-Roformer',
+          contract: '16 kHz PCM 串流進 → 潔淨文字流 + 內聯標籤 + 24 kHz 串流音訊塊出；Graphiti 雙時序圖譜寫入全非同步背景執行，熱讀取零 LLM 呼叫。',
+          sla: 'TTFA < 1,500 ms (P50 957 ms) · Barge-In < 300 ms (P50 138 ms)'
+        },
+        {
+          id: 'ul4',
+          code: 'Layer 4',
+          name: '編排調度、標籤解析與品管層',
+          stack: '中央 gpu-lease (HIGH > INTERACTIVE > BATCH) · Python FastAPI Orchestrator · Inline Tag Parser FSM · vlm_qc_audit.py (:8082)',
+          contract: '零拷貝攔截 [emotion:...][gesture:...] 搶先送往前端；遇 HIGH 通話請求即刻暫停 BATCH 擴散；自動化五項聯言 VLM 審查與 KV Slot 擦除自癒。',
+          sla: '內聯標籤分流延遲 < 5 ms · VLM 視覺品管自動自癒'
+        },
+        {
+          id: 'ul5',
+          code: 'Layer 5',
+          name: '多端客戶端與人機介面層',
+          stack: 'Godot 4.7 VRM (godot-vrm 2.6.1) · Three.js VRM v3.6.1 (WebGPU) · wLipSync / real-time-lip-sync-gd · VRM 1.0 Override Guard · Discord Bot UI',
+          contract: '連線統一 FastAPI WebSocket 接收 motion_trigger、audio_viseme_chunk 與 barge_in_interrupt，疊加 35–50 mm 肖像焦段、動態時區光照與 DoF 散景。',
+          sla: 'Godot 4.7 原生 120+ FPS · Three.js WebGPU 60+ FPS'
+        }
+      ],
+      roadmap: [
+        {
+          step: '階段 1：對齊 RTX 5080 (Blackwell sm_120) 底層軟體環境',
+          desc: '鎖定 CUDA 12.8–13.0 與 PyTorch 2.7.1–2.11，部署 comfy-kitchen 與 SageAttention 2.2（KJNodes 強制指定 sageattn_qk_int8_pv_fp16_cuda 後端），驗收 h3-apply-patch 本地 ws/patches 紀律與 _store 唯讀軟連結。'
+        },
+        {
+          step: '階段 2：完成 Spoke A 零漂移換頭與多引擎擴散上線',
+          desc: '建置 SAM 3.1 + Crop & Stitch + uniform LAB Color Transfer 管線；部署 H3 Ref2VA（Q4 + V1.5 LoRA + 2048 設定板）與 Wan 2.2-Animate（FP8 + Relighting LoRA）；打通 MuseTalk 1.5 / LatentSyncEnhanced 與 GVHMR → renderD129 Blender 4.5 路徑。'
+        },
+        {
+          step: '階段 3：完成 Spoke C 全雙工後端與 Godot 4.7 / Three.js 雙前端實測',
+          desc: '建置統一 FastAPI WebSocket 服務，串接 TEN VAD → SenseVoice → R9700 Qwen3.8-27B（關閉思考鏈 + MTP 驗證）與並行 LanceDB + Graphiti → Inline Tag Parser → CosyVoice 3；前端以 Godot 4.7 與 Three.js v3.6.1 實測校準 TTFA < 1.5 s 與 Barge-In < 300 ms。'
+        },
+        {
+          step: '階段 4：執行未來三卡擴充前置電力護欄 (+RTX 3090 24GB @ PCIe 4.0 x4)',
+          desc: '裝機後即刻寫入 systemd 持久化功耗牆（RTX 5080 310 W、RTX 3090 240 W、R9700 260 W、9950X PPT 170 W），以全載壓力測試實測壁插功耗確認穩低於 1,250 W 護欄。'
+        },
+        {
+          step: '階段 5：完成三卡算力解耦與高階能力解鎖',
+          desc: '將 Spoke C 音訊、Qwen3-ASR-1.7B、Audio2Face v2.3.1 與串流手勢全數遷至 RTX 3090 24GB 常駐消除冷搶佔；解放 RTX 5080 全時專職 BATCH 影片擴散，並於伴侶離線時段開放 3090 原生執行 LatentSync 1.6 (18 GB) 與 H3 INT8 (20.97 GB)。'
+        }
+      ]
+    };
+
+    const appState = {
+      bottleneckFlipped: {},
+      vramMode: 'dual_batch',
+      psuCapped: true,
+      activeScenarioId: 'panorama',
+      activeCropStage: 0,
+      latHw: '5080',
+      latRvc: 'with_rvc',
+      latPct: 'p50',
+      activeWsType: 'motion_trigger',
+      activeUnifiedLayer: 'ul1',
+      completedRoadmap: {}
+    };
+
+    let vramChartInstance = null;
+    let psuChartInstance = null;
+    let gvhmrChartInstance = null;
+    let latencyChartInstance = null;
+
+    function wrapChartLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      if (words.length > 1) {
+        const lines = [];
+        let current = '';
+        words.forEach(w => {
+          if ((current + ' ' + w).trim().length <= maxLen) {
+            current = (current + ' ' + w).trim();
+          } else {
+            if (current) lines.push(current);
+            current = w;
+          }
+        });
+        if (current) lines.push(current);
+        return lines;
+      }
+      const chunks = [];
+      for (let i = 0; i < str.length; i += maxLen) {
+        chunks.push(str.slice(i, i + maxLen));
+      }
+      return chunks;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function copyTextToClipboard(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製' + label + '至剪貼簿'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('已複製' + label + '至剪貼簿');
+      }
+    }
+
+    function renderBottlenecks() {
+      const grid = document.getElementById('bottleneckGrid');
+      grid.innerHTML = reportData.bottlenecks.map(item => {
+        const isSolution = !!appState.bottleneckFlipped[item.id];
+        return `
+          <div data-b-id="${item.id}" class="bottleneck-card cursor-pointer rounded-xl border transition-all p-5 ${isSolution ? 'bg-emerald-50/50 border-emerald-200 hover:border-emerald-400' : 'bg-[#F8F7F4] border-stone-200 hover:border-amber-400'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded ${isSolution ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${isSolution ? '✅ 工程解法對策' : '⚠️ 部署卡關陷阱'} · ${item.tag}
+              </span>
+              <span class="text-xs text-slate-500 font-medium">點擊切換 ↻</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 mb-2">${item.title}</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">${isSolution ? item.solution : item.problem}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.bottleneck-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-b-id');
+          appState.bottleneckFlipped[id] = !appState.bottleneckFlipped[id];
+          renderBottlenecks();
+        });
+      });
+    }
+
+    function initVramChart() {
+      const ctx = document.getElementById('vramChart').getContext('2d');
+      const data = reportData.vramScenarios[appState.vramMode];
+      vramChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.labels.map(l => wrapChartLabel(l, 16)),
+          datasets: [
+            {
+              label: '已配置負載 (GB)',
+              data: data.used,
+              backgroundColor: ['#D97706', '#2563EB', '#059669'],
+              borderRadius: 6
+            },
+            {
+              label: '安全可用餘量 (GB)',
+              data: data.free,
+              backgroundColor: '#E5E7EB',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              max: 34,
+              title: { display: true, text: 'VRAM 容量 (GB)', font: { size: 11 } },
+              ticks: { font: { size: 11 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} GB`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateVramChart() {
+      const data = reportData.vramScenarios[appState.vramMode];
+      vramChartInstance.data.datasets[0].data = data.used;
+      vramChartInstance.data.datasets[1].data = data.free;
+      vramChartInstance.update();
+      document.getElementById('vramModeBadge').textContent = data.badge;
+      document.getElementById('vramInsightText').innerHTML = data.insight;
+      document.querySelectorAll('.vram-mode-btn').forEach(btn => {
+        const active = btn.getAttribute('data-vram-mode') === appState.vramMode;
+        btn.className = active
+          ? 'vram-mode-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-sm'
+          : 'vram-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-stone-300 text-slate-700 hover:bg-stone-50';
+      });
+    }
+
+    function initPsuChart() {
+      const ctx = document.getElementById('psuChart').getContext('2d');
+      psuChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['當前選擇功耗配置', 'PSU 額定安全上限'],
+          datasets: [
+            { label: 'R9700 32GB', data: [260, 0], backgroundColor: '#DC2626' },
+            { label: 'RTX 5080 16GB', data: [310, 0], backgroundColor: '#2563EB' },
+            { label: 'RTX 3090 24GB', data: [240, 0], backgroundColor: '#059669' },
+            { label: '9950X + 主板冷卻', data: [265, 0], backgroundColor: '#64748B' },
+            { label: '1,250 W 電源護欄', data: [0, 1250], backgroundColor: '#D97706' }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              beginAtZero: true,
+              max: 1400,
+              title: { display: true, text: '系統滿載估算峰值功耗 (W)', font: { size: 11 } },
+              ticks: { font: { size: 11 } }
+            },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ctx.parsed.x > 0 ? `${ctx.dataset.label}: ${ctx.parsed.x} W` : null
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updatePsuChart() {
+      const capped = appState.psuCapped;
+      psuChartInstance.data.datasets[0].data = [capped ? 260 : 300, 0];
+      psuChartInstance.data.datasets[1].data = [capped ? 310 : 360, 0];
+      psuChartInstance.data.datasets[2].data = [capped ? 240 : 350, 0];
+      psuChartInstance.data.datasets[3].data = [capped ? 265 : 295, 0];
+      psuChartInstance.update();
+
+      const badge = document.getElementById('psuStatusBadge');
+      const cappedBtn = document.getElementById('psuCappedBtn');
+      const uncappedBtn = document.getElementById('psuUncappedBtn');
+
+      if (capped) {
+        badge.textContent = '護欄啟用：1,075 W (86.0% 安全)';
+        badge.className = 'px-2 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800';
+        cappedBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white shadow-sm';
+        uncappedBtn.className = 'px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-stone-300 text-slate-700 hover:bg-stone-50';
+      } else {
+        badge.textContent = '危險超載：1,305 W (104.4% 突破護欄!)';
+        badge.className = 'px-2 py-0.5 text-xs font-semibold rounded bg-red-100 text-red-800';
+        cappedBtn.className = 'px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-stone-300 text-slate-700 hover:bg-stone-50';
+        uncappedBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-600 text-white shadow-sm';
+      }
+    }
+
+    function renderSpokeAScenarios() {
+      const btnContainer = document.getElementById('scenarioButtons');
+      btnContainer.innerHTML = reportData.spokeAScenarios.map(sc => {
+        const active = sc.id === appState.activeScenarioId;
+        return `
+          <button data-sc-id="${sc.id}" class="sc-btn px-3 py-1.5 text-xs rounded-lg transition-all ${active ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'bg-white border border-stone-300 text-slate-700 hover:bg-stone-50 font-medium'}">
+            ${sc.label}
+          </button>
+        `;
+      }).join('');
+
+      const current = reportData.spokeAScenarios.find(s => s.id === appState.activeScenarioId);
+      document.getElementById('scenarioOutput').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="space-y-2.5">
+            <div>
+              <span class="text-xs font-semibold text-blue-700 uppercase tracking-wider">推薦核心生成引擎</span>
+              <div class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">${current.engine}</div>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500">授權與雙軌合規</span>
+              <div class="text-slate-800 font-medium mt-0.5">${current.license}</div>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500">16 GB VRAM 與量化參數</span>
+              <div class="text-slate-800 font-mono text-xs bg-stone-100 p-2 rounded mt-1">${current.vram}</div>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">對嘴同步路由</span>
+              <div class="text-slate-800 mt-0.5">${current.lipsync}</div>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500">超解析與線稿銳化</span>
+              <div class="text-slate-800 mt-0.5">${current.upscale}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-amber-50/80 border border-amber-200 text-xs text-amber-950">
+              <strong>工程實戰提示：</strong>${current.tips}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.sc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.activeScenarioId = btn.getAttribute('data-sc-id');
+          renderSpokeAScenarios();
+        });
+      });
+    }
+
+    function renderCropStitch() {
+      const stepsContainer = document.getElementById('cropStitchSteps');
+      stepsContainer.innerHTML = reportData.cropStitchStages.map((st, idx) => {
+        const active = idx === appState.activeCropStage;
+        return `
+          <button data-cs-idx="${idx}" class="cs-step-btn text-left p-3.5 rounded-xl border transition-all ${active ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-[#F8F7F4] text-slate-800 border-stone-200 hover:border-blue-400'}">
+            <div class="text-[11px] font-mono ${active ? 'text-amber-300' : 'text-blue-600'} font-semibold">${st.step}</div>
+            <div class="text-xs font-bold mt-1 leading-snug">${st.name}</div>
+            <div class="text-[11px] mt-1 ${active ? 'text-slate-300' : 'text-slate-500'}">${st.summary}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeStage = reportData.cropStitchStages[appState.activeCropStage];
+      document.getElementById('cropStitchDetail').innerHTML = `
+        <div class="flex items-center gap-2 font-bold text-slate-900 mb-1.5">
+          <span class="px-2 py-0.5 rounded bg-blue-600 text-white text-xs font-mono">${activeStage.step}</span>
+          <span>${activeStage.name}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${activeStage.detail}</p>
+      `;
+
+      document.querySelectorAll('.cs-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.activeCropStage = Number(btn.getAttribute('data-cs-idx'));
+          renderCropStitch();
+        });
+      });
+    }
+
+    function initGvhmrChart() {
+      const ctx = document.getElementById('gvhmrChart').getContext('2d');
+      gvhmrChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['WA-MPJPE ↓ (mm)', 'W-MPJPE ↓ (mm)', 'Foot-Sliding ×10 ↓'],
+          datasets: [
+            {
+              label: 'GVHMR (Spoke B 主推主力)',
+              data: [111.0, 276.5, 20.0],
+              backgroundColor: '#2563EB',
+              borderRadius: 6
+            },
+            {
+              label: 'WHAM (歷史對照基準)',
+              data: [135.6, 354.8, 60.0],
+              backgroundColor: '#94A3B8',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: '誤差指標（數值越低越精準）', font: { size: 11 } },
+              ticks: { font: { size: 11 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  if (ctx.dataIndex === 2) {
+                    return `${ctx.dataset.label}: ${(ctx.parsed.y / 10).toFixed(1)} (原始滑步指標)`;
+                  }
+                  return `${ctx.dataset.label}: ${ctx.parsed.y} mm`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function initLatencyChart() {
+      const ctx = document.getElementById('latencyChart').getContext('2d');
+      const key = `${appState.latHw}_${appState.latRvc}_${appState.latPct}`;
+      latencyChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: reportData.latencyStageLabels.map(l => wrapChartLabel(l, 18)),
+          datasets: [
+            {
+              label: '階段預估耗時 (ms)',
+              data: reportData.latencyMatrix[key],
+              backgroundColor: [
+                '#64748B', '#2563EB', '#0D9488', '#D97706', '#8B5CF6', '#059669', '#EC4899', '#475569'
+              ],
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 520,
+              title: { display: true, text: '單階段耗時 (ms)', font: { size: 11 } },
+              ticks: { font: { size: 11 } }
+            },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `階段耗時: ${ctx.parsed.x} ms`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateLatencySimulator() {
+      const key = `${appState.latHw}_${appState.latRvc}_${appState.latPct}`;
+      const stages = reportData.latencyMatrix[key];
+      const totalTtfa = stages.reduce((a, b) => a + b, 0);
+      const bargeIn = appState.latPct === 'p50' ? 138 : 209;
+      const headroom = 1500 - totalTtfa;
+
+      latencyChartInstance.data.datasets[0].data = stages;
+      latencyChartInstance.update();
+
+      document.getElementById('ttfaTotalDisplay').textContent = `${totalTtfa.toLocaleString()} ms`;
+      document.getElementById('bargeInDisplay').textContent = `${bargeIn} ms`;
+      document.getElementById('headroomDisplay').textContent = `${headroom >= 0 ? '+' : ''}${headroom} ms`;
+
+      const slaBadge = document.getElementById('ttfaSlaBadge');
+      if (totalTtfa < 1500) {
+        slaBadge.textContent = '低於 1,500 ms SLA';
+        slaBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+      } else {
+        slaBadge.textContent = '逼近 1,500 ms 上限';
+        slaBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+      }
+
+      document.querySelectorAll('.lat-hw-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lat-hw') === appState.latHw;
+        btn.className = active
+          ? 'lat-hw-btn px-2.5 py-1 rounded-md font-semibold bg-blue-600 text-white'
+          : 'lat-hw-btn px-2.5 py-1 rounded-md font-medium text-slate-700';
+      });
+      document.querySelectorAll('.lat-rvc-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lat-rvc') === appState.latRvc;
+        btn.className = active
+          ? 'lat-rvc-btn px-2.5 py-1 rounded-md font-semibold bg-blue-600 text-white'
+          : 'lat-rvc-btn px-2.5 py-1 rounded-md font-medium text-slate-700';
+      });
+      document.querySelectorAll('.lat-pct-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lat-pct') === appState.latPct;
+        btn.className = active
+          ? 'lat-pct-btn px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-white'
+          : 'lat-pct-btn px-2.5 py-1 rounded-md font-medium text-slate-700';
+      });
+    }
+
+    function renderMotionLayers() {
+      const container = document.getElementById('motionLayerCards');
+      container.innerHTML = reportData.motionLayers.map(ml => `
+        <div class="p-3.5 rounded-lg bg-white border border-stone-200">
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
+            <span class="text-xs font-bold text-slate-900">${ml.layer}</span>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-semibold">${ml.badge}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${ml.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderWsSchema() {
+      const schema = reportData.wsSchemas[appState.activeWsType];
+      document.getElementById('wsSchemaTitle').textContent = schema.title;
+      document.getElementById('wsSchemaCode').textContent = schema.code;
+      document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-ws-type') === appState.activeWsType;
+        btn.className = active
+          ? 'ws-tab-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white'
+          : 'ws-tab-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-slate-700';
+      });
+    }
+
+    function renderUnifiedLayers() {
+      const container = document.getElementById('unifiedLayersContainer');
+      container.innerHTML = reportData.unifiedLayers.map(layer => {
+        const isOpen = appState.activeUnifiedLayer === layer.id;
+        return `
+          <div data-ul-id="${layer.id}" class="ul-card cursor-pointer rounded-xl border transition-all ${isOpen ? 'bg-blue-50/40 border-blue-300 shadow-sm' : 'bg-[#F8F7F4] border-stone-200 hover:border-stone-300'}">
+            <div class="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-slate-900 text-white text-xs font-mono font-semibold">${layer.code}</span>
+                <span class="text-sm font-bold text-slate-900">${layer.name}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">${layer.sla}</span>
+                <span class="text-xs text-slate-500">${isOpen ? '▲' : '▼'}</span>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="px-4 pb-4 pt-1 border-t border-stone-200/80 text-xs space-y-2 text-slate-700">
+                <div><strong class="text-slate-900">核心技術棧：</strong><span class="font-mono text-[11px]">${layer.stack}</span></div>
+                <div><strong class="text-slate-900">跨 Spoke 契約：</strong>${layer.contract}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.ul-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-ul-id');
+          appState.activeUnifiedLayer = appState.activeUnifiedLayer === id ? '' : id;
+          renderUnifiedLayers();
+        });
+      });
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmapChecklist');
+      let doneCount = 0;
+      container.innerHTML = reportData.roadmap.map((item, idx) => {
+        const checked = !!appState.completedRoadmap[idx];
+        if (checked) doneCount++;
+        return `
+          <label class="flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${checked ? 'bg-emerald-50/40 border-emerald-200' : 'bg-[#F8F7F4] border-stone-200 hover:border-blue-300'}">
+            <input type="checkbox" data-rm-idx="${idx}" ${checked ? 'checked' : ''} class="rm-checkbox mt-1 w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+            <div class="space-y-1">
+              <div class="text-xs sm:text-sm font-bold ${checked ? 'line-through text-slate-500' : 'text-slate-900'}">${item.step}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('roadmapProgressText').textContent = `${doneCount} / ${reportData.roadmap.length} 階段`;
+
+      document.querySelectorAll('.rm-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const idx = Number(cb.getAttribute('data-rm-idx'));
+          appState.completedRoadmap[idx] = cb.checked;
+          renderRoadmap();
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBottlenecks();
+      initVramChart();
+      updateVramChart();
+      initPsuChart();
+      updatePsuChart();
+      renderSpokeAScenarios();
+      renderCropStitch();
+      initGvhmrChart();
+      initLatencyChart();
+      updateLatencySimulator();
+      renderMotionLayers();
+      renderWsSchema();
+      renderUnifiedLayers();
+      renderRoadmap();
+
+      document.getElementById('toggleAllBottlenecksBtn').addEventListener('click', () => {
+        const anyFalse = reportData.bottlenecks.some(b => !appState.bottleneckFlipped[b.id]);
+        reportData.bottlenecks.forEach(b => {
+          appState.bottleneckFlipped[b.id] = anyFalse;
+        });
+        renderBottlenecks();
+      });
+
+      document.querySelectorAll('.vram-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.vramMode = btn.getAttribute('data-vram-mode');
+          updateVramChart();
+        });
+      });
+
+      document.getElementById('psuCappedBtn').addEventListener('click', () => {
+        appState.psuCapped = true;
+        updatePsuChart();
+      });
+      document.getElementById('psuUncappedBtn').addEventListener('click', () => {
+        appState.psuCapped = false;
+        updatePsuChart();
+      });
+
+      document.getElementById('copyPowerCmdBtn').addEventListener('click', () => {
+        copyTextToClipboard(document.getElementById('powerCmdCode').textContent, '三卡功耗限制指令');
+      });
+
+      document.querySelectorAll('.lat-hw-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.latHw = btn.getAttribute('data-lat-hw');
+          updateLatencySimulator();
+        });
+      });
+      document.querySelectorAll('.lat-rvc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.latRvc = btn.getAttribute('data-lat-rvc');
+          updateLatencySimulator();
+        });
+      });
+      document.querySelectorAll('.lat-pct-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.latPct = btn.getAttribute('data-lat-pct');
+          updateLatencySimulator();
+        });
+      });
+
+      document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.activeWsType = btn.getAttribute('data-ws-type');
+          renderWsSchema();
+        });
+      });
+
+      document.getElementById('copyWsBtn').addEventListener('click', () => {
+        copyTextToClipboard(document.getElementById('wsSchemaCode').textContent, 'WebSocket JSON Schema');
+      });
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(l => l.classList.remove('tab-active'));
+          link.classList.add('tab-active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

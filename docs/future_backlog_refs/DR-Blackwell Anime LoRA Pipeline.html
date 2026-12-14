@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Blackwell sm_120 動漫 IP 雙卡工程管線控制台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF9F6;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+  <!-- Chosen Palette: Warm Alabaster (#FAF9F6), Deep Charcoal (#1C1917), Slate Teal (#0F766E) & Muted Terracotta (#B45309) -->
+  <!-- Application Structure Plan: The application is organized into six task-oriented engineering modules rather than mirroring linear report prose: (1) Dual-GPU Heterogeneous Architecture & VRAM Scheduler, (2) 2026 Anime Base Model & LoRA Ecosystem Decision Matrix, (3) Headless Video-to-Dataset & Dual-Track Captioning Pipeline, (4) Blackwell sm_120 Training Recipes, Toolchain Audit & VLM Blind-Test QA, (5) Cross-Modal 2048x2048 Orthogonal Bridge to Spoke B (3D) & Spoke A (Video), and (6) Pre-Flight Safety & Commercial Compliance Checklist. This structure lets an ML/graphics engineer immediately verify hardware limits, select legally compliant models, inspect CLI pipelines, configure sm_120 hyperparameters, and validate downstream 3D/video handoffs interactively. -->
+  <!-- Visualization & Content Choices: (1) Dual-GPU VRAM Budget & Optimization Comparison -> Goal: Compare & Inform -> Horizontal Bar Chart (Chart.js Canvas) with interactive mode toggle (Pipeline Stages vs. Memory Offload Impact) -> Lets users verify 16GB RTX 5080 ceiling vs. 32GB R9700 offload. (2) Anime Base Model Multi-Dimensional Capability -> Goal: Compare -> Interactive Radar Chart + Filterable Cards & LoRA Compatibility Checker (Chart.js Canvas + Vanilla JS) -> Helps balance style fusion, OC consistency, turnaround accuracy, and licensing. (3) Headless 5-Stage Video Pipeline & Dual-Track Captioning -> Goal: Organize & Process -> Interactive HTML/CSS/Tailwind Stepper + Live Tag Dropout Simulator -> Clarifies filtering thresholds and Danbooru vs. VLM caption rules without SVG/Mermaid. (4) Post-Training Epoch DINOv2 & R9700 VLM Blind QA -> Goal: Change & Evaluate -> Dual-Axis Line/Bar Chart (Chart.js Canvas) + Interactive Epoch Inspector -> Demonstrates the 0.85-0.95 DINOv2 sweet spot and weighted VLM scoring. (5) Cross-Modal Bridge & Compliance Checklist -> Goal: Organize & Verify -> Interactive Downstream Spoke Switcher + Stateful Checklist. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-white font-mono font-bold text-sm shadow-sm">5080</span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900">2026 Blackwell <span class="font-mono text-teal-800">sm_120</span> 動漫 IP 雙卡工程管線</h1>
+            <p class="text-xs text-stone-500">RTX 5080 16GB × AMD R9700 32GB 異構調度、LoRA 訓練與跨模態資產工廠</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">CUDA 12.8/13 · SDPA</span>
+          <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-300">gpu-lease 排程</span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">chattr +i 唯讀隔離</span>
+        </div>
+      </div>
+      <nav aria-label="主要功能導覽" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-1 text-xs sm:text-sm font-medium">
+        <a href="#sec-arch" class="nav-link shrink-0 px-3 py-1.5 rounded-md bg-teal-800 text-white transition">01 雙卡架構與顯存</a>
+        <a href="#sec-models" class="nav-link shrink-0 px-3 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 transition">02 基底模型生態</a>
+        <a href="#sec-dataset" class="nav-link shrink-0 px-3 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 transition">03 自動化資料集</a>
+        <a href="#sec-training" class="nav-link shrink-0 px-3 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 transition">04 sm_120 訓練與品管</a>
+        <a href="#sec-bridge" class="nav-link shrink-0 px-3 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 transition">05 3D 與動畫橋接</a>
+        <a href="#sec-safety" class="nav-link shrink-0 px-3 py-1.5 rounded-md text-stone-600 hover:bg-stone-200/70 transition">06 部署安全檢核</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="sec-arch" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Module 01 · Heterogeneous Architecture</span>
+          <span class="text-xs text-stone-500">基準時間：2026 年 12 月</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mb-3">雙卡異構工作站架構與 16GB VRAM 預算調度</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
+          本工作站採用<strong>「視覺計算與語言推理嚴格分離」</strong>的雙卡異構架構：所有擴散模型訓練、SAM 3／ToonOut 視覺擷取、3D 網格重建與影片生成皆受 <code class="px-1.5 py-0.5 bg-stone-100 rounded text-stone-800 text-xs">gpu-lease</code> 排程控管並執行於 <strong>NVIDIA RTX 5080 16GB（Blackwell <code class="text-xs">sm_120</code>）</strong>；而自然語言描述生成（Track B）與訓練後 Epoch 盲測審查則完全卸載至常駐 <code class="px-1.5 py-0.5 bg-stone-100 rounded text-stone-800 text-xs">Qwen3.8-27B</code> Vision API（<code class="text-xs">:8080</code>/<code class="text-xs">:8082</code>）的 <strong>AMD Radeon AI PRO R9700 32GB</strong>，達成對 RTX 5080 的 <strong>0 GB 顯存干擾</strong>，並以 64GB DDR5 RAM 作為 DiT 與 14B 影片模型的 CPU Block Swap 緩衝。
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-teal-800">PRIMARY COMPUTE</span>
+              <span class="text-base" aria-hidden="true">⚡</span>
+            </div>
+            <div class="text-lg font-bold text-stone-900">RTX 5080 · 16GB</div>
+            <div class="text-xs text-stone-500 mt-1">Blackwell <span class="font-mono">sm_120</span> · CUDA 12.8/13</div>
+            <p class="text-xs text-stone-600 mt-2.5 leading-relaxed">強制使用 PyTorch 原生 <span class="font-mono font-semibold text-stone-800">--sdpa</span> 避開 <span class="font-mono">xformers</span> 相容性衝突，所有任務經 <span class="font-mono">gpu-lease</span> 分級排程。</p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-teal-800">VLM OFFLOAD NODE</span>
+              <span class="text-base" aria-hidden="true">🧠</span>
+            </div>
+            <div class="text-lg font-bold text-stone-900">AMD R9700 · 32GB</div>
+            <div class="text-xs text-stone-500 mt-1">常駐 <span class="font-mono">Qwen3.8-27B</span> (<span class="font-mono">:8080/:8082</span>)</div>
+            <p class="text-xs text-stone-600 mt-2.5 leading-relaxed">規劃佔用約 <span class="font-mono font-semibold text-stone-800">22.6 GB</span> VRAM，包辦 Track B 自然語言打標與 VLM 盲測品管，零搶佔 5080 顯存。</p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-teal-800">HOST & SWAP BUFFER</span>
+              <span class="text-base" aria-hidden="true">🔄</span>
+            </div>
+            <div class="text-lg font-bold text-stone-900">9950X + 64GB DDR5</div>
+            <div class="text-xs text-stone-500 mt-1">H2D-Only Block Swap 緩衝池</div>
+            <p class="text-xs text-stone-600 mt-2.5 leading-relaxed">支撐 <span class="font-mono">musubi-tuner</span> 45-block swap、3-bit ARA 量化卸載與 <span class="font-mono">Wan2.2-14B</span> 25 blocks 交換，須預留充足分頁檔。</p>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF9F6] border border-amber-200/80 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-amber-800">IMMUTABLE VAULT</span>
+              <span class="text-base" aria-hidden="true">🛡️</span>
+            </div>
+            <div class="text-lg font-bold text-stone-900">/mnt/c/ai_models/</div>
+            <div class="text-xs text-stone-500 mt-1"><span class="font-mono">chattr +i</span> 不可變權重倉儲</div>
+            <p class="text-xs text-stone-600 mt-2.5 leading-relaxed">嚴禁寫入保護目錄；新訓 LoRA 輸出至隔離專案路徑，經審查後以 <span class="font-mono">chmod 444</span> 唯讀軟連結掛載。</p>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-200 pt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">全管線階段 VRAM 預算與最佳化效益圖表</h3>
+              <p class="text-xs text-stone-500">切換視角以檢視「各階段雙卡峰值預算」或「記憶體最佳化策略對比」（虛線標示 RTX 5080 16GB 實體上限）</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-stone-100 p-1 border border-stone-200 self-start">
+              <button type="button" id="btn-vram-stages" class="vram-mode-btn px-3 py-1.5 rounded-md text-xs font-medium bg-white text-teal-900 shadow-sm transition">全管線階段 VRAM 預算</button>
+              <button type="button" id="btn-vram-opt" class="vram-mode-btn px-3 py-1.5 rounded-md text-xs font-medium text-stone-600 hover:text-stone-900 transition">最佳化前後顯存對比</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+            <div class="lg:col-span-2">
+              <div class="chart-container">
+                <canvas id="vramChart"></canvas>
+              </div>
+            </div>
+            <div id="vram-insight-box" class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-5 space-y-3">
+              <div class="text-xs font-mono font-semibold text-teal-800">工程調度關鍵判讀</div>
+              <h4 class="text-sm font-bold text-stone-900">雙卡分流消除 16GB OOM 瓶頸</h4>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                在 16GB 單卡環境下，若同時載入 VLM 與擴散模型必定發生顯存溢位。透過將 <span class="font-mono">Qwen3.8-27B</span> 常駐於 R9700 32GB（22.6 GB），RTX 5080 得以完整保留 16GB 空間給視覺計算。
+              </p>
+              <ul class="text-xs text-stone-600 space-y-1.5 border-t border-stone-200 pt-3">
+                <li>• <strong>最高峰負載</strong>：<span class="font-mono">Wan2.2-Animate-14B</span>（14.5–15.5 GB）與 <span class="font-mono">Z-Image-Turbo</span> 訓練（12–15.5 GB），須搭配 CPU Block Swap。</li>
+                <li>• <strong>官方硬門檻</strong>：<span class="font-mono">SkinTokens</span> 自動綁骨明定需 <strong>≥14 GB VRAM</strong> 且鎖定 <span class="font-mono">torch==2.7.0+cu128</span>。</li>
+                <li>• <strong>實測基準標註</strong>：<span class="font-mono">Qwen-Image 2.1</span> 推論峰值 13.9 GB 採自社群 16GB RTX 5070 Ti 實測，其餘訓練數據為針對 RTX 5080 校準之目標預算。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-models" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Module 02 · Base Models & LoRA Ecosystem</span>
+          <span class="text-xs text-stone-500">SDXL UNet 與 DiT 雙軌選型</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mb-3">2026 年底動漫基底模型比較與授權邊界矩陣</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
+          2026 年底的動漫模型已分化為 <strong>SDXL UNet 標籤解耦生態</strong>（如 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">Illustrious XL v2.0 STABLE</code>）與 <strong>DiT 多參考圖空間推理生態</strong>（如 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">FLUX 3 Image Klein</code>、<code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">Qwen-Image 2.1</code>）。導入前必須嚴格區隔商業合規邊界：<code class="text-xs bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded border border-amber-200">NoobAI-XL</code> 與 <code class="text-xs bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded border border-amber-200">Qwen-Image 2.1</code> 皆嚴限非商業研究，商業產線應建立於 <code class="text-xs bg-teal-50 text-teal-900 px-1.5 py-0.5 rounded border border-teal-200">Illustrious XL v2.0</code>、<code class="text-xs bg-teal-50 text-teal-900 px-1.5 py-0.5 rounded border border-teal-200">FLUX.2 [klein] 4B</code> 或 <code class="text-xs bg-teal-50 text-teal-900 px-1.5 py-0.5 rounded border border-teal-200">Z-Image</code> 之上。
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-stone-200">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-stone-700 mr-1">授權篩選：</span>
+            <button type="button" data-lic="all" class="lic-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-800 text-white transition">全部模型 (7)</button>
+            <button type="button" data-lic="commercial" class="lic-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">商業專案可用</button>
+            <button type="button" data-lic="nc" class="lic-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">僅限非商業研究 (NC)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-stone-700 mr-1">架構篩選：</span>
+            <button type="button" data-arch="all" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-800 text-white transition">全部架構</button>
+            <button type="button" data-arch="SDXL" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">SDXL UNet</button>
+            <button type="button" data-arch="DiT" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">DiT 新世代</button>
+          </div>
+        </div>
+
+        <div id="model-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-stone-200">
+          <div class="lg:col-span-7 bg-[#FAF9F6] rounded-xl border border-stone-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">多維度能力雷達對比</h3>
+                <p class="text-xs text-stone-500">點擊下方標籤切換雷達圖比較組合（最多同時顯示 3 款模型）</p>
+              </div>
+            </div>
+            <div id="radar-selector" class="flex flex-wrap gap-1.5 mb-3"></div>
+            <div class="chart-container">
+              <canvas id="modelRadarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF9F6] rounded-xl border border-stone-200 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-mono font-semibold text-teal-800">INTERACTIVE COMPATIBILITY CHECKER</span>
+              <h3 class="text-base font-bold text-stone-900 mt-1 mb-2">LoRA 生態跨版本相容性與排程器檢核器</h3>
+              <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+                不同動漫基底模型之間的 LoRA 權重與推論採樣器存在嚴格相容邊界，混用將導致畫面灰白、溢色或張量維度錯誤。請選擇目標底座與 LoRA 來源進行即時檢測：
+              </p>
+
+              <div class="space-y-3">
+                <div>
+                  <label for="compat-base" class="block text-xs font-semibold text-stone-700 mb-1">1. 選擇推論基底模型</label>
+                  <select id="compat-base" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-800 focus:outline-none focus:border-teal-700">
+                    <option value="illustrious">Illustrious XL v2.0 STABLE (SDXL eps)</option>
+                    <option value="noobai_vpred">NoobAI-XL v-prediction (SDXL v-pred)</option>
+                    <option value="pony_v6">Pony Diffusion XL V6 (SDXL score_*)</option>
+                    <option value="pony_v7">Pony V7 Base (AuraFlow 7B DiT)</option>
+                    <option value="flux2_klein">FLUX.2 [klein] 4B/9B / FLUX 3 Klein</option>
+                    <option value="qwen_21">Qwen-Image 2.1 (7B Single-Stream DiT)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="compat-lora" class="block text-xs font-semibold text-stone-700 mb-1">2. 選擇欲掛載之 LoRA 權重來源</label>
+                  <select id="compat-lora" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-800 focus:outline-none focus:border-teal-700">
+                    <option value="illustrious_lora">Illustrious / NoobAI eps 訓練之 LoRA</option>
+                    <option value="noobai_vpred_lora">NoobAI v-parameterization 專用 LoRA</option>
+                    <option value="pony_v6_lora">Pony V6 XL 社群 / 角色 LoRA</option>
+                    <option value="flux2_lora">FLUX.2 [klein] musubi-tuner LoRA</option>
+                    <option value="qwen21_lora">Qwen-Image 2.1 專屬預設 LoRA</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="compat-result" class="mt-4 rounded-xl border p-4 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-dataset" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Module 03 · Headless Dataset Pipeline</span>
+          <span class="text-xs text-stone-500">無介面 CLI 影音拆解與雙軌標註</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mb-3">自動化原始動漫影音轉多模態資料集管線</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
+          針對電視動畫「一拍三」有限動畫節奏所造成的重複影格、動態塗抹幀（Smear Frames）與硬體內嵌字幕，工作站透過純命令列（Headless CLI）五階段管線將原始 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">.mkv</code>/<code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">.mp4</code> 轉化為潔淨資產，並依據目標架構自動分流至 <strong>Track A（WD14 Danbooru 標籤）</strong>與 <strong>Track B（R9700 Qwen3.8-27B 自然語言描述）</strong>。點擊下方各階段節點以檢視過濾門檻與實測指標：
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 mb-6" id="pipeline-steps-container">
+          <button type="button" data-step="0" class="pipe-step-btn text-left rounded-xl border-2 border-teal-700 bg-teal-50/60 p-3.5 transition">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-teal-800 mb-1">
+              <span>STAGE 01</span>
+              <span>CPU 9950X</span>
+            </div>
+            <div class="text-sm font-bold text-stone-900">PySceneDetect 鏡頭切割</div>
+            <div class="text-xs text-stone-500 mt-1">Cut threshold -t 27.0</div>
+          </button>
+
+          <button type="button" data-step="1" class="pipe-step-btn text-left rounded-xl border border-stone-200 bg-[#FAF9F6] hover:border-stone-300 p-3.5 transition">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-stone-600 mb-1">
+              <span>STAGE 02</span>
+              <span>5080 BATCH</span>
+            </div>
+            <div class="text-sm font-bold text-stone-900">模糊字幕與感知去重</div>
+            <div class="text-xs text-stone-500 mt-1">pHash + DINOv2 過濾</div>
+          </button>
+
+          <button type="button" data-step="2" class="pipe-step-btn text-left rounded-xl border border-stone-200 bg-[#FAF9F6] hover:border-stone-300 p-3.5 transition">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-stone-600 mb-1">
+              <span>STAGE 03</span>
+              <span>5080 BATCH</span>
+            </div>
+            <div class="text-sm font-bold text-stone-900">SAM 3 與 ToonOut 去背</div>
+            <div class="text-xs text-stone-500 mt-1">99.5% 動漫邊緣準確率</div>
+          </button>
+
+          <button type="button" data-step="3" class="pipe-step-btn text-left rounded-xl border border-stone-200 bg-[#FAF9F6] hover:border-stone-300 p-3.5 transition">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-stone-600 mb-1">
+              <span>STAGE 04</span>
+              <span>NVMe I/O</span>
+            </div>
+            <div class="text-sm font-bold text-stone-900">多尺度長寬比分桶</div>
+            <div class="text-xs text-stone-500 mt-1">64px (SDXL) / 32px (DiT)</div>
+          </button>
+
+          <button type="button" data-step="4" class="pipe-step-btn text-left rounded-xl border border-stone-200 bg-[#FAF9F6] hover:border-stone-300 p-3.5 transition">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-teal-800 mb-1">
+              <span>STAGE 05</span>
+              <span>R9700 32GB</span>
+            </div>
+            <div class="text-sm font-bold text-stone-900">Track A/B 雙軌打標</div>
+            <div class="text-xs text-stone-500 mt-1">.txt 標籤 + .caption 長句</div>
+          </button>
+        </div>
+
+        <div id="pipeline-step-detail" class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-5 mb-8"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 rounded-xl bg-[#FAF9F6] border border-stone-200 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono font-semibold text-teal-800">DUAL-TRACK CAPTIONING SIMULATOR</span>
+                <h3 class="text-base font-bold text-stone-900">雙軌打標語言與特徵 Tag Dropout 模擬器</h3>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer bg-white px-2.5 py-1.5 rounded-lg border border-stone-200">
+                <input type="checkbox" id="toggle-dropout" checked class="rounded text-teal-700 focus:ring-teal-700" />
+                <span>模擬角色特徵 15% Dropout</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-track="illustrious" class="track-sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-800 text-white transition">Track A：Illustrious / NoobAI</button>
+              <button type="button" data-track="pony" class="track-sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">Track A：Pony V6 專有前綴</button>
+              <button type="button" data-track="vlm" class="track-sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">Track B：R9700 Qwen3.8-27B</button>
+            </div>
+
+            <div id="caption-sim-output" class="rounded-lg bg-stone-900 text-stone-100 p-4 font-mono text-xs leading-relaxed"></div>
+            <p id="caption-sim-note" class="text-xs text-stone-600 leading-relaxed"></p>
+          </div>
+
+          <div class="lg:col-span-6 rounded-xl bg-stone-900 text-stone-100 p-5 border border-stone-800">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-semibold text-teal-400">HEADLESS CLI PIPELINE SCRIPT</span>
+                <span class="text-[11px] font-mono text-stone-400">extract_and_caption.sh</span>
+              </div>
+              <button type="button" id="copy-dataset-cli" class="px-2.5 py-1 rounded bg-stone-800 hover:bg-stone-700 text-xs font-mono text-stone-200 border border-stone-700 transition">複製腳本</button>
+            </div>
+            <pre id="dataset-cli-code" class="text-[11px] leading-relaxed overflow-x-auto max-h-72 text-stone-200"><code>#!/usr/bin/env bash
+set -euo pipefail
+
+INPUT_VIDEO="$1"; WORK_DIR="$2"; CHAR_QUERY="$3"; TRIGGER_WORD="$4"
+TARGET_ECOSYSTEM="${5:-illustrious}"
+
+# 1. PySceneDetect 鏡頭邊界切割 (-t 27.0)
+scenedetect -i "$INPUT_VIDEO" detect-content -t 27.0 \
+  save-images --output "${WORK_DIR}/00_scene_frames" --num-images 3
+
+# 2. Laplacian (<100.0) 模糊剔除 + 底部 15% 硬字幕 Canny 裁切 + pHash/DINOv2 去重
+gpu-lease run --priority BATCH --vram 4G -- \
+  python3 ./scripts/dedup_blur_sub_filter.py \
+    --input_dir "${WORK_DIR}/00_scene_frames" \
+    --output_dir "${WORK_DIR}/01_dedup_clean" \
+    --laplacian_min 100.0 --phash_dist 4 --dino_sim_max 0.90
+
+# 3. SAM 3 開放式語彙追蹤 + BiRefNet-ToonOut (MIT) 動漫去背 + 64px 分桶
+gpu-lease run --priority BATCH --vram 10G -- \
+  python3 ./scripts/extract_sam3_toonout.py \
+    --input_dir "${WORK_DIR}/01_dedup_clean" \
+    --output_dir "${WORK_DIR}/02_toonout_rgba" \
+    --text_prompt "$CHAR_QUERY" --toonout_repo "joelseytre/toonout" --bucket_align 64
+
+# 4. Track A (WD14) + Track B (R9700 Qwen3.8-27B :8080, 0GB 5080 佔用)
+python3 ./scripts/wd14_policy_tagger.py --image_dir "${WORK_DIR}/02_toonout_rgba" \
+  --trigger_word "$TRIGGER_WORD" --target_ecosystem "$TARGET_ECOSYSTEM" --char_dropout_rate 0.15
+python3 ./scripts/r9700_vlm_captioner.py --endpoint "http://127.0.0.1:8080/v1/chat/completions" \
+  --image_dir "${WORK_DIR}/02_toonout_rgba" --trigger_word "$TRIGGER_WORD"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-training" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Module 04 · sm_120 Training & VLM QA</span>
+          <span class="text-xs text-stone-500">分離訓練策略與自動化盲測</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mb-3">Blackwell <span class="font-mono">sm_120</span> 訓練超參數配方與 R9700 VLM 盲測品管</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
+          為徹底根除畫風溢色（Style Bleed），原創角色 LoRA 與融合畫風 LoRA 必須<strong>分開訓練、推論期疊加</strong>（例如角色 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">0.8</code> + 畫風 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">0.55</code>）。在 RTX 5080 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">sm_120</code> 上全面採用 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">--sdpa</code> 取代在 Windows Blackwell 上與 PyTorch 2.8 衝突的 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">xformers</code>，並善用 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">musubi-tuner</code> 的 <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">--block_swap_h2d_only</code>（省去多餘 D2H 回寫，官方實測交換 40 blocks 可提速約 25%）將 16GB 顯存壓入安全區間。
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-5" id="recipe-tabs">
+          <button type="button" data-recipe="A" class="recipe-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-800 text-white shadow-sm transition">配方 A：Illustrious v2.0 原創角色</button>
+          <button type="button" data-recipe="B" class="recipe-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">配方 B：NoobAI v-pred 多風格融合</button>
+          <button type="button" data-recipe="C" class="recipe-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">配方 C：FLUX.2 [klein] H2D Block Swap</button>
+          <button type="button" data-recipe="D" class="recipe-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">配方 D：Z-Image-Turbo / Qwen 2.1</button>
+        </div>
+
+        <div id="recipe-detail-panel" class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-5 mb-8"></div>
+
+        <div class="mb-8">
+          <h3 class="text-base font-bold text-stone-900 mb-3">16GB Blackwell <span class="font-mono">sm_120</span> 五大訓練與輔助工具鏈稽核</h3>
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 text-stone-700 font-semibold">
+                <tr>
+                  <th class="px-4 py-3 text-left">工具鏈名稱</th>
+                  <th class="px-4 py-3 text-left">支援基底架構</th>
+                  <th class="px-4 py-3 text-left">16GB Blackwell <span class="font-mono">sm_120</span> 適配與關鍵技術限制</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white text-stone-600">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-stone-900">kohya_ss / sd-scripts</td>
+                  <td class="px-4 py-3">SDXL、Illustrious、NoobAI、Pony V6、FLUX.1、Lumina</td>
+                  <td class="px-4 py-3">SDXL 標籤生態主力；完整支援 NoobAI <span class="font-mono">--v_parameterization</span> 與 H2D-only Block Swap；<strong>不再納入 FLUX.2/3、Qwen-Image 與 Z-Image</strong>。</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-stone-900">musubi-tuner</td>
+                  <td class="px-4 py-3">FLUX.2 [dev/klein]、Qwen-Image (含 2.1)、Z-Image、Wan 2.2</td>
+                  <td class="px-4 py-3">專為 12–16GB DiT 設計；<span class="font-mono">--block_swap_h2d_only</span> 加速約 25%（~14s→~11s）；全微調配 block swap 須用 <span class="font-mono">Adafactor + --fused_backward_pass</span>。</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-stone-900">ai-toolkit (Ostris)</td>
+                  <td class="px-4 py-3">FLUX.1/2、Z-Image / Turbo、Qwen-Image / Edit、SDXL</td>
+                  <td class="px-4 py-3">新 DiT 首發最快；支援 DOP 防遺忘與 3-bit ARA + RAMTorch（可壓至 ~8–9 GB VRAM，但耗 60GB+ RAM）；Windows QFloat8 須防分頁檔不足引發 <span class="font-mono">c10.dll</span> 錯誤。</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-stone-900">OneTrainer</td>
+                  <td class="px-4 py-3">SD1.5、SDXL、Pony V6、Illustrious</td>
+                  <td class="px-4 py-3">提供模組化 GUI/CLI，對 LoKr、DoRA 與遮罩損失（Masked Loss）支援良好；目前缺乏獨立 <span class="font-mono">sm_120</span> 吞吐量基準。</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-stone-900">LoRA-Dataset-Coach</td>
+                  <td class="px-4 py-3">跨架構資料集前處理檢驗</td>
+                  <td class="px-4 py-3">純 CPU/輕量分析，用於檢視長寬比分桶平衡度與標籤頻率分佈，不執行 GPU 訓練。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-200 pt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-mono font-semibold text-teal-800">AUTOMATED POST-TRAINING QA</span>
+              <h3 class="text-base font-bold text-stone-900">自動化 Epoch 篩選與 R9700 VLM 盲測評分模擬</h3>
+              <p class="text-xs text-stone-500">結合 DINOv2 經驗甜區（0.85–0.95）與 R9700 Qwen3.8-27B 盲測加權公式自動晉升最佳權重</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="epoch-slider" class="text-xs font-semibold text-stone-700">檢視檢查點：</label>
+              <select id="epoch-slider" class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-mono font-semibold text-teal-900">
+                <option value="0">Epoch 02 (欠擬合初期)</option>
+                <option value="1">Epoch 04 (特徵成形)</option>
+                <option value="2">Epoch 06 (穩定收斂)</option>
+                <option value="3" selected>Epoch 08 (最佳冠軍權重 ★)</option>
+                <option value="4">Epoch 10 (輕微畫風溢色)</option>
+                <option value="5">Epoch 12 (嚴重過擬合複寫)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <div class="chart-container">
+                <canvas id="epochQaChart"></canvas>
+              </div>
+            </div>
+            <div id="epoch-qa-card" class="lg:col-span-5 rounded-xl bg-[#FAF9F6] border border-stone-200 p-5 space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-bridge" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Module 05 · Cross-Modal Bridge</span>
+          <span class="text-xs text-stone-500">2048×2048 正交設定板銜接 3D 與動畫</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mb-3">跨模態橋接：<span class="font-mono">2048×2048</span> 正交四視圖對接 3D 與影片管線</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
+          下游 3D 與動畫管線成敗取決於上游 2D 參考板是否具備<strong>無透視變形、無方向性地面陰影、嚴格接地線對齊</strong>的幾何規範。工作站先以 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">Illustrious XL v2.0</code> 搭配 OpenPose／Lineart ControlNet 生成 45 度 A-Pose 四視圖，必要時交由 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">flux3-image-klein</code>（或非商用內部測試下的 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">qwen_image</code> 2.1）進行多參考圖局部一致化修補，經 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">BiRefNet-ToonOut</code> 去背與頭頂 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">Y_min</code>／腳底 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">Y_max</code> 基準線對齊後組裝為 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">2048×2048</code> 設定板（並額外產出 <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">3/4</code> 斜側面全身圖供單圖 3D 模型使用）。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+            <div class="text-xs font-mono font-bold text-teal-800 mb-1">STEP 1 · SDXL ORTHOGRAPHIC</div>
+            <h3 class="text-sm font-bold text-stone-900">A-Pose 中性四視圖生成</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">雙臂外展約 45 度利於腋下網格分割；負面詞排除 <span class="font-mono">drop shadow, perspective tilt, looking back</span>。</p>
+          </div>
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+            <div class="text-xs font-mono font-bold text-teal-800 mb-1">STEP 2 · DiT MULTI-REF FIX</div>
+            <h3 class="text-sm font-bold text-stone-900">FLUX 3 Klein / Qwen 2.1 修補</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">鎖定正面結構圖，透過多參考圖編輯重繪背面髮飾與側面衣領，確保跨視角服飾零矛盾。</p>
+          </div>
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4">
+            <div class="text-xs font-mono font-bold text-teal-800 mb-1">STEP 3 · Y_MIN / Y_MAX ALIGN</div>
+            <h3 class="text-sm font-bold text-stone-900">2048² 基準線對齊與 3/4 補幀</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">ToonOut 抽離 Alpha 後依頭頂與腳底座標等比歸一化，輸出 4 張 <span class="font-mono">1024²</span> 透明圖與 1 張 <span class="font-mono">3/4</span> 斜側圖。</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" id="btn-spoke-b" class="spoke-btn px-4 py-2 rounded-xl text-xs font-semibold bg-teal-800 text-white shadow-sm transition">🧊 Spoke B：3D 資產工廠與 SkinTokens 自動綁骨</button>
+          <button type="button" id="btn-spoke-a" class="spoke-btn px-4 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">🎬 Spoke A：MiniMax H3 Ref2VA 與 Wan 2.2 動畫管線</button>
+        </div>
+
+        <div id="spoke-detail-panel" class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-5"></div>
+      </div>
+    </section>
+
+    <section id="sec-safety" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-amber-800 font-semibold">Module 06 · Governance & Safety</span>
+          <span id="checklist-badge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">完成進度：0 / 4 項</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mb-3">工作站安全部署與商業合規檢核清單</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
+          在啟動任何批次訓練或跨模態生成作業前，請逐項確認下列四項不可變倉儲隔離、Blackwell <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">sm_120</code> 核心旗標、資源排程與授權合規標記檢核：
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="safety-checklist-grid">
+          <label class="safety-item flex items-start gap-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 cursor-pointer hover:border-teal-700 transition">
+            <input type="checkbox" class="safety-chk mt-1 h-4 w-4 rounded text-teal-800 focus:ring-teal-700" />
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-stone-900">1. 不可變模型倉儲與唯讀隔離檢核</div>
+              <p class="text-xs text-stone-600 leading-relaxed">確認輸出目錄位於獨立專案路徑（如 <span class="font-mono">/mnt/c/ai_projects/lora-out/</span>），嚴禁寫入 <span class="font-mono">chattr +i</span> 保護之 <span class="font-mono">/mnt/c/ai_models/</span>，勝出權重須先設 <span class="font-mono">chmod 444</span> 再軟連結掛載。</p>
+            </div>
+          </label>
+
+          <label class="safety-item flex items-start gap-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 cursor-pointer hover:border-teal-700 transition">
+            <input type="checkbox" class="safety-chk mt-1 h-4 w-4 rounded text-teal-800 focus:ring-teal-700" />
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-stone-900">2. Blackwell <span class="font-mono">sm_120</span> 環境與 <span class="font-mono">--sdpa</span> 檢核</div>
+              <p class="text-xs text-stone-600 leading-relaxed">確認 PyTorch 2.7/2.8 支援 <span class="font-mono">sm_120</span>（CUDA 12.8/13），並檢查所有 <span class="font-mono">sd-scripts</span> 與 <span class="font-mono">musubi-tuner</span> 指令皆已掛入 <span class="font-mono">--sdpa</span> 避開 Windows <span class="font-mono">xformers</span> 衝突。</p>
+            </div>
+          </label>
+
+          <label class="safety-item flex items-start gap-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 cursor-pointer hover:border-teal-700 transition">
+            <input type="checkbox" class="safety-chk mt-1 h-4 w-4 rounded text-teal-800 focus:ring-teal-700" />
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-stone-900">3. <span class="font-mono">gpu-lease</span> 排程與分頁檔緩衝檢核</div>
+              <p class="text-xs text-stone-600 leading-relaxed">確保所有 RTX 5080 任務納入 <span class="font-mono">gpu-lease run</span> 管制；執行 <span class="font-mono">QFloat8</span> 量化或 45-block swap 前確認 64GB DDR5 餘裕與 Windows 分頁檔容量，防範 <span class="font-mono">c10.dll</span> 錯誤。</p>
+            </div>
+          </label>
+
+          <label class="safety-item flex items-start gap-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 cursor-pointer hover:border-teal-700 transition">
+            <input type="checkbox" class="safety-chk mt-1 h-4 w-4 rounded text-teal-800 focus:ring-teal-700" />
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-stone-900">4. 授權合規資料夾標記檢核</div>
+              <p class="text-xs text-stone-600 leading-relaxed">凡基於 <span class="font-mono">NoobAI-XL</span> 或 <span class="font-mono">Qwen-Image 2.1</span> 衍生之權重與透明素材，一律標註 <span class="font-mono font-semibold text-amber-800">[NC-RESEARCH-ONLY]</span>，與可商用之 <span class="font-mono">Illustrious v2.0</span>、<span class="font-mono">FLUX.2 Klein 4B</span>、<span class="font-mono">Z-Image</span> 資產嚴格隔離。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <div>2026 年底 RTX 5080 16GB (Blackwell sm_120) × AMD R9700 32GB 動漫 IP 自動化工程管線交互式儀表板</div>
+      <div class="font-mono">Single-File SPA · Canvas Visualization · Zero SVG/Mermaid</div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(str, maxLen = 16) {
+      if (!str || str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach((word) => {
+        if ((current + (current ? ' ' : '') + word).length <= maxLen) {
+          current += (current ? ' ' : '') + word;
+        } else {
+          if (current) lines.push(current);
+          if (word.length > maxLen) {
+            for (let i = 0; i < word.length; i += maxLen) {
+              lines.push(word.slice(i, i + maxLen));
+            }
+            current = '';
+          } else {
+            current = word;
+          }
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const vramCtx = document.getElementById('vramChart').getContext('2d');
+    const vramDataStages = {
+      labels: [
+        '資料集去重與 ToonOut 去背 (5080)',
+        'Track B 打標與 VLM 盲測 (R9700)',
+        'Illustrious / NoobAI LoRA 訓練 (5080)',
+        'FLUX.2 / Qwen 2.1 LoRA 訓練 (5080)',
+        'Qwen-Image 2.1 1024² 推論 (16GB實測)',
+        'FLUX 3 Image Klein FP8 推論 (5080)',
+        'Spoke B 3D 與 SkinTokens 綁骨 (5080)',
+        'Spoke A Wan2.2-Animate-14B (5080)'
+      ].map((l) => wrapLabel(l, 16)),
+      datasets: [
+        {
+          label: 'RTX 5080 16GB 峰值 / 目標預算 (GB)',
+          data: [10.0, 0, 13.0, 15.0, 13.9, 11.0, 14.5, 15.5],
+          backgroundColor: '#0F766E',
+          borderRadius: 6
+        },
+        {
+          label: 'AMD R9700 32GB 常駐負載 (GB)',
+          data: [0, 22.6, 0, 0, 0, 0, 0, 0],
+          backgroundColor: '#B45309',
+          borderRadius: 6
+        }
+      ]
+    };
+
+    const vramDataOpt = {
+      labels: [
+        'Qwen-Image-Edit 20B (標準 vs 3-bit ARA)',
+        'Qwen-Image 2.1 訓練 (無交換 vs 45-Block Swap)',
+        'Z-Image 6B 推論 (4090 BF16 vs 16GB FP8卸載)',
+        'FLUX 3 Klein 推論 (全精度 vs GGUF Q4卸載)',
+        'Wan2.2-Animate-14B (原生 vs 25-Block Swap)'
+      ].map((l) => wrapLabel(l, 16)),
+      datasets: [
+        {
+          label: '未最佳化 / 高精度原始需求 (GB)',
+          data: [28.0, 26.0, 22.3, 18.0, 28.0],
+          backgroundColor: '#D6D3D1',
+          borderRadius: 6
+        },
+        {
+          label: '16GB 最佳化後目標預算 / 實測 (GB)',
+          data: [9.0, 12.0, 13.5, 5.6, 15.0],
+          backgroundColor: '#0F766E',
+          borderRadius: 6
+        }
+      ]
+    };
+
+    let vramChart = new Chart(vramCtx, {
+      type: 'bar',
+      data: vramDataStages,
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { size: 11 }, color: '#44403C' }
+          },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return `${ctx.dataset.label}: ${ctx.parsed.x} GB`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            max: 25,
+            grid: { color: '#E7E5E4' },
+            ticks: {
+              color: '#57534E',
+              font: { size: 11 },
+              callback: (v) => v + ' GB'
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    document.getElementById('btn-vram-stages').addEventListener('click', function () {
+      document.querySelectorAll('.vram-mode-btn').forEach((b) => {
+        b.classList.remove('bg-white', 'text-teal-900', 'shadow-sm');
+        b.classList.add('text-stone-600');
+      });
+      this.classList.add('bg-white', 'text-teal-900', 'shadow-sm');
+      this.classList.remove('text-stone-600');
+      vramChart.data = vramDataStages;
+      vramChart.options.scales.x.max = 25;
+      vramChart.update();
+    });
+
+    document.getElementById('btn-vram-opt').addEventListener('click', function () {
+      document.querySelectorAll('.vram-mode-btn').forEach((b) => {
+        b.classList.remove('bg-white', 'text-teal-900', 'shadow-sm');
+        b.classList.add('text-stone-600');
+      });
+      this.classList.add('bg-white', 'text-teal-900', 'shadow-sm');
+      this.classList.remove('text-stone-600');
+      vramChart.data = vramDataOpt;
+      vramChart.options.scales.x.max = 32;
+      vramChart.update();
+    });
+
+    const modelsData = [
+      {
+        id: 'illustrious',
+        name: 'Illustrious XL v2.0 STABLE',
+        arch: 'SDXL',
+        licType: 'commercial',
+        licLabel: 'OpenRAIL-M (v2.0 可商用)',
+        vram: '推論 6.5–9.2 GB / 訓練 9.5–12.0 GB',
+        syntax: 'Danbooru Tags + 50% 自然語言',
+        summary: '中立畫風解耦最佳，多組 Style LoRA 疊加不互相搶色，是商業動漫 IP 訓練主力底座。',
+        scores: [9.5, 8.8, 8.5, 9.6, 9.4],
+        color: '#0F766E'
+      },
+      {
+        id: 'noobai',
+        name: 'NoobAI-XL (eps / v-pred)',
+        arch: 'SDXL',
+        licType: 'nc',
+        licLabel: '僅限個人非商業研究 (NC)',
+        vram: '本體 6.46 GB / 訓練 11.0–13.0 GB',
+        syntax: 'Danbooru2024 + e621 (1,300萬圖)',
+        summary: 'v-pred 分支光影對比極強；推論必須固定 Euler/DDIM（禁用 Karras），訓練須開 v_parameterization。',
+        scores: [9.2, 8.7, 8.4, 8.8, 9.0],
+        color: '#B45309'
+      },
+      {
+        id: 'pony_v6',
+        name: 'Pony Diffusion XL V6',
+        arch: 'SDXL',
+        licType: 'nc',
+        licLabel: '具非商業與託管限制',
+        vram: '檔 6.9 GB / 訓練 ~11.8 GB',
+        syntax: 'score_9 / source_* / rating_* 前綴',
+        summary: '動態肢體張力極強，但內建畫風磁吸效應重、背面視角易轉頭，且與 Illustrious LoRA 不相容。',
+        scores: [6.8, 9.0, 7.2, 7.5, 9.1],
+        color: '#78716C'
+      },
+      {
+        id: 'pony_v7',
+        name: 'Pony V7 Base (AuraFlow 7B)',
+        arch: 'DiT',
+        licType: 'commercial',
+        licLabel: 'Pony License (年營收 <$1M 可商用)',
+        vram: '原始 22+ GB (須 GGUF 4/8-bit 推論)',
+        syntax: '自然語言混合提示詞 (舊 4-ch VAE)',
+        summary: '捨棄 SDXL 轉向 7B AuraFlow，完全不相容 V6 LoRA；舊版 VAE 易損臉部小細節，禁止推理 API 與專業影視。',
+        scores: [8.4, 8.3, 8.0, 5.5, 6.2],
+        color: '#A16207'
+      },
+      {
+        id: 'flux3_klein',
+        name: 'FLUX 3 Image Klein (5.6B)',
+        arch: 'DiT',
+        licType: 'commercial',
+        licLabel: 'Kommunity v1.0 (年營收 <$5M 可商用)',
+        vram: 'FP8 預算 7.5–11.0 GB (GGUF Q4 5.6GB)',
+        syntax: '自然語言 + 最多 10 參考圖 + BBox 0–1000',
+        summary: '多參考圖跨場景與服飾一致性極強，支援 0–1000 畫布座標版面引導；編輯模式偶有偏紅，訓練待驗證。',
+        scores: [8.7, 9.5, 9.3, 6.8, 8.0],
+        color: '#0369A1'
+      },
+      {
+        id: 'qwen_21',
+        name: 'Qwen-Image 2.1 (Base / Turbo)',
+        arch: 'DiT',
+        licType: 'nc',
+        licLabel: 'Qwen Research License (僅限研究)',
+        vram: '16GB 5070 Ti 實測峰值 ~13.9 GB',
+        syntax: '7B DiT + Qwen3-VL-8B + 64-ch RGBA VAE',
+        summary: '生成編輯一體、支援最多 10 參考圖與原生 RGBA 透明圖層直出；單純編輯偶有輕微偏移，配一致性 LoRA 極穩。',
+        scores: [8.8, 9.4, 9.5, 7.6, 7.2],
+        color: '#6D28D9'
+      },
+      {
+        id: 'z_image',
+        name: 'Z-Image / Z-Image-Turbo (6B)',
+        arch: 'DiT',
+        licType: 'commercial',
+        licLabel: 'Apache 2.0 (完全開放商用)',
+        vram: '4090 BF16 22.3 GB (16GB 須 FP8/卸載)',
+        syntax: '6B S3-DiT + Qwen3-4B (Turbo 8-step)',
+        summary: '雙語文字渲染優異，但原生寫實偏重，純 2D 動漫須掛自訓 Style LoRA；Turbo 訓練必掛 adapterV2。',
+        scores: [7.6, 8.2, 8.1, 7.8, 7.0],
+        color: '#15803D'
+      }
+    ];
+
+    let activeLicFilter = 'all';
+    let activeArchFilter = 'all';
+    let selectedRadarIds = ['illustrious', 'flux3_klein', 'qwen_21'];
+
+    function renderModelCards() {
+      const grid = document.getElementById('model-cards-grid');
+      const filtered = modelsData.filter((m) => {
+        const licOk = activeLicFilter === 'all' || m.licType === activeLicFilter;
+        const archOk = activeArchFilter === 'all' || m.arch === activeArchFilter;
+        return licOk && archOk;
+      });
+
+      grid.innerHTML = filtered.map((m) => {
+        const badgeClass = m.licType === 'commercial'
+          ? 'bg-teal-50 text-teal-800 border-teal-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+        return `
+          <div class="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 flex flex-col justify-between hover:border-teal-700/60 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-stone-200/80 text-stone-800">${m.arch}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium border ${badgeClass}">${m.licLabel}</span>
+              </div>
+              <h3 class="text-base font-bold text-stone-900">${m.name}</h3>
+              <div class="text-xs font-mono text-stone-500 mt-1">${m.syntax}</div>
+              <p class="text-xs text-stone-600 mt-2.5 leading-relaxed">${m.summary}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono text-stone-700">
+              VRAM：${m.vram}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.lic-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.lic-filter-btn').forEach((b) => {
+          b.classList.remove('bg-teal-800', 'text-white');
+          b.classList.add('bg-stone-100', 'text-stone-700');
+        });
+        this.classList.add('bg-teal-800', 'text-white');
+        this.classList.remove('bg-stone-100', 'text-stone-700');
+        activeLicFilter = this.dataset.lic;
+        renderModelCards();
+      });
+    });
+
+    document.querySelectorAll('.arch-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.arch-filter-btn').forEach((b) => {
+          b.classList.remove('bg-stone-800', 'text-white');
+          b.classList.add('bg-stone-100', 'text-stone-700');
+        });
+        this.classList.add('bg-stone-800', 'text-white');
+        this.classList.remove('bg-stone-100', 'text-stone-700');
+        activeArchFilter = this.dataset.arch;
+        renderModelCards();
+      });
+    });
+
+    const radarCtx = document.getElementById('modelRadarChart').getContext('2d');
+    const radarChart = new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: [
+          wrapLabel('多風格融合度', 16),
+          wrapLabel('原創角色一致性', 16),
+          wrapLabel('多視角三視圖', 16),
+          wrapLabel('LoRA 疊加自由度', 16),
+          wrapLabel('16GB VRAM 效率', 16)
+        ],
+        datasets: []
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2, backdropColor: 'transparent', font: { size: 10 } },
+            pointLabels: { font: { size: 11 }, color: '#1C1917' },
+            grid: { color: '#E7E5E4' },
+            angleLines: { color: '#E7E5E4' }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { size: 11 }, color: '#44403C' }
+          }
+        }
+      }
+    });
+
+    function updateRadarChart() {
+      const selectorDiv = document.getElementById('radar-selector');
+      selectorDiv.innerHTML = modelsData.map((m) => {
+        const active = selectedRadarIds.includes(m.id);
+        return `
+          <button type="button" data-rid="${m.id}" class="radar-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition ${active ? 'bg-teal-800 text-white border-teal-800' : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100'}">
+            ${active ? '✓ ' : '+ '}${m.name.split(' (')[0]}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.radar-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const id = this.dataset.rid;
+          if (selectedRadarIds.includes(id)) {
+            if (selectedRadarIds.length > 1) {
+              selectedRadarIds = selectedRadarIds.filter((x) => x !== id);
+            }
+          } else {
+            if (selectedRadarIds.length >= 3) {
+              selectedRadarIds.shift();
+            }
+            selectedRadarIds.push(id);
+          }
+          updateRadarChart();
+        });
+      });
+
+      radarChart.data.datasets = selectedRadarIds.map((id) => {
+        const m = modelsData.find((x) => x.id === id);
+        return {
+          label: m.name.split(' (')[0],
+          data: m.scores,
+          borderColor: m.color,
+          backgroundColor: m.color + '26',
+          borderWidth: 2,
+          pointRadius: 3
+        };
+      });
+      radarChart.update();
+    }
+
+    function evaluateCompatibility() {
+      const base = document.getElementById('compat-base').value;
+      const lora = document.getElementById('compat-lora').value;
+      const box = document.getElementById('compat-result');
+
+      let status = 'error';
+      let title = '不相容：架構或預測模式衝突';
+      let desc = '所選 LoRA 與基底模型不相容，直接掛載會導致畫面破損、嚴重溢色或張量維度錯誤。';
+
+      if (base === 'illustrious' && lora === 'illustrious_lora') {
+        status = 'ok';
+        title = '完全相容：Illustrious / NoobAI eps 生態互通';
+        desc = '建議推論採 Euler a / DPM++ 2M Karras，角色權重 0.75–0.85 搭配畫風 0.5–0.65，商業專案合規。';
+      } else if (base === 'noobai_vpred' && lora === 'noobai_vpred_lora') {
+        status = 'warn';
+        title = '相容（須嚴格鎖定 v-pred 採樣器與非商限制）';
+        desc = '推論必須固定使用 Euler 或 DDIM（25–40 steps, CFG 5–7），嚴禁使用 Karras 排程器以免畫面灰白；僅限個人非商業研究。';
+      } else if (base === 'noobai_vpred' && lora === 'illustrious_lora') {
+        status = 'warn';
+        title = '半相容警告：eps LoRA 掛載於 v-pred 底座';
+        desc = '部分 eps LoRA 可載入但容易引發對比度偏移或灰霧感，建議優先使用開啟 --v_parameterization 訓練的專用 LoRA。';
+      } else if (base === 'pony_v6' && lora === 'pony_v6_lora') {
+        status = 'ok';
+        title = '完全相容：Pony V6 XL 專屬生態';
+        desc = '提示詞前綴必須保留 score_9, score_8_up, score_7_up，並注意背面視角可能出現轉頭偏差。';
+      } else if (base === 'pony_v7') {
+        status = 'error';
+        title = '完全不相容：Pony V7 為 AuraFlow 7B 架構';
+        desc = 'Pony V7 徹底捨棄 SDXL UNet，無法載入任何 Pony V6、Illustrious 或 FLUX LoRA。';
+      } else if (base === 'flux2_klein' && lora === 'flux2_lora') {
+        status = 'ok';
+        title = '完全相容：musubi-tuner FLUX.2 [klein] 管線';
+        desc = '若推論切換至 FLUX 3 Image Klein (5.6B)，請先確認上游訓練腳本已支援 5.6B 權重鍵名。';
+      } else if (base === 'qwen_21' && lora === 'qwen21_lora') {
+        status = 'warn';
+        title = '相容（須使用 2.1 專屬快取並標註 NC 限制）';
+        desc = '不可沿用舊版 Qwen-Image 潛空間快取；受 Qwen Research License 限制，僅供內部研究評估。';
+      }
+
+      const styles = {
+        ok: 'bg-teal-50 border-teal-200 text-teal-950',
+        warn: 'bg-amber-50 border-amber-200 text-amber-950',
+        error: 'bg-red-50 border-red-200 text-red-950'
+      };
+      box.className = `mt-4 rounded-xl border p-4 text-xs leading-relaxed ${styles[status]}`;
+      box.innerHTML = `<div class="font-bold mb-1">${title}</div><div>${desc}</div>`;
+    }
+
+    document.getElementById('compat-base').addEventListener('change', evaluateCompatibility);
+    document.getElementById('compat-lora').addEventListener('change', evaluateCompatibility);
+
+    const pipelineStages = [
+      {
+        title: 'Stage 01 · PySceneDetect 鏡頭邊界切割',
+        compute: 'AMD Ryzen 9 9950X 多核心解碼（0 GB GPU 佔用）',
+        detail: '針對有限動畫重複靜止幀特性，使用 scenedetect detect-content（經驗門檻 -t 27.0）精準偵測鏡頭切換點，並限制每個鏡頭僅抽取固定 3 張代表影格，從源頭避免連續靜止畫面造成資料集失衡。'
+      },
+      {
+        title: 'Stage 02 · 運動模糊剔除、硬字幕裁切與雙階感知去重',
+        compute: 'CPU OpenCV/pHash + RTX 5080 16GB (gpu-lease BATCH, ~4GB VRAM)',
+        detail: '首先以 OpenCV Laplacian 方差 <100.0 剔除動畫高速動態塗抹幀；接著對畫面底部 15% 區域計算 Canny 邊緣密度，自動檢出並裁除硬體內嵌字幕；最後以 pHash 漢明距離 <4 初篩搭配 DINOv2 (dinov2_vits14) 餘弦相似度 >0.88–0.92 移除近似連拍。'
+      },
+      {
+        title: 'Stage 03 · SAM 3 開放式語彙追蹤與 BiRefNet-ToonOut 動漫去背',
+        compute: 'RTX 5080 16GB (gpu-lease BATCH, ~10GB VRAM)',
+        detail: '結合 Grounding-DINO 邊界框與 Meta SAM 3 開放式語彙追蹤（官方文件稱影片追蹤可在 30 ms 處理 >100 目標）；去背採用 MIT 授權之 joelseytre/toonout，依 arXiv:2509.06839 於 1,228 張 CC-BY 4.0 動漫測試集實測，1024² 像素準確率由原生 BiRefNet 的 95.3% 提升至 99.5%（BIoU 誤差由 11.5% 降至 4.0%）。'
+      },
+      {
+        title: 'Stage 04 · 多尺度長寬比分桶對齊 (Aspect Ratio Bucketing)',
+        compute: 'Ryzen 9 9950X + NVMe 高速讀寫',
+        detail: '將去背前景圖依據原始比例歸入目標分桶（1024×1024、896×1152、1152×896、832×1216），SDXL 對齊 64px、Qwen/DiT 對齊 32px（8× VAE × 2×2 patch）。超大圖高品質向下縮放，解析度不足之小圖直接淘汰絕不強行放大。'
+      },
+      {
+        title: 'Stage 05 · Track A (WD14) 與 Track B (R9700 Qwen3.8-27B) 雙軌打標',
+        compute: 'Track B 完全卸載至 AMD R9700 32GB (:8080)，RTX 5080 佔用 0 GB',
+        detail: '為每張影像同步產出兩套標註檔：Track A (.txt) 依目標生態執行前綴隔離與 10–15% 角色特徵 Tag Dropout；Track B (.caption) 呼叫本地 R9700 Qwen3.8-27B Vision API，生成不含空泛品質詞的結構化自然語言長句供 DiT 訓練。'
+      }
+    ];
+
+    function renderPipelineStage(idx) {
+      document.querySelectorAll('.pipe-step-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'pipe-step-btn text-left rounded-xl border-2 border-teal-700 bg-teal-50/60 p-3.5 transition';
+        } else {
+          btn.className = 'pipe-step-btn text-left rounded-xl border border-stone-200 bg-[#FAF9F6] hover:border-stone-300 p-3.5 transition';
+        }
+      });
+      const st = pipelineStages[idx];
+      document.getElementById('pipeline-step-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h4 class="text-sm font-bold text-stone-900">${st.title}</h4>
+          <span class="text-xs font-mono text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">${st.compute}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${st.detail}</p>
+      `;
+    }
+
+    document.querySelectorAll('.pipe-step-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        renderPipelineStage(Number(this.dataset.step));
+      });
+    });
+
+    let currentTrack = 'illustrious';
+    function renderCaptionSimulator() {
+      const drop = document.getElementById('toggle-dropout').checked;
+      const out = document.getElementById('caption-sim-output');
+      const note = document.getElementById('caption-sim-note');
+
+      if (currentTrack === 'illustrious') {
+        const core = '<span class="text-teal-400 font-bold">oc_aria_anime, 1girl, solo,</span> ';
+        const fixed = drop
+          ? '<span class="line-through text-stone-500">blue twintails,</span> <span class="text-amber-300">amber eyes,</span> <span class="line-through text-stone-500">star hair ornament,</span> '
+          : '<span class="text-amber-300">blue twintails, amber eyes, star hair ornament,</span> ';
+        const dynamic = 'school uniform, pleated skirt, smiling, upper body, looking at viewer, white background, masterpiece, best quality';
+        out.innerHTML = core + fixed + dynamic;
+        note.textContent = 'Illustrious / NoobAI 規範：嚴禁混入 Pony 的 score_* 標籤；開啟 15% Dropout 刻意省略部分固定髮飾特徵，迫使模型將角色外觀穩固吸收進 oc_aria_anime 觸發詞。';
+      } else if (currentTrack === 'pony') {
+        const prefix = '<span class="text-purple-400 font-bold">score_9, score_8_up, score_7_up, source_anime, rating_safe,</span> ';
+        const core = '<span class="text-teal-400 font-bold">oc_aria_anime, 1girl, solo,</span> ';
+        const fixed = drop
+          ? '<span class="text-amber-300">blue twintails,</span> <span class="line-through text-stone-500">amber eyes, star hair ornament,</span> '
+          : '<span class="text-amber-300">blue twintails, amber eyes, star hair ornament,</span> ';
+        const dynamic = 'pleated skirt, dynamic pose, looking at viewer, simple background';
+        out.innerHTML = prefix + core + fixed + dynamic;
+        note.textContent = 'Pony V6 專有規範：句首必須加上準確的 score_* 與 source_anime（錯誤的 source_* 會對梯度導入雜訊），切勿將此 .txt 檔案共用給 Illustrious 訓練。';
+      } else {
+        out.innerHTML = '<span class="text-teal-400 font-bold">oc_aria_anime</span>, a 2D anime girl with long blue twintails secured by star-shaped metallic hairpins and bright amber eyes. She wears a crisp navy sailor collar uniform with a pleated skirt, captured in a medium three-quarter shot with a gentle smile. Clean dark-brown lineart with sharp cel-shaded highlights against a solid pure white background.';
+        note.textContent = 'Track B (R9700 Qwen3.8-27B)：專供 FLUX.2/3 Klein、Qwen-Image 2.1 與 Z-Image 訓練；禁止輸出 masterpiece 等空泛品質詞，改以精準光影、線條粗細與構圖語意引導 DiT 注意力。';
+      }
+    }
+
+    document.querySelectorAll('.track-sim-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.track-sim-btn').forEach((b) => {
+          b.classList.remove('bg-teal-800', 'text-white');
+          b.classList.add('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+        });
+        this.classList.add('bg-teal-800', 'text-white');
+        this.classList.remove('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+        currentTrack = this.dataset.track;
+        renderCaptionSimulator();
+      });
+    });
+    document.getElementById('toggle-dropout').addEventListener('change', renderCaptionSimulator);
+
+    document.getElementById('copy-dataset-cli').addEventListener('click', function () {
+      const text = document.getElementById('dataset-cli-code').innerText;
+      navigator.clipboard.writeText(text);
+      this.textContent = '已複製 ✓';
+      setTimeout(() => { this.textContent = '複製腳本'; }, 1800);
+    });
+
+    const recipesData = {
+      A: {
+        title: '配方 A：Illustrious XL v2.0 STABLE 原創角色 LoRA（商業主力）',
+        vram: '目標預算 9.5–12.0 GB VRAM',
+        specs: [
+          ['訓練工具與底座', 'sd-scripts + Illustrious XL v2.0 STABLE (OpenRAIL-M)'],
+          ['資料集與正則化', '50–80 張多角度/表情圖 + 200–500 張同畫風通用 1girl 正則圖 (1:1)'],
+          ['網路結構與精度', 'LoRA (dim=32, alpha=16)，bf16 + --sdpa + --network_train_unet_only'],
+          ['優化器與學習率', 'AdamW8bit (UNet 1e-4) 或 Prodigy (lr=1.0, d_coef=2.0)；cosine_with_restarts'],
+          ['步數與解析度分桶', 'Batch 2, GradAccum 1；2,000–2,500 steps (12–15 Epochs)；Bucket 512–1536']
+        ],
+        cli: `gpu-lease run --priority BATCH --vram 13G -- \\
+accelerate launch --num_cpu_threads_per_process=8 /opt/sd-scripts/sdxl_train_network.py \\
+  --pretrained_model_name_or_path="/mnt/c/ai_models/illustrious_xl_v2.0_stable.safetensors" \\
+  --train_data_dir="/mnt/c/ai_projects/datasets/oc_aria/train" --reg_data_dir="/mnt/c/ai_projects/datasets/reg_anime_1girl" \\
+  --output_dir="/mnt/c/ai_projects/lora-out/oc_aria_illu_v1" --mixed_precision="bf16" --save_precision="bf16" \\
+  --network_module="networks.lora" --network_dim=32 --network_alpha=16 --network_train_unet_only \\
+  --optimizer_type="AdamW8bit" --learning_rate=1e-4 --unet_lr=1e-4 --lr_scheduler="cosine_with_restarts" \\
+  --resolution="1024,1024" --enable_bucket --min_bucket_reso=512 --max_bucket_reso=1536 \\
+  --train_batch_size=2 --max_train_epochs=12 --caption_tag_dropout_rate=0.15 --cache_latents_to_disk --sdpa`
+      },
+      B: {
+        title: '配方 B：NoobAI-XL v-pred 多風格融合 LoKr / DoRA（僅限非商）',
+        vram: '目標預算 11.5–13.0 GB VRAM',
+        specs: [
+          ['訓練工具與底座', 'sd-scripts / OneTrainer + NoobAI-XL v-pred（標註 [NC-RESEARCH-ONLY]）'],
+          ['資料集與正則化', '30–50 張目標混合畫風圖（tag_dropout=0.15，0 張正則圖）'],
+          ['網路結構與關鍵旗標', 'LoKr (factor=8) 或 DoRA (dim=32, alpha=16)；必開 --v_parameterization --zero_terminal_snr'],
+          ['優化器與學習率', 'Prodigy (lr=1.0, d_coef=1.0) 或 Came；scale_v_pred_loss_like_noise_pred=True'],
+          ['步數與解析度分桶', 'Batch 1, GradAccum 4；1,800–2,400 steps；1024×1024 分桶']
+        ],
+        cli: `gpu-lease run --priority BATCH --vram 13G -- \\
+accelerate launch --num_cpu_threads_per_process=8 /opt/sd-scripts/sdxl_train_network.py \\
+  --pretrained_model_name_or_path="/mnt/c/ai_models/noobai_xl_vpred_1.0.safetensors" \\
+  --train_data_dir="/mnt/c/ai_projects/datasets/style_fusion_nc/train" \\
+  --output_dir="/mnt/c/ai_projects/lora-out/[NC-RESEARCH-ONLY]_style_lokr" --mixed_precision="bf16" \\
+  --network_module="lycoris.kohya" --network_args "algo=lokr" "factor=8" \\
+  --v_parameterization --zero_terminal_snr --scale_v_pred_loss_like_noise_pred \\
+  --optimizer_type="Prodigy" --learning_rate=1.0 --optimizer_args "decouple=True" "d_coef=1.0" \\
+  --resolution="1024,1024" --enable_bucket --train_batch_size=1 --gradient_accumulation_steps=4 \\
+  --max_train_steps=2000 --caption_tag_dropout_rate=0.15 --cache_latents_to_disk --sdpa`
+      },
+      C: {
+        title: '配方 C：FLUX.2 [klein] (4B/9B) 原創角色 / 風格 LoRA',
+        vram: '目標預算 13.5–15.0 GB VRAM（FLUX 3 訓練待上游驗證）',
+        specs: [
+          ['訓練工具與底座', 'musubi-tuner / ai-toolkit + FLUX.2 [klein] 4B (Apache 2.0) / 9B (NC)'],
+          ['資料集與描述軌道', '25–40 張高精度圖（採用 Track B R9700 Qwen3.8-27B 自然語言長句）'],
+          ['精度與記憶體交換', 'LoRA (dim=16, alpha=16)；bf16 + --fp8_base --fp8_scaled + --blocks_to_swap 12 --block_swap_h2d_only'],
+          ['優化器與時間步排程', 'AdamW8bit (lr=1e-4–2e-4)；--timestep_sampling flux2_shift'],
+          ['步數與解析度分桶', 'Batch 1, GradAccum 4；1,500–2,000 steps；Bucket [512, 768, 1024]']
+        ],
+        cli: `gpu-lease run --priority BATCH --vram 15G -- \\
+accelerate launch --num_cpu_threads_per_process=8 --mixed_precision="bf16" \\
+  /opt/musubi-tuner/flux_2_train_network.py \\
+  --dit="/mnt/c/ai_models/flux2_klein_4b.safetensors" --vae="/mnt/c/ai_models/ae.safetensors" \\
+  --text_encoder="/mnt/c/ai_models/mistral_3_00001.safetensors" --model_version="klein" \\
+  --dataset_config="/mnt/c/ai_projects/configs/klein_oc_dataset.toml" \\
+  --output_dir="/mnt/c/ai_projects/lora-out/oc_aria_flux2_klein_v1" \\
+  --network_module="networks.lora_flux_2" --network_dim=16 --network_alpha=16 \\
+  --mixed_precision="bf16" --fp8_base --fp8_scaled --fp8_text_encoder --timestep_sampling="flux2_shift" \\
+  --blocks_to_swap=12 --block_swap_h2d_only --block_swap_ring_size=2 --gradient_checkpointing --sdpa --max_train_steps=1800`
+      },
+      D: {
+        title: '配方 D：Z-Image-Turbo (6B) / Qwen-Image 2.1 LoRA',
+        vram: '目標預算 12.0–15.5 GB VRAM（須 64GB RAM 承載 Swap）',
+        specs: [
+          ['訓練工具與底座', 'Z-Image-Turbo (ai-toolkit, Apache 2.0) 或 Qwen-Image 2.1 (musubi-tuner, NC)'],
+          ['資料集與描述軌道', '15–30 張高精度圖（Track B R9700 自然語言描述）'],
+          ['架構專屬必要外掛', 'Z-Image-Turbo 必掛 zimage_turbo_training_adapterV2；Qwen 2.1 設 --blocks_to_swap 45 --block_swap_h2d_only'],
+          ['優化器與 OOM 備案', 'AdamW8bit (嚴守 lr=1e-4)；若 1024² 觸及顯存邊界改用 Adafactor + cache_text_embeddings 並關閉 DOP'],
+          ['步數與解析度分桶', 'Batch 1, GradAccum 4；1,500–2,500 steps；768 為主桶、1024 為上限']
+        ],
+        cli: `gpu-lease run --priority BATCH --vram 15G -- \\
+accelerate launch --num_cpu_threads_per_process=8 --mixed_precision="bf16" \\
+  /opt/musubi-tuner/qwen_image_train_network.py \\
+  --dit="/mnt/c/ai_models/qwen_image_2.1_bf16.safetensors" --vae="/mnt/c/ai_models/qwen_2.1_rgba_vae.safetensors" \\
+  --dataset_config="/mnt/c/ai_projects/configs/qwen21_oc.toml" \\
+  --output_dir="/mnt/c/ai_projects/lora-out/[NC-RESEARCH-ONLY]_qwen21_v1" \\
+  --network_module="networks.lora_qwen_image" --network_dim=16 --network_alpha=16 \\
+  --fp8_base --fp8_scaled --blocks_to_swap=45 --block_swap_h2d_only \\
+  --optimizer_type="AdamW8bit" --learning_rate=1e-4 --sdpa --max_train_steps=2000`
+      }
+    };
+
+    function renderRecipe(key) {
+      document.querySelectorAll('.recipe-tab-btn').forEach((btn) => {
+        if (btn.dataset.recipe === key) {
+          btn.className = 'recipe-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-800 text-white shadow-sm transition';
+        } else {
+          btn.className = 'recipe-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+        }
+      });
+      const r = recipesData[key];
+      const rows = r.specs.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 py-2 border-b border-stone-200/80 text-xs">
+          <span class="w-40 shrink-0 font-semibold text-stone-700">${k}</span>
+          <span class="text-stone-800 font-mono">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('recipe-detail-panel').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="text-base font-bold text-stone-900">${r.title}</h4>
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-teal-50 text-teal-800 border border-teal-200">${r.vram}</span>
+        </div>
+        <div class="mb-4">${rows}</div>
+        <div class="rounded-lg bg-stone-900 text-stone-100 p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-mono text-teal-400">LAUNCH COMMAND (BLACKWELL sm_120)</span>
+            <button type="button" id="copy-recipe-cli" class="px-2 py-0.5 rounded bg-stone-800 hover:bg-stone-700 text-[11px] font-mono text-stone-200 border border-stone-700">複製指令</button>
+          </div>
+          <pre id="recipe-cli-text" class="text-[11px] leading-relaxed overflow-x-auto text-stone-200"><code>${r.cli}</code></pre>
+        </div>
+      `;
+
+      document.getElementById('copy-recipe-cli').addEventListener('click', function () {
+        navigator.clipboard.writeText(r.cli);
+        this.textContent = '已複製 ✓';
+        setTimeout(() => { this.textContent = '複製指令'; }, 1800);
+      });
+    }
+
+    document.querySelectorAll('.recipe-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        renderRecipe(this.dataset.recipe);
+      });
+    });
+
+    const epochCheckpoints = [
+      { label: 'Epoch 02', dino: 0.78, idScore: 6.4, bleedScore: 9.2, anatScore: 8.5, status: '淘汰（欠擬合）', note: 'DINOv2 相似度低於 0.85 門檻，角色瞳色與髮飾細節尚未收斂。' },
+      { label: 'Epoch 04', dino: 0.86, idScore: 8.1, bleedScore: 9.0, anatScore: 8.8, status: '候選通過', note: '進入 DINOv2 0.85–0.95 經驗甜區，基本造型已穩定，但極端側臉仍有輕微漂移。' },
+      { label: 'Epoch 06', dino: 0.90, idScore: 8.9, bleedScore: 8.8, anatScore: 9.0, status: '候選通過', note: '身分一致性顯著提升，畫風解耦乾淨，可作為高靈活性副選權重。' },
+      { label: 'Epoch 08', dino: 0.92, idScore: 9.5, bleedScore: 8.7, anatScore: 9.2, status: '冠軍晉升 (chmod 444)', note: '加權總分最高（9.20/10）：跨姿態與表情還原度極佳且無背景複寫，自動設為唯讀並建立軟連結。' },
+      { label: 'Epoch 10', dino: 0.95, idScore: 9.6, bleedScore: 7.4, anatScore: 8.6, status: '警告（邊緣溢色）', note: 'DINOv2 觸及 0.95 上緣，部分原始影集色調開始滲入外掛畫風提示詞中。' },
+      { label: 'Epoch 12', dino: 0.98, idScore: 9.7, bleedScore: 5.2, anatScore: 7.5, status: '淘汰（嚴重過擬合）', note: 'DINOv2 超過 0.97 警戒線，模型開始複寫訓練集背景與固定姿勢，失去換裝泛化能力。' }
+    ];
+
+    const epochCtx = document.getElementById('epochQaChart').getContext('2d');
+    const epochChart = new Chart(epochCtx, {
+      type: 'bar',
+      data: {
+        labels: epochCheckpoints.map((e) => e.label),
+        datasets: [
+          {
+            type: 'line',
+            label: 'DINOv2 特徵相似度 (×10 刻度)',
+            data: epochCheckpoints.map((e) => Number((e.dino * 10).toFixed(2))),
+            borderColor: '#B45309',
+            backgroundColor: '#B45309',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 4
+          },
+          {
+            type: 'bar',
+            label: 'R9700 VLM 盲測加權總分 (滿分 10)',
+            data: epochCheckpoints.map((e) => Number((0.45 * e.idScore + 0.30 * e.bleedScore + 0.25 * e.anatScore).toFixed(2))),
+            backgroundColor: epochCheckpoints.map((_, i) => (i === 3 ? '#0F766E' : '#A8A29E')),
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 4,
+            max: 10,
+            grid: { color: '#E7E5E4' },
+            ticks: { color: '#57534E', font: { size: 11 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#1C1917', font: { size: 11 } }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { size: 11 }, color: '#44403C' }
+          }
+        }
+      }
+    });
+
+    function renderEpochQa(idx) {
+      const ep = epochCheckpoints[idx];
+      const weighted = (0.45 * ep.idScore + 0.30 * ep.bleedScore + 0.25 * ep.anatScore).toFixed(2);
+      const isWinner = idx === 3;
+      document.getElementById('epoch-qa-card').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-mono font-bold text-stone-900">${ep.label} 盲測報告</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isWinner ? 'bg-teal-800 text-white' : 'bg-stone-200 text-stone-800'}">${ep.status}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <div class="bg-white rounded-lg p-2.5 border border-stone-200">
+            <div class="text-[11px] text-stone-500">DINOv2 相似度</div>
+            <div class="text-base font-mono font-bold text-amber-800">${ep.dino.toFixed(2)}</div>
+          </div>
+          <div class="bg-white rounded-lg p-2.5 border border-stone-200">
+            <div class="text-[11px] text-stone-500">R9700 加權總分</div>
+            <div class="text-base font-mono font-bold text-teal-800">${weighted} / 10</div>
+          </div>
+        </div>
+        <div class="text-xs text-stone-600 space-y-1 pt-1">
+          <div>• 身分一致性 (45%)：<span class="font-mono font-semibold text-stone-900">${ep.idScore.toFixed(1)}</span></div>
+          <div>• 畫風溢色抑制 (30%)：<span class="font-mono font-semibold text-stone-900">${ep.bleedScore.toFixed(1)}</span></div>
+          <div>• 肢體解剖正確性 (25%)：<span class="font-mono font-semibold text-stone-900">${ep.anatScore.toFixed(1)}</span></div>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed border-t border-stone-200 pt-2.5">${ep.note}</p>
+      `;
+
+      epochChart.data.datasets[1].backgroundColor = epochCheckpoints.map((_, i) => (i === idx ? '#0F766E' : '#D6D3D1'));
+      epochChart.update();
+    }
+
+    document.getElementById('epoch-slider').addEventListener('change', function () {
+      renderEpochQa(Number(this.value));
+    });
+
+    const spokeContent = {
+      B: `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono font-bold text-teal-800">3D MESH RECONSTRUCTION</span>
+            <h4 class="text-base font-bold text-stone-900">TRELLIS.2 (4B O-Voxel) vs. Pixal3D-MV 多視角重建</h4>
+            <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
+              <li>• <strong>TRELLIS.2（MIT 授權）</strong>：原生支援飄逸衣物與 PBR 材質（Base Color / Roughness / Metallic / Opacity）。官方原版需 24GB VRAM，RTX 5080 16GB 須改走 <strong>ComfyUI 原生 int8 模式</strong>（免編譯 CUDA 擴充），且<strong>僅接受單張 3/4 斜側面全身照</strong>（嚴禁餵入正正面照）。</li>
+              <li>• <strong>匯出後處理關鍵</strong>：TRELLIS.2 匯出的 <span class="font-mono">.glb</span> 預設為 <span class="font-mono">OPAQUE</span> 模式（須於 Blender 手動將貼圖 Alpha 接回 Opacity 節點）且網格高達約 100 萬三角面，須先減面；另其 <span class="font-mono">nvdiffrast</span> 相依套件具非商業研究限制。</li>
+              <li>• <strong>Pixal3D-MV</strong>：直接吃入對齊完成的 <span class="font-mono">front/back/left/right</span> 正交四視圖進行多視角幾何重建（工作站設定目標預算 ~14 GB VRAM）。</li>
+            </ul>
+          </div>
+          <div class="space-y-2.5 border-t lg:border-t-0 lg:border-l border-stone-200 pt-4 lg:pt-0 lg:pl-5">
+            <span class="text-xs font-mono font-bold text-teal-800">AUTO-RIGGING & SKINNING</span>
+            <h4 class="text-base font-bold text-stone-900">SkinTokens (TokenRig + FSQ-CVAE) 自動綁骨與 VRM 匯出</h4>
+            <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
+              <li>• <strong>精度大幅躍升</strong>：將骨架預測與蒙皮權重整合為單一自回歸序列，官方測試蒙皮準確度提升 <strong>98%–133%</strong>、骨骼預測精度提升 <strong>17%–22%</strong>，有效抑制裙襬與手臂之間的權重滲漏。</li>
+              <li>• <strong>硬體與環境門檻</strong>：官方明定最低需 <strong>≥14 GB NVIDIA VRAM</strong> 與 <span class="font-mono">torch==2.7.0+cu128</span>，精準契合 RTX 5080 16GB。</li>
+              <li>• <strong>VRM 轉換步驟</strong>：匯入 Blender 轉為 <span class="font-mono">.vrm</span> 前，依官方指引移除 <span class="font-mono">glTF_not_exported</span> 節點即可直接驅動。</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      A: `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono font-bold text-teal-800">MULTI-MODAL REFERENCE VIDEO</span>
+            <h4 class="text-base font-bold text-stone-900">MiniMax H3-Base Ref2VA 多參考圖角色錨定</h4>
+            <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
+              <li>• <strong>9 圖滿載錨定</strong>：官方規格支援同時輸入最多 <strong>9 張參考圖像</strong>（恰好容納正面、背面、左右側面、3/4 視角與四組表情特寫）、3 段參考影片與 3 段音訊（混合素材上限 12 個）。</li>
+              <li>• <strong>跨鏡頭穩定度</strong>：藉由完整正交視角與表情庫輸入，大幅抑制角色轉身或大動作運鏡時的服飾與髮飾漂移（現有資料記載其輸入規格與 <span class="font-mono">musubi-tuner</span> 支援，無公開 16GB 實測基準）。</li>
+            </ul>
+          </div>
+          <div class="space-y-2.5 border-t lg:border-t-0 lg:border-l border-stone-200 pt-4 lg:pt-0 lg:pl-5">
+            <span class="text-xs font-mono font-bold text-teal-800">LOCAL 16GB OPEN-SOURCE ANIMATION</span>
+            <h4 class="text-base font-bold text-stone-900">Wan2.2-Animate-14B 本地動作模仿與主角替換</h4>
+            <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
+              <li>• <strong>雙模式工作流</strong>：原生支援模仿參考影片肢體動作的 <span class="font-mono">animation mode</span>，以及將實拍／既有動畫主角無縫替換為原創角色的 <span class="font-mono">replacement mode</span>。</li>
+              <li>• <strong>16GB 顯存調度配方</strong>：透過 ComfyUI 啟用 <strong>BF16/FP8 權重、Sage Attention 與約 25 個 Block 的 CPU Block Swap</strong>（借重 64GB DDR5 RAM 作為卸載緩衝，目標預算 ~14.5–15.5 GB VRAM），交由 <span class="font-mono">gpu-lease BATCH</span> 佇列離線渲染。</li>
+            </ul>
+          </div>
+        </div>
+      `
+    };
+
+    function renderSpoke(key) {
+      const btnB = document.getElementById('btn-spoke-b');
+      const btnA = document.getElementById('btn-spoke-a');
+      if (key === 'B') {
+        btnB.className = 'spoke-btn px-4 py-2 rounded-xl text-xs font-semibold bg-teal-800 text-white shadow-sm transition';
+        btnA.className = 'spoke-btn px-4 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+      } else {
+        btnA.className = 'spoke-btn px-4 py-2 rounded-xl text-xs font-semibold bg-teal-800 text-white shadow-sm transition';
+        btnB.className = 'spoke-btn px-4 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+      }
+      document.getElementById('spoke-detail-panel').innerHTML = spokeContent[key];
+    }
+
+    document.getElementById('btn-spoke-b').addEventListener('click', () => renderSpoke('B'));
+    document.getElementById('btn-spoke-a').addEventListener('click', () => renderSpoke('A'));
+
+    document.querySelectorAll('.safety-chk').forEach((chk) => {
+      chk.addEventListener('change', function () {
+        const parent = this.closest('.safety-item');
+        if (this.checked) {
+          parent.classList.add('border-teal-700', 'bg-teal-50/40');
+          parent.classList.remove('border-stone-200', 'bg-[#FAF9F6]');
+        } else {
+          parent.classList.remove('border-teal-700', 'bg-teal-50/40');
+          parent.classList.add('border-stone-200', 'bg-[#FAF9F6]');
+        }
+        const total = document.querySelectorAll('.safety-chk').length;
+        const checked = document.querySelectorAll('.safety-chk:checked').length;
+        const badge = document.getElementById('checklist-badge');
+        badge.textContent = `完成進度：${checked} / ${total} 項`;
+        if (checked === total) {
+          badge.className = 'text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-teal-800 text-white';
+        } else {
+          badge.className = 'text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        }
+      });
+    });
+
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', function () {
+        document.querySelectorAll('.nav-link').forEach((l) => {
+          l.classList.remove('bg-teal-800', 'text-white');
+          l.classList.add('text-stone-600');
+        });
+        this.classList.add('bg-teal-800', 'text-white');
+        this.classList.remove('text-stone-600');
+      });
+    });
+
+    renderModelCards();
+    updateRadarChart();
+    evaluateCompatibility();
+    renderPipelineStage(0);
+    renderCaptionSimulator();
+    renderRecipe('A');
+    renderEpochQa(3);
+    renderSpoke('B');
+  </script>
+</body>
+</html>

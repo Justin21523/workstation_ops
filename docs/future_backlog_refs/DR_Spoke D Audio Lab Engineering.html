@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spoke D（Audio & Music Lab）深度工程互動藍圖</title>
+<!-- Chosen Palette: Warm Alabaster & Deep Audio Teal -->
+<!-- Application Structure Plan: Designed as a 5-domain interactive engineering workstation dashboard (1. Hardware Topology & sm_120 Budget, 2. Deferred-SR Anime Voiceprint Mining Funnel, 3. Few-Shot Voice Cloning & Extreme Emotion Lab, 4. Zero-Theory AI Songwriting & 3-Stage Cover Mastering, 5. FastMCP Contract, Code Vault & Deployment Checklist) rather than linear text chapters. This task-oriented architecture allows engineers to interactively simulate VRAM allocations, compute mining efficiency gains, validate lyric syllable counts, calculate harmonic transpose parameters, and inspect production Bash/Python pipelines on a single page. -->
+<!-- Visualization & Content Choices: 1. Hardware VRAM Allocation -> Compare -> Chart.js Horizontal Stacked Bar (Canvas) -> Toggle RTX 5080 16GB vs Future RTX 3090 24GB resident workloads -> Clearly illustrates the 14.8GB safe ceiling and 3090 relief. 2. Mining Compute Reduction -> Change/Compare -> Chart.js Bar Chart + Interactive Sliders (Canvas) -> Adjust episode count & side-character share -> Dynamically proves the 37x-111x SR compute savings. 3. 16GB Model Ecosystem -> Compare -> Chart.js Bar Chart + License Filter (Canvas) -> Filter Commercial vs Non-Commercial -> Prevents OOM and licensing pitfalls. 4. Pipelines & Signal Chains -> Organize -> Structured HTML/CSS/Tailwind Interactive Cards & Simulators -> Zero SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Noto Sans TC"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      colors: {
+        alabaster: '#FAF9F6',
+        sand: '#F2EFE9',
+        stoneborder: '#E5E2DC',
+        ink: '#1C1B18',
+        muted: '#57534E',
+        tealcore: '#0F766E',
+        tealdark: '#115E59',
+        teallight: '#CCFBF1',
+        amberaccent: '#B45309',
+        amberlight: '#FEF3C7',
+      }
+    }
+  }
+}
+</script>
+<style>
+body {
+  background-color: #FAF9F6;
+  color: #1C1B18;
+  overflow-x: hidden;
+}
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 290px;
+  max-height: 360px;
+}
+@media (min-width: 768px) {
+  .chart-container {
+    height: 330px;
+  }
+}
+.tab-active {
+  background-color: #0F766E;
+  color: #FFFFFF;
+  border-color: #0F766E;
+}
+.tab-inactive {
+  background-color: #FFFFFF;
+  color: #57534E;
+  border-color: #E5E2DC;
+}
+.tab-inactive:hover {
+  background-color: #F2EFE9;
+  color: #1C1B18;
+}
+.code-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.code-scroll::-webkit-scrollbar-track {
+  background: #262522;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: #57534E;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body class="font-sans antialiased selection:bg-teallight selection:text-tealdark">
+
+<header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur border-b border-stoneborder">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-tealcore text-white flex items-center justify-center text-xl font-bold shadow-sm shrink-0">
+          🎛️
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-ink">Spoke D｜Audio & Music Lab 互動工程藍圖</h1>
+            <span class="px-2 py-0.5 text-xs font-mono font-medium rounded bg-teallight text-tealdark border border-tealcore/20">2026-12 定案版</span>
+          </div>
+          <p class="text-xs text-muted">多集動畫聲紋探礦・少樣本極端情緒克隆・零樂理 AI 作詞作曲翻唱・FastMCP 服務架構</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <span class="px-2.5 py-1 rounded-lg bg-white border border-stoneborder text-ink shadow-xs">
+          🟢 R9700 32GB <span class="text-muted">(:8080 Qwen3.8-27B)</span>
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-white border border-stoneborder text-ink shadow-xs">
+          ⚡ RTX 5080 <span class="text-tealcore font-semibold">14.8GB 安全上限</span> <span class="text-muted">(sm_120)</span>
+        </span>
+        <button id="toggleViewModeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-sand hover:bg-stoneborder/70 border border-stoneborder text-ink font-sans font-medium transition cursor-pointer">
+          📑 分頁檢視模式
+        </button>
+      </div>
+    </div>
+
+    <nav id="mainNav" class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+      <button type="button" data-tab="hardware" class="nav-btn tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer">
+        1. 硬體算力與 sm_120 避坑
+      </button>
+      <button type="button" data-tab="mining" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer">
+        2. 動畫聲紋探礦漏斗
+      </button>
+      <button type="button" data-tab="cloning" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer">
+        3. 語音克隆與極端情緒
+      </button>
+      <button type="button" data-tab="music" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer">
+        4. 零樂理作曲與 AI 翻唱
+      </button>
+      <button type="button" data-tab="mcp" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer">
+        5. FastMCP 契約與落地庫
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+  <section class="bg-white rounded-2xl border border-stoneborder p-5 sm:p-6 shadow-xs">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stoneborder pb-4 mb-4">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-tealcore font-semibold">EXECUTIVE ARCHITECTURE SUMMARY</span>
+        <h2 class="text-base sm:text-lg font-bold text-ink mt-0.5">四大核心工程定案與實務勘誤總覽</h2>
+      </div>
+      <div class="text-xs text-muted bg-sand px-3 py-1.5 rounded-lg border border-stoneborder">
+        依循「算力分權・權重定址・寫入鎖死」工作站方案 B 契約
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-mono font-semibold text-tealcore">定案 01｜算力省 37–111x</span>
+          <span>📉</span>
+        </div>
+        <h3 class="text-sm font-bold text-ink mb-1">延遲超解析漏斗拓撲</h3>
+        <p class="text-xs text-muted leading-relaxed">嚴禁於 Stage 1 對全季 288 分鐘執行 48kHz 超解析；延後至 Stage 2 <code class="font-mono text-ink">CAM++</code> 撈出配角後才修復，區分 <code class="font-mono text-ink">Apollo</code>（44.1kHz）與 <code class="font-mono text-ink">MossFormer2_SR_48K</code>。</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-mono font-semibold text-amberaccent">定案 02｜Blackwell 紅線</span>
+          <span>🛡️</span>
+        </div>
+        <h3 class="text-sm font-bold text-ink mb-1">sm_120 底層相容避坑</h3>
+        <p class="text-xs text-muted leading-relaxed">禁用 Hopper 專屬 <code class="font-mono text-ink">FlashAttention-3</code>（缺 <code class="font-mono text-ink">wgmma</code> 會崩潰）；RVC 徹底移除 <code class="font-mono text-ink">fairseq</code>，改用 HF <code class="font-mono text-ink">transformers</code> 載入 ContentVec 與 <code class="font-mono text-ink">faiss-cpu</code>。</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-mono font-semibold text-tealcore">定案 03｜克隆版本分工</span>
+          <span>🎙️</span>
+        </div>
+        <h3 class="text-sm font-bold text-ink mb-1">v2ProPlus 與安全隔離</h3>
+        <p class="text-xs text-muted leading-relaxed"><code class="font-mono text-ink">GPT-SoVITS v5</code> 僅供 Zero-Shot；2–10 分鐘動畫配角微調首選 <code class="font-mono text-ink">v2ProPlus</code> 優於 <code class="font-mono text-ink">v4</code>，且強制僅綁 <code class="font-mono text-ink">127.0.0.1</code> 防禦 <code class="font-mono text-ink">CVE-2026-140281</code>。</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-mono font-semibold text-amberaccent">定案 04｜商用與實驗分流</span>
+          <span>🎵</span>
+        </div>
+        <h3 class="text-sm font-bold text-ink mb-1">16GB 音樂雙主力矩陣</h3>
+        <p class="text-xs text-muted leading-relaxed"><code class="font-mono text-ink">ACE-Step 1.5</code>（MIT）與 <code class="font-mono text-ink">HeartMuLa-3B</code>（Apache 2.0）為商用主力；<code class="font-mono text-ink">YuE2-3B INT8</code> 與 <code class="font-mono text-ink">SongGeneration 2</code> 定位個人非商用實驗室。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-hardware" class="domain-section space-y-6">
+    <div class="bg-white rounded-2xl border border-stoneborder p-5 sm:p-6 shadow-xs">
+      <div class="max-w-3xl mb-5">
+        <span class="text-xs font-mono font-semibold text-tealcore">DOMAIN 01｜HARDWARE TOPOLOGY & BLACKWELL COMPATIBILITY</span>
+        <h2 class="text-xl font-bold text-ink mt-1">工作站多卡算力預算、儲存安全契約與 RTX 5080 (<code class="font-mono">sm_120</code>) 避坑清單</h2>
+        <p class="text-sm text-muted mt-2 leading-relaxed">
+          本區塊解析 Spoke D 在工作站全域拓撲中的資源邊界與排程紀律。您可切換「現役雙卡（RTX 5080 16GB 動態調度）」與「未來三卡（RTX 3090 24GB 常駐音訊中樞）」模擬 VRAM 負載，檢視 <code class="font-mono text-ink">gpu-lease</code> 三級搶佔機制與唯讀資產鎖定規範，並逐項核對 Blackwell <code class="font-mono text-ink">sm_120</code> 核心相容性防雷清單。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-alabaster rounded-xl border border-stoneborder p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-ink">GPU VRAM 預算模型與安全上限模擬</h3>
+              <p class="text-xs text-muted">切換硬體階段檢視任務顯存佔用與安全邊界</p>
+            </div>
+            <div class="inline-flex rounded-lg border border-stoneborder bg-white p-1 text-xs">
+              <button type="button" id="vramMode5080" class="px-3 py-1.5 rounded-md font-medium bg-tealcore text-white transition cursor-pointer">
+                現役 RTX 5080 (16GB)
+              </button>
+              <button type="button" id="vramMode3090" class="px-3 py-1.5 rounded-md font-medium text-muted hover:text-ink transition cursor-pointer">
+                未來 RTX 3090 (24GB)
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="vramChart"></canvas>
+          </div>
+
+          <div id="vramInsightBox" class="mt-4 p-3 rounded-lg bg-white border border-stoneborder text-xs text-muted leading-relaxed">
+            <strong class="text-ink">現役雙卡策略：</strong>AMD R9700 32GB 獨占常駐 <code class="font-mono text-ink">:8080</code>（26–28 GB），Spoke D 嚴禁私自載入重複 LLM。RTX 5080 扣除驅動保留後安全上限為 <strong class="text-tealcore">14.8 GB</strong>，嚴格執行單一重模型駐留與 <code class="font-mono text-ink">torch.cuda.empty_cache()</code> 清理。
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-alabaster rounded-xl border border-stoneborder p-4">
+            <h3 class="text-sm font-bold text-ink mb-2.5 flex items-center gap-2">
+              <span>⚡</span> <code class="font-mono">gpu-lease</code> 三級優先權排程契約
+            </h3>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-white border border-stoneborder flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-800 font-mono font-semibold">HIGH</span>
+                  <span class="font-semibold text-ink ml-1.5">即時語音通話搶佔級</span>
+                  <p class="text-muted mt-1">Spoke C (Elio) 與 Spoke F 回合旁白，抵達時立即暫停 <code class="font-mono">BATCH</code> 任務。</p>
+                </div>
+                <span class="font-mono text-tealcore font-semibold shrink-0">&lt; 1.5s</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-stoneborder flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-1.5 py-0.5 rounded bg-amberlight text-amberaccent font-mono font-semibold">INTERACTIVE</span>
+                  <span class="font-semibold text-ink ml-1.5">互動變聲與作曲級</span>
+                  <p class="text-muted mt-1">RoFormer 分離、RVC 翻唱、ACE-Step 1.5 / HeartMuLa 音樂生成。</p>
+                </div>
+                <span class="font-mono text-ink shrink-0">7–13 GB</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-stoneborder flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-1.5 py-0.5 rounded bg-sand text-muted font-mono font-semibold">BATCH</span>
+                  <span class="font-semibold text-ink ml-1.5">離線探礦與微調級</span>
+                  <p class="text-muted mt-1">12 集全季聲紋探礦、Few-Shot / LoRA 訓練，支援 Checkpoint 退讓。</p>
+                </div>
+                <span class="font-mono text-ink shrink-0"><= 2 並發</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-alabaster rounded-xl border border-stoneborder p-4">
+            <h3 class="text-sm font-bold text-ink mb-2 flex items-center gap-2">
+              <span>🔒</span> 儲存、記憶體與資產唯讀紅線
+            </h3>
+            <ul class="space-y-1.5 text-xs text-muted">
+              <li class="flex items-start gap-2">
+                <span class="text-tealcore font-bold">•</span>
+                <span><strong class="text-ink">FLAC 無損暫存省 45%：</strong>12 集 48kHz/24-bit 暫存採 FLAC（估算 <strong class="text-ink">2.55 GB</strong>），較未壓縮 WAV（4.63 GB）大幅減輕 64GB DDR5 與磁碟 I/O 壓力。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-tealcore font-bold">•</span>
+                <span><strong class="text-ink">內容定址倉儲：</strong>所有模型統一存於 <code class="font-mono text-ink">/mnt/c/ai_models/_store</code> 並以唯讀 Symlink 引用，禁止重複下載。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amberaccent font-bold">•</span>
+                <span><strong class="text-ink">核心權重雙重鎖死：</strong>個人核心 RVC/LoRA 隔離於 <code class="font-mono text-ink">_store/protected/</code> 並施加系統 <code class="font-mono text-ink">chattr +i</code> 與程式碼寫入攔截。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-stoneborder">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold text-ink">NVIDIA RTX 5080（Blackwell <code class="font-mono">sm_120</code>）底層相容性與編譯避坑核對表</h3>
+          <span id="sm120Counter" class="text-xs font-mono px-2.5 py-1 rounded bg-teallight text-tealdark font-semibold">已確認 5 / 5 項紅線</span>
+        </div>
+        <div id="sm120List" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-mining" class="domain-section space-y-6">
+    <div class="bg-white rounded-2xl border border-stoneborder p-5 sm:p-6 shadow-xs">
+      <div class="max-w-3xl mb-5">
+        <span class="text-xs font-mono font-semibold text-tealcore">DOMAIN 02｜DEFERRED-SR ANIME VOICEPRINT MINING</span>
+        <h2 class="text-xl font-bold text-ink mt-1">自動化「雜亂多集數動畫」人聲清洗與延遲超解析聲紋探礦管線</h2>
+        <p class="text-sm text-muted mt-2 leading-relaxed">
+          針對台詞散落於 12 集以上季番的動漫配角，直接對全劇執行 48kHz 神經網路超解析會浪費超過 95% 算力在無效片段。透過下方的「延遲超解析漏斗試算器」調整集數與配角戲份比例，即可即時量化算力節省倍數，並互動操作 Stage 1–3 工具鏈與雙聲紋引擎（<code class="font-mono text-ink">CAM++</code> + <code class="font-mono text-ink">WeSpeaker</code>）灰區救援模擬器。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-alabaster rounded-xl border border-stoneborder p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-ink mb-3">延遲超解析漏斗（Deferred Super-Resolution Funnel）算力試算</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 p-3.5 rounded-xl bg-white border border-stoneborder">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="epSlider" class="font-medium text-ink">動畫總集數（24分/集）</label>
+                <span id="epVal" class="font-mono font-bold text-tealcore">12 集 (288 分)</span>
+              </div>
+              <input id="epSlider" type="range" min="6" max="24" step="1" value="12" class="w-full accent-tealcore cursor-pointer">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="shareSlider" class="font-medium text-ink">目標配角對話佔比</label>
+                <span id="shareVal" class="font-mono font-bold text-tealcore">3.0%</span>
+              </div>
+              <input id="shareSlider" type="range" min="1" max="10" step="0.5" value="3" class="w-full accent-tealcore cursor-pointer">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 mb-4 text-center">
+            <div class="p-2.5 rounded-lg bg-white border border-stoneborder">
+              <div class="text-[11px] text-muted">全劇有效對話 (45%)</div>
+              <div id="kpiDialogue" class="text-base font-mono font-bold text-ink mt-0.5">129.6 分</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-stoneborder">
+              <div class="text-[11px] text-muted">配角原始目標語料</div>
+              <div id="kpiTargetMin" class="text-base font-mono font-bold text-tealcore mt-0.5">3.89 分</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-teallight/60 border border-tealcore/30">
+              <div class="text-[11px] text-tealdark font-medium">超解析算力節省倍數</div>
+              <div id="kpiSavings" class="text-base font-mono font-bold text-tealdark mt-0.5">74.1x</div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="miningFunnelChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-alabaster rounded-xl border border-stoneborder p-4">
+            <h3 class="text-sm font-bold text-ink mb-2.5">三階段清洗與探礦架構（點擊切換階段細節）</h3>
+            <div class="grid grid-cols-3 gap-2 mb-3">
+              <button type="button" data-stage="s1" class="stage-btn px-3 py-2 rounded-lg text-xs font-semibold bg-tealcore text-white border border-tealcore transition cursor-pointer">
+                Stage 1 聲學洗淨
+              </button>
+              <button type="button" data-stage="s2" class="stage-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-muted border border-stoneborder hover:text-ink transition cursor-pointer">
+                Stage 2 OSD 與探礦
+              </button>
+              <button type="button" data-stage="s3" class="stage-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-muted border border-stoneborder hover:text-ink transition cursor-pointer">
+                Stage 3 SR 與 QC 閘門
+              </button>
+            </div>
+            <div id="stageDetailPanel" class="p-3.5 rounded-xl bg-white border border-stoneborder text-xs space-y-2 leading-relaxed"></div>
+          </div>
+
+          <div class="bg-alabaster rounded-xl border border-stoneborder p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-ink">雙引擎聲紋與品質閘門聯審模擬器</h3>
+              <span class="text-[11px] font-mono text-muted">克服喊叫相似度驟降 (94.7% ➔ 44.7%)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs mb-3">
+              <div>
+                <div class="flex justify-between mb-0.5">
+                  <span class="text-muted">CAM++ 餘弦相似度</span>
+                  <span id="simCamVal" class="font-mono font-bold text-ink">0.64</span>
+                </div>
+                <input id="simCamSlider" type="range" min="0.40" max="0.95" step="0.01" value="0.64" class="w-full accent-tealcore cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5">
+                  <span class="text-muted">WeSpeaker 複審分</span>
+                  <span id="simWsVal" class="font-mono font-bold text-ink">0.71</span>
+                </div>
+                <input id="simWsSlider" type="range" min="0.40" max="0.95" step="0.01" value="0.71" class="w-full accent-tealcore cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5">
+                  <span class="text-muted">pyannote OSD 重疊</span>
+                  <span id="simOsdVal" class="font-mono font-bold text-ink">30 ms</span>
+                </div>
+                <input id="simOsdSlider" type="range" min="0" max="200" step="10" value="30" class="w-full accent-tealcore cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5">
+                  <span class="text-muted">UTMOSv2 自然度</span>
+                  <span id="simUtmosVal" class="font-mono font-bold text-ink">3.55</span>
+                </div>
+                <input id="simUtmosSlider" type="range" min="2.50" max="4.50" step="0.05" value="3.55" class="w-full accent-tealcore cursor-pointer">
+              </div>
+            </div>
+            <div id="qcDecisionBanner" class="p-3 rounded-lg border text-xs font-medium"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-cloning" class="domain-section space-y-6">
+    <div class="bg-white rounded-2xl border border-stoneborder p-5 sm:p-6 shadow-xs">
+      <div class="max-w-3xl mb-5">
+        <span class="text-xs font-mono font-semibold text-tealcore">DOMAIN 03｜FEW-SHOT VOICE CLONING & EXTREME EMOTION TRANSFER</span>
+        <h2 class="text-xl font-bold text-ink mt-1">依素材時長之語音克隆矩陣與「平淡配角極端情緒遷移」三大策略</h2>
+        <p class="text-sm text-muted mt-2 leading-relaxed">
+          不同配角的乾淨語料總長差異極大，盲目對 1 分鐘語料跑全參數微調只會產生電音過擬合。請選擇您手上的乾淨素材時長等級以檢視最佳模型與超參數（含 <code class="font-mono text-ink">GPT-SoVITS v2ProPlus</code> 網路安全紅線），並透過右側「極端情緒遷移實驗室」調整 <code class="font-mono text-ink">IndexTTS-2.5</code> 情感權重 <code class="font-mono text-ink">emo_alpha</code> 與 RVC 動態包絡參數。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-alabaster rounded-xl border border-stoneborder p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-ink mb-2.5">1. 依乾淨語料總長選擇最佳克隆方案</h3>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <button type="button" data-tier="t30s" class="tier-btn px-3 py-2 rounded-lg text-xs font-semibold bg-tealcore text-white border border-tealcore transition cursor-pointer">
+              30s – 1min (客串)
+            </button>
+            <button type="button" data-tier="t2m" class="tier-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-muted border border-stoneborder hover:text-ink transition cursor-pointer">
+              2min – 10min (配角)
+            </button>
+            <button type="button" data-tier="t15m" class="tier-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-muted border border-stoneborder hover:text-ink transition cursor-pointer">
+              15min+ (看板/副角)
+            </button>
+          </div>
+          <div id="cloningTierPanel" class="p-4 rounded-xl bg-white border border-stoneborder text-xs space-y-3 leading-relaxed"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-alabaster rounded-xl border border-stoneborder p-4 sm:p-5 space-y-4">
+          <h3 class="text-sm font-bold text-ink">2. 平淡配角合成暴怒／哭泣／嘶吼之三大策略</h3>
+
+          <div class="p-3.5 rounded-xl bg-white border border-stoneborder space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-tealcore">策略一：IndexTTS-2.5 跨說話人情感遷移調參</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amberlight text-amberaccent">自訂非 MIT 授權</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-muted">情感注入權重 <code class="font-mono text-ink">emo_alpha</code></span>
+                <span id="emoAlphaVal" class="font-mono font-bold text-tealcore">0.75</span>
+              </div>
+              <input id="emoAlphaSlider" type="range" min="0.30" max="1.00" step="0.05" value="0.75" class="w-full accent-tealcore cursor-pointer">
+            </div>
+            <div id="emoAlphaFeedback" class="p-2.5 rounded-lg bg-alabaster border border-stoneborder text-xs text-muted"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-stoneborder space-y-2">
+            <div class="text-xs font-bold text-ink">策略二：真人演技／VoiceDesign 底軌 ＋ RVC v2 雙階段轉換</div>
+            <p class="text-xs text-muted leading-relaxed">
+              Spoke A 動畫高潮與 Spoke F Boss 戰天花板方案：先以真人演技乾聲或 <code class="font-mono text-ink">Qwen3-TTS-1.7B-VoiceDesign</code> 生成張力底軌，再送入 RVC v2 48kHz 替換音色：
+            </p>
+            <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+              <div class="p-2 rounded bg-alabaster border border-stoneborder">
+                <div class="text-muted">F0 演算法</div>
+                <div class="font-bold text-ink mt-0.5">RMVPE / FCPE</div>
+              </div>
+              <div class="p-2 rounded bg-alabaster border border-stoneborder">
+                <div class="text-muted">清音氣息保護</div>
+                <div class="font-bold text-tealcore mt-0.5">protect 0.25–0.33</div>
+              </div>
+              <div class="p-2 rounded bg-alabaster border border-stoneborder">
+                <div class="text-muted">保留音量動態</div>
+                <div class="font-bold text-amberaccent mt-0.5">rms_mix 0.15–0.30</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-stoneborder space-y-1.5">
+            <div class="text-xs font-bold text-ink">策略三：三閘門聯鎖合成資料自舉擴增（Synthetic Bootstrapping）</div>
+            <p class="text-xs text-muted leading-relaxed">
+              由 R9700 生成 60–100 句激動台詞 ➔ <code class="font-mono text-ink">IndexTTS-2.5</code> 雙抽卡 (<code class="font-mono text-ink">0.65 / 0.78</code>) ➔ 必須同時通過 <strong class="text-ink">UTMOSv2 ≥ 3.65</strong>、<strong class="text-ink">CAM++ ≥ 0.74 &amp; WeSpeaker ≥ 0.72</strong>（且遠離情緒原聲優 <strong class="text-ink">margin ≥ 0.15</strong>）、<strong class="text-ink">CER ≤ 5%</strong>，且回流樣本嚴格上限 <strong class="text-amberaccent">≤ 總訓練時長 25%</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-music" class="domain-section space-y-6">
+    <div class="bg-white rounded-2xl border border-stoneborder p-5 sm:p-6 shadow-xs">
+      <div class="max-w-3xl mb-5">
+        <span class="text-xs font-mono font-semibold text-tealcore">DOMAIN 04｜ZERO-THEORY AI SONGWRITING & 3-STAGE COVER MASTERING</span>
+        <h2 class="text-xl font-bold text-ink mt-1">零樂理 AI 作詞作曲、16GB 開源音樂模型對比與三階段商業歌曲翻唱管線</h2>
+        <p class="text-sm text-muted mt-2 leading-relaxed">
+          由於口語 TTS 缺乏十二平均律基頻量化、長母音顫音支撐與拍點對齊能力，歌唱任務必須透過「R9700 歌詞音節規劃 ➔ 一體化 AI 音樂生成 ➔ 三階段 RoFormer 分離 ＋ 和聲鎖定 RVC/SVC 音色替換」完成。下方提供 16GB 音樂模型商用授權篩選圖表、即時歌詞音節檢查器與翻唱移調計算機。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-6">
+        <div class="lg:col-span-7 bg-alabaster rounded-xl border border-stoneborder p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-ink">16GB VRAM 開源全曲音樂模型 VRAM 與授權對比</h3>
+              <p class="text-xs text-muted">依商用授權合規性篩選模型（Teal = 可商用 / Amber = 限非商用）</p>
+            </div>
+            <select id="musicLicenseFilter" class="px-2.5 py-1.5 rounded-lg bg-white border border-stoneborder text-xs font-medium text-ink cursor-pointer">
+              <option value="all">顯示全部 5 大模型</option>
+              <option value="commercial">僅限可商用 (MIT / Apache 2.0)</option>
+              <option value="noncommercial">個人非商用實驗室 (CC BY-NC / Custom)</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="musicModelChart"></canvas>
+          </div>
+          <div id="musicModelCards" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-alabaster rounded-xl border border-stoneborder p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-ink">零樂理 R9700 歌詞音節約束即時驗證器</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teallight text-tealdark font-semibold">目標：4–8 音節/行</span>
+            </div>
+            <p class="text-xs text-muted mb-2.5">單行超過 10–12 音節會迫使 AI 音樂模型硬塞拍點導致嚴重吃字。試著編輯下方歌詞檢視節奏安全度：</p>
+            <textarea id="lyricInput" rows="5" class="w-full p-2.5 rounded-lg bg-white border border-stoneborder font-mono text-xs text-ink focus:outline-none focus:border-tealcore">[Verse 1]
+夜空を切り裂く光
+記憶の扉を叩く
+[Chorus]
+燃え上がれこの鼓動
+限界を超えて走り出せ今すぐに</textarea>
+            <div id="lyricAuditResult" class="mt-2.5 space-y-1 text-xs"></div>
+          </div>
+
+          <div class="bg-alabaster rounded-xl border border-stoneborder p-4">
+            <h3 class="text-sm font-bold text-ink mb-2">三階段商業歌曲翻唱與和聲鎖定移調計算機</h3>
+            <div class="grid grid-cols-2 gap-2.5 text-xs mb-3">
+              <div>
+                <label class="block text-muted mb-1">原唱聲部</label>
+                <select id="origVoiceSel" class="w-full p-2 rounded-lg bg-white border border-stoneborder text-ink">
+                  <option value="female">女聲原唱 (Female)</option>
+                  <option value="male">男聲原唱 (Male)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-muted mb-1">目標角色聲部</label>
+                <select id="targetVoiceSel" class="w-full p-2 rounded-lg bg-white border border-stoneborder text-ink">
+                  <option value="female">女動漫角色 (Female)</option>
+                  <option value="male">男動漫角色 (Male)</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <div class="flex justify-between mb-1">
+                  <span class="text-muted">全曲降 Key 微調（防副歌高音破音，建議 |Δk| ≤ 4）</span>
+                  <span id="songKeyShiftVal" class="font-mono font-bold text-tealcore">0 半音</span>
+                </div>
+                <input id="songKeyShiftSlider" type="range" min="-4" max="4" step="1" value="0" class="w-full accent-tealcore cursor-pointer">
+              </div>
+            </div>
+            <div id="transposeOutput" class="p-3 rounded-lg bg-white border border-stoneborder text-xs space-y-1.5 font-mono"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-stoneborder">
+        <h3 class="text-sm font-bold text-ink mb-3">3-Stage 音軌分離 ➔ 平行三路分流 ➔ Pedalboard & FFmpeg 母帶訊號鏈</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+            <div class="font-mono font-bold text-tealcore mb-1">STEP 1｜主伴奏分離</div>
+            <div class="font-semibold text-ink mb-1">BS-Roformer ep_317</div>
+            <p class="text-muted">分離立體聲 <code class="font-mono text-ink">Instrumental.flac</code> 與全人聲 <code class="font-mono text-ink">Vocals_All.flac</code>（SDR 12.98）。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+            <div class="font-mono font-bold text-tealcore mb-1">STEP 2｜主唱與和聲剝離</div>
+            <div class="font-semibold text-ink mb-1">Mel-Band Karaoke</div>
+            <p class="text-muted">剝離 <code class="font-mono text-ink">Lead_Vocal_Wet</code> 與 <code class="font-mono text-ink">Backing_Vocals</code>；<strong class="text-ink">和聲不進 RVC</strong>，混音降 2–3dB 保留商業空間感。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+            <div class="font-mono font-bold text-tealcore mb-1">STEP 3｜去混響與 RVC 變聲</div>
+            <div class="font-semibold text-ink mb-1">DeReverb + RVC v2</div>
+            <p class="text-muted">先以 <code class="font-mono text-ink">DeReverb (SDR 19.17)</code> 取乾聲，再以 <code class="font-mono text-ink">RMVPE + ContentVec + faiss-cpu</code> 替換音色。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-alabaster border border-stoneborder">
+            <div class="font-mono font-bold text-amberaccent mb-1">STEP 4｜Pedalboard + FFmpeg</div>
+            <div class="font-semibold text-ink mb-1">-14.0 LUFS 母帶輸出</div>
+            <p class="text-muted">85Hz HPF / 3.2kHz 增益 / 壓縮混響 ➔ FFmpeg 去齒音、<code class="font-mono text-ink">sidechaincompress</code> 避讓與 Two-Pass <code class="font-mono text-ink">-ar 48000</code> 定響。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-mcp" class="domain-section space-y-6">
+    <div class="bg-white rounded-2xl border border-stoneborder p-5 sm:p-6 shadow-xs">
+      <div class="max-w-3xl mb-5">
+        <span class="text-xs font-mono font-semibold text-tealcore">DOMAIN 05｜FASTMCP SERVICE CONTRACT, CODE VAULT & ROLLOUT</span>
+        <h2 class="text-xl font-bold text-ink mt-1"><code class="font-mono">audio-lab-mcp</code> 服務契約、跨 Spoke 整合與落地工程程式碼庫</h2>
+        <p class="text-sm text-muted mt-2 leading-relaxed">
+          Spoke D 採用獨立 <code class="font-mono text-ink">fastmcp</code> 套件封裝非同步 MCP 伺服器（避開官方 <code class="font-mono text-ink">mcp 2.0.0</code> 移除 <code class="font-mono text-ink">mcp.server.fastmcp</code> 之斷裂變更），並內建唯讀保護區寫入攔截。下方提供路徑安全沙盒測試、四大下游 Spoke SLA 矩陣、完整可複製 Bash/Python 管線程式碼與四階段部署驗收清單。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-6">
+        <div class="lg:col-span-5 bg-alabaster rounded-xl border border-stoneborder p-4 space-y-3">
+          <h3 class="text-sm font-bold text-ink">🛡️ <code class="font-mono">assert_not_protected_write</code> 路徑安全沙盒</h3>
+          <p class="text-xs text-muted">測試 <code class="font-mono text-ink">audio-lab-mcp</code> 在執行寫入前對 <code class="font-mono text-ink">/mnt/c/ai_models/_store/protected/</code> 的防護攔截：</p>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <button type="button" data-path="/mnt/c/ai_models/_store/protected/core_rvc.pth" class="preset-path-btn px-2 py-1 rounded bg-white border border-stoneborder hover:border-amberaccent text-amberaccent cursor-pointer">
+              測試受保護路徑
+            </button>
+            <button type="button" data-path="/mnt/c/workstation_data/spoke_d_work/char_a/out.flac" class="preset-path-btn px-2 py-1 rounded bg-white border border-stoneborder hover:border-tealcore text-tealcore cursor-pointer">
+              測試合法工作區
+            </button>
+          </div>
+          <input id="mcpPathInput" type="text" value="/mnt/c/ai_models/_store/protected/core_rvc.pth" class="w-full p-2 rounded-lg bg-white border border-stoneborder font-mono text-xs text-ink">
+          <div id="mcpPathResult" class="p-3 rounded-lg border text-xs font-mono"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-alabaster rounded-xl border border-stoneborder p-4">
+          <h3 class="text-sm font-bold text-ink mb-2.5">下游四大子專案（Spokes A / C / E / F）調用與 SLA 契約</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-stoneborder text-muted">
+                  <th class="py-2 pr-3 font-semibold">消費端 Spoke</th>
+                  <th class="py-2 px-3 font-semibold">調用 MCP 工具</th>
+                  <th class="py-2 px-3 font-semibold">佇列與延遲</th>
+                  <th class="py-2 pl-3 font-semibold">特殊整合規範</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stoneborder/70">
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-ink">Spoke A<br><span class="font-normal text-muted">H3 Studio 二創</span></td>
+                  <td class="py-2.5 px-3 font-mono text-[11px] text-tealcore">extract_anime_voiceprint<br>synthesize_expressive_voice</td>
+                  <td class="py-2.5 px-3 font-mono">BATCH / INTERACTIVE<br><span class="text-muted">唇形誤差 &lt; 40ms</span></td>
+                  <td class="py-2.5 pl-3 text-muted">受保護 RVC 替換音色，或 <code class="font-mono text-ink">IndexTTS-2.5</code> 配 <code class="font-mono text-ink">LatentSync 1.6</code>。</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-ink">Spoke C<br><span class="font-normal text-muted">Elio 虛擬夥伴</span></td>
+                  <td class="py-2.5 px-3 font-mono text-[11px] text-tealcore">synthesize_expressive_voice<br><span class="text-muted">(CosyVoice3 / Qwen3-TTS)</span></td>
+                  <td class="py-2.5 px-3 font-mono text-red-700 font-semibold">HIGH (搶佔級)<br>TTFA &lt; 1.5s</td>
+                  <td class="py-2.5 pl-3 text-muted">Barge-in 打斷 <code class="font-mono text-ink">&lt; 300ms</code>；未來 RTX 3090 到位後常駐零搶佔。</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-ink">Spoke E<br><span class="font-normal text-muted">Discord 茶水間</span></td>
+                  <td class="py-2.5 px-3 font-mono text-[11px] text-tealcore">synthesize_expressive_voice<br><span class="text-muted">(多角色 Character Card)</span></td>
+                  <td class="py-2.5 px-3 font-mono">INTERACTIVE<br><span class="text-muted">#ai-lounge 推流</span></td>
+                  <td class="py-2.5 pl-3 text-muted">單引擎輪流合成短句並統一校正至 <code class="font-mono text-ink">-16 LUFS</code> 廣播。</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-ink">Spoke F<br><span class="font-normal text-muted">互動式 RPG 引擎</span></td>
+                  <td class="py-2.5 px-3 font-mono text-[11px] text-tealcore">synthesize_expressive_voice<br>compose_zero_theory_song</td>
+                  <td class="py-2.5 px-3 font-mono">HIGH (&lt; 3–8s)<br><span class="text-muted">主題曲 INTERACTIVE</span></td>
+                  <td class="py-2.5 pl-3 text-muted">即時生成 GM 旁白，Boss 戰觸發 <code class="font-mono text-ink">ACE-Step 1.5</code> + RVC 主題曲。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-6 bg-[#1C1B18] text-[#FAF9F6] rounded-xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-white/15">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-code="stage1" class="code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-tealcore text-white cursor-pointer">Stage1_Separate.sh</button>
+            <button type="button" data-code="stage2" class="code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-white/10 text-gray-300 hover:bg-white/20 cursor-pointer">Stage2_Mine.py</button>
+            <button type="button" data-code="stage3" class="code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-white/10 text-gray-300 hover:bg-white/20 cursor-pointer">Stage3_QC_LUFS.py</button>
+            <button type="button" data-code="emo" class="code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-white/10 text-gray-300 hover:bg-white/20 cursor-pointer">Emotion_Bootstrap.py</button>
+            <button type="button" data-code="cover" class="code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-white/10 text-gray-300 hover:bg-white/20 cursor-pointer">Cover_3Stage_Master.py</button>
+            <button type="button" data-code="mcp" class="code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-white/10 text-gray-300 hover:bg-white/20 cursor-pointer">audio_lab_mcp.py</button>
+          </div>
+          <button type="button" id="copyCodeBtn" class="px-3 py-1 rounded bg-white/15 hover:bg-white/25 text-xs font-mono text-white transition shrink-0 cursor-pointer">
+            📋 複製程式碼
+          </button>
+        </div>
+        <pre id="codeViewer" class="code-scroll overflow-x-auto text-xs font-mono leading-relaxed text-gray-200 max-h-80"></pre>
+      </div>
+
+      <div class="pt-4 border-t border-stoneborder">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-ink">落地部署順序與階段驗收檢查清單（工作站階段三）</h3>
+          <span id="rolloutProgressText" class="text-xs font-mono font-semibold text-tealcore">完成進度：0 / 4</span>
+        </div>
+        <div id="rolloutChecklist" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-stoneborder text-xs text-muted flex flex-col sm:flex-row items-center justify-between gap-2">
+  <div>Spoke D（Audio & Music Lab）深度工程研究報告互動儀表板｜依據 2026-12-13 工作站方案 B 契約建置</div>
+  <div class="font-mono">RTX 5080 (sm_120) • R9700 (:8080) • FastMCP</div>
+</footer>
+
+<script>
+const sm120Items = [
+  {
+    id: 'pt',
+    title: 'PyTorch >= 2.7.0+cu128 鎖定',
+    tag: 'CUDA 12.8 / 13.0',
+    desc: 'CUDA 12.4 以下輪子未編入 sm_120 機器碼，將拋出 no kernel image 錯誤；安裝時必將 torchaudio 與 torch 版本嚴格鎖齊。',
+    checked: true
+  },
+  {
+    id: 'fa',
+    title: '嚴禁強裝 FlashAttention-3',
+    tag: 'FA 2.7.4+ 或 SDPA',
+    desc: 'FA-3 依賴資料中心 Hopper (sm_90a) 專屬 wgmma 指令，在 RTX 5080 呼叫會直接硬崩潰；改用 flash-attn >= 2.7.4+cu128 或原生 SDPA。',
+    checked: true
+  },
+  {
+    id: 'rvc',
+    title: '徹底移除 RVC 舊版 fairseq 與 PyAV',
+    tag: 'HF Transformers',
+    desc: 'fairseq==0.12.2 於 Python 3.12+ 無法編譯；改由 HuggingFace transformers 載入 lengyue233/content-vec-best 第 12 層 768 維特徵。',
+    checked: true
+  },
+  {
+    id: 'ort',
+    title: '對齊 onnxruntime-gpu 與 bitsandbytes',
+    tag: 'ORT >= 1.23 / BNB >= 0.45.3',
+    desc: 'CUDA 12.8 鎖定 onnxruntime-gpu >= 1.23（CUDA 13 採 >= 1.27.0）並驗證 CUDAExecutionProvider；8-bit 訓練採 bitsandbytes >= 0.45.3。',
+    checked: true
+  },
+  {
+    id: 'faiss',
+    title: 'RVC 特徵檢索一律採 faiss-cpu',
+    tag: '零顯存・SIMD 加速',
+    desc: '單角索引僅數萬至二十萬筆向量，faiss-cpu 憑藉 AVX2/AVX-512 快取免除 GPU 搬運延遲，同時省下 1–2 GB 寶貴 VRAM。',
+    checked: true
+  }
+];
+
+const stageDetails = {
+  s1: {
+    title: 'Stage 1：物理聲學層分離、去混響與降噪（全季 48kHz FLAC 批次洗淨）',
+    points: [
+      '<strong>主伴奏分離：</strong>透過 <code class="font-mono text-ink">python-audio-separator</code>（v0.47–0.49）執行 <code class="font-mono text-ink">model_bs_roformer_ep_317_sdr_12.9755.ckpt</code>（~4.8–6.5 GB VRAM，RTX 5080 啟用 <code class="font-mono text-ink">--use_autocast</code> 單集 24 分鐘僅需約 1.5–2.0 分鐘）。',
+      '<strong>空間混響剝離：</strong>捨棄舊版 VR 塑膠感模型，採用 <code class="font-mono text-ink">dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt</code>（SDR 19.17）輸出 <code class="font-mono text-ink">noreverb</code> 純淨乾聲。',
+      '<strong>殘餘底噪抑制：</strong>GPU 空閒時採 <code class="font-mono text-ink">ClearerVoice-Studio MossFormer2_SE_48K</code>（~4 GB VRAM，SI-SDR 19.36 dB）；GPU 忙碌時自動切換零顯存 CPU <code class="font-mono text-ink">DeepFilterNet3</code>（<code class="font-mono text-ink">atten_lim_db=22.0</code>，RTF 0.145）。'
+    ]
+  },
+  s2: {
+    title: 'Stage 2：VAD 動態切分、重疊語音硬剔除與雙聲紋引擎全季撈取',
+    points: [
+      '<strong>16kHz 偵測映射 48kHz 母帶：</strong>以 <code class="font-mono text-ink">Silero VAD</code>（<code class="font-mono text-ink">min_speech=400ms</code>, <code class="font-mono text-ink">speech_pad_ms=250</code>）先保留短反應句，嚴格裁切 48kHz 24-bit 母帶。',
+      '<strong>重疊語音（OSD）零容忍：</strong>掃描 <code class="font-mono text-ink">pyannote/segmentation-3.0</code>（7-class Powerset 編碼），單切片累計雙人重疊 <code class="font-mono text-ink">&gt; 80 ms</code> 直接剔除，杜絕背景插話污染。',
+      '<strong>多錨點＋雙引擎灰區救援：</strong>人工選 3–5 句涵蓋平靜與激動錨點；<code class="font-mono text-ink">CAM++ &gt;= 0.72</code> 直接歸檔，<code class="font-mono text-ink">0.56–0.72</code> 灰區由 <code class="font-mono text-ink">WeSpeaker SimAM-ResNet100 &gt;= 0.65</code> 複審撈回吶喊與耳語。'
+    ]
+  },
+  s3: {
+    title: 'Stage 3：延遲超解析、互補式 MOS 閘門、雙 ASR 轉錄與課程學習排序',
+    points: [
+      '<strong>精準延遲頻寬修復：</strong>僅對撈出之 2.6–7.8 分鐘配角語料執行修復——分離高頻受損用 <code class="font-mono text-ink">Apollo</code>（44.1kHz 修復後升頻 48kHz），低頻寬舊番用 <code class="font-mono text-ink">MossFormer2_SR_48K</code> / <code class="font-mono text-ink">AP-BWE</code> / <code class="font-mono text-ink">UniverSR</code>。',
+      '<strong>雙重客觀 MOS 與響度標準化：</strong>同時要求 <code class="font-mono text-ink">UTMOSv2 &gt;= 3.2</code>（Prompt &gt;= 3.8）與 <code class="font-mono text-ink">DNSMOS P.835</code>（<code class="font-mono text-ink">BAK &gt;= 3.5</code>, <code class="font-mono text-ink">OVRL &gt;= 3.1</code>）；<code class="font-mono text-ink">pyloudnorm</code> 補零量測並校正至 <code class="font-mono text-ink">-23.0 LUFS</code>。',
+      '<strong>免費 BGM 覆核與課程排序：</strong><code class="font-mono text-ink">SenseVoice-Small</code> 檢出 <code class="font-mono text-ink">&lt;|BGM|&gt;</code> 直接淘汰，中文經 <code class="font-mono text-ink">opencc (s2twp)</code> 轉繁體；日語搭配 <code class="font-mono text-ink">litagin/anime-whisper</code>（<strong>嚴禁傳入 initial_prompt</strong>）；短句合併為 4–6s 並按中性基石優先排序。'
+    ]
+  }
+};
+
+const cloningTiers = {
+  t30s: {
+    badge: 'Zero-Shot / Prompt 驅動免微調',
+    models: '主力：Fun-CosyVoice3-0.5B-2512 (RL) ｜ 雙選：Qwen3-TTS-12Hz-1.7B-Base ｜ 快克隆：GPT-SoVITS v5turbo',
+    vram: 'CosyVoice3 推論 ~8.0 GB ｜ Qwen3-TTS 1.7B 推論 ~6.0 GB (BF16)',
+    params: '嚴選 1–3 段 5–10s 高純度參考音（UTMOSv2 >= 3.8, DNSMOS BAK >= 3.9）；Qwen3-TTS 必設 max_new_tokens=1024 並快取 .safetensors；CosyVoice3 支援 vLLM >= 0.11.0 雙向串流。',
+    warning: '避坑提示：實測顯示 Qwen3-TTS 0.6B 在長文克隆會出現高達 106 次超過 1.5 秒異常停頓（最長 27 秒），務必鎖定 1.7B 版本；GPT-SoVITS v5 已於 2026-10-31 移出訓練介面，僅作 Zero-Shot 推論。'
+  },
+  t2m: {
+    badge: 'Few-Shot 輕量微調 ＋ 48kHz 音色補償',
+    models: '主力：GPT-SoVITS v2ProPlus Few-Shot ＋ RVC v2 (48kHz, RMVPE, ContentVec 768)',
+    vram: 'v2ProPlus 微調 ~8–10 GB（推論 ~3–4 GB）｜ RVC v2 訓練 ~6–8 GB（推論 ~2.0 GB）',
+    params: 'SoVITS v2ProPlus: batch_size=4–8, epochs=8–12（預設 8，過訓變機械音）, lr=1e-4；GPT (S1): epochs=10–15；RVC v2: 48kHz, batch_size=8, epochs=150–200。全語料 UTMOSv2 >= 4.0 時方可改選 v4 LoRA (rank=8, epochs=2–4)。',
+    warning: '高危安全紅線：GPT-SoVITS 曾揭露 CVE-2026-140281（CVSS 9.2）與 Issue #2879 未授權 RCE 漏洞，嚴禁綁定 0.0.0.0，一律僅綁 127.0.0.1 由 FastMCP 內網呼叫！'
+  },
+  t15m: {
+    badge: '全量微調 / LoRA SFT ＋ 多情緒分桶 Profile 庫',
+    models: '主力：Qwen3-TTS-12Hz-1.7B-Base SFT/LoRA ＋ 情緒分桶 ｜ 或 GPT-SoVITS v2ProPlus 全量微調 ＋ profiles/*.yaml',
+    vram: 'Qwen3-TTS 1.7B SFT（8-bit AdamW + Grad Ckpt）：~13.5–14.2 GB（落於 14.8 GB 安全線內）',
+    params: 'Qwen3-TTS 1.7B SFT 必設 lr=2e-6（官方預設 2e-5 在小批次會崩壞出雜音）、batch_size=2、grad_accum=4、epochs=5–10、gradient_checkpointing=True、use_8bit_optimizer=True。',
+    warning: '版本挑選紀律：實戰顯示後期 Checkpoint 即使 Loss 續降仍可能音質劣化，須每 2–3 Epoch 執行 UTMOSv2 + CAM++ + 人工盲聽挑選最佳代次，並搭配多情緒 profiles/*.yaml 即時切換語氣。'
+  }
+};
+
+const musicModelsData = [
+  {
+    name: 'ACE-Step 1.5 (2B)',
+    vram: 8.5,
+    licenseType: 'commercial',
+    licenseLabel: 'MIT (可商用)',
+    speed: '< 10s (3090)',
+    highlight: '8.5GB 免 Offload 極速抽卡，支援 0.1s repaint、cover、lego 加軌與 12GB 客製 LoRA。'
+  },
+  {
+    name: 'ACE-Step 1.5 XL (4B)',
+    vram: 13.0,
+    licenseType: 'commercial',
+    licenseLabel: 'MIT (可商用)',
+    speed: 'Turbo 8步 / Base 45步',
+    highlight: '開 Offload 約 13GB；日系動漫搖滾弦樂與鼓組俐落，嚴守每行 4–8 音節防吞字。'
+  },
+  {
+    name: 'HeartMuLa-3B + MuLaCover',
+    vram: 10.0,
+    licenseType: 'commercial',
+    licenseLabel: 'Apache 2.0 (可商用)',
+    speed: '~73.4s / 240s曲',
+    highlight: '日文與日英混唱咬字極清晰；必設 --mula_dtype bf16 且 --codec_dtype fp32 保音質。'
+  },
+  {
+    name: 'DiffRhythm 2',
+    vram: 8.0,
+    licenseType: 'commercial',
+    licenseLabel: 'Apache 2.0 (推論商用)',
+    speed: '~10–20s 極速',
+    highlight: 'Block Flow Matching (--chunked) 僅 8GB，適合中英文靈感草稿，日語動漫語料較少。'
+  },
+  {
+    name: 'YuE2-3B (INT8 / Q8)',
+    vram: 8.0,
+    licenseType: 'noncommercial',
+    licenseLabel: 'CC BY-NC 4.0 (非商用)',
+    speed: '~120–150s (4分曲)',
+    highlight: 'BF16 需 11–14GB，INT8 僅 8GB；支援白盒可編輯 ABC 樂譜 CoT 微調旋律與和弦。'
+  },
+  {
+    name: 'SongGeneration 2 (LeVo 2)',
+    vram: 14.5,
+    licenseType: 'noncommercial',
+    licenseLabel: '騰訊自訂非商用',
+    speed: 'Offload 緊繃運行',
+    highlight: '盲測原始音質自然度極高，且支援 -separate 旗標直出分離人聲與伴奏雙軌。'
+  }
+];
+
+const codeSnippets = {
+  stage1: `#!/usr/bin/env bash
+# Stage 1A: 全季批次音軌抽取、BS-Roformer 人聲分離與 Mel-Band RoFormer 去混響 (gpu-lease BATCH)
+set -euo pipefail
+
+RAW_DIR="/mnt/c/workstation_data/anime_raw"
+WORK_DIR="/mnt/c/workstation_data/spoke_d_work/char_side_a"
+MODEL_STORE="/mnt/c/ai_models/_store/audio_separator"
+
+mkdir -p "\${WORK_DIR}"/{00_pcm48,01_vocals,02_dereverb,03_denoised}
+
+for f in "\${RAW_DIR}"/*.{mkv,mp4}; do
+  [ -e "$f" ] || continue
+  base=$(basename "\${f%.*}")
+  ffmpeg -y -hide_banner -loglevel warning -i "$f" \\
+    -map 0:a:0 -c:a flac -sample_fmt s32 -ar 48000 -ac 2 \\
+    "\${WORK_DIR}/00_pcm48/\${base}.flac"
+done
+
+audio-separator "\${WORK_DIR}/00_pcm48" \\
+  --model_file_dir "\${MODEL_STORE}" \\
+  --model_filename "model_bs_roformer_ep_317_sdr_12.9755.ckpt" \\
+  --single_stem Vocals \\
+  --output_dir "\${WORK_DIR}/01_vocals" \\
+  --output_format flac \\
+  --mdxc_batch_size 4 --mdxc_segment_size 256 --mdxc_overlap 4 \\
+  --use_autocast --normalization 0.9
+
+audio-separator "\${WORK_DIR}/01_vocals" \\
+  --model_file_dir "\${MODEL_STORE}" \\
+  --model_filename "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt" \\
+  --single_stem noreverb \\
+  --output_dir "\${WORK_DIR}/02_dereverb" \\
+  --output_format flac \\
+  --mdxc_batch_size 4 --mdxc_segment_size 256 --mdxc_overlap 4 --use_autocast`,
+
+  stage2: `import json
+from pathlib import Path
+import librosa
+import numpy as np
+import soundfile as sf
+import torch
+from modelscope.pipelines import pipeline as ms_pipeline
+from pyannote.audio import Inference as PyannoteInference, Model as PyannoteModel
+from silero_vad import get_speech_timestamps, load_silero_vad
+import wespeaker
+
+def cosine_sim(a: np.ndarray, b: np.ndarray) -> float:
+    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-8))
+
+def run_stage2_mining(
+    denoised_dir: Path,
+    anchor_wavs: list[Path],
+    out_dir: Path,
+    hf_token: str,
+    cam_high: float = 0.72,
+    cam_gray: float = 0.56,
+    wespk_gray: float = 0.65,
+    max_osd_sec: float = 0.08,
+) -> list[dict]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    device = "cuda:0" if torch.cuda.is_available() else "cpu"
+    vad_model = load_silero_vad(onnx=False)
+    seg_model = PyannoteModel.from_pretrained("pyannote/segmentation-3.0", token=hf_token)
+    seg_infer = PyannoteInference(seg_model, step=2.5, device=torch.device(device))
+    cam_sv = ms_pipeline(task="speaker-verification", model="iic/speech_campplus_sv_zh_en_16k-common_advanced", device=device)
+    ws_model = wespeaker.load_model("english")
+    ws_model.set_device(device)
+
+    def get_cam_emb(wav_path: str) -> np.ndarray:
+        res = cam_sv([wav_path, wav_path], output_emb=True)
+        return np.asarray(res["embs"][0], dtype=np.float32)
+
+    anchor_cam = [get_cam_emb(str(p)) for p in anchor_wavs]
+    anchor_ws = [ws_model.extract_embedding(str(p)).cpu().numpy() for p in anchor_wavs]
+    mined_records = []
+    tmp_16k = out_dir / "_tmp_16k.wav"
+
+    for ep_path in sorted(denoised_dir.glob("*.flac")):
+        wav48, sr = sf.read(ep_path, dtype="float32")
+        wav16 = librosa.resample(wav48, orig_sr=48000, target_sr=16000)
+        powerset_scores = seg_infer({"waveform": torch.from_numpy(wav16[None, :]), "sample_rate": 16000})
+        frame_dur = powerset_scores.sliding_window.step
+        overlap_mask = np.argmax(powerset_scores.data, axis=-1) >= 4
+
+        ts_list = get_speech_timestamps(
+            torch.from_numpy(wav16), vad_model, sampling_rate=16000,
+            threshold=0.55, neg_threshold=0.40, min_speech_duration_ms=400,
+            max_speech_duration_s=8.0, min_silence_duration_ms=250, speech_pad_ms=250, return_seconds=True
+        )
+        for idx, ts in enumerate(ts_list):
+            s_sec, e_sec = ts["start"], ts["end"]
+            osd_sec = float(overlap_mask[int(s_sec / frame_dur):max(int(e_sec / frame_dur), int(s_sec / frame_dur) + 1)].sum() * frame_dur)
+            if osd_sec > max_osd_sec:
+                continue
+            clip48 = wav48[int(s_sec * 48000):int(e_sec * 48000)]
+            sf.write(tmp_16k, librosa.resample(clip48, orig_sr=48000, target_sr=16000), 16000)
+            score_c = max(cosine_sim(get_cam_emb(str(tmp_16k)), a) for a in anchor_cam)
+            if score_c < cam_gray:
+                continue
+            score_ws, tier = None, "auto_accept"
+            if score_c < cam_high:
+                score_ws = max(cosine_sim(ws_model.extract_embedding(str(tmp_16k)).cpu().numpy(), a) for a in anchor_ws)
+                if score_ws < wespk_gray:
+                    continue
+                tier = "gray_verified_expressive"
+            clip_path = out_dir / f"{ep_path.stem}_seg{idx:04d}.wav"
+            sf.write(clip_path, clip48, 48000, subtype="PCM_24")
+            mined_records.append({"file": str(clip_path), "cam_sim": round(score_c, 4), "wespk_sim": round(score_ws, 4) if score_ws else None, "tier": tier})
+    tmp_16k.unlink(missing_ok=True)
+    return mined_records`,
+
+  stage3: `import math, re
+from collections import Counter
+from pathlib import Path
+import librosa, numpy as np, opencc, pyloudnorm as pyln, soundfile as sf, utmosv2
+from funasr import AutoModel as FunASRModel
+
+cc_tw = opencc.OpenCC("s2twp")
+
+def safe_normalize_lufs(audio: np.ndarray, sr: int, target_lufs: float = -23.0, max_tp_db: float = -1.0) -> np.ndarray | None:
+    meter = pyln.Meter(sr)
+    min_len = int(sr * 0.45)
+    measure_buf = np.pad(audio, (0, max(0, min_len - len(audio)))) if len(audio) < min_len else audio
+    loudness = float(meter.integrated_loudness(measure_buf))
+    if not math.isfinite(loudness) or loudness < -60.0:
+        return None
+    peak_db = 20.0 * math.log10(float(np.max(np.abs(audio)) + 1e-9))
+    gain_db = min(target_lufs - loudness, max_tp_db - peak_db)
+    return (audio * (10.0 ** (gain_db / 20.0))).astype(np.float32)
+
+def stage3_qc_and_tag(mined_records: list[dict], out_clean_dir: Path, dnsmos_fn) -> list[dict]:
+    out_clean_dir.mkdir(parents=True, exist_ok=True)
+    mos_model = utmosv2.create_model(pretrained=True)
+    sv_asr = FunASRModel(model="iic/SenseVoiceSmall", trust_remote_code=False, device="cuda:0")
+    passed, phrase_counter = [], Counter()
+    for rec in mined_records:
+        wav48, sr = sf.read(rec["file"], dtype="float32")
+        wav16 = librosa.resample(wav48, orig_sr=sr, target_sr=16000)
+        utmos_score = float(mos_model.predict(data=wav16, sr=16000))
+        dns = dnsmos_fn(wav16, 16000)
+        if utmos_score < 3.2 or dns["BAK"] < 3.5 or dns["SIG"] < 3.3 or dns["OVRL"] < 3.1:
+            continue
+        raw_text = sv_asr.generate(input=wav16, language="auto", use_itn=True)[0]["text"]
+        tags = re.findall(r"<\\|([^|]+)\\|>", raw_text)
+        clean_text = cc_tw.convert(re.sub(r"<\\|[^|]+\\|>", "", raw_text).strip())
+        if "BGM" in tags or len(clean_text) < 2:
+            continue
+        norm_key = re.sub(r"[\\W_]+", "", clean_text.lower())
+        if phrase_counter[norm_key] >= 3:
+            continue
+        phrase_counter[norm_key] += 1
+        norm_wav = safe_normalize_lufs(wav48, sr, target_lufs=-23.0, max_tp_db=-1.0)
+        if norm_wav is None:
+            continue
+        out_path = out_clean_dir / Path(rec["file"]).name
+        sf.write(out_path, norm_wav, sr, subtype="PCM_24")
+        rec.update({"clean_file": str(out_path), "utmos": round(utmos_score, 3), "text": clean_text})
+        passed.append(rec)
+    return passed`,
+
+  emo: `from pathlib import Path
+import librosa, numpy as np, soundfile as sf, utmosv2
+
+def bootstrap_intense_emotion_clips(
+    indextts_engine, cam_emb_fn, wespk_emb_fn, asr_cer_emo_fn,
+    char_neutral_wav: Path, emo_ref_wav: Path, target_emotion: str,
+    scripts: list[str], out_dir: Path,
+) -> list[dict]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    mos_model = utmosv2.create_model(pretrained=True)
+    emb_target_c = cam_emb_fn(str(char_neutral_wav))
+    emb_donor_c = cam_emb_fn(str(emo_ref_wav))
+    emb_target_w = wespk_emb_fn(str(char_neutral_wav))
+
+    def cos(a: np.ndarray, b: np.ndarray) -> float:
+        return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-8))
+
+    accepted = []
+    for idx, text in enumerate(scripts):
+        for alpha in (0.65, 0.78):
+            cand_path = out_dir / f"cand_{idx:03d}_a{int(alpha * 100)}.wav"
+            indextts_engine.infer(
+                spk_audio_prompt=str(char_neutral_wav), text=text,
+                output_path=str(cand_path), emo_audio_prompt=str(emo_ref_wav),
+                emo_alpha=alpha, use_random=False,
+            )
+            wav, sr = sf.read(cand_path, dtype="float32")
+            wav16 = librosa.resample(wav, orig_sr=sr, target_sr=16000)
+            mos = float(mos_model.predict(data=wav16, sr=16000))
+            emb_cand_c = cam_emb_fn(str(cand_path))
+            sim_target_c = cos(emb_cand_c, emb_target_c)
+            sim_donor_c = cos(emb_cand_c, emb_donor_c)
+            sim_target_w = cos(wespk_emb_fn(str(cand_path)), emb_target_w)
+            cer, det_emo = asr_cer_emo_fn(wav16, text)
+
+            if (mos >= 3.65 and sim_target_c >= 0.74 and sim_target_w >= 0.72
+                and (sim_target_c - sim_donor_c) >= 0.15 and cer <= 0.05 and det_emo == target_emotion):
+                accepted.append({"file": str(cand_path), "utmos": round(mos, 3), "cam_sim": round(sim_target_c, 4)})
+                break
+            cand_path.unlink(missing_ok=True)
+    return accepted`,
+
+  cover: `import json, re, subprocess
+from pathlib import Path
+from pedalboard import Compressor, Delay, HighShelfFilter, HighpassFilter, Limiter, LowShelfFilter, PeakFilter, Pedalboard, Reverb
+from pedalboard.io import AudioFile
+
+def mix_and_master_ai_cover(
+    rvc_dry_vocal: Path, instrumental: Path, backing_vocals: Path,
+    final_master_out: Path, target_lufs: float = -14.0, target_tp: float = -1.0,
+) -> dict:
+    sr = 48000
+    shaped_vocal = final_master_out.with_name("_vocal_shaped.wav")
+    premaster_mix = final_master_out.with_name("_premaster_mix.wav")
+
+    with AudioFile(str(rvc_dry_vocal)).resampled_to(sr) as f:
+        audio = f.read(f.frames)
+
+    vocal_board = Pedalboard([
+        HighpassFilter(cutoff_frequency_hz=85.0),
+        LowShelfFilter(cutoff_frequency_hz=200.0, gain_db=-2.0, q=0.707),
+        PeakFilter(cutoff_frequency_hz=3200.0, gain_db=2.2, q=1.2),
+        HighShelfFilter(cutoff_frequency_hz=10000.0, gain_db=1.5, q=0.7),
+        Compressor(threshold_db=-18.0, ratio=3.5, attack_ms=10.0, release_ms=100.0),
+        Delay(delay_seconds=0.18, feedback=0.12, mix=0.06),
+        Reverb(room_size=0.30, damping=0.55, wet_level=0.14, dry_level=0.86, width=0.8),
+        Limiter(threshold_db=-1.0),
+    ])
+    effected = vocal_board(audio, sr)
+    with AudioFile(str(shaped_vocal), "w", sr, effected.shape[0]) as out_f:
+        out_f.write(effected)
+
+    filter_graph = (
+        "[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,"
+        "deesser=i=0.35:m=0.5:f=0.5:s=o,volume=1.05,asplit=2[vox_sc][vox_mix];"
+        "[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[inst_fmt];"
+        "[2:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=0.75[back_fmt];"
+        "[inst_fmt][vox_sc]sidechaincompress=threshold=0.04:ratio=2.2:attack=15:release=260:makeup=1.0[inst_ducked];"
+        "[inst_ducked][back_fmt][vox_mix]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[mixout]"
+    )
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(shaped_vocal), "-i", str(instrumental), "-i", str(backing_vocals), "-filter_complex", filter_graph, "-map", "[mixout]", "-c:a", "pcm_s24le", "-ar", "48000", str(premaster_mix)], check=True)
+
+    p1 = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(premaster_mix), "-af", f"loudnorm=I={target_lufs}:TP={target_tp}:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True, check=True)
+    stats = json.loads(re.search(r"\\{[^{}]*\\"input_i\\"[^{}]*\\}", p1.stderr, re.DOTALL).group(0))
+    loudnorm_p2 = f"loudnorm=I={target_lufs}:TP={target_tp}:LRA=11:linear=true:measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:offset={stats['target_offset']}"
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(premaster_mix), "-af", loudnorm_p2, "-c:a", "flac", "-ar", "48000", str(final_master_out)], check=True)
+    shaped_vocal.unlink(missing_ok=True)
+    premaster_mix.unlink(missing_ok=True)
+    return {"output": str(final_master_out), "measured_premaster": stats}`,
+
+  mcp: `from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated, Literal
+from fastmcp import Context, FastMCP
+from pydantic import BaseModel, Field
+
+PROTECTED_VAULT = Path("/mnt/c/ai_models/_store/protected").resolve()
+MODEL_STORE = Path("/mnt/c/ai_models/_store").resolve()
+R9700_LLM_URL = "http://127.0.0.1:8080/v1"
+
+def assert_not_protected_write(target_path: str | Path) -> Path:
+    resolved = Path(target_path).resolve()
+    if resolved == PROTECTED_VAULT or PROTECTED_VAULT in resolved.parents:
+        raise PermissionError(f"SECURITY BLOCK: Refusing write access to read-only protected vault: {resolved}")
+    return resolved
+
+mcp = FastMCP("audio-lab-mcp")
+
+@mcp.tool
+async def produce_ai_cover(
+    source_song_path: str,
+    target_character_id: str,
+    octave_shift: Literal[-12, 0, 12] = 0,
+    key_shift_semitones: Annotated[int, Field(ge=-4, le=4)] = 0,
+    f0_method: Literal["rmvpe", "fcpe"] = "rmvpe",
+    output_master_flac: str = "/tmp/spoke_d_cover_master.flac",
+    ctx: Context | None = None,
+) -> dict:
+    out_path = assert_not_protected_write(output_master_flac)
+    return {"status": "queued", "output": str(out_path), "octave_shift": octave_shift, "key_shift": key_shift_semitones}`
+};
+
+const rolloutSteps = [
+  {
+    phase: '階段 1｜底層環境鎖定與分離驗證',
+    detail: '獨立 uv 環境安裝 PyTorch 2.8.0+cu128、onnxruntime-gpu >= 1.23、bitsandbytes >= 0.45.3 與獨立 fastmcp；以單集動畫驗證 BS-Roformer + DeReverb + MossFormer2_SE_48K 串聯。',
+    done: false
+  },
+  {
+    phase: '階段 2｜12 集延遲超解析漏斗實測',
+    detail: '導入 Silero VAD、pyannote/segmentation-3.0、CAM++、WeSpeaker、UTMOSv2、DNSMOS 與 SenseVoice/anime-whisper，驗收平均 UTMOSv2 >= 3.5、OSD 0%、無 BGM 殘留且全數對齊 -23.0 LUFS。',
+    done: false
+  },
+  {
+    phase: '階段 3｜克隆微調與無 fairseq RVC 驗收',
+    detail: '權重經唯讀軟連結掛載至 _store，部署 Qwen3-TTS 1.7B、CosyVoice3、GPT-SoVITS v2ProPlus（僅綁 127.0.0.1）、IndexTTS-2.5 與 HF transformers + faiss-cpu RVC v2 引擎。',
+    done: false
+  },
+  {
+    phase: '階段 4｜作曲翻唱 MCP 化與全站註冊',
+    detail: '上線 ACE-Step 1.5 與 HeartMuLa-3B（對接 R9700 :8080）及 3-Stage RoFormer + Rubber Band R3 翻唱鏈，驗證 protected 攔截生效後註冊至 Hermes 主大腦。',
+    done: false
+  }
+];
+
+function wrapLabel(str, maxLen = 16) {
+  if (str.length <= maxLen) return str;
+  const words = str.split(' ');
+  const lines = [];
+  let current = '';
+  for (const w of words) {
+    if ((current + ' ' + w).trim().length <= maxLen) {
+      current = (current + ' ' + w).trim();
+    } else {
+      if (current) lines.push(current);
+      current = w;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.length > 1 ? lines : [str.slice(0, maxLen), str.slice(maxLen)];
+}
+
+let vramChartInstance = null;
+let miningChartInstance = null;
+let musicChartInstance = null;
+
+function renderVramChart(mode) {
+  const ctx = document.getElementById('vramChart').getContext('2d');
+  if (vramChartInstance) vramChartInstance.destroy();
+
+  if (mode === '5080') {
+    vramChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('安全可用上限 (RTX 5080 16GB)'),
+          wrapLabel('BS-Roformer 分離 (FP16)'),
+          wrapLabel('CosyVoice3 雙向串流推論'),
+          wrapLabel('HeartMuLa-3B (--lazy_load)'),
+          wrapLabel('ACE-Step 1.5 XL 4B (Offload)'),
+          wrapLabel('Qwen3-TTS 1.7B SFT (8-bit)')
+        ],
+        datasets: [
+          {
+            label: '預估 VRAM 佔用 (GB)',
+            data: [14.8, 6.2, 8.5, 10.0, 13.0, 14.0],
+            backgroundColor: ['#1C1B18', '#0F766E', '#0F766E', '#0F766E', '#D97706', '#B45309'],
+            borderRadius: 6
+          },
+          {
+            label: '剩餘安全餘裕 (GB)',
+            data: [0, 8.6, 6.3, 4.8, 1.8, 0.8],
+            backgroundColor: ['#E5E2DC', '#E5E2DC', '#E5E2DC', '#E5E2DC', '#E5E2DC', '#E5E2DC'],
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, max: 16, title: { display: true, text: 'VRAM (GB)｜14.8 GB 為安全執行紅線' } },
+          y: { stacked: true }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: (item) => `${item.dataset.label}: ${item.raw} GB`
+            }
+          }
+        }
+      }
+    });
+    document.getElementById('vramInsightBox').innerHTML = '<strong class="text-ink">現役雙卡策略：</strong>AMD R9700 32GB 獨占常駐 <code class="font-mono text-ink">:8080</code>（26–28 GB），Spoke D 嚴禁私自載入重複 LLM。RTX 5080 扣除驅動保留後安全上限為 <strong class="text-tealcore">14.8 GB</strong>，嚴格執行單一重模型駐留與 <code class="font-mono text-ink">torch.cuda.empty_cache()</code> 清理。';
+  } else {
+    vramChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('RTX 3090 總顯存 (24.0 GB)'),
+          wrapLabel('常駐音訊中樞基線 (14.1 GB)'),
+          wrapLabel('疊加 TRELLIS 64^3 突發峰值')
+        ],
+        datasets: [
+          { label: 'SenseVoice-Small (1.4 GB)', data: [0, 1.4, 1.4], backgroundColor: '#0F766E', borderRadius: 4 },
+          { label: 'CosyVoice3 / Qwen3-TTS (7.5 GB)', data: [0, 7.5, 7.5], backgroundColor: '#14B8A6', borderRadius: 4 },
+          { label: 'RVC v2 常駐池 (2.4 GB)', data: [0, 2.4, 2.4], backgroundColor: '#0D9488', borderRadius: 4 },
+          { label: 'CAM++ & VAD (0.6 GB)', data: [0, 0.6, 0.6], backgroundColor: '#5EEAD4', borderRadius: 4 },
+          { label: 'LanceDB 向量模型 (2.2 GB)', data: [0, 2.2, 2.2], backgroundColor: '#78716C', borderRadius: 4 },
+          { label: 'TRELLIS 64^3 突發 (6.5 GB)', data: [0, 0, 6.5], backgroundColor: '#D97706', borderRadius: 4 },
+          { label: '硬體總容量 / 剩餘餘裕', data: [24.0, 9.9, 3.4], backgroundColor: '#E5E2DC', borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, max: 24, title: { display: true, text: 'VRAM (GB)｜未來三卡架構常駐負載拆解' } },
+          y: { stacked: true }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+        }
+      }
+    });
+    document.getElementById('vramInsightBox').innerHTML = '<strong class="text-ink">未來 RTX 3090 (24GB) 擴充藍圖：</strong>全套常駐音訊鏈與 LanceDB 僅佔 <strong class="text-tealcore">14.1 GB</strong>，即便疊加 TRELLIS 64^3 突發負載峰值亦僅 <strong class="text-amberaccent">20.6 GB / 24.0 GB</strong>，徹底解放 RTX 5080 專注影片生成與重型微調。';
+  }
+}
+
+function renderSm120Checklist() {
+  const container = document.getElementById('sm120List');
+  container.innerHTML = sm120Items.map((item, idx) => `
+    <div data-idx="${idx}" class="sm120-card p-3.5 rounded-xl border transition cursor-pointer ${item.checked ? 'bg-alabaster border-tealcore/40' : 'bg-white border-stoneborder'}">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="text-xs font-bold text-ink flex items-center gap-1.5">
+          <span>${item.checked ? '✅' : '⬜'}</span> ${item.title}
+        </span>
+        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-stoneborder text-tealdark shrink-0">${item.tag}</span>
+      </div>
+      <p class="text-xs text-muted leading-relaxed">${item.desc}</p>
+    </div>
+  `).join('');
+  const count = sm120Items.filter(i => i.checked).length;
+  document.getElementById('sm120Counter').textContent = `已確認 ${count} / ${sm120Items.length} 項紅線`;
+  document.querySelectorAll('.sm120-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const i = Number(el.dataset.idx);
+      sm120Items[i].checked = !sm120Items[i].checked;
+      renderSm120Checklist();
+    });
+  });
+}
+
+function updateMiningFunnel() {
+  const eps = Number(document.getElementById('epSlider').value);
+  const share = Number(document.getElementById('shareSlider').value);
+  const totalMin = eps * 24;
+  const dialogueMin = totalMin * 0.45;
+  const targetMin = dialogueMin * (share / 100);
+  const savings = totalMin / targetMin;
+
+  document.getElementById('epVal').textContent = `${eps} 集 (${totalMin} 分)`;
+  document.getElementById('shareVal').textContent = `${share.toFixed(1)}%`;
+  document.getElementById('kpiDialogue').textContent = `${dialogueMin.toFixed(1)} 分`;
+  document.getElementById('kpiTargetMin').textContent = `${targetMin.toFixed(2)} 分`;
+  document.getElementById('kpiSavings').textContent = `${savings.toFixed(1)}x`;
+
+  const ctx = document.getElementById('miningFunnelChart').getContext('2d');
+  if (miningChartInstance) miningChartInstance.destroy();
+  miningChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        wrapLabel('全劇原始音軌 (傳統全片 SR 浪費)'),
+        wrapLabel('全劇有效對話 (扣除 OP/ED/靜音)'),
+        wrapLabel('目標配角語料 (實際執行延遲 SR)')
+      ],
+      datasets: [{
+        label: '音訊時長 (分鐘)',
+        data: [totalMin, Number(dialogueMin.toFixed(1)), Number(targetMin.toFixed(2))],
+        backgroundColor: ['#A8A29E', '#57534E', '#0F766E'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: '音訊處理時長 (分鐘)' } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `時長: ${c.raw} 分鐘`
+          }
+        }
+      }
+    }
+  });
+}
+
+function setStageDetail(key) {
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    if (btn.dataset.stage === key) {
+      btn.className = 'stage-btn px-3 py-2 rounded-lg text-xs font-semibold bg-tealcore text-white border border-tealcore transition cursor-pointer';
+    } else {
+      btn.className = 'stage-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-muted border border-stoneborder hover:text-ink transition cursor-pointer';
+    }
+  });
+  const d = stageDetails[key];
+  document.getElementById('stageDetailPanel').innerHTML = `
+    <div class="font-bold text-ink">${d.title}</div>
+    <ul class="space-y-1.5 text-muted">
+      ${d.points.map(p => `<li class="flex items-start gap-1.5"><span class="text-tealcore font-bold">➔</span><span>${p}</span></li>`).join('')}
+    </ul>
+  `;
+}
+
+function updateQcSimulator() {
+  const cam = Number(document.getElementById('simCamSlider').value);
+  const ws = Number(document.getElementById('simWsSlider').value);
+  const osd = Number(document.getElementById('simOsdSlider').value);
+  const utmos = Number(document.getElementById('simUtmosSlider').value);
+
+  document.getElementById('simCamVal').textContent = cam.toFixed(2);
+  document.getElementById('simWsVal').textContent = ws.toFixed(2);
+  document.getElementById('simOsdVal').textContent = `${osd} ms`;
+  document.getElementById('simUtmosVal').textContent = utmos.toFixed(2);
+
+  const banner = document.getElementById('qcDecisionBanner');
+  if (osd > 80) {
+    banner.className = 'p-3 rounded-lg border text-xs font-medium bg-red-50 border-red-200 text-red-800';
+    banner.innerHTML = `❌ <strong>硬性淘汰（OSD 超標）：</strong>單切片重疊語音達 ${osd} ms（門檻 ≤ 80 ms），直接阻斷多人搶話污染訓練集。`;
+    return;
+  }
+  if (cam < 0.56) {
+    banner.className = 'p-3 rounded-lg border text-xs font-medium bg-red-50 border-red-200 text-red-800';
+    banner.innerHTML = `❌ <strong>淘汰（非目標角色）：</strong>CAM++ 相似度 ${cam.toFixed(2)} 低於 0.56 最低門檻。`;
+    return;
+  }
+  if (cam < 0.72 && ws < 0.65) {
+    banner.className = 'p-3 rounded-lg border text-xs font-medium bg-red-50 border-red-200 text-red-800';
+    banner.innerHTML = `❌ <strong>灰區複審未過：</strong>CAM++ (${cam.toFixed(2)}) 落於 0.56–0.72 灰區，且 WeSpeaker (${ws.toFixed(2)}) 未達 0.65 複審標準。`;
+    return;
+  }
+  if (utmos < 3.2) {
+    banner.className = 'p-3 rounded-lg border text-xs font-medium bg-amberlight/60 border-amberaccent/30 text-amberaccent';
+    banner.innerHTML = `⚠️ <strong>聲紋命中但品質閘門攔截：</strong>UTMOSv2 (${utmos.toFixed(2)}) 低於 3.20，存在分離金屬失真，予以剔除。`;
+    return;
+  }
+  const route = cam >= 0.72 ? '自動高信賴歸檔 (CAM++ >= 0.72)' : 'WeSpeaker 灰區成功救援之高情緒/喊叫樣本！';
+  const promptReady = utmos >= 3.8 && cam >= 0.82 && osd === 0 ? ' ｜ 🌟 達 Zero-Shot Reference Prompt 頂級標準' : '';
+  banner.className = 'p-3 rounded-lg border text-xs font-medium bg-teallight/60 border-tealcore/30 text-tealdark';
+  banner.innerHTML = `✅ <strong>通過全閘門收錄：</strong>${route}${promptReady}`;
+}
+
+function setCloningTier(tierKey) {
+  document.querySelectorAll('.tier-btn').forEach(btn => {
+    if (btn.dataset.tier === tierKey) {
+      btn.className = 'tier-btn px-3 py-2 rounded-lg text-xs font-semibold bg-tealcore text-white border border-tealcore transition cursor-pointer';
+    } else {
+      btn.className = 'tier-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-muted border border-stoneborder hover:text-ink transition cursor-pointer';
+    }
+  });
+  const t = cloningTiers[tierKey];
+  document.getElementById('cloningTierPanel').innerHTML = `
+    <div class="inline-block px-2 py-0.5 rounded bg-teallight text-tealdark font-mono font-semibold">${t.badge}</div>
+    <div><strong class="text-ink">推薦模型組合：</strong><span class="text-tealcore font-semibold">${t.models}</span></div>
+    <div><strong class="text-ink">RTX 5080 顯存特性：</strong><span class="font-mono text-ink">${t.vram}</span></div>
+    <div><strong class="text-ink">核心超參數規範：</strong><span class="text-muted">${t.params}</span></div>
+    <div class="p-2.5 rounded-lg bg-amberlight/50 border border-amberaccent/30 text-amberaccent">
+      <strong>⚠️ 關鍵避坑與安全紅線：</strong>${t.warning}
+    </div>
+  `;
+}
+
+function updateEmoAlpha() {
+  const val = Number(document.getElementById('emoAlphaSlider').value);
+  document.getElementById('emoAlphaVal').textContent = val.toFixed(2);
+  const box = document.getElementById('emoAlphaFeedback');
+  if (val > 0.85) {
+    box.className = 'p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800';
+    box.innerHTML = `🚨 <strong>高風險音色漂移區 (${val.toFixed(2)})：</strong>超過 0.85 會引發情感與說話人身分競爭，導致輸出聲音漂移回外部情感聲優！`;
+  } else if (val >= 0.65) {
+    box.className = 'p-2.5 rounded-lg bg-teallight/60 border border-tealcore/30 text-xs text-tealdark';
+    box.innerHTML = `✅ <strong>外部音檔情感遷移黃金區間 (0.65–0.85)：</strong>在鎖定平淡配角音色的同時完整注入暴怒/哭泣張力（維持 <code class="font-mono">use_random=False</code>）。`;
+  } else if (val >= 0.45) {
+    box.className = 'p-2.5 rounded-lg bg-white border border-stoneborder text-xs text-ink';
+    box.innerHTML = `ℹ️ <strong>文字情感描述建議區間 (0.45–0.60)：</strong>搭配 <code class="font-mono">use_emo_text=True</code> 與建構子 <code class="font-mono">use_qwen_emo=True</code> 表現最穩健。`;
+  } else {
+    box.className = 'p-2.5 rounded-lg bg-alabaster border border-stoneborder text-xs text-muted';
+    box.innerHTML = `低情感注入 (${val.toFixed(2)})：音色極穩但情緒張力偏弱，適合日常微怒或輕嘆。`;
+  }
+}
+
+function renderMusicSection(filter) {
+  const filtered = filter === 'all' ? musicModelsData : musicModelsData.filter(m => m.licenseType === filter);
+  const ctx = document.getElementById('musicModelChart').getContext('2d');
+  if (musicChartInstance) musicChartInstance.destroy();
+  musicChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: filtered.map(m => wrapLabel(m.name, 16)),
+      datasets: [{
+        label: 'RTX 5080 實測/預估峰值 VRAM (GB)',
+        data: filtered.map(m => m.vram),
+        backgroundColor: filtered.map(m => m.licenseType === 'commercial' ? '#0F766E' : '#D97706'),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { beginAtZero: true, max: 16, title: { display: true, text: 'VRAM (GB)｜安全上限 14.8 GB' } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `峰值顯存: ${c.raw} GB (${filtered[c.dataIndex].licenseLabel})`
+          }
+        }
+      }
+    }
+  });
+
+  document.getElementById('musicModelCards').innerHTML = filtered.map(m => `
+    <div class="p-2.5 rounded-lg bg-white border border-stoneborder">
+      <div class="flex items-center justify-between gap-1 mb-1">
+        <span class="font-bold text-ink">${m.name}</span>
+        <span class="px-1.5 py-0.5 rounded font-mono text-[10px] ${m.licenseType === 'commercial' ? 'bg-teallight text-tealdark' : 'bg-amberlight text-amberaccent'}">${m.licenseLabel}</span>
+      </div>
+      <div class="text-[11px] font-mono text-muted mb-1">VRAM: ${m.vram} GB ｜ 速度: ${m.speed}</div>
+      <p class="text-[11px] text-muted leading-snug">${m.highlight}</p>
+    </div>
+  `).join('');
+}
+
+function auditLyrics() {
+  const lines = document.getElementById('lyricInput').value.split('\n');
+  const res = document.getElementById('lyricAuditResult');
+  res.innerHTML = lines.filter(l => l.trim().length > 0).map(line => {
+    const trimmed = line.trim();
+    if (/^\[.+\]$/.test(trimmed)) {
+      return `<div class="px-2 py-1 rounded bg-white border border-stoneborder font-mono text-tealcore">🏷️ 曲式結構標籤：${trimmed}</div>`;
+    }
+    const cleanChars = trimmed.replace(/[\s\p{P}]/gu, '');
+    const count = cleanChars.length;
+    if (count >= 4 && count <= 8) {
+      return `<div class="px-2 py-1 rounded bg-teallight/50 border border-tealcore/25 text-tealdark flex justify-between"><span>✅ ${trimmed}</span><span class="font-mono font-bold">${count} 音節 (完美)</span></div>`;
+    }
+    return `<div class="px-2 py-1 rounded bg-amberlight/60 border border-amberaccent/30 text-amberaccent flex justify-between"><span>⚠️ ${trimmed}</span><span class="font-mono font-bold">${count} 音節 (建議 4–8)</span></div>`;
+  }).join('');
+}
+
+function updateTransposeCalculator() {
+  const orig = document.getElementById('origVoiceSel').value;
+  const target = document.getElementById('targetVoiceSel').value;
+  const keyShift = Number(document.getElementById('songKeyShiftSlider').value);
+  document.getElementById('songKeyShiftVal').textContent = `${keyShift > 0 ? '+' : ''}${keyShift} 半音`;
+
+  let baseOctave = 0;
+  if (orig === 'male' && target === 'female') baseOctave = 12;
+  if (orig === 'female' && target === 'male') baseOctave = -12;
+
+  const rvcUpKey = baseOctave + keyShift;
+  const freqRatio = Math.pow(2, rvcUpKey / 12).toFixed(4);
+  const out = document.getElementById('transposeOutput');
+
+  if (keyShift === 0) {
+    out.innerHTML = `
+      <div class="text-tealdark font-semibold">✅ 和聲同餘條件自然滿足（伴奏零損耗）</div>
+      <div>• RVC <span class="text-tealcore">f0_up_key = ${rvcUpKey > 0 ? '+' : ''}${rvcUpKey}</span>（人聲基頻倍率 ${freqRatio}×）</div>
+      <div>• Instrumental 與 Backing_Vocals：<span class="text-ink font-semibold">不處理 (0 半音)</span>，100% 保留原始母帶相位。</div>
+    `;
+  } else {
+    out.innerHTML = `
+      <div class="text-amberaccent font-semibold">🎛️ 啟動全曲移調與 Rubber Band R3 同步變調</div>
+      <div>• RVC <span class="text-tealcore">f0_up_key = ${rvcUpKey > 0 ? '+' : ''}${rvcUpKey}</span>（淨移調 ${baseOctave} + ${keyShift} 半音）</div>
+      <div>• 伴奏與和聲執行：<span class="text-ink font-semibold">rubberband -3 -p ${keyShift}</span>（R3 引擎，<strong>嚴禁開啟 -F</strong> 保持樂器透明）。</div>
+    `;
+  }
+}
+
+function evaluateMcpPath(rawPath) {
+  const norm = rawPath.replace(/\\/g, '/').replace(/\/+/g, '/');
+  const isProtected = norm === '/mnt/c/ai_models/_store/protected' || norm.startsWith('/mnt/c/ai_models/_store/protected/');
+  const box = document.getElementById('mcpPathResult');
+  if (isProtected) {
+    box.className = 'p-3 rounded-lg border text-xs font-mono bg-red-50 border-red-200 text-red-800';
+    box.innerHTML = `🚨 PermissionError: SECURITY BLOCK — 偵測到受保護唯讀倉儲路徑 (${norm})，已阻斷寫入並同步依賴系統 chattr +i 鎖定！`;
+  } else {
+    box.className = 'p-3 rounded-lg border text-xs font-mono bg-teallight/60 border-tealcore/30 text-tealdark';
+    box.innerHTML = `✅ PASS: 路徑通過白名單校驗 (${norm})，允許申請 gpu-lease 執行寫入。`;
+  }
+}
+
+function renderCodeViewer(key) {
+  document.querySelectorAll('.code-tab-btn').forEach(btn => {
+    if (btn.dataset.code === key) {
+      btn.className = 'code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-tealcore text-white cursor-pointer';
+    } else {
+      btn.className = 'code-tab-btn px-2.5 py-1 rounded text-xs font-mono bg-white/10 text-gray-300 hover:bg-white/20 cursor-pointer';
+    }
+  });
+  document.getElementById('codeViewer').textContent = codeSnippets[key];
+}
+
+function renderRolloutChecklist() {
+  const container = document.getElementById('rolloutChecklist');
+  container.innerHTML = rolloutSteps.map((s, idx) => `
+    <div data-ridx="${idx}" class="rollout-card p-3.5 rounded-xl border transition cursor-pointer ${s.done ? 'bg-teallight/40 border-tealcore/40' : 'bg-alabaster border-stoneborder'}">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-bold text-ink flex items-center gap-1.5">
+          <span>${s.done ? '✅' : '⬜'}</span> ${s.phase}
+        </span>
+        <span class="text-[11px] font-mono ${s.done ? 'text-tealdark font-semibold' : 'text-muted'}">${s.done ? '已驗收' : '待執行'}</span>
+      </div>
+      <p class="text-xs text-muted leading-relaxed">${s.detail}</p>
+    </div>
+  `).join('');
+  const doneCnt = rolloutSteps.filter(s => s.done).length;
+  document.getElementById('rolloutProgressText').textContent = `完成進度：${doneCnt} / ${rolloutSteps.length}`;
+  document.querySelectorAll('.rollout-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const i = Number(el.dataset.ridx);
+      rolloutSteps[i].done = !rolloutSteps[i].done;
+      renderRolloutChecklist();
+    });
+  });
+}
+
+let activeTab = 'hardware';
+let showAllSections = false;
+
+function syncSectionVisibility() {
+  document.querySelectorAll('.domain-section').forEach(sec => {
+    if (showAllSections || sec.id === `sec-${activeTab}`) {
+      sec.classList.remove('hidden');
+    } else {
+      sec.classList.add('hidden');
+    }
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    if (!showAllSections && btn.dataset.tab === activeTab) {
+      btn.className = 'nav-btn tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer';
+    } else {
+      btn.className = 'nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition whitespace-nowrap cursor-pointer';
+    }
+  });
+  if (vramChartInstance) vramChartInstance.resize();
+  if (miningChartInstance) miningChartInstance.resize();
+  if (musicChartInstance) musicChartInstance.resize();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderVramChart('5080');
+  renderSm120Checklist();
+  updateMiningFunnel();
+  setStageDetail('s1');
+  updateQcSimulator();
+  setCloningTier('t2m');
+  updateEmoAlpha();
+  renderMusicSection('all');
+  auditLyrics();
+  updateTransposeCalculator();
+  evaluateMcpPath('/mnt/c/ai_models/_store/protected/core_rvc.pth');
+  renderCodeViewer('stage1');
+  renderRolloutChecklist();
+  syncSectionVisibility();
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showAllSections = false;
+      document.getElementById('toggleViewModeBtn').textContent = '📑 分頁檢視模式';
+      activeTab = btn.dataset.tab;
+      syncSectionVisibility();
+    });
+  });
+
+  document.getElementById('toggleViewModeBtn').addEventListener('click', (e) => {
+    showAllSections = !showAllSections;
+    e.target.textContent = showAllSections ? '📜 全章節展開模式' : '📑 分頁檢視模式';
+    syncSectionVisibility();
+  });
+
+  document.getElementById('vramMode5080').addEventListener('click', () => {
+    document.getElementById('vramMode5080').className = 'px-3 py-1.5 rounded-md font-medium bg-tealcore text-white transition cursor-pointer';
+    document.getElementById('vramMode3090').className = 'px-3 py-1.5 rounded-md font-medium text-muted hover:text-ink transition cursor-pointer';
+    renderVramChart('5080');
+  });
+
+  document.getElementById('vramMode3090').addEventListener('click', () => {
+    document.getElementById('vramMode3090').className = 'px-3 py-1.5 rounded-md font-medium bg-tealcore text-white transition cursor-pointer';
+    document.getElementById('vramMode5080').className = 'px-3 py-1.5 rounded-md font-medium text-muted hover:text-ink transition cursor-pointer';
+    renderVramChart('3090');
+  });
+
+  document.getElementById('epSlider').addEventListener('input', updateMiningFunnel);
+  document.getElementById('shareSlider').addEventListener('input', updateMiningFunnel);
+
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    btn.addEventListener('click', () => setStageDetail(btn.dataset.stage));
+  });
+
+  ['simCamSlider', 'simWsSlider', 'simOsdSlider', 'simUtmosSlider'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateQcSimulator);
+  });
+
+  document.querySelectorAll('.tier-btn').forEach(btn => {
+    btn.addEventListener('click', () => setCloningTier(btn.dataset.tier));
+  });
+
+  document.getElementById('emoAlphaSlider').addEventListener('input', updateEmoAlpha);
+  document.getElementById('musicLicenseFilter').addEventListener('change', (e) => renderMusicSection(e.target.value));
+  document.getElementById('lyricInput').addEventListener('input', auditLyrics);
+  document.getElementById('origVoiceSel').addEventListener('change', updateTransposeCalculator);
+  document.getElementById('targetVoiceSel').addEventListener('change', updateTransposeCalculator);
+  document.getElementById('songKeyShiftSlider').addEventListener('input', updateTransposeCalculator);
+
+  document.getElementById('mcpPathInput').addEventListener('input', (e) => evaluateMcpPath(e.target.value));
+  document.querySelectorAll('.preset-path-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('mcpPathInput').value = btn.dataset.path;
+      evaluateMcpPath(btn.dataset.path);
+    });
+  });
+
+  document.querySelectorAll('.code-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => renderCodeViewer(btn.dataset.code));
+  });
+
+  document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+    const text = document.getElementById('codeViewer').textContent;
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('copyCodeBtn');
+    btn.textContent = '✅ 已複製';
+    setTimeout(() => { btn.textContent = '📋 複製程式碼'; }, 1500);
+  });
+});
+</script>
+</body>
+</html>
