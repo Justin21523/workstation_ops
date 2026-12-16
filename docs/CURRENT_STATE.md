@@ -25,7 +25,7 @@
 | 3 | Spoke D → Spoke A／C | planned |
 | 4 | Spoke E → Spoke F | planned |
 
-### 全站埠號總表（28 個登記埠，全部限 `127.0.0.1`）
+### 全站埠號總表（30 個登記埠，全部限 `127.0.0.1`）
 「監聽中」＝2026-12-16 `ss -ltnp` 實查；「按需」「planned」未在監聽。不含 MySQL、CUPS、DNS、Discord 客戶端與 IDE 臨時埠。
 
 | 埠 | 服務 | 狀態 |
@@ -33,14 +33,16 @@
 | 3005 | Spoke I AIOStreams（Docker） | planned |
 | 3080 | DeepSeek harness | 監聽中 |
 | 4096 | `opencode-server` | 監聽中 |
-| 6379 | FalkorDB（定案） | ⚠️ 埠上現為系統 `redis-server` |
+| 6379 | 系統 `redis-server`（保留） | 監聽中 |
+| 6380 | FalkorDB | planned |
 | 6500 | Spoke I RDTClient（Docker） | planned |
 | 8000 | H3 Studio 後端 | 監聽中 |
 | 8080 | R9700 主 LLM | 監聽中 |
 | 8082 | `ai-llm-sidecar` 正規化閘道 | 監聽中 |
 | 8083 | Sidecar Trace 頁 | 監聽中 |
-| 8084 | `embed-worker` | planned；⚠️ 與 `gui-grounder` 按需 `llama-server` 同埠 |
-| 8085 | Spoke I Warpbox | planned |
+| 8084 | `gui-grounder` 的 `llama-server`（保留） | 按需 |
+| 8085 | `embed-worker`（`Qwen3-VL-Embedding-2B`） | planned |
+| 8086 | Spoke I Warpbox（優先走 Docker 內部網路、不開宿主埠；需宿主埠時用此埠） | planned |
 | 8090 | `ai-llm-proxy` 量測代理 | 監聽中 |
 | 8188 | ComfyUI | 監聽中 |
 | 8770 | 統一 MCP 閘道 | 監聽中 |
@@ -59,13 +61,22 @@
 | 18789 | OpenClaw gateway | 監聽中 |
 | 29988 | `kimaki` | 監聽中 |
 
-- 修正紀錄：`memory-hub-mcp` 由 `DR-Hub-2` 原稿的 `:8776` 改為 **`:8774`**（`:8776` 給 Spoke D）；`embed-worker` 由原稿 `:8083` 改為 **`:8084`**（`:8083` 已是 Trace 頁）。
+- 修正紀錄：`memory-hub-mcp` 由 `DR-Hub-2` 原稿的 `:8776` 改為 **`:8774`**（`:8776` 給 Spoke D）；`embed-worker` 由原稿 `:8083` 定案為 **`:8085`**（`:8083` 是 Trace 頁、`:8084` 保留給 `gui-grounder`）；Warpbox 由 `:8085` 讓出；FalkorDB 定案 **`:6380`**（`:6379` 保留給系統 `redis-server`）。`DR-Hub-2`／Spoke I 研究稿中的舊埠號以本表為準。
 - M18-3 研究草案另提 `8771–8773`、`8778–8779`、`8783`、`8789`、`8931`、`9222`，尚未定案，不列入本表。
 
+### 現行實機狀態（2026-12-16 唯讀查核）
+- NVIDIA 驅動 **595.112.07**（open module）。
+- `ai.slice` 為 `MemoryMax=infinity`；`cuda-checkpoint` 未安裝。
+- ComfyUI 已帶 `--disable-pinned-memory`，未帶 `--cache-none`。
+
+### Phase 1（M18）待落地目標（尚未套用）
+- 驅動改用 `nvidia-driver-580-open`。
+- `ai.slice` `MemoryMax=54G`。
+- 安裝並導入 `cuda-checkpoint`。
+- ComfyUI 加上 `--cache-none`。
+
 ### 待 Justin 處理
-1. `drive-git-sync` 的 Google OAuth token 已失效（`invalid_grant`），需重新授權後 Drive 同步才會恢復。
-2. NVIDIA 驅動實機 595.112.07，與鎖定紅線 580-open 不符。
-3. `:8084`、`:6379` 兩處埠號衝突需在對應服務上線前解決。
+1. `P3-7` 跑完後重新授權 `drive-git-sync`（token 已失效，`invalid_grant`）；之前不動。
 
 ---
 
