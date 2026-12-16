@@ -1,4 +1,77 @@
-# 工作站現況（2026-12-06 H3-3c-2 階段 2B 6.5 分鐘端到端總驗收完成待審；M13 已結案）
+# 工作站現況（2026-12-16：M17 已結案、ADR-001 生效、Spoke B 執行 P3-7 收尾）
+
+## 最新現況（2026-12-16）
+
+### 目前進行中
+- **Spoke B（`3d-factory`）正執行 `P3-7` 最後壓測收尾**（由 Antigravity 背景執行；依 Justin 2026-12-16 告知。`3d-factory` 文件與 Git 目前記錄到 v2.4／P3-5B，HEAD `55e7d74`，尚無 P3-7 紀錄）。期間不動 `3d-factory`、不搶 RTX 5080。
+
+### M17 Local Agent 全能化結案（Phase A–D）
+- **Phase A**（2026-12-09）本地 Coding Agent 基礎；**Phase B**（12-09）；**Phase C**（12-09～12-11）虛擬桌面與代理人模式；**Phase D**（12-12）潔淨室總回歸 `7/7 PASS`、紅線違規 0。
+- 結案 commit `4e50f87`；總報告 [M17_CLOSURE_REPORT.md](../coding_agent/m17/M17_CLOSURE_REPORT.md)。
+
+### ADR-001 生效（2026-12-13 拍板）
+- 暫停「本地 Coding Agent 優先」，直到 M18 結案重評。
+- 現行協作：**Gemini ＋ Claude Opus 5.5（Medium）雙架構師 ＋ Claude Code Sonnet 5.5（Medium）主力實作**。
+- 依據：`/mnt/c/ai_projects/3d-factory/docs/ADR_001_本地Agent實戰診斷與策略調整.md`。
+
+### Phase 0–4 總控路線圖
+（2026-12-16 依 `03` 既定推進順序整併；Phase 編號為本次整併所訂。）
+
+| Phase | 內容 | 狀態 |
+|---|---|---|
+| 0 | Spoke B `P3-7` 收尾；磁碟清倉（`04`） | 進行中 |
+| 1 | M18（`agent-autonomy-lab`）＋`discord-admin-mcp`；Hub 底座 `gpu-lease v2`、`memory-hub-mcp` | 下一順位 |
+| 2 | Spoke I（`media-intake-studio`） | planned |
+| 3 | Spoke D → Spoke A／C | planned |
+| 4 | Spoke E → Spoke F | planned |
+
+### 全站埠號總表（28 個登記埠，全部限 `127.0.0.1`）
+「監聽中」＝2026-12-16 `ss -ltnp` 實查；「按需」「planned」未在監聽。不含 MySQL、CUPS、DNS、Discord 客戶端與 IDE 臨時埠。
+
+| 埠 | 服務 | 狀態 |
+|---|---|---|
+| 3005 | Spoke I AIOStreams（Docker） | planned |
+| 3080 | DeepSeek harness | 監聽中 |
+| 4096 | `opencode-server` | 監聽中 |
+| 6379 | FalkorDB（定案） | ⚠️ 埠上現為系統 `redis-server` |
+| 6500 | Spoke I RDTClient（Docker） | planned |
+| 8000 | H3 Studio 後端 | 監聽中 |
+| 8080 | R9700 主 LLM | 監聽中 |
+| 8082 | `ai-llm-sidecar` 正規化閘道 | 監聽中 |
+| 8083 | Sidecar Trace 頁 | 監聽中 |
+| 8084 | `embed-worker` | planned；⚠️ 與 `gui-grounder` 按需 `llama-server` 同埠 |
+| 8085 | Spoke I Warpbox | planned |
+| 8090 | `ai-llm-proxy` 量測代理 | 監聽中 |
+| 8188 | ComfyUI | 監聽中 |
+| 8770 | 統一 MCP 閘道 | 監聽中 |
+| 8774 | `memory-hub-mcp`（掛載 `/mcp/memory`） | planned |
+| 8775 | `discord-admin-mcp` | planned |
+| 8776 | Spoke D MCP | planned |
+| 8777 | Spoke I `media-intake-mcp` | planned |
+| 8790 | Spoke B Web App | 監聽中 |
+| 8792 | Spoke I Web App | planned |
+| 8793 | Spoke I Ingest Hook（另綁 Docker 閘道 `172.28.0.1`，是唯一例外） | planned |
+| 8795 | Spellcast3D 側車 | 按需 |
+| 8989 | Spoke I Sonarr（Docker） | planned |
+| 9105 | `gpu-lease v2` HTTP | planned（現行 `gpu-lease` 走 Unix socket） |
+| 9696 | Spoke I Prowlarr（Docker） | planned |
+| 18779 | `gpu-safe-telemetry` | 監聽中 |
+| 18789 | OpenClaw gateway | 監聽中 |
+| 29988 | `kimaki` | 監聽中 |
+
+- 修正紀錄：`memory-hub-mcp` 由 `DR-Hub-2` 原稿的 `:8776` 改為 **`:8774`**（`:8776` 給 Spoke D）；`embed-worker` 由原稿 `:8083` 改為 **`:8084`**（`:8083` 已是 Trace 頁）。
+- M18-3 研究草案另提 `8771–8773`、`8778–8779`、`8783`、`8789`、`8931`、`9222`，尚未定案，不列入本表。
+
+### 待 Justin 處理
+1. `drive-git-sync` 的 Google OAuth token 已失效（`invalid_grant`），需重新授權後 Drive 同步才會恢復。
+2. NVIDIA 驅動實機 595.112.07，與鎖定紅線 580-open 不符。
+3. `:8084`、`:6379` 兩處埠號衝突需在對應服務上線前解決。
+
+---
+
+> 以下為歷史紀錄（依時間累積，內文的「下一步」「進行中」以上方 2026-12-16 現況為準）。
+
+## 歷史：H3 與 M13 起的里程碑紀錄（原標題 2026-12-06 H3-3c-2）
 ## H3-3c-2 最新進展（2026-12-06）
 - **階段 2B（`E2E-3`｜6.5 分鐘完整長片端到端總驗收）已完成實拍與量化驗證**，暫停待 Justin 實看 [`E2E3_6min_preview.mp4`](file:///mnt/c/ai_projects/workstation_ops/h3_3c2_final/previews/E2E3_6min_preview.mp4) 後核准是否開啟全域 `prompt_compiler="v3"`（目前全域開關仍維持 **`off`**，隨即準備回主線 M14～4-E）。
 - **核心實拍成果（[`e2e3_report.md`](file:///mnt/c/ai_projects/workstation_ops/h3_3c2_final/e2e3_report.md)、[`result.json`](file:///mnt/c/ai_projects/workstation_ops/h3_3c2_final/result.json)）**：
@@ -23,7 +96,7 @@
 - 使用說明：/mnt/c/ai_projects/assets3d/README_使用說明.md；結案文件：/mnt/c/ai_projects/assets3d/M12_3D_closure.md
 ## 3D 已知限制（留給 RTX 3090）
 及地斗篷與寬袖長袍失敗；長裙在蹲下、跳躍、迴旋踢時腿會穿出；Q 版尾巴 1/5；偶發腳滑與穿地。3090 項目：X-Part 分件衣物、TRELLIS 64³、Puppeteer。
-## 下一步
+## 下一步（2026-12-08 歷史紀錄，已過時）
 4-C Elio 語音（M15 已結案 2026-12-08，見 workstation_ops/m15/M15_closure.md；規格由 Justin 在新對話中提供）。
 之後依序：4-E 三卡 → Graphiti。M16 創作模型盲評穿插進行。
 ## 長期專屬大型目標（底座完成後展開）
@@ -440,7 +513,7 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 
 ### 2. 全站治理與執行策略（ADR-001 生效）
 - **正式依據**：[3d-factory/docs/ADR_001_本地Agent實戰診斷與策略調整.md](file:///mnt/c/ai_projects/3d-factory/docs/ADR_001_本地Agent實戰診斷與策略調整.md)（狀態：**已拍板生效 Accepted**，決議日期：`2026-12-13`）。
-- **核心調整**：在 Spoke B（`3d-factory`）完工與下一順位 **`M18｜agent-autonomy-lab`** 結案重評之前，**全面暫停「優先交由本地 Coding Agent 執行日常開發」之原則**，改由 **Antigravity ／ Claude Code** 暫代主力實作。
+- **核心調整**：在 Spoke B（`3d-factory`）完工與下一順位 **`M18｜agent-autonomy-lab`** 結案重評之前，**全面暫停「優先交由本地 Coding Agent 執行日常開發」之原則**，改由 **Antigravity ／ Claude Code** 暫代主力實作（**2026-12-16 起協作模式已更新，見最上方**）。
 - **保留用途**：本地端點 `:8082`（`llm-local/iq3s`）保留用於結構化離線任務（如 Tier-2 VLM 合取式審查）及未來 M18 實戰壓測基準（靶心：修補 `~/.pi/agent/models.json` 影像能力宣告、`maxTokens` 截斷、`reasoning_content` 預算耗盡與思考膨脹四大病灶）。
 
 ### 3. Spoke 與里程碑總表
