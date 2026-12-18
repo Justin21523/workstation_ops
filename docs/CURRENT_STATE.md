@@ -114,7 +114,7 @@
   - 驗收：`power.limit 300 W`、R9700 275 W＋風扇曲線、KWin 只用 iGPU、iq3s 31.48 tok/s（重開前 30.32）、ComfyUI H3 冷 91.75 s／暖中位數 88.33 s（**用等價 graph 重播量測**；正式 review loop 被 H3 prompt contract `SHADOW_ORIGIN` 擋下，修正需 Justin 核准）、Spoke B 200 tests OK、零雲端冒煙 28/28、direct3d\_s2（nvjitlink 13.5）與 TRELLIS2＋FLUX（nvjitlink 13.4）真實推論無 PTX 錯誤、開機滿 1 小時 0 Xid。  
   - 回滾包仍保留：`/mnt/c/ai_tools/driver_rollback_595_112_07/`＋`agent-autonomy-lab/scripts/day8a_rollback_to_595_offline.sh`。  
   - 報告：`agent-autonomy-lab/reports/M18-D8a-VERIFY_driver_acceptance_report.md`。  
-  - 驗收時發現的 3d-factory 既有 bug：`dispatcher.py:732` 未定義 `stdout_txt`，只給 prompt 的 text→3D 會在概念圖完成後失敗（未修，待另開工單）。  
+  - 驗收時發現的 3d-factory 既有 bug（`dispatcher.py:732` 未定義 `stdout_txt`，只給 prompt 的 text→3D 會在概念圖完成後失敗）：**已修復並實測 text→3D 通過**（SPOKE-B-HOTFIX-STDOUT，3d-factory `f9c8f62`：改用 `proc.stdout`、新增 2 項迴歸測試，全專案 202 tests OK；`hermes_bridge submit` 純文字 prompt 經 `flux`→`birefnet`→`trellis32` 一路到 Tier-1／Tier-2 QC 與 `PUBLISHED`）。  
 - `ai.slice` 為 `MemoryMax=infinity`；`cuda-checkpoint` 未安裝。  
 - ComfyUI 已帶 `--disable-pinned-memory`，未帶 `--cache-none`。
 
