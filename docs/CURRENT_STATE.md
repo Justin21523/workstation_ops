@@ -1,10 +1,15 @@
-# 工作站現況（2026-12-16：M17 已結案、ADR-001 生效、Spoke B 執行 P3-7 收尾）
+# 工作站現況（2026-12-18：Phase 0 CLOSED、Phase 1 進行中、M17 已結案、ADR-001 生效）
 
 ## 最新現況（2026-12-16）
 
 ### 目前進行中
 - **Phase 1（M18）進行中**（2026-12-18 起）。
-- **Spoke B（`3d-factory`）結案（2026-12-18，最終 commit `fa2933f`）**：P3-9 FinalLock 完成，火山 `_v26c` 從零 20/20、OOM 0，28 個 MCP 工具已掛上 Hub `:8770`，全專案 199 項測試；詳見 `3d-factory/docs/CURRENT_STATE.md`。
+- **Spoke B（`3d-factory`）P3-9 已結案（2026-12-18，最終 commit `fa2933f`，Phase 0 CLOSED）**：
+  - **Hub 掛載**：`:8770` 新增 `/mcp/3d_create`（17）、`/mcp/3d_game`（6）、`/mcp/3d_world`（5），共 28 個工具；`SpokeBGuardMW` 限制路徑／ID／host；`MCP_PROFILE=3d_factory`。原「待決：是否掛上 `:8770`」已定案為已掛。
+  - **品質**：全專案 `200 tests PASS`；5 主題從零 3.19 h、首過 95%、W1–W9 全過；火山 `_v26c` 41.96 min、20/20、0 OOM；Unity 6 `glTFast 6.22.0` 實匯 PASS；6TB `SHA256SUMS` 校驗通過。
+  - **M18 3D 考卷 v2 定稿**：`LOCAL_AGENT_3D_BENCHMARK_SPEC.md`（通過線 ≥112/140 且題 4 ≥28）。
+  - **ADR-001 維持生效**：直到零雲端通過上述考卷 v2（≥112/140 且題 4 ≥28），並達 `DR-M18-1`／`DR-M18-2` 的 `pass^3` 門檻，才重評「本地 Coding Agent 優先」。
+  - 詳見 `3d-factory/docs/CURRENT_STATE.md`。
 - **2026-12-18：Hub `:8770` 新增 Spoke B 三組 MCP 路徑**：`/mcp/3d_create`（17）、`/mcp/3d_game`（6）、`/mcp/3d_world`（5）。
   - 後端是 `3d-factory/.venv-mcp`；profile 為 `MCP_PROFILE=3d_factory`（claude-local／pi-local）。
   - 這 3 組在沙箱外執行，gateway 以 `SpokeBGuardMW` 限制路徑、ID 與 host。
@@ -13,10 +18,8 @@
   - 先跑 `--dry-run`；實際寫入要等所有 Claude Code session 結束後再執行。
   - 3d-factory、workstation_ops、agent-autonomy-lab 本來就已信任，若仍跳「不安全」，原因另有其他。
   - `init-gdrive-sync` 會自動 push、需要逐 repo 執行，不適合串接。
-- **2026-12-18 上午：Spoke B P3-9 FinalLock 完成**（Claude Code）。火山 `_v26c` 從零 41.96 min、20/20、OOM 0、W1–W9 全過；法杖冷色發光補做後發佈；HUD 初值清乾淨；28 個 MCP 工具以 stdio 零雲端冒煙 28/28 OK（新建 `3d-factory/.venv-mcp`）；M18 考卷升 v2（新增題 4、效率門檻）；199 項測試 OK；本機 commit 未 push。待決：要不要把 28 個工具掛上 Hub `:8770` gateway。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 10 節。
 - **2026-12-18 更新：Spoke B v26 修正輪＋v26b 從零重跑完成**（Claude Code）。修正項目：英雄 idle＋walk 動作、發佈檔骨架 bug、樹木 1024、發光道具、水面盆地、四端統一、Unity glTFast 真實匯入、零雲端考題規格。v26b 結果：3.19 h ✅、首過 95% ✅、世界 5/5 ✅、英雄 10/10 有動作 ✅；未過的有發佈 99/100（法杖）、OOM 7 次（全數救回）、火山主題 46.2 min。全專案 185 項測試 OK；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 9 節。
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
-- （舊紀錄，已被上方結案取代）**Spoke B（`3d-factory`）正執行 `P3-7` 最後壓測收尾**（由 Antigravity 背景執行；依 Justin 2026-12-16 告知。`3d-factory` 文件與 Git 目前記錄到 v2.4／P3-5B，HEAD `55e7d74`，尚無 P3-7 紀錄）。期間不動 `3d-factory`、不搶 RTX 5080。
 
 ### M17 Local Agent 全能化結案（Phase A–D）
 - **Phase A**（2026-12-09）本地 Coding Agent 基礎；**Phase B**（12-09）；**Phase C**（12-09～12-11）虛擬桌面與代理人模式；**Phase D**（12-12）潔淨室總回歸 `7/7 PASS`、紅線違規 0。
@@ -63,13 +66,13 @@
 | 8775 | `discord-admin-mcp` | planned |
 | 8776 | Spoke D MCP | planned |
 | 8777 | Spoke I `media-intake-mcp` | planned |
-| 8778 | Spoke A MCP（H3 動畫二創） | planned |
-| 8780 | Spoke C MCP（Elio 視訊夥伴） | planned |
-| 8785 | Spoke E MCP（自主茶水間） | planned |
-| 8786 | Spoke F MCP（RPG 引擎） | planned |
+| 8778 | Spoke A MCP（H3 動畫二創） | planned（`127.0.0.1`） |
+| 8780 | Spoke C MCP（Elio 視訊夥伴） | planned（`127.0.0.1`） |
+| 8785 | Spoke E MCP（自主茶水間） | planned（`127.0.0.1`） |
+| 8786 | Spoke F MCP（RPG 引擎） | planned（`127.0.0.1`） |
 | 8790 | Spoke B Web App | 監聽中 |
 | 8792 | Spoke I Web App | planned |
-| 8793 | Spoke I Ingest Hook | planned；**唯一非 `127.0.0.1` 例外**（見下） |
+| 8793 | Spoke I Ingest Hook（Docker 閘道 `172.28.0.1`） | planned；**已核准為全站唯一非 `127.0.0.1` 例外**（見下） |
 | 8795 | Spellcast3D 側車 | 按需 |
 | 8989 | Spoke I Sonarr（Docker） | planned |
 | 9105 | `gpu-lease v2` HTTP | planned（現行 `gpu-lease` 走 Unix socket） |
@@ -79,8 +82,8 @@
 | 29988 | `kimaki` | 監聽中 |
 
 - 修正紀錄：`memory-hub-mcp` 由 `DR-Hub-2` 原稿的 `:8776` 改為 **`:8774`**（`:8776` 給 Spoke D）；`embed-worker` 由原稿 `:8083` 定案為 **`:8085`**（`:8083` 是 Trace 頁、`:8084` 保留給 `gui-grounder`）；Warpbox 由 `:8085` 讓出；FalkorDB 定案 **`:6380`**（`:6379` 保留給系統 `redis-server`）。`DR-Hub-2`／Spoke I 研究稿中的舊埠號以本表為準。
-- **`:8793` 例外（Justin 2026-12-18 核准）**：唯一非 `127.0.0.1` 的例外，只綁 Docker bridge（禁 `0.0.0.0`）、強制共用密鑰／HMAC、防火牆只放行該子網；Phase 2 建網時須核對 subnet（研究稿暫用 `172.28.0.0/24`、閘道 `172.28.0.1`）。
-- **DR-M18-3 草案埠號處置**：`8771–8773`、`8778–8779`、`8789` **廢止，不採用**（`:8778` 已改定案給 Spoke A，與草案用途無關）；`8783`、`8931`、`9222` **待 M18 確認**。
+- **`:8793` 例外（Justin 2026-12-18 核准）**：全站唯一非 `127.0.0.1` 的埠；須僅綁 Docker bridge 介面（禁 `0.0.0.0`）、強制 HMAC／共用密鑰驗證、防火牆只放行該子網；Phase 2 建網時實測 subnet（研究稿暫用 `172.28.0.0/24`）。
+- **DR-M18-3 草案埠號處置**：`8771–8773`、`8778–8779`、`8789` **不採用／廢止**（避免與 Spoke A `:8778` 撞埠；Spoke B 已改由 `:8770` 以 stdio 子程序直掛，不需獨立埠）；僅保留 `8783`（Serena）、`8931`（Playwright）、`9222`（Brave CDP）**待 M18 確認**。
 
 ### 現行實機狀態（2026-12-16 唯讀查核）
 - NVIDIA 驅動 **595.112.07**（open module）。
@@ -94,7 +97,7 @@
 - ComfyUI 加上 `--cache-none`。
 
 ### 待 Justin 處理
-1. `P3-7` 跑完後重新授權 `drive-git-sync`（token 已失效，`invalid_grant`）；之前不動。
+1. `drive-git-sync` 的 Google OAuth 若再出現 `invalid_grant`，需手動 `mv token.json` 後 `--auth` 重新授權（本次同步結果見最新 commit 備註）。
 
 ---
 
@@ -548,6 +551,6 @@ H3 Production Studio 是完整長片動畫的核心 App。底座（M13 雙引擎
 ### 3. Spoke 與里程碑總表
 | 項目 | 狀態／進度 | 關鍵驗證與備註 |
 |---|---|---|
-| **Spoke B（`3d-factory`）** | **P2-5G 完成**（HEAD `978cd47`） | 全專案 **88 項測試（87 ok / 1 skipped live VLM / 0 failures）**；Spellcast3D `:8795` 實機驗證 `HTTP 200` 並完成 `POST /api/spellcast/import` 接力發佈；5 軌 NLA 角色 `hero_m12d_upgraded`（`idle`/`idle_breathing`/`walk`/`walk_forward`/`wave_hand`）經微縫修復後 **Tier-1 九道硬門禁全 PASS（`G1–G5/G7–G9 PASS`, `G6 WARN`, `min_foot_z_after_m >= 0.047m`）**；Web App 與 Discord Bot 全參數手動控制升級、`.venv-bot` `BOT_BUILD_OK Client`、Hub Hermes 受信任技能 symlink（`/mnt/c/ai_projects/agent_skills/trusted/3d-factory-hermes-delegate`）已接線；**僅餘 P2-6 跨引擎 3D 遊戲實戰與 RL 結案**。詳見 [3d-factory/docs/CURRENT_STATE.md](file:///mnt/c/ai_projects/3d-factory/docs/CURRENT_STATE.md)。 |
+| **Spoke B（`3d-factory`）** | **已結案（Phase 0 CLOSED，2026-12-18，commit `fa2933f`）** | P3-9 FinalLock；全專案 200 項測試 PASS；28 個 MCP 工具掛於 Hub `:8770`；細節見上方「目前進行中」與 `3d-factory/docs/CURRENT_STATE.md`。（2026-12 早期的 P2-5G／`978cd47`、88 項測試紀錄已被取代） |
 | **未來構想池（Backlog）** | **2026-12-13 正式定案：方案 B（極致解耦型）** | 未來依序獨立開立 3 個新 Spoke：**Spoke D（Audio & Music Lab）**、**Spoke E（Discord 自主多角色動畫茶水間）**、**Spoke F（Discord 多模態互動式 RPG 冒險引擎）**；併入項同步定案（**I-5** Discord 全權管理代理併入 Hub 特權擴充＋`Workstation W2 Guard`、**I-1** 動畫二創併入 Spoke A、**I-4** 視訊通話虛擬夥伴併入 Spoke C）。詳見 [03_未來構想池與Spoke演進評估_Backlog.md](03_未來構想池與Spoke演進評估_Backlog.md)。 |
-| **`M18｜agent-autonomy-lab`** | **已核准立項**（下一順位共用底座專項） | `DR-M18-1`／`DR-M18-2` 已產出；待 Spoke B（P2-6）結案後正式開工，聚焦本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化。 |
+| **`M18｜agent-autonomy-lab`** | **已核准立項**（下一順位共用底座專項） | `DR-M18-1`／`DR-M18-2` 已產出；Spoke B 已於 2026-12-18 結案，Phase 1 進行中，聚焦本地 Coding Agent／本地模型／Hermes／OpenClaw／Discord Bot 實戰調校與極大化。 |
