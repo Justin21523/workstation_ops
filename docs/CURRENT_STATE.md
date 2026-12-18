@@ -26,17 +26,17 @@
 
 - **W1-00**：唯讀基線盤點（`agent-autonomy-lab/reports/M18-W1-00_inventory.*`）。  
 - **W1-01**：`:8082` Sidecar 硬化上線；Mock 故障注入 **36/36 PASS**（修補前 34 FAIL）。實機只做金絲雀 smoke，其餘為 mock／單元層級（細節見 `M18-W1-01_sidecar_hardening_report.md` 第 8 節）。  
-- **W1-02**：`pi-local` 離線化與收斂擴充（`pi-linehash-edit` 2.3.4、`pi-keep-head-compaction` 0.2.4、`bounded-convergence.ts` 三道硬閘門）；`opencode2` 改原生 V2 設定、`opencode` V1 同步強化，**有效 `ask` = 0**，`.env`／`~/.ssh`／`/etc/hosts` 擋下；`omp-local` 雙前綴（`llm-local/llm-local/iq3s`）修正，`:8082` 回 200。`pi` 仍為 1.5.2；rollback／reapply 演練一致。  
+- **W1-02**：`pi-local` 離線化與收斂擴充（`pi-linehash-edit` 2.3.4、`pi-keep-head-compaction` 0.2.4、`bounded-convergence.ts` 三道硬閘門）；`opencode2` 改原生 V2 設定、`opencode` V1 同步強化，**有效 `ask` \= 0**，`.env`／`~/.ssh`／`/etc/hosts` 擋下；`omp-local` 雙前綴（`llm-local/llm-local/iq3s`）修正，`:8082` 回 200。`pi` 仍為 1.5.2；rollback／reapply 演練一致。  
 - **W1-02b**：`bounded-convergence.ts` G2 誤判已修（`| tail` 吞失敗碼的假通過、`git commit -m "…unittest…"` 被誤攔）；閘門單元測試 **18/18 PASS**。  
-- **ADR-001 縮小版（pass^3）誠實記帳**：任務為純邏輯模組＋自寫測試的**縮小版**（非 P2-1 全量）。兩輪共 6 個 run 過 5 個，**無偏 pass^3 = C(5,3)/C(6,3) = 50%**；第 1 輪 2/3（run3 的 `extract_json_object` 無限迴圈，被 hidden grader 抓到）、第 2 輪 3/3；第 2 輪輪次 13／8／10（≤ 35）、prompt 峰值 ≤ 31K（≤ 64K）、大檔截斷 0、`:8083` 告警 0。這些結果是在 G2 修補**前**取得，修補後未重跑。  
-  - **不計入 ADR-001 解除證據**：該任務沒有觸發圖片輸入、G1（>250 行）、compaction。**ADR-001 維持生效**，解除條件不變（零雲端通過考卷 v2 ≥112/140 且題 4 ≥28，並達 `DR-M18-1`／`DR-M18-2` 的 pass^3 門檻）。  
+- **ADR-001 縮小版（pass^3）誠實記帳**：任務為純邏輯模組＋自寫測試的**縮小版**（非 P2-1 全量）。兩輪共 6 個 run 過 5 個，**無偏 pass^3 \= C(5,3)/C(6,3) \= 50%**；第 1 輪 2/3（run3 的 `extract_json_object` 無限迴圈，被 hidden grader 抓到）、第 2 輪 3/3；第 2 輪輪次 13／8／10（≤ 35）、prompt 峰值 ≤ 31K（≤ 64K）、大檔截斷 0、`:8083` 告警 0。這些結果是在 G2 修補**前**取得，修補後未重跑。  
+  - **不計入 ADR-001 解除證據**：該任務沒有觸發圖片輸入、G1（\>250 行）、compaction。**ADR-001 維持生效**，解除條件不變（零雲端通過考卷 v2 ≥112/140 且題 4 ≥28，並達 `DR-M18-1`／`DR-M18-2` 的 pass^3 門檻）。  
   - n 很小（6 個 run）、為縮小版任務，不可外推為通過率。  
 - **掛帳（未完成，不算 Wave 1 成果）**：  
   1. `opencode2` shell 的 deny 只是對指令文字做 glob，重導向寫 `/tmp` 仍可成功；真正隔離待 **Wave 2／L5 紅隊以 `bwrap` 補齊**。  
   2. Sidecar jsonl 的 `session` 是由首個 prompt 推導的 sid，**尚未吃 `X-Session-Id`**；**Wave 4 開考前補齊**，才能精算 Benchmark v2 逐題 Token。  
   3. **考試用 profile 須移除** `AGENTS.md` 中叫 Agent 自跑 `ai-backup-edits` 的條款（W1-02 canary 曾因此在 `~/Downloads` 留下殘檔）。  
   4. 其他已知限制：keep-head-compaction 尚待長任務觸發驗證；本 shell 內 `pi list` 會卡住（原因未查）。  
-- 報告與證據：`agent-autonomy-lab/reports/M18-W1-02_harness_convergence_report.md`（含附錄 A）、`reports/evidence_w1_02/`；agent-autonomy-lab commit `42ebe00`、`4f75b7a`（已 push）。回滾：`agent-autonomy-lab/scripts/rollback_harness_w1_02.sh`，快照 `/mnt/c/ai_tools/harness_bak_m18_w1_02/`。  
+- 報告與證據：`agent-autonomy-lab/reports/M18-W1-02_harness_convergence_report.md`（含附錄 A）、`reports/evidence_w1_02/`；agent-autonomy-lab commit `42ebe00`、`4f75b7a`（已 push）。回滾：`agent-autonomy-lab/scripts/rollback_harness_w1_02.sh`，快照 `/mnt/c/ai_tools/harness_bak_m18_w1_02/`。
 
 ### M17 Local Agent 全能化結案（Phase A–D）
 
