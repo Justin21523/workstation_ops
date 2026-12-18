@@ -111,7 +111,7 @@
 - NVIDIA 驅動 **580.196.07**（`nvidia-driver-580-open`，open module，**DKMS**，CUDA 13.0），2026-12-18 由 595.112.07 切換並 **verified**（M18-D8a-VERIFY）。  
   - **核心鎖 `7.0.0-42-generic`**（`/etc/default/grub.d/99-hf3u-kernel-pin.cfg`）；42 號核心無法用 580 預編譯模組，所以走 DKMS（39／42／43／44／48 都已編譯）。  
   - **`apt-mark hold` 16 個 580 套件**，防止 `unattended-upgrades` 的 security 更新把 595 裝回來。  
-  - 驗收：`power.limit 300 W`、R9700 275 W＋風扇曲線、KWin 只用 iGPU、iq3s 31.48 tok/s（重開前 30.32）、ComfyUI H3 冷 91.75 s／暖中位數 88.33 s（**用等價 graph 重播量測**；正式 review loop 被 H3 prompt contract `SHADOW_ORIGIN` 擋下，修正需 Justin 核准）、Spoke B 200 tests OK、零雲端冒煙 28/28、direct3d_s2（nvjitlink 13.5）與 TRELLIS2＋FLUX（nvjitlink 13.4）真實推論無 PTX 錯誤、開機滿 1 小時 0 Xid。  
+  - 驗收：`power.limit 300 W`、R9700 275 W＋風扇曲線、KWin 只用 iGPU、iq3s 31.48 tok/s（重開前 30.32）、ComfyUI H3 冷 91.75 s／暖中位數 88.33 s（**用等價 graph 重播量測**；正式 review loop 被 H3 prompt contract `SHADOW_ORIGIN` 擋下，修正需 Justin 核准）、Spoke B 200 tests OK、零雲端冒煙 28/28、direct3d\_s2（nvjitlink 13.5）與 TRELLIS2＋FLUX（nvjitlink 13.4）真實推論無 PTX 錯誤、開機滿 1 小時 0 Xid。  
   - 回滾包仍保留：`/mnt/c/ai_tools/driver_rollback_595_112_07/`＋`agent-autonomy-lab/scripts/day8a_rollback_to_595_offline.sh`。  
   - 報告：`agent-autonomy-lab/reports/M18-D8a-VERIFY_driver_acceptance_report.md`。  
   - 驗收時發現的 3d-factory 既有 bug：`dispatcher.py:732` 未定義 `stdout_txt`，只給 prompt 的 text→3D 會在概念圖完成後失敗（未修，待另開工單）。  
