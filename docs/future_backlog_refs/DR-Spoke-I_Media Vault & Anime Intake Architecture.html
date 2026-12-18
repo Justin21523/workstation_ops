@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spoke I：Media Vault & Anime Intake Studio 互動式生產架構藍圖</title>
+  <!-- Chosen Palette: Warm Stone & Alabaster Technical Studio -->
+  <!-- Application Structure Plan: Designed as a six-part task-oriented engineering control center rather than a linear document dump: (1) Executive Overview & 2026 Baseline Shifts with interactive 5-layer architecture boundary explorer and 5 critical 2026 audit diffs; (2) Resource Budget & Container Hardening featuring a live Chart.js stacked heap/container budget visualizer, runtime security filter (Distroless vs s6-overlay), and an interactive TorBox 300 RPM shared quota simulator; (3) Anime Quality Matrix & Dual-Layer Anti-Hardsub Defense with a filterable Chart.js Custom Format score chart and an interactive Sonarr release scoring & routing sandbox; (4) 6TB Offline Vault & CPU Ingest Hook Inspector with an interactive directory tree, RapidOCR 12-frame hardsub threshold simulator, and clickable media_manifest.json schema explorer; (5) FastMCP 4.2.9+ Control Plane & gpu-lease v2 Contract allowing live simulation of all 4 MCP tools including BATCH lease denial (-32001) and protected model path blocking (-32602); and (6) Copyable Production Config Blueprints & Interactive 7-Point E2E Acceptance Checklist. This structure lets engineers inspect constraints, simulate edge cases, and copy verified production files in one unified light-mode workspace. -->
+  <!-- Visualization & Content Choices: (1) Container Memory & Runtime Heap Allocation -> Goal: Compare & Inform -> Stacked Horizontal Bar Chart (Chart.js Canvas) with Resident (1,344 MiB) vs Sync Peak (1,472 MiB) mode toggle against the 1,536 MiB ceiling -> Lets operators verify OOM-free limits and GC headroom at a glance. (2) TRaSH-Guides + SeaDex + Spoke I Custom Formats -> Goal: Compare & Organize -> Horizontal Bar Chart (Chart.js Canvas) with score-tier filters (+1150 down to -35000) paired with an interactive HTML/JS Release Evaluator -> Clearly communicates why Remux/Mini-Encodes/Hardsubs are rejected without bloating disk or polluting 2D LoRA datasets. (3) 5-Layer System Boundary Map, Vault Directory Tree, RapidOCR Frame Strip, MCP Lease Simulator, and 7-Point E2E Tracker -> Goal: Organize & Relationships -> Pure HTML/CSS/Tailwind interactive grids, state-driven inspectors, and copyable code viewers -> Zero SVG and zero Mermaid used. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #1E293B;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 4px;
+    }
+    .tab-active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+      border-color: #E2DDD5;
+    }
+    .tab-inactive:hover {
+      background-color: #F3EFEA;
+      color: #1E293B;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E5DFD5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-white font-bold text-base shadow-sm">I</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Spoke I：Media Vault &amp; Anime Intake Studio</h1>
+              <span class="hidden md:inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-teal-50 text-teal-800 border border-teal-200">2026.12 生產基準</span>
+            </div>
+            <p class="text-xs text-stone-500 hidden sm:block">Ubuntu Linux (KDE Plasma 6 Wayland) · Zero-VRAM · &lt;1.5 GiB RAM · TorBox ToS 合規</p>
+          </div>
+        </div>
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-medium">
+          <a href="#sec-overview" class="px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition">1. 總覽與 2026 修訂</a>
+          <a href="#sec-resources" class="px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition">2. 記憶體與容器硬化</a>
+          <a href="#sec-quality" class="px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition">3. 品質仲裁與防硬字幕</a>
+          <a href="#sec-vault" class="px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition">4. 6TB 金庫與 Hook</a>
+          <a href="#sec-mcp" class="px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition">5. FastMCP 4.2.9 邊界</a>
+          <a href="#sec-verify" class="px-3 py-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition">6. 設定藍圖與驗收</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Layer 0: 0 MB VRAM
+          </span>
+        </div>
+      </div>
+      <div class="flex xl:hidden overflow-x-auto gap-1.5 pb-2.5 text-xs font-medium no-scrollbar">
+        <a href="#sec-overview" class="shrink-0 px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700">1. 2026 修訂</a>
+        <a href="#sec-resources" class="shrink-0 px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700">2. 記憶體硬化</a>
+        <a href="#sec-quality" class="shrink-0 px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700">3. 品質防線</a>
+        <a href="#sec-vault" class="shrink-0 px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700">4. 金庫 Hook</a>
+        <a href="#sec-mcp" class="shrink-0 px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700">5. MCP 租約</a>
+        <a href="#sec-verify" class="shrink-0 px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700">6. 藍圖驗收</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="sec-overview" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 01 · Architecture &amp; 2026 Audit</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">雙軌動漫進貨與離線資料金庫總覽</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-900 border border-teal-200 font-medium">[已驗證文件規格] 2025–2026 上游實證</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-medium">[工程估算 / 設計假設] 工作站實配調校</span>
+          </div>
+        </div>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+          本區塊總結 <strong>Spoke I: Media Vault &amp; Anime Intake Studio</strong> 的核心設計目標與系統邊界。該架構將人類即時探索串流（<strong>Layer 0A</strong>：`AIOStreams` + `Nuvio`）與自動化無損落盤管線（<strong>Layer 0B</strong>：`Prowlarr` + `Sonarr v4` + `RDTClient` + `Recyclarr v8` + 被動代理 `Warpbox`）完全解耦，使所有 1080p BDRip 軟字幕 <code>.mkv</code> 片源經由單一 ext4 掛載點以 O(1) 原子移動落盤至 <code>/mnt/backup6tb/media_vault/01_raw_anime/</code>。您可以透過下方的關鍵指標卡、<strong>2026 年 12 月五大上游實況修訂比對器</strong>，以及<strong>五層系統邊界互動圖</strong>，快速掌握整體資料流向與嚴格的 Zero-VRAM／零 <code>root</code> 檔案隔離承諾。
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-500">Layer 0 顯示卡佔用</span>
+              <span class="text-base">🛡️</span>
+            </div>
+            <div class="text-2xl font-extrabold text-teal-800 mt-2">0 MB VRAM</div>
+            <p class="text-xs text-stone-600 mt-1">全 CPU 轉碼、探測與 RapidOCR 抽樣，絕不干擾 Layer 1 AI 訓練</p>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-500">五常駐容器總記憶體上限</span>
+              <span class="text-base">📊</span>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">1,344 MiB</div>
+            <p class="text-xs text-stone-600 mt-1">嚴格低於 1.50 GiB (1,536 MiB) 門檻，保留 192 MiB 安全緩衝</p>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-500">檔案權限與原子搬移</span>
+              <span class="text-base">🔒</span>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">0 個 root 檔案</div>
+            <p class="text-xs text-stone-600 mt-1">全數屬 <code>justin:justin</code> (1000:1000)，單一 ext4 掛載零二次複製</p>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-500">TorBox Standard 合規配額</span>
+              <span class="text-base">⚡</span>
+            </div>
+            <div class="text-2xl font-extrabold text-amber-800 mt-2">180 / 300 RPM</div>
+            <p class="text-xs text-stone-600 mt-1">Warpbox 降載至 180 RPM 保留餘裕；<code>seed=3</code> 零做種、零保活腳本</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E5DFD5] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-900">2026 年 12 月五大上游實況關鍵修訂</h3>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">避坑必讀</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 mb-4">
+              點擊下方五項上游專案與雲端服務異動項目，檢視若沿用舊版範本會發生的部署失敗原因，以及本藍圖採用的生產級修正方案。
+            </p>
+            <div id="audit-tabs" class="flex flex-wrap gap-1.5 mb-4"></div>
+          </div>
+          <div id="audit-detail" class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4 space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E5DFD5] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-900">五層系統邊界與隔離防火牆拓撲</h3>
+              <span class="text-xs px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">點擊層級檢視</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 mb-4">
+              選取任一執行層級，檢視該層通訊埠綁定（全數避開工作站保留埠）、資料流向協定與 VRAM／模型隔離邊界。
+            </p>
+            <div id="layer-nodes" class="space-y-2 mb-4"></div>
+          </div>
+          <div id="layer-inspector" class="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-resources" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 02 · Memory Budget, Hardening &amp; Rate Limits</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0-VRAM 容器記憶體預算、Runtime 硬化與限流調校</h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-3">
+          在 64 GB RAM 的 Ubuntu 工作站上，若僅設定 Docker <code>mem_limit</code> 而未限制 .NET 或 Node.js 受控堆積（Managed Heap），應用程式極易在索引大量番劇時觸發 Linux OOM Kill。此外，<code>AIOStreams</code>（Debian 13 Distroless）與 <code>LinuxServer.io / RDTClient</code>（<code>s6-overlay</code>）的行程初始化機制截然不同，必須分流硬化。本節提供<strong>互動式容器記憶體與 GC 堆積分配圖表</strong>、<strong>容器執行時期安全篩選器</strong>，以及 <strong>TorBox 300 RPM 全域共享限流計算器</strong>。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">容器硬上限與 Runtime GC 堆積配額 (MiB)</h3>
+                <div class="inline-flex rounded-lg border border-[#E5DFD5] bg-white p-0.5 text-xs font-medium">
+                  <button id="btn-mem-resident" class="px-2.5 py-1 rounded-md bg-teal-800 text-white transition">常駐模式 (1,344 MiB)</button>
+                  <button id="btn-mem-peak" class="px-2.5 py-1 rounded-md text-stone-600 hover:text-slate-900 transition">含 Recyclarr 同步 (1,472 MiB)</button>
+                </div>
+              </div>
+              <p class="text-xs text-stone-600 mb-3">
+                深色區段為 <code>NODE_OPTIONS</code> / <code>DOTNET_GCHeapHardLimit</code> / <code>GOMEMLIMIT</code> 受控堆積上限，淺色區段為原生執行時期與 OS 緩衝；虛線代表工作站 <strong>1,536 MiB (1.50 GiB)</strong> 總量紅線。
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="memoryChart"></canvas>
+            </div>
+            <div id="memory-summary-banner" class="mt-3 p-3 rounded-lg bg-white border border-[#E5DFD5] text-xs text-stone-700 flex flex-wrap items-center justify-between gap-2"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between space-y-5">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">TorBox 300 RPM 全域共享限流分配器</h3>
+              <p class="text-xs text-stone-600 mb-4">
+                TorBox API 的 <strong>300 RPM</strong> 限制是<strong>全帳號 API Token 跨服務共享</strong>。拖動滑桿調整 <code>Warpbox</code> 的 <code>requests_per_minute</code>，即時觀察留給 <code>RDTClient</code>（自動化抓檔）與 <code>AIOStreams</code>（即時串流）的安全配額餘裕。
+              </p>
+              <div class="bg-white rounded-xl border border-[#E5DFD5] p-4 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-slate-800">Warpbox 限流設定 (<code>requests_per_minute</code>)</span>
+                    <span id="rpm-warpbox-val" class="text-teal-800 font-bold">180 RPM (推薦生產值)</span>
+                  </div>
+                  <input id="rpm-slider" type="range" min="60" max="280" step="10" value="180" class="w-full accent-teal-700 cursor-pointer" />
+                  <div class="flex justify-between text-[11px] text-stone-400 mt-1">
+                    <span>60 RPM</span>
+                    <span>180 RPM (Spoke I 基準)</span>
+                    <span>250 RPM (上游預設)</span>
+                    <span>280 RPM</span>
+                  </div>
+                </div>
+                <div class="w-full h-4 rounded-full bg-stone-200 overflow-hidden flex">
+                  <div id="bar-warpbox" class="bg-teal-700 h-full transition-all duration-200" style="width: 60%;"></div>
+                  <div id="bar-headroom" class="bg-amber-500 h-full transition-all duration-200" style="width: 40%;"></div>
+                </div>
+                <div id="rpm-status-box" class="text-xs leading-relaxed p-3 rounded-lg bg-teal-50 border border-teal-200 text-teal-900"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-[#E5DFD5] p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900">單一 ext4 原子移動與 Tailscale TLS 要點</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">Zero-Copy</span>
+              </div>
+              <ul class="text-xs text-stone-600 space-y-1.5 list-disc pl-4">
+                <li><strong>單掛載點共享</strong>：<code>Sonarr</code> 與 <code>RDTClient</code> 皆掛載 <code>/mnt/backup6tb/media_vault:/data</code>，從 <code>.intake_staging</code> 匯入 <code>01_raw_anime</code> 僅執行 O(1) <code>rename()</code>，磁碟二次寫入為 <strong>0 Bytes</strong>。</li>
+                <li><strong>私網 HTTPS</strong>：執行 <code>sudo tailscale serve --bg 3005</code> 為 <code>AIOStreams</code> 提供受信任 TLS 憑證供 <code>Nuvio</code> 載入，嚴禁使用公開的 <code>tailscale funnel</code>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">六大容器 Runtime 權限分流與通訊埠碰撞審計表</h3>
+              <p class="text-xs text-stone-600">依初始化系統篩選各容器的官方認證映像檔、權限能力白名單（Capabilities）與本機綁定通訊埠。</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+              <button data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg tab-active border transition">全部服務 (6)</button>
+              <button data-cfilter="distroless" class="cfilter-btn px-3 py-1.5 rounded-lg tab-inactive border transition">Distroless / Rootless (user 1000:1000)</button>
+              <button data-cfilter="s6" class="cfilter-btn px-3 py-1.5 rounded-lg tab-inactive border transition">s6-overlay 降權 (PUID=1000 + 5 Caps)</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#E5DFD5] text-stone-500 uppercase tracking-wider bg-white">
+                  <th class="py-3 px-3 font-semibold">服務名稱</th>
+                  <th class="py-3 px-3 font-semibold">2026 官方認證映像檔</th>
+                  <th class="py-3 px-3 font-semibold">Init 與權限硬化模型</th>
+                  <th class="py-3 px-3 font-semibold">本機綁定通訊埠</th>
+                  <th class="py-3 px-3 font-semibold">RAM 上限 &amp; GC 參數</th>
+                </tr>
+              </thead>
+              <tbody id="container-table-body" class="divide-y divide-[#E5DFD5] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-quality" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 03 · Anime Quality Automation &amp; Anti-Hardsub Defense</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">動漫專用品質仲裁：強制 1080p Softsub BDRip 與零硬字幕防線</h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-3">
+          為因應 <strong>AnimeTosho 於 2026 年 5 月 9 日永久停更</strong>，Spoke I 將即時來源重組為 <code>SeaDex</code>、<code>NekoBT</code>、<code>Tsukihime</code> 與 <code>Nyaa.si</code>。同時，為避免 TRaSH-Guides 預設抓入體積過大的 Remux（單集 5–10 GB）或造成色帶的 Mini-Encodes（預設 +700 分），我們建立了客製化設定檔 <strong><code>[Anime] 1080p BDRip Softsub (AI Vault)</code></strong>。您可以透過下方的<strong>評分矩陣圖表</strong>與<strong>互動式 Release 評分仲裁模擬器</strong>，測試不同字幕組與封裝格式的得分與落盤決策。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Recyclarr v8 Custom Formats 評分矩陣</h3>
+                <div class="flex flex-wrap gap-1 text-xs font-medium">
+                  <button data-sfilter="all" class="sfilter-btn px-2.5 py-1 rounded-md tab-active border transition">全尺度檢視</button>
+                  <button data-sfilter="mid" class="sfilter-btn px-2.5 py-1 rounded-md tab-inactive border transition">正向與 -10k 覆寫</button>
+                  <button data-sfilter="block" class="sfilter-btn px-2.5 py-1 rounded-md tab-inactive border transition">硬阻擋 (-35k)</button>
+                </div>
+              </div>
+              <p class="text-xs text-stone-600 mb-3">
+                將 <code>Anime BD Tier 08 (Mini Encodes)</code> 由官方 +700 覆寫為 <strong>-10,000</strong>，並疊加客製化 <code>Spoke1-Reject-Hardsub-Explicit</code> 正則規則（<strong>-35,000</strong>）作為第一道零硬字幕標題防線。
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas id="scoreChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Sonarr v4 Release 仲裁與路徑路由模擬器</h3>
+              <p class="text-xs text-stone-600 mb-3">
+                點選預設動漫釋出檔名，或自由切換特徵標籤，模擬 Sonarr v4 如何依據品質設定檔決定抓取、拒絕或執行原子硬連結。
+              </p>
+              <div class="space-y-1.5 mb-4" id="sample-releases-list"></div>
+              <div class="bg-white rounded-xl border border-[#E5DFD5] p-3.5">
+                <div class="text-xs font-semibold text-stone-500 mb-2">特徵標籤微調（點擊切換）：</div>
+                <div id="release-feature-toggles" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+            <div id="release-eval-result" class="rounded-xl p-4 border text-xs space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="text-xs font-bold text-teal-800 uppercase">Layer 0A · 即時串流來源</div>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">AIOStreams 優先序鏈路</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              <code>SeaDex</code>（24h 自動刷新）→ <code>NekoBT</code>（免 Key 原生 Torznab）→ <code>Tsukihime</code>（後 AnimeTosho 接班鏡像）→ 內網 <code>Prowlarr</code>（<code>Nyaa.si</code>）→ <code>Knaben / StremThru</code>。僅串流已快取項目（0 槽位消耗）。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="text-xs font-bold text-teal-800 uppercase">Layer 0B · 自動化落盤索引</div>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">Prowlarr + seadex-scout</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              主力啟用 <code>Nyaa.si</code> 與 <code>NekoBT</code>（Category <code>5070</code> Anime），並可選掛 <code>seadex-scout</code> 透過 Fribb 映射橋接 AniList／TVDB 絕對集數。舊 <code>AnimeTosho</code> 僅保留作為 2026 年 5 月前老番歷史查詢。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4">
+            <div class="text-xs font-bold text-amber-800 uppercase">防線升級 · 雙重硬字幕攔截</div>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">標題正則 + CPU RapidOCR</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              第一道防線由 Sonarr 以 <code>-35,000</code> 拒收標記 Hardsub/HC-Sub 之釋出；若遇到「偽裝軟字幕」偷渡檔，第二道防線由落盤後的 <strong>0-VRAM RapidOCR</strong> 抽樣底部 22% 字幕帶自動隔離。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-vault" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 04 · 6TB Offline Vault &amp; CPU Ingest Hook</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">6 TB 離線資料金庫與 0-VRAM Ingest Hook 稽核管線</h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-3">
+          當 Sonarr v4 將 <code>.mkv</code> 原子移動至 <code>01_raw_anime/</code> 後，會透過 Docker 內部橋接閘道（<code>http://172.28.0.1:8793/hooks/sonarr</code>）觸發無頭 Python Ingest Hook。該服務全程運行於 CPU（<strong>0 MB VRAM</strong>），執行 <code>ffprobe</code> 串流剖析、檔頭／檔尾 4 MiB 快速 SHA-256 指紋運算，以及 12 影格 <strong>RapidOCR</strong> 底部 22% 字幕帶掃描，最終以 <code>fcntl.flock</code> + <code>os.replace()</code> 原子寫入確定性的 <code>media_manifest.json</code>。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-5 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">/mnt/backup6tb/media_vault 目錄互動導覽</h3>
+              <p class="text-xs text-stone-600 mb-3">點擊下方任一金庫目錄，檢視其擁有權（全數 <code>justin:justin</code>）、<code>.gitignore</code> 隔離狀態與上下游資料流角色。</p>
+              <div id="vault-dir-list" class="space-y-1.5"></div>
+            </div>
+            <div id="vault-dir-detail" class="bg-white rounded-xl border border-[#E5DFD5] p-4 text-xs space-y-1.5"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">0-VRAM RapidOCR 硬字幕抽樣稽核模擬器</h3>
+                <p class="text-xs text-stone-600">模擬在 15%–85% 片長區間抽取 12 張底部 22% 字幕帶影格，當持續文字命中數 <code>hits &ge; 4</code>（信心度 &ge; 0.72）即標記隔離。</p>
+              </div>
+              <div class="flex gap-1.5 text-xs font-medium">
+                <button id="btn-ocr-clean" class="px-2.5 py-1.5 rounded-md bg-teal-800 text-white transition">模擬純淨軟字幕片源 (Hits: 0/12)</button>
+                <button id="btn-ocr-dirty" class="px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700 hover:bg-stone-100 transition">模擬偷渡硬字幕片源 (Hits: 7/12)</button>
+              </div>
+            </div>
+
+            <div id="ocr-frames-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+            <div id="ocr-audit-verdict" class="rounded-xl p-3.5 border text-xs"></div>
+
+            <div class="bg-white rounded-xl border border-[#E5DFD5] p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-slate-900">標準化 <code>media_manifest.json</code> 區段解析</span>
+                <div id="manifest-section-tabs" class="flex flex-wrap gap-1 text-[11px] font-medium"></div>
+              </div>
+              <pre id="manifest-preview-box" class="bg-slate-900 text-emerald-300 rounded-lg p-3 text-xs overflow-x-auto code-scroll leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-mcp" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 05 · FastMCP 4.2.9+ Control Plane &amp; GPU Lease v2</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">media-intake-mcp（FastMCP 4.2.9+）與 gpu-lease v2 安全邊界</h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-3">
+          <code>media-intake-mcp</code> 監聽 <code>127.0.0.1:8777</code> 並由 Hub（<code>127.0.0.1:8770/mcp/media</code>）以 HTTP 反向代理直接轉發，完整保留 SEP-2663 <code>io.modelcontextprotocol/tasks</code> 擴充與串流進度。所有工具在 <strong>Layer 0</strong> 皆保證 0 VRAM；唯有 <code>lora_train</code> 跨入 <strong>Layer 1</strong> 時，必須先向 Hub 取得 <code>gpu-lease v2</code>（<code>priority="BATCH"</code>, <code>preemptible=True</code>），且嚴格封鎖對 <code>/mnt/c/ai_models/</code> 與 <code>/srv/ai_models/protected/</code> 的任何寫入。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-5 space-y-3">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">四大核心 MCP 工具與 Discord <code>#media-intake</code> 指令</h3>
+            <div id="mcp-tools-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">FastMCP 4.2.9 &amp; <code>gpu-lease v2</code> 邊界互動測試台</h3>
+                <span id="mcp-active-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">Layer 0 (0 VRAM)</span>
+              </div>
+              <p class="text-xs text-stone-600 mb-4">
+                調整下方環境條件（Hub GPU 租約狀態、硬字幕防護開關、目標輸出路徑），點擊執行測試以驗證 FastMCP 4.2.9 的 SEP-2663 任務生命週期與安全錯誤碼攔截（<code>-32001</code> / <code>-32602</code>）。
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-3.5 rounded-xl border border-[#E5DFD5] text-xs mb-4">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="sim-lease-ok" type="checkbox" checked class="rounded accent-teal-700 w-4 h-4" />
+                  <span class="font-medium text-slate-800">Hub 核發 <code>gpu-lease v2</code></span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="sim-hardsub-clean" type="checkbox" checked class="rounded accent-teal-700 w-4 h-4" />
+                  <span class="font-medium text-slate-800">片源通過無硬字幕稽核</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="sim-protected-path" type="checkbox" class="rounded accent-amber-700 w-4 h-4" />
+                  <span class="font-medium text-amber-900">測試寫入受保護模型區</span>
+                </label>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-stone-600">模擬執行結果與 JSON-RPC 2.0 回應：</span>
+                <button id="btn-run-mcp-sim" class="px-3.5 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-900 text-white text-xs font-semibold shadow-sm transition">
+                  ▶ 執行選取之 MCP 工具呼叫
+                </button>
+              </div>
+              <pre id="mcp-sim-output" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs overflow-x-auto code-scroll leading-relaxed min-h-[210px]"></pre>
+            </div>
+
+            <div class="bg-white rounded-xl border border-[#E5DFD5] p-3.5 text-xs text-stone-600 flex flex-wrap items-center justify-between gap-2">
+              <span><strong>FastMCP 4.2.9 強制規範</strong>：必須顯式註冊 <code>mcp.add_extension(TasksExtension(...))</code>，且 Hub 採 HTTP 反向代理轉發（避免 <code>create_proxy()</code> 遺失擴充標頭）。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-verify" class="scroll-mt-24 space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 06 · Production Blueprints &amp; 7-Point E2E Acceptance</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">生產級設定檔藍圖與七項端到端驗收清單</h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-3">
+          本節整合可直接部署至工作站的六份完整生產組態與程式碼檔案（支援一鍵複製），以及上線前必須全數通過的<strong>七項端到端 CLI 驗收測試協定</strong>。勾選各項驗收結果可即時追蹤整體生產就緒度。
+        </p>
+
+        <div class="mt-6 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div id="blueprint-tabs" class="flex flex-wrap gap-1.5 text-xs font-medium"></div>
+            <button id="btn-copy-blueprint" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+              📋 複製目前設定檔內容
+            </button>
+          </div>
+          <div id="blueprint-meta" class="text-xs text-stone-600 mb-2 flex flex-wrap items-center justify-between gap-2"></div>
+          <pre id="blueprint-code-box" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs overflow-x-auto code-scroll max-h-[380px] leading-relaxed"></pre>
+        </div>
+
+        <div class="mt-8 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">七項端到端驗收測試協定（E2E Acceptance Protocol）</h3>
+              <p class="text-xs text-stone-600">任一項目未達標即視同不通過，嚴禁進入 Layer 1 模型訓練。</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="e2e-progress-text" class="text-xs font-bold text-teal-800">已通過 0 / 7 項 (0%)</span>
+              <button id="btn-reset-e2e" class="px-2.5 py-1 rounded-md bg-white border border-[#E5DFD5] text-xs text-stone-600 hover:text-slate-900">重設勾選</button>
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+            <div id="e2e-progress-bar" class="bg-teal-700 h-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div id="e2e-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E5DFD5] bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500">
+      <div>Spoke I：Media Vault &amp; Anime Intake Studio · 2026 年 12 月生產架構基準</div>
+      <div>Strict Isolation: 0 VRAM (Layer 0) · 1,344 MiB Resident RAM · <code>justin:justin</code> (1000:1000) · Zero Protected Model Writes</div>
+    </div>
+  </footer>
+
+  <script>
+    const AUDIT_ITEMS = [
+      {
+        id: "animetosho",
+        title: "1. AnimeTosho 停更重組",
+        badge: "索引生態變局",
+        oldPitfall: "舊版範本將 AnimeTosho 設為主力索引器與 NZB 來源，但該站已於 2026 年 5 月 9 日永久停止抓取新種與 NZB，導致 2026 年 5 月後新番與 BD 全面漏抓。",
+        fix2026: "Layer 0A 轉向 SeaDex → NekoBT → Tsukihime → Prowlarr (Nyaa.si)；Layer 0B 由 Prowlarr 同步 Nyaa.si + NekoBT (Cat 5070) 並可選掛 seadex-scout。舊 AnimeTosho 僅留作歷史封存查詢。",
+        tag: "[已驗證文件規格]"
+      },
+      {
+        id: "warpbox",
+        title: "2. Warpbox Go 架構與限流",
+        badge: "API 配額保護",
+        oldPitfall: "誤以為 Warpbox 是 RDTClient 的 API 中繼層，或沿用預設 250 RPM 限流，導致與 RDTClient、AIOStreams 爭搶 TorBox 全帳號共享的 300 RPM 池而觸發 429 限流。",
+        fix2026: "Warpbox 為 Go 語言純宣告式 WebDAV 代理（/data/config.yml，容器埠 :1412 映射至 127.0.0.1:8085），限流調降至 180 RPM，為自動化抓檔與串流保留 120 RPM 安全餘裕。",
+        tag: "[已驗證文件規格]"
+      },
+      {
+        id: "hardening",
+        title: "3. Distroless 與 s6 分流硬化",
+        badge: "零 root 污染",
+        oldPitfall: "一體套用 user: \"1000:1000\" 導致內建 s6-overlay 的 Sonarr、Prowlarr 與 RDTClient 啟動初始化失敗；或未設 .NET GC 上限在 64 GB 主機觸發 OOM Kill。",
+        fix2026: "AIOStreams（Debian 13 Distroless）與 Warpbox 強制 user: 1000:1000 + read_only；s6-overlay 容器保留 PUID/PGID=1000 搭配 cap_drop: [ALL] 與精確 5 項能力白名單，並設定 DOTNET_GCHeapHardLimit。",
+        tag: "[已驗證文件規格]"
+      },
+      {
+        id: "nuvio",
+        title: "4. Nuvio 強制 HTTPS 私網路由",
+        badge: "零公網開埠",
+        oldPitfall: "手機或電視端 Nuvio 載入非 localhost 的自架 manifest.json 時強制驗證 HTTPS，直接填入 http://LAN_IP:3005 會遭拒絕；若開路由器埠或用 Funnel 又會暴露服務。",
+        fix2026: "AIOStreams 僅綁定 127.0.0.1:3005，透過 sudo tailscale serve --bg 3005（嚴禁 funnel）在私有 Tailnet 內提供受信任 HTTPS 憑證並填入 BASE_URL。",
+        tag: "[已驗證文件規格]"
+      },
+      {
+        id: "fastmcp",
+        title: "5. FastMCP 4.2.9 TasksExtension",
+        badge: "SEP-2663 規範",
+        oldPitfall: "沿用 FastMCP v2/v3 寫法，僅標註 @mcp.tool(task=True) 而未顯式註冊 TasksExtension，在 FastMCP 4.2.9+ 啟動期會直接拋出錯誤中止。",
+        fix2026: "安裝 fastmcp[tasks]>=4.2.9，顯式呼叫 mcp.add_extension(TasksExtension(...))，使用 httpx2 與 Progress() 依賴注入，並由 Hub 以 HTTP 反向代理轉發保留擴充協議。",
+        tag: "[已驗證文件規格]"
+      }
+    ];
+
+    const SYSTEM_LAYERS = [
+      {
+        id: "cloud",
+        name: "雲端 Debrid 後端 · TorBox Standard ($5/月)",
+        badge: "300 RPM 全域池",
+        color: "border-stone-300 bg-stone-50",
+        ports: "HTTPS REST API + CDN 直連下載（零本機監聽埠）",
+        flow: "接收 RDTClient 與 AIOStreams 請求；已快取項目秒級回傳 CDN 連結，未快取項目於雲端完成後下載",
+        isolation: "5 活躍槽位、200 GB 單檔上限、~20 TB/月基準；公網全面關閉做種（seed=3 / Never seed），嚴禁任何 WebDAV 保活或 vfs/refresh 排程腳本。"
+      },
+      {
+        id: "layer0a",
+        name: "Layer 0A · 人類探索串流 (AIOStreams + Nuvio)",
+        badge: "0 MB VRAM · 320 MiB RAM",
+        color: "border-teal-300 bg-teal-50/70",
+        ports: "127.0.0.1:3005:3000 → tailscale serve 私網 HTTPS",
+        flow: "AIOStreams 聚合 SeaDex / NekoBT / Tsukihime / Prowlarr → Tailnet HTTPS → Nuvio (原生 libass 渲染)",
+        isolation: "嚴格 0 VRAM；優先串流 TorBox 已快取項目（0 活躍槽位消耗）；發現優質作品可經 Simkl Watchlist 或 Discord 一鍵轉交 Layer 0B。"
+      },
+      {
+        id: "layer0b",
+        name: "Layer 0B · 自動化抓檔與代理 (Prowlarr / Sonarr / RDTClient / Warpbox)",
+        badge: "0 MB VRAM · 1,024 MiB RAM",
+        color: "border-teal-300 bg-teal-50/70",
+        ports: "Prowlarr :9696 · Sonarr :8989 · RDTClient :6500 · Warpbox :8085 (:1412)",
+        flow: "Prowlarr (Cat 5070) → Sonarr v4 ([Anime] 1080p BDRip Softsub) → RDTClient → .intake_staging/sonarr/",
+        isolation: "嚴格 0 VRAM；五常駐容器合計硬上限 1,344 MiB (< 1.5 GiB)；全數以 justin:justin (1000:1000) 運行，零 root 檔案。"
+      },
+      {
+        id: "vault",
+        name: "6 TB 離線金庫與控制平面 (Ingest Hook + media-intake-mcp)",
+        badge: "0 MB VRAM · O(1) 原子移動",
+        color: "border-slate-300 bg-white",
+        ports: "Ingest Hook 127.0.0.1 & 172.28.0.1:8793 · MCP :8777 (Hub :8770/mcp/media) · Web App :8792",
+        flow: ".intake_staging → O(1) rename() → 01_raw_anime/ → CPU RapidOCR 稽核 → media_manifest.json → 02_dissected/ & 04_character_cards/",
+        isolation: "全區納入 .gitignore（絕不同步 GitHub / Google Drive）；全數屬 justin:justin；與受保護模型區完全隔離。"
+      },
+      {
+        id: "layer1",
+        name: "Layer 1 · GPU 計算防火牆 (2D LoRA / Spoke D / Spoke A & B)",
+        badge: "強制 gpu-lease v2 BATCH",
+        color: "border-amber-400 bg-amber-50/80",
+        ports: "經由 Hub 127.0.0.1:8770/gpu-lease/acquire 仲裁",
+        flow: "讀取 02_dissected/ 純淨影格與原音 → 取得 BATCH 可搶佔租約 → 輸出權重至 03_lora_studio/",
+        isolation: "嚴格 VRAM 隔離牆；唯讀引用基礎模型，零修改、零掛載 /mnt/c/ai_models/ 與 /srv/ai_models/protected/。"
+      }
+    ];
+
+    const CONTAINER_SPECS = [
+      {
+        name: "AIOStreams",
+        group: "distroless",
+        image: "ghcr.io/viren070/aiostreams:latest (v2.39.1+)",
+        hardening: "Debian 13 Distroless · user: \"1000:1000\" · read_only: true · cap_drop: [ALL]",
+        port: "127.0.0.1:3005:3000",
+        ram: "320 MiB (NODE_OPTIONS=--max-old-space-size=224)"
+      },
+      {
+        name: "Prowlarr",
+        group: "s6",
+        image: "lscr.io/linuxserver/prowlarr:latest",
+        hardening: "s6-overlay · PUID=1000 PGID=1000 · cap_drop: [ALL] + [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]",
+        port: "127.0.0.1:9696:9696",
+        ram: "256 MiB (DOTNET_GCHeapHardLimit=0xA000000 / 160 MiB)"
+      },
+      {
+        name: "Sonarr v4",
+        group: "s6",
+        image: "lscr.io/linuxserver/sonarr:latest",
+        hardening: "s6-overlay · PUID=1000 PGID=1000 · cap_drop: [ALL] + 5 Caps · 共享 /data 單掛載點",
+        port: "127.0.0.1:8989:8989",
+        ram: "384 MiB (DOTNET_GCHeapHardLimit=0x10000000 / 256 MiB)"
+      },
+      {
+        name: "RDTClient",
+        group: "s6",
+        image: "rogerfar/rdtclient:latest (v2.0.140+)",
+        hardening: "s6-overlay (.NET 11) · PUID=1000 PGID=1000 · cap_drop: [ALL] + 5 Caps · 共享 /data 單掛載點",
+        port: "127.0.0.1:6500:6500",
+        ram: "256 MiB (DOTNET_GCHeapHardLimit=0xA000000 / 160 MiB)"
+      },
+      {
+        name: "Warpbox",
+        group: "distroless",
+        image: "ghcr.io/mainlink0435/warpbox:latest (v0.7.x+)",
+        hardening: "Go 靜態執行檔 · user: \"1000:1000\" · read_only: true · cap_drop: [ALL] · 180 RPM",
+        port: "127.0.0.1:8085:1412",
+        ram: "128 MiB (GOMEMLIMIT=96MiB)"
+      },
+      {
+        name: "Recyclarr v8",
+        group: "distroless",
+        image: "ghcr.io/recyclarr/recyclarr:8 (profiles: [\"sync\"])",
+        hardening: "Rootless .NET CLI · user: \"1000:1000\" · cap_drop: [ALL] · 單次執行常駐 0 MiB",
+        port: "無通訊埠 (Docker 內網直連 Sonarr)",
+        ram: "常駐 0 MiB / 單次 128 MiB (0x6000000)"
+      }
+    ];
+
+    const CUSTOM_FORMATS_DATA = [
+      { label: "SeaDex / 頂級 BD 組 (繼承基準)", score: 1150, tier: "mid", color: "#0F766E" },
+      { label: "Uncensored 無修版", score: 100, tier: "mid", color: "#0D9488" },
+      { label: "Anime Dual Audio 日英雙語", score: 100, tier: "mid", color: "#0D9488" },
+      { label: "10-bit 色彩深度抗色帶", score: 50, tier: "mid", color: "#14B8A6" },
+      { label: "Mini Encodes (BD Tier 08 覆寫)", score: -10000, tier: "mid", color: "#D97706" },
+      { label: "Bad Dual Groups 劣質雙語組", score: -10000, tier: "mid", color: "#D97706" },
+      { label: "AV1 編碼 (重壓與相容性風險)", score: -10000, tier: "mid", color: "#D97706" },
+      { label: "Spoke1 Hardsub 硬字幕正則封鎖", score: -35000, tier: "block", color: "#C2410C" },
+      { label: "Anime LQ Groups 低畫質壓制組", score: -35000, tier: "block", color: "#C2410C" },
+      { label: "Upscaled 偽 1080p 升頻片源", score: -35000, tier: "block", color: "#C2410C" },
+      { label: "Dubs Only 純英配無日語聲紋", score: -35000, tier: "block", color: "#C2410C" },
+      { label: "Anime Raws 無字幕生肉", score: -35000, tier: "block", color: "#C2410C" },
+      { label: "VOSTFR 法語硬字幕", score: -35000, tier: "block", color: "#C2410C" }
+    ];
+
+    const SAMPLE_RELEASES = [
+      {
+        title: "[Vodes] Frieren Beyond Journey's End - S01E01 [Bluray-1080p][10bit][x265][FLAC][Softsub]",
+        features: { bdrip1080: true, remux: false, seadex: true, bit10: true, dual: false, mini: false, hardsub: false, dubOnly: false }
+      },
+      {
+        title: "[Judas] Sousou no Frieren - S01E01 [1080p][HEVC x265 10bit][Mini-Encode][Multi-Subs]",
+        features: { bdrip1080: true, remux: false, seadex: false, bit10: true, dual: false, mini: true, hardsub: false, dubOnly: false }
+      },
+      {
+        title: "[AnimeTime] Frieren S01E01 [1080p][BluRay Remux][AVC][FLAC 2.0]",
+        features: { bdrip1080: false, remux: true, seadex: false, bit10: false, dual: false, mini: false, hardsub: false, dubOnly: false }
+      },
+      {
+        title: "[SubGroup-CHS] Frieren S01E01 [1080p][BDRip][CHS-MP4][Hardsubbed]",
+        features: { bdrip1080: true, remux: false, seadex: false, bit10: false, dual: false, mini: false, hardsub: true, dubOnly: false }
+      }
+    ];
+
+    const FEATURE_DEFS = [
+      { key: "bdrip1080", label: "Bluray-1080p 畫質", delta: 0 },
+      { key: "remux", label: "Bluray-1080p Remux (已停用)", delta: 0 },
+      { key: "seadex", label: "SeaDex 頂級 BD 組 (+1150)", delta: 1150 },
+      { key: "bit10", label: "10-bit 色彩 (+50)", delta: 50 },
+      { key: "dual", label: "Dual Audio 雙語 (+100)", delta: 100 },
+      { key: "mini", label: "Mini-Encode (-10000)", delta: -10000 },
+      { key: "hardsub", label: "Hardsub 硬字幕 (-35000)", delta: -35000 },
+      { key: "dubOnly", label: "Dubs Only 純英配 (-35000)", delta: -35000 }
+    ];
+
+    const VAULT_DIRS = [
+      {
+        path: "/mnt/backup6tb/media_vault/.intake_staging/sonarr/",
+        perms: "drwxrwxr-x justin:justin (1000:1000)",
+        role: "RDTClient 下載落盤暫存區",
+        detail: "與 01_raw_anime 位於同一 ext4 檔案系統與單一容器 /data 掛載點。下載完成後 Sonarr 以 O(1) rename() 原子移走，零二次複製 I/O。"
+      },
+      {
+        path: "/mnt/backup6tb/media_vault/01_raw_anime/",
+        perms: "drwxrwxr-x justin:justin (1000:1000)",
+        role: "無損 1080p BDRip 原始片源金庫",
+        detail: "依 TRaSH 標準命名存放各番劇季包與單集 .mkv，並由 CPU Ingest Hook 在每個系列目錄寫入標準化 media_manifest.json。"
+      },
+      {
+        path: "/mnt/backup6tb/media_vault/02_dissected/",
+        perms: "drwxrwxr-x justin:justin (1000:1000)",
+        role: "Layer 0 CPU 無損拆解產物區",
+        detail: "由 intake_dissect 工具產生 frames/（無字幕 RGB24 PNG 關鍵影格）、audio_raw/（原始未重壓日語 FLAC/Opus 供 Spoke D 聲紋分離）與 clips/。"
+      },
+      {
+        path: "/mnt/backup6tb/media_vault/03_lora_studio/",
+        perms: "drwxrwxr-x justin:justin (1000:1000)",
+        role: "Layer 1 2D LoRA 訓練輸出隔離區",
+        detail: "唯一允許 lora_train 在取得 gpu-lease v2 (BATCH) 後寫入權重與 checkpoint 的目錄，與 /mnt/c/ai_models/ 及 /srv/ai_models/protected/ 完全實體隔離。"
+      },
+      {
+        path: "/mnt/backup6tb/media_vault/04_character_cards/",
+        perms: "drwxrwxr-x justin:justin (1000:1000)",
+        role: "Character Card Schema v2-ws 派發區",
+        detail: "存放相容 chara_card_v2 (spec_version 2.0) 且將 LoRA 權重與 Spoke D 聲紋路徑封裝於 data.extensions.ws_spoke_v2 的標準 JSON 角色卡。"
+      },
+      {
+        path: "/mnt/backup6tb/media_vault/.config/",
+        perms: "drwxr-x--- justin:justin (chmod 750 / 子目錄 700)",
+        role: "六大服務持久化組態與 SQLite DB",
+        detail: "存放 AIOStreams、Prowlarr、Sonarr、RDTClient、Warpbox 與 Recyclarr 設定檔；全區納入 .gitignore 絕不上傳雲端。"
+      }
+    ];
+
+    const MANIFEST_SECTIONS = {
+      overview: `{
+  "schema_version": "1.0.0",
+  "anime_id": "sousou-no-frieren",
+  "series_dir": "/mnt/backup6tb/media_vault/01_raw_anime/Frieren Beyond Journey's End (2023)",
+  "series_metadata": {
+    "title": "Frieren: Beyond Journey's End",
+    "tvdbId": 424536,
+    "tmdbId": 209867,
+    "imdbId": "tt22248376",
+    "year": 2023
+  }
+}`,
+      streams: `{
+  "video": {
+    "stream_index": 0, "codec": "hevc", "profile": "Main 10",
+    "width": 1920, "height": 1080, "pix_fmt": "yuv420p10le",
+    "bit_depth": 10, "color_space": "bt709", "r_frame_rate": "24000/1001"
+  },
+  "audio_streams": [
+    { "stream_index": 1, "codec": "flac", "language": "jpn", "is_commentary": false }
+  ],
+  "subtitle_streams": [
+    { "stream_index": 2, "codec": "ass", "is_text_softsub": true, "language": "eng" }
+  ]
+}`,
+      quality_gate: `{
+  "hardsub_audit": {
+    "status": "CLEAN_NO_HARDSUB_DETECTED",
+    "suspected_hardsub": false,
+    "hits": 0, "samples": 12, "threshold": 4,
+    "engine": "rapidocr-onnxruntime-cpu"
+  },
+  "quality_gate": {
+    "corrupted_or_unreadable": false,
+    "is_1080p": true, "is_10bit": true,
+    "has_softsubs": true, "has_jpn_audio": true,
+    "ai_training_ready": true
+  }
+}`,
+      extraction_cmds: `{
+  "extraction_commands": {
+    "frames_clean_lossless_png": "ffmpeg -hide_banner -nostdin -i '...' -map 0:0 -sn -an -vf \\"select='gt(scene,0.35)',scale=iw:ih:flags=lanczos+accurate_rnd+full_chroma_int\\" -vsync vfr -pix_fmt rgb24 -compression_level 3 '.../frames/S01E01_f%06d.png'",
+    "audio_untouched_spoke_d": "ffmpeg -hide_banner -nostdin -i '...' -map 0:1 -vn -sn -c:a copy '.../audio_raw/S01E01_jpn_s1.flac'",
+    "clip_motion_lossless_template": "ffmpeg -hide_banner -nostdin -ss {START_SEC} -to {END_SEC} -i '...' -map 0:0 -map 0:1 -sn -c copy '.../clips/S01E01_clip_{CLIP_ID}.mkv'"
+  }
+}`
+    };
+
+    const MCP_TOOLS = [
+      {
+        id: "anime_search",
+        name: "anime_search",
+        discord: "/anime_search",
+        layer: "Layer 0 (0-VRAM)",
+        taskMode: "TaskConfig(mode=\"optional\")",
+        desc: "查詢 Prowlarr (Cat 5070) 與 Sonarr Lookup，過濾硬字幕與低解析度，回傳 1080p BDRip 候選清單與 Discord 互動按鈕。"
+      },
+      {
+        id: "intake_dissect",
+        name: "intake_dissect",
+        discord: "/intake_dissect",
+        layer: "Layer 0 CPU (0-VRAM)",
+        taskMode: "TaskConfig(mode=\"required\") · Docket + Progress()",
+        desc: "讀取 media_manifest.json，若 suspected_hardsub=true 立即隔離；以 CPU FFmpeg 無損抽出 frames/、audio_raw/ 與字幕軌。"
+      },
+      {
+        id: "lora_train",
+        name: "lora_train",
+        discord: "/lora_train",
+        layer: "Layer 1 (強制 gpu-lease v2 BATCH)",
+        taskMode: "TaskConfig(mode=\"required\") · 可搶佔 Checkpoint",
+        desc: "啟動前強制向 Hub :8770 申請 BATCH 租約，僅允許輸出至 03_lora_studio/，嚴格封鎖受保護模型目錄寫入。"
+      },
+      {
+        id: "dispatch_character",
+        name: "dispatch_character",
+        discord: "/dispatch_character",
+        layer: "Layer 0 (0-VRAM)",
+        taskMode: "同步執行 (Atomic JSON)",
+        desc: "彙整 LoRA 權重與 Spoke D 原音路徑，產出相容 chara_card_v2 且含 extensions.ws_spoke_v2 的角色卡至 04_character_cards/。"
+      }
+    ];
+
+    const CODE_BLUEPRINTS = {
+      compose: {
+        label: "docker-compose.yml",
+        path: "/home/justin/spoke1-media-stack/docker-compose.yml",
+        note: "五常駐容器總上限 1,344 MiB · Distroless 與 s6-overlay 權限分流 · 單一 /data ext4 掛載點",
+        code: `name: spoke1_media_vault
+
+networks:
+  spoke1_bridge:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+          gateway: 172.28.0.1
+
+services:
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest
+    container_name: spoke1_aiostreams
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    env_file:
+      - /home/justin/.secrets/spoke1/aiostreams.env
+    environment:
+      - TZ=Asia/Taipei
+      - NODE_OPTIONS=--max-old-space-size=224
+    ports:
+      - "127.0.0.1:3005:3000"
+    volumes:
+      - /mnt/backup6tb/media_vault/.config/aiostreams:/app/data:rw
+    networks:
+      - spoke1_bridge
+    mem_limit: 320m
+    memswap_limit: 320m
+    cpus: 0.75
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: spoke1_prowlarr
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Asia/Taipei
+      - DOTNET_gcServer=0
+      - DOTNET_GCConserveMemory=9
+      - DOTNET_GCHeapHardLimit=0xA000000
+    ports:
+      - "127.0.0.1:9696:9696"
+    volumes:
+      - /mnt/backup6tb/media_vault/.config/prowlarr:/config:rw
+    networks:
+      - spoke1_bridge
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.50
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: spoke1_sonarr
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Asia/Taipei
+      - DOTNET_gcServer=0
+      - DOTNET_GCConserveMemory=9
+      - DOTNET_GCHeapHardLimit=0x10000000
+    ports:
+      - "127.0.0.1:8989:8989"
+    volumes:
+      - /mnt/backup6tb/media_vault/.config/sonarr:/config:rw
+      - /mnt/backup6tb/media_vault:/data:rw
+    networks:
+      - spoke1_bridge
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 1.00
+
+  rdtclient:
+    image: rogerfar/rdtclient:latest
+    container_name: spoke1_rdtclient
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Asia/Taipei
+      - DOTNET_gcServer=0
+      - DOTNET_GCConserveMemory=9
+      - DOTNET_GCHeapHardLimit=0xA000000
+    ports:
+      - "127.0.0.1:6500:6500"
+    volumes:
+      - /mnt/backup6tb/media_vault/.config/rdtclient:/data/db:rw
+      - /mnt/backup6tb/media_vault:/data:rw
+    networks:
+      - spoke1_bridge
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.75
+
+  warpbox:
+    image: ghcr.io/mainlink0435/warpbox:latest
+    container_name: spoke1_warpbox
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - TZ=Asia/Taipei
+      - GOMEMLIMIT=96MiB
+    ports:
+      - "127.0.0.1:8085:1412"
+    volumes:
+      - /mnt/backup6tb/media_vault/.config/warpbox:/data:rw
+    networks:
+      - spoke1_bridge
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.50
+
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8
+    container_name: spoke1_recyclarr
+    profiles: ["sync"]
+    restart: "no"
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - TZ=Asia/Taipei
+      - DOTNET_GCHeapHardLimit=0x6000000
+    volumes:
+      - /mnt/backup6tb/media_vault/.config/recyclarr:/config:rw
+    networks:
+      - spoke1_bridge
+    mem_limit: 128m`
+      },
+      warpbox: {
+        label: "warpbox/config.yml",
+        path: "/mnt/backup6tb/media_vault/.config/warpbox/config.yml (chmod 600)",
+        note: "Go WebDAV 代理純宣告式設定 · 限流降載至 180 RPM 保護 TorBox 300 RPM 全域池",
+        code: `server:
+  listen_addr: ":1412"
+
+torbox:
+  api_key: "<YOUR_TORBOX_API_KEY_NEVER_COMMIT>"
+
+throttle:
+  requests_per_minute: 180
+
+auth:
+  enabled: true
+
+library:
+  virtual_paths:
+    - name: anime
+      min_file_size: 150MB`
+      },
+      recyclarr: {
+        label: "recyclarr.yml",
+        path: "/mnt/backup6tb/media_vault/.config/recyclarr/recyclarr.yml",
+        note: "Recyclarr v8 品質設定檔 · 停用 Remux · Mini-Encode 覆寫為 -10000 · 保留手動 Hardsub -35000",
+        code: `sonarr:
+  spoke1_anime:
+    base_url: http://sonarr:8989
+    api_key: !secret sonarr_api_key
+    delete_old_custom_formats: true
+
+    quality_definition:
+      type: anime
+
+    media_naming:
+      series: default
+      season: default
+      episodes:
+        rename: true
+        anime: default
+
+    quality_profiles:
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f
+        name: "[Anime] 1080p BDRip Softsub (AI Vault)"
+        reset_unmatched_scores:
+          enabled: false
+        min_format_score: 0
+        upgrade:
+          allowed: true
+          until_quality: Bluray-1080p
+          until_score: 10000
+        qualities:
+          - name: Bluray-1080p
+            enabled: true
+          - name: WEB 1080p
+            enabled: true
+            qualities:
+              - WEBDL-1080p
+              - WEBRip-1080p
+          - name: Bluray-1080p Remux
+            enabled: false
+          - name: Bluray-720p
+            enabled: false
+          - name: WEB 720p
+            enabled: false
+            qualities:
+              - WEBDL-720p
+              - WEBRip-720p
+
+    custom_formats:
+      - trash_ids:
+          - c81bbfb47fed3d5a3ad027d077f889de
+          - 32b367365729d530ca1c124a0b180c64
+          - 15a05bc7c1a36e2b57fd628f8977e2fc
+        assign_scores_to:
+          - name: "[Anime] 1080p BDRip Softsub (AI Vault)"
+            score: -10000
+
+      - trash_ids:
+          - e3515e519f3b1360cbfc17651944354c
+          - 23297a736ca77c0fc8e70f8edd7ee56c
+          - 9c14d194486c4014d422adc64092d794
+          - b4a1b3d705159cdca36d71e57ca86871
+          - 07a32f77690263bb9fda1842db7e273f
+        assign_scores_to:
+          - name: "[Anime] 1080p BDRip Softsub (AI Vault)"
+            score: -35000
+
+      - trash_ids:
+          - b2550eb333d27b75833e25b8c2557b38
+        assign_scores_to:
+          - name: "[Anime] 1080p BDRip Softsub (AI Vault)"
+            score: 50
+      - trash_ids:
+          - 026d5aadd1a6b4e550b134cb6c72b3ca
+          - 418f50b10f1907201b6cfdf881f467b7
+        assign_scores_to:
+          - name: "[Anime] 1080p BDRip Softsub (AI Vault)"
+            score: 100`
+      },
+      hardsubJson: {
+        label: "Hardsub Custom Format JSON",
+        path: "Sonarr v4 UI → Settings → Custom Formats → Import (設為 -35000)",
+        note: "第一道零硬字幕標題防線 · 正則攔截 Hardsub / HC-Sub / Burned-in / CHS-MP4 等標籤",
+        code: `{
+  "name": "Spoke1-Reject-Hardsub-Explicit",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Hardsub & Burn-In Title Regex",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "(?i)\\\\b(hardsub(s|bed)?|hc[-_. ]?sub|hardcoded|burned[-_. ]?in|chs[-_. ]?mp4|cht[-_. ]?mp4|big5[-_. ]?mp4|gb[-_. ]?mp4|vostfr[-_. ]?hc)\\\\b"
+      }
+    }
+  ]
+}`
+      },
+      ingestHook: {
+        label: "ingest_hook.py (核心摘要)",
+        path: "/home/justin/spoke1-media-stack/hooks/ingest_hook.py (監聽 127.0.0.1 & 172.28.0.1:8793)",
+        note: "0-VRAM RapidOCR 底部 22% 字幕帶 12 影格抽樣 · fcntl.flock + os.replace() 原子寫入 media_manifest.json",
+        code: `def detect_hardsub_cpu(media_path: Path, duration_sec: float, sample_count: int = 12) -> dict[str, Any]:
+    from rapidocr_onnxruntime import RapidOCR
+    ocr = RapidOCR(det_use_cuda=False, cls_use_cuda=False, rec_use_cuda=False)
+    start_t, end_t = duration_sec * 0.15, duration_sec * 0.85
+    step = (end_t - start_t) / max(sample_count - 1, 1)
+    hits = 0
+    with tempfile.TemporaryDirectory(prefix="spoke1_hardsub_") as tmpdir:
+        for i in range(sample_count):
+            ts = start_t + i * step
+            out_img = Path(tmpdir) / f"s_{i:02d}.png"
+            subprocess.run([
+                "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error",
+                "-ss", f"{ts:.2f}", "-i", str(media_path),
+                "-map", "0:v:0", "-sn", "-an",
+                "-vf", "crop=iw:ih*0.22:0:ih*0.78",
+                "-frames:v", "1", "-y", str(out_img),
+            ], check=False, timeout=20)
+            if out_img.exists():
+                result, _ = ocr(str(out_img))
+                texts = [r[1].strip() for r in (result or []) if len(r) >= 3 and float(r[2]) >= 0.72 and len(r[1].strip()) >= 4]
+                if texts:
+                    hits += 1
+    return {
+        "status": "SUSPECTED_HARDSUB" if hits >= 4 else "CLEAN_NO_HARDSUB_DETECTED",
+        "suspected_hardsub": hits >= 4,
+        "hits": hits,
+        "samples": sample_count,
+        "threshold": 4,
+        "engine": "rapidocr-onnxruntime-cpu",
+    }`
+      },
+      mcpServer: {
+        label: "mcp/server.py (FastMCP 4.2.9+)",
+        path: "/home/justin/spoke1-media-stack/mcp/server.py (127.0.0.1:8777 → Hub :8770/mcp/media)",
+        note: "顯式註冊 TasksExtension · Pydantic strict=True · gpu-lease v2 BATCH 租約強制仲裁",
+        code: `from fastmcp import FastMCP
+from fastmcp.dependencies import Progress
+from fastmcp.exceptions import McpError
+from fastmcp.utilities.tasks import TaskConfig
+from fastmcp_tasks import TasksExtension
+
+mcp = FastMCP(name="media-intake-mcp")
+mcp.add_extension(
+    TasksExtension(
+        url=os.environ.get("FASTMCP_DOCKET_URL", "memory://"),
+        name="spoke1_media_intake",
+        concurrency=4,
+    )
+)
+
+def _assert_safe_vault_path(target: Path, allowed_parent: Path) -> Path:
+    resolved = target.resolve()
+    for protected in (Path("/mnt/c/ai_models").resolve(), Path("/srv/ai_models/protected").resolve()):
+        if resolved.is_relative_to(protected):
+            raise McpError(code=-32602, message=f"Write access to protected model path forbidden: {resolved}")
+    if not resolved.is_relative_to(allowed_parent):
+        raise McpError(code=-32602, message=f"Path {resolved} escapes allowed vault directory {allowed_parent}")
+    return resolved`
+      }
+    };
+
+    const E2E_TESTS = [
+      {
+        id: "t1",
+        title: "1. 通訊埠隔離與零碰撞驗收",
+        criteria: "僅綁定 127.0.0.1（及 Ingest Hook 閘道 172.28.0.1），零 0.0.0.0 暴露；Tailscale Serve 僅發布 3005 私網 HTTPS 且 Funnel 為 OFF。",
+        cmd: "ss -tulpn | grep -E ':(3005|6500|8085|8777|8792|8793|8989|9696)\\b' && tailscale serve status"
+      },
+      {
+        id: "t2",
+        title: "2. 總常駐記憶體 (< 1.5 GiB) 與零 VRAM 驗收",
+        criteria: "5 個常駐容器 RAM 總計 ≤ 1,536 MiB（目標 1,344 MiB）；Layer 0 全流程執行前後 nvidia-smi VRAM 增量 = 0 MiB。",
+        cmd: "docker stats --no-stream spoke1_aiostreams spoke1_prowlarr spoke1_sonarr spoke1_rdtclient spoke1_warpbox && nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits"
+      },
+      {
+        id: "t3",
+        title: "3. 零 root 檔案與同裝置原子搬移驗收",
+        criteria: "/mnt/backup6tb/media_vault/ 內 0 個 root 檔案（全屬 1000:1000）；.intake_staging 與 01_raw_anime 之 st_dev 編號完全相同。",
+        cmd: "test \"$(find /mnt/backup6tb/media_vault/ -user root | wc -l)\" -eq 0 && stat -c '%d %n' /mnt/backup6tb/media_vault/.intake_staging /mnt/backup6tb/media_vault/01_raw_anime"
+      },
+      {
+        id: "t4",
+        title: "4. 金鑰保密與唯讀模型區隔離驗收",
+        criteria: ".gitignore 排除所有密鑰；docker inspect 確認受保護模型目錄 /mnt/c/ai_models 與 /srv/ai_models/protected 零掛載。",
+        cmd: "docker inspect spoke1_aiostreams spoke1_prowlarr spoke1_sonarr spoke1_rdtclient spoke1_warpbox --format '{{.Name}}: {{range .Mounts}}{{.Source}} {{end}}' | grep -E '/mnt/c/ai_models|/srv/ai_models/protected'"
+      },
+      {
+        id: "t5",
+        title: "5. TorBox ToS 與 300 RPM 限流合規驗收",
+        criteria: "零 WebDAV 保活 cron/timer；Warpbox 限流 ≤ 180 RPM；下載完成 60 秒內 TorBox API active=true 種子數歸零。",
+        cmd: "grep -E 'requests_per_minute' /mnt/backup6tb/media_vault/.config/warpbox/config.yml && crontab -l 2>/dev/null | grep -iE 'webdav|torbox' || echo PASS"
+      },
+      {
+        id: "t6",
+        title: "6. 端到端抓檔與 media_manifest.json 品質閘門驗收",
+        criteria: "Recyclarr 同步成功；完整抓取一集 SeaDex 1080p BDRip 後，manifest 顯示 ai_training_ready=true 且 status=\"CLEAN_NO_HARDSUB_DETECTED\"。",
+        cmd: "docker compose --profile sync run --rm recyclarr sync && jq '.episodes | to_entries[0].value | {quality_gate, hardsub: .hardsub_audit.status}' /mnt/backup6tb/media_vault/01_raw_anime/*/media_manifest.json"
+      },
+      {
+        id: "t7",
+        title: "7. FastMCP 4.2.9 TasksExtension 與 gpu-lease v2 拒絕驗收",
+        criteria: "intake_dissect 回傳 SEP-2663 task_id 且 0 VRAM；無租約呼叫 lora_train 必回傳 -32001；指向受保護模型區必回傳 -32602。",
+        cmd: "curl -sf http://127.0.0.1:8777/health | jq ."
+      }
+    ];
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      if (words.length > 1) {
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          if ((cur + " " + w).trim().length <= maxLen) {
+            cur = (cur + " " + w).trim();
+          } else {
+            if (cur) lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+      const chunks = [];
+      for (let i = 0; i < str.length; i += maxLen) {
+        chunks.push(str.slice(i, i + maxLen));
+      }
+      return chunks;
+    }
+
+    let selectedAuditIdx = 0;
+    function renderAuditSection() {
+      const tabsEl = document.getElementById("audit-tabs");
+      const detailEl = document.getElementById("audit-detail");
+      tabsEl.innerHTML = AUDIT_ITEMS.map((item, idx) => `
+        <button data-aidx="${idx}" class="audit-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${idx === selectedAuditIdx ? "tab-active" : "tab-inactive"}">
+          ${item.title}
+        </button>
+      `).join("");
+
+      const cur = AUDIT_ITEMS[selectedAuditIdx];
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-900">${cur.title}</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">${cur.tag}</span>
+        </div>
+        <div class="p-3 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
+          <div class="font-bold mb-1">⚠️ 舊版範本風險（部署即失效或限流）：</div>
+          <p class="leading-relaxed">${cur.oldPitfall}</p>
+        </div>
+        <div class="p-3 rounded-lg bg-teal-50/90 border border-teal-200 text-xs text-teal-950">
+          <div class="font-bold mb-1">✅ 2026 年 12 月生產級修正方案：</div>
+          <p class="leading-relaxed">${cur.fix2026}</p>
+        </div>
+      `;
+
+      tabsEl.querySelectorAll(".audit-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAuditIdx = Number(btn.dataset.aidx);
+          renderAuditSection();
+        });
+      });
+    }
+
+    let selectedLayerIdx = 2;
+    function renderLayersSection() {
+      const nodesEl = document.getElementById("layer-nodes");
+      const inspEl = document.getElementById("layer-inspector");
+
+      nodesEl.innerHTML = SYSTEM_LAYERS.map((layer, idx) => `
+        <button data-lidx="${idx}" class="layer-node-btn w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${layer.color} ${idx === selectedLayerIdx ? "ring-2 ring-teal-700 shadow-sm" : "opacity-85 hover:opacity-100"}">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">${layer.name}</span>
+          <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/90 text-slate-800 border border-stone-200">${layer.badge}</span>
+        </button>
+      `).join("");
+
+      const cur = SYSTEM_LAYERS[selectedLayerIdx];
+      inspEl.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <span class="font-bold text-teal-300">${cur.name}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-amber-300">${cur.badge}</span>
+        </div>
+        <div><span class="text-slate-400 font-semibold">通訊埠與網路端點：</span><span class="text-slate-100">${cur.ports}</span></div>
+        <div><span class="text-slate-400 font-semibold">資料流向與協定：</span><span class="text-slate-100">${cur.flow}</span></div>
+        <div><span class="text-slate-400 font-semibold">資源與安全隔離承諾：</span><span class="text-emerald-300">${cur.isolation}</span></div>
+      `;
+
+      nodesEl.querySelectorAll(".layer-node-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedLayerIdx = Number(btn.dataset.lidx);
+          renderLayersSection();
+        });
+      });
+    }
+
+    let memoryChartInstance = null;
+    let memMode = "resident";
+    function initOrUpdateMemoryChart() {
+      const ctx = document.getElementById("memoryChart").getContext("2d");
+      const isPeak = memMode === "peak";
+      const labels = ["Sonarr v4", "AIOStreams", "Prowlarr", "RDTClient", "Warpbox", "Recyclarr v8"].map(l => wrapLabel(l, 16));
+      const heapData = isPeak ? [256, 224, 160, 160, 96, 96] : [256, 224, 160, 160, 96, 0];
+      const nativeData = isPeak ? [128, 96, 96, 96, 32, 32] : [128, 96, 96, 96, 32, 0];
+      const totalMiB = heapData.reduce((a, b) => a + b, 0) + nativeData.reduce((a, b) => a + b, 0);
+      const bufferMiB = 1536 - totalMiB;
+
+      document.getElementById("memory-summary-banner").innerHTML = `
+        <span>目前檢視總計：<strong>${totalMiB.toLocaleString()} MiB</strong> (${(totalMiB / 1024).toFixed(2)} GiB)</span>
+        <span class="text-teal-800 font-semibold">距離 1,536 MiB (1.50 GiB) 紅線尚有 +${bufferMiB} MiB 安全餘裕</span>
+      `;
+
+      if (memoryChartInstance) {
+        memoryChartInstance.data.datasets[0].data = heapData;
+        memoryChartInstance.data.datasets[1].data = nativeData;
+        memoryChartInstance.update();
+        return;
+      }
+
+      memoryChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Runtime 受控堆積上限 (MiB)",
+              data: heapData,
+              backgroundColor: "#0F766E",
+              borderRadius: 4
+            },
+            {
+              label: "原生執行時期與容器緩衝 (MiB)",
+              data: nativeData,
+              backgroundColor: "#99F6E4",
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              max: 450,
+              grid: { color: "#E7E2D8" },
+              title: { display: true, text: "單一容器記憶體配額 (MiB)", color: "#57534E", font: { size: 11 } }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0].dataIndex;
+                  const sum = memoryChartInstance.data.datasets[0].data[idx] + memoryChartInstance.data.datasets[1].data[idx];
+                  return `容器總 mem_limit: ${sum} MiB`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function initRpmSimulator() {
+      const slider = document.getElementById("rpm-slider");
+      const valEl = document.getElementById("rpm-warpbox-val");
+      const barW = document.getElementById("bar-warpbox");
+      const barH = document.getElementById("bar-headroom");
+      const statusBox = document.getElementById("rpm-status-box");
+
+      function updateRpm() {
+        const wRpm = Number(slider.value);
+        const remRpm = 300 - wRpm;
+        const pctW = Math.round((wRpm / 300) * 100);
+        const pctH = 100 - pctW;
+        barW.style.width = `${pctW}%`;
+        barH.style.width = `${pctH}%`;
+        valEl.textContent = `${wRpm} RPM${wRpm === 180 ? " (Spoke I 推薦基準)" : ""}`;
+
+        if (wRpm <= 180) {
+          statusBox.className = "text-xs leading-relaxed p-3 rounded-lg bg-teal-50 border border-teal-200 text-teal-950";
+          statusBox.innerHTML = `✅ <strong>合規安全區間</strong>：Warpbox 佔用 ${wRpm} RPM (${pctW}%)，為 <code>RDTClient</code> 與 <code>AIOStreams</code> 保留 <strong>${remRpm} RPM (${pctH}%)</strong> 共享餘裕，有效避開 TorBox 300 RPM 全帳號限流。`;
+        } else if (wRpm <= 220) {
+          statusBox.className = "text-xs leading-relaxed p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-950";
+          statusBox.innerHTML = `⚠️ <strong>中度擁擠風險</strong>：僅剩 <strong>${remRpm} RPM</strong> 供 RDTClient 與 AIOStreams 使用，當多集動漫同時落盤或探測時可能短暫觸發 HTTP 429。`;
+        } else {
+          statusBox.className = "text-xs leading-relaxed p-3 rounded-lg bg-orange-100 border border-orange-300 text-orange-950";
+          statusBox.innerHTML = `🚫 <strong>高風險限流區間</strong>：剩餘配額僅 <strong>${remRpm} RPM</strong>（低於安全線），極易導致 RDTClient 輪詢失敗或 AIOStreams 串流解析逾時，請調降至 180 RPM 以下。`;
+        }
+      }
+
+      slider.addEventListener("input", updateRpm);
+      updateRpm();
+    }
+
+    function renderContainerTable(filter = "all") {
+      const tbody = document.getElementById("container-table-body");
+      const rows = CONTAINER_SPECS.filter(c => filter === "all" || c.group === filter);
+      tbody.innerHTML = rows.map(c => `
+        <tr class="hover:bg-[#FAF8F5] transition">
+          <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">${c.name}</td>
+          <td class="py-3 px-3 font-mono text-[11px] text-teal-900">${c.image}</td>
+          <td class="py-3 px-3 text-stone-700">${c.hardening}</td>
+          <td class="py-3 px-3 font-mono text-[11px] text-slate-800 whitespace-nowrap">${c.port}</td>
+          <td class="py-3 px-3 text-stone-700">${c.ram}</td>
+        </tr>
+      `).join("");
+    }
+
+    let scoreChartInstance = null;
+    let scoreFilter = "all";
+    function initOrUpdateScoreChart() {
+      const ctx = document.getElementById("scoreChart").getContext("2d");
+      const filtered = CUSTOM_FORMATS_DATA.filter(d => scoreFilter === "all" || d.tier === scoreFilter);
+      const labels = filtered.map(d => wrapLabel(d.label, 16));
+      const values = filtered.map(d => d.score);
+      const colors = filtered.map(d => d.color);
+
+      if (scoreChartInstance) {
+        scoreChartInstance.data.labels = labels;
+        scoreChartInstance.data.datasets[0].data = values;
+        scoreChartInstance.data.datasets[0].backgroundColor = colors;
+        scoreChartInstance.update();
+        return;
+      }
+
+      scoreChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Sonarr Custom Format 評分權重",
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { color: "#E7E2D8" },
+              title: { display: true, text: "Custom Format 分數權重 (負分直接拒收)", color: "#57534E", font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `評分權重: ${ctx.raw > 0 ? "+" + ctx.raw : ctx.raw} 分`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    let currentFeatures = { ...SAMPLE_RELEASES[0].features };
+    let selectedSampleIdx = 0;
+    function renderReleaseSimulator() {
+      const samplesEl = document.getElementById("sample-releases-list");
+      const togglesEl = document.getElementById("release-feature-toggles");
+      const resultEl = document.getElementById("release-eval-result");
+
+      samplesEl.innerHTML = SAMPLE_RELEASES.map((s, idx) => `
+        <button data-sidx="${idx}" class="sample-rel-btn w-full text-left px-3 py-2 rounded-lg border font-mono text-[11px] transition truncate ${idx === selectedSampleIdx ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-800 border-[#E5DFD5] hover:bg-stone-100"}">
+          ${s.title}
+        </button>
+      `).join("");
+
+      togglesEl.innerHTML = FEATURE_DEFS.map(f => {
+        const active = !!currentFeatures[f.key];
+        return `
+          <button data-fkey="${f.key}" class="feat-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${active ? "bg-teal-800 text-white border-teal-800" : "bg-stone-50 text-stone-600 border-stone-200"}">
+            ${active ? "✓ " : "+ "}${f.label}
+          </button>
+        `;
+      }).join("");
+
+      let score = 0;
+      for (const f of FEATURE_DEFS) {
+        if (currentFeatures[f.key]) score += f.delta;
+      }
+
+      if (currentFeatures.remux) {
+        resultEl.className = "rounded-xl p-4 border text-xs space-y-1.5 bg-amber-50 border-amber-300 text-amber-950";
+        resultEl.innerHTML = `
+          <div class="font-bold text-sm">⛔ 畫質設定檔直接拒收：Bluray-1080p Remux 已停用</div>
+          <p>該釋出屬於未壓縮 Remux（單集 5–10 GB），為保護 <code>/mnt/backup6tb</code> 剩餘空間，已在 <code>[Anime] 1080p BDRip Softsub (AI Vault)</code> 中關閉此畫質層級。</p>
+        `;
+      } else if (!currentFeatures.bdrip1080) {
+        resultEl.className = "rounded-xl p-4 border text-xs space-y-1.5 bg-amber-50 border-amber-300 text-amber-950";
+        resultEl.innerHTML = `
+          <div class="font-bold text-sm">⛔ 未啟用 1080p 畫質層級</div>
+          <p>請啟用 <code>Bluray-1080p</code>（或備援 <code>WEB 1080p</code>）以符合 1080p AI 訓練集最低解析度標準。</p>
+        `;
+      } else if (score < 0) {
+        resultEl.className = "rounded-xl p-4 border text-xs space-y-1.5 bg-orange-100 border-orange-300 text-orange-950";
+        resultEl.innerHTML = `
+          <div class="font-bold text-sm">🚫 Custom Format 總分 ${score.toLocaleString()} 分（低於門檻 0 分 → 自動拒絕）</div>
+          <p>觸發負向防護規則（Mini-Encode / 硬字幕 / 純英配），Sonarr 將自動忽略此釋出並持續搜尋純淨軟字幕 BDRip。</p>
+        `;
+      } else {
+        resultEl.className = "rounded-xl p-4 border text-xs space-y-1.5 bg-teal-50 border-teal-300 text-teal-950";
+        resultEl.innerHTML = `
+          <div class="font-bold text-sm">✅ 通過品質仲裁（總分 +${score.toLocaleString()} 分）→ 啟動零複製落盤</div>
+          <p>RDTClient 透過 TorBox 下載至 <code>/data/.intake_staging/sonarr/</code> → Sonarr 以 <strong>O(1) 原子移動</strong>轉入 <code>/data/01_raw_anime/</code> → 觸發 CPU Ingest Hook 產出 <code>media_manifest.json</code>。</p>
+        `;
+      }
+
+      samplesEl.querySelectorAll(".sample-rel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedSampleIdx = Number(btn.dataset.sidx);
+          currentFeatures = { ...SAMPLE_RELEASES[selectedSampleIdx].features };
+          renderReleaseSimulator();
+        });
+      });
+
+      togglesEl.querySelectorAll(".feat-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.fkey;
+          currentFeatures[k] = !currentFeatures[k];
+          if (k === "remux" && currentFeatures.remux) currentFeatures.bdrip1080 = false;
+          if (k === "bdrip1080" && currentFeatures.bdrip1080) currentFeatures.remux = false;
+          selectedSampleIdx = -1;
+          renderReleaseSimulator();
+        });
+      });
+    }
+
+    let selectedVaultIdx = 1;
+    function renderVaultExplorer() {
+      const listEl = document.getElementById("vault-dir-list");
+      const detailEl = document.getElementById("vault-dir-detail");
+
+      listEl.innerHTML = VAULT_DIRS.map((d, idx) => `
+        <button data-vidx="${idx}" class="vault-dir-btn w-full text-left px-3 py-2 rounded-lg border font-mono text-xs transition flex items-center justify-between gap-2 ${idx === selectedVaultIdx ? "bg-teal-800 text-white border-teal-800" : "bg-white text-slate-800 border-[#E5DFD5] hover:bg-stone-100"}">
+          <span class="truncate">📁 ${d.path.replace("/mnt/backup6tb/media_vault", "")}</span>
+          <span class="shrink-0 text-[10px] opacity-80">${d.role.split(" ")[0]}</span>
+        </button>
+      `).join("");
+
+      const cur = VAULT_DIRS[selectedVaultIdx];
+      detailEl.innerHTML = `
+        <div class="font-mono text-xs font-bold text-teal-900 break-all">${cur.path}</div>
+        <div class="text-stone-500">擁有權與權限：<code class="text-slate-800">${cur.perms}</code></div>
+        <div class="font-semibold text-slate-900">角色定位：${cur.role}</div>
+        <p class="text-stone-600 leading-relaxed">${cur.detail}</p>
+      `;
+
+      listEl.querySelectorAll(".vault-dir-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedVaultIdx = Number(btn.dataset.vidx);
+          renderVaultExplorer();
+        });
+      });
+    }
+
+    let ocrDirtyMode = false;
+    function renderOcrSimulator() {
+      const gridEl = document.getElementById("ocr-frames-grid");
+      const verdictEl = document.getElementById("ocr-audit-verdict");
+      const dirtyIndices = new Set([1, 2, 4, 6, 7, 9, 10]);
+
+      const frames = Array.from({ length: 12 }, (_, i) => {
+        const pct = Math.round(15 + (70 / 11) * i);
+        const isHit = ocrDirtyMode && dirtyIndices.has(i);
+        return `
+          <div class="rounded-lg border p-2 text-center text-[11px] ${isHit ? "bg-orange-100 border-orange-300 text-orange-950 font-bold" : "bg-white border-[#E5DFD5] text-stone-600"}">
+            <div class="font-mono text-[10px] opacity-75">@ ${pct}% 片長</div>
+            <div class="mt-1">${isHit ? "⚠️ 檢出硬字" : "✓ 乾淨畫面"}</div>
+          </div>
+        `;
+      });
+      gridEl.innerHTML = frames.join("");
+
+      if (ocrDirtyMode) {
+        verdictEl.className = "rounded-xl p-3.5 border text-xs bg-orange-100 border-orange-300 text-orange-950";
+        verdictEl.innerHTML = `🚫 <strong>稽核結果：<code>SUSPECTED_HARDSUB</code> (Hits: 7 / 12 &ge; 門檻 4)</strong> — 底部 22% 字幕帶偵測到持續性燒錄文字，<code>intake_dissect</code> 將自動隔離該集避免污染 2D LoRA 訓練集，並推播警示卡片至 Discord <code>#media-intake</code>。`;
+      } else {
+        verdictEl.className = "rounded-xl p-3.5 border text-xs bg-teal-50 border-teal-200 text-teal-950";
+        verdictEl.innerHTML = `✅ <strong>稽核結果：<code>CLEAN_NO_HARDSUB_DETECTED</code> (Hits: 0 / 12 &lt; 門檻 4)</strong> — 僅含軟字幕軌（ASS/SRT），<code>quality_gate.ai_training_ready = true</code>，可直接進入無損影格與日語原音拆解。`;
+      }
+    }
+
+    let activeManifestSec = "quality_gate";
+    function renderManifestPreview() {
+      const tabsEl = document.getElementById("manifest-section-tabs");
+      const boxEl = document.getElementById("manifest-preview-box");
+      const labels = {
+        overview: "系列中繼資料",
+        streams: "視訊/音訊/軟字幕軌",
+        quality_gate: "硬字幕稽核與品質閘門",
+        extraction_cmds: "FFmpeg 無損抽取指令"
+      };
+      tabsEl.innerHTML = Object.entries(labels).map(([k, label]) => `
+        <button data-msec="${k}" class="msec-btn px-2 py-1 rounded border transition ${k === activeManifestSec ? "bg-slate-900 text-white border-slate-900" : "bg-stone-50 text-stone-600 border-stone-200"}">
+          ${label}
+        </button>
+      `).join("");
+      boxEl.textContent = MANIFEST_SECTIONS[activeManifestSec];
+
+      tabsEl.querySelectorAll(".msec-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeManifestSec = btn.dataset.msec;
+          renderManifestPreview();
+        });
+      });
+    }
+
+    let selectedMcpToolId = "lora_train";
+    function renderMcpTools() {
+      const listEl = document.getElementById("mcp-tools-list");
+      const badgeEl = document.getElementById("mcp-active-badge");
+
+      listEl.innerHTML = MCP_TOOLS.map(t => `
+        <button data-tid="${t.id}" class="mcp-tool-btn w-full text-left p-3.5 rounded-xl border transition ${t.id === selectedMcpToolId ? "bg-teal-50/90 border-teal-700 ring-1 ring-teal-700" : "bg-[#FAF8F5] border-[#E5DFD5] hover:bg-white"}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs sm:text-sm font-bold text-slate-900">${t.name} <span class="text-stone-500 font-normal">(${t.discord})</span></span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${t.id === "lora_train" ? "bg-amber-100 text-amber-900" : "bg-teal-100 text-teal-900"}">${t.layer}</span>
+          </div>
+          <div class="text-[11px] font-mono text-teal-800 mt-1">${t.taskMode}</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">${t.desc}</p>
+        </button>
+      `).join("");
+
+      const cur = MCP_TOOLS.find(t => t.id === selectedMcpToolId);
+      badgeEl.textContent = cur.layer;
+      badgeEl.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${cur.id === "lora_train" ? "bg-amber-100 text-amber-900" : "bg-teal-100 text-teal-900"}`;
+
+      listEl.querySelectorAll(".mcp-tool-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedMcpToolId = btn.dataset.tid;
+          renderMcpTools();
+          runMcpSimulation();
+        });
+      });
+    }
+
+    function runMcpSimulation() {
+      const leaseOk = document.getElementById("sim-lease-ok").checked;
+      const hardsubClean = document.getElementById("sim-hardsub-clean").checked;
+      const protectedPath = document.getElementById("sim-protected-path").checked;
+      const outEl = document.getElementById("mcp-sim-output");
+
+      if (protectedPath) {
+        outEl.textContent = JSON.stringify({
+          jsonrpc: "2.0",
+          id: "req-guard-01",
+          error: {
+            code: -32602,
+            message: "Write access to protected model path forbidden: /srv/ai_models/protected/sdxl_base.safetensors",
+            data: {
+              enforced_by: "_assert_safe_vault_path()",
+              vram_allocated_mb: 0
+            }
+          }
+        }, null, 2);
+        return;
+      }
+
+      if (selectedMcpToolId === "anime_search") {
+        outEl.textContent = JSON.stringify({
+          jsonrpc: "2.0",
+          id: "req-search-01",
+          result: {
+            layer: "Layer 0 (0-VRAM)",
+            query: "Sousou no Frieren",
+            top_releases: [
+              {
+                title: "[Vodes] Frieren S01 [Bluray-1080p][10bit][FLAC][Softsub]",
+                indexer: "Nyaa.si (Prowlarr Cat 5070)",
+                size_gb: 21.4,
+                seeders: 148,
+                score_hint: 3
+              }
+            ],
+            discord_actions: ["queue_sonarr_bdrip", "inspect_seadex"]
+          }
+        }, null, 2);
+      } else if (selectedMcpToolId === "intake_dissect") {
+        if (!hardsubClean) {
+          outEl.textContent = JSON.stringify({
+            jsonrpc: "2.0",
+            id: "req-dissect-02",
+            result: {
+              task_id: "sep2663-task-981a",
+              status: "completed",
+              layer: "Layer 0 (0-VRAM CPU)",
+              anime_id: "sousou-no-frieren",
+              processed_episodes: [],
+              quarantined_episodes: ["S01E01:suspected_hardsub"],
+              note: "Hardsub safety gate blocked frame extraction (allow_hardsub_override=False)"
+            }
+          }, null, 2);
+        } else {
+          outEl.textContent = JSON.stringify({
+            jsonrpc: "2.0",
+            id: "req-dissect-02",
+            result: {
+              task_id: "sep2663-task-981b",
+              status: "completed",
+              progress: "100% (12/12 episodes)",
+              layer: "Layer 0 (0-VRAM CPU)",
+              output_dir: "/mnt/backup6tb/media_vault/02_dissected/sousou-no-frieren",
+              processed_episodes: ["S01E01", "S01E02", "S01E03"],
+              quarantined_episodes: []
+            }
+          }, null, 2);
+        }
+      } else if (selectedMcpToolId === "lora_train") {
+        if (!leaseOk) {
+          outEl.textContent = JSON.stringify({
+            jsonrpc: "2.0",
+            id: "req-lora-03",
+            error: {
+              code: -32001,
+              message: "GPU Lease v2 denied (409): Interactive foreground workload active on Hub :8770",
+              data: {
+                required_priority: "BATCH",
+                preemptible: true,
+                cuda_processes_spawned: 0
+              }
+            }
+          }, null, 2);
+        } else {
+          outEl.textContent = JSON.stringify({
+            jsonrpc: "2.0",
+            id: "req-lora-03",
+            result: {
+              task_id: "sep2663-task-lora-77",
+              status: "completed",
+              layer: "Layer 1 (gpu-lease v2 BATCH)",
+              lease_id: "lease-v2-batch-20261215-04",
+              output_dir: "/mnt/backup6tb/media_vault/03_lora_studio/frieren_v1",
+              expected_artifact: "/mnt/backup6tb/media_vault/03_lora_studio/frieren_v1/frieren_lora.safetensors",
+              lease_released_in_finally: true
+            }
+          }, null, 2);
+        }
+      } else {
+        outEl.textContent = JSON.stringify({
+          jsonrpc: "2.0",
+          id: "req-card-04",
+          result: {
+            layer: "Layer 0 (0-VRAM)",
+            character_id: "frieren_v1",
+            schema: "Character Card Schema v2-ws",
+            spec: "chara_card_v2",
+            spec_version: "2.0",
+            card_path: "/mnt/backup6tb/media_vault/04_character_cards/frieren_v1.json",
+            dispatched_to: ["spoke_a", "spoke_b", "spoke_d"]
+          }
+        }, null, 2);
+      }
+    }
+
+    let activeBlueprintKey = "compose";
+    function renderBlueprints() {
+      const tabsEl = document.getElementById("blueprint-tabs");
+      const metaEl = document.getElementById("blueprint-meta");
+      const codeEl = document.getElementById("blueprint-code-box");
+
+      tabsEl.innerHTML = Object.entries(CODE_BLUEPRINTS).map(([k, item]) => `
+        <button data-bpkey="${k}" class="bp-tab-btn px-3 py-1.5 rounded-lg border transition ${k === activeBlueprintKey ? "tab-active" : "tab-inactive"}">
+          ${item.label}
+        </button>
+      `).join("");
+
+      const cur = CODE_BLUEPRINTS[activeBlueprintKey];
+      metaEl.innerHTML = `
+        <span>目標路徑：<code class="font-mono text-slate-900 font-semibold">${cur.path}</code></span>
+        <span class="text-teal-800 font-medium">${cur.note}</span>
+      `;
+      codeEl.textContent = cur.code;
+
+      tabsEl.querySelectorAll(".bp-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeBlueprintKey = btn.dataset.bpkey;
+          renderBlueprints();
+        });
+      });
+    }
+
+    const e2eChecked = new Set();
+    function renderE2eChecklist() {
+      const listEl = document.getElementById("e2e-checklist");
+      const pct = Math.round((e2eChecked.size / E2E_TESTS.length) * 100);
+      document.getElementById("e2e-progress-text").textContent = `已通過 ${e2eChecked.size} / ${E2E_TESTS.length} 項 (${pct}%)`;
+      document.getElementById("e2e-progress-bar").style.width = `${pct}%`;
+
+      listEl.innerHTML = E2E_TESTS.map(t => {
+        const checked = e2eChecked.has(t.id);
+        return `
+          <div class="rounded-xl border p-4 transition ${checked ? "bg-teal-50/70 border-teal-300" : "bg-white border-[#E5DFD5]"}">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input data-tid="${t.id}" type="checkbox" ${checked ? "checked" : ""} class="e2e-cb mt-0.5 w-4 h-4 rounded accent-teal-700" />
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <div class="text-xs sm:text-sm font-bold ${checked ? "text-teal-900 line-through" : "text-slate-900"}">${t.title}</div>
+                <p class="text-xs text-stone-600 leading-relaxed">${t.criteria}</p>
+                <pre class="bg-slate-900 text-emerald-300 rounded-lg p-2 text-[11px] overflow-x-auto code-scroll">${t.cmd}</pre>
+              </div>
+            </label>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".e2e-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const id = cb.dataset.tid;
+          if (cb.checked) e2eChecked.add(id);
+          else e2eChecked.delete(id);
+          renderE2eChecklist();
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAuditSection();
+      renderLayersSection();
+      initOrUpdateMemoryChart();
+      initRpmSimulator();
+      renderContainerTable("all");
+      initOrUpdateScoreChart();
+      renderReleaseSimulator();
+      renderVaultExplorer();
+      renderOcrSimulator();
+      renderManifestPreview();
+      renderMcpTools();
+      runMcpSimulation();
+      renderBlueprints();
+      renderE2eChecklist();
+
+      document.getElementById("btn-mem-resident").addEventListener("click", (e) => {
+        memMode = "resident";
+        e.target.className = "px-2.5 py-1 rounded-md bg-teal-800 text-white transition";
+        document.getElementById("btn-mem-peak").className = "px-2.5 py-1 rounded-md text-stone-600 hover:text-slate-900 transition";
+        initOrUpdateMemoryChart();
+      });
+
+      document.getElementById("btn-mem-peak").addEventListener("click", (e) => {
+        memMode = "peak";
+        e.target.className = "px-2.5 py-1 rounded-md bg-teal-800 text-white transition";
+        document.getElementById("btn-mem-resident").className = "px-2.5 py-1 rounded-md text-stone-600 hover:text-slate-900 transition";
+        initOrUpdateMemoryChart();
+      });
+
+      document.querySelectorAll(".cfilter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cfilter-btn").forEach(b => b.className = "cfilter-btn px-3 py-1.5 rounded-lg tab-inactive border transition");
+          btn.className = "cfilter-btn px-3 py-1.5 rounded-lg tab-active border transition";
+          renderContainerTable(btn.dataset.cfilter);
+        });
+      });
+
+      document.querySelectorAll(".sfilter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sfilter-btn").forEach(b => b.className = "sfilter-btn px-2.5 py-1 rounded-md tab-inactive border transition");
+          btn.className = "sfilter-btn px-2.5 py-1 rounded-md tab-active border transition";
+          scoreFilter = btn.dataset.sfilter;
+          initOrUpdateScoreChart();
+        });
+      });
+
+      document.getElementById("btn-ocr-clean").addEventListener("click", (e) => {
+        ocrDirtyMode = false;
+        e.target.className = "px-2.5 py-1.5 rounded-md bg-teal-800 text-white transition";
+        document.getElementById("btn-ocr-dirty").className = "px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700 hover:bg-stone-100 transition";
+        renderOcrSimulator();
+      });
+
+      document.getElementById("btn-ocr-dirty").addEventListener("click", (e) => {
+        ocrDirtyMode = true;
+        e.target.className = "px-2.5 py-1.5 rounded-md bg-orange-700 text-white transition";
+        document.getElementById("btn-ocr-clean").className = "px-2.5 py-1.5 rounded-md bg-white border border-[#E5DFD5] text-stone-700 hover:bg-stone-100 transition";
+        renderOcrSimulator();
+      });
+
+      ["sim-lease-ok", "sim-hardsub-clean", "sim-protected-path"].forEach(id => {
+        document.getElementById(id).addEventListener("change", runMcpSimulation);
+      });
+      document.getElementById("btn-run-mcp-sim").addEventListener("click", runMcpSimulation);
+
+      document.getElementById("btn-copy-blueprint").addEventListener("click", async (e) => {
+        const text = CODE_BLUEPRINTS[activeBlueprintKey].code;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = e.target.textContent;
+          e.target.textContent = "✅ 已複製到剪貼簿";
+          setTimeout(() => { e.target.textContent = orig; }, 1800);
+        } catch (_err) {
+          e.target.textContent = "請手動選取複製";
+        }
+      });
+
+      document.getElementById("btn-reset-e2e").addEventListener("click", () => {
+        e2eChecked.clear();
+        renderE2eChecklist();
+      });
+    });
+  </script>
+</body>
+</html>

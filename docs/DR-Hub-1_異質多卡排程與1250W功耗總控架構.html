@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gpu-lease v2 &mdash; Heterogeneous Multi-GPU Control Plane Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border-color: #1e293b;
+    }
+    .tab-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+  <!-- Chosen Palette: Warm Stone Neutrals (#fafaf9 / #f5f5f4) with Deep Slate (#1e293b) structure and subtle Teal (#0f766e) & Amber (#b45309) accents -->
+  <!-- Application Structure Plan: Designed as a task- and subsystem-oriented interactive systems architecture console ("gpu-lease v2 Control Plane"). Rather than mirroring a linear report, content is organized into a persistent Hardware & Invariant Ribbon plus 5 interactive architectural views: (1) Control Plane Overview & Dec 2026 Constraints, (2) Sub-2s VRAM Preemption & Audio-Masked Time-Slicing Simulator, (3) 64GB DDR5 Anti-OOM Cgroups v2 & PSI Simulator, (4) Closed-Loop 1,250W PSU & Tri-GPU Scheduler Simulator, and (5) Production Deployment Blueprints & 5-Scenario Chaos Gates. This structure enables engineers to explore theoretical constraints alongside live interactive state transitions (e.g., triggering PSI tiers, simulating PSU saturation, or running the Audio-Masked timeline). -->
+  <!-- Visualization & Content Choices:
+    1. Hardware Topology & Invariant Ribbon -> Goal: Inform -> Structured HTML/CSS Tailwind cards -> Instant orientation on the 715W Immutable Primary Triad + Expansion RTX 3090 + 61.0 GiB RAM.
+    2. Preemption Latency & Host Cost Comparison -> Goal: Compare -> Interactive Grouped Horizontal Bar Chart (Chart.js Canvas) + Filterable Mechanism Matrix -> Allows comparing release vs. warm reload latency and DDR5 cost across 6 CUDA/vLLM/ComfyUI/cgroup mechanisms.
+    3. Audio-Masked Time-Slicing Timeline -> Goal: Change/Process -> Interactive HTML/CSS/JS Turn Sequence Simulator -> Visually proves how 1.5-2.2s TTS synthesis opens a 4-8s acoustic mask for cuda-checkpoint + mmap Page Cache FLUX 3 reload within the 15.5 GB RTX 5080 ceiling.
+    4. 64GB DDR5 Co-Residency & PSI Reclaim Simulator -> Goal: Organize/Inform -> Interactive Stacked Bar Chart (Chart.js Canvas) + PSI Tier Controller -> Demonstrates how Regime A-D workloads fit inside 61.0 GiB usable RAM and how Linux 6.11+ `memory.reclaim swappiness=0` surgically trims `ai-llm.slice` without OOMing KDE Plasma 6 or FalkorDB.
+    5. 1,250W PSU Closed-Loop Governor & NDJSON Scheduler -> Goal: Relationships/Compare -> Interactive Load & Mains Voltage Simulator + Doughnut/Bar Power Envelope Chart (Chart.js Canvas) + Live NDJSON Protocol Inspector -> Shows how the 715W Triad stays 100% locked while only the RTX 3090 steps down (`280W -> 240W -> 200W` + clock lock).
+    6. Deployment Blueprints & Chaos Acceptance Matrix -> Goal: Inform/Verify -> Copyable Config/Daemon Inspector + Interactive 5-Scenario SLA Checklist.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 text-teal-300 font-mono text-sm font-bold">&#9881;</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              gpu-lease v2 &mdash; Heterogeneous Multi-GPU Control Plane
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Sub-2s CUDA Preemption &bull; 64GB DDR5 PSI Anti-OOM Governance &bull; Closed-Loop 1,250W PSU Control Plane (Ubuntu Linux / KDE Plasma 6 Wayland)
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap gap-1.5" aria-label="Architecture Views">
+          <button data-tab="overview" class="nav-tab tab-btn-active px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer">
+            1. Architecture &amp; Constraints
+          </button>
+          <button data-tab="preemption" class="nav-tab tab-btn-inactive px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer">
+            2. VRAM Preemption &amp; Audio Mask
+          </button>
+          <button data-tab="memory" class="nav-tab tab-btn-inactive px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer">
+            3. 64GB DDR5 &amp; PSI Anti-OOM
+          </button>
+          <button data-tab="power" class="nav-tab tab-btn-inactive px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer">
+            4. 1,250W PSU &amp; Tri-GPU Lease
+          </button>
+          <button data-tab="blueprints" class="nav-tab tab-btn-inactive px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer">
+            5. Blueprints &amp; Chaos Gates
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-stone-100 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-xs">
+        <div class="bg-white rounded-lg p-2.5 border border-stone-200 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-slate-500">
+            <span>Immutable Triad</span>
+            <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 font-mono font-semibold">715W LOCKED</span>
+          </div>
+          <div class="font-semibold text-slate-900 mt-1">9950X (140W) + R9700 (275W) + 5080 (300W)</div>
+        </div>
+        <div class="bg-white rounded-lg p-2.5 border border-stone-200 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-slate-500">
+            <span>RTX 5080 16GB</span>
+            <span class="font-mono text-slate-700">PCIe 5.0 x16</span>
+          </div>
+          <div class="font-semibold text-slate-900 mt-1">14.8&ndash;15.5 GB Safe &bull; &lt;2s Preempt</div>
+        </div>
+        <div class="bg-white rounded-lg p-2.5 border border-stone-200 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-slate-500">
+            <span>Expansion RTX 3090</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 font-mono font-semibold">THROTTLE TARGET</span>
+          </div>
+          <div class="font-semibold text-slate-900 mt-1">24GB &bull; 280W&rarr;200W &bull; Chipset 4.0 x4</div>
+        </div>
+        <div class="bg-white rounded-lg p-2.5 border border-stone-200 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-slate-500">
+            <span>64GB DDR5 Host</span>
+            <span class="font-mono text-slate-700">61.0 GiB Usable</span>
+          </div>
+          <div class="font-semibold text-slate-900 mt-1">8G zram (p100) + 16G NVMe (swappiness=10)</div>
+        </div>
+        <div class="bg-white rounded-lg p-2.5 border border-stone-200 flex flex-col justify-between col-span-2 md:col-span-1">
+          <div class="flex items-center justify-between text-slate-500">
+            <span>1,250W Titanium PSU</span>
+            <span class="font-mono text-teal-700">10 Hz Loop</span>
+          </div>
+          <div class="font-semibold text-slate-900 mt-1">Wall &le;1085W L1 / &le;1120W L2 &bull; Driver 580+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <!-- VIEW 1: ARCHITECTURE & CONSTRAINTS -->
+    <div id="view-overview" class="tab-view space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Single-Host Control Plane Consolidation</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          This section synthesizes the end-to-end architecture replacing ad-hoc POSIX <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">SIGSTOP</code> scripts, destructive global <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">drop_caches</code> calls, and unstable desktop monitors (<code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">ksystemstats</code>) with a unified <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">asyncio</code> root daemon (<code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs font-mono">gpu-lease-governor.service</code>). Explore how the three kernel-enforced subsystems interact with the physical workstation topology and the four mandatory December 2026 Linux platform constraints.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Subsystem A</span>
+              <span class="text-xs font-mono bg-white px-2 py-0.5 rounded border border-stone-200">SLA &lt; 2,000 ms</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2">Preemptive VRAM Arbiter</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Combines NVIDIA <code class="font-mono">cuda-checkpoint</code> for stateful voice workers, vLLM <code class="font-mono">CuMemAllocator</code> Sleep Level 1/2, two-phase ComfyUI <code class="font-mono">/interrupt</code> + <code class="font-mono">/free</code>, and atomic leaf <code class="font-mono">cgroup.kill</code> verified via NVML zero-PID polling.
+            </p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Subsystem B</span>
+              <span class="text-xs font-mono bg-white px-2 py-0.5 rounded border border-stone-200">61.0 GiB DDR5</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2">PSI &amp; Cgroup v2 Anti-OOM Governor</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Uses kernel <code class="font-mono">epoll(POLLPRI)</code> stall triggers on <code class="font-mono">ai.slice/memory.pressure</code> and Linux 6.11+ <code class="font-mono">memory.reclaim swappiness=0</code> to surgically evict clean <code class="font-mono">Strata</code> Page Cache without touching KDE Plasma 6 Wayland or FalkorDB/LanceDB.
+            </p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-teal-800 font-semibold">Subsystem C</span>
+              <span class="text-xs font-mono bg-white px-2 py-0.5 rounded border border-stone-200">10 Hz Closed Loop</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2">1,250W PSU &amp; Thermal Governor</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Polls Zen 5 RAPL, AMDSMI/hwmon, and NVML at 10 Hz with timeout isolation. Treats the 715W Primary Triad as an immutable invariant and confines all emergency power/clock step-downs exclusively to the RTX 3090.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Four Mandatory December 2026 Platform Constraints</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Click any constraint card to inspect the exact kernel/runtime bug and the enforced production mitigation.</p>
+          </div>
+          <span class="text-xs font-mono text-slate-500">Validated Baseline: Driver 580.126.09+ &bull; Kernel 6.11+</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4" id="constraints-grid"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">Workstation Compute &amp; Bus Topology</h3>
+        <p class="text-xs text-slate-600 mt-1">
+          Physical device isolation guarantees zero Wayland compositor contention on the RTX 5080 and prevents PCIe 4.0 x4 chipset bottlenecks during CPU block-swapped training.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4 text-xs">
+          <div class="p-3.5 rounded-lg border-2 border-slate-800 bg-slate-50">
+            <div class="font-mono text-[11px] text-slate-500">CPU Socket AM5</div>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">Ryzen 9 9950X</div>
+            <div class="mt-2 space-y-1 text-slate-700">
+              <div>&bull; BIOS PPT: <strong>140W Fixed</strong></div>
+              <div>&bull; Telemetry: Zen 5 RAPL <code class="font-mono">energy_uj</code></div>
+              <div>&bull; Role: Orchestration, mmap I/O, Offload</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-lg border-2 border-teal-700 bg-teal-50/40">
+            <div class="font-mono text-[11px] text-teal-800">Always-On LLM Hub</div>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">Radeon AI PRO R9700</div>
+            <div class="mt-2 space-y-1 text-slate-700">
+              <div>&bull; VRAM: <strong>32 GB</strong> &bull; Cap: <strong>275W Fixed</strong></div>
+              <div>&bull; Port <code class="font-mono">:8080</code>: vLLM Radiance / Strata</div>
+              <div>&bull; Reclaim: <code class="font-mono">memory.reclaim swappiness=0</code></div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-lg border-2 border-slate-800 bg-slate-50">
+            <div class="font-mono text-[11px] text-slate-500">CPU PCIe 5.0 x16 (~50 GB/s)</div>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">NVIDIA RTX 5080</div>
+            <div class="mt-2 space-y-1 text-slate-700">
+              <div>&bull; VRAM: <strong>16 GB</strong> (14.8&ndash;15.5 GB safe)</div>
+              <div>&bull; Cap: <strong>300W Fixed</strong> (Triad Member)</div>
+              <div>&bull; Role: L1 Voice/Image &amp; x16 LoRA</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-lg border border-amber-400 bg-amber-50/40">
+            <div class="font-mono text-[11px] text-amber-800">X870E Chipset PCIe 4.0 x4</div>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">NVIDIA RTX 3090 (Expansion)</div>
+            <div class="mt-2 space-y-1 text-slate-700">
+              <div>&bull; VRAM: <strong>24 GB</strong> &bull; Nominal: <strong>280W</strong></div>
+              <div>&bull; Dynamic Cap: <strong>280W&rarr;240W&rarr;200W</strong></div>
+              <div>&bull; Guard: <code class="font-mono">requires_pcie_x16</code> banned</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-lg border border-stone-300 bg-stone-50">
+            <div class="font-mono text-[11px] text-stone-500">Isolated Display/Media</div>
+            <div class="font-bold text-slate-900 text-sm mt-0.5">AMD iGPU (renderD129)</div>
+            <div class="mt-2 space-y-1 text-slate-700">
+              <div>&bull; Desktop: KDE Plasma 6 Wayland</div>
+              <div>&bull; Media: Blender 4.5.17 &amp; VAAPI</div>
+              <div>&bull; Impact: <strong>0 MB</strong> RTX 5080/3090 VRAM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: VRAM PREEMPTION & AUDIO MASKED TIME-SLICING -->
+    <div id="view-preemption" class="tab-view hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Sub-2-Second RTX 5080 VRAM Preemption Mechanisms</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              POSIX <code class="px-1 py-0.5 bg-stone-100 rounded text-xs font-mono">SIGSTOP</code> freezes CPU threads while leaving CUDA contexts and weight tensors pinned in VRAM. Compare the six 2026 release/reload strategies below and filter by target workload or host DDR5 budget.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-mech-filter="all" class="mech-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-white cursor-pointer">All Mechanisms</button>
+            <button data-mech-filter="zero-vram" class="mech-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">0 MB Residual VRAM</button>
+            <button data-mech-filter="low-ram" class="mech-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Zero/Low Host RAM</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+          <div class="lg:col-span-6">
+            <div class="chart-container">
+              <canvas id="preemptionChart"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500 text-center mt-2">
+              Modeled RTX 5080 PCIe 5.0 x16 (~50 GB/s) bounds &amp; published vLLM/ComfyUI benchmarks (upper bounds shown in ms).
+            </p>
+          </div>
+          <div class="lg:col-span-6 space-y-3" id="mechanism-cards"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Audio-Masked Time-Slicing &amp; Page-Cache Weight Simulator</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              L1 Voice (~5.5 GB) + L1 FLUX 3 Image Klein NVFP4 (~12.68 GB) = ~18.2 GB, exceeding the RTX 5080's 15.5 GB safe ceiling. Simulate how neural speech synthesis (3x&ndash;5.6x RT) opens a 4&ndash;8 s acoustic mask during playback to swap models cleanly via <code class="font-mono text-xs">cuda-checkpoint</code> and NVMe <code class="font-mono text-xs">mmap</code> Page Cache (strictly rejecting <code class="font-mono text-xs">tmpfs</code>).
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-stone-100 p-2 rounded-lg border border-stone-200 shrink-0">
+            <label for="narration-sec" class="text-xs font-medium text-slate-700">Turn Speech:</label>
+            <input id="narration-sec" type="range" min="5" max="12" value="8" class="w-24 accent-teal-700 cursor-pointer" />
+            <span id="narration-sec-val" class="text-xs font-mono font-bold text-slate-900 w-9">8.0 s</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-4 gap-3" id="audio-mask-steps"></div>
+
+        <div class="mt-4 p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <span class="font-semibold text-slate-900">Acoustic Mask Margin:</span>
+            <span id="mask-summary" class="text-slate-700 ml-1"></span>
+          </div>
+          <div class="font-mono text-teal-800 font-semibold">
+            Pinned Staging Ring: 512 MB (vs. 18.8 GB tmpfs avoided)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: 64GB DDR5 & PSI ANTI-OOM GOVERNANCE -->
+    <div id="view-memory" class="tab-view hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">64GB DDR5 Co-Residency &amp; Surgical Page-Cache Reclaim</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Inside <strong>61.0 GiB</strong> usable Linux RAM, the Anti-OOM Governor separates <em>clean file-backed Page Cache</em> (<code class="font-mono text-xs">Strata --mmap-experts</code>, L1 <code class="font-mono text-xs">.safetensors</code>) from <em>non-reclaimable anonymous RAM</em> (ComfyUI offload, <code class="font-mono text-xs">musubi-tuner</code> block swap, FalkorDB/LanceDB, KDE Plasma 6). Select a workload regime or trigger a Linux 6.11+ surgical <code class="font-mono text-xs">memory.reclaim swappiness=0</code> trim.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-regime="A" class="regime-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-white cursor-pointer">Regime A: Idle / L1 Voice</button>
+            <button data-regime="B" class="regime-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Regime B: Video Offload (35G)</button>
+            <button data-regime="C" class="regime-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Regime C: 45-Block LoRA</button>
+            <button id="btn-surgical-reclaim" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition cursor-pointer">
+              &#9889; Run memory.reclaim swappiness=0
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="memoryChart"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500 text-center mt-2">
+              Physical 61.0 GiB DDR5 ceiling + 8.0 GiB zram (~3.2 GiB physical footprint at 2.5x compression).
+            </p>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-xl border border-stone-200 bg-stone-50">
+              <div class="text-xs font-mono text-slate-500">ACTIVE REGIME TELEMETRY</div>
+              <div id="regime-title" class="font-bold text-slate-900 text-base mt-1">Regime A: Interactive LLM + L1 Voice</div>
+              <p id="regime-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+              <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+                <div class="bg-white p-2 rounded border border-stone-200">
+                  <span class="text-slate-500 block">Anonymous RAM</span>
+                  <strong id="stat-anon" class="text-slate-900 font-mono text-sm">18.5 GiB</strong>
+                </div>
+                <div class="bg-white p-2 rounded border border-stone-200">
+                  <span class="text-slate-500 block">Clean File Cache</span>
+                  <strong id="stat-cache" class="text-teal-800 font-mono text-sm">36.0 GiB</strong>
+                </div>
+                <div class="bg-white p-2 rounded border border-stone-200">
+                  <span class="text-slate-500 block">Free / Headroom</span>
+                  <strong id="stat-free" class="text-slate-900 font-mono text-sm">6.5 GiB</strong>
+                </div>
+                <div class="bg-white p-2 rounded border border-stone-200">
+                  <span class="text-slate-500 block">PSI Pressure Tier</span>
+                  <strong id="stat-psi-tier" class="text-teal-700 font-mono text-sm">Tier 0: Nominal</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900">Systemd Cgroup v2 Slice Hierarchy</h3>
+          <p class="text-xs text-slate-600 mt-1">
+            Parentage is encoded strictly via hyphenated slice names (<code class="font-mono">ai.slice</code> &rarr; <code class="font-mono">ai-*.slice</code>). <code class="font-mono">OOMPolicy=</code> is attached exclusively to <code class="font-mono">.service</code> units.
+          </p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-stone-200 text-slate-500">
+                  <th class="py-2 pr-2 font-semibold">Slice</th>
+                  <th class="py-2 px-2 font-semibold">Low / Min</th>
+                  <th class="py-2 px-2 font-semibold">High</th>
+                  <th class="py-2 px-2 font-semibold">Max</th>
+                  <th class="py-2 pl-2 font-semibold">SwapMax</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100 font-mono">
+                <tr>
+                  <td class="py-2 pr-2 font-sans font-semibold text-slate-900">system.slice</td>
+                  <td class="py-2 px-2">Low 2G</td>
+                  <td class="py-2 px-2">6G</td>
+                  <td class="py-2 px-2">8G</td>
+                  <td class="py-2 pl-2">2G</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-sans font-semibold text-slate-900">user.slice (Plasma 6)</td>
+                  <td class="py-2 px-2">Low 3G</td>
+                  <td class="py-2 px-2">8G</td>
+                  <td class="py-2 px-2">10G</td>
+                  <td class="py-2 pl-2">4G</td>
+                </tr>
+                <tr class="bg-stone-50">
+                  <td class="py-2 pr-2 font-sans font-bold text-teal-900">ai.slice (Master)</td>
+                  <td class="py-2 px-2">Low 4G</td>
+                  <td class="py-2 px-2 font-bold">51G</td>
+                  <td class="py-2 px-2 font-bold">54G</td>
+                  <td class="py-2 pl-2">16G</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-sans text-slate-800">&nbsp;&nbsp;&#9500; ai-services.slice</td>
+                  <td class="py-2 px-2 text-teal-800">Min 2G / Low 5G</td>
+                  <td class="py-2 px-2">7G</td>
+                  <td class="py-2 px-2">9G</td>
+                  <td class="py-2 pl-2">2G</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-sans text-slate-800">&nbsp;&nbsp;&#9500; ai-llm.slice</td>
+                  <td class="py-2 px-2">Low 4G</td>
+                  <td class="py-2 px-2">40G</td>
+                  <td class="py-2 px-2">44G</td>
+                  <td class="py-2 pl-2">2G</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-sans text-slate-800">&nbsp;&nbsp;&#9492; ai-workhorse.slice</td>
+                  <td class="py-2 px-2">Low 0</td>
+                  <td class="py-2 px-2">44G</td>
+                  <td class="py-2 px-2">48G</td>
+                  <td class="py-2 pl-2">14G</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900">Interactive Linux PSI Escalation Ladder</h3>
+          <p class="text-xs text-slate-600 mt-1">
+            Inspect kernel <code class="font-mono">epoll(POLLPRI)</code> stall triggers and <code class="font-mono">avg10</code> hysteresis responses across all four pressure tiers.
+          </p>
+          <div class="space-y-2.5 mt-4" id="psi-tiers-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: CLOSED-LOOP 1,250W PSU & TRI-GPU SCHEDULER -->
+    <div id="view-power" class="tab-view hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">10 Hz Closed-Loop 1,250W PSU &amp; Primary Triad Governor</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Adjust concurrent subsystem power demand and AC mains voltage (115V vs. 230V 80 PLUS Titanium efficiency curve) to verify how the governor keeps sustained DC rail draw below 1,075W and AC wall draw below 1,085W/1,120W by throttling <strong>only</strong> the RTX 3090 (<code class="font-mono text-xs">280W &rarr; 240W &rarr; 200W</code> + clock ceiling).
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-medium text-slate-600">AC Mains:</span>
+            <button data-mains="115" class="mains-btn px-2.5 py-1 rounded text-xs font-mono font-semibold bg-slate-800 text-white cursor-pointer">115V (90-94%)</button>
+            <button data-mains="230" class="mains-btn px-2.5 py-1 rounded text-xs font-mono font-semibold bg-stone-100 text-slate-700 cursor-pointer">230V (91-96%)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+          <div class="lg:col-span-5 space-y-3 bg-stone-50 p-4 rounded-xl border border-stone-200">
+            <div>
+              <div class="flex justify-between text-xs font-medium">
+                <span>Ryzen 9 9950X (BIOS PPT 140W Cap)</span>
+                <span id="lbl-cpu-w" class="font-mono font-bold">115 W</span>
+              </div>
+              <input id="slider-cpu-w" type="range" min="25" max="140" value="115" class="w-full accent-slate-800 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium">
+                <span>AMD Radeon AI PRO R9700 (275W Cap)</span>
+                <span id="lbl-r9700-w" class="font-mono font-bold">265 W</span>
+              </div>
+              <input id="slider-r9700-w" type="range" min="30" max="275" value="265" class="w-full accent-teal-700 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium">
+                <span>NVIDIA RTX 5080 (300W Cap)</span>
+                <span id="lbl-5080-w" class="font-mono font-bold">290 W</span>
+              </div>
+              <input id="slider-5080-w" type="range" min="20" max="300" value="290" class="w-full accent-slate-800 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium">
+                <span>RTX 3090 Requested Load (Pre-Governor)</span>
+                <span id="lbl-3090-req" class="font-mono font-bold">280 W</span>
+              </div>
+              <input id="slider-3090-req" type="range" min="0" max="280" value="280" class="w-full accent-amber-600 cursor-pointer" />
+            </div>
+
+            <div class="pt-2 border-t border-stone-200 grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-white p-2.5 rounded border border-stone-200">
+                <span class="text-slate-500 block">Effective DC Rail</span>
+                <strong id="out-dc-w" class="font-mono text-base text-slate-900">1015.0 W</strong>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-stone-200">
+                <span class="text-slate-500 block">Est. AC Wall Draw</span>
+                <strong id="out-wall-w" class="font-mono text-base text-slate-900">1108.1 W</strong>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-stone-200">
+                <span class="text-slate-500 block">Governor State</span>
+                <strong id="out-gov-state" class="font-mono text-xs text-amber-700">LEVEL 1 THROTTLE</strong>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-stone-200">
+                <span class="text-slate-500 block">RTX 3090 Enforced Cap</span>
+                <strong id="out-3090-cap" class="font-mono text-xs text-slate-900">240W @ 1680 MHz</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="powerChart"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500 text-center mt-2">
+              Includes 65W motherboard/NVMe/fan aux rail. Primary Triad caps (140W / 275W / 300W) never mutate under any load.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Capability-Based NDJSON Scheduler Simulator (<code class="font-mono text-xs">/run/gpu-lease/lease.sock</code>)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Test how <code class="font-mono">gpu-lease v2</code> routes requests by UUID/BDF, priority weight (<code class="font-mono">HIGH=100</code>, <code class="font-mono">INTERACTIVE=50</code>, <code class="font-mono">BATCH=10</code>), and <code class="font-mono">requires_pcie_x16</code> bus guards.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-lease-preset="voice" class="lease-preset-btn px-2.5 py-1 rounded text-xs font-medium bg-slate-800 text-white cursor-pointer">HIGH Voice (5080)</button>
+            <button data-lease-preset="lora" class="lease-preset-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">BATCH LoRA x16 Swap</button>
+            <button data-lease-preset="lora-bad" class="lease-preset-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">Blocked x4 Swap</button>
+            <button data-lease-preset="audio-3090" class="lease-preset-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">INTERACTIVE (3090)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div>
+            <div class="text-xs font-mono text-slate-500 mb-1">CLIENT &rarr; DAEMON (ACQUIRE NDJSON)</div>
+            <pre id="ndjson-req" class="bg-slate-900 text-stone-100 p-3.5 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+          <div>
+            <div class="text-xs font-mono text-slate-500 mb-1">DAEMON &rarr; CLIENT (RESPONSE / ASYNC PUSH)</div>
+            <pre id="ndjson-res" class="bg-slate-900 text-teal-300 p-3.5 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: DEPLOYMENT BLUEPRINTS & CHAOS GATES -->
+    <div id="view-blueprints" class="tab-view hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Production Systemd &amp; Boot Calibration Blueprints</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Inspect and copy the exact production unit files, UUID/hwmon boot power-cap script, and driver-fingerprint vLLM cache guard.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-snippet="slices" class="snippet-btn px-2.5 py-1 rounded text-xs font-medium bg-slate-800 text-white cursor-pointer">systemd Slices</button>
+            <button data-snippet="bootcaps" class="snippet-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">apply-boot-power-caps.sh</button>
+            <button data-snippet="cacheguard" class="snippet-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">vllm-cache-guard.sh</button>
+            <button data-snippet="systemdrun" class="snippet-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">BATCH systemd-run</button>
+            <button id="btn-copy-snippet" class="px-2.5 py-1 rounded text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 cursor-pointer">Copy</button>
+          </div>
+        </div>
+        <pre id="snippet-viewer" class="mt-4 bg-slate-900 text-stone-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed max-h-96"></pre>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Five-Scenario Verifiable Chaos &amp; Stress Acceptance Gates</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Execute <code class="font-mono">/opt/gpu-lease-v2/tests/run_chaos_acceptance.sh</code> before promotion and after every kernel, driver, or RTX 3090 hardware change. Click each scenario to mark verified.
+            </p>
+          </div>
+          <div class="text-xs font-mono font-semibold text-teal-800" id="chaos-progress">0 / 5 Gates Verified</div>
+        </div>
+        <div class="space-y-3 mt-4" id="chaos-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const DATA = {
+      constraints: [
+        {
+          id: "c1",
+          tag: "SYSTEMD / CGROUP V2",
+          title: "OOMPolicy= Forbidden in [Slice] Units",
+          summary: "systemd rejects OOMPolicy= inside [Slice] units with 'Unknown key name' and encodes slice hierarchy solely via hyphenated filenames.",
+          detail: "Slice hierarchy is defined strictly by hyphenated unit names (ai.slice -> ai-llm.slice, ai-workhorse.slice, ai-services.slice) with Slice= omitted. MemoryMin/Low/High/Max live in [Slice], whereas OOMPolicy=kill and OOMScoreAdjust=+500 are attached to .service units—including transient BATCH jobs launched via systemd-run --wait --collect -p Type=exec."
+        },
+        {
+          id: "c2",
+          tag: "COMFYUI & VLLM 0.34+",
+          title: "95% Pinned RAM Default & vLLM 1.0 VRAM Default",
+          summary: "ComfyUI reserves up to 95% of host RAM (~58 GiB) as unswappable pinned memory; vLLM 0.34.0 raised default --gpu-memory-utilization to 1.0.",
+          detail: "All multi-engine and BATCH ComfyUI workers must launch with --disable-pinned-memory --cache-none and PYTORCH_ALLOC_CONF=expandable_segments:True. Dedicated R9700 vLLM is pinned to --gpu-memory-utilization 0.85, and shared NVIDIA vLLM instances start after TTS/RVC with explicit --kv-cache-memory-bytes."
+        },
+        {
+          id: "c3",
+          tag: "BLACKWELL SM_120 DRIVER",
+          title: "Pin nvidia-driver-580-open (580.126.09+)",
+          summary: "Blackwell mandates nvidia-open; R570/R595 exhibit Xid 119/120 GSP hangs and 615.71.09 exhibits 24h ctxBufPoolReserve exhaustion.",
+          detail: "Pin nvidia-driver-580-open (580.126.09+), which validates cuda-checkpoint and vLLM CUDACheckpointExecutor across RTX 5080 (sm_120) and RTX 3090 (sm_86). Enable Above 4G Decoding and Resizable BAR in X870E BIOS to eliminate Wayland dmaAllocMapping_GM107 VA mapping faults."
+        },
+        {
+          id: "c4",
+          tag: "AMPERE TRANSIENTS",
+          title: "RTX 3090 500-650W Sub-ms Spike Clamping",
+          summary: "Average power limiters (-pl) respond slower than sub-millisecond Ampere boost transients on a 1,250W PSU.",
+          detail: "The 10 Hz Closed-Loop Power Governor pairs -pl step-downs (280W -> 240W -> 200W) with upper graphics clock locking (nvmlDeviceSetGpuLockedClocks at 1680 MHz / 1485 MHz) on the RTX 3090 alone, capping boost voltage excursions while keeping the 715W Primary Triad untouched."
+        }
+      ],
+      mechanisms: [
+        {
+          name: "NVIDIA cuda-checkpoint",
+          target: "Persistent Voice Workers (Faster-Qwen3-TTS, CosyVoice 3, RVC v2)",
+          releaseMs: 600,
+          reloadMs: 450,
+          hostRam: "~5.5 GiB driver snapshot",
+          residualVram: "0 MB (PID exits nvidia-smi)",
+          preservesGraphs: "Yes (CUDA graphs & streams intact)",
+          zeroVram: true,
+          lowRam: false,
+          note: "Best for <=6.5 GB voice workers when available host RAM > 12 GiB; preserves StaticCache + CUDAGraph for <152 ms TTFA."
+        },
+        {
+          name: "vLLM Sleep Mode Level 2",
+          target: "vLLM Audio/VLM Workers under Host RAM Pressure",
+          releaseMs: 300,
+          reloadMs: 1800,
+          hostRam: "Negligible (~tens of MB RoPE)",
+          residualVram: "~300-800 MB context/graphs",
+          preservesGraphs: "Partial (--sleep-mode-offload-cudagraph)",
+          zeroVram: false,
+          lowRam: true,
+          note: "Discards both weights and KV cache via cuMemUnmap (~0.14s on H20 32B); reloads from NVMe Page Cache without host RAM bloat."
+        },
+        {
+          name: "vLLM Sleep Mode Level 1",
+          target: "vLLM Workers when Host RAM Headroom > 16 GiB",
+          releaseMs: 1200,
+          reloadMs: 820,
+          hostRam: "Model weights only (KV discarded)",
+          residualVram: "~300-800 MB context/graphs",
+          preservesGraphs: "Partial (--sleep-mode-offload-cudagraph)",
+          zeroVram: false,
+          lowRam: false,
+          note: "Backs up weights to host DDR5 for fast same-model wake; keep VLLM_SERVER_DEV_MODE=1 strictly on 127.0.0.1."
+        },
+        {
+          name: "PyTorch CuMemAllocator",
+          target: "Custom PyTorch ASR/RVC/LivePortrait Workers",
+          releaseMs: 400,
+          reloadMs: 950,
+          hostRam: "0 B anonymous (file-backed)",
+          residualVram: "~300-500 MB primary context",
+          preservesGraphs: "Optional with custom VMM pool",
+          zeroVram: false,
+          lowRam: true,
+          note: "Uses expandable_segments:True + cuMemUnmap; plain torch.cuda.empty_cache() alone never frees live tensors."
+        },
+        {
+          name: "ComfyUI Cooperative API",
+          target: "Idle or Step-Boundary ComfyUI Workers",
+          releaseMs: 1000,
+          reloadMs: 2200,
+          hostRam: "0 B with --disable-pinned-memory",
+          residualVram: "~350-650 MB context",
+          preservesGraphs: "N/A (dynamic node graph)",
+          zeroVram: false,
+          lowRam: true,
+          note: "POST /interrupt + POST /free; cannot break mid-kernel or GIL stalls, so backed by 1,000 ms atomic escalation."
+        },
+        {
+          name: "Transient Service + cgroup.kill",
+          target: "Non-Cooperative BATCH ComfyUI, musubi-tuner, TRELLIS.2",
+          releaseMs: 1000,
+          reloadMs: 0,
+          hostRam: "0 B (full process & swap freed)",
+          residualVram: "0 MB (NVML verified)",
+          preservesGraphs: "No (cold respawn ~5-20s)",
+          zeroVram: true,
+          lowRam: true,
+          note: "400 ms SIGTERM grace + atomic leaf cgroup.kill; always spawn next job in a freshly named unit to avoid recycled cgroup bugs."
+        }
+      ],
+      regimes: {
+        A: {
+          title: "Regime A: Interactive R9700 LLM + L1 Voice Companion",
+          desc: "Strata --mmap-experts warms 36.0 GiB of clean, instantaneously reclaimable Page Cache while FalkorDB, LanceDB, KDE Plasma 6 Wayland, and L1 Voice occupy 18.5 GiB of anonymous RAM.",
+          anon: 18.5,
+          cache: 36.0,
+          zramPhys: 0.2,
+          tier: "Tier 0: Nominal"
+        },
+        B: {
+          title: "Regime B: ComfyUI Wan 2.2 / H3 Video Offload (35 GiB)",
+          desc: "ComfyUI (--disable-pinned-memory) allocates 35 GiB anonymous offload RAM. The Anti-OOM Governor trims ai-llm.slice Page Cache down to 14.5 GiB via memory.reclaim swappiness=0 with zero swap thrash.",
+          anon: 42.0,
+          cache: 14.5,
+          zramPhys: 1.4,
+          tier: "Tier 1: Soft Reclaim"
+        },
+        C: {
+          title: "Regime C: 45-Block LoRA Training + --save_state Guard",
+          desc: "musubi-tuner (--fused_backward_pass --mem_eff_save) pushes anonymous RAM to 46.5 GiB. Governor clamps ai-llm.slice to its 4.0 GiB MemoryLow floor and pauses new BATCH admission so KDE Plasma 6 and databases stay untouched.",
+          anon: 46.5,
+          cache: 8.5,
+          zramPhys: 2.6,
+          tier: "Tier 2: Active Shed"
+        }
+      },
+      psiTiers: [
+        {
+          tier: "Tier 0: Nominal",
+          trigger: "some avg10 < 10% and full avg10 < 2%",
+          action: "Full concurrency permitted; vLLM Sleep Level 1 and cuda-checkpoint active.",
+          badge: "bg-teal-50 text-teal-800 border-teal-200"
+        },
+        {
+          tier: "Tier 1: Soft Reclaim",
+          trigger: "epoll(POLLPRI) some 150ms/1s OR some avg10 >= 15%",
+          action: "Write '8G swappiness=0' to ai-llm.slice/memory.reclaim; pause new BATCH admission; demote vLLM Sleep L1 -> L2.",
+          badge: "bg-amber-50 text-amber-800 border-amber-200"
+        },
+        {
+          tier: "Tier 2: Active Shed",
+          trigger: "epoll(POLLPRI) full 100ms/1s OR some >= 30% / full >= 10%",
+          action: "Trim ai-llm.slice toward 4 GiB MemoryLow; posix_fadvise(DONTNEED) inactive L1 files; graceful /interrupt + /free on BATCH.",
+          badge: "bg-orange-50 text-orange-800 border-orange-200"
+        },
+        {
+          tier: "Tier 3: Emergency Thrash Guard",
+          trigger: "epoll(POLLPRI) full 300ms/1s OR full avg10 >= 25%",
+          action: "Atomic cgroup.kill on lowest-priority BATCH unit in ai-workhorse.slice (deferring briefly during checkpoint rename unless full >= 40%).",
+          badge: "bg-red-50 text-red-800 border-red-200"
+        }
+      ],
+      leasePresets: {
+        voice: {
+          req: {
+            op: "ACQUIRE",
+            proto: "2.0",
+            client_id: "cosyvoice3-rpg-turn14",
+            priority: "HIGH",
+            affinity: "device=rtx5080",
+            vram_mb: 5600,
+            host_ram_mb: 6000,
+            requires_pcie_x16: false,
+            preempt_mode: "CUDA_CHECKPOINT",
+            preempt_grace_ms: 800,
+            ttl_ms: 10000
+          },
+          res: {
+            op: "GRANTED",
+            lease_id: "lse_1797324508_b12c",
+            device_tag: "rtx5080",
+            cuda_visible_devices: "GPU-77f324f9-1638-dc69-94f7-9e1035e45c41",
+            pci_bus_id: "0000:01:00.0",
+            granted_vram_mb: 5600,
+            heartbeat_interval_ms: 3000,
+            ttl_ms: 10000
+          }
+        },
+        lora: {
+          req: {
+            op: "ACQUIRE",
+            proto: "2.0",
+            client_id: "musubi-lora-wan22-run04",
+            priority: "BATCH",
+            affinity: "device=rtx5080",
+            vram_mb: 14200,
+            host_ram_mb: 42000,
+            requires_pcie_x16: true,
+            preempt_mode: "CHECKPOINT_EXIT",
+            preempt_grace_ms: 1200,
+            ttl_ms: 10000
+          },
+          res: {
+            op: "GRANTED",
+            lease_id: "lse_1797324501_a91f",
+            device_tag: "rtx5080",
+            cuda_visible_devices: "GPU-77f324f9-1638-dc69-94f7-9e1035e45c41",
+            pci_bus_id: "0000:01:00.0",
+            granted_vram_mb: 14200,
+            heartbeat_interval_ms: 3000,
+            ttl_ms: 10000
+          }
+        },
+        "lora-bad": {
+          req: {
+            op: "ACQUIRE",
+            proto: "2.0",
+            client_id: "musubi-lora-swap-attempt",
+            priority: "BATCH",
+            affinity: "device=rtx3090",
+            vram_mb: 14200,
+            host_ram_mb: 42000,
+            requires_pcie_x16: true,
+            preempt_mode: "CHECKPOINT_EXIT"
+          },
+          res: {
+            op: "DENIED",
+            reason: "NO_COMPATIBLE_DEVICE",
+            detail: "rtx3090 negotiated PCIe Gen4x4 (width < 8); CPU block-swap banned from chipset slot"
+          }
+        },
+        "audio-3090": {
+          req: {
+            op: "ACQUIRE",
+            proto: "2.0",
+            client_id: "acestep15-bgm-synth",
+            priority: "INTERACTIVE",
+            affinity: "device=rtx3090|any_cuda",
+            vram_mb: 7200,
+            host_ram_mb: 4000,
+            requires_pcie_x16: false,
+            preempt_mode: "COOPERATIVE_FREE",
+            ttl_ms: 10000
+          },
+          res: {
+            op: "GRANTED",
+            lease_id: "lse_1797324599_d40e",
+            device_tag: "rtx3090",
+            cuda_visible_devices: "GPU-91a8c012-4421-88b0-112d-5c89012f3310",
+            pci_bus_id: "0000:05:00.0",
+            granted_vram_mb: 7200,
+            heartbeat_interval_ms: 3000,
+            ttl_ms: 10000
+          }
+        }
+      },
+      snippets: {
+        slices: `# /etc/systemd/system/ai.slice
+[Unit]
+Description=AI Workstation Master Resource Governance Slice
+Before=slices.target
+
+[Slice]
+MemoryAccounting=true
+CPUAccounting=true
+IOAccounting=true
+MemoryLow=4G
+MemoryHigh=51G
+MemoryMax=54G
+MemorySwapMax=16G
+
+# /etc/systemd/system/ai-services.slice (FalkorDB, LanceDB, Discord/FastMCP)
+[Slice]
+MemoryAccounting=true
+MemoryMin=2G
+MemoryLow=5G
+MemoryHigh=7G
+MemoryMax=9G
+MemorySwapMax=2G
+
+# /etc/systemd/system/ai-llm.slice (Always-On R9700 :8080 Hub)
+[Slice]
+MemoryAccounting=true
+MemoryLow=4G
+MemoryHigh=40G
+MemoryMax=44G
+MemorySwapMax=2G
+
+# /etc/systemd/system/ai-workhorse.slice (RTX 5080 / 3090 & BATCH Offload)
+[Slice]
+MemoryAccounting=true
+MemoryLow=0
+MemoryHigh=44G
+MemoryMax=48G
+MemorySwapMax=14G
+ManagedOOMMemoryPressure=kill
+ManagedOOMMemoryPressureLimit=50%`,
+        bootcaps: `#!/usr/bin/env bash
+# /opt/gpu-lease-v2/bin/apply-boot-power-caps.sh
+set -euo pipefail
+
+if command -v nvidia-smi >/dev/null 2>&1; then
+    nvidia-smi -pm 1
+    while IFS=, read -r uuid name; do
+        uuid="$(echo "$uuid" | xargs)"
+        name="$(echo "$name" | xargs)"
+        if [[ "$name" == *"5080"* ]]; then
+            nvidia-smi -i "$uuid" -pl 300
+            echo "[BOOT-CAP] Locked RTX 5080 ($uuid) -> 300W (Immutable Primary Triad)"
+        elif [[ "$name" == *"3090"* ]]; then
+            nvidia-smi -i "$uuid" -pl 280
+            echo "[BOOT-CAP] Set RTX 3090 ($uuid) -> 280W nominal (Dynamic Throttle Target)"
+        fi
+    done < <(nvidia-smi --query-gpu=uuid,name --format=csv,noheader)
+fi
+
+# Discover discrete AMD R9700 (exclude 9950X iGPU where power1_cap_default < 150W)
+TARGET_UW=275000000
+for card_dev in /sys/class/drm/card*/device; do
+    [[ -f "$card_dev/vendor" && "$(cat "$card_dev/vendor")" == "0x1002" ]] || continue
+    for hw in "$card_dev"/hwmon/hwmon*; do
+        [[ -f "$hw/power1_cap" && -f "$hw/power1_cap_default" ]] || continue
+        default_uw="$(cat "$hw/power1_cap_default")"
+        if (( default_uw >= 150000000 )); then
+            echo "$TARGET_UW" > "$hw/power1_cap"
+            echo "[BOOT-CAP] Locked AMD R9700 ($hw) -> 275W via sysfs power1_cap"
+            break 2
+        fi
+    done
+done`,
+        cacheguard: `#!/usr/bin/env bash
+# /opt/gpu-lease-v2/bin/vllm-cache-guard.sh
+# Conditional ExecStartPre guard: wipes torch_compile_cache ONLY on driver/ROCm/kernel change
+set -euo pipefail
+STAMP_FILE="/var/lib/gpu-lease/driver_fingerprint.sha256"
+mkdir -p /var/lib/gpu-lease
+
+FINGERPRINT="$(
+  {
+    cat /sys/module/nvidia/version 2>/dev/null || echo "no-nv"
+    cat /sys/module/amdgpu/version 2>/dev/null || echo "no-amd"
+    cat /opt/rocm/.info/version 2>/dev/null || echo "no-rocm"
+    uname -r
+  } | sha256sum | awk '{print $1}'
+)"
+
+if [[ ! -f "$STAMP_FILE" ]] || [[ "$(cat "$STAMP_FILE")" != "$FINGERPRINT" ]]; then
+    echo "[CACHE-GUARD] Driver/kernel fingerprint changed -> purging vLLM torch_compile_cache"
+    rm -rf /root/.cache/vllm/torch_compile_cache/* /home/*/.cache/vllm/torch_compile_cache/* 2>/dev/null || true
+    echo "$FINGERPRINT" > "$STAMP_FILE"
+fi`,
+        systemdrun: `# Recommended BATCH transient service launch contract
+# OOMPolicy=kill works reliably on all systemd versions when attached to a .service unit
+systemd-run --wait --collect --unit="gpu-batch-comfyui-$(date +%s)" \\
+  --slice=ai-workhorse.slice -p Type=exec \\
+  -p OOMPolicy=kill -p OOMScoreAdjust=500 \\
+  -p MemoryHigh=42G -p MemoryMax=46G \\
+  --setenv=PYTORCH_ALLOC_CONF=expandable_segments:True \\
+  --setenv=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \\
+  python3 ComfyUI/main.py --disable-pinned-memory --cache-none --listen 127.0.0.1 --port 8188`
+      },
+      chaosScenarios: [
+        {
+          id: "g1",
+          title: "Scenario 1: Sub-2s Preemption & Zero-VRAM Purge",
+          sla: "Eviction + NVML zero-PID + GRANTED < 2,000 ms; TTS TTFA < 1,500 ms",
+          detail: "Run a BATCH ComfyUI Wan 2.2 / H3 NVFP4 job (~14.8 GB VRAM on RTX 5080) inside a transient ai-workhorse.slice service; inject a HIGH L1 Voice lease (6,144 MB) mid-sampling and verify nvidia-smi confirms evicted PID removal."
+        },
+        {
+          id: "g2",
+          title: "Scenario 2: 64GB DDR5 Anti-OOM & Surgical Reclaim",
+          sla: "0 kernel OOM kills outside ai-workhorse.slice; R9700 :8080 stays 200 OK",
+          detail: "Warm Strata --mmap-experts to ~35 GiB clean file cache in ai-llm.slice, keep FalkorDB/LanceDB active, and write-fault every 4 KiB page across 44 GiB anonymous RAM (defeating lazy overcommit) inside ai-workhorse.slice."
+        },
+        {
+          id: "g3",
+          title: "Scenario 3: 1,250W PSU Closed-Loop Saturation",
+          sla: "Sustained DC <= 1,075 W; ONLY RTX 3090 steps to 240 W (1680 MHz); Triad 100% locked",
+          detail: "Simultaneously saturate Ryzen 9 9950X (140W), R9700 (275W), RTX 5080 (300W), and RTX 3090 (280W) for 60s; assert CPU 140W, R9700 275W, and RTX 5080 300W power limits never shift by even 1 W."
+        },
+        {
+          id: "g4",
+          title: "Scenario 4: Tri-GPU Failover, PCIe 4.0 x4 Guard & iGPU Isolation",
+          sla: "0 Blender/GStreamer PIDs on RTX 5080; requires_pcie_x16=true strictly denied on RTX 3090",
+          detail: "Verify fallback when RTX 3090 is absent, strict rejection of x4 CPU block-swap LoRA requests, and <5% streaming TTS latency delta while saturating RTX 3090 H2D and headless Blender + GStreamer varenderD129h264enc."
+        },
+        {
+          id: "g5",
+          title: "Scenario 5: Unclean Client SIGKILL & Telemetry Watchdog Resilience",
+          sla: "Orphan lease revoked < 500 ms on EOF; Prometheus heartbeat age < 2.0 s",
+          detail: "Acquire a 10 GB RTX 5080 lease, abruptly SIGKILL the client without sending RELEASE, and verify immediate lease reaping and continuous :9105/metrics liveness over 10 minutes."
+        }
+      ]
+    };
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        if ((cur + " " + w).trim().length <= maxLen) {
+          cur = (cur + " " + w).trim();
+        } else {
+          if (cur) lines.push(cur);
+          cur = w;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    // --- Navigation Tabs ---
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-tab").forEach((b) => {
+          b.classList.remove("tab-btn-active");
+          b.classList.add("tab-btn-inactive");
+        });
+        btn.classList.remove("tab-btn-inactive");
+        btn.classList.add("tab-btn-active");
+
+        document.querySelectorAll(".tab-view").forEach((v) => v.classList.add("hidden"));
+        document.getElementById(`view-${target}`).classList.remove("hidden");
+      });
+    });
+
+    // --- View 1: Constraints Cards ---
+    let selectedConstraint = "c1";
+    function renderConstraints() {
+      const grid = document.getElementById("constraints-grid");
+      grid.innerHTML = DATA.constraints
+        .map((c) => {
+          const active = c.id === selectedConstraint;
+          return `
+            <div data-cid="${c.id}" class="constraint-card p-4 rounded-xl border transition cursor-pointer ${
+              active ? "border-slate-800 bg-slate-50 shadow-xs" : "border-stone-200 bg-white hover:border-stone-300"
+            }">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-semibold text-teal-800">${c.tag}</span>
+                <span class="text-xs text-slate-400">${active ? "&#9662;" : "&#9656;"}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mt-1">${c.title}</h4>
+              <p class="text-xs text-slate-600 mt-1">${c.summary}</p>
+              ${
+                active
+                  ? `<div class="mt-2.5 pt-2.5 border-t border-stone-200 text-xs text-slate-700 leading-relaxed">${c.detail}</div>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+      grid.querySelectorAll(".constraint-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedConstraint = el.dataset.cid;
+          renderConstraints();
+        });
+      });
+    }
+    renderConstraints();
+
+    // --- View 2: Preemption Chart & Cards ---
+    let preemptionChart = null;
+    function renderPreemption(filter = "all") {
+      const filtered = DATA.mechanisms.filter((m) => {
+        if (filter === "zero-vram") return m.zeroVram;
+        if (filter === "low-ram") return m.lowRam;
+        return true;
+      });
+
+      const cardsEl = document.getElementById("mechanism-cards");
+      cardsEl.innerHTML = filtered
+        .map(
+          (m) => `
+          <div class="p-3 rounded-lg border border-stone-200 bg-stone-50 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <strong class="text-slate-900 text-sm">${m.name}</strong>
+              <span class="font-mono px-2 py-0.5 rounded bg-white border border-stone-200 text-teal-800">
+                Release &le;${m.releaseMs}ms ${m.reloadMs > 0 ? "| Reload ~" + m.reloadMs + "ms" : "| Cold Respawn"}
+              </span>
+            </div>
+            <div class="text-slate-500 mt-0.5">${m.target}</div>
+            <div class="grid grid-cols-2 gap-2 mt-2 text-[11px]">
+              <div><span class="text-slate-500">Residual VRAM:</span> <strong class="text-slate-800">${m.residualVram}</strong></div>
+              <div><span class="text-slate-500">Host RAM Cost:</span> <strong class="text-slate-800">${m.hostRam}</strong></div>
+            </div>
+            <p class="text-slate-600 mt-1.5">${m.note}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const ctx = document.getElementById("preemptionChart").getContext("2d");
+      if (preemptionChart) preemptionChart.destroy();
+      preemptionChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: filtered.map((m) => wrapLabel(m.name, 16)),
+          datasets: [
+            {
+              label: "Release Latency Upper Bound (ms)",
+              data: filtered.map((m) => m.releaseMs),
+              backgroundColor: "#0f766e",
+              borderRadius: 4
+            },
+            {
+              label: "Warm Reload Latency Upper Bound (ms)",
+              data: filtered.map((m) => m.reloadMs),
+              backgroundColor: "#64748b",
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0].dataIndex;
+                  const mech = filtered[idx];
+                  return [`Residual VRAM: ${mech.residualVram}`, `Host DDR5: ${mech.hostRam}`];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: "Milliseconds (ms) — Hard Preemption SLA = 2,000 ms", font: { size: 11 } },
+              suggestedMax: 2400
+            },
+            y: { ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll(".mech-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mech-filter-btn").forEach((b) => {
+          b.className = "mech-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer";
+        });
+        btn.className = "mech-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-white cursor-pointer";
+        renderPreemption(btn.dataset.mechFilter);
+      });
+    });
+    renderPreemption("all");
+
+    // --- Audio-Masked Time-Slicing Simulator ---
+    const narrationSlider = document.getElementById("narration-sec");
+    function updateAudioMask() {
+      const playbackSec = parseFloat(narrationSlider.value);
+      document.getElementById("narration-sec-val").textContent = `${playbackSec.toFixed(1)} s`;
+
+      const synthSec = +(playbackSec / 4.2).toFixed(2); // ~4.2x RT with StaticCache + CUDAGraph
+      const ckptSec = 0.45;
+      const fluxReloadSec = 0.80; // 512 MB bounded pinned staging ring @ ~16 GB/s
+      const fluxInferSec = 1.65;
+      const swapAndRenderSec = +(ckptSec + fluxReloadSec + fluxInferSec).toFixed(2);
+      const marginSec = +(playbackSec - swapAndRenderSec).toFixed(2);
+
+      const steps = [
+        {
+          step: "Phase 1: R9700 Token Stream",
+          time: "t = -0.8s -> 0.0s",
+          vram: "0 GB on RTX 5080",
+          desc: "R9700 generates GM narration tokens while gpu-lease v2 asynchronously calls posix_fadvise(POSIX_FADV_WILLNEED) to pre-warm L1 .safetensors into NVMe Page Cache."
+        },
+        {
+          step: "Phase 2: L1 Voice Synthesis",
+          time: `0.0s -> ${synthSec}s (~4.2x RT)`,
+          vram: "5.5 GB / 15.5 GB RTX 5080",
+          desc: `Qwen3-TTS / CosyVoice 3 + RVC v2 synthesizes ${playbackSec.toFixed(1)}s of speech in ${synthSec}s using CUDA Graphs, then starts audio playback.`
+        },
+        {
+          step: "Phase 3: Acoustic Mask Swap",
+          time: `+${ckptSec}s ckpt + ${fluxReloadSec}s H2D`,
+          vram: "5.5 GB -> 0 MB -> 12.68 GB",
+          desc: "During narration playback, cuda-checkpoint snapshots Voice to DDR5 (0 MB left on GPU) and FLUX 3 Klein NVFP4 streams from Page Cache via 512 MB pinned ring."
+        },
+        {
+          step: "Phase 4: FLUX 3 Image Ready",
+          time: `Done at +${swapAndRenderSec}s (< ${playbackSec.toFixed(1)}s)`,
+          vram: "12.68 GB / 15.5 GB RTX 5080",
+          desc: `Image completes ${marginSec >= 0 ? marginSec + "s BEFORE" : Math.abs(marginSec) + "s AFTER"} narration ends, avoiding tmpfs RAM bloat and staying inside 15.5 GB VRAM.`
+        }
+      ];
+
+      document.getElementById("audio-mask-steps").innerHTML = steps
+        .map(
+          (s) => `
+          <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50 text-xs flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[11px] text-teal-800 font-semibold">${s.time}</div>
+              <div class="font-bold text-slate-900 text-sm mt-0.5">${s.step}</div>
+              <p class="text-slate-600 mt-1.5 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-stone-200 font-mono text-[11px] text-slate-700">${s.vram}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("mask-summary").textContent =
+        marginSec >= 0
+          ? `${playbackSec.toFixed(1)}s playback conceals ${swapAndRenderSec}s checkpoint + reload + diffusion with +${marginSec}s spare acoustic headroom.`
+          : `Increase turn length slightly (${swapAndRenderSec}s total pipeline vs ${playbackSec.toFixed(1)}s audio).`;
+    }
+    narrationSlider.addEventListener("input", updateAudioMask);
+    updateAudioMask();
+
+    // --- View 3: 64GB DDR5 Memory Chart & PSI ---
+    let currentRegime = "A";
+    let cacheReclaimed = false;
+    let memoryChart = null;
+
+    function renderMemory() {
+      const r = DATA.regimes[currentRegime];
+      const effectiveCache = cacheReclaimed ? Math.max(4.0, +(r.cache - 12.0).toFixed(1)) : r.cache;
+      const totalUsed = +(r.anon + effectiveCache + r.zramPhys).toFixed(1);
+      const freeRam = Math.max(0.5, +(61.0 - totalUsed).toFixed(1));
+
+      document.getElementById("regime-title").textContent = r.title;
+      document.getElementById("regime-desc").textContent = r.desc;
+      document.getElementById("stat-anon").textContent = `${r.anon.toFixed(1)} GiB`;
+      document.getElementById("stat-cache").textContent = `${effectiveCache.toFixed(1)} GiB${cacheReclaimed ? " (Trimmed)" : ""}`;
+      document.getElementById("stat-free").textContent = `${freeRam.toFixed(1)} GiB`;
+      document.getElementById("stat-psi-tier").textContent = cacheReclaimed ? "Tier 0: Reclaimed" : r.tier;
+
+      const ctx = document.getElementById("memoryChart").getContext("2d");
+      if (memoryChart) memoryChart.destroy();
+      memoryChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["61.0 GiB Usable DDR5 Footprint"],
+          datasets: [
+            {
+              label: "Non-Reclaimable Anonymous (Offload/DBs/KDE)",
+              data: [r.anon],
+              backgroundColor: "#1e293b"
+            },
+            {
+              label: "Clean File Page Cache (Strata mmap / L1)",
+              data: [effectiveCache],
+              backgroundColor: "#0f766e"
+            },
+            {
+              label: "zram Physical Pool (8 GiB @ ~2.5x)",
+              data: [r.zramPhys],
+              backgroundColor: "#b45309"
+            },
+            {
+              label: "Unallocated Free Headroom",
+              data: [freeRam],
+              backgroundColor: "#e7e5e4"
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              max: 61,
+              title: { display: true, text: "GiB (Physical Usable Linux RAM = 61.0 GiB; ai.slice MemoryMax = 54 GiB)", font: { size: 11 } }
+            },
+            y: { stacked: true }
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll(".regime-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentRegime = btn.dataset.regime;
+        cacheReclaimed = false;
+        document.querySelectorAll(".regime-btn").forEach((b) => {
+          b.className = "regime-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer";
+        });
+        btn.className = "regime-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-white cursor-pointer";
+        renderMemory();
+      });
+    });
+
+    document.getElementById("btn-surgical-reclaim").addEventListener("click", () => {
+      cacheReclaimed = !cacheReclaimed;
+      renderMemory();
+    });
+
+    document.getElementById("psi-tiers-list").innerHTML = DATA.psiTiers
+      .map(
+        (t) => `
+        <div class="p-3 rounded-lg border ${t.badge} text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <strong>${t.tier}</strong>
+            <span class="font-mono text-[11px]">${t.trigger}</span>
+          </div>
+          <p class="mt-1 opacity-90">${t.action}</p>
+        </div>
+      `
+      )
+      .join("");
+    renderMemory();
+
+    // --- View 4: 1,250W PSU Closed-Loop Simulator ---
+    let mainsV = 115;
+    let powerChart = null;
+
+    function titaniumEff(loadFrac, v) {
+      const pts =
+        v < 200
+          ? [
+              [0.1, 0.9],
+              [0.2, 0.92],
+              [0.5, 0.94],
+              [1.0, 0.9]
+            ]
+          : [
+              [0.1, 0.9],
+              [0.2, 0.94],
+              [0.5, 0.96],
+              [1.0, 0.91]
+            ];
+      if (loadFrac <= pts[0][0]) return pts[0][1];
+      if (loadFrac >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[i + 1];
+        if (x0 <= loadFrac && loadFrac <= x1) {
+          return y0 + ((y1 - y0) * (loadFrac - x0)) / (x1 - x0);
+        }
+      }
+      return 0.91;
+    }
+
+    function updatePowerSim() {
+      const cpuW = parseFloat(document.getElementById("slider-cpu-w").value);
+      const r9700W = parseFloat(document.getElementById("slider-r9700-w").value);
+      const gpu5080W = parseFloat(document.getElementById("slider-5080-w").value);
+      const gpu3090Req = parseFloat(document.getElementById("slider-3090-req").value);
+      const auxW = gpu3090Req > 0 ? 65.0 : 60.0;
+
+      document.getElementById("lbl-cpu-w").textContent = `${cpuW} W`;
+      document.getElementById("lbl-r9700-w").textContent = `${r9700W} W`;
+      document.getElementById("lbl-5080-w").textContent = `${gpu5080W} W`;
+      document.getElementById("lbl-3090-req").textContent = `${gpu3090Req} W`;
+
+      // Evaluate raw unthrottled DC & Wall
+      const rawDc = cpuW + r9700W + gpu5080W + gpu3090Req + auxW;
+      const rawWall = rawDc / titaniumEff(rawDc / 1250.0, mainsV);
+
+      let enforced3090Cap = 280;
+      let clockStr = "Unclamped";
+      let govState = "NOMINAL (280W)";
+      let stateColor = "text-teal-700";
+
+      if (rawWall > 1120.0 || rawDc > 1065.0) {
+        enforced3090Cap = 200;
+        clockStr = "1485 MHz Lock";
+        govState = "LEVEL 2 + PAUSE BATCH";
+        stateColor = "text-red-700";
+      } else if (rawWall > 1085.0 || rawDc > 1035.0) {
+        enforced3090Cap = 240;
+        clockStr = "1680 MHz Lock";
+        govState = "LEVEL 1 THROTTLE";
+        stateColor = "text-amber-700";
+      }
+
+      const actual3090W = Math.min(gpu3090Req, enforced3090Cap);
+      const effDc = cpuW + r9700W + gpu5080W + actual3090W + auxW;
+      const effWall = effDc / titaniumEff(effDc / 1250.0, mainsV);
+
+      document.getElementById("out-dc-w").textContent = `${effDc.toFixed(1)} W`;
+      document.getElementById("out-wall-w").textContent = `${effWall.toFixed(1)} W`;
+      const stateEl = document.getElementById("out-gov-state");
+      stateEl.textContent = govState;
+      stateEl.className = `font-mono text-xs ${stateColor}`;
+      document.getElementById("out-3090-cap").textContent = `${enforced3090Cap}W (${clockStr})`;
+
+      const ctx = document.getElementById("powerChart").getContext("2d");
+      if (powerChart) powerChart.destroy();
+      powerChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["DC Rail Draw (1,250W PSU)", `AC Wall Draw (${mainsV}V Mains)`],
+          datasets: [
+            { label: "CPU 9950X (140W Cap)", data: [cpuW, 0], backgroundColor: "#334155" },
+            { label: "R9700 (275W Cap)", data: [r9700W, 0], backgroundColor: "#0f766e" },
+            { label: "RTX 5080 (300W Cap)", data: [gpu5080W, 0], backgroundColor: "#1e293b" },
+            { label: "RTX 3090 (Enforced)", data: [actual3090W, 0], backgroundColor: "#d97706" },
+            { label: "Aux Rail (60-65W)", data: [auxW, 0], backgroundColor: "#94a3b8" },
+            { label: "Estimated AC Wall Watts", data: [0, +effWall.toFixed(1)], backgroundColor: "#475569" }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 10 } } }
+          },
+          scales: {
+            x: { stacked: true },
+            y: {
+              stacked: true,
+              max: 1300,
+              title: { display: true, text: "Watts (W) — Safe DC Target <= 1,075W | L1 Wall = 1,085W", font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    ["slider-cpu-w", "slider-r9700-w", "slider-5080-w", "slider-3090-req"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePowerSim);
+    });
+    document.querySelectorAll(".mains-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mainsV = parseInt(btn.dataset.mains, 10);
+        document.querySelectorAll(".mains-btn").forEach((b) => {
+          b.className = "mains-btn px-2.5 py-1 rounded text-xs font-mono font-semibold bg-stone-100 text-slate-700 cursor-pointer";
+        });
+        btn.className = "mains-btn px-2.5 py-1 rounded text-xs font-mono font-semibold bg-slate-800 text-white cursor-pointer";
+        updatePowerSim();
+      });
+    });
+    updatePowerSim();
+
+    // --- NDJSON Lease Inspector ---
+    function renderLeasePreset(key) {
+      const p = DATA.leasePresets[key];
+      document.getElementById("ndjson-req").textContent = JSON.stringify(p.req, null, 2);
+      document.getElementById("ndjson-res").textContent = JSON.stringify(p.res, null, 2);
+    }
+    document.querySelectorAll(".lease-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lease-preset-btn").forEach((b) => {
+          b.className = "lease-preset-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer";
+        });
+        btn.className = "lease-preset-btn px-2.5 py-1 rounded text-xs font-medium bg-slate-800 text-white cursor-pointer";
+        renderLeasePreset(btn.dataset.leasePreset);
+      });
+    });
+    renderLeasePreset("voice");
+
+    // --- View 5: Snippets & Chaos Checklist ---
+    let currentSnippet = "slices";
+    function renderSnippet(key) {
+      currentSnippet = key;
+      document.getElementById("snippet-viewer").textContent = DATA.snippets[key];
+    }
+    document.querySelectorAll(".snippet-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".snippet-btn").forEach((b) => {
+          b.className = "snippet-btn px-2.5 py-1 rounded text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer";
+        });
+        btn.className = "snippet-btn px-2.5 py-1 rounded text-xs font-medium bg-slate-800 text-white cursor-pointer";
+        renderSnippet(btn.dataset.snippet);
+      });
+    });
+    document.getElementById("btn-copy-snippet").addEventListener("click", () => {
+      navigator.clipboard?.writeText(DATA.snippets[currentSnippet]);
+      const btn = document.getElementById("btn-copy-snippet");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1200);
+    });
+    renderSnippet("slices");
+
+    const verifiedGates = new Set();
+    function renderChaos() {
+      document.getElementById("chaos-progress").textContent = `${verifiedGates.size} / 5 Gates Verified`;
+      document.getElementById("chaos-list").innerHTML = DATA.chaosScenarios
+        .map((g) => {
+          const checked = verifiedGates.has(g.id);
+          return `
+            <div data-gid="${g.id}" class="chaos-item p-4 rounded-xl border transition cursor-pointer ${
+              checked ? "border-teal-600 bg-teal-50/40" : "border-stone-200 bg-stone-50 hover:border-stone-300"
+            }">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded flex items-center justify-center border text-xs font-bold ${
+                    checked ? "bg-teal-700 border-teal-700 text-white" : "bg-white border-stone-300 text-transparent"
+                  }">&#10003;</span>
+                  <strong class="text-sm text-slate-900">${g.title}</strong>
+                </div>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-white border border-stone-200 text-teal-800">${g.sla}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2 pl-7 leading-relaxed">${g.detail}</p>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".chaos-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.dataset.gid;
+          if (verifiedGates.has(id)) verifiedGates.delete(id);
+          else verifiedGates.add(id);
+          renderChaos();
+        });
+      });
+    }
+    renderChaos();
+  </script>
+</body>
+</html>
