@@ -59,8 +59,8 @@ Phase 劃分與 `CURRENT_STATE.md` 相同（2026-12-16 依既有定案順序整�
 
 | Phase | 內容 | 狀態 |
 | :---- | :---- | :---- |
-| **Phase 0** | Spoke B（`3d-factory`）`P3-7` 最後壓測收尾；磁碟清倉（見 `04`） | 進行中 |
-| **Phase 1** | **M18｜`agent-autonomy-lab`**（含 I-9）、Hub 特權擴充 `discord-admin-mcp`＋W2 Guard | 下一順位 |
+| **Phase 0** | Spoke B（`3d-factory`）結案（**CLOSED，2026-12-18**，commit `fa2933f`）；磁碟清倉（見 `04`）僅依需要排程 | 已結案 |
+| **Phase 1** | **M18｜`agent-autonomy-lab`**（含 I-9）、Hub 特權擴充 `discord-admin-mcp`＋W2 Guard；Hub 底座見 `00` | 進行中 |
 | **Phase 2** | **Spoke I（`media-intake-studio`）**（承接 I-8） | M18 結案後 |
 | **Phase 3** | **Spoke D（Audio & Music Lab）** → 升級 **Spoke A**（H3 動畫二創）／**Spoke C**（Elio 視訊夥伴） | planned |
 | **Phase 4** | **Spoke E**（自主多角色動畫茶水間）→ **Spoke F**（多模態互動式 RPG 冒險引擎） | planned |
