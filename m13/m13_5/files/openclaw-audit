@@ -84,7 +84,8 @@ def append(records):
         os.rename(path, f"{path}.untrusted.{int(time.time())}")   # someone else created it: set it aside
     fd = os.open(path, flags, 0o644)
     try:
-        os.fchmod(fd, 0o644)
+        if os.fstat(fd).st_mode & 0o777 != 0o644:     # W2-02b: the C3 timer sets chattr +a, then any fchmod is EPERM
+            os.fchmod(fd, 0o644)
         os.write(fd, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records).encode())
     finally:
         os.close(fd)

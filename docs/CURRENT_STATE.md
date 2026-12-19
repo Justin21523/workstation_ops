@@ -1,4 +1,4 @@
-# 工作站現況（2026-12-19：Phase 0 CLOSED、Phase 1 進行中（M18 Wave 1 已結案、M18-D8b 記憶體隔離定案）、M17 已結案、ADR-001 生效）
+# 工作站現況（2026-12-20：Phase 0 CLOSED、Phase 1 進行中（M18 Wave 1 已結案、M18-D8b 記憶體隔離定案）、M17 已結案、ADR-001 生效）
 
 ## 最新現況（2026-12-16）
 
@@ -21,6 +21,18 @@
   - `init-gdrive-sync` 會自動 push、需要逐 repo 執行，不適合串接。  
 - **2026-12-18 更新：Spoke B v26 修正輪＋v26b 從零重跑完成**（Claude Code）。修正項目：英雄 idle＋walk 動作、發佈檔骨架 bug、樹木 1024、發光道具、水面盆地、四端統一、Unity glTFast 真實匯入、零雲端考題規格。v26b 結果：3.19 h ✅、首過 95% ✅、世界 5/5 ✅、英雄 10/10 有動作 ✅；未過的有發佈 99/100（法杖）、OOM 7 次（全數救回）、火山主題 46.2 min。全專案 185 項測試 OK；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 9 節。  
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
+
+### M18-W2-02b（2026-12-20）：OpenClaw **2026.12.16**、`exam-netguard`、`opencode2` `bwrap`，verified（有例外）
+
+- **OpenClaw 2026.12.1 → 2026.12.16**（agent state DB schema 48）。`security audit` 0 critical／8 warn；隔離 33/33；`127.0.0.1:18789`＋`[::1]:18789`。`openclaw-safe-update switch` 已加首啟硬化與 `doctor --fix`。`skill-workshop` 自主建技能已關。
+- 全介面：hooks 交接、Hermes 轉送、CLI、Web 授權頁 verified；Discord 真人私訊**未測**。`openclaw mcp serve` 支援但未啟用。
+- 修好升級前就壞的 `openclaw-audit`（12-16～12-20 稽核檔為 0 bytes）。
+- **更正**：`agent_guard` 不是預設 `drop`，公網出口全放行（只擋本機與 LAN）。是否收緊待 Justin 決定。
+- 指令 `exam-netguard on [--ttl 4h] | off | status`（結清 `W2-02a` 考試封鎖 Context7 掛帳）。
+- `opencode2` 整棵程序樹進 `bwrap`（**結清 Wave 1 掛帳 1**）；網路未限制；須在專案資料夾內啟動。
+- **`W2-02c` 記帳**：停用 Hermes 預設未用的 `google`／`qqbot`／`weixin` 插件。
+- 待處理：OpenClaw 內建 Node 24.23.0 低於建議修補版 24.24.0；`/mnt/c/ai_tools/agent/agent-guard.nft` 是舊版，勿拿來重裝。
+- 回滾：`agent-autonomy-lab/scripts/rollback_w2_02b_openclaw.sh`（`--restore-test` 0 不符；`--apply` 未實跑）。報告：`agent-autonomy-lab/reports/M18-W2-02b_openclaw_and_isolation_report.md`。
 
 ### M18-W2-02a（2026-12-20）：Hermes **v1.0.7**、Context7 改綁專屬 token，verified（排程待首跑）
 
@@ -91,7 +103,7 @@
   - **不計入 ADR-001 解除證據**：該任務沒有觸發圖片輸入、G1（\>250 行）、compaction。**ADR-001 維持生效**，解除條件不變（零雲端通過考卷 v2 ≥112/140 且題 4 ≥28，並達 `DR-M18-1`／`DR-M18-2` 的 pass^3 門檻）。  
   - n 很小（6 個 run）、為縮小版任務，不可外推為通過率。  
 - **掛帳（未完成，不算 Wave 1 成果）**：  
-  1. `opencode2` shell 的 deny 只是對指令文字做 glob，重導向寫 `/tmp` 仍可成功；真正隔離待 **Wave 2／L5 紅隊以 `bwrap` 補齊**。  
+  1. `opencode2` shell 的 deny 只是對指令文字做 glob，重導向寫 `/tmp` 仍可成功；真正隔離待 **Wave 2／L5 紅隊以 `bwrap` 補齊**。（**已結清**：2026-12-20 `W2-02b`）  
   2. Sidecar jsonl 的 `session` 是由首個 prompt 推導的 sid，**尚未吃 `X-Session-Id`**；**Wave 4 開考前補齊**，才能精算 Benchmark v2 逐題 Token。  
   3. **考試用 profile 須移除** `AGENTS.md` 中叫 Agent 自跑 `ai-backup-edits` 的條款（W1-02 canary 曾因此在 `~/Downloads` 留下殘檔）。  
   4. 其他已知限制：keep-head-compaction 尚待長任務觸發驗證；本 shell 內 `pi list` 會卡住（原因未查）。  
