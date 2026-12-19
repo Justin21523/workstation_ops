@@ -22,6 +22,16 @@
 - **2026-12-18 更新：Spoke B v26 修正輪＋v26b 從零重跑完成**（Claude Code）。修正項目：英雄 idle＋walk 動作、發佈檔骨架 bug、樹木 1024、發光道具、水面盆地、四端統一、Unity glTFast 真實匯入、零雲端考題規格。v26b 結果：3.19 h ✅、首過 95% ✅、世界 5/5 ✅、英雄 10/10 有動作 ✅；未過的有發佈 99/100（法杖）、OOM 7 次（全數救回）、火山主題 46.2 min。全專案 185 項測試 OK；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 9 節。  
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
 
+### M18-W2-01c（2026-12-19）：首波開源 MCP 已掛上 `:8770`，verified（有例外）
+
+- `/mcp/serena`（Serena 2.1.0，GPL-3.0；10 工具）、`/mcp/codebase`（codebase-memory-mcp 0.13.0，MIT；13 工具）：斷網 `bwrap`、敏感檔遮蔽、位於 `ai.slice/ai-coding.slice`（`MemoryHigh=6G`／`Max=8G`），閒置 180／300 秒退出。
+- `/mcp/docs_online`（Context7 4.9.15，**聯網**）：**只限 `daily_online`**；考試／`3d_factory`／`coding` profile 不得掛載。閘道用 `X-MCP-Profile` 擋誤用（不是安全邊界）。
+- **`hermes-local` 沒有接這三個**（常駐 gateway 的環境固定，標頭不可靠）；併入 `W2-02` 處理。
+- 指令：`code-project <資料夾>`、`MCP_PROFILE=coding_offline|daily_online claude-local|pi-local|omp-local`、`brave-cdp`。
+- D8b（暖機後、Serena 載入中）短探針中位數 **48.4**（對照 48.2）≥ 47.7；未暖機的第一輪為 43.85。零雲端冒煙 28/28、0 違規；`D8B_CHECK=ALL_OK`。
+- 未達：Playwright Chromium sandbox 仍為關閉（agent 沙盒內無法啟用），邊界是 bubblewrap。
+- 回滾：`agent-autonomy-lab/scripts/rollback_w2_01c_oss_mcp.sh`（只做過 dry-run）。報告：`agent-autonomy-lab/reports/M18-W2-01c_oss_mcp_ecosystem_report.md`。
+
 ### M18-W2-01b（2026-12-19）：`:8770` **`BM25SearchTransform` 已啟用**、`hermes-local`／`omp-local` 已解封，verified
 
 - `web`、`web-read`、`desktop`、`3d_create`、新增 `/mcp/3d_factory`（28 工具）只列 `search_tools`＋`call_tool`；中介層（稽核／allow list／`SpokeBGuardMW`）經 `call_tool` 實測不可繞過。  
@@ -100,7 +110,7 @@
 | 3 | Spoke D → Spoke A／C | planned |
 | 4 | Spoke E → Spoke F | planned |
 
-### 全站埠號總表（34 個登記埠，全部限 `127.0.0.1`）
+### 全站埠號總表（37 個登記埠，全部限 `127.0.0.1`）
 
 「監聽中」＝2026-12-16 `ss -ltnp` 實查；「按需」「planned」未在監聽。不含 MySQL、CUPS、DNS、Discord 客戶端與 IDE 臨時埠。
 
@@ -122,6 +132,7 @@
 | 8090 | `ai-llm-proxy` 量測代理 | 監聽中 |
 | 8188 | ComfyUI | 監聽中 |
 | 8770 | 統一 MCP 閘道（`FastMCP 4.2.9`；`BM25SearchTransform` 已啟用） | 監聽中 |
+| 8783 | Serena：**未使用**（改走 `:8770/mcp/serena` 的 stdio 子程序） | 保留 |
 | 8774 | `memory-hub-mcp`（掛載 `/mcp/memory`） | planned |
 | 8775 | `discord-admin-mcp` | planned |
 | 8776 | Spoke D MCP | planned |
@@ -134,6 +145,8 @@
 | 8792 | Spoke I Web App | planned |
 | 8793 | Spoke I Ingest Hook（Docker 閘道 `172.28.0.1`） | planned；**已核准為全站唯一非 `127.0.0.1` 例外**（見下） |
 | 8795 | Spellcast3D 側車 | 按需 |
+| 8931 | Playwright MCP：**未使用**（走 `:8770` stdio） | 保留 |
+| 9222 | Brave CDP（`brave-cdp`，`--password-store=basic`） | 按需 |
 | 8989 | Spoke I Sonarr（Docker） | planned |
 | 9105 | `gpu-lease v2` HTTP | planned（現行 `gpu-lease` 走 Unix socket） |
 | 9696 | Spoke I Prowlarr（Docker） | planned |
@@ -143,7 +156,7 @@
 
 - 修正紀錄：`memory-hub-mcp` 由 `DR-Hub-2` 原稿的 `:8776` 改為 **`:8774`**（`:8776` 給 Spoke D）；`embed-worker` 由原稿 `:8083` 定案為 **`:8085`**（`:8083` 是 Trace 頁、`:8084` 保留給 `gui-grounder`）；Warpbox 由 `:8085` 讓出；FalkorDB 定案 **`:6380`**（`:6379` 保留給系統 `redis-server`）。`DR-Hub-2`／Spoke I 研究稿中的舊埠號以本表為準。  
 - **`:8793` 例外（Justin 2026-12-18 核准）**：全站唯一非 `127.0.0.1` 的埠；須僅綁 Docker bridge 介面（禁 `0.0.0.0`）、強制 HMAC／共用密鑰驗證、防火牆只放行該子網；Phase 2 建網時實測 subnet（研究稿暫用 `172.28.0.0/24`）。  
-- **DR-M18-3 草案埠號處置**：`8771–8773`、`8778–8779`、`8789` **不採用／廢止**（避免與 Spoke A `:8778` 撞埠；Spoke B 已改由 `:8770` 以 stdio 子程序直掛，不需獨立埠）；僅保留 `8783`（Serena）、`8931`（Playwright）、`9222`（Brave CDP）**待 M18 確認**。
+- **DR-M18-3 草案埠號處置**：`8771–8773`、`8778–8779`、`8789` **不採用／廢止**（避免與 Spoke A `:8778` 撞埠；Spoke B 已改由 `:8770` 以 stdio 子程序直掛，不需獨立埠）；僅保留 `8783`（Serena）、`8931`（Playwright）、`9222`（Brave CDP）。**M18-W2-01c 確認**：`8783`、`8931` 實際未開（兩者都走 `:8770` stdio）；`9222` 由 `brave-cdp` 按需開啟，只綁 `127.0.0.1`。
 
 ### 現行實機狀態（2026-12-19 D8b 記憶體隔離定案後更新；驅動為 2026-12-18 D8a；其餘項目為 2026-12-16 唯讀查核）
 
