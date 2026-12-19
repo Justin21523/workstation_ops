@@ -144,9 +144,9 @@
   - `CPUWeight`：iq3s 與其他 5 個 LLM profile 1000、`mcp-gateway` 50。  
   - 全部用 drop-in 套用，沒有改任何 unit 本體。回滾：`agent-autonomy-lab/scripts/rollback_d8b.sh`；pre-D8b 備份在 `/mnt/c/ai_tools/d8b_slice_bak_20261218/`。  
   - 30 分鐘併發壓測（H3＋iq3s＋Blender）：**安全面全過**（`oom_kill`、oomd、Xid 都是 0）；iq3s 卡頓 81.4 → 11.6 s；H3 18/18 success，中位數 99.56 s（+6.9%，已接受）。  
-  - **32K 內併發 decode 中位數 47.7 tok/s**（沒有 Blender 48.8，距 50 還差 2.3）；`M18-ENGINE-CHECK` 沒有勝出組合。**`OPEN（暫緩）`**（Plan B：CCD 隔離，未執行）。
+  - **32K 內併發 decode 中位數 47.7 tok/s**（沒有 Blender 48.8，距 50 還差 2.3）；`M18-ENGINE-CHECK` 沒有勝出組合。**`OPEN（暫緩）`**（Plan B：CCD 隔離，未執行）。  
   - iq3s **無併發 S-Decode 實測 50.3 tok/s**（49.6／50.3／50.8）；暖機時 36K–74K 長文的 decode 是 50.0–52.4 tok/s。  
-  - 桌面 `app.slice` 約 5 GiB、D8b 時 zram 尖峰 7.4G/8G 偏緊；**zram 已擴為 16G（2026-12-19 M18-INFRA-FINAL）**。
+  - 桌面 `app.slice` 約 5 GiB、D8b 時 zram 尖峰 7.4G/8G 偏緊；**zram 已擴為 16G（2026-12-19 M18-INFRA-FINAL）**。  
   - 報告：`agent-autonomy-lab/reports/M18-D8b_slice_and_cachenone_report.md`（§13 9G、§14 13G 對照、§15 定案）。  
 - **M18-ENGINE-TUNE（2026-12-19）追加**：`ai-llm-fast` 容器以 `--cgroup-parent=ai.slice` 納管（unit 本體加一個參數；`CPUWeight=1000` 不套到容器 scope）；`ai-llm-iq3s-max` 新增 `zz-tune-memguard.conf`（44G／50G）。`iq3s` 與 `ai.slice 54G` 未動，`D8B_CHECK=ALL_OK`。  
 - **M18-INFRA-FINAL（2026-12-19）**：**zram 16G**（`/etc/systemd/zram-generator.conf`，免重開機套用，回滾往復通過；重開機後尚未複查）。**`cuda-checkpoint` 580.196.07 已裝** `/usr/local/bin/`，只用小型 CUDA 程式驗證（4 次往復資料 100% 一致）；**ComfyUI 凍結策略待 Wave 2 定案**（VRAM 會倒進 `MemoryHigh=9G` cgroup；不支援 UVM）。W1-01b 救援正文抽檢正常，`stream_guard.py` 不改。報告：`agent-autonomy-lab/reports/M18-INFRA-FINAL_report.md`。
@@ -155,10 +155,10 @@
 
 - ~~驅動改用 `nvidia-driver-580-open`~~：**已完成**（2026-12-18，見上）。  
 - ~~`ai.slice` `MemoryMax=54G`~~：**已完成**（2026-12-19 M18-D8b，見上）。  
-- ~~安裝 `cuda-checkpoint`~~：**已完成（工具已驗證，2026-12-19 M18-INFRA-FINAL）**；導入 `gpu-lease v2` 與 ComfyUI 凍結策略待 Wave 2 定案。
+- ~~安裝 `cuda-checkpoint`~~：**已完成（工具已驗證，2026-12-19 M18-INFRA-FINAL）**；導入 `gpu-lease v2` 與 ComfyUI 凍結策略待 Wave 2 定案。  
 - ~~ComfyUI 加上 `--cache-none`~~：**已完成**（2026-12-19 M18-D8b，另加 `MemoryHigh=9G`）。  
-- ~~`M18-ENGINE-CHECK`：Strata 參數檢核~~：**已完成**（2026-12-19，無組合顯著勝出）。
-- 32K 內併發 47.7 → 50（Plan B：CCD 隔離）：**`OPEN（暫緩）`**。
+- ~~`M18-ENGINE-CHECK`：Strata 參數檢核~~：**已完成**（2026-12-19，無組合顯著勝出）。  
+- 32K 內併發 47.7 → 50（Plan B：CCD 隔離）：**`OPEN（暫緩）`**。  
 - ~~`zram 8G → 16G`~~：**已完成**（2026-12-19 M18-INFRA-FINAL）。
 
 ### 待 Justin 處理
