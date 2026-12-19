@@ -24,9 +24,9 @@
 
 ### M18-ENGINE-CHECK 基準與 W1-01b 熱修結案（2026-12-19）
 
-- **四組 LLM 基準**（無併發 S-Decode 中位數 tok/s）：`iq3s` **50.5**（達 ≥50）、`iq3s-max` 49.1（長文 ≥50.4）、`fast` 56.6（目標 90 未達，草稿接受率隨內容變動）、`q6` 37.5（目標 40 未達）。Strata 掃描 6 組無三題型皆勝出者，維持原 `strata_iq3s.json`。報告：`agent-autonomy-lab/reports/M18-ENGINE-CHECK_report.md`。
-- **W1-01b 已結案**：`fast`／`fast-mx`（vLLM V2 runner）不支援上游思考預算鍵，原本會 HTTP 400；Sidecar 改為不上送、自己在串流中截斷並收尾救援。正式 `:8082` 上 `fast`／`iq3s` 實機契約 PASS、聊天請求 0 次 400；`fast` `budget=512` 實測 reasoning 512 tokens（不設預算 1565）。`q6` 本輪未重測（ENGINE-CHECK 511 ≤ 512 PASS）。
-- **之後凡改 Sidecar 必跑**：`agent-autonomy-lab/tests/test_sidecar_live_engine_contract.py`（`--engine all`）。回滾：`agent-autonomy-lab/scripts/rollback_sidecar_w1_01b.sh`（先 `--dry-run`）。
+- **四組 LLM 基準**（無併發 S-Decode 中位數 tok/s）：`iq3s` **50.5**（達 ≥50）、`iq3s-max` 49.1（長文 ≥50.4）、`fast` 56.6（目標 90 未達，草稿接受率隨內容變動）、`q6` 37.5（目標 40 未達）。Strata 掃描 6 組無三題型皆勝出者，維持原 `strata_iq3s.json`。報告：`agent-autonomy-lab/reports/M18-ENGINE-CHECK_report.md`。  
+- **W1-01b 已結案**：`fast`／`fast-mx`（vLLM V2 runner）不支援上游思考預算鍵，原本會 HTTP 400；Sidecar 改為不上送、自己在串流中截斷並收尾救援。正式 `:8082` 上 `fast`／`iq3s` 實機契約 PASS、聊天請求 0 次 400；`fast` `budget=512` 實測 reasoning 512 tokens（不設預算 1565）。`q6` 本輪未重測（ENGINE-CHECK 511 ≤ 512 PASS）。  
+- **之後凡改 Sidecar 必跑**：`agent-autonomy-lab/tests/test_sidecar_live_engine_contract.py`（`--engine all`）。回滾：`agent-autonomy-lab/scripts/rollback_sidecar_w1_01b.sh`（先 `--dry-run`）。  
 - 限制：`/v1/messages`（claude-local）在 `fast` 上沒有思考預算；「截斷後引擎停止生成」僅有間接證據。報告：`agent-autonomy-lab/reports/M18-W1-01b_sidecar_vllm_hotfix_report.md`。
 
 ### M18 Wave 1 結案（2026-12-18：W1-00 / W1-01 / W1-02 / W1-02b）
@@ -141,7 +141,7 @@
 - ~~`ai.slice` `MemoryMax=54G`~~：**已完成**（2026-12-19 M18-D8b，見上）。  
 - 安裝並導入 `cuda-checkpoint`。  
 - ~~ComfyUI 加上 `--cache-none`~~：**已完成**（2026-12-19 M18-D8b，另加 `MemoryHigh=9G`）。  
-- ~~`M18-ENGINE-CHECK`：Strata 參數檢核~~：**已完成**（2026-12-19，無組合顯著勝出）；32K 內併發 47.7 → 50 的差距仍在（Plan B：CCD 隔離，未決）。
+- ~~`M18-ENGINE-CHECK`：Strata 參數檢核~~：**已完成**（2026-12-19，無組合顯著勝出）；32K 內併發 47.7 → 50 的差距仍在（Plan B：CCD 隔離，未決）。  
 - `zram 8G → 16G` 另案評估。
 
 ### 待 Justin 處理
