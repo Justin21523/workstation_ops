@@ -1,4 +1,4 @@
-# 工作站現況（2026-12-18：Phase 0 CLOSED、Phase 1 進行中（M18 Wave 1 已結案）、M17 已結案、ADR-001 生效）
+# 工作站現況（2026-12-19：Phase 0 CLOSED、Phase 1 進行中（M18 Wave 1 已結案、M18-D8b 記憶體隔離定案）、M17 已結案、ADR-001 生效）
 
 ## 最新現況（2026-12-16）
 
@@ -106,7 +106,7 @@
 - **`:8793` 例外（Justin 2026-12-18 核准）**：全站唯一非 `127.0.0.1` 的埠；須僅綁 Docker bridge 介面（禁 `0.0.0.0`）、強制 HMAC／共用密鑰驗證、防火牆只放行該子網；Phase 2 建網時實測 subnet（研究稿暫用 `172.28.0.0/24`）。  
 - **DR-M18-3 草案埠號處置**：`8771–8773`、`8778–8779`、`8789` **不採用／廢止**（避免與 Spoke A `:8778` 撞埠；Spoke B 已改由 `:8770` 以 stdio 子程序直掛，不需獨立埠）；僅保留 `8783`（Serena）、`8931`（Playwright）、`9222`（Brave CDP）**待 M18 確認**。
 
-### 現行實機狀態（2026-12-18 D8a 驅動切換後更新；其餘項目為 2026-12-16 唯讀查核）
+### 現行實機狀態（2026-12-19 D8b 記憶體隔離定案後更新；驅動為 2026-12-18 D8a；其餘項目為 2026-12-16 唯讀查核）
 
 - NVIDIA 驅動 **580.196.07**（`nvidia-driver-580-open`，open module，**DKMS**，CUDA 13.0），2026-12-18 由 595.112.07 切換並 **verified**（M18-D8a-VERIFY）。  
   - **核心鎖 `7.0.0-42-generic`**（`/etc/default/grub.d/99-hf3u-kernel-pin.cfg`）；42 號核心無法用 580 預編譯模組，所以走 DKMS（39／42／43／44／48 都已編譯）。  
@@ -115,15 +115,27 @@
   - 回滾包仍保留：`/mnt/c/ai_tools/driver_rollback_595_112_07/`＋`agent-autonomy-lab/scripts/day8a_rollback_to_595_offline.sh`。  
   - 報告：`agent-autonomy-lab/reports/M18-D8a-VERIFY_driver_acceptance_report.md`。  
   - 驗收時發現的 3d-factory 既有 bug（`dispatcher.py:732` 未定義 `stdout_txt`，只給 prompt 的 text→3D 會在概念圖完成後失敗）：**已修復並實測 text→3D 通過**（SPOKE-B-HOTFIX-STDOUT，3d-factory `f9c8f62`：改用 `proc.stdout`、新增 2 項迴歸測試，全專案 202 tests OK；`hermes_bridge submit` 純文字 prompt 經 `flux`→`birefnet`→`trellis32` 一路到 Tier-1／Tier-2 QC 與 `PUBLISHED`）。  
-- `ai.slice` 為 `MemoryMax=infinity`；`cuda-checkpoint` 未安裝。  
-- ComfyUI 已帶 `--disable-pinned-memory`，未帶 `--cache-none`。
+- **M18-D8b 記憶體隔離已套用定案（2026-12-19，雙架構師拍板）**：  
+  - `ai.slice`：`MemoryMax=54G`、`MemoryHigh=50G`；成員有 `ai-llm-iq3s`（及其他 5 個 LLM profile）、`ai-comfyui`、`ai-llm-sidecar`、`mcp-gateway`。  
+  - ComfyUI：帶 `--disable-pinned-memory`＋**`--cache-none`**，且 **`MemoryHigh=9G`**（drop-in `zz-d8b-slice.conf`，蓋過 `memguard.conf` 的 40G）。  
+  - `MemoryLow=32G`（5 層：`user.slice`／`user-1000.slice`／`user@1000.service`／`ai.slice`／`ai-llm-iq3s`）。  
+  - `CPUWeight`：iq3s 與其他 5 個 LLM profile 1000、`mcp-gateway` 50。  
+  - 全部用 drop-in 套用，沒有改任何 unit 本體。回滾：`agent-autonomy-lab/scripts/rollback_d8b.sh`；pre-D8b 備份在 `/mnt/c/ai_tools/d8b_slice_bak_20261218/`。  
+  - 30 分鐘併發壓測（H3＋iq3s＋Blender）：**安全面全過**（`oom_kill`、oomd、Xid 都是 0）；iq3s 卡頓 81.4 → 11.6 s；H3 18/18 success，中位數 99.56 s（+6.9%，已接受）。  
+  - **32K 內併發 decode 中位數 47.7 tok/s**（沒有 Blender 48.8，距 50 還差 2.3），**待 `M18-ENGINE-CHECK`**（含 Strata 參數檢核）調參補強，必要時走 Plan B（CCD 隔離）。  
+  - iq3s **無併發 S-Decode 實測 50.3 tok/s**（49.6／50.3／50.8）；暖機時 36K–74K 長文的 decode 是 50.0–52.4 tok/s。  
+  - 桌面 `app.slice` 約 5 GiB、zram 尖峰 7.4G/8G 仍偏緊；`zram 8G → 16G` 另案評估。  
+  - 報告：`agent-autonomy-lab/reports/M18-D8b_slice_and_cachenone_report.md`（§13 9G、§14 13G 對照、§15 定案）。  
+- `cuda-checkpoint` 未安裝。
 
 ### Phase 1（M18）待落地目標（尚未套用）
 
 - ~~驅動改用 `nvidia-driver-580-open`~~：**已完成**（2026-12-18，見上）。  
-- `ai.slice` `MemoryMax=54G`。  
+- ~~`ai.slice` `MemoryMax=54G`~~：**已完成**（2026-12-19 M18-D8b，見上）。  
 - 安裝並導入 `cuda-checkpoint`。  
-- ComfyUI 加上 `--cache-none`。
+- ~~ComfyUI 加上 `--cache-none`~~：**已完成**（2026-12-19 M18-D8b，另加 `MemoryHigh=9G`）。  
+- `M18-ENGINE-CHECK`：Strata 參數檢核，補足 32K 內併發 47.7 → 50 tok/s 的差距（必要時 Plan B：CCD 隔離）。  
+- `zram 8G → 16G` 另案評估。
 
 ### 待 Justin 處理
 
