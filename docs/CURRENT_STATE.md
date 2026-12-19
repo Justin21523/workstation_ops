@@ -24,14 +24,14 @@
 
 ### M18-W2-02b（2026-12-20）：OpenClaw **2026.12.16**、`exam-netguard`、`opencode2` `bwrap`，verified（有例外）
 
-- **OpenClaw 2026.12.1 → 2026.12.16**（agent state DB schema 48）。`security audit` 0 critical／8 warn；隔離 33/33；`127.0.0.1:18789`＋`[::1]:18789`。`openclaw-safe-update switch` 已加首啟硬化與 `doctor --fix`。`skill-workshop` 自主建技能已關。
-- 全介面：hooks 交接、Hermes 轉送、CLI、Web 授權頁 verified；Discord 真人私訊**未測**。`openclaw mcp serve` 支援但未啟用。
-- 修好升級前就壞的 `openclaw-audit`（12-16～12-20 稽核檔為 0 bytes）。
-- **更正**：`agent_guard` 不是預設 `drop`，公網出口全放行（只擋本機與 LAN）。是否收緊待 Justin 決定。
-- 指令 `exam-netguard on [--ttl 4h] | off | status`（結清 `W2-02a` 考試封鎖 Context7 掛帳）。
-- `opencode2` 整棵程序樹進 `bwrap`（**結清 Wave 1 掛帳 1**）；網路未限制；須在專案資料夾內啟動。
-- **`W2-02c` 記帳**：停用 Hermes 預設未用的 `google`／`qqbot`／`weixin` 插件。
-- 待處理：OpenClaw 內建 Node 24.23.0 低於建議修補版 24.24.0；`/mnt/c/ai_tools/agent/agent-guard.nft` 是舊版，勿拿來重裝。
+- **OpenClaw 2026.12.1 → 2026.12.16**（agent state DB schema 48）。`security audit` 0 critical／8 warn；隔離 33/33；`127.0.0.1:18789`＋`[::1]:18789`。`openclaw-safe-update switch` 已加首啟硬化與 `doctor --fix`。`skill-workshop` 自主建技能已關。  
+- 全介面：hooks 交接、Hermes 轉送、CLI、Web 授權頁 verified；Discord 真人私訊**未測**。`openclaw mcp serve` 支援但未啟用。  
+- 修好升級前就壞的 `openclaw-audit`（12-16～12-20 稽核檔為 0 bytes）。  
+- **更正**：`agent_guard` 不是預設 `drop`，公網出口全放行（只擋本機與 LAN）。是否收緊待 Justin 決定。  
+- 指令 `exam-netguard on [--ttl 4h] | off | status`（結清 `W2-02a` 考試封鎖 Context7 掛帳）。  
+- `opencode2` 整棵程序樹進 `bwrap`（**結清 Wave 1 掛帳 1**）；網路未限制；須在專案資料夾內啟動。  
+- **`W2-02c` 記帳**：停用 Hermes 預設未用的 `google`／`qqbot`／`weixin` 插件。  
+- 待處理：OpenClaw 內建 Node 24.23.0 低於建議修補版 24.24.0；`/mnt/c/ai_tools/agent/agent-guard.nft` 是舊版，勿拿來重裝。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_02b_openclaw.sh`（`--restore-test` 0 不符；`--apply` 未實跑）。報告：`agent-autonomy-lab/reports/M18-W2-02b_openclaw_and_isolation_report.md`。
 
 ### M18-W2-02a（2026-12-20）：Hermes **v1.0.7**、Context7 改綁專屬 token，verified（排程待首跑）
