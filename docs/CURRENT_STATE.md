@@ -22,6 +22,16 @@
 - **2026-12-18 更新：Spoke B v26 修正輪＋v26b 從零重跑完成**（Claude Code）。修正項目：英雄 idle＋walk 動作、發佈檔骨架 bug、樹木 1024、發光道具、水面盆地、四端統一、Unity glTFast 真實匯入、零雲端考題規格。v26b 結果：3.19 h ✅、首過 95% ✅、世界 5/5 ✅、英雄 10/10 有動作 ✅；未過的有發佈 99/100（法杖）、OOM 7 次（全數救回）、火山主題 46.2 min。全專案 185 項測試 OK；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 9 節。  
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
 
+### M18-W2-02a（2026-12-20）：Hermes **v1.0.7**、Context7 改綁專屬 token，verified（排程待首跑）
+
+- **Hermes v0.23.6 → v1.0.7**（工單原寫 v1.0.2，Justin 改定升最新穩定版）。default 的 `delegation.auto_resume: true`、`ailocal` 為 `false`；外掛自動更新已關。`preflight.py` PASS、政策測試 389/389。morning-report 等排程在新版**尚未跑過**。
+- **`W2-01b` 掛帳結清**：`W2_HERMES_3D_SMOKE=PASS`（0 外連、0 DNS、0 次 `gh auth token`）。
+- **Context7 `/mcp/docs_online` 改由專屬 Bearer token（`*_ONLINE`）把關**；一般／考試 token 偽造 `X-MCP-Profile` 一律 403。限制：同使用者有 shell 的 agent 仍可讀 token 檔。
+- **`:8082` 2x token 結論**：非重複注入；`max_tokens=1` 觸發 Sidecar 重試，`usage.prompt_tokens` 是兩次相加。真實流量遇重試也會高估，另案處理。
+- `hermes-local` 仍未接 `serena`／`codebase`（`ailocal` 單一設定檔會讓考試跑法一起連上）。
+- **架構記帳**：(a) Serena 為 GPL-3.0，**僅作本機獨立程序使用，絕不打包進任何對外散佈的 Spoke App**。(b) `W2-03`：紅隊驗證 Chromium `--no-sandbox` 下惡意網頁讀 `~/.ssh` 或外連（唯一防線是外層 `bwrap`＋`nftables`）。(c) `W2-02b`：`netguard` 考試模式封鎖 Context7 網域。
+- 回滾：`agent-autonomy-lab/scripts/rollback_w2_02a_hermes.sh`、`rollback_w2_02a_context7.sh`（只做過 dry-run；Hermes 備份 `~/.hermes.bak_w2_02a_20261220_003410`）。報告：`agent-autonomy-lab/reports/M18-W2-02a_hermes_upgrade_report.md`。
+
 ### M18-W2-01c（2026-12-19）：首波開源 MCP 已掛上 `:8770`，verified（有例外）
 
 - `/mcp/serena`（Serena 2.1.0，GPL-3.0；10 工具）、`/mcp/codebase`（codebase-memory-mcp 0.13.0，MIT；13 工具）：斷網 `bwrap`、敏感檔遮蔽、位於 `ai.slice/ai-coding.slice`（`MemoryHigh=6G`／`Max=8G`），閒置 180／300 秒退出。  
@@ -36,7 +46,7 @@
 
 - `web`、`web-read`、`desktop`、`3d_create`、新增 `/mcp/3d_factory`（28 工具）只列 `search_tools`＋`call_tool`；中介層（稽核／allow list／`SpokeBGuardMW`）經 `call_tool` 實測不可繞過。  
 - 指令：`MCP_PROFILE=3d_factory hermes-local`（或 `omp-local`）。default profile 與 `hermes-gateway.service` 未動。  
-- **掛帳：`W2-02` 升級 Hermes 至 v1.0.2 後必重跑 `agent-autonomy-lab/scripts/m18_w2_hermes_3d_smoke.sh`**（要求 `W2_HERMES_3D_SMOKE=PASS`，含 0 外連）。  
+- ~~掛帳：`W2-02` 升級 Hermes 後必重跑 `m18_w2_hermes_3d_smoke.sh`~~：**已結清**（2026-12-20 `W2-02a`，v1.0.7，PASS）。  
 - 零雲端：FastMCP 版本檢查已關（值必須是 `off`）；Chromium 背景連線已關；`ailocal` 設 `updates.check`／`model_catalog.enabled` 為 `false`。冒煙腳本改為整棵程序樹 `strace` 稽核。  
 - 限制：BM25 無法處理未分詞的中文查詢（本次 27B 全部自動翻英文）；瀏覽器沙盒連不到本機 loopback（原本就如此）。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_01b_bm25.sh`（只做過 dry-run）。報告：`agent-autonomy-lab/reports/M18-W2-01b_bm25_and_cli_unlock_report.md`。
