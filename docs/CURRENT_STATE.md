@@ -25,16 +25,16 @@
 ### M18-ENGINE-TUNE 結案（2026-12-19）：四組 Profile 寫碼／主要基準達標
 
 | Profile | decode tok/s（中位數） | 目標 | 說明 |
-|---|---|---|---|
+| :---- | :---- | :---- | :---- |
 | `iq3s` | **50.5** | ≥50 | 沿用 ENGINE-CHECK，本工單未重測、未改 |
 | `iq3s-max` | **51.5**；65K／130K／206K 52.3／51.7／**50.2** | ≥50 | 護欄放寬為 `MemoryHigh=44G`／`Max=50G`，`high_delta=0`（原約 4,400）；200K 有一次單跑 46.7 |
 | `fast` | 寫碼 **98.1** | ≥90 | 容器已納管 `ai.slice`；散文 46.1；`num_speculative_tokens` 維持 4（7 使散文 −17%） |
 | `q6` | 寫碼 **48.6** | ≥40 | 散文 35.5（低於 40）；旗標未改 |
 
-- `q6`／`fast` 的達標只限程式碼／工具呼叫內容；舊的 37.5／56.6 是散文類 prompt，引擎本身沒有變快。
-- **三引擎實機契約全 PASS**：`iq3s`、`fast`（W1-01b）、`q6`（本工單 11/11，`budget=512` → reasoning 511）。
-- **`engine-switch` 停機護欄修正完成**：`ai-comfyui` 確認已停（無行程、`:8188` 無監聽）時放行切換；其餘維持 fail-closed。測試 `agent-autonomy-lab/tests/test_engine_switch_guard.py` 9/9。
-- **掛帳**：`claude-local`（`/v1/messages`）在 `fast` 上**沒有思考預算保護**，Wave 4 考前視需求補齊。
+- `q6`／`fast` 的達標只限程式碼／工具呼叫內容；舊的 37.5／56.6 是散文類 prompt，引擎本身沒有變快。  
+- **三引擎實機契約全 PASS**：`iq3s`、`fast`（W1-01b）、`q6`（本工單 11/11，`budget=512` → reasoning 511）。  
+- **`engine-switch` 停機護欄修正完成**：`ai-comfyui` 確認已停（無行程、`:8188` 無監聽）時放行切換；其餘維持 fail-closed。測試 `agent-autonomy-lab/tests/test_engine_switch_guard.py` 9/9。  
+- **掛帳**：`claude-local`（`/v1/messages`）在 `fast` 上**沒有思考預算保護**，Wave 4 考前視需求補齊。  
 - 報告：`agent-autonomy-lab/reports/M18-ENGINE-TUNE_report.md`。回滾：`agent-autonomy-lab/scripts/rollback_engine_tune.sh`（先 `--dry-run`；三項改動一起退）。
 
 ### M18-ENGINE-CHECK 基準與 W1-01b 熱修結案（2026-12-19，速度數字已由上節更新）
