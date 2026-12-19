@@ -117,7 +117,7 @@
   - 驗收時發現的 3d-factory 既有 bug（`dispatcher.py:732` 未定義 `stdout_txt`，只給 prompt 的 text→3D 會在概念圖完成後失敗）：**已修復並實測 text→3D 通過**（SPOKE-B-HOTFIX-STDOUT，3d-factory `f9c8f62`：改用 `proc.stdout`、新增 2 項迴歸測試，全專案 202 tests OK；`hermes_bridge submit` 純文字 prompt 經 `flux`→`birefnet`→`trellis32` 一路到 Tier-1／Tier-2 QC 與 `PUBLISHED`）。  
 - **M18-D8b 記憶體隔離已套用定案（2026-12-19，雙架構師拍板）**：  
   - `ai.slice`：`MemoryMax=54G`、`MemoryHigh=50G`；成員有 `ai-llm-iq3s`（及其他 5 個 LLM profile）、`ai-comfyui`、`ai-llm-sidecar`、`mcp-gateway`。  
-  - ComfyUI：帶 `--disable-pinned-memory`＋**`--cache-none`**，且 **`MemoryHigh=9G`**（drop-in `zz-d8b-slice.conf`，蓋過 `memguard.conf` 的 40G）。  
+  - ComfyUI：帶 `--disable-pinned-memory`＋\*\*`--cache-none`\*\*，且 **`MemoryHigh=9G`**（drop-in `zz-d8b-slice.conf`，蓋過 `memguard.conf` 的 40G）。  
   - `MemoryLow=32G`（5 層：`user.slice`／`user-1000.slice`／`user@1000.service`／`ai.slice`／`ai-llm-iq3s`）。  
   - `CPUWeight`：iq3s 與其他 5 個 LLM profile 1000、`mcp-gateway` 50。  
   - 全部用 drop-in 套用，沒有改任何 unit 本體。回滾：`agent-autonomy-lab/scripts/rollback_d8b.sh`；pre-D8b 備份在 `/mnt/c/ai_tools/d8b_slice_bak_20261218/`。  
