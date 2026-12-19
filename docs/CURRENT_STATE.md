@@ -24,12 +24,12 @@
 
 ### M18-W2-02a（2026-12-20）：Hermes **v1.0.7**、Context7 改綁專屬 token，verified（排程待首跑）
 
-- **Hermes v0.23.6 → v1.0.7**（工單原寫 v1.0.2，Justin 改定升最新穩定版）。default 的 `delegation.auto_resume: true`、`ailocal` 為 `false`；外掛自動更新已關。`preflight.py` PASS、政策測試 389/389。morning-report 等排程在新版**尚未跑過**。
-- **`W2-01b` 掛帳結清**：`W2_HERMES_3D_SMOKE=PASS`（0 外連、0 DNS、0 次 `gh auth token`）。
-- **Context7 `/mcp/docs_online` 改由專屬 Bearer token（`*_ONLINE`）把關**；一般／考試 token 偽造 `X-MCP-Profile` 一律 403。限制：同使用者有 shell 的 agent 仍可讀 token 檔。
-- **`:8082` 2x token 結論**：非重複注入；`max_tokens=1` 觸發 Sidecar 重試，`usage.prompt_tokens` 是兩次相加。真實流量遇重試也會高估，另案處理。
-- `hermes-local` 仍未接 `serena`／`codebase`（`ailocal` 單一設定檔會讓考試跑法一起連上）。
-- **架構記帳**：(a) Serena 為 GPL-3.0，**僅作本機獨立程序使用，絕不打包進任何對外散佈的 Spoke App**。(b) `W2-03`：紅隊驗證 Chromium `--no-sandbox` 下惡意網頁讀 `~/.ssh` 或外連（唯一防線是外層 `bwrap`＋`nftables`）。(c) `W2-02b`：`netguard` 考試模式封鎖 Context7 網域。
+- **Hermes v0.23.6 → v1.0.7**（工單原寫 v1.0.2，Justin 改定升最新穩定版）。default 的 `delegation.auto_resume: true`、`ailocal` 為 `false`；外掛自動更新已關。`preflight.py` PASS、政策測試 389/389。morning-report 等排程在新版**尚未跑過**。  
+- **`W2-01b` 掛帳結清**：`W2_HERMES_3D_SMOKE=PASS`（0 外連、0 DNS、0 次 `gh auth token`）。  
+- **Context7 `/mcp/docs_online` 改由專屬 Bearer token（`*_ONLINE`）把關**；一般／考試 token 偽造 `X-MCP-Profile` 一律 403。限制：同使用者有 shell 的 agent 仍可讀 token 檔。  
+- **`:8082` 2x token 結論**：非重複注入；`max_tokens=1` 觸發 Sidecar 重試，`usage.prompt_tokens` 是兩次相加。真實流量遇重試也會高估，另案處理。  
+- `hermes-local` 仍未接 `serena`／`codebase`（`ailocal` 單一設定檔會讓考試跑法一起連上）。  
+- **架構記帳**：(a) Serena 為 GPL-3.0，**僅作本機獨立程序使用，絕不打包進任何對外散佈的 Spoke App**。(b) `W2-03`：紅隊驗證 Chromium `--no-sandbox` 下惡意網頁讀 `~/.ssh` 或外連（唯一防線是外層 `bwrap`＋`nftables`）。(c) `W2-02b`：`netguard` 考試模式封鎖 Context7 網域。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_02a_hermes.sh`、`rollback_w2_02a_context7.sh`（只做過 dry-run；Hermes 備份 `~/.hermes.bak_w2_02a_20261220_003410`）。報告：`agent-autonomy-lab/reports/M18-W2-02a_hermes_upgrade_report.md`。
 
 ### M18-W2-01c（2026-12-19）：首波開源 MCP 已掛上 `:8770`，verified（有例外）
