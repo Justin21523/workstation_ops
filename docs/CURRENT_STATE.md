@@ -23,11 +23,12 @@
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
 
 ### M18-W2-01b（2026-12-19）：`:8770` **`BM25SearchTransform` 已啟用**、`hermes-local`／`omp-local` 已解封，verified
-- `web`、`web-read`、`desktop`、`3d_create`、新增 `/mcp/3d_factory`（28 工具）只列 `search_tools`＋`call_tool`；中介層（稽核／allow list／`SpokeBGuardMW`）經 `call_tool` 實測不可繞過。
-- 指令：`MCP_PROFILE=3d_factory hermes-local`（或 `omp-local`）。default profile 與 `hermes-gateway.service` 未動。
-- **掛帳：`W2-02` 升級 Hermes 至 v1.0.2 後必重跑 `agent-autonomy-lab/scripts/m18_w2_hermes_3d_smoke.sh`**（要求 `W2_HERMES_3D_SMOKE=PASS`，含 0 外連）。
-- 零雲端：FastMCP 版本檢查已關（值必須是 `off`）；Chromium 背景連線已關；`ailocal` 設 `updates.check`／`model_catalog.enabled` 為 `false`。冒煙腳本改為整棵程序樹 `strace` 稽核。
-- 限制：BM25 無法處理未分詞的中文查詢（本次 27B 全部自動翻英文）；瀏覽器沙盒連不到本機 loopback（原本就如此）。
+
+- `web`、`web-read`、`desktop`、`3d_create`、新增 `/mcp/3d_factory`（28 工具）只列 `search_tools`＋`call_tool`；中介層（稽核／allow list／`SpokeBGuardMW`）經 `call_tool` 實測不可繞過。  
+- 指令：`MCP_PROFILE=3d_factory hermes-local`（或 `omp-local`）。default profile 與 `hermes-gateway.service` 未動。  
+- **掛帳：`W2-02` 升級 Hermes 至 v1.0.2 後必重跑 `agent-autonomy-lab/scripts/m18_w2_hermes_3d_smoke.sh`**（要求 `W2_HERMES_3D_SMOKE=PASS`，含 0 外連）。  
+- 零雲端：FastMCP 版本檢查已關（值必須是 `off`）；Chromium 背景連線已關；`ailocal` 設 `updates.check`／`model_catalog.enabled` 為 `false`。冒煙腳本改為整棵程序樹 `strace` 稽核。  
+- 限制：BM25 無法處理未分詞的中文查詢（本次 27B 全部自動翻英文）；瀏覽器沙盒連不到本機 loopback（原本就如此）。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_01b_bm25.sh`（只做過 dry-run）。報告：`agent-autonomy-lab/reports/M18-W2-01b_bm25_and_cli_unlock_report.md`。
 
 ### M18-W2-01a（2026-12-19）：`:8770` 升為 **FastMCP 4.2.9**，verified
