@@ -22,7 +22,22 @@
 - **2026-12-18 更新：Spoke B v26 修正輪＋v26b 從零重跑完成**（Claude Code）。修正項目：英雄 idle＋walk 動作、發佈檔骨架 bug、樹木 1024、發光道具、水面盆地、四端統一、Unity glTFast 真實匯入、零雲端考題規格。v26b 結果：3.19 h ✅、首過 95% ✅、世界 5/5 ✅、英雄 10/10 有動作 ✅；未過的有發佈 99/100（法杖）、OOM 7 次（全數救回）、火山主題 46.2 min。全專案 185 項測試 OK；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 9 節。  
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
 
-### M18-ENGINE-CHECK 基準與 W1-01b 熱修結案（2026-12-19）
+### M18-ENGINE-TUNE 結案（2026-12-19）：四組 Profile 寫碼／主要基準達標
+
+| Profile | decode tok/s（中位數） | 目標 | 說明 |
+|---|---|---|---|
+| `iq3s` | **50.5** | ≥50 | 沿用 ENGINE-CHECK，本工單未重測、未改 |
+| `iq3s-max` | **51.5**；65K／130K／206K 52.3／51.7／**50.2** | ≥50 | 護欄放寬為 `MemoryHigh=44G`／`Max=50G`，`high_delta=0`（原約 4,400）；200K 有一次單跑 46.7 |
+| `fast` | 寫碼 **98.1** | ≥90 | 容器已納管 `ai.slice`；散文 46.1；`num_speculative_tokens` 維持 4（7 使散文 −17%） |
+| `q6` | 寫碼 **48.6** | ≥40 | 散文 35.5（低於 40）；旗標未改 |
+
+- `q6`／`fast` 的達標只限程式碼／工具呼叫內容；舊的 37.5／56.6 是散文類 prompt，引擎本身沒有變快。
+- **三引擎實機契約全 PASS**：`iq3s`、`fast`（W1-01b）、`q6`（本工單 11/11，`budget=512` → reasoning 511）。
+- **`engine-switch` 停機護欄修正完成**：`ai-comfyui` 確認已停（無行程、`:8188` 無監聽）時放行切換；其餘維持 fail-closed。測試 `agent-autonomy-lab/tests/test_engine_switch_guard.py` 9/9。
+- **掛帳**：`claude-local`（`/v1/messages`）在 `fast` 上**沒有思考預算保護**，Wave 4 考前視需求補齊。
+- 報告：`agent-autonomy-lab/reports/M18-ENGINE-TUNE_report.md`。回滾：`agent-autonomy-lab/scripts/rollback_engine_tune.sh`（先 `--dry-run`；三項改動一起退）。
+
+### M18-ENGINE-CHECK 基準與 W1-01b 熱修結案（2026-12-19，速度數字已由上節更新）
 
 - **四組 LLM 基準**（無併發 S-Decode 中位數 tok/s）：`iq3s` **50.5**（達 ≥50）、`iq3s-max` 49.1（長文 ≥50.4）、`fast` 56.6（目標 90 未達，草稿接受率隨內容變動）、`q6` 37.5（目標 40 未達）。Strata 掃描 6 組無三題型皆勝出者，維持原 `strata_iq3s.json`。報告：`agent-autonomy-lab/reports/M18-ENGINE-CHECK_report.md`。  
 - **W1-01b 已結案**：`fast`／`fast-mx`（vLLM V2 runner）不支援上游思考預算鍵，原本會 HTTP 400；Sidecar 改為不上送、自己在串流中截斷並收尾救援。正式 `:8082` 上 `fast`／`iq3s` 實機契約 PASS、聊天請求 0 次 400；`fast` `budget=512` 實測 reasoning 512 tokens（不設預算 1565）。`q6` 本輪未重測（ENGINE-CHECK 511 ≤ 512 PASS）。  
@@ -133,6 +148,7 @@
   - iq3s **無併發 S-Decode 實測 50.3 tok/s**（49.6／50.3／50.8）；暖機時 36K–74K 長文的 decode 是 50.0–52.4 tok/s。  
   - 桌面 `app.slice` 約 5 GiB、zram 尖峰 7.4G/8G 仍偏緊；`zram 8G → 16G` 另案評估。  
   - 報告：`agent-autonomy-lab/reports/M18-D8b_slice_and_cachenone_report.md`（§13 9G、§14 13G 對照、§15 定案）。  
+- **M18-ENGINE-TUNE（2026-12-19）追加**：`ai-llm-fast` 容器以 `--cgroup-parent=ai.slice` 納管（unit 本體加一個參數；`CPUWeight=1000` 不套到容器 scope）；`ai-llm-iq3s-max` 新增 `zz-tune-memguard.conf`（44G／50G）。`iq3s` 與 `ai.slice 54G` 未動，`D8B_CHECK=ALL_OK`。  
 - `cuda-checkpoint` 未安裝。
 
 ### Phase 1（M18）待落地目標（尚未套用）
