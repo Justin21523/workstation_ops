@@ -24,12 +24,11 @@
 
 ### M18-W2-01a（2026-12-19）：`:8770` 升為 **FastMCP 4.2.9**，verified
 
-- `fastmcp` 4.2.7 → 4.2.9、新裝 `fastmcp-tasks` 4.2.9（未註冊 `TasksExtension`）。9 個命名空間 93 個工具（Spoke B 28）升版前後完全一致。
-- 新增 Host/Origin **421** 中介層：只接受 `127.0.0.1:8770`／`localhost:8770`；接 `:8770` 的元件網址須用這兩者之一。
-- **`BM25SearchTransform` 未啟用，待 `W2-01b`**；新開源 MCP 待 `W2-01c`。壓縮對照基準在本報告第 2 節。
-- 限制：零雲端冒煙 28/28 走 stdio，不經 `:8770`；回滾只做過 dry-run。
+- `fastmcp` 4.2.7 → 4.2.9、新裝 `fastmcp-tasks` 4.2.9（未註冊 `TasksExtension`）。9 個命名空間 93 個工具（Spoke B 28）升版前後完全一致。  
+- 新增 Host/Origin **421** 中介層：只接受 `127.0.0.1:8770`／`localhost:8770`；接 `:8770` 的元件網址須用這兩者之一。  
+- **`BM25SearchTransform` 未啟用，待 `W2-01b`**；新開源 MCP 待 `W2-01c`。壓縮對照基準在本報告第 2 節。  
+- 限制：零雲端冒煙 28/28 走 stdio，不經 `:8770`；回滾只做過 dry-run。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_01a_fastmcp.sh`（快照 `/mnt/c/ai_tools/mcp_gw_bak_m18_w2_01a/`）。報告：`agent-autonomy-lab/reports/M18-W2-01a_fastmcp429_upgrade_report.md`。
-
 
 ### M18-ENGINE-TUNE 結案（2026-12-19）：四組 Profile 寫碼／主要基準達標
 
