@@ -24,12 +24,12 @@
 
 ### M18-W2-01c（2026-12-19）：首波開源 MCP 已掛上 `:8770`，verified（有例外）
 
-- `/mcp/serena`（Serena 2.1.0，GPL-3.0；10 工具）、`/mcp/codebase`（codebase-memory-mcp 0.13.0，MIT；13 工具）：斷網 `bwrap`、敏感檔遮蔽、位於 `ai.slice/ai-coding.slice`（`MemoryHigh=6G`／`Max=8G`），閒置 180／300 秒退出。
-- `/mcp/docs_online`（Context7 4.9.15，**聯網**）：**只限 `daily_online`**；考試／`3d_factory`／`coding` profile 不得掛載。閘道用 `X-MCP-Profile` 擋誤用（不是安全邊界）。
-- **`hermes-local` 沒有接這三個**（常駐 gateway 的環境固定，標頭不可靠）；併入 `W2-02` 處理。
-- 指令：`code-project <資料夾>`、`MCP_PROFILE=coding_offline|daily_online claude-local|pi-local|omp-local`、`brave-cdp`。
-- D8b（暖機後、Serena 載入中）短探針中位數 **48.4**（對照 48.2）≥ 47.7；未暖機的第一輪為 43.85。零雲端冒煙 28/28、0 違規；`D8B_CHECK=ALL_OK`。
-- 未達：Playwright Chromium sandbox 仍為關閉（agent 沙盒內無法啟用），邊界是 bubblewrap。
+- `/mcp/serena`（Serena 2.1.0，GPL-3.0；10 工具）、`/mcp/codebase`（codebase-memory-mcp 0.13.0，MIT；13 工具）：斷網 `bwrap`、敏感檔遮蔽、位於 `ai.slice/ai-coding.slice`（`MemoryHigh=6G`／`Max=8G`），閒置 180／300 秒退出。  
+- `/mcp/docs_online`（Context7 4.9.15，**聯網**）：**只限 `daily_online`**；考試／`3d_factory`／`coding` profile 不得掛載。閘道用 `X-MCP-Profile` 擋誤用（不是安全邊界）。  
+- **`hermes-local` 沒有接這三個**（常駐 gateway 的環境固定，標頭不可靠）；併入 `W2-02` 處理。  
+- 指令：`code-project <資料夾>`、`MCP_PROFILE=coding_offline|daily_online claude-local|pi-local|omp-local`、`brave-cdp`。  
+- D8b（暖機後、Serena 載入中）短探針中位數 **48.4**（對照 48.2）≥ 47.7；未暖機的第一輪為 43.85。零雲端冒煙 28/28、0 違規；`D8B_CHECK=ALL_OK`。  
+- 未達：Playwright Chromium sandbox 仍為關閉（agent 沙盒內無法啟用），邊界是 bubblewrap。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_01c_oss_mcp.sh`（只做過 dry-run）。報告：`agent-autonomy-lab/reports/M18-W2-01c_oss_mcp_ecosystem_report.md`。
 
 ### M18-W2-01b（2026-12-19）：`:8770` **`BM25SearchTransform` 已啟用**、`hermes-local`／`omp-local` 已解封，verified
