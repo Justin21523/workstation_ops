@@ -22,11 +22,19 @@
 - **2026-12-18 更新：Spoke B v26 修正輪＋v26b 從零重跑完成**（Claude Code）。修正項目：英雄 idle＋walk 動作、發佈檔骨架 bug、樹木 1024、發光道具、水面盆地、四端統一、Unity glTFast 真實匯入、零雲端考題規格。v26b 結果：3.19 h ✅、首過 95% ✅、世界 5/5 ✅、英雄 10/10 有動作 ✅；未過的有發佈 99/100（法杖）、OOM 7 次（全數救回）、火山主題 46.2 min。全專案 185 項測試 OK；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md` 第 9 節。  
 - **2026-12-17 更新：Spoke B 20h 自主工單已由 Claude Code 接手並結案**（Justin 於 12:3x 指示中止 AgY 驗收與 GPU 生成）。結果：3B 五主題從零 2.63 h（≤4 h ✅），但發佈 98/100、首過 83%、世界 1/5，未全過；修正後重編 5/5 W1–W9 ✅；全專案 164 項測試 0 失敗；本機 commit 未 push。報告：`3d-factory/docs/SPOKE_B_20H_AUTONOMOUS_CLOSURE_REPORT.md`。RTX 5080 已釋放。
 
+### M18-W2-01b（2026-12-19）：`:8770` **`BM25SearchTransform` 已啟用**、`hermes-local`／`omp-local` 已解封，verified
+- `web`、`web-read`、`desktop`、`3d_create`、新增 `/mcp/3d_factory`（28 工具）只列 `search_tools`＋`call_tool`；中介層（稽核／allow list／`SpokeBGuardMW`）經 `call_tool` 實測不可繞過。
+- 指令：`MCP_PROFILE=3d_factory hermes-local`（或 `omp-local`）。default profile 與 `hermes-gateway.service` 未動。
+- **掛帳：`W2-02` 升級 Hermes 至 v1.0.2 後必重跑 `agent-autonomy-lab/scripts/m18_w2_hermes_3d_smoke.sh`**（要求 `W2_HERMES_3D_SMOKE=PASS`，含 0 外連）。
+- 零雲端：FastMCP 版本檢查已關（值必須是 `off`）；Chromium 背景連線已關；`ailocal` 設 `updates.check`／`model_catalog.enabled` 為 `false`。冒煙腳本改為整棵程序樹 `strace` 稽核。
+- 限制：BM25 無法處理未分詞的中文查詢（本次 27B 全部自動翻英文）；瀏覽器沙盒連不到本機 loopback（原本就如此）。
+- 回滾：`agent-autonomy-lab/scripts/rollback_w2_01b_bm25.sh`（只做過 dry-run）。報告：`agent-autonomy-lab/reports/M18-W2-01b_bm25_and_cli_unlock_report.md`。
+
 ### M18-W2-01a（2026-12-19）：`:8770` 升為 **FastMCP 4.2.9**，verified
 
 - `fastmcp` 4.2.7 → 4.2.9、新裝 `fastmcp-tasks` 4.2.9（未註冊 `TasksExtension`）。9 個命名空間 93 個工具（Spoke B 28）升版前後完全一致。  
 - 新增 Host/Origin **421** 中介層：只接受 `127.0.0.1:8770`／`localhost:8770`；接 `:8770` 的元件網址須用這兩者之一。  
-- **`BM25SearchTransform` 未啟用，待 `W2-01b`**；新開源 MCP 待 `W2-01c`。壓縮對照基準在本報告第 2 節。  
+- `BM25SearchTransform` 已於 `W2-01b` 啟用（見下節）；新開源 MCP 待 `W2-01c`。  
 - 限制：零雲端冒煙 28/28 走 stdio，不經 `:8770`；回滾只做過 dry-run。  
 - 回滾：`agent-autonomy-lab/scripts/rollback_w2_01a_fastmcp.sh`（快照 `/mnt/c/ai_tools/mcp_gw_bak_m18_w2_01a/`）。報告：`agent-autonomy-lab/reports/M18-W2-01a_fastmcp429_upgrade_report.md`。
 
@@ -112,7 +120,7 @@
 | 8086 | Spoke I Warpbox（優先走 Docker 內部網路、不開宿主埠；需宿主埠時用此埠） | planned |
 | 8090 | `ai-llm-proxy` 量測代理 | 監聽中 |
 | 8188 | ComfyUI | 監聽中 |
-| 8770 | 統一 MCP 閘道（`FastMCP 4.2.9`；`BM25SearchTransform` 待 `W2-01b`） | 監聽中 |
+| 8770 | 統一 MCP 閘道（`FastMCP 4.2.9`；`BM25SearchTransform` 已啟用） | 監聽中 |
 | 8774 | `memory-hub-mcp`（掛載 `/mcp/memory`） | planned |
 | 8775 | `discord-admin-mcp` | planned |
 | 8776 | Spoke D MCP | planned |
